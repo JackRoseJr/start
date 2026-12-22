@@ -58,7 +58,7 @@
       "title": "Wick and the Long Dusk",
       "path": "games/wick/index.html",
       "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
-      "tagline": "Someone turned off the lighthouse. You are the nearest lamp.",
+      "tagline": "Someone turned off the lighthouse. You are the nearest lamp. Now in clay.",
       "genres": [
         "RPG",
         "Adventure",
@@ -89,29 +89,45 @@
         ],
         [
           "games/wick/art/shot4.jpg",
-          "Travel between places on the bay map"
+          "Conveyor belts and falling cutlery in Spoonfall Quarry"
         ],
         [
           "games/wick/art/shot5.jpg",
-          "Baron Honkington, who has somebody else's trousers"
+          "Forkenstein, who would like his spoon back"
         ],
         [
           "games/wick/art/shot6.jpg",
-          "The Snuffer would like everyone to go to bed"
+          "Riding the updraft on Cloudberry Heights"
+        ],
+        [
+          "games/wick/art/shot7.jpg",
+          "Seven places on the bay map"
+        ],
+        [
+          "games/wick/art/shot8.jpg",
+          "Herding sheep inside a giant's dream"
+        ],
+        [
+          "games/wick/art/shot9.jpg",
+          "The Big Yawn, up well past its bedtime"
         ]
       ],
       "about": [
         "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
-        "Walk, jump and ride rafts through four places on the bay. Bonk a foe before it reaches you for a head start, then fight in turns: press as the ring closes to hit harder when you attack, and to block when they do.",
-        "Between lamps there are four side missions: a lost rock called Gerald, five runaway pickles, a dash against the clock, and a goose."
+        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending.",
+        "Walk, jump, bounce and ride through seven places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
+        "Between lamps there are ten side missions, cooking, fishing, bounties, 21 odd socks, a foe journal and twenty badges. The full list of 100 upgrades is in the game's menu."
       ],
       "features": [
-        "Turn-based battles with timed presses",
-        "3 heroes with 8 Arts",
-        "3 boss fights",
-        "4 side missions",
-        "World map",
-        "Relaxed timing option",
+        "7 places and a full story",
+        "4 heroes with 18 Arts",
+        "Team-Up moves",
+        "7 boss fights",
+        "10 side missions",
+        "Charms, cooking and fishing",
+        "3 difficulty levels",
+        "Photo mode",
+        "New Game Plus",
         "Works offline"
       ],
       "controls": [
@@ -141,7 +157,12 @@
           "Enter, Esc"
         ],
         [
-          "Menu and quest log",
+          "Skip a scene",
+          "B",
+          "Esc"
+        ],
+        [
+          "Menu, map and quest log",
           "Start or Y",
           "M or Esc"
         ]
@@ -2989,12 +3010,12 @@
       "title": "Wild",
       "path": "games/wild/index.html",
       "claude": "https://claude.ai/artifact/Xcms6Whw2mAoNJNqC6xa7g",
-      "tagline": "Survive the Appalachians above a gas that rises every night. Follow the story, or see how long you last.",
+      "tagline": "Survive above a gas that rises every night. Follow the story in West Virginia, or pick from 1,566 real places on 16 maps.",
       "genres": [
         "Survival",
         "First person"
       ],
-      "version": "2.0.1",
+      "version": "3.0.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -3005,157 +3026,60 @@
       "cover": "games/wild/art/cover.jpg",
       "hero": "games/wild/art/hero.jpg",
       "shots": [
-        [
-          "games/wild/art/shot8.jpg",
-          "A camp at Coketon: lodge, hearth, garden and palisade"
-        ],
-        [
-          "games/wild/art/shot10.jpg",
-          "36 kinds of tree above the New River Gorge"
-        ],
-        [
-          "games/wild/art/shot9.jpg",
-          "Torch posts lit for a Survival night"
-        ],
-        [
-          "games/wild/art/shot1.jpg",
-          "The miners' stairs out of Kaymoor Bottom"
-        ],
-        [
-          "games/wild/art/shot7.jpg",
-          "Blue at the Mine 29 fan house, Coketon"
-        ],
-        [
-          "games/wild/art/shot3.jpg",
-          "The overlook on Seneca Rocks"
-        ],
-        [
-          "games/wild/art/shot4.jpg",
-          "Turn your arm over and dress the cut"
-        ],
-        [
-          "games/wild/art/shot5.jpg",
-          "A black bear at Kaymoor No. 1"
-        ],
-        [
-          "games/wild/art/shot6.jpg",
-          "The stone tower on Spruce Knob"
-        ]
+        ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
+        ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
+        ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
+        ["games/wild/art/shot14.jpg", "Stragglers at dusk in Mississippi"],
+        ["games/wild/art/shot15.jpg", "A fishing pole at Portland Head Light, Maine"],
+        ["games/wild/art/shot8.jpg", "A camp at Coketon: lodge, hearth, garden and palisade"],
+        ["games/wild/art/shot10.jpg", "36 kinds of tree above the New River Gorge"],
+        ["games/wild/art/shot1.jpg", "The miners' stairs out of Kaymoor Bottom"],
+        ["games/wild/art/shot7.jpg", "Blue at the Mine 29 fan house, Coketon"],
+        ["games/wild/art/shot4.jpg", "Turn your arm over and dress the cut"]
       ],
       "about": [
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
-        "Survival mode drops the story. Pick one of the four places, a starting kit and any mix of 16 extra rules. Something attacks after dark, every fifth night brings something bigger, and each morning you keep one lesson. One life, with your best runs saved.",
-        "The rivers, trails, roads, cliffs and place names come from OpenStreetMap. Hill heights are estimated from them, and the mine buildings and supplies are invented."
+        "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
+        "Every place has about a hundred buildings near the start and around 65 things to do: repairs, errands, buried boxes, foot races, target ranges, sketching wildlife, people to help and trading posts to spend what you earn.",
+        "The rivers, trails, roads, lakes, coasts, cliffs and place names come from OpenStreetMap. Hill heights are estimated, and the settlements, people and supplies are invented."
       ],
       "features": [
         "Story in 4 West Virginia places",
-        "Endless Survival mode",
-        "36 kinds of tree",
-        "12 skills and 57 feats",
-        "54 things to build, and upgrades for them",
-        "Over 60 dishes to cook",
+        "1,566 more real places on 16 maps",
+        "About 65 things to do at each one",
+        "Two-handed chopping, blocking and spear fishing",
+        "Pole fishing with a fight on the line",
+        "68 kinds of tree, palms to cypress",
+        "A hundred buildings around every start",
+        "Trading posts, races and buried boxes",
         "Blue, a coonhound you can train",
         "Wounds you inspect and treat"
       ],
       "controls": [
-        [
-          "Move",
-          "Left stick",
-          "WASD"
-        ],
-        [
-          "Look",
-          "Right stick",
-          "Mouse"
-        ],
-        [
-          "Use or gather",
-          "A",
-          "E"
-        ],
-        [
-          "Swing, stab, loose",
-          "RT",
-          "Left click"
-        ],
-        [
-          "Aim, throw",
-          "LT",
-          "Right click"
-        ],
-        [
-          "Run",
-          "Left stick click",
-          "Shift"
-        ],
-        [
-          "Jump",
-          "X",
-          "Space"
-        ],
-        [
-          "Crouch",
-          "B",
-          "C"
-        ],
-        [
-          "Light a torch or lamp",
-          "Y",
-          "F"
-        ],
-        [
-          "Swap tool",
-          "LB, RB",
-          "1 to 4"
-        ],
-        [
-          "Send Blue looking",
-          "Right stick click",
-          "G"
-        ],
-        [
-          "Next arrow or seed",
-          "From the pack",
-          "R"
-        ],
-        [
-          "Pack and crafting",
-          "Start",
-          "Tab"
-        ],
-        [
-          "Upgrade, Skills",
-          "Tabs in the pack",
-          "U, K"
-        ],
-        [
-          "Build",
-          "D-pad up",
-          "B"
-        ],
-        [
-          "Check your body",
-          "D-pad left",
-          "H"
-        ],
-        [
-          "Map",
-          "D-pad right",
-          "M"
-        ],
-        [
-          "Notes",
-          "D-pad down",
-          "N"
-        ],
-        [
-          "Settings",
-          "Select",
-          "Esc"
-        ]
+        ["Move", "Left stick", "WASD"],
+        ["Look", "Right stick", "Mouse"],
+        ["Use or gather", "A", "E"],
+        ["Swing, stab, loose", "RT", "Left click"],
+        ["Aim and throw, or block", "LT", "Right click"],
+        ["Run", "Left stick click", "Shift"],
+        ["Jump", "X", "Space"],
+        ["Crouch", "B", "C"],
+        ["Light a torch or lamp", "Y", "F"],
+        ["Swap tool", "LB, RB", "1 to 4"],
+        ["Send Blue looking", "Right stick click", "G"],
+        ["Next arrow or seed", "From the pack", "R"],
+        ["Pack and crafting", "Start", "Tab"],
+        ["Upgrade, Skills", "Tabs in the pack", "U, K"],
+        ["Build", "D-pad up", "B"],
+        ["Check your body", "D-pad left", "H"],
+        ["Things to do", "Tab in the pack", "J"],
+        ["Map", "D-pad right", "M"],
+        ["Look at your watch", "Not on a controller", "T"],
+        ["Notes", "D-pad down", "N"],
+        ["Settings", "Select", "Esc"]
       ],
-      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
+      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
     },
     {
       "id": "oxen-free",

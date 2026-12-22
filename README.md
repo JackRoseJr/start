@@ -19,7 +19,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
 | **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | `games/living-rough/` |
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
-| **Wild** (was Blackdamp) Survival in the West Virginia mountains, above a gas that rises every night. Story and endless Survival mode | `games/wild/` |
+| **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps | `games/wild/` |
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
@@ -51,7 +51,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
 | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |
 | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
-| **Wick and the Long Dusk** A comic role-playing game about a walking lantern, with timed battles, a world map and side missions | `games/wick/` |
+| **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, seven places and ten side missions | `games/wick/` |
 | **Tansy Hollow** Grow a farm, make a home, and light the twelve lanterns of a giant oak | `games/tansy-hollow/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
@@ -125,7 +125,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json`, `games/rally/more.json`, `games/rally/places.json` and the files in `games/rally/places/` are derived from it.
-- Wild uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/wild/index.html` is derived from it. Hill heights are estimates.
+- Wild uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/wild/index.html` and `games/wild/maps/` is derived from it. Hill heights are estimates.
 - Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It needs an internet connection the first time.
 - Time Served is produced by Jack Orville Rose Jr. Its copy of three.js and its license are in `games/time-served/vendor/`. Its characters are fictional, and its state rules and facility details are approximations.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! keeps a copy in its `vendor/` folder as backup; FreePlay runs entirely from the copy in its own; Wild and Olly Olly Oxen Free load their copies first and only fall back to the CDN. Olly Olly Oxen Free also carries its own fonts, with licenses, in `games/oxen-free/fonts/`.

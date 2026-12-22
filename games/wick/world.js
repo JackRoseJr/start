@@ -78,18 +78,17 @@ function makeWater(A, H) {
   }
   const t = new THREE.DataTexture(d, w, h, THREE.LuminanceFormat); t.unpackAlignment = 1; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { t: { value: 0 }, m: { value: t }, a: { value: new THREE.Color(A.sea[0]) }, b: { value: new THREE.Color(A.sea[1]) }, o: { value: new THREE.Vector4(pad, pad, w / k, h / k) }, dim: { value: 1 } },
+    uniforms: { t: { value: 0 }, m: { value: t }, a: { value: new THREE.Color(A.sea[0]) }, b: { value: new THREE.Color(A.sea[1]) }, o: { value: new THREE.Vector4(pad, pad, w / k, h / k) }, dim: { value: 1 }, c: { value: clayTex } },
     vertexShader: 'varying vec2 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader: `varying vec2 p;uniform float t,dim;uniform sampler2D m;uniform vec3 a,b;uniform vec4 o;
-      void main(){float d=texture2D(m,(p+o.xy)/o.zw).r*3.;
-        float n=sin(p.x*1.7+t*.7)+sin(p.y*2.1-t*.6)+sin((p.x+p.y)*1.1+t*.4);
-        vec3 c=mix(a,b,smoothstep(.1,2.6,d+n*.12));
-        float f=step(.72,sin((d+n*.05)*7.-t*1.3))*step(d,1.25);
-        f=max(f,step(d+n*.03,.13));
-        float g=sin(p.x*.9-p.y*.9+sin((p.x+p.y)*.7+t*.3)*1.3);
-        float s=step(.985,g)*step(.55,sin((p.x+p.y)*1.6+t*.8+n));
-        c=mix(c,vec3(1.,.95,.86),f*.62+s*.35);
-        gl_FragColor=vec4(c*dim,1.);}`
+fragmentShader: `varying vec2 p;uniform float t,dim;uniform sampler2D m;uniform vec3 a,b;uniform vec4 o;uniform sampler2D c;
+      /* A sheet of rolled clay: ripples pressed into it, and a rolled string of clay round every shore */
+      float D(vec2 q){return texture2D(m,(q+o.xy)/o.zw).r*3.;}
+      float S(vec2 q){float d=D(q),k=.42+sin(t*.9+q.x*.5-q.y*.4)*.09,e=1.05+sin(t*.7+q.x*.4)*.1;return max(1.-pow((d-k)/.11,2.),0.)+max(1.-pow((d-e)/.075,2.),0.)*.7;}
+      float W(vec2 q){return sin(q.x*1.5+q.y*.5+t*.55+sin(q.y*.9)*1.2)*.5+sin(q.y*1.9-q.x*.7-t*.4)*.35;}
+      void main(){float d=D(p),f=S(p),e=.05; vec2 g=vec2(W(p+vec2(e,0.))-W(p-vec2(e,0.)),W(p+vec2(0.,e))-W(p-vec2(0.,e)))*.16/e*.5;
+        g+=vec2(sqrt(S(p+vec2(e,0.)))-sqrt(S(p-vec2(e,0.))),sqrt(S(p+vec2(0.,e)))-sqrt(S(p-vec2(0.,e))))*.75; vec3 x=texture2D(c,p*.23).rgb-.5; g-=x.xy*.9;
+        vec3 n=normalize(vec3(-g.x,1.,-g.y)),l=normalize(vec3(.25,.85,.5)),v=normalize(vec3(.6,.52,.6)); vec3 k=pow(mix(a,b,smoothstep(.0,2.5,d+W(p)*.2)),vec3(2.2)); k=mix(k,vec3(.86,.8,.68),smoothstep(.02,.35,f));
+        float w=dot(n,l)*.62+.5; float s=pow(max(dot(n,normalize(l+v)),0.),26.); k=k*w*(1.+x.z*.5)*1.02+s*.16; gl_FragColor=vec4(pow(max(k*dim*dim,vec3(0.)),vec3(1./2.2)),1.);}`
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), mat); mesh.rotation.x = -Math.PI / 2; mesh.position.set(A.W / 2, 0, A.H / 2);
   return mesh;
@@ -97,17 +96,17 @@ function makeWater(A, H) {
 
 function buildArea(id, S) {
   const A = AREAS[id], H = heights(A), g = new THREE.Group(), k = new Kit(), lit = new Kit(), R = rng(id.length * 7919 + 13);
-  const L = { id, A, H, group: g, solids: [], lamps: [], chests: [], npcs: [], foes: [], rafts: [], t: 0 };
+  const L = { id, A, H, group: g, solids: [], crates: [], spots: [], socks: [], sheep: [], pads: [], drafts: [], belts: [], lamps: [], chests: [], npcs: [], foes: [], rafts: [], t: 0 };
   const top = (x, z) => H.h[Math.floor(z) * A.W + Math.floor(x)] || 0;
   // Ground tiles
   const cells = []; for (let z = 0; z < A.H; z++) for (let x = 0; x < A.W; x++) if (H.h[z * A.W + x] && H.ty[z * A.W + x] !== 'T') cells.push([x, z, H.h[z * A.W + x], TILE[H.ty[z * A.W + x]], H.ty[z * A.W + x]]);
-  const inst = new THREE.MeshToonMaterial({ gradientMap: rampTex });
-  const tops = new THREE.InstancedMesh(G.box, inst, cells.length), low = new THREE.InstancedMesh(G.box, inst, cells.length), M = new THREE.Matrix4(), c = new THREE.Color();
+  const inst = clay({ tiles: 1, scale: .36, bump: 1.1, rough: .62, lump: .004 });
+  const tops = new THREE.InstancedMesh(G.brick(1, .24, 1, .075), inst, cells.length), low = new THREE.InstancedMesh(G.box, inst, cells.length), M = new THREE.Matrix4(), c = new THREE.Color();
   cells.forEach(([x, z, h, t, ty], i) => {
-    const th = ty === 'g' || ty === 'm' ? .2 : .14;
-    M.makeScale(1, th, 1).setPosition(x + .5, h - th / 2, z + .5); tops.setMatrixAt(i, M);
+    const th = .24;
+    M.makeRotationY((R() - .5) * .035).setPosition(x + .5, h - th / 2 + (R() - .5) * .012, z + .5); tops.setMatrixAt(i, M);
     tops.setColorAt(i, c.set((x + z) % 2 ? t[0] : t[1]).offsetHSL(0, 0, (R() - .5) * .02));
-    M.makeScale(.985, h + .5, .985).setPosition(x + .5, (h - .5 - th) / 2, z + .5); low.setMatrixAt(i, M);
+    M.makeScale(.965, h + .4, .965).setPosition(x + .5, (h - .4 - th) / 2, z + .5); low.setMatrixAt(i, M);
     low.setColorAt(i, c.set(t[2]).offsetHSL(0, 0, (R() - .5) * .04));
   });
   for (const m of [tops, low]) { m.castShadow = m.receiveShadow = true; g.add(m); }
@@ -157,8 +156,18 @@ function buildArea(id, S) {
     for (const z of [10.1, 12.9]) for (const x of [44, 45.7, 47.4]) k.add(G.cyl(.07, .07, .9, 7), '#7d5650', x, 1.2, z);
   }
   if (id === 'light') for (const [x, z, s] of [[2.5, 16, 1.6], [20.4, 21.6, 1.7], [20.5, 14, 1.4], [13, 21.8, 1.3], [5, 22.6, 1.2], [1, 19, 2], [22, 9, 2.2], [18.4, 24, 1.6]]) { PROPS.rock(k, x, top(x, z) || -.05, z, s); if (top(x, z)) solid(x, z, .32 * s); }
+  if (DRESS[id]) DRESS[id](k, solid, top, R);
+  for (const d of A.spots || []) if (d.sign) { PROPS.signpost(k, d.x, top(d.x, d.z), d.z); solid(d.x, d.z, .2); }
+  // Conveyor belts, bouncy pillows and updrafts
+  for (const [x0, z0, x1, z1, vx, vz] of A.belts || []) {
+    const y = top(x0, z0), w = x1 - x0 + 1, d = z1 - z0 + 1, n = vx ? w : d; k.box(w, .04, d, '#4a4568', x0 + w / 2, y + .015, z0 + d / 2);
+    const q = new Kit(); for (let i = 0; i < n; i++) for (const s of [-1, 1]) q.box(.4, .03, .1, '#ffd27a', vx ? i + .5 : s * .13, 0, vx ? s * .13 : i + .5, { r: [0, vx ? s * .7 : s * -.85, 0] });
+    const m = new THREE.Mesh(q.bake(), glowMat); m.position.set(vx ? x0 - .5 : x0 + w / 2, y + .045, vx ? z0 + d / 2 : z0 - .5); g.add(m); L.belts.push({ x0, z0, x1: x1 + 1, z1: z1 + 1, y, vx, vz, m, hx: m.position.x, hz: m.position.z });
+  }
+  for (const [x, z, v] of A.pads || []) { const y = top(x, z), m = new THREE.Mesh(new Kit().ball(.5, '#ef6a5b', 0, .16, 0, { s: [1.05, .38, 1.05] }).add(G.ring(.47, .07), '#fff6e6', 0, .15, 0, { r: [1.57, 0, 0] }).ball(.09, '#ffd27a', 0, .35, 0, { s: [1, .5, 1] }).bake(), worldMat); m.castShadow = true; m.position.set(x, y, z); g.add(m); L.pads.push({ x, z, y, v, m, s: 0 }); }
+  for (const [x, z, r, t] of A.drafts || []) { const q = new Kit(); for (let i = 0; i < 6; i++) q.add(G.ring(r * (.55 + (i % 3) * .17), .025), '#ffffff', 0, i * .9, 0, { r: [1.57, 0, 0] }); const m = new THREE.Mesh(q.bake(), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .75 })); m.position.set(x, 0, z); g.add(m); L.drafts.push({ x, z, r, top: t, m }); }
   // Scatter
-  const busy = (x, z) => [...A.lamps, ...A.chests, ...A.npcs, ...A.foes].some(o => Math.hypot(o.x - x, o.z - z) < 1.1) || L.solids.some(s => Math.hypot(s[0] - x, s[1] - z) < s[2] + .4) || L.block.has(Math.floor(x) + ',' + Math.floor(z));
+  const busy = (x, z) => [...A.lamps, ...A.chests, ...A.npcs, ...A.foes, ...(A.spots || []), ...[...(A.socks || []), ...(A.crates || []), ...(A.pads || []), ...(A.sheep || [])].map(q => ({ x: q[0], z: q[1] }))].some(o => Math.hypot(o.x - x, o.z - z) < 1.1) || L.solids.some(s => Math.hypot(s[0] - x, s[1] - z) < s[2] + .4) || L.block.has(Math.floor(x) + ',' + Math.floor(z));
   for (const [x, z, h, , ty] of cells) {
     const a = x + .2 + R() * .6, b = z + .2 + R() * .6; if (busy(a, b)) continue;
     if (ty === 'm' && R() < .3) PROPS.reeds(k, a, h, b, R);
@@ -191,20 +200,29 @@ function buildArea(id, S) {
   }
   // Rafts
   for (const d of A.rafts) {
-    const q = new Kit(); if (id === 'marsh') { for (let i = 0; i < 5; i++) q.add(G.cyl(.2, .2, 2, 9), i % 2 ? '#b3764a' : '#c48a5c', -.8 + i * .4, -.2, 0, { r: [Math.PI / 2, 0, 0] }); q.box(2, .05, .14, '#fdf1da', 0, 0, .6).box(2, .05, .14, '#fdf1da', 0, 0, -.6); }
+    const q = new Kit();
+    if (d.cloud) PROPS.puff(q, 0, -.62, 0, 1.5);
+    else if (d.crumb) { q.add(G.rbox(d.w, .34, d.d, .16), id === 'nap' ? '#fff1c9' : '#c98f66', 0, -.17, 0).box(d.w * .5, .02, .06, '#7d5650', .1, .005, .1, { r: [0, .6, 0] }).box(d.w * .3, .02, .06, '#7d5650', -.3, .005, -.2, { r: [0, -.7, 0] }); }
+    else if (id === 'marsh') { for (let i = 0; i < 5; i++) q.add(G.cyl(.2, .2, 2, 9), i % 2 ? '#b3764a' : '#c48a5c', -.8 + i * .4, -.2, 0, { r: [Math.PI / 2, 0, 0] }); q.box(2, .05, .14, '#fdf1da', 0, 0, .6).box(2, .05, .14, '#fdf1da', 0, 0, -.6); }
+    else if (id === 'nap') q.ball(.62 * d.w, '#a9c8ea', 0, -.27, 0, { s: [1, .42, 1] });
     else q.add(G.rbox(d.w, .3, d.d, .1), '#c58b3c', 0, -.15, 0).box(d.w - .3, .02, d.d - .3, '#f0c264', 0, .01, 0).add(G.cyl(.05, .05, 9, 6), '#5a5670', d.w / 2 - .1, 4, -d.d / 2 - .06).add(G.cyl(.05, .05, 9, 6), '#5a5670', -d.w / 2 + .1, 4, -d.d / 2 - .06);
     const m = new THREE.Mesh(q.bake(), worldMat); m.castShadow = m.receiveShadow = true; g.add(m); const p = d.at(0); L.rafts.push({ ...d, m, p, q: p });
   }
   const sm = new THREE.Mesh(k.bake(), worldMat); sm.castShadow = sm.receiveShadow = true; g.add(sm);
   if (lit.list.length) g.add(new THREE.Mesh(lit.bake(), glowMat));
   // People and foes
-  for (const d of A.npcs) if (!(d.gone && S.flags[d.gone])) {
-    const m = d.hero ? MODELS[d.hero]() : MODELS.tin(d.model); m.position.set(d.x, top(d.x, d.z), d.z); m.rotation.y = d.face; g.add(m); const n = { ...d, m, sol: [d.x, d.z, .4] }; L.solids.push(n.sol); L.npcs.push(n);
+  for (const d of A.npcs) if (!(d.gone && S.flags[d.gone]) && (!d.when || d.when(S))) {
+    const m = d.hero ? MODELS[d.hero]() : d.model2 ? MODELS[d.model2]() : MODELS.tin(d.model); if (d.sc) m.scale.multiplyScalar(d.sc); m.position.set(d.x, top(d.x, d.z), d.z); m.rotation.y = d.face; g.add(m); const n = { ...d, m, sol: [d.x, d.z, .4] }; L.solids.push(n.sol); L.npcs.push(n);
   }
-  A.foes.forEach((d, i) => { const m = MODELS[d.t[0]](); m.position.set(d.x, top(d.x, d.z), d.z); g.add(m); L.foes.push({ ...d, i, m, hx: d.x, hz: d.z, a: R() * 6, w: R() * 2, calm: 0 }); });
+  A.foes.forEach((d, i) => { const m = MODELS[d.t[0]](); m.position.set(d.x, top(d.x, d.z), d.z); g.add(m); const gold = Math.random() < .07; if (gold) m.mat.color.set('#ffcf3f'); L.foes.push({ ...d, gold, i, m, hx: d.x, hz: d.z, a: R() * 6, w: R() * 2, calm: 0 }); });
   if (A.boss && !S.flags[A.boss.id]) {
     const b = A.boss, m = MODELS[b.id === 'shears' ? 'snipjaw' : b.id](true); m.position.set(b.x, top(b.x, b.z), b.z); m.baseY = m.position.y; m.rotation.y = .5; g.add(m); L.boss = { ...b, m };
   }
+  // Things to find: crates, socks, sheep and points of interest
+  for (const [x, z] of A.crates || []) { const y = top(x, z), q = new Kit(); PROPS.crate(q, 0, 0, 0, .62); const m = new THREE.Mesh(q.bake(), worldMat); m.castShadow = true; m.position.set(x, y, z); g.add(m); const sol = [x, z, .36]; L.solids.push(sol); L.crates.push({ x, z, y, m, sol }); }
+  (A.socks || []).forEach(([x, z], i) => { const sid = id + i; if (S.socks.includes(sid)) return; const m = MODELS.sock(['#ef6a5b', '#4fb0a5', '#8d6cc4', '#e8b23f', '#6fa8dc', '#df7f9c'][(i + id.length) % 6]); m.position.set(x, top(x, z), z); g.add(m); L.socks.push({ id: sid, x, z, y: top(x, z), m }); });
+  (A.sheep || []).forEach(([x, z]) => { const m = MODELS.sheepless(), done = S.flags.sheepDone; m.scale.setScalar(.75); if (done) { x = A.pen[0] + (R() - .5) * 1.6; z = A.pen[1] + (R() - .5) * 1.6; } m.position.set(x, top(x, z), z); m.rotation.y = R() * 6; g.add(m); L.sheep.push({ m, hx: x, hz: z, home: !!done }); });
+  for (const d of A.spots || []) if (!S.flags[d.id]) { const e = { ...d }; if (d.model) { const m = MODELS[d.model](); m.position.set(d.x, top(d.x, d.z), d.z); m.rotation.y = .7; g.add(m); e.m = m; e.sol = [d.x, d.z, d.model === 'pebble' || d.model === 'rod' ? .15 : .35]; L.solids.push(e.sol); } L.spots.push(e); }
   // Runaway pickles and one missing rock
   L.pickles = [];
   (A.pickles || []).forEach(([x, z], i) => { const pid = id + i; if (S.pickles.includes(pid)) return; const m = MODELS.pickle(); m.position.set(x, top(x, z), z); g.add(m); L.pickles.push({ id: pid, m, x, z, a: 0, w: 0, hx: x, hz: z }); });
@@ -213,5 +231,6 @@ function buildArea(id, S) {
   const n = 60, fp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { fp[i * 3] = R() * A.W; fp[i * 3 + 1] = 1 + R() * 3.5 + (id === 'light' ? R() * 9 : 0); fp[i * 3 + 2] = R() * A.H; }
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
   L.flies = new THREE.Points(fg, new THREE.PointsMaterial({ color: '#ffe9a0', size: 5, sizeAttenuation: false, transparent: true, opacity: .75, depthWrite: false })); g.add(L.flies);
+  makeWeather(L, R);
   return L;
 }

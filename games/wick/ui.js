@@ -32,12 +32,12 @@ const Pad = {
     const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), dead = v => Math.abs(v || 0) < .22 ? 0 : v;
     this.x = clamp(dead(g.axes[0]) + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(dead(g.axes[1]) + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
     const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
-    const menu = H.length > 0, act = { 0: 'jump', 1: menu ? 'back' : 'ok', 2: 'ok', 3: menu ? '' : 'menu', 9: menu ? 'ok' : 'menu', 8: menu ? 'back' : 'menu' };
+    const menu = H.length > 0, ab = S.opts.ab && menu, act = { 0: ab ? 'back' : 'jump', 1: ab ? 'jump' : menu ? 'back' : 'ok', 2: 'ok', 3: menu ? '' : 'menu', 9: menu ? 'ok' : 'menu', 8: menu ? 'back' : 'menu' };
     now.forEach((d, i) => { if (d && !this.was[i] && act[i]) press(act[i]); }); this.was = now;
     const dir = Math.abs(this.x) > .55 || Math.abs(this.y) > .55 ? (Math.abs(this.x) > Math.abs(this.y) ? (this.x > 0 ? 'right' : 'left') : (this.y > 0 ? 'down' : 'up')) : '';
     this.rep -= dt; if (dir && menu && (dir !== this.dir || this.rep <= 0)) { this.rep = dir !== this.dir ? .38 : .14; press(dir); } this.dir = dir;
   },
-  rumble(s, ms) { try { const v = this.on && !calm && this.gp && this.gp.vibrationActuator; if (v && v.playEffect) v.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s * .6 }).catch(() => { }); } catch (e) { } }
+  rumble(s, ms) { try { const v = this.on && !calm && S.opts.rumble && this.gp && this.gp.vibrationActuator; if (v && v.playEffect) v.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s * .6 }).catch(() => { }); } catch (e) { } }
 };
 for (const n of ['keydown', 'pointerdown']) addEventListener(n, () => { Pad.use(false); if (Snd.ctx) Snd.init(); }, true);
 
@@ -47,20 +47,23 @@ const WHO = {
 };
 const faces = {};
 
-/* Dialogue. Lines are plain strings; press once to finish a line, again to go on. */
+/* Dialogue. Lines are plain strings; press once to finish a line, again to go on. Back skips the scene. */
 async function say(who, ...lines) {
-  const box = $('talk'), [name] = WHO[who] || [who];
+  if (skipScene) return;
+  const box = $('talk'), [name] = WHO[who] || [who], rate = [28, 55, 9999][S.opts.text];
   box.hidden = false; $('who').textContent = name;
   const f = faces[who]; $('face').hidden = !f; if (f) $('face').src = f;
   for (const line of lines) {
+    if (skipScene) break;
     const el = $('line'); let n = calm ? line.length : 0, done; $('live').textContent = name + ': ' + line;
     const p = new Promise(r => done = r);
-    const f = dt => { if (n < line.length) { const a = Math.floor(n); n = Math.min(line.length, n + dt * 55); if (Math.floor(n / 4) !== Math.floor(a / 4)) Snd.fx('talk'); } el.textContent = line.slice(0, Math.floor(n)); $('more').style.visibility = n >= line.length ? 'visible' : 'hidden'; };
-    const h = a => { if (a !== 'ok' && a !== 'jump' && a !== 'back') return; if (n < line.length) n = line.length; else done(); };
+    const f = dt => { if (n < line.length) { const a = Math.floor(n); n = Math.min(line.length, n + dt * rate); if (Math.floor(n / 4) !== Math.floor(a / 4)) Snd.fx('talk'); } el.textContent = line.slice(0, Math.floor(n)); $('more').style.visibility = n >= line.length ? 'visible' : 'hidden'; };
+    const h = a => { if (a === 'back') { skipScene = true; done(); } else if (a === 'ok' || a === 'jump') { if (n < line.length) n = line.length; else done(); } };
     runs.add(f); H.push(h); f(0); await p; runs.delete(f); pop(h);
   }
   box.hidden = true;
 }
+$('skip').addEventListener('click', e => { e.stopPropagation(); press('back'); });
 $('talk').addEventListener('click', () => press('ok'));
 
 /* A list of buttons that works by keyboard, mouse and touch. Resolves to an index, or -1. */
@@ -68,8 +71,9 @@ function choose(o) {
   return new Promise(done => {
     const box = $('choice'); let i = clamp(o.at || 0, 0, o.items.length - 1);
     box.className = o.place || 'mid'; box.hidden = false; box.textContent = '';
+    if (o.img) { const m = document.createElement('img'); m.src = o.img; m.alt = ''; m.className = 'pic'; box.append(m); }
     if (o.title) { const h = document.createElement('h2'); h.textContent = o.title; box.append(h); }
-    if (o.text) for (const l of [].concat(o.text)) { const p = document.createElement('p'); p.textContent = l; box.append(p); }
+    if (o.text) for (const l of [].concat(o.text)) { const head = l.startsWith('# '), p = document.createElement(head ? 'h3' : 'p'); p.textContent = head ? l.slice(2) : l; box.append(p); }
     const list = document.createElement('div'); list.className = 'list'; box.append(list);
     const btn = o.items.map((it, n) => {
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-disabled', !!it.off);
@@ -79,14 +83,16 @@ function choose(o) {
     });
     const tip = document.createElement('p'); tip.className = 'tip'; if (o.items.some(x => x.tip)) box.append(tip);
     if (o.cancel) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cancel'; b.textContent = o.cancel === true ? 'Back' : o.cancel; b.onclick = () => close(-1); box.append(b); }
-    const mark = () => { btn.forEach((b, n) => b.classList.toggle('on', n === i)); btn[i].scrollIntoView({ block: 'nearest' }); tip.textContent = o.items[i].tip || ''; $('live').textContent = o.items[i].label + '. ' + (o.items[i].tip || o.items[i].note || ''); o.focus && o.focus(i); };
+    const mark = () => { btn.forEach((b, n) => b.classList.toggle('on', n === i)); if (btn.length > 1) btn[i].scrollIntoView({ block: 'nearest' }); tip.textContent = o.items[i].tip || ''; $('live').textContent = o.items[i].label + '. ' + (o.items[i].tip || o.items[i].note || ''); o.focus && o.focus(i); };
     const close = v => { pop(h); box.hidden = true; Snd.fx(v < 0 ? 'back' : 'ok'); done(v); };
     const end = () => { if (o.items[i].off) { Snd.fx('back'); tip.textContent = o.items[i].off === true ? 'Not right now.' : o.items[i].off; if (!tip.isConnected) box.append(tip); } else close(i); };
     const h = a => {
       const d = { up: -1, left: -1, down: 1, right: 1 }[a];
+      if (d && btn.length === 1) { box.scrollTop += d * 130; return; }
+      const cols = getComputedStyle(list).gridTemplateColumns.split(' ').length; if (d && cols > 1 && (a === 'up' || a === 'down')) { const j = i + d * cols; i = j < 0 ? (i + btn.length - 1) % btn.length : j >= btn.length ? (i === btn.length - 1 ? 0 : btn.length - 1) : j; Snd.fx('move'); mark(); return; }
       if (d) { i = (i + d + btn.length) % btn.length; Snd.fx('move'); mark(); } else if (a === 'ok' || a === 'jump') end(); else if (a === 'back' && o.cancel) close(-1);
     };
-    H.push(h); mark();
+    H.push(h); mark(); box.scrollTop = 0;
   });
 }
 
@@ -103,12 +109,18 @@ function popText(p, text, cls = '') {
   const q = p.clone(), x = (Math.random() - .5) * .3; tween(.95, k => { q.set(p.x + x, p.y + Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * .8, p.z); pin(e, q); e.style.opacity = k > .75 ? (1 - k) * 4 : 1; }).then(() => e.remove());
 }
 function bubble(getP, text, s = 2.4) {
-  const e = document.createElement('div'); e.className = 'bubble'; const i = document.createElement('span'); i.textContent = text; e.append(i); $('fx').append(e); pin(e, getP());
-  return tween(s, () => pin(e, getP())).then(() => e.remove());
+  const e = document.createElement('div'); e.className = 'bubble'; const i = document.createElement('span'); i.textContent = text; e.append(i); $('fx').append(e);
+  const put = () => { const [x, y] = project(getP()), h = i.offsetHeight + 8, w = i.offsetWidth / 2 + 8; e.style.transform = `translate(${clamp(x, w, innerWidth - w).toFixed(1)}px,${Math.max(h, y).toFixed(1)}px)`; }; put();
+  return tween(s, put).then(() => e.remove());
 }
 
 /* Timed presses. Each resolves to 0 (missed), 1 (good) or 2 (perfect). */
-const win = () => (S.opts.easy ? 1.7 : 1) * (1 + .15 * (S.bag.button || 0));
+const win = () => (S.opts.time ? 1.7 : 1) * (1 + .15 * (S.bag.button || 0));
+const auto = () => S.opts.time === 2;
+function score(n) { // counts the press, the streak and the Team-Up gauge
+  S.stats[n === 2 ? 'perfect' : n ? 'good' : 'miss']++; if (!B) return n;
+  B.streak = n ? B.streak + 1 : 0; S.stats.streak = Math.max(S.stats.streak, B.streak); gauge(n === 2 ? 9 : n ? 5 : 0); const e = $('streak'); e.hidden = B.streak < 2; e.textContent = B.streak + ' in a row'; return n;
+}
 const taps = $('stage'); taps.addEventListener('pointerdown', () => { if (H.length && H[H.length - 1].tap) press('ok'); });
 let ringNo = 0; // only the latest ring may hide the meter
 function timeRing(getP, dur, stall = 0) {
@@ -119,10 +131,11 @@ function timeRing(getP, dur, stall = 0) {
     const f = dt => {
       t += dt; const u = t < hold ? t : Math.max(hold, t - stall), p = u / dur; pin(box, getP());
       out.style.transform = `scale(${Math.max(.8, 1 + (1 - p) * 2.4)})`;
-      if (hit < 0 && t > len + late) hit = 0;
+      if (hit < 0 && auto() && t >= len) h('ok');
+      if (hit < 0 && t > len + late) { hit = score(0); popText(getP(), 'Too late', 'small'); }
       if (hit >= 0 && t >= len) { runs.delete(f); pop(h); const me = ringNo; wait(.09).then(() => { if (me === ringNo) box.hidden = true; }); done(hit); }
     };
-    const h = a => { if (hit >= 0 || !['ok', 'jump'].includes(a) || t < .12) return; const e = Math.abs(t - len); hit = e < .062 * win() ? 2 : e < late ? 1 : 0; box.className = ['miss', 'good', 'great'][hit]; S.stats[hit === 2 ? 'perfect' : hit ? 'good' : 'miss']++; if (hit) Snd.fx(hit === 2 ? 'perfect' : 'good'); };
+    const h = a => { if (hit >= 0 || !['ok', 'jump'].includes(a) || t < .12) return; const e = Math.abs(t - len); hit = score(e < .062 * win() ? 2 : e < late ? 1 : 0); box.className = ['miss', 'good', 'great'][hit]; if (hit) Snd.fx(hit === 2 ? 'perfect' : 'good'); else popText(getP(), 'Too early', 'small'); };
     h.tap = 1; H.push(h); runs.add(f); f(0);
   });
 }
@@ -131,17 +144,17 @@ function timeNeedle(label) {
     const box = $('meter'), n = $('needle'); box.hidden = false; box.className = 'swing'; $('meterLabel').textContent = label || 'Stop it in the middle'; let t = 0, hit = -1, x = 0, after = 0;
     const z = .09 * win(), g = .24 * win(); $('zone').style.width = g * 100 + '%'; $('bull').style.width = z * 100 + '%';
     const f = dt => {
-      if (hit < 0) { t += dt; x = -Math.cos(t * 3.4); n.style.left = 50 + x * 48 + '%'; if (t > 5) hit = 0; }
+      if (hit < 0) { t += dt; x = -Math.cos(t * 3.4); n.style.left = 50 + x * 48 + '%'; if (auto() && t > .6 && Math.abs(x) < g * .7) h('ok'); if (t > 5) hit = score(0); }
       else if ((after += dt) > .3) { runs.delete(f); pop(h); box.hidden = true; done(hit); }
     };
-    const h = a => { if (hit >= 0 || t < .15 || !['ok', 'jump'].includes(a)) return; const e = Math.abs(x); hit = e < z ? 2 : e < g ? 1 : 0; S.stats[hit === 2 ? 'perfect' : hit ? 'good' : 'miss']++; Snd.fx(hit === 2 ? 'perfect' : hit ? 'good' : 'back'); };
+    const h = a => { if (hit >= 0 || t < .15 || !['ok', 'jump'].includes(a)) return; const e = Math.abs(x); hit = score(e < z ? 2 : e < g ? 1 : 0); Snd.fx(hit === 2 ? 'perfect' : hit ? 'good' : 'back'); };
     h.tap = 1; H.push(h); runs.add(f); f(0);
   });
 }
 function timeMash(label) {
   return new Promise(done => {
-    const box = $('meter'), n = $('fill'), need = S.opts.easy ? 8 : 13; box.hidden = false; box.className = 'mash'; $('meterLabel').textContent = label; let t = 0, c = 0;
-    const f = dt => { t += dt; n.style.width = Math.min(1, c / need) * 100 + '%'; if (t > 2.4) { runs.delete(f); pop(h); box.hidden = true; done(c >= need ? 2 : c >= need / 2 ? 1 : 0); } };
+    const box = $('meter'), n = $('fill'), need = S.opts.time ? 8 : 13; box.hidden = false; box.className = 'mash'; $('meterLabel').textContent = label; let t = 0, c = 0;
+    const f = dt => { t += dt; if (S.opts.hold || auto()) c += dt * need / 2; n.style.width = Math.min(1, c / need) * 100 + '%'; if (t > 2.4) { runs.delete(f); pop(h); box.hidden = true; done(c >= need ? 2 : c >= need / 2 ? 1 : 0); } };
     const h = a => { if (a === 'ok' || a === 'jump') { c++; Snd.fx('move'); } };
     h.tap = 1; H.push(h); runs.add(f); f(0);
   });

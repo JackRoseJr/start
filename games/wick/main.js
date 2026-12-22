@@ -1,19 +1,23 @@
 /* State, field movement, story, side missions, the world map and the main loop. */
-const fresh = () => ({ v: 1, area: 'town', pos: [10.5, 18.8, .78], team: ['wick'], hp: { wick: 42 }, lvl: 1, xp: 0, coins: 20, glow: 20, maxGlow: 20, boost: { hp: 0, atk: 0, def: 0 }, bag: { honey: 3, oil: 1, kindling: 1 }, flags: {}, opened: [], pickles: [], lamp: { area: 'town', x: 11.4, z: 12.6, f: .7 }, open: ['town'], best: 0, wares: 0, time: 0, stats: { perfect: 0, good: 0, miss: 0, battles: 0 }, opts: { easy: false } });
+const fresh = () => ({ v: 1, area: 'town', pos: [10.5, 18.8, .78], team: ['wick'], hp: { wick: 42 }, lvl: 1, xp: 0, coins: 20, glow: 20, maxGlow: 20, boost: { hp: 0, atk: 0, def: 0 }, bag: { honey: 3, oil: 1, kindling: 1 }, flags: {}, opened: [], pickles: [], lamp: { area: 'town', x: 11.4, z: 12.6, f: .7 }, open: ['town'], best: 0, bests: {}, heard: {}, time: 0, socks: [], charms: [], worn: {}, pantry: {}, seen: {}, fish: {}, badges: [], chats: [], signs: [], gauge: 0, ng: 0, bells: 0, bounty: null, slot: 0,
+  stats: { perfect: 0, good: 0, miss: 0, battles: 0, streak: 0, teams: 0, fled: 0, dazzling: 0, clean: 0, golden: 0, coins: 0, spent: 0, lost: 0, crates: 0, fish: 0, cooked: 0, bounties: 0 },
+  opts: { diff: 1, time: 0, hold: false, speed: 0, mv: 4, sv: 4, text: 1, big: false, cam: 1, ring: false, shake: true, rumble: true, ab: false, map: !matchMedia('(max-width: 560px)').matches, guide: true, chat: true, weather: true } });
+/* Loads any save, including ones made before this patch. */
+function revive(d) { const s = Object.assign(fresh(), d), f = fresh(); s.stats = { ...f.stats, ...d.stats }; s.opts = { ...f.opts, ...d.opts }; if (d.opts && d.opts.easy) s.opts.time = 1; delete s.opts.easy; s.boost = { ...f.boost, ...d.boost }; if (!AREAS[s.area]) { s.area = 'town'; s.pos = f.pos; } return s; }
 /* Inside the game library the game opens with ?library in the address and can send the player back. */
 const LIB = new URLSearchParams(location.search).has('library') && window.parent !== window;
 const lib = (type, o) => { if (LIB) try { parent.postMessage({ type: 'library:' + type, ...o }, location.origin); } catch (e) { } };
 let S = fresh(), L = null, mode = 'title', busy = 0, clock = 0, view;
-const STORE = 'wick-long-dusk-1';
-const readSave = () => { try { const d = JSON.parse(localStorage.getItem(STORE)); return d && d.v === 1 ? d : null; } catch (e) { return null; } };
-function save() { if (mode === 'title') return; try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { } }
+const STORE = ['wick-long-dusk-1', 'wick-long-dusk-2', 'wick-long-dusk-3'];
+const readSave = n => { try { const d = JSON.parse(localStorage.getItem(STORE[n])); return d && d.v === 1 ? { ...d, slot: n } : null; } catch (e) { return null; } };
+function save() { if (mode === 'title') return; checkBadges(); S.at = Date.now(); try { localStorage.setItem(STORE[S.slot], JSON.stringify(S)); const e = $('saved'); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); } catch (e) { } }
 
 /* ---- renderer and field scene ---- */
 const small = matchMedia('(pointer: coarse)').matches;
 const R3 = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true });
 R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap;
 const FS = new THREE.Scene(), FC = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 200), camAt = new V3(10, 1, 18); let camSize = 5.6, camWant = 5.6;
-const hemi = new THREE.HemisphereLight('#d9dcff', '#96607c', .6), sunL = new THREE.DirectionalLight('#ffe0b4', .8);
+const hemi = new THREE.HemisphereLight('#c9d2ff', '#8a4f55', .5), sunL = new THREE.DirectionalLight('#ffe2bd', .9);
 sunL.castShadow = true; sunL.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); Object.assign(sunL.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 }); sunL.shadow.bias = -.0015; FS.add(hemi, sunL, sunL.target);
 view = { scene: FS, cam: FC };
 function resize() { R3.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 2)); R3.setSize(innerWidth, innerHeight, false); }
@@ -41,6 +45,7 @@ function surface(x, z, feet, step, r = .2) { // highest standable height under a
   }
   return { y: best, raft: raft && raft.p[1] === best ? raft : null, flat: low === best };
 }
+FS.add(blob);
 function place(x, z, f = 0) { Object.assign(P, { x, z, y: tileH(x, z), vy: 0, f, ground: true, on: null, safe: [x, tileH(x, z), z] }); trail.length = 0; for (let i = 0; i < 40; i++) { const X = x - Math.sin(f) * i * .08, Z = z - Math.cos(f) * i * .08, y = tileH(X, Z); if (Math.abs(y - P.y) > .3) break; trail.push([X, y, Z, f]); } camAt.set(x, P.y, z); }
 
 function load(id, x, z, f) {
@@ -48,10 +53,10 @@ function load(id, x, z, f) {
   L = buildArea(id, S); FS.add(L.group); S.area = id; S.pos = [x, z, f]; place(x, z, f); race = null;
   for (const k in team3) FS.remove(team3[k]); team3 = {}; joinModels(); mood(); hud();
 }
-function joinModels() { for (const id of S.team) if (!team3[id]) { const m = team3[id] = MODELS[id](); const q = trail[Math.min(trail.length - 1, S.team.indexOf(id) * 11)]; m.position.set(q[0], q[1], q[2]); if (id !== 'wick') m.scale.setScalar(.88); FS.add(m); } }
+function joinModels() { const lead = S.team.slice(0, 3); for (const k in team3) if (!lead.includes(k)) { FS.remove(team3[k]); delete team3[k]; } for (const id of lead) if (!team3[id]) { const m = team3[id] = MODELS[id](); const q = trail[Math.min(trail.length - 1, S.team.indexOf(id) * 11)]; m.position.set(q[0], q[1], q[2]); if (id !== 'wick') m.scale.multiplyScalar(.88); FS.add(m); } }
 function mood() { // the world warms up as lamps are lit
-  const n = ['m1', 'm2', 'm3', 'l1'].filter(k => S.flags['lamp_' + k]).length, w = S.flags.won ? 1 : L.A.sun + n * .035;
-  sunL.intensity = .74 * w; hemi.intensity = .6 * (.7 + w * .3); L.water.material.uniforms.dim.value = .6 + w * .4; FS.background = new THREE.Color(L.A.sea[1]);
+  const n = ['m1', 'm2', 'm3', 'l1'].filter(k => S.flags['lamp_' + k]).length, w = S.flags.won && ['town', 'marsh', 'light'].includes(L.id) ? 1 : L.A.sun + (L.id === 'marsh' || L.id === 'light' ? n * .035 : 0);
+  sunL.intensity = .98 * w; hemi.intensity = .5 * (.7 + w * .3); L.water.material.uniforms.dim.value = .6 + w * .4; FS.background = new THREE.Color(L.A.sea[1]);
 }
 
 function fieldPress(a) {
@@ -60,13 +65,21 @@ function fieldPress(a) {
   if (a === 'ok') target ? run(target.go) : bonk();
   if (a === 'back' || a === 'menu') run(pause);
 }
-async function run(fn) { busy++; try { await fn(); } finally { busy--; hud(); } }
-function bonk() { const w = team3.wick; if (w.swing > .3) return; w.swing = 1; Snd.fx('swing'); const x = P.x + Math.sin(P.f) * .75, z = P.z + Math.cos(P.f) * .75; for (const f of L.foes) if (Math.hypot(f.m.position.x - x, f.m.position.z - z) < 1 && Math.abs(f.m.position.y - P.y) < 1.2) { f.m.flash = 1; burst(f.m.position.clone().add(new V3(0, .7, 0)), '#ffe08a', 16, 4); return fight(f, true); } }
-async function fight(f, first) { if (busy) return; const r = await battle(f.t, { first }); if (r === 'win') { L.group.remove(f.m); L.foes.splice(L.foes.indexOf(f), 1); } else if (r === 'ran') f.calm = 4; }
+async function run(fn) { busy++; skipScene = false; try { await fn(); } finally { busy--; skipScene = false; hud(); } }
+function bonk() { const w = team3.wick; if (w.swing > .3) return; w.swing = 1; Snd.fx('swing'); const x = P.x + Math.sin(P.f) * .75, z = P.z + Math.cos(P.f) * .75; for (const c of L.crates) if (Math.hypot(c.x - x, c.z - z) < .95 && Math.abs(c.y - P.y) < 1) return void wait(.12).then(() => smash(c)); for (const f of L.foes) if (Math.hypot(f.m.position.x - x, f.m.position.z - z) < 1 && Math.abs(f.m.position.y - P.y) < 1.2) { f.m.flash = 1; burst(f.m.position.clone().add(new V3(0, .7, 0)), '#ffe08a', 16, 4); return fight(f, true); } }
+async function fight(f, first) { if (busy) return; const r = await battle(f.t, { first, gold: f.gold }); if (r === 'win') { L.group.remove(f.m); L.foes.splice(L.foes.indexOf(f), 1); } else if (r === 'ran') f.calm = 4; }
 
 function field(dt) {
   L.t += dt; L.water.material.uniforms.t.value = L.t;
-  for (const q of L.rafts) { q.q = q.p; q.p = q.at(L.t); q.m.position.set(...q.p); }
+  for (const q of L.rafts) {
+    q.q = q.p; q.p = q.at(L.t);
+    if (q.crumb) { const y = q.p[1]; if (P.on === q && !q.c) { q.c = .001; Snd.fx('crumble'); } if (q.c) { q.c += dt; if (q.c > .85 && P.on === q) { P.on = null; P.ground = false; P.vy = 0; } q.p = [q.p[0], q.c < .85 ? y + Math.sin(q.c * 55) * .03 : q.c < 3.4 ? y - (q.c - .85) ** 2 * 15 : y, q.p[2]]; if (q.c >= 3.4) q.c = 0; } }
+    q.m.position.set(...q.p);
+  }
+  for (const q of L.belts) { const k = (L.t * Math.abs(q.vx || q.vz)) % 1; q.m.position.set(q.hx + (q.vx ? k : 0), q.m.position.y, q.hz + (q.vz ? k : 0)); }
+  for (const q of L.drafts) q.m.position.y = (L.t * 1.6) % .9; for (const q of L.pads) { q.s = Math.max(0, q.s - dt * 2.6); q.m.scale.y = 1 + Math.sin(q.s * 18) * q.s * .5; }
+  for (const q of L.socks) { q.m.rotation.y += dt * 1.6; q.m.position.y = q.y + .08 + Math.sin(clock * 3 + q.x) * .07; } for (const q of L.spots) if (q.m) q.m.tick(clock, dt, 'idle');
+  tickWeather(dt); chatter(dt);
   if (P.on) { P.x += P.on.p[0] - P.on.q[0]; P.z += P.on.p[2] - P.on.q[2]; P.y = P.on.p[1]; }
   for (const l of L.lamps) if (l.on) { l.flame.scale.setScalar(1 + Math.sin(clock * 9 + l.x) * .08); l.light.intensity = .55 + Math.sin(clock * 7 + l.z) * .06; }
   if (L.beacon) { L.beacon.visible = !!S.flags.won; L.beacon.scale.setScalar(1 + Math.sin(clock * 6) * .06); }
@@ -80,15 +93,22 @@ function field(dt) {
     const k = Math.min(1, ml) / ml * 4.3 * dt, dx = (mx + my) * .7071 * k, dz = (my - mx) * .7071 * k; P.f = turn(P.f, Math.atan2(dx, dz), dt * 14); const step = P.ground ? .55 : .14;
     for (const [a, b] of [[dx, 0], [0, dz]]) { let X = P.x + a, Z = P.z + b, ok = true; for (const s of L.solids) { const d = Math.hypot(X - s[0], Z - s[1]), m = s[2] + .2; if (d < m && d > .001 && P.y < tileH(s[0], s[1]) + 1.2 && P.y > tileH(s[0], s[1]) - 1) { X = s[0] + (X - s[0]) / d * m; Z = s[1] + (Z - s[1]) / d * m; } } if (surface(X, Z, P.y, step)) { P.x = X; P.z = Z; } }
   }
+  if (free && P.ground && !P.on) {
+    for (const q of L.belts) if (P.x > q.x0 && P.x < q.x1 && P.z > q.z0 && P.z < q.z1 && Math.abs(P.y - q.y) < .2 && surface(P.x + q.vx * dt, P.z + q.vz * dt, P.y, .55)) { P.x += q.vx * dt; P.z += q.vz * dt; }
+    for (const q of L.pads) if (Math.hypot(P.x - q.x, P.z - q.z) < .62 && Math.abs(P.y - q.y) < .3) { P.vy = q.v; P.ground = false; q.s = 1; Snd.fx('boing'); burst(new V3(q.x, q.y + .3, q.z), '#fff6e6', 14, 3); }
+  }
+  const lift = !P.ground && L.drafts.find(q => Math.hypot(P.x - q.x, P.z - q.z) < q.r && P.y < q.top); if (lift) P.vy = Math.min(5.5, P.vy + 62 * dt);
   const g = surface(P.x, P.z, P.y, P.ground ? .55 : .14);
+  blob.visible = !!g && g.y > .05 && P.y > g.y + .04; if (blob.visible) { blob.position.set(P.x, g.y + .03, P.z); blob.scale.setScalar(clamp(1.1 - (P.y - g.y) * .15, .5, 1.1)); }
+  if (P.moving && P.ground && (P.dust = (P.dust || 0) + dt) > .24) { P.dust = 0; burst(new V3(P.x, P.y + .06, P.z), L.A.sky ? '#ffffff' : '#fff0d2', 2, .7); }
   if (g) {
     if (P.ground) { if (g.y > P.y - .3 && g.y > .05) { P.y = lerp(P.y, g.y, Math.min(1, dt * 22)); if (Math.abs(P.y - g.y) < .02) P.y = g.y; P.on = g.raft; if (!g.raft && g.flat) P.safe = [P.x, g.y, P.z]; } else { P.ground = false; P.vy = 0; P.on = null; } }
     if (!P.ground) { P.vy -= 22 * dt; P.y += P.vy * dt; if (P.vy <= 0 && g.y > .05 && P.y <= g.y) { P.y = g.y; P.ground = true; P.vy = 0; P.on = g.raft; burst(new V3(P.x, P.y + .05, P.z), '#fff6e6', 4, 1.2); } }
   } else P.y += .02;
-  if (P.y < -.05 && !busy) { Snd.fx('splash'); burst(new V3(P.x, .2, P.z), '#dff7f2', 24, 4); Pad.rumble(.5, 200); run(async () => { P.vy = 0; P.ground = true; await iris(false, .25); place(P.safe[0], P.safe[2], P.f); toast(pick(['Lanterns: famously not submarines.', 'Glug.', 'The fish were not impressed.', 'You put the "wet" in "wet lantern".'])); await iris(true, .25); }); }
+  if (P.y < -.05 && !busy) { Snd.fx('splash'); burst(new V3(P.x, .2, P.z), '#dff7f2', 24, 4); Pad.rumble(.5, 200); run(async () => { P.vy = 0; P.ground = true; await iris(false, .25); place(P.safe[0], P.safe[2], P.f); toast(pick(L.A.sky ? ['The clouds put you back. They seemed annoyed.', 'You fell off the sky.', 'Lamps: famously not kites.'] : L.A.dream ? ['You had the falling dream. Classic.', 'You woke up. Then you did not.'] : ['Lanterns: famously not submarines.', 'Glug.', 'The fish were not impressed.', 'You put the "wet" in "wet lantern".'])); await iris(true, .25); }); }
   // party follows in your footsteps
   const last = trail[0]; if (!last || Math.hypot(last[0] - P.x, last[2] - P.z) > .08 || Math.abs(last[1] - P.y) > .12) trail.unshift([P.x, P.y, P.z, P.f]); if (trail.length > 60) trail.length = 60;
-  S.team.forEach((id, i) => { const m = team3[id]; if (!m) return; const q = i ? trail[Math.min(trail.length - 1, i * 11)] || [P.x, P.y, P.z, P.f] : [P.x, P.y, P.z, P.f]; const mv = i ? Math.hypot(m.position.x - q[0], m.position.z - q[2]) > .02 : P.moving; if (i) m.position.lerp(_v.set(q[0], q[1], q[2]), Math.min(1, dt * 14)); else m.position.set(q[0], q[1], q[2]); m.rotation.y = q[3]; m.tick(clock, dt, !i && !P.ground ? 'air' : mv ? 'walk' : 'idle'); });
+  S.team.slice(0, 3).forEach((id, i) => { const m = team3[id]; if (!m) return; const q = i ? trail[Math.min(trail.length - 1, i * 11)] || [P.x, P.y, P.z, P.f] : [P.x, P.y, P.z, P.f]; const mv = i ? Math.hypot(m.position.x - q[0], m.position.z - q[2]) > .02 : P.moving; if (i) m.position.lerp(_v.set(q[0], q[1], q[2]), Math.min(1, dt * 14)); else m.position.set(q[0], q[1], q[2]); m.rotation.y = q[3]; m.tick(clock, dt, !i && !P.ground ? 'air' : mv ? 'walk' : 'idle'); });
   target = null; if (free) world(dt); prompt();
 }
 const turn = (a, b, k) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return a + d * Math.min(1, k); };
@@ -107,12 +127,19 @@ function world(dt) { // foes, pickles, pick-ups, triggers and whatever the actio
     if (S.flags.pickleJob && d < 2.6 && same) { const base = Math.atan2(p.x - P.x, p.z - P.z); for (const o of [0, .6, -.6, 1.2, -1.2, 1.7, -1.7]) { const x = p.x + Math.sin(base + o) * 3.2 * dt, z = p.z + Math.cos(base + o) * 3.2 * dt; if (tileH(x, z) === tileH(k.hx, k.hz) && Math.hypot(x - k.hx, z - k.hz) < 4 && !L.solids.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + .15) && !L.block.has(Math.floor(x) + ',' + Math.floor(z))) { p.x = x; p.z = z; k.m.rotation.y = base + o; go = true; break; } } }
     k.m.tick(clock, dt, go ? 'walk' : 'idle'); if (d < .6 && same) return run(() => grab(k));
   }
+  for (const k of L.sheep) {
+    const p = k.m.position, d = Math.hypot(P.x - p.x, P.z - p.z), [cx, cz, r] = L.A.pen; let go = false;
+    if (S.flags.sheepJob && !k.home && d < 2.3) { const base = Math.atan2(p.x - P.x, p.z - P.z); for (const o of [0, .5, -.5, 1, -1, 1.6, -1.6]) { const x = p.x + Math.sin(base + o) * 2.9 * dt, z = p.z + Math.cos(base + o) * 2.9 * dt; if (tileH(x, z) === tileH(k.hx, k.hz) && x > 6.4 && x < 15.6 && z > 14.4 && z < 24.6) { p.x = x; p.z = z; k.m.rotation.y = base + o; go = true; break; } } if (Math.hypot(p.x - cx, p.z - cz) < r - .25) { k.home = true; Snd.fx('sock'); popText(p.clone().add(new V3(0, 1.2, 0)), 'Baa!', 'good'); toast(`${L.sheep.filter(s => s.home).length} of 5 sheep in the pen`); } }
+    k.m.tick(clock, dt, go ? 'walk' : 'idle');
+  }
+  for (const k of L.socks) if (Math.hypot(P.x - k.x, P.z - k.z) < .7 && Math.abs(P.y - k.y) < 1.2) { L.socks.splice(L.socks.indexOf(k), 1); L.group.remove(k.m); S.socks.push(k.id); Snd.fx('sock'); burst(new V3(k.x, k.y + .5, k.z), '#fff6e6', 16, 3); toast(`An odd sock! ${S.socks.length} of 21`); save(); break; }
   if (race) return raceTick(dt);
   if (L.boss && Math.hypot(P.x - L.boss.x, P.z - L.boss.z) < L.boss.r && Math.abs(P.y - tileH(L.boss.x, L.boss.z)) < .8 && P.ground) return run(() => bossFight(L.boss));
   for (const e of L.A.exits) if (P.x > e.r[0] && P.z > e.r[1] && P.x < e.r[2] && P.z < e.r[3] && P.ground) return run(() => leave(e));
   const opt = []; for (const n of L.npcs) if (near(n, 1.35)) opt.push([n, 'Talk', () => talk(n)]);
   for (const c of L.chests) if (!c.open && near(c, 1.2)) opt.push([c, 'Open', () => openChest(c)]);
   for (const l of L.lamps) if (near(l, 1.65)) opt.push([l, l.on ? 'Rest' : 'Light', () => lamp(l)]);
+  for (const s of L.spots) if (near(s, 1.35)) opt.push([s, s.label, () => useSpot(s)]);
   if (L.gerald && near(L.gerald, 1.1)) opt.push([L.gerald, 'Rock?', findGerald]);
   const far = o => { const x = o.x - P.x, z = o.z - P.z, d = Math.hypot(x, z) || 1; return d - .7 * (x * Math.sin(P.f) + z * Math.cos(P.f)) / d; }; // favour what Wick is facing
   opt.sort((a, b) => far(a[0]) - far(b[0])); if (opt[0]) target = { o: opt[0][0], label: opt[0][1], go: opt[0][2] };
@@ -131,15 +158,15 @@ let focus = null; const lookAt = (x, z, y) => { focus = x === undefined ? null :
 const has = id => S.team.includes(id);
 const give = (k, n) => { if (k === 'coins') S.coins += n; else S.bag[k] = (S.bag[k] || 0) + n; };
 const label = (k, n) => k === 'coins' ? n + ' coins' : k === 'charm' ? 'a Lucky Button' : (n > 1 ? n + ' ' : '') + ITEMS[k].name + (n > 1 && k !== 'kindling' && k !== 'oil' ? 's' : '');
-async function join(id, at) { S.team.push(id); S.flags[id] = 1; S.hp[id] = stat(id, 'hp'); const n = L.npcs.find(n => n.id === id); if (n) { L.group.remove(n.m); L.npcs.splice(L.npcs.indexOf(n), 1); L.solids.splice(L.solids.indexOf(n.sol), 1); } joinModels(); if (n) team3[id].position.copy(n.m.position); Snd.fx('level'); toast(HERO[id].name + ' joined the party!'); }
-async function openChest(c) { c.open = true; S.opened.push(c.id); Snd.fx('chest'); await tween(.4, p => c.m.l.rotation.x = -1.7 * p); burst(new V3(c.x, c.y + .6, c.z), '#ffe08a', 20, 3); let [k, n] = c.get; if (k === 'charm') { S.bag.button = (S.bag.button || 0) + 1; toast('Found a Lucky Button! Timing is easier now.'); } else { give(k, n); toast('Found ' + label(k, n) + '!'); } save(); }
+async function join(id, at) { S.team.push(id); S.flags[id] = 1; S.hp[id] = stat(id, 'hp'); const n = L.npcs.find(n => n.id === id); if (n) { L.group.remove(n.m); L.npcs.splice(L.npcs.indexOf(n), 1); L.solids.splice(L.solids.indexOf(n.sol), 1); } joinModels(); if (n && team3[id]) team3[id].position.copy(n.m.position); Snd.fx('level'); toast(HERO[id].name + ' joined the party!'); }
+async function openChest(c) { c.open = true; S.opened.push(c.id); Snd.fx('chest'); await tween(.4, p => c.m.l.rotation.x = -1.7 * p); burst(new V3(c.x, c.y + .6, c.z), '#ffe08a', 20, 3); let [k, n] = c.get; if (k.startsWith('charm:')) await giveCharm(k.slice(6)); else if (k === 'charm') { S.bag.button = (S.bag.button || 0) + 1; toast('Found a Lucky Button! Timing is easier now.'); } else { give(k, n); toast('Found ' + label(k, n) + '!'); } save(); }
 async function lamp(l) {
   if (!l.on) {
     if (l.id === 'm3' && !S.flags.shears) return; team3.wick.swing = 1; await wait(.3); l.on = l.flame.visible = true; S.flags['lamp_' + l.id] = 1; Snd.fx('lamp'); burst(new V3(l.x, l.y + 2, l.z), '#ffe08a', 50, 5); await tween(.8, p => l.light.intensity = 3 - p * 2.45); mood(); healAll();
     const n = ['m1', 'm2', 'm3'].filter(k => S.flags['lamp_' + k]).length; toast(l.id[0] === 'm' ? `Marsh lamp lit! ${n} of 3` : 'Lamp lit! Everyone feels toasty.');
     if (n === 1 && l.id[0] === 'm') await say('oona', 'It worked! The marsh looks better already.', 'I can see the mud in much greater detail.');
     if (n === 3 && !S.flags.gate) { await wait(.5); lookAt(43.5, 11.5); await wait(1); Snd.fx('door'); await tween(1.2, p => L.gate.position.y = 1 - 2.6 * p); L.gateOpen = true; S.flags.gate = 1; await say('tam', '(A distant voice.) THE GATE\'S OPEN! ...I can see it from here! ...I have very good eyes!'); lookAt(); }
-  } else { healAll(); Snd.fx('heal'); burst(new V3(l.x, l.y + 2, l.z), '#ffe9a0', 20, 3); toast('Rested. HP and Glow restored, game saved.'); }
+  } else { healAll(); Snd.fx('heal'); burst(new V3(l.x, l.y + 2, l.z), '#ffe9a0', 20, 3); toast('Rested. HP and Glow restored, game saved.'); await wait(.5); await campChat(); }
   S.lamp = { area: L.id, x: P.x, z: P.z, f: P.f }; save();
 }
 function healAll() { for (const id of S.team) S.hp[id] = stat(id, 'hp'); S.glow = S.maxGlow; }
@@ -149,7 +176,10 @@ async function intro() {
   await say('pim', 'Wick! WICK! The lighthouse has gone out!'); await say('wick', 'Have you tried turning it off and on again?');
   await say('pim', 'It IS off! That is the entire PROBLEM!', 'Come here so I can panic at you from a closer distance.'); lookAt(); toast('Walk with the arrow keys, WASD or the stick.');
 }
-async function talk(n) { const f = TALK[n.id]; await f(); save(); }
+async function talk(n) {
+  const m = MAIL[n.id]; if (m && S.flags.mailJob && !S.flags['mail_' + n.id]) { S.flags['mail_' + n.id] = 1; await say(n.id, ...m); toast(`Letter delivered. ${Object.keys(MAIL).filter(k => S.flags['mail_' + k]).length} of 4`); save(); return; }
+  const later = (LATER[n.id] || []).find(l => S.flags[l[0]] && !S.heard[n.id + l[0]]); if (later) { S.heard[n.id + later[0]] = 1; await say(n.id, later[1]); } else await TALK[n.id](); save();
+}
 const TALK = {
   async pim() {
     if (S.flags.won) return say('pim', 'The light is back! I have stopped panicking. I feel completely empty. What do people DO all day?');
@@ -163,12 +193,7 @@ const TALK = {
     await say('oona', 'I was not listening. But yes, I will come, and I have packed snacks.'); await say('wick', 'You are not going to keep bumping into my face, are you?'); await say('oona', 'I am a professional. It will happen twice a day at most.'); await join('oona'); S.open.push('marsh', 'isle'); await say('oona', 'The east road leads out of town. We should check the marsh. There is also a holiday island, if you feel like ignoring the emergency.');
   },
   async dot() {
-    await say('dot', pick(['Welcome to Dot\'s! Everything is fifty percent off the price I nearly charged.', 'Buy something! My rent is due and my landlord is a crab.', 'No refunds. No returns. No eye contact with the honey.'])); let at = 0;
-    for (; ;) {
-      const tier = S.wares, w = [['honey', 8], ['oil', 12], ['kindling', 25]].map(([k, c]) => ({ k, c, label: ITEMS[k].name, tip: ITEMS[k].tip + ' You have ' + (S.bag[k] || 0) + '.' }));
-      if (!(S.flags.w1 >= 2)) w.push({ k: 'w1', c: S.flags.w1 ? 130 : 60, label: S.flags.w1 ? 'Even Pointier Sticks' : 'Pointier Sticks', tip: 'Everyone gets +3 attack, permanently.' }); if (!(S.flags.w2 >= 2)) w.push({ k: 'w2', c: S.flags.w2 ? 130 : 60, label: S.flags.w2 ? 'Third Jumper' : 'Second Jumper', tip: 'Everyone gets +2 defence. Worn over the first jumper.' });
-      const i = await choose({ title: 'Dot\'s Everything', text: `You have ${S.coins} coins.`, cancel: 'Leave', at, items: w.map(x => ({ label: x.label, note: x.c + ' coins', tip: x.tip, off: x.c > S.coins && 'Not enough coins. Dot sighs loudly.' })) }); if (i < 0) break; at = i; const x = w[i]; S.coins -= x.c; Snd.fx('coin'); if (x.k === 'w1') { S.flags.w1 = (S.flags.w1 || 0) + 1; S.boost.atk += 3; } else if (x.k === 'w2') { S.flags.w2 = (S.flags.w2 || 0) + 1; S.boost.def += 2; } else give(x.k, 1); hud();
-    } await say('dot', 'Come back soon! Or do not, but leave the coins.');
+    await say('dot', pick(['Welcome to Dot\'s! Everything is fifty percent off the price I nearly charged.', 'Buy something! My rent is due and my landlord is a crab.', 'No refunds. No returns. No eye contact with the honey.'])); await shop('dot'); await say('dot', 'Come back soon! Or do not, but leave the coins.');
   },
   async tam() {
     if (S.flags.geraldDone) return say('tam', 'Gerald says hi. He says it very quietly, because he is a rock.');
@@ -176,13 +201,14 @@ const TALK = {
     await say('tam', 'Have you seen Gerald? He is my best friend. He is grey, and quiet, and a rock.', 'I left him on a little island south of the marsh so he could have some "me time".'); if (!S.flags.geraldJob) { S.flags.geraldJob = 1; toast('Side mission: Gone Geraldless'); }
   },
   async fennel() {
+    if (S.flags.pickleJob && Object.keys(S.pantry).length) { const i = await choose({ title: 'Mrs. Fennel', items: [{ label: 'Talk' }, { label: 'Cook something', tip: 'Turn what foes drop into useful dishes.' }], cancel: 'Never mind' }); if (i < 0) return; if (i === 1) return cook(); }
     if (S.flags.pickleDone) return say('fennel', 'The pickles have formed a committee. It is going well. I am the treasurer.'); const n = S.pickles.length;
     if (n >= 5) { await say('fennel', 'All five! Back in the jar, you scoundrels.', 'Here is my secret recipe. It makes your insides glow. That is legal here.'); S.flags.pickleDone = 1; S.maxGlow += 10; S.glow = S.maxGlow; Snd.fx('level'); toast('Side mission done! Max Glow +10'); return; }
     if (!S.flags.pickleJob) { S.flags.pickleJob = 1; await say('fennel', 'Oh, dear. I left the pickles in too long, and now they have legs.', 'Five of them ran off. Two are still in town, one is in the marsh, and two went on holiday to Gullsneeze Isle.', 'Just run into them. They are fast, but they are not clever. They are pickles.'); toast('Side mission: Cucumbers at Large'); } else await say('fennel', `That is ${n} of five. The ones on holiday have been sending postcards.`);
   },
   async zip() {
     if (S.flags.won || S.best || S.flags.zip) await say('zip', S.best ? `Your best is ${S.best.toFixed(1)} seconds. My gran did it in 11, but she is a snail and she cheats.` : 'Back for more running? Fantastic!'); else await say('zip', 'You there! Do you like running about for no reason?', 'I have flung twelve glims around this island. Grab them all in 25 seconds and I will pay you 80 coins!');
-    S.flags.zip = 1; const i = await choose({ title: 'Glim Dash', text: ['Collect 12 glims in 25 seconds.', 'Foes are too confused to bother you.'], cancel: 'Maybe later', items: [{ label: 'Ready, steady' }] }); if (i === 0) startRace();
+    S.flags.zip = 1; const i = await choose({ title: 'Glim Dash', text: ['Collect 12 glims in 25 seconds.', 'Foes are too confused to bother you.'], cancel: 'Maybe later', items: [{ label: 'Ready, steady' }] }); if (i === 0) startRace(25, 80);
   },
   async clam() {
     if (S.flags.gooseDone) return say('clam', 'I have my trousers back. I am a tin. I have no legs to speak of. This changes nothing, and yet.');
@@ -194,86 +220,93 @@ const TALK = {
     const r = await battle(['gloomlet', 'umbrel', 'gloomlet'], { boss: false }); if (r !== 'win') return; await say('tolliver', 'Well now. That was the most exciting thing I have seen since the gull.', 'I will come along. I hit things with an anchor. It is slow, but so is regret.'); await join('tolliver'); await say('wick', 'What happened with the gull?'); await say('tolliver', 'I don\'t like to talk about the gull.');
   }
 };
+Object.assign(TALK, TALK2);
 async function findGerald() { await say('gerald', '...'); await say('wick', S.flags.geraldJob ? 'Gerald? Tam is worried about you.' : 'This rock has eyes. And a hat. I feel I should take it to someone.'); await say('gerald', '...!'); S.flags.gerald = 1; S.flags.geraldJob = 1; S.bag.geraldTmp = 1; L.group.remove(L.gerald.m); L.gerald = null; Snd.fx('chest'); toast('You are now carrying Gerald. Take him to Tam.'); save(); }
 async function grab(k) {
   if (!S.flags.pickleJob) { P.x -= Math.sin(P.f) * .5; P.z -= Math.cos(P.f) * .5; return say('pickle', 'I am an ordinary pickle. Move along.'); }
   L.pickles.splice(L.pickles.indexOf(k), 1); L.group.remove(k.m); S.pickles.push(k.id); Snd.fx('chest'); burst(k.m.position, '#b7e07a', 24, 3); await say('pickle', ['You will never take me al... oh.', 'I had DREAMS! Small, crunchy dreams!', 'Tell my jar I love her!', 'Fine. But I want a window seat.', 'It was the dill of a lifetime.'][S.pickles.length - 1]); toast(`Pickle caught! ${S.pickles.length} of 5` + (S.pickles.length === 5 ? '. Back to Mrs. Fennel!' : '')); save();
 }
-const GLIMS = [[14.5, 18.6], [19, 19.5], [22.8, 18.5], [23.5, 13.5], [18.6, 11.4], [16.6, 8.4], [13.4, 10.5], [10, 14.6], [7.5, 16.5], [8.5, 11], [12.5, 6.6], [5, 18.6]];
-function startRace() { race = { t: 0, got: 0, g: GLIMS.map(([x, z]) => { const m = new THREE.Mesh(new Kit().add(new THREE.OctahedronGeometry(.24), '#fff1b8').bake(), glowMat); m.position.set(x, tileH(x, z) + .6, z); L.group.add(m); return { x, z, m }; }) }; toast('GO!'); Snd.fx('encounter'); }
+function startRace(limit, prize) { race = { t: 0, got: 0, limit, prize, g: L.A.glims.map(([x, z]) => { const m = new THREE.Mesh(new Kit().add(new THREE.OctahedronGeometry(.24), '#fff1b8').bake(), glowMat), y = Math.max(tileH(x, z), ...L.rafts.filter(q => Math.abs(q.p[0] - x) < 1 && Math.abs(q.p[2] - z) < 1).map(q => q.p[1])); m.position.set(x, y + .6, z); L.group.add(m); return { x, z, y, m }; }) }; toast('GO!'); Snd.fx('encounter'); }
 function raceTick(dt) {
-  race.t += dt; for (const g of race.g) if (!g.got) { g.m.rotation.y += dt * 4; g.m.position.y = tileH(g.x, g.z) + .6 + Math.sin(clock * 4 + g.x) * .12; if (Math.hypot(P.x - g.x, P.z - g.z) < .75 && Math.abs(P.y - tileH(g.x, g.z)) < 1.5) { g.got = 1; race.got++; g.m.visible = false; burst(g.m.position, '#ffe08a', 12, 3); Snd.fx('coin'); } }
-  $('goal').textContent = `Glims ${race.got}/12 · ${Math.max(0, 25 - race.t).toFixed(1)} s`; const won = race.got === 12; if (!won && race.t < 25) return;
-  const r = race; race = null; for (const g of r.g) L.group.remove(g.m); run(async () => { if (won) { const first = !S.best; S.best = S.best ? Math.min(S.best, r.t) : r.t; S.coins += first ? 80 : 20; Snd.fx('level'); await say('zip', `${r.t.toFixed(1)} seconds! ` + (first ? 'Eighty coins, as promised. I have regretted promising it.' : 'Twenty coins. I am not made of coins. I am made of tin.')); } else { Snd.fx('back'); await say('zip', `Time! You got ${r.got}. That is a number, and I respect it.`); } save(); });
+  race.t += dt; const all = race.g.length; for (const g of race.g) if (!g.got) { g.m.rotation.y += dt * 4; g.m.position.y = g.y + .6 + Math.sin(clock * 4 + g.x) * .12; if (Math.hypot(P.x - g.x, P.z - g.z) < .8 && Math.abs(P.y - g.y) < 1.7) { g.got = 1; race.got++; g.m.visible = false; burst(g.m.position, '#ffe08a', 12, 3); Snd.fx('coin'); } }
+  $('goal').textContent = `Glims ${race.got}/${all} · ${Math.max(0, race.limit - race.t).toFixed(1)} s`; const won = race.got === all; if (!won && race.t < race.limit) return;
+  const r = race, who = { isle: 'zip', quarry: 'zap', heights: 'zoom' }[L.id]; race = null; for (const g of r.g) L.group.remove(g.m);
+  run(async () => { if (won) { const old = S.bests[L.id] || (L.id === 'isle' && S.best) || 0; S.bests[L.id] = old ? Math.min(old, r.t) : r.t; if (L.id === 'isle') S.best = S.bests.isle; S.coins += old ? 20 : r.prize; Snd.fx('level'); await say(who, `${r.t.toFixed(1)} seconds! ` + (old ? 'Twenty coins. I am not made of coins. I am made of tin.' : `${r.prize} coins, as promised. I have regretted promising it.`)); } else { Snd.fx('back'); await say(who, `Time! You got ${r.got}. That is a number, and I respect it.`); } save(); });
 }
 async function bossFight(b) {
+  if (BEFORE[b.id]) await BEFORE[b.id]();
   if (b.id === 'shears') { lookAt(b.x, b.z); await wait(.6); await say('shears', 'Next! Do you have an appointment?'); await say('wick', 'We just need to light the lamp behind you.'); await say('shears', 'Everybody "just needs" something. Sit down. We will start with the moth\'s fringe.'); await say('oona', 'I will END you.'); lookAt(); }
   if (b.id === 'goose') { await say('goose', 'Honk.'); await say('oona', 'He says he is very powerful, and we should leave.'); const i = await choose({ title: 'Fight the goose?', text: ['He looks about level 6.', 'He is wearing trousers that are not his.'], items: [{ label: 'Demand the trousers' }, { label: 'Respectfully back away' }] }); if (i) { const a = Math.atan2(P.x - b.x, P.z - b.z); await shove(b, a); return; } }
   if (b.id === 'snuffer') { lookAt(b.x, b.z, 11); await wait(.7); await say('snuffer', 'Do you have ANY idea what time it is?'); await say('wick', 'No! Nobody does! You turned off the DAY!'); await say('snuffer', 'I live across the bay. That light swings through my bedroom window every eleven seconds. Every. Eleven. Seconds. For forty YEARS.'); await say('oona', 'Have you considered curtains?'); await say('snuffer', '...', 'It is far too late for curtains.'); lookAt(); }
-  const r = await battle([b.id], { boss: true, final: b.id === 'snuffer' }); if (r === 'lost') return; S.flags[b.id] = 1; L.group.remove(b.m); L.boss = null; save();
+  const r = await battle([b.id], { boss: true, final: b.id === 'snuffer' || b.id === 'yawn' }); if (r === 'lost') return; S.flags[b.id] = 1; L.group.remove(b.m); L.boss = null; save(); skipScene = false;
   if (b.id === 'shears') { await say('shears', 'Fine. FINE. The lamp is yours. That will be nine coins.'); toast('The way to the third lamp is clear.'); }
   if (b.id === 'goose') { S.flags.gooseJob = 1; await say('goose', '...honk.'); await say('tolliver', 'He says you may keep the monocle. And that he respects you. And that he hates you.'); toast('Got the Baron\'s Monocle! +4 attack. Bring the trousers to Clement.'); }
-  if (b.id === 'snuffer') await ending();
+  if (b.id === 'snuffer') await ending(); if (AFTER[b.id]) { skipScene = false; await AFTER[b.id](); save(); }
 }
 async function shove(b, a) { const x = b.x + Math.sin(a) * (b.r + .8), z = b.z + Math.cos(a) * (b.r + .8), X = P.x, Z = P.z; if (Math.abs(tileH(x, z) - P.y) < .6) await tween(.4, p => { P.x = lerp(X, x, p); P.z = lerp(Z, z, p); }); else place(12.4, 10.4, .7); }
 async function ending() {
   await say('snuffer', 'I just wanted ONE good night\'s sleep.'); await say('wick', 'What if we put a little shutter on the side facing your house?'); await say('snuffer', '...You can do that?'); await say('tolliver', 'Took us an entire siege to think of a shutter.');
-  lookAt(5, 5, 11.5); camWant = 7; await wait(1); S.flags.won = 1; Snd.fx('lamp'); L.beacon.visible = true; mood(); burst(new V3(L.A.room.x, 12.4, L.A.room.z), '#ffe08a', 90, 7); Snd.play('dawn'); await wait(2.4);
+  skipScene = false; lookAt(5, 5, 11.5); camWant = 7; await wait(1); S.flags.won = 1; Snd.fx('lamp'); L.beacon.visible = true; mood(); burst(new V3(L.A.room.x, 12.4, L.A.room.z), '#ffe08a', 90, 7); Snd.play('dawn'); await wait(2.4);
   await say('oona', 'Oh, it is beautiful. I am going to fly straight into it.'); await say('wick', 'Please don\'t.'); await say('oona', 'No promises.'); const t = S.time, a = S.stats.perfect + S.stats.good + S.stats.miss; save();
-  await choose({ title: 'The dusk is over!', text: ['The lighthouse shines again, except in one very specific direction.', `Time: ${Math.floor(t / 60)} min ${Math.floor(t % 60)} s. Level ${S.lvl}. ${S.stats.battles} battles.`, `Perfect presses: ${S.stats.perfect} of ${a}. Side missions: ${jobs().filter(j => j.done).length} of 4.`], items: [{ label: 'Keep exploring' }] }); lookAt(); camWant = 5.6; Snd.play('light'); save();
+  await choose({ title: 'The dusk is over!', text: ['The lighthouse shines again, except in one very specific direction.', `Time: ${Math.floor(t / 60)} min ${Math.floor(t % 60)} s. Level ${S.lvl}. ${S.stats.battles} battles.`, `Perfect presses: ${S.stats.perfect} of ${a}. Side missions: ${jobs().filter(j => j.done).length} of ${jobs().length}.`], items: [{ label: 'Lovely. The end?' }] }); lookAt(); camWant = zoomed(); Snd.play('light'); Snd.fx('door'); Pad.rumble(.8, 600); BVshake(); await wait(.7); await say('tolliver', 'Did anyone else feel that?'); await say('snuffer', 'Oh no. Meet me in Wickhaven. Bring slippers.'); save();
 }
 
-/* ---- quest log, pause menu and HUD ---- */
-const jobs = () => [
-  { n: 'Gone Geraldless', on: S.flags.geraldJob, done: S.flags.geraldDone, t: S.bag.geraldTmp ? 'You have Gerald! Take him to Tam in Wickhaven.' : 'Tam lost a rock on the islet south of the second marsh lamp.' },
-  { n: 'Cucumbers at Large', on: S.flags.pickleJob, done: S.flags.pickleDone, t: `Catch Mrs. Fennel's runaway pickles: ${S.pickles.length} of 5.` },
-  { n: 'Glim Dash', on: S.flags.zip, done: S.best > 0, t: 'Beat Zip\'s 25-second dash on Gullsneeze Isle.' },
-  { n: 'The Trouser Incident', on: S.flags.gooseJob, done: S.flags.gooseDone, t: S.flags.goose ? 'Return Clement\'s trousers.' : 'A goose on Gullsneeze Isle has Clement\'s trousers.' }];
-function goal() { const f = S.flags, n = ['m1', 'm2', 'm3'].filter(k => f['lamp_' + k]).length; return f.won ? 'Finish side missions, or just enjoy the light' : !f.pim ? 'Talk to Harbourmaster Pim' : !f.oona ? 'Ask Oona to come along' : !f.gate ? `Light the marsh lamps: ${n} of 3` : 'Climb the lighthouse'; }
-function hud() { if (!race) $('goal').textContent = goal(); $('coins').textContent = S.coins; const e = $('party'); e.textContent = ''; for (const id of S.team) { const d = document.createElement('div'), im = document.createElement('img'), b = document.createElement('u'), i = document.createElement('i'); im.src = faces[id]; im.alt = HERO[id].name; i.style.width = clamp(S.hp[id] / stat(id, 'hp'), 0, 1) * 100 + '%'; b.append(i); d.append(im, b); e.append(d); } }
-async function pause() {
-  lib('back', { show: true });
-  let at = 0; for (; ;) {
-    const i = await choose({ title: 'Having a sit down', at, text: `${L.A.name}. Level ${S.lvl}, ${need() - S.xp} XP to the next. Glow ${S.glow}/${S.maxGlow}.`, cancel: 'Resume', items: [{ label: 'Quest log' }, { label: 'Party' }, { label: 'Use an item' }, { label: 'Timing', note: S.opts.easy ? 'Relaxed' : 'Normal', tip: 'Relaxed makes the timed presses much more forgiving.' }, { label: 'Music', note: Snd.music ? 'On' : 'Off' }, { label: 'Sound effects', note: Snd.sfx ? 'On' : 'Off' }, { label: 'How to play' }, ...(LIB ? [{ label: 'Back to library', tip: 'Your game is saved.' }] : [])] }); if (i < 0) { lib('back', { show: false }); return; } at = i;
-    if (i === 0) await choose({ title: 'Quest log', text: ['Main mission: ' + goal() + '.', ...jobs().filter(j => j.on).map(j => (j.done ? 'Done: ' : '') + j.n + (j.done ? '' : '. ' + j.t)), ...(jobs().some(j => !j.on) ? [`${jobs().filter(j => !j.on).length} side missions still to find. Talk to everyone.`] : [])], items: [{ label: 'Right then' }] });
-    if (i === 1) await choose({ title: 'Party', text: S.team.map(id => `${HERO[id].name}: ${S.hp[id]}/${stat(id, 'hp')} HP, attack ${Math.round(stat(id, 'atk'))}, defence ${Math.round(stat(id, 'def'))}, Arts ${Math.round(stat(id, 'mag'))}`), items: [{ label: 'Lovely' }] });
-    if (i === 2) { const ks = ['honey', 'oil', 'kindling'].filter(k => S.bag[k] > 0); if (!ks.length) { toast('Nothing but lint.'); continue; } const j = await choose({ title: 'Satchel', cancel: true, items: ks.map(k => ({ label: ITEMS[k].name, note: '×' + S.bag[k], tip: ITEMS[k].tip })) }); if (j < 0) continue; const k = ks[j]; if (k === 'oil') { S.glow = Math.min(S.maxGlow, S.glow + 15); } else { const who = S.team.filter(id => k === 'honey' ? S.hp[id] > 0 : S.hp[id] <= 0); if (!who.length) { toast('Nobody needs that.'); continue; } const w = who.length === 1 ? 0 : await choose({ title: ITEMS[k].name, cancel: true, items: who.map(id => ({ label: HERO[id].name, note: S.hp[id] + '/' + stat(id, 'hp') })) }); if (w < 0) continue; const id = who[w]; S.hp[id] = Math.min(stat(id, 'hp'), Math.max(0, S.hp[id]) + (k === 'honey' ? 40 : Math.round(stat(id, 'hp') / 2))); } S.bag[k]--; Snd.fx('heal'); hud(); }
-    if (i === 3) S.opts.easy = !S.opts.easy; if (i === 4) Snd.set('music', !Snd.music); if (i === 5) Snd.set('sfx', !Snd.sfx); if (i === 6) await help(); save(); if (i === 7) lib('exit');
-  }
-}
-const help = () => choose({ title: 'How to play', text: ['Move: arrow keys, WASD or the left stick.', 'Jump: Space. Talk, open, light or bonk: Enter or E. Menu: M or Escape.', 'Bonk a foe before it reaches you to start the battle with free damage.', 'Controller: stick or d-pad to move, A to jump and confirm, X to act, B to go back, Start for the menu.', 'In battle, press Space, Enter, A or tap as the ring closes. It works for attacking and for blocking.', 'Lamps heal you and save the game.'], items: [{ label: 'Got it' }] });
+/* ---- quest log and HUD ---- */
+const jobs = () => { const f = S.flags, n = p => Object.keys(f).filter(k => k.startsWith(p)).length; return [
+  { n: 'Gone Geraldless', on: f.geraldJob, done: f.geraldDone, t: S.bag.geraldTmp ? 'You have Gerald! Take him to Tam in Wickhaven.' : 'Tam lost a rock on the islet south of the second marsh lamp.' },
+  { n: 'Cucumbers at Large', on: f.pickleJob, done: f.pickleDone, t: `Catch Mrs. Fennel's runaway pickles: ${S.pickles.length} of 5.` },
+  { n: 'Glim Dash', on: f.zip, done: S.best > 0, t: 'Beat Zip\'s 25-second dash on Gullsneeze Isle.' },
+  { n: 'The Trouser Incident', on: f.gooseJob, done: f.gooseDone, t: f.goose ? 'Return Clement\'s trousers.' : 'A goose on Gullsneeze Isle has Clement\'s trousers.' },
+  { n: 'The Odd Socks', on: f.sockJob, done: f.sockTier === 3, t: `Find Mr. Argyle's socks: ${S.socks.length} of 21, three in every place.` },
+  { n: 'Gone Fishing', on: Object.keys(S.fish).length, done: f.fishDone, t: `Catch 8 kinds of fish: ${Object.keys(S.fish).length} so far.` },
+  { n: 'Post Haste', on: f.mailJob, done: f.mailDone, t: `Deliver Penny's letters: ${n('mail_')} of 4.` },
+  { n: 'Rock Concert', on: f.rockJob, done: f.rockDone, t: `Find Foreman Grit's singing pebbles: ${n('peb')} of 3.` },
+  { n: 'Counting Sheep', on: f.sheepJob, done: f.sheepDone, t: 'Herd Nana Nod\'s five sheep into the round pen in The Big Nap.' },
+  { n: 'Rent Is Too Crab', on: f.rentJob || (f.fin && !f.landlord), done: f.landlord, t: 'Dispute the rent with Lord Pinchworth in Wickhaven.' }]; };
+function goal() { const f = S.flags, n = ['m1', 'm2', 'm3'].filter(k => f['lamp_' + k]).length; return f.fin ? 'Finish side missions, or just enjoy the quiet' : f.fork && f.nimbus ? 'Tuck in the Big Yawn' : f.mort ? 'Fetch the ' + [!f.fork && 'Good Spoon', !f.nimbus && 'Softest Pillow'].filter(Boolean).join(' and the ') : f.won ? 'Talk to Mortimer in Wickhaven' : !f.pim ? 'Talk to Harbourmaster Pim' : !f.oona ? 'Ask Oona to come along' : !f.gate ? `Light the marsh lamps: ${n} of 3` : 'Climb the lighthouse'; }
+function hud() { if (!race) $('goal').textContent = goal(); $('coins').textContent = S.coins; const e = $('party'); e.textContent = ''; for (const id of S.team.slice(0, 3)) { const d = document.createElement('div'), im = document.createElement('img'), b = document.createElement('u'), i = document.createElement('i'); im.src = faces[id]; im.alt = HERO[id].name; i.style.width = clamp(S.hp[id] / stat(id, 'hp'), 0, 1) * 100 + '%'; b.append(i); d.append(im, b); e.append(d); } }
+const help = () => choose({ title: 'How to play', text: ['Move: arrow keys, WASD or the left stick.', 'Jump: Space. Talk, open, light or bonk: Enter or E. Menu: M or Escape.', 'Bonk a foe before it reaches you to start the battle with free damage.', 'Controller: stick or d-pad to move, A to jump and confirm, X to act, B to go back, Start for the menu.', 'In battle, press Space, Enter, A or tap as the ring closes. It works for attacking and for blocking.', 'Fill the Team-Up gauge with good timing, then spend it on something ridiculous.', 'Lamps heal you and save the game. Socks belong to Mr. Argyle.', 'In a conversation, Escape or B skips the scene.'], items: [{ label: 'Got it' }] });
 
 /* ---- world map ---- */
-const NODES = { town: [205, 330, 'Home. Smells of fish and tin.'], isle: [300, 455, 'Optional. Contains a goose.'], marsh: [440, 265, 'Damp. Then more damp.'], light: [655, 140, 'Tall. Dark. Rude.'] };
+const NODES = { town: [205, 330, 'Home. Smells of fish and tin.'], isle: [300, 455, 'Optional. Contains a goose.'], marsh: [440, 265, 'Damp. Then more damp.'], light: [655, 140, 'Tall. A bit rude.'], quarry: [560, 420, 'Hard hats on. Mind the spoons.'], heights: [360, 78, 'Soft landing. Eventually.'], nap: [850, 300, 'You will need slippers.'] };
 async function leave(e) {
   if (!has('oona')) { await say('wick', S.flags.pim ? 'I should fetch Oona first. She has the snacks.' : 'I should find out why Pim is shouting.'); P.x = 27.4; P.f = -1.57; return; }
   if (e.opens && !S.open.includes(e.opens)) S.open.push(e.opens); const from = L.id; await iris(false); const box = $('map'); box.hidden = false; $('hud').hidden = true; mode = 'map'; const ids = Object.keys(NODES).filter(k => S.open.includes(k)), pawn = $('pawn');
   for (const k in NODES) $('n-' + k).setAttribute('opacity', S.open.includes(k) ? 1 : .35); let px = NODES[from][0], py = NODES[from][1], to = from; const f = dt => { px = lerp(px, NODES[to][0], Math.min(1, dt * 6)); py = lerp(py, NODES[to][1], Math.min(1, dt * 6)); pawn.setAttribute('transform', `translate(${px} ${py - 34 - Math.abs(Math.sin(clock * 5)) * 6})`); }; runs.add(f); f(0); await iris(true);
-  const best = e.opens || (from === 'town' ? 'marsh' : from), i = await choose({ place: 'atlas', title: 'Where to?', at: Math.max(0, ids.indexOf(best)), items: ids.map(k => ({ label: AREAS[k].name, tip: NODES[k][2] })), focus: n => to = ids[n] }); await wait(.45); await iris(false); runs.delete(f); box.hidden = true; $('hud').hidden = false; mode = 'field'; await enter(ids[i]);
+  const goalAt = (aimSpot() || {}).a, best = e.opens || (goalAt && goalAt !== from && ids.includes(goalAt) ? goalAt : from === 'town' ? 'marsh' : from), i = await choose({ place: 'atlas', title: 'Where to?', at: Math.max(0, ids.indexOf(best)), items: ids.map(k => ({ label: AREAS[k].name, tip: NODES[k][2] })), focus: n => to = ids[n] }); await wait(.45); await iris(false); runs.delete(f); box.hidden = true; $('hud').hidden = false; mode = 'field'; await enter(ids[i]);
 }
-async function enter(id) { load(id, ...AREAS[id].enter); Snd.play(AREAS[id].music); save(); const c = $('sign'); c.textContent = AREAS[id].name; c.hidden = false; await iris(true); wait(1.8).then(() => c.hidden = true); if (id === 'marsh' && !S.flags.inMarsh) { S.flags.inMarsh = 1; await say('oona', 'Saltreed Marsh! Three lamps, some wildlife, and a smell I would call "ambitious".', 'Give foes a bonk before they reach us. It is rude, but effective.'); } if (id === 'light' && !S.flags.inLight) { S.flags.inLight = 1; await say('tolliver' in S.hp ? 'tolliver' : 'oona', 'That is a lot of stairs.'); await say('wick', 'There are no stairs. He took the stairs.'); } }
+const FIRST = { quarry: [['mort', 'Spoonfall Quarry. Do not look up with your mouth open.'], ['oona', 'Why n... OW.'], ['mort', 'That is why.']], heights: [['tolliver', 'I am a buoy. I float. This is fine. This is FINE.'], ['oona', 'Do not look down! Look at me, I am not even using my wings!']], nap: [['wick', 'It is all pillows.'], ['mort', 'Whisper. And if a sheep asks your name, do not give it.']] };
+async function enter(id) { load(id, ...AREAS[id].enter); Snd.play(AREAS[id].music); save(); const c = $('sign'); c.textContent = AREAS[id].name; c.hidden = false; await iris(true); wait(1.8).then(() => c.hidden = true); if (id === 'marsh' && !S.flags.inMarsh) { S.flags.inMarsh = 1; await say('oona', 'Saltreed Marsh! Three lamps, some wildlife, and a smell I would call "ambitious".', 'Give foes a bonk before they reach us. It is rude, but effective.'); } const fk = 'in' + title1(id); if (FIRST[id] && !S.flags[fk]) { S.flags[fk] = 1; for (const [w, l] of FIRST[id]) if (has(w)) await say(w, l); } if (id === 'light' && !S.flags.inLight) { S.flags.inLight = 1; await say('tolliver' in S.hp ? 'tolliver' : 'oona', 'That is a lot of stairs.'); await say('wick', 'There are no stairs. He took the stairs.'); } }
 
 /* ---- start-up ---- */
+const PS = new THREE.Scene(), PC = new THREE.PerspectiveCamera(24, 1, .1, 80); { const d = new THREE.DirectionalLight('#ffe6c4', .95); d.position.set(-2, 4, 5); PS.add(d, new THREE.HemisphereLight('#d6dcff', '#8a5560', .5)); }
+function snapFace(m, y, z, bg) { m.rotation.y = -.35; m.tick(1, 0, 'idle'); PS.background = new THREE.Color(bg); PS.add(m); PC.position.set(0, y + .12, z); PC.lookAt(0, y, 0); R3.setPixelRatio(1); R3.setSize(168, 168, false); R3.render(PS, PC); const u = R3.domElement.toDataURL('image/png'); PS.remove(m); m.traverse(o => o.geometry && o.geometry.dispose()); resize(); return u; }
 function portraits() {
-  const sc = new THREE.Scene(), c = new THREE.PerspectiveCamera(24, 1, .1, 50), d = new THREE.DirectionalLight('#ffe6c4', .75); d.position.set(-2, 4, 5); sc.add(d, new THREE.HemisphereLight('#e4e2ff', '#a07088', .65)); R3.setPixelRatio(1); R3.setSize(168, 168, false);
-  const list = { wick: [MODELS.wick, .95, 2.5, '#f7c9a8'], oona: [MODELS.oona, .98, 2.5, '#d9c8f0'], tolliver: [MODELS.tolliver, .8, 3.1, '#bfe0dc'], shears: [() => MODELS.snipjaw(1), .9, 5, '#f3c9b4'], snuffer: [MODELS.snuffer, 2.1, 4, '#b9b4d8'], goose: [MODELS.goose, 2.3, 4.4, '#bfe6e2'], gerald: [MODELS.gerald, .2, 1.9, '#e6dcc4'], pickle: [MODELS.pickle, .35, 2, '#e8efc4'] };
-  for (const A of Object.values(AREAS)) for (const n of A.npcs) if (n.model) list[n.id] = [() => MODELS.tin(n.model), (n.model.h || .6) + .1, 2.6, '#fbe3b8'];
-  for (const k in list) { const [f, y, z, bg] = list[k], m = f(); m.rotation.y = -.35; m.tick(1, 0, 'idle'); sc.background = new THREE.Color(bg); sc.add(m); c.position.set(0, y + .12, z); c.lookAt(0, y, 0); R3.render(sc, c); faces[k] = R3.domElement.toDataURL('image/png'); sc.remove(m); } resize();
+  const list = { wick: [MODELS.wick, .95, 2.5, '#f7c9a8'], oona: [MODELS.oona, .98, 2.5, '#d9c8f0'], tolliver: [MODELS.tolliver, .8, 3.1, '#bfe0dc'], shears: [() => MODELS.snipjaw(1), .9, 5, '#f3c9b4'], snuffer: [MODELS.snuffer, 2.1, 4, '#b9b4d8'], goose: [MODELS.goose, 2.3, 4.4, '#bfe6e2'], gerald: [MODELS.gerald, .2, 1.9, '#e6dcc4'], pickle: [MODELS.pickle, .35, 2, '#e8efc4'], ...FACES2 };
+  for (const A of Object.values(AREAS)) for (const n of A.npcs) if (n.model) list[n.id] = [() => MODELS.tin(n.model), (n.model.h || .6) + .1, 2.6, '#fbe3b8']; for (const k in list) faces[k] = snapFace(list[k][0](), ...list[k].slice(1));
 }
+let frame = 0;
 function step(dt) {
-  clock += dt; Pad.poll(dt); if (mode === 'field') S.time += dt; for (const f of [...runs]) f(dt);
-  if (view.scene === FS) { if (mode === 'map') return; field(dt); fieldCam(dt); } else { battleCam(dt); if (B) for (const u of [...B.team, ...B.foes]) if (u.m.visible) u.m.tick(clock, dt, u.hp <= 0 ? 'down' : u.mode); }
+  Pad.poll(dt); if (freeze > 0) { freeze -= dt; if (!calm) dt *= .06; } else if (mode === 'battle' && !(H.length && H[H.length - 1].tap)) dt *= [1, 1.5, 2][S.opts.speed];
+  clock += dt; if (mode === 'field') S.time += dt; for (const f of [...runs]) f(dt);
+  if (!calm) clayBoil.value = Math.floor(clock * 5) % 4 * .011; // surface shifts five times a second
+  if (view.scene === FS) { if (mode === 'map' || mode === 'credits') return; field(dt); fieldCam(dt); tickGuide(); if ((frame = (frame + 1) % 4) === 0) drawMini(); } else { battleCam(dt); if (B) for (const u of [...B.team, ...B.foes]) if (u.m.visible) u.m.tick(clock, dt, u.hp <= 0 ? 'down' : u.mode); }
   bitsTick(dt);
 }
-function draw() { if (mode !== 'map') R3.render(view.scene, view.cam); }
+function draw() { if (mode !== 'map' && mode !== 'credits') R3.render(view.scene, view.cam); }
 let prev = 0; function loop(t) { const dt = Math.min(.05, (t - prev) / 1000 || 0); prev = t; step(dt); draw(); requestAnimationFrame(loop); }
 
 async function title(d) {
-  mode = 'title'; S = fresh(); load('town', ...S.pos); camAt.set(12.6, 2, 14.4); camSize = camWant = innerWidth < innerHeight ? 8 : 6.6; $('hud').hidden = true; const old = d && d.v === 1 ? d : readSave(); $('title').hidden = false;
+  mode = 'title'; S = fresh(); const saves = [0, 1, 2].map(readSave), hotd = d && d.v === 1 ? d : null, last = hotd || saves.filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0))[0]; if (last) { S.opts = revive(last).opts; if (last.flags.mort) S.team = ['wick', 'oona', 'mort']; else if (last.flags.oona) S.team = ['wick', 'oona', 'tolliver'].filter(k => k === 'wick' || last.flags[k]); }
+  load('town', ...S.pos); camAt.set(12.6, 2, 14.4); applyOpts(); camSize = camWant = innerWidth < innerHeight ? 8 : 6.6; $('hud').hidden = true; $('title').hidden = false; const row = s => `Level ${s.lvl}, ${AREAS[s.area].name}` + (s.ng ? ' (NG+)' : ''), slots = () => saves.map((s, n) => ({ label: 'Slot ' + (n + 1), note: s ? row(s) : 'Empty' }));
   for (; ;) {
-    const items = [...(old ? [{ label: 'Continue', note: 'Level ' + old.lvl + ', ' + AREAS[old.area].name }] : []), { label: 'New game' }, { label: 'How to play' }, ...(LIB ? [{ label: 'Back to library' }] : [])], i = await choose({ place: 'start', items }), w = items[i].label; Snd.init();
-    if (w === 'Back to library') { lib('exit'); continue; } if (w === 'How to play') { await help(); continue; } if (w === 'New game' && old && await choose({ title: 'Start over?', text: 'Your saved game will be replaced.', items: [{ label: 'Keep my save' }, { label: 'Start over' }] }) !== 1) continue;
-    lib('back', { show: false }); await iris(false); $('title').hidden = true; S = w === 'Continue' ? Object.assign(fresh(), old) : fresh(); camWant = camSize = 5.6; load(S.area, ...S.pos); mode = 'field'; $('hud').hidden = false; Snd.play(AREAS[S.area].music); hud(); await iris(true); if (w === 'New game') run(intro); return;
+    const items = [...(last ? [{ label: 'Continue', note: row(last) }] : []), ...(saves.filter(Boolean).length > 1 ? [{ label: 'Load game' }] : []), { label: 'New game' }, ...(saves.some(s => s && s.flags.fin) ? [{ label: 'New Game Plus' }] : []), { label: 'Patch 1.0 notes' }, { label: 'How to play' }, ...(LIB ? [{ label: 'Back to library' }] : [])], i = await choose({ place: 'start', items }), w = items[i].label; Snd.init(); let go = null;
+    if (w === 'Back to library') lib('exit'); if (w === 'How to play') await help(); if (w === 'Patch 1.0 notes') await patchNotes(); if (w === 'Continue') go = revive(last);
+    if (w === 'Load game') { const n = await choose({ title: 'Load game', cancel: true, items: slots().map((x, n) => ({ ...x, off: !saves[n] && 'Nothing here yet.' })) }); if (n >= 0) go = revive(saves[n]); }
+    if (w === 'New Game Plus') { const from = saves.filter(s => s && s.flags.fin), k = from.length > 1 ? await choose({ title: 'Which finished game?', cancel: true, items: from.map(s => ({ label: 'Slot ' + (s.slot + 1), note: row(s) })) }) : 0; if (k >= 0) { const o = revive(from[k]), ok = await choose({ title: 'New Game Plus', text: ['The story starts again with tougher foes and better rewards.', 'You keep your level, charms, items, coins, fish, socks and badges. This replaces slot ' + (o.slot + 1) + '.'], items: [{ label: 'Once more, with feeling' }, { label: 'Not yet' }] }); if (ok === 0) { go = fresh(); for (const f of ['lvl', 'xp', 'coins', 'maxGlow', 'boost', 'bag', 'charms', 'worn', 'pantry', 'seen', 'fish', 'badges', 'socks', 'stats', 'opts', 'time', 'slot', 'bests', 'bells', 'signs']) go[f] = o[f]; go.glow = go.maxGlow; go.ng = o.ng + 1; go.bag.geraldTmp = 0; go.bag.gerald = 0; go.flags = { taught: 1, w1: o.flags.w1, w2: o.flags.w2, sockTier: o.flags.sockTier, sockJob: o.flags.sockJob, fishDone: o.flags.fishDone }; } } }
+    if (w === 'New game') { const n = saves.some(Boolean) ? await choose({ title: 'New game: which slot?', cancel: true, items: slots() }) : 0; if (n >= 0 && (!saves[n] || await choose({ title: 'Replace slot ' + (n + 1) + '?', text: 'That saved game will be lost.', items: [{ label: 'Keep it' }, { label: 'Replace it' }] }) === 1)) { const k = await choose({ title: 'How do you like your battles?', text: 'You can change this at any time.', at: 1, items: [{ label: 'Cosy', note: 'Gentle foes, relaxed timing' }, { label: 'Classic', note: 'As intended' }, { label: 'Spicy', note: 'Tough foes, more XP' }] }); go = fresh(); go.slot = n; go.opts = { ...S.opts, diff: k, time: k ? 0 : 1 }; } }
+    if (!go) continue; const isNew = !go.time || (go.ng && !go.flags.pim);
+    lib('back', { show: false }); await iris(false); $('title').hidden = true; S = go; if (isNew) S.hp.wick = stat('wick', 'hp'); applyOpts(); camSize = camWant; load(S.area, ...S.pos); mode = 'field'; $('hud').hidden = false; Snd.play(AREAS[S.area].music); hud(); await iris(true); if (isNew) run(intro); return;
   }
 }
 /* touch controls */
