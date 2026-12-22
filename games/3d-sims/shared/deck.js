@@ -218,3 +218,22 @@ D.init = function (o) {
   let last = performance.now(); (function loop(t) { requestAnimationFrame(loop); const dt = (t - last) / 1000 || 0; last = t; measure(dt); try { poll(Math.min(dt, .05)); } catch (e) { if (!D._w) { D._w = 1; console.warn(e); } } })(last);
 };
 })(window);
+
+/* ---------- no 3D graphics ----------
+   Without WebGL these apps would sit on a loading screen, so say what is wrong and offer the way back.
+   HomeFix 3D, LabSim and Calculator Museum have their own message. */
+(function () {
+  if (/homefix3d|biosim-3d|calculator-museum/.test(location.pathname)) return;
+  let ok = false; try { const c = document.createElement('canvas'), x = c.getContext('webgl2') || c.getContext('webgl'); ok = !!x; const l = x && x.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } catch (e) {}
+  if (ok) return;
+  const show = () => {
+    const d = document.createElement('div'); d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#101418;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:8vw;font:400 18px/1.5 system-ui,sans-serif';
+    const h = document.createElement('h1'), p = document.createElement('p'), b = document.createElement('button');
+    h.textContent = '3D graphics are switched off'; h.style.cssText = 'margin:0;font:700 34px/1.15 system-ui,sans-serif;color:#fff';
+    p.textContent = 'This needs WebGL. Turn on hardware acceleration in your browser settings and reload, or open it in an up-to-date Chrome, Edge, Firefox or Safari.'; p.style.cssText = 'margin:0;max-width:34em;color:#d5dbe0';
+    b.type = 'button'; b.textContent = 'Back to the library'; b.style.cssText = 'font:600 16px/1 system-ui,sans-serif;padding:14px 18px;border:0;background:#fff;color:#101418;cursor:pointer';
+    b.onclick = () => { if (parent !== window) parent.postMessage({ type: 'library:exit' }, location.origin); else location.href = new URL('../../' + (/3d-sims/.test(location.pathname) ? '../' : ''), location.href.replace(/[^/]*([?#].*)?$/, '')).href; };
+    d.append(h, p, b); document.body.append(d); b.focus();
+  };
+  document.body ? show() : addEventListener('DOMContentLoaded', show);
+})();
