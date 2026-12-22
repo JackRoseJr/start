@@ -42,6 +42,106 @@
       "credits": "Produced by Jack Orville Rose Jr. Real roads © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js (MIT). Some vehicles by Kenney, KayKit, Quaternius, Cesium and others, listed in games/apex-rally/models/CREDITS.txt. Film looks from Lemo-Opuscar by Lemomo."
     },
     {
+      "id": "time-served",
+      "title": "Time Served",
+      "path": "games/time-served/index.html",
+      "tagline": "Life inside the US justice system, from the courtroom to release, as a prisoner or as an officer.",
+      "genres": [
+        "Simulation",
+        "Life sim"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/time-served/art/cover.jpg",
+      "hero": "games/time-served/art/hero.jpg",
+      "shots": [
+        [
+          "games/time-served/art/shot1.jpg",
+          "Your case opens in the courtroom"
+        ],
+        [
+          "games/time-served/art/shot2.jpg",
+          "The dayroom, from behind the officer station"
+        ],
+        [
+          "games/time-served/art/shot3.jpg",
+          "Your cell, with needs and the day's schedule"
+        ],
+        [
+          "games/time-served/art/shot4.jpg",
+          "Four security feeds at once"
+        ]
+      ],
+      "about": [
+        "You are arrested, charged and taken through a randomized legal process: first appearance, bail, motions, a plea offer, trial and sentencing. Then you serve the time, day by day, on a real calendar.",
+        "Inside, you keep up your health, stress, hunger and family ties. Work a job, take programs, use the commissary, phone and tablet, file appeals and go before the parole board. A thousand inmates have their own moods and routines.",
+        "Or put on the other uniform. As a correctional officer you work shifts, run counts and rounds, answer requests, handle incidents and earn promotions.",
+        "Version 2.0 adds a cinematic look with bloom and colour grading, a dressed courtroom, a new title sequence, and automatic resolution so it runs well on slower computers."
+      ],
+      "features": [
+        "Prisoner and officer modes",
+        "50 states, 293 facilities",
+        "500 charges",
+        "1,000 inmates",
+        "125 camera views",
+        "Photo mode and replays",
+        "Minigames and daily challenges"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse or arrows"
+        ],
+        [
+          "Interact",
+          "A",
+          "E"
+        ],
+        [
+          "Sprint, crouch",
+          "RT, LT",
+          "Shift, X"
+        ],
+        [
+          "Change camera",
+          "LB, RB",
+          "V, [ and ]"
+        ],
+        [
+          "Go to a place",
+          "",
+          "Y"
+        ],
+        [
+          "Pause time",
+          "",
+          "Space"
+        ],
+        [
+          "Faster, slower",
+          "D-pad",
+          "+ and -"
+        ],
+        [
+          "Emotes, photo mode",
+          "LT with a face button",
+          "F4, F8"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/time-served/vendor/. All characters are fictional adults. State rules, prices and facility details are approximations, and none of it is legal advice."
+    },
+    {
       "id": "rally",
       "title": "Rally!!",
       "path": "games/rally/index.html",
