@@ -13,6 +13,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
 | **Blackdamp** Survival in the West Virginia mountains, above a gas that rises every night | `games/blackdamp/` |
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
+| **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 
 ## Run it
 
@@ -71,5 +72,6 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
 - Blackdamp uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/blackdamp/index.html` is derived from it. Hill heights are estimates.
-- 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; Blackdamp needs an internet connection the first time.
+- 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; FreePlay runs entirely from the copy in its own; Blackdamp needs an internet connection the first time.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
+- FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.

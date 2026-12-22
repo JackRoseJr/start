@@ -276,6 +276,43 @@
         ["Pause", "Start", "P"]
       ],
       "credits": "3D graphics by three.js. Fonts from Google Fonts."
+    },
+    {
+      "id": "freeplay",
+      "title": "FreePlay",
+      "path": "games/freeplay/index.html",
+      "claude": "https://claude.ai/artifact/PfX9oq1Ux6PDYjW4p7e1yi",
+      "tagline": "A 28-floor arcade tower with a different game on every floor, and a kart track out front.",
+      "genres": ["Arcade", "Exploration"],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": ["Controller", "Keyboard", "Mouse", "Touch"],
+      "cover": "games/freeplay/art/cover.jpg",
+      "hero": "games/freeplay/art/hero.jpg",
+      "shots": [
+        ["games/freeplay/art/shot1.jpg", "The Grand Lobby and its television tower"],
+        ["games/freeplay/art/shot2.jpg", "Cabinets, pinball and the claw machine in the Neon Arcade"],
+        ["games/freeplay/art/shot3.jpg", "Glacier Run, the bobsled track on floor 23"],
+        ["games/freeplay/art/shot4.jpg", "Outrunning a T. rex in the Lost Valley"],
+        ["games/freeplay/art/shot5.jpg", "The Great Tree, with a train around it"]
+      ],
+      "about": [
+        "Walk in through the lobby, take the elevator and see what is behind the doors. There is a haunted cart ride, a laser tag vault, a bowling alley, a planetarium, a reef, a glacier and a garden above the clouds.",
+        "Every game pays tickets. Spend them at the prize counter on things like quick shoes, a golden kart or a robot puppy that follows you around.",
+        "Each floor has a medal to win, from bronze to gold. Fill the passport to finish the tower."
+      ],
+      "features": ["28 floors and a kart track", "Medals on every floor", "Tickets and a prize counter", "Two pinball tables", "Make your own platform game", "Show your own films in the cinema"],
+      "controls": [
+        ["Walk, steer", "Left stick", "W A S D"],
+        ["Look", "Right stick", "Mouse"],
+        ["Jump, main action", "A", "Space"],
+        ["Use, play", "X", "E"],
+        ["Tower map", "Y", "M"],
+        ["Leave a game", "B", "Esc"],
+        ["Run", "Left stick click", "Shift"],
+        ["Menu", "Start", "Menu button"]
+      ],
+      "credits": "3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
     }
   ]
 }
