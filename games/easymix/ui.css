@@ -248,6 +248,19 @@ button.qw[data-on="fx"], button.qw[data-on="magic"] { justify-content: flex-star
 [data-on="keys"] button + button { margin-left: -1px; }
 .L.Lflow > .qw[data-p-seg] + .qw[data-p-seg] { margin-left: 0; }
 .qw.QTabWidget > .tabbar > .tab[role="tab"] { border: 0; }
+/* a narrow window: the rooms go onto a line of their own under the song buttons */
+@media (min-width: 761px) and (max-width: 1400px) {
+  [data-on="topbar"] > .L { flex-wrap: wrap; row-gap: 4px; }
+  [data-on="topbar"] > .L > .qw { flex: 1 1 auto !important; min-width: 0 !important; max-width: 100%; }
+  [data-on="topbar"] > .L > [data-on="rooms"] { flex: 0 1 auto !important; margin-left: auto; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  [data-on="machine"] > .L { flex-wrap: wrap; column-gap: 12px !important; row-gap: 6px; }
+  [data-on="machine"] > .L > .qw { flex-shrink: 0 !important; }
+  [data-on="machine"] [data-on="keys"] > .L, [data-on="clock"] > .L, [data-on="volume"] > .L { flex-wrap: nowrap !important; }
+  [data-on="machine"] [data-on="keys"] button { flex-shrink: 0 !important; }
+  [data-on="volume"] .QSlider { width: 84px !important; min-width: 84px !important; }
+}
 /* the mixer: a control strip and its piece of tape */
 [data-on="trackName"] { font-weight: 700; font-size: 1.15em; }
 [data-on="trackName"] > .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
