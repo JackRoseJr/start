@@ -242,6 +242,41 @@
       "credits": "Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
     },
     {
+      "id": "fretlab",
+      "title": "ManicRulesGuitar",
+      "path": "games/fretlab/live/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "Play along with a band and see which notes to land on.",
+      "genres": ["Music", "Guitar"],
+      "version": "4.0",
+      "added": "2026-12-21",
+      "input": ["Touch", "Mouse", "Keyboard", "Microphone"],
+      "cover": "games/fretlab/art/cover.jpg",
+      "hero": "games/fretlab/art/hero.jpg",
+      "shots": [
+        ["games/fretlab/art/shot1.jpg", "Rings close on the next chord's notes before it arrives"],
+        ["games/fretlab/art/shot2.jpg", "A blues from the song library, with the chord shape strummed"],
+        ["games/fretlab/art/shot3.jpg", "Note Hunt shows which notes you know"],
+        ["games/fretlab/art/shot4.jpg", "The workshop, sorted into rooms"],
+        ["games/fretlab/art/shot5.jpg", "Choose from 9,720 songs"]
+      ],
+      "about": [
+        "The neck lights up with the notes that fit each chord. Just before the chord changes, rings close on the notes that are about to belong. Play one as the chord arrives and your solo follows the song.",
+        "Play it on the screen, or turn on Listen and play your own guitar. Whatever you play is written down as tab, ready to copy or save as MIDI.",
+        "Note Hunt teaches you where every note is, one minute at a time. The workshop behind it has scales, chords, lessons, a jam studio, tab, notation and books to print."
+      ],
+      "features": ["Band with 13 feels", "18 progressions", "9,720 songs", "Listens to your guitar", "Writes tab as you play", "Note Hunt", "11 instruments and tunings", "Left-handed necks", "Works offline after the first visit"],
+      "controls": [
+        ["Start or stop the band", "", "Space"],
+        ["Play the four highest strings", "", "1 to 0, Q to P, A to ;, Z to /"],
+        ["Strum the chord", "", "="],
+        ["Move down or up the neck", "", "[ and ]"],
+        ["Pick a fret and play it", "", "Arrows, Enter"]
+      ],
+      "credits": "By Jack Orville Rose Jr. GPL-3.0-or-later, except the 3D fretboard. DM Sans and Roboto fonts, SIL Open Font License. Other notices are in games/fretlab/THIRD-PARTY-NOTICES.txt."
+    },
+    {
       "id": "tabforge",
       "title": "TabForge X",
       "path": "games/tabforge/index.html",

@@ -9,6 +9,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
 | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
 | **Time Served** Life inside the US justice system, as a prisoner or as an officer | `games/time-served/` |
+| **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | `games/fretlab/` |
 | **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
 | **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | `games/hollow-woods/` |
 | **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
@@ -79,6 +80,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Pocket Ref is produced by Jack Orville Rose Jr. Its source is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/pocket-ref). It uses the Overpass typeface (SIL Open Font License 1.1).
 - Hollow Woods is produced by Jack Orville Rose Jr. Its lettering is IM Fell English, under the SIL Open Font License, in `games/hollow-woods/fonts/`.
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
+- ManicRulesGuitar by Jack Orville Rose Jr. Third-party notices are in `games/fretlab/THIRD-PARTY-NOTICES.txt`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
