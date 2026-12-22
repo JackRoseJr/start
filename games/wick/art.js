@@ -3,28 +3,62 @@ const V3 = THREE.Vector3;
 const INK = '#2b1b3d';
 const TAU = Math.PI * 2;
 
-const rampTex = (() => {
-  const t = new THREE.DataTexture(new Uint8Array([96, 150, 215, 255]), 4, 1, THREE.LuminanceFormat);
-  t.minFilter = t.magFilter = THREE.NearestFilter;
-  t.needsUpdate = true;
-  return t;
+/* The clay surface: a tiling relief map of thumb dents, fingerprints and tool marks,
+   turned into a normal map and wrapped round everything from three sides. */
+const clayTex = (() => {
+  const N = 512, h = new Float32Array(N * N), at = (x, y) => ((y + N) % N) * N + (x + N) % N; let seed = 7; const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let k = 0; k < 90; k++) { const cx = R() * N, cy = R() * N, r = 24 + R() * 60, a = (R() - .5) * 1.5; for (let y = -r | 0; y <= r; y++) for (let x = -r | 0; x <= r; x++) { const d = (x * x + y * y) / (r * r); if (d < 1) h[at(cx + x | 0, cy + y | 0)] += a * (1 - d) * (1 - d); } } // soft dents
+  for (let k = 0; k < 8; k++) { const cx = R() * N, cy = R() * N, r = 26 + R() * 14, t = R() * 6.3, c = Math.cos(t), s = Math.sin(t); for (let y = -r * 1.4 | 0; y <= r * 1.4; y++) for (let x = -r * 1.4 | 0; x <= r * 1.4; x++) { const u = (x * c + y * s) / r, v = (y * c - x * s) / (r * 1.35), d = u * u + v * v; if (d < 1) h[at(cx + x | 0, cy + y | 0)] += Math.sin(Math.sqrt(u * u + (v + .2) * (v + .2) * .7) * 40 + Math.sin(v * 5) * .8) * .1 * (1 - d); } } // fingerprints
+  for (let k = 0; k < 26; k++) { let x = R() * N, y = R() * N, a = R() * 6.3; for (let n = 0; n < 30 + R() * 60; n++) { x += Math.cos(a); y += Math.sin(a); a += (R() - .5) * .12; h[at(x | 0, y | 0)] -= .1; h[at((x | 0) + 1, y | 0)] -= .06; } } // tool scratches
+  const px = new Uint8Array(N * N * 3); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = at(x, y) * 3; px[i] = clampB(128 + (h[at(x - 1, y)] - h[at(x + 1, y)]) * 420); px[i + 1] = clampB(128 + (h[at(x, y - 1)] - h[at(x, y + 1)]) * 420); px[i + 2] = clampB(128 + h[at(x, y)] * 55); }
+  function clampB(v) { return Math.max(0, Math.min(255, v)); }
+  const t = new THREE.DataTexture(px, N, N, THREE.RGBFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 })();
-const toon = () => new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: rampTex });
+const clayBoil = { value: 0 }; // nudged a few times a second, like clay re-posed between frames
+/* scale: how large the marks are; bump: how deep; boil: whether the surface shifts */
+function clay(o = {}) {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: !o.tiles, roughness: o.rough || .5, metalness: 0 });
+  m.onBeforeCompile = s => {
+    s.uniforms.clayMap = { value: clayTex }; s.uniforms.boil = o.boil ? clayBoil : { value: 0 };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCP,vCN;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vCP=(instanceMatrix*vec4(position,1.)).xyz;
+      #else
+        vCP=position;
+      #endif
+      vCN=normal; transformed+=normal*(sin(vCP.x*7.+vCP.z*5.)*sin(vCP.y*8.+vCP.x*3.))*${(o.lump === undefined ? .009 : o.lump).toFixed(4)};`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCP,vCN; uniform sampler2D clayMap; uniform float boil; uniform mat3 normalMatrix; float clayH;')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb*=pow(vColor,vec3(2.2));')
+      .replace('#include <normal_fragment_maps>', `vec3 cw=pow(abs(normalize(vCN)),vec3(4.)); cw/=cw.x+cw.y+cw.z; vec3 cq=vCP*${(o.scale || .55).toFixed(3)}+boil;
+        vec3 cx=texture2D(clayMap,cq.zy).rgb-.5, cy=texture2D(clayMap,cq.xz).rgb-.5, cz=texture2D(clayMap,cq.xy).rgb-.5;
+        clayH=cx.z*cw.x+cy.z*cw.y+cz.z*cw.z; normal=normalize(normal+normalMatrix*(vec3(0.,cx.y,cx.x)*cw.x+vec3(cy.x,0.,cy.y)*cw.y+vec3(cz.x,cz.y,0.)*cw.z)*${(o.bump || 1).toFixed(2)});`)
+      .replace('#include <emissivemap_fragment>', `diffuseColor.rgb*=1.+clayH*.35; vec3 cv=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition); float cr=1.-saturate(dot(normal,cv));
+        totalEmissiveRadiance+=diffuseColor.rgb*pow(cr,2.5)*.32;`)
+      .replace('#include <encodings_fragment>', 'vec3 cc=gl_FragColor.rgb; cc=cc/(1.+max(cc-.62,vec3(0.))*.75); gl_FragColor.rgb=pow(max(cc,vec3(0.)),vec3(1./2.2));');
+  };
+  m.customProgramCacheKey = () => 'clay' + JSON.stringify(o); return m;
+}
+const toon = () => clay({ boil: 1, scale: .62, bump: .95 });
 const glowMat = new THREE.MeshBasicMaterial({ vertexColors: true });
-const worldMat = toon();
-const outlineMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
-outlineMat.onBeforeCompile = s => {
-  s.vertexShader = s.vertexShader.replace('#include <begin_vertex>',
-    'vec3 transformed = position + normalize(normal) * 0.022;');
-};
-
+const worldMat = clay({ scale: .4, bump: 1.05, rough: .58 });
 /* Geometry helpers. Unit shapes are shared and scaled per use. */
 const G = {
-  ball: new THREE.SphereGeometry(1, 16, 12),
-  lowball: new THREE.SphereGeometry(1, 9, 7),
+  ball: new THREE.SphereGeometry(1, 22, 16),
+  lowball: new THREE.SphereGeometry(1, 14, 10),
   box: new THREE.BoxGeometry(1, 1, 1),
-  cyl: (a, b, h, n = 14) => new THREE.CylinderGeometry(a, b, h, n),
-  ring: (r, t, arc = TAU) => new THREE.TorusGeometry(r, t, 7, 20, arc),
+  /* Rolled clay: a cylinder or cone with thumbed-over edges. Four sides or fewer stay crisp, for roofs. */
+  cyl: (a, b, h, n = 18) => {
+    if (n < 5) return new THREE.CylinderGeometry(a, b, h, n, 6);
+    const e = Math.min(h * .32, Math.max(a, b) * .38, .07), p = [], arc = (r, y, up) => { const c = Math.min(e, r * .8); if (r < .004) { p.push(new THREE.Vector2(0, y)); return; } for (let i = 0; i <= 3; i++) { const t = (up ? i : 3 - i) / 3 * Math.PI / 2; p.push(new THREE.Vector2(r - c + Math.cos(t) * c, y + (up ? Math.sin(t) * c - c : c - Math.sin(t) * c))); } };
+    if (b >= .004) p.push(new THREE.Vector2(0, -h / 2)); arc(b, -h / 2, false); arc(a, h / 2, true); if (a >= .004) p.push(new THREE.Vector2(0, h / 2)); return new THREE.LatheGeometry(p, Math.max(n, 9));
+  },
+  /* A brick of clay with soft corners, built at its true size so the corners stay round. */
+  brick: (w, h, d, r = Math.min(.07, Math.min(w, h, d) * .34), n = 4) => {
+    const k = [w, h, d, r].map(v => v.toFixed(3)).join(); if (G.cache[k]) return G.cache[k]; const g = new THREE.BoxGeometry(w, h, d, n, n, n), p = g.attributes.position, q = g.attributes.normal, v = new V3(), c = new V3(), lim = [w / 2 - r, h / 2 - r, d / 2 - r];
+    for (let i = 0; i < p.count; i++) { const o = [p.getX(i), p.getY(i), p.getZ(i)].map((x, a) => { const half = lim[a] + r, t = x / half; return Math.abs(t) > .99 ? Math.sign(t) * half : Math.abs(t) > .01 ? Math.sign(t) * (lim[a] + r * .35) : 0; }); c.set(...o.map((x, a) => Math.max(-lim[a], Math.min(lim[a], x)))); v.set(...o).sub(c).normalize(); p.setXYZ(i, c.x + v.x * r, c.y + v.y * r, c.z + v.z * r); q.setXYZ(i, v.x, v.y, v.z); }
+    return G.cache[k] = g;
+  }, cache: {},
+  ring: (r, t, arc = TAU) => new THREE.TorusGeometry(r, t, 10, 26, arc),
   slab: (pts, d) => {
     const s = new THREE.Shape();
     s.moveTo(pts[0][0], pts[0][1]);
@@ -50,7 +84,7 @@ class Kit {
     const s = o.s || [1, 1, 1];
     return this.add(o.low ? G.lowball : G.ball, c, x, y, z, { r: o.r, s: [s[0] * r, s[1] * r, s[2] * r] });
   }
-  box(w, h, d, c, x, y, z, o = {}) { return this.add(G.box, c, x, y, z, { r: o.r, s: [w, h, d] }); }
+  box(w, h, d, c, x, y, z, o = {}) { return this.add(Math.min(w, h, d) < .03 ? G.box : G.brick(w, h, d), c, x, y, z, { r: o.r, s: Math.min(w, h, d) < .03 ? [w, h, d] : 0 }); }
   bake() {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     const parts = this.list.map(([g, c, x, y, z, o]) => {
@@ -85,7 +119,6 @@ class Model extends THREE.Group {
     const g = new THREE.Group(); g.position.set(x, y, z); g.home = g.position.clone();
     const geo = kit.bake();
     const m = new THREE.Mesh(geo, this.mat); m.castShadow = true; g.add(m);
-    g.add(new THREE.Mesh(geo, outlineMat));
     if (glow) g.add(new THREE.Mesh(glow.bake(), glowMat));
     this.p[name] = g; this.add(g); return g;
   }
@@ -173,7 +206,7 @@ const MODELS = {
         .add(G.cyl(.065, .065, .07), '#ef6a5b', .47, .33, .015, { r: [Math.PI / 2, 0, 0] })
         .add(G.cyl(.06, .06, .05), '#5aa9a0', .29, -.27, .015, { r: [Math.PI / 2, 0, 0] });
       const g = m.part(s < 0 ? 'wingL' : 'wingR', s * .1, .66, -.16, k);
-      g.scale.x = s; if (s < 0) g.children[1].visible = false;
+      g.scale.x = s; 
     }
     m.part('handL', -.22, .5, .16, new Kit().ball(.06, '#8d6cc4', 0, 0, 0));
     m.part('handR', .22, .5, .16, new Kit().ball(.06, '#8d6cc4', 0, 0, 0));
