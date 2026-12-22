@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyMix Studio</title>
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c9ccc5">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui.css?v=213">
+<style>.libback { margin-left: auto; padding: 6px 16px; color: inherit; text-decoration: none; white-space: nowrap; display: flex; align-items: center; } .libback:hover { background: var(--text); color: var(--bg1); }</style>
+<script>
+// the colours of the theme you use, so the loading screen already has them
+try { for (const d of (localStorage.getItem("easymix-colours") || "").split(";")) { const i = d.indexOf(":"); if (i > 0) document.documentElement.style.setProperty(d.slice(0, i), d.slice(i + 1)); } } catch (_) { }
+</script>
+</head>
+<body>
+<div id="qtroot"></div>
+<div id="boot">
+  <h1>EasyMix Studio</h1>
+  <div class="bar"><i></i></div>
+  <div class="msg" role="status">Loading…</div>
+  <div class="help"></div>
+  <pre class="err"></pre>
+  <div class="credit">Produced by Jack Orville Rose Jr</div>
+</div>
+<script>
+(function () {
+  // shared memory needs two headers; a tiny service worker adds them (works on GitHub Pages and from a local server)
+  if (!self.crossOriginIsolated && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      const go = () => { if (!sessionStorage.getItem("coi-reloaded")) { sessionStorage.setItem("coi-reloaded", "1"); location.reload(); } };
+      if (navigator.serviceWorker.controller) go();
+      else navigator.serviceWorker.addEventListener("controllerchange", go);
+      setTimeout(() => {
+        if (!self.crossOriginIsolated) {
+          const m = document.querySelector("#boot .msg");
+          if (m && sessionStorage.getItem("coi-reloaded")) m.textContent = "This browser cannot run EasyMix Studio. Open this page in an up-to-date Chrome, Edge or Firefox.";
+        }
+      }, 6000);
+    }).catch(() => { });
+  } else if (self.crossOriginIsolated) sessionStorage.removeItem("coi-reloaded");
+})();
+</script>
+<script src="vendor/mp4-muxer.js"></script>
+<script src="vendor/webm-muxer.js"></script>
+<script src="venc.js"></script>
+<script src="ui.js?v=213"></script>
+<script src="library.js"></script>
+</body>
+</html>

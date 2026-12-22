@@ -1,0 +1,348 @@
+/* EasyMix Studio for the browser - base look of the Qt stand-in.  Produced by Jack Orville Rose Jr.
+   The program's own theme (its Qt style sheet) is turned into CSS and added after this file.  The colours below are the
+   "Editing desk" palette from easymix/theme.py; ui.js replaces them when another theme is picked, so everything drawn by the page
+   itself (window frames, menus, file boxes, the loading screen) always matches the program. */
+:root {
+  --bg0: #c9ccc5; --bg1: #d9dbd4; --bg2: #f3f1e8; --bg3: #e4e5de; --border: #989c94; --text: #1f211e; --muted: #4d524b;
+  --danger: #b3261e; --hover: #f3f1e8; --dis-txt: #7b8078; --check: #5a5e57; --handle: #8d9189;
+  --wax: #f5c400; --on-wax: #1f211e; --tape: #3e261b; --splice: #f3f1e8; --leader: #ff5a45;
+  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --touch: 44px;
+}
+/* The program and everything it paints ask for "Segoe UI".  This answers with Archivo, cut slightly narrow so long button names
+   fit, with figures of equal width so times and levels do not jump about.  (SIL Open Font License, see fonts/Archivo-OFL.txt) */
+@font-face { font-family: "Segoe UI"; src: url(fonts/archivo-latin.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Segoe UI"; src: url(fonts/archivo-latin-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg0); color: var(--text); font-family: var(--font); font-size: 10pt; }
+#qtroot { position: fixed; inset: 0; overflow: hidden; }
+.qw { box-sizing: border-box; position: relative; color: inherit; font: inherit; min-width: 0; }
+.qw.QAbstractScrollArea, .qw.QScrollArea, .qw.QListWidget, .qw.QTreeWidget, .qw.QTextEdit, .qw.canvas, .qw.QStackedWidget, .qw.QTabWidget,
+.qw.QSplitter, .qw.QSplitter > .qw, .qw.QTabWidget > .tabpages > .qw, .qw.QStackedWidget > .qw, .qw.QLabel.wrap, .qw.QLabel.rich { min-width: 0; min-height: 0; }
+/* like Qt: scroll areas, lists, text views and painted widgets ask for a modest size and never stretch to their contents */
+.qw.QScrollArea, .qw.QListWidget, .qw.QTreeWidget, .qw.QTextEdit { contain: size; contain-intrinsic-size: 256px 192px; }
+.qw.canvas:not(.haslay) { contain: size; contain-intrinsic-size: var(--hintw, 0px) var(--hinth, 0px); }
+.qw[data-font] { font: var(--wfont); }
+.qw.hidden { display: none !important; }
+.qw.nomouse { pointer-events: none; }
+.qw.disabled, .qw.disabled * { cursor: default; }
+.qw.disabled > *, .qw.disabled { pointer-events: none; }
+.L { box-sizing: border-box; display: flex; gap: 6px; flex: 1 1 auto; }
+.L.Lh { flex-direction: row; }
+.L.Lv { flex-direction: column; }
+.L.Lg { display: grid; align-items: stretch; }
+.L.Lf { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+.L.Lflow { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.L.Lstack > * { display: none; }
+.L.Lstack > .cur { display: flex; }
+.qw.haslay { display: flex; flex-direction: column; }
+.qw.haslay > .L { flex: 1 1 auto; }
+.spacer { flex: 0 0 auto; }
+.qw > canvas.paint { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.qw.canvas { overflow: hidden; }
+.qw.canvas > .L { position: relative; z-index: 1; }
+/* labels */
+.qw.QLabel { display: flex; align-items: center; justify-content: flex-start; white-space: pre; overflow: hidden; line-height: 1.25; }
+.qw.QLabel.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.qw.QLabel.rich { white-space: normal; display: block; }
+.qw.QLabel.rich.vc { display: flex; flex-direction: column; justify-content: center; }
+.qw.QLabel > .lt { min-width: 0; }
+.qw.QLabel img, .qw.QLabel canvas.pix { display: block; }
+.qw.QLabel a { color: inherit; text-decoration: underline; }
+/* buttons */
+button.qw { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: pre;
+  font: inherit; color: inherit; background: var(--bg3); border: 1px solid var(--border); padding: 5px 10px; user-select: none; }
+button.qw.ta-left { justify-content: flex-start; }
+button.qw { overflow: hidden; }
+button.qw > .bt { overflow: hidden; min-width: 0; }
+button.qw .mi { margin-left: auto; padding-left: 6px; opacity: .7; font-size: .8em; }
+button.qw canvas.ic { flex: 0 0 auto; }
+label.qw.QCheckBox, label.qw.QRadioButton { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; white-space: pre; }
+label.qw :where(.indicator) { flex: 0 0 auto; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid var(--check); background: var(--bg2); display: inline-block; position: relative; }
+label.qw.checked :where(.indicator)::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid var(--text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+label.qw.QRadioButton.checked .indicator::after { display: none; }
+/* inputs */
+input.qw, textarea.qw, select.qw, .qw.spin > input { font: inherit; color: inherit; outline: none; }
+input.qw { background: var(--bg2); border: 1px solid var(--border); padding: 4px 6px; min-width: 40px; }
+.qw.spin { display: inline-flex; align-items: stretch; padding: 0 !important; }
+.qw.spin > input { flex: 1 1 auto; min-width: 0; width: 100%; background: transparent; border: 0; padding: 6px 9px; box-sizing: border-box; }
+.qw.spin > .sb { display: flex; flex-direction: column; flex: 0 0 16px; border-left: 1px solid rgba(128,128,128,.25); }
+.qw.spin > .sb > div { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 8px; cursor: pointer; opacity: .7; user-select: none; }
+.qw.spin > .sb > div:hover { opacity: 1; background: rgba(128,128,128,.2); }
+.qw.spin.nobtn > .sb { display: none; }
+.qw.spin { --pad: 4px 6px; }
+select.qw { background: var(--bg3); border: 1px solid var(--border); padding: 4px 6px; cursor: pointer; min-width: 40px; }
+select.qw option { background: var(--bg2); color: var(--text); }
+.qw.combo-edit { display: inline-flex; padding: 0 !important; }
+.qw.combo-edit > input { flex: 1; border: 0; background: transparent; padding: inherit; min-width: 0; }
+/* sliders & scroll bars */
+.qw.QSlider, .qw.QScrollBar, .qw.QDial { touch-action: none; user-select: none; cursor: pointer; }
+.qw.QSlider[data-or="1"] { min-height: 24px; margin: 0 7px; }
+.qw.QSlider[data-or="2"] { min-width: 22px; }
+.qw :where(.groove) { position: absolute; box-sizing: border-box; background: var(--text); }
+.qw[data-or="1"] > .groove { left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%); }
+.qw[data-or="2"] > .groove { top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); }
+.qw :where(.subpage) { position: absolute; left: 0; top: 0; bottom: 0; }
+.qw[data-or="2"] > .groove > .subpage { top: auto; bottom: 0; left: 0; right: 0; }
+.qw :where(.handle) { position: absolute; box-sizing: border-box; width: 14px; height: 14px; background: var(--bg2); border: 1px solid var(--text); margin: 0 !important; }
+.qw.QSlider[data-or="1"] > .handle { top: 50%; transform: translate(-50%, -50%); }
+.qw.QSlider[data-or="2"] > .handle { left: 50%; transform: translate(-50%, 50%); }
+.qw.QScrollBar[data-or="1"] { min-height: 12px; }
+.qw.QScrollBar[data-or="2"] { min-width: 12px; }
+.qw.QScrollBar > .handle { position: absolute; width: auto; height: auto; }
+:where(.qw.QScrollBar) > .handle { border: 0; background: var(--handle); }
+.qw.QScrollBar[data-or="1"] > .handle { top: 2px; bottom: 2px; }
+.qw.QScrollBar[data-or="2"] > .handle { left: 2px; right: 2px; }
+/* progress */
+.qw.QProgressBar { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 16px; background: var(--bg2); border: 1px solid var(--border); }
+:where(.qw.QProgressBar) > .chunk { position: absolute; left: 0; top: 0; bottom: 0; background: var(--wax); }
+.qw.QProgressBar > .ptext { position: relative; z-index: 1; font-size: .9em; }
+.qw.QProgressBar.busy > .chunk { width: 30% !important; animation: qbusy 1.2s linear infinite; }
+@keyframes qbusy { from { left: -30%; } to { left: 100%; } }
+/* group box */
+.qw.QGroupBox { display: flex; flex-direction: column; }
+.qw.QGroupBox > .gtitle { padding: 0 8px 2px; font-weight: 700; display: flex; gap: 6px; align-items: center; }
+/* scroll areas & views */
+.qw.QScrollArea { overflow: auto; display: flex; flex-direction: column; }
+.qw.QScrollArea > .sacontent { flex: 0 0 auto; }
+.qw.QScrollArea.resizable > .sacontent { flex: 1 0 auto; min-height: 100%; width: 100%; box-sizing: border-box; }
+.qw.QScrollArea.nohs { overflow-x: hidden; }
+.qw.QScrollArea.novs { overflow-y: hidden; }
+.qw.QTextEdit { overflow: auto; display: block; background: var(--bg2); border: 1px solid var(--border); }
+.qw.QTextEdit > .tview { padding: 4px; white-space: normal; user-select: text; }
+.qw.QTextEdit.plainv > .tview { white-space: pre-wrap; font-family: inherit; }
+.qw.QTextEdit > textarea { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; resize: none; border: 0; background: transparent; color: inherit; font: inherit; padding: 4px; outline: none; }
+.qw.QTextEdit.nowrap > textarea, .qw.QTextEdit.nowrap > .tview { white-space: pre; }
+.qw.QTextEdit a { color: inherit; text-decoration: underline; }
+.qw.QListWidget, .qw.QTreeWidget { overflow: auto; display: block; outline: none; user-select: none; background: var(--bg2); border: 1px solid var(--border); }
+.qw.QListWidget .item { display: flex; align-items: center; gap: 6px; padding: 3px 6px; cursor: default; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.qw.QListWidget.wrap .item { white-space: pre-wrap; }
+.qw.QListWidget .item > .it { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.qw.QListWidget.iconmode { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; padding: 4px; }
+.qw.QListWidget.iconmode .item { flex-direction: column; justify-content: flex-start; text-align: center; white-space: normal; padding: 4px; box-sizing: border-box; }
+.qw.QListWidget.iconmode .item { content-visibility: auto; contain-intrinsic-size: auto 180px; }
+.qw.QListWidget.iconmode .item > .it { white-space: normal; font-size: .92em; }
+.qw.QListWidget.lr:not(.iconmode) { display: flex; flex-direction: row; flex-wrap: nowrap; }
+.qw.QListWidget .item.dis, .qw.QTreeWidget .row.dis { opacity: .45; }
+.qw.QListWidget.alt .item:nth-child(even) { background: var(--bg3); }
+.qw .ck { flex: 0 0 auto; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid var(--check); background: var(--bg2); position: relative; cursor: pointer; }
+.qw .ck.on::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid var(--text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.qw.QTreeWidget .hdr { position: sticky; top: 0; z-index: 2; display: grid; background: var(--bg2); border-bottom: 1px solid var(--border); }
+.qw.QTreeWidget .hdr > div { padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--border); cursor: default; font-weight: 600; }
+.qw.QTreeWidget .row { display: grid; align-items: center; cursor: default; }
+.qw.QTreeWidget .row > div { padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; min-width: 0; }
+.qw.QTreeWidget .tw { display: inline-block; width: 14px; flex: 0 0 14px; text-align: center; opacity: .75; cursor: pointer; font-size: 9px; }
+.qw.QTreeWidget .row.selected, .qw.QListWidget .item.selected { background: var(--text); color: var(--bg2); }
+.qw.QTreeWidget .row:hover:not(.selected) { background: var(--bg3); }
+/* tabs, stacks, splitters */
+.qw.QTabWidget { display: flex; flex-direction: column; }
+.qw.QTabWidget > .tabbar { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 0; }
+.qw.QTabWidget.barhidden > .tabbar { display: none; }
+.qw.QTabWidget > .tabbar > .tab { padding: 6px 12px; cursor: pointer; user-select: none; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.qw.QTabWidget > .tabbar > .tab.dis { opacity: .4; pointer-events: none; }
+.qw.QTabWidget > .tabpages { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; position: relative; }
+.qw.QTabWidget > .tabpages > .qw, .qw.QStackedWidget > .qw { flex: 1 1 auto; }
+.qw.QTabWidget > .tabpages > .qw:not(.cur), .qw.QStackedWidget > .qw:not(.cur) { display: none !important; }
+.qw.QStackedWidget { display: flex; flex-direction: column; }
+.qw.QSplitter { display: flex; }
+.qw.QSplitter[data-or="1"] { flex-direction: row; }
+.qw.QSplitter[data-or="2"] { flex-direction: column; }
+.qw.QSplitter > .qw { min-width: 0; min-height: 0; }
+.qw.QSplitter > .splithandle { flex: 0 0 auto; background: var(--bg0); z-index: 3; }
+.qw.QSplitter[data-or="1"] > .splithandle { cursor: col-resize; width: 5px; }
+.qw.QSplitter[data-or="2"] > .splithandle { cursor: row-resize; height: 5px; }
+.qw.QFrame.hline { min-height: 1px; max-height: 1px; background: var(--border); }
+.qw.QFrame.vline { min-width: 1px; max-width: 1px; background: var(--border); }
+/* main window, menus, status */
+.qw.QMainWindow { display: flex; flex-direction: column; position: absolute; inset: 0; }
+.qw.QMainWindow > .central { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.qw.QMainWindow > .central > .qw { flex: 1 1 auto; }
+.qw.QMenuBar { padding-left: 4px; display: flex; align-items: stretch; flex: 0 0 auto; user-select: none; }
+.qw.QMenuBar > .mbitem { padding: 4px 10px; cursor: default; white-space: nowrap; }
+.qw.QMenuBar > .mbitem.open { background: rgba(128,128,128,.2); }
+.qw.QMenuBar > .mbcorner { margin-left: auto; display: flex; align-items: center; }
+.qw.QStatusBar { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-height: 24px; padding: 2px 16px 4px; }
+.qw.QStatusBar .QLabel { white-space: pre; flex-shrink: 0; }
+.qw.QStatusBar > .sbmsg { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qmenu { position: fixed; z-index: 100000; min-width: 160px; max-height: 90vh; overflow-y: auto; user-select: none; background: var(--bg2); border: 1px solid var(--text); padding: 4px; box-shadow: 0 3px 0 rgba(0,0,0,.25); font-size: 10pt; color: var(--text); }
+.qmenu .mitem { display: flex; align-items: center; gap: 10px; padding: 6px 24px 6px 16px; cursor: default; white-space: nowrap; position: relative; }
+.qmenu .mitem .sc { margin-left: auto; padding-left: 24px; opacity: .65; }
+.qmenu .mitem .arrow { margin-left: auto; padding-left: 18px; }
+.qmenu .mitem .ckm { position: absolute; left: 3px; width: 10px; text-align: center; }
+.qmenu .mitem.dis { opacity: .45; }
+.qmenu .msep { height: 1px; margin: 5px 6px; background: var(--border); }
+.qmenu .msec { padding: 6px 10px 2px; font-size: .85em; opacity: .7; text-transform: none; }
+.qtooltip { position: fixed; z-index: 100002; pointer-events: none; max-width: min(420px, 92vw); box-sizing: border-box; white-space: pre-wrap; background: var(--text); color: var(--bg2); padding: 8px 11px; font-size: 10pt; line-height: 1.35; }
+.qmenu .mitem.act:not(.dis) { background: var(--text); color: var(--bg2); }
+/* windows: a plain frame with a title and two words */
+.qwin { position: fixed; display: flex; flex-direction: column; border: 1px solid var(--text); box-shadow: 0 4px 0 rgba(0,0,0,.28); background: var(--bg0); max-width: 100vw; max-height: 100vh; box-sizing: border-box; }
+.qwin > .tbar { flex: 0 0 auto; display: flex; align-items: stretch; height: 33px; padding: 0 0 0 16px; background: var(--text); color: var(--bg1); font-size: 10pt; user-select: none; cursor: move; touch-action: none; }
+.qwin > .tbar > .tt { flex: 1; align-self: center; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qwin > .tbar > .tb { padding: 0 14px; display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.qwin > .tbar > .tb:hover { background: var(--bg1); color: var(--text); }
+.qwin > .tbar > .tb.x:hover { background: var(--danger); color: #fff; }
+.qwin > .qw { flex: 1 1 auto; overflow: hidden; }
+.qwin.frameless > .tbar { display: none; }
+.qwin.full { inset: 0 !important; width: auto !important; height: auto !important; box-shadow: none; border: 0; }
+.qwin.full > .tbar { display: none; }
+.qwin.max { inset: 0 !important; width: auto !important; height: auto !important; }
+.qwin > .grip { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; z-index: 5; }
+.qwin.full > .grip, .qwin.max > .grip { display: none; }
+.qwmain { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.qwmain > .qw { flex: 1 1 auto; }
+.qmodal { position: fixed; inset: 0; background: rgba(0,0,0,.35); }
+/* loading: a length of tape being pulled across the block */
+#boot { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; background: var(--bg0); color: var(--text); z-index: 200000; }
+#boot h1 { margin: 0 0 18px; padding: 0 clamp(20px, 8vw, 120px); font-size: clamp(30px, 5vw, 52px); font-weight: 700; line-height: 1; }
+#boot .bar { height: 92px; background: var(--bg1); overflow: hidden; }
+#boot .bar > i { display: block; height: 100%; width: 0; background: var(--tape); clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 100%, 0 100%); transition: width .3s; }
+#boot .msg { padding: 16px clamp(20px, 8vw, 120px) 0; font-size: 16px; min-height: 22px; }
+#boot .credit { position: absolute; left: clamp(20px, 8vw, 120px); bottom: 20px; color: var(--muted); font-size: 13px; }
+#boot .help { padding: 10px clamp(20px, 8vw, 120px) 0; display: none; }
+#boot .help button { font: inherit; font-size: 15px; font-weight: 700; padding: 11px 18px; min-height: var(--touch); background: var(--text); color: var(--bg1); border: 0; cursor: pointer; }
+#boot .help p { margin: 0 0 14px; max-width: 62ch; line-height: 1.45; font-size: 15px; }
+#boot .err { margin: 16px clamp(20px, 8vw, 120px) 0; white-space: pre-wrap; font: 12px Consolas, monospace; background: var(--bg2); padding: 12px; display: none; max-height: 30vh; overflow: auto; }
+/* open / save boxes */
+.qfiledlg { position: fixed; inset: 0; z-index: 100001; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+.qfiledlg > div { box-sizing: border-box; background: var(--bg1); border: 1px solid var(--text); padding: 20px 22px; width: min(480px, 94vw); color: var(--text); display: flex; flex-direction: column; gap: 14px; font-size: 10.5pt; }
+.qfiledlg h3 { margin: 0; font-size: 15pt; }
+.qfiledlg label { display: block; line-height: 1.7; }
+.qfiledlg input, .qfiledlg select { background: var(--bg2); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; font: inherit; min-height: 38px; }
+.qfiledlg .row { display: flex; gap: 8px; justify-content: flex-end; }
+.qfiledlg button { background: var(--bg3); color: var(--text); border: 1px solid var(--border); padding: 9px 16px; font: inherit; cursor: pointer; }
+.qfiledlg button:hover { background: var(--hover); border-color: var(--text); }
+.qfiledlg button.go { background: var(--wax); color: var(--on-wax); border-color: var(--text); font-weight: 700; }
+.qfiledlg .hint { color: var(--muted); }
+.dropglow { outline: 4px solid var(--wax); outline-offset: -4px; }
+
+/* ---- the program's own rows and boxes ---- */
+/* a row made only of buttons, ticks and short boxes goes onto a second line when it runs out of room; nothing is cut off */
+.L.Lh.row { flex-wrap: wrap; row-gap: 6px; }
+button.qw > .bt { overflow: visible; }
+button.qw[data-on="fx"], button.qw[data-on="magic"] { justify-content: flex-start; text-align: left; }
+.L.Lflow > select.qw { flex: 1 1 200px; width: 0; min-width: 160px; }
+.qw.QListWidget[data-p-empty]:empty::before { content: attr(data-p-empty); display: block; padding: 14px; color: var(--muted); white-space: normal; }
+/* a caption belongs to the field under it, not to the one above */
+.L.Lv > .QLabel:not([data-on]):has(+ select, + input.qw, + .spin) { margin: 6px 0 -3px; }
+/* a pad of buttons: as many to a line as fit, however the program numbered them */
+[data-on="pads"] > .L.Lg { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important; grid-template-rows: none !important; column-gap: 16px; }
+[data-on="pads"] > .L.Lg > * { grid-row: auto !important; grid-column: auto !important; justify-self: stretch !important; }
+[data-on="fxlist"] { column-width: 190px; column-gap: 16px; }
+[data-on="fxlist"] .item { break-inside: avoid; border-bottom: 1px solid var(--bg3); }
+[data-on="rowName"] { width: 58px; font-weight: 700; }
+[data-on="tools"] > .tabbar { gap: 0 2px; }
+/* a side that is taller than its window scrolls instead of being cut off */
+.qwin .QSplitter > .qw.haslay { overflow-y: auto; }
+/* the tape takes the height that is left over, and gives it up first on a short screen, so every control stays in view */
+@media (min-width: 761px) {
+  [data-on="bench"] { overflow-y: auto !important; }
+  [data-on="bench"] > .L { min-height: 100%; box-sizing: border-box; }
+  [data-on="bench"] > .L > .qw:has(> .L > [data-on="tape"]) { flex: 1 1 auto !important; min-height: 0 !important; }
+  [data-on="bench"] > .L > .qw > .L > [data-on="tape"] { flex: 1 1 120px !important; min-height: 120px !important; contain: size; }
+  [data-on="bench"] > .L > .qw > .L > :not([data-on="tape"]) { flex-shrink: 0 !important; }
+}
+/* a long song name gives way to the buttons beside it */
+[data-on="viewbar"] > .L > [data-on="songName"] { flex: 1 1 0 !important; min-width: 0 !important; }
+[data-on="songName"] > .lt, [data-on="songName"] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 761px) { [data-on="viewbar"] > .L > .haslay, [data-on="viewbar"] > .L > .qw:not([data-on="songName"]) { flex-shrink: 0 !important; } }
+[data-on="keys"] button + button { margin-left: -1px; }
+.L.Lflow > .qw[data-p-seg] + .qw[data-p-seg] { margin-left: 0; }
+.qw.QTabWidget > .tabbar > .tab[role="tab"] { border: 0; }
+/* the mixer: a control strip and its piece of tape */
+[data-on="trackName"] { font-weight: 700; font-size: 1.15em; }
+[data-on="trackName"] > .lt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-on="mixstrip"] button + button { margin-left: -1px; }
+[data-on="mixstrip"] .QSlider { min-height: 26px; }
+[data-on="mixrow"] { border-bottom: 1px solid var(--border); padding-bottom: 11px !important; }
+[data-on="mixout"] > .L { justify-content: flex-end; }
+/* the empty desk: the strip of tape and the ways to fill it stay together, in the middle of the free space */
+.L:has(> [data-on="starters"]:not(.hidden)) > [data-on="tape"] { max-height: 116px !important; margin-top: auto; }
+.L:has(> [data-on="starters"]:not(.hidden)) > [data-on="starters"] { margin-bottom: auto; }
+/* Before is lit while you listen to the old version */
+button.qw[data-on="before"].checked { background: var(--wax); color: var(--on-wax); border-color: var(--text); }
+/* find anything */
+input.qw[data-on="findbox"] { font-size: 1.35em; padding: 10px 12px; }
+[data-on="findlist"] .item { padding-top: 7px; padding-bottom: 7px; }
+
+/* keyboard: whatever has the focus gets a heavy ring */
+:focus { outline: none; }
+:focus-visible, label.qw:focus-visible, .qw.QSlider:focus-visible, .qw.spin:focus-within { outline: 3px solid var(--text) !important; outline-offset: 2px; }
+.qw.QListWidget:focus-visible, .qw.QTreeWidget:focus-visible, .qw.QTextEdit:focus-visible, .qw.QScrollArea:focus-visible, .qmenu :focus-visible, .tbar :focus-visible, .tab:focus-visible, .mbitem:focus-visible { outline-offset: -3px; }
+.tbar :focus-visible { outline-color: var(--wax) !important; }
+
+/* ---- fingers ---- */
+@media (pointer: coarse) {
+  button.qw, select.qw, input.qw, .qw.spin, .qfiledlg button, .qfiledlg input, .qfiledlg select { min-height: var(--touch) !important; }
+  label.qw.QCheckBox, label.qw.QRadioButton, .qw.QTabWidget > .tabbar > .tab, .qw.QMenuBar > .mbitem, .qmenu .mitem, .qw.QListWidget .item, .qw.QTreeWidget .row > div, .qwin > .tbar { min-height: var(--touch); box-sizing: border-box; }
+  .qw.QMenuBar > .mbitem { display: flex; align-items: center; }
+  .qwin > .tbar { height: var(--touch); }
+  .qw.QSlider[data-or="1"] { min-height: var(--touch); touch-action: pan-y; }
+  .qw.QSlider[data-or="2"] { min-width: 28px; }
+  .qw.spin > .sb { flex-basis: 34px; }
+  .qw.spin > .sb > div { font-size: 11px; }
+  .qw.QSplitter > .splithandle { min-width: 12px; min-height: 12px; }
+}
+
+/* ---- phone ---- */
+@media (max-width: 760px) {
+  .qwin { inset: 0 !important; width: auto !important; height: auto !important; border: 0; box-shadow: none; }
+  .qwin > .grip, .qwin > .tbar > .mx { display: none; }
+  .qwin > .tbar { cursor: default; }
+  .qwin > .qw { min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+  .qwin.small { inset: auto 0 0 0 !important; max-height: 92vh; border-top: 1px solid var(--text); }
+  .qwin > .qw, .qwmain .central, .qwin .central { overflow: auto !important; -webkit-overflow-scrolling: touch; }
+  .qw.QMenuBar { overflow-x: auto; scrollbar-width: none; }
+  .qw { max-width: 100% !important; }
+  /* side by side becomes one above the other, except for rows of small controls, which wrap */
+  .L.Lh:not(.row):not(.keeprow) { flex-direction: column; }
+  .L.Lh:not(.row):not(.keeprow) > * { flex-shrink: 0 !important; align-self: stretch !important; }
+  .L.Lh:not(.row):not(.keeprow) > .qw { width: auto !important; min-width: 0 !important; }
+  .qw.QSplitter[data-or="1"] { flex-direction: column; overflow: auto; }
+  .qw.QSplitter[data-or="1"] > .splithandle { display: none; }
+  .qw.QSplitter > .qw { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+  .qw.QScrollArea, .qw.QListWidget, .qw.QTreeWidget, .qw.QTextEdit { contain-intrinsic-size: 256px 260px; }
+  .qw.canvas, .qw.QScrollArea, .qw.sacontent { min-width: 0 !important; }
+  .qwin .qw.haslay:not(.canvas) { height: auto !important; max-height: none !important; }
+  .qwin > .QDialog > .L.Lv > *:not(.QListWidget, .QTreeWidget, .QSplitter, .QTextEdit, .QTabWidget, .QScrollArea, .canvas):not(:has(.QListWidget, .QTreeWidget, .QSplitter, .QTextEdit, .QScrollArea, .canvas)) { flex-grow: 0 !important; }
+  .qwin .QSplitter > .qw.QScrollArea, .qwin .qw.QScrollArea:has(> .sacontent) { contain: none !important; overflow: visible !important; height: auto !important; }
+  .PlayerWindow .QSplitter > .qw:last-child, .PlayerDialog .QSplitter > .qw:last-child { order: -1; }
+  .PlayerWindow .canvas, .PlayerDialog .canvas { flex: 0 0 auto !important; height: 210px !important; min-height: 210px !important; }
+  .qw.QLabel { white-space: normal; }
+  .qw.QGroupBox { display: flex; flex-direction: column; }
+  /* the editor: one long page with the tape near the top */
+  [data-on="bench"] > .L { padding: 8px 12px 24px !important; flex: 0 0 auto; }
+  [data-on="bench"] [data-on="tape"] { height: 220px !important; min-height: 220px !important; flex: 0 0 auto !important; }
+  [data-on="tools"] { height: auto !important; max-height: none !important; min-height: 0 !important; }
+  [data-on="tools"] > .tabbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  [data-on="tools"] > .tabpages > .QScrollArea { contain: none; overflow: visible; }
+  /* rows that are not needed every minute become one line you can push sideways, so the tape stays near the top */
+  [data-on="rooms"] > .L.Lflow, [data-on="viewbar"] .L.Lflow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  [data-on="rooms"] > .L.Lflow > *, [data-on="viewbar"] .L.Lflow > * { flex-shrink: 0 !important; }
+  [data-on="topbar"] > .L, [data-on="viewbar"] > .L { gap: 4px !important; }
+  [data-on="eq"] { padding-top: 12px; }
+  [data-on="eq"] canvas.paint { touch-action: none; }
+  [data-on="pads"] > .L.Lg { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)) !important; column-gap: 12px; }
+  [data-on="fxlist"] { column-width: 138px; contain-intrinsic-size: 256px 420px !important; }
+  .L:has(> [data-on="starters"]:not(.hidden)) > [data-on="tape"] { height: 116px !important; min-height: 116px !important; }
+  /* the keys that play the song stay at the bottom of the screen wherever you have scrolled to */
+  .qwmain:has([data-on="keys"] > .L > [data-on="play"]:not(.disabled)) { --deck: 60px; }
+  .qwmain:has([data-on="keys"] > .L > [data-on="play"]:not(.disabled)) [data-on="machine"] [data-on="keys"] { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; height: var(--deck); padding: 0 8px !important; box-sizing: border-box; background: var(--bg0); border-top: 1px solid var(--text); display: flex; align-items: center; }
+  [data-on="machine"] [data-on="keys"] > .L.Lflow { flex-wrap: nowrap; }
+  .qwmain:has([data-on="keys"] > .L > [data-on="play"]:not(.disabled)) [data-on="machine"] [data-on="keys"] button { padding-left: 10px !important; padding-right: 10px !important; min-width: 0 !important; }
+  .qwmain:has([data-on="keys"] > .L > [data-on="play"]:not(.disabled)) [data-on="machine"] [data-on="keys"] button[data-on="play"] { padding: 0 16px !important; min-width: 84px !important; }
+  .qwmain:has([data-on="keys"] > .L > [data-on="play"]:not(.disabled)) > .QMainWindow { padding-bottom: var(--deck); }
+  /* the mixer: the tape of each track goes under its controls */
+  [data-on="mixgap"], [data-on="mixrulerrow"] { display: none !important; }
+  [data-on="mixstrip"] { width: 100% !important; max-width: none !important; }
+  [data-on="mixrow"] > .L { gap: 8px !important; }
+  [data-on="lane"] { height: 64px !important; min-height: 64px !important; max-height: 64px !important; }
+  [data-on="mixstrip"] > .L > .L.Lh, [data-on="mixstrip"] > .L > .L.Lh.row { flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; }
+  [data-on="mixstrip"] > .L > .L.Lh > .QSlider { flex: 1 1 0 !important; }
+  [data-on="mixout"] > .L { justify-content: flex-start; }
+  .qwin:has([data-on="mixout"]) .MixerDialog { padding-bottom: 60px !important; }
+  .qwin:has([data-on="mixout"]) [data-on="keys"] { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; height: 60px !important; min-height: 60px; padding: 0 12px !important; box-sizing: border-box; background: var(--bg0); border-top: 1px solid var(--text); display: flex; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+  .qw.QProgressBar.busy > .chunk { width: 100% !important; animation: none; opacity: .5; }
+}

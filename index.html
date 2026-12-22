@@ -144,6 +144,7 @@ const go = id => { location.hash = id || 'library'; };
 let live = null, tick = 0, hush = 0;
 function play(id) {
   const g = state.games.find(x => x.id === id); if (!g || live) return; const r = rec(id); r.runs++; r.last = Date.now(); save();
+  if (g.page === 'full') { location.href = g.path; return; }   // needs a page of its own instead of a frame
   const f = document.createElement('iframe'); f.allow = 'gamepad; fullscreen; autoplay'; f.title = g.title; f.src = g.path + (g.path.includes('?') ? '&' : '?') + 'library'; f.addEventListener('load', () => { $('wait').hidden = true; f.focus(); try { for (const e of ['mousemove', 'touchstart']) f.contentWindow.addEventListener(e, wake, { passive: true }); } catch (e) { /* a game from another site */ } });
   $('wait').hidden = false; $('wait').textContent = 'Starting ' + g.title; $('stage').prepend(f); $('stage').hidden = false; $('leave').hidden = g.exit === 'own'; document.title = g.title; live = { f, id, t: Date.now() }; wake();
   clearInterval(tick); tick = setInterval(count, 5000);

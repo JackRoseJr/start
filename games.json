@@ -156,6 +156,42 @@
         ["Pause", "Start", "Esc"]
       ],
       "credits": "Produced by Jack Orville Rose Jr. Made with Godot Engine (MIT). Lettering: Rubik Wet Paint, Caveat Brush and Patrick Hand (SIL Open Font License)."
+    },
+    {
+      "id": "easymix",
+      "title": "EasyMix Studio",
+      "path": "games/easymix/index.html",
+      "page": "full",
+      "tagline": "Open a song, pull it apart into voice, drums, bass and music, and mix it your way.",
+      "genres": ["Music", "Studio"],
+      "version": "2.13",
+      "added": "2026-12-21",
+      "input": ["Mouse", "Keyboard", "Touch"],
+      "cover": "games/easymix/art/cover.jpg",
+      "hero": "games/easymix/art/hero.jpg",
+      "shots": [
+        ["games/easymix/art/shot2.jpg", "The Mixer, with the voice turned off"],
+        ["games/easymix/art/shot1.jpg", "The editing desk, with a part highlighted"],
+        ["games/easymix/art/shot3.jpg", "The same song drawn as frequencies"],
+        ["games/easymix/art/shot4.jpg", "Find any tool by typing what you want"],
+        ["games/easymix/art/shot5.jpg", "The Player, with one of its moving pictures"]
+      ],
+      "about": [
+        "A full audio editor in the browser. Cut, clean up, slow down or remix a song with one-press fixes and more than 100 effects, then save it as MP3, WAV, FLAC or OGG.",
+        "The Mixer splits a finished song into Voice, Drums, Bass and Music. Turn the voice down for karaoke, put an effect on one part, or record yourself on a track of your own.",
+        "Your songs and recordings stay on your computer. The first visit downloads about 75 MB; after that it opens in seconds, even without a connection."
+      ],
+      "features": ["Split a song into four parts", "Record with your microphone", "100+ effects", "MIDI Studio", "10,500 drum loops", "7,321 songs built in", "Player with moving pictures", "Works offline"],
+      "controls": [
+        ["Play, pause", "", "Space"],
+        ["Find any tool", "", "Ctrl+K"],
+        ["Hear it before your changes", "", "B"],
+        ["Mixer", "", "Ctrl+Shift+M"],
+        ["Record", "", "Ctrl+Shift+R"],
+        ["Undo", "", "Ctrl+Z"],
+        ["Export", "", "Ctrl+E"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Runs on Pyodide (MPL-2.0), NumPy and SciPy (BSD), lamejs (LGPL), mp4-muxer and webm-muxer (MIT). Archivo typeface, SIL Open Font License."
     }
   ]
 }

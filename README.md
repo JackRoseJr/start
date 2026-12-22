@@ -10,6 +10,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
 | **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
+| **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
 
 ## Run it
 
@@ -44,6 +45,7 @@ That is enough. A game with no artwork gets a plain cover. Optional fields:
 | `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
 | `credits` | Credits and licenses |
 | `exit` | `"own"` when the game has its own way back, so the library's Back button stays out of the way |
+| `page` | `"full"` opens the game on a page of its own instead of inside the library, for games that cannot run in a frame |
 | `claude` | Link to the game's page on claude.ai, used when the library itself runs there |
 
 ### Going back to the library
@@ -64,6 +66,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
+- EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN, so Rally!! needs an internet connection the first time.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
