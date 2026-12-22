@@ -1,6 +1,6 @@
 // Produced by Jack Orville Rose Jr.
 // Manufacturing Point — QUALITY UNIVERSITY
-// 39 narrated courses (qu-data-1/2/3.js). Each lesson is taught at a real place on campus: the floor guide walks (or rides the
+// 103 narrated courses (qu-data-1/2/3.js). Each lesson is taught at a real place on campus: the floor guide walks (or rides the
 // golf cart) to the station, the narrator reads the lesson, key points and "look for" cues are shown, then the guide moves on.
 // Every course ends with a 10-question assessment (8 written questions + 2 on where each topic lives on campus), 80 % to pass,
 // a downloadable certificate, and a training record you can export.

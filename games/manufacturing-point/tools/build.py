@@ -23,6 +23,7 @@ out('improve.css',css('mp-improve.css')); out('app.css',css('ui-polish.css','v2.
 now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:00Z')
 h=open('index.html',encoding='utf8').read()
 h=re.sub(r"window\.MP_BUILD='[^']*';window\.MP_RELEASE='[^']*';window\.MP_UPDATED='[^']*'",f"window.MP_BUILD='{B}';window.MP_RELEASE='{R}';window.MP_UPDATED='{now}'",h)
+h=re.sub(r'Release \d+\.\d+\.\d+( · build )[\w-]+',lambda m:f'Release {R}{m[1]}{B}',h); h=re.sub(r'Release \d+\.\d+\.\d+',f'Release {R}',h); h=re.sub(r'Release \d+\.\d+(?![.\d])',f"Release {'.'.join(R.split('.')[:2])}",h)
 h=re.sub(r'(dist/[\w-]+\.(?:js|css))(\?v=[\w.-]*)?',lambda m:f'{m[1]}?v={B}',h); open('index.html','w',encoding='utf8').write(h)
 json.dump({'build':B,'updated':now,'release':R,'producer':'Jack Orville Rose Jr.'},open('version.json','w'))
 s=open('sw.js').read(); open('sw.js','w').write(re.sub(r"BUILD='[^']*'",f"BUILD='{B}'",s))

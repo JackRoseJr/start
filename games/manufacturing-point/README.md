@@ -15,7 +15,7 @@ The graphics level is chosen for your computer; change it under View and tools, 
 
 The game is static files. The page loads the bundles in `dist/`, which `tools/build.py` makes from the source files next to it. After changing any `.js` or `.css` file, install [esbuild](https://esbuild.github.io) and run:
 
-    ESBUILD=path/to/esbuild python3 tools/build.py 2026-12-22-r61 2.1.0
+    ESBUILD=path/to/esbuild python3 tools/build.py 2026-12-22-r62 2.1.0
 
 That also stamps the build number and rebuilds the offline file list.
 
