@@ -1,0 +1,7 @@
+/* Says so plainly when the browser cannot draw 3D, instead of leaving a loading screen up. Produced by Jack Orville Rose Jr. */
+(function () { let ok = false; try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); ok = !!g; const x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { ok = false; }
+  if (ok) return;
+  addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#101318;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:8vw;font:400 18px/1.5 system-ui,sans-serif;text-align:left';
+    d.innerHTML = '<h1 style="margin:0;font:700 34px/1.15 system-ui,sans-serif;color:#fff">3D graphics are switched off</h1><p style="margin:0;max-width:36em;color:#d5d9df">This needs WebGL. Turn on hardware acceleration in your browser settings and reload, or open it in an up-to-date Chrome, Edge, Firefox or Safari.</p><button type="button" style="font:600 16px system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:#101318;cursor:pointer">Back to the library</button>';
+    const b = d.querySelector('button'); b.onclick = () => window.Library ? Library.leave() : (location.href = '../../index.html'); document.documentElement.appendChild(d); b.focus(); }); })();
