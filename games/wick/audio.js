@@ -8,15 +8,16 @@ const Snd = {
     try {
       this.ctx = new A();
       this.out = this.ctx.createDynamicsCompressor(); this.out.connect(this.ctx.destination);
-      this.mg = this.ctx.createGain(); this.mg.gain.value = this.music ? .32 : 0; this.mg.connect(this.out);
-      this.sg = this.ctx.createGain(); this.sg.gain.value = this.sfx ? .5 : 0; this.sg.connect(this.out);
+      this.mg = this.ctx.createGain(); this.mg.gain.value = this.mv * .08; this.mg.connect(this.out);
+      this.sg = this.ctx.createGain(); this.sg.gain.value = this.sv * .125; this.sg.connect(this.out);
       const n = this.ctx.createBuffer(1, 11025, 44100), d = n.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       this.noise = n;
       if (this.track) { const t = this.track; this.track = null; this.play(t); }
     } catch (e) { this.ctx = null; }
   },
-  set(k, v) { this[k] = v; const g = k === 'music' ? this.mg : this.sg; if (g) g.gain.value = v ? (k === 'music' ? .32 : .5) : 0; },
+  mv: 4, sv: 4,
+  vol(m, s) { this.mv = m; this.sv = s; this.sfx = s > 0; if (this.mg) { this.mg.gain.value = m * .08; this.sg.gain.value = s * .125; } }, // 0 to 5 each
   tone(f, t, d, type, vol, dest, slide) {
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t);
@@ -42,7 +43,7 @@ const Snd = {
       heal: () => [523, 659, 784, 1047].forEach((f, i) => T(f, i * .07, .22, 'sine', .3)), coin: () => { T(1100, 0, .07, 'triangle', .22); T(1470, .06, .16, 'triangle', .22); },
       chest: () => [392, 494, 587, 880].forEach((f, i) => T(f, i * .09, .2)), lamp: () => [294, 440, 587, 740, 1175].forEach((f, i) => T(f, i * .13, .7, 'sine', .3)),
       encounter: () => { [700, 500, 760, 420].forEach((f, i) => T(f, i * .07, .1, 'square', .13)); }, bell: () => { T(392, 0, 1.1, 'sine', .4); T(985, 0, .7, 'sine', .15); }, gust: () => { N(0, .5, .7, 1000); N(.15, .4, .6, 1700); },
-      honk: () => { T(330, 0, .16, 'sawtooth', .22, 250); T(300, .2, .28, 'sawtooth', .24, 210); }, down: () => T(330, 0, .5, 'sawtooth', .12, 60), level: () => [440, 554, 659, 880, 1109].forEach((f, i) => T(f, i * .1, .3)), door: () => { T(140, 0, .6, 'sawtooth', .15, 80); N(0, .6, .4, 300); }
+      honk: () => { T(330, 0, .16, 'sawtooth', .22, 250); T(300, .2, .28, 'sawtooth', .24, 210); }, boing: () => { T(180, 0, .3, 'triangle', .4, 720); T(360, .05, .2, 'sine', .2, 900); }, crumble: () => { N(0, .25, .8, 500); N(.08, .2, .6, 900); }, ring: () => { for (let i = 0; i < 8; i++) T(i % 2 ? 1320 : 1580, i * .05, .05, 'square', .09); }, sock: () => [660, 880, 990].forEach((f, i) => T(f, i * .06, .12)), down: () => T(330, 0, .5, 'sawtooth', .12, 60), level: () => [440, 554, 659, 880, 1109].forEach((f, i) => T(f, i * .1, .3)), door: () => { T(140, 0, .6, 'sawtooth', .15, 80); N(0, .6, .4, 300); }
     }[n] || (() => { }))();
   },
   /* Tracks: scale-degree melodies, original to this game. "degree:eighths", "-" is a rest. */
@@ -53,6 +54,11 @@ const Snd = {
     isle: { bpm: 126, beat: 8, root: 53, sc: [0, 2, 4, 5, 7, 9, 10], ch: [1, 4, 1, 5, 7, 4, 2, 5], lead: '5:1 -:1 5:1 6:1 8:2 5:2 6:3 4:1 1:4 5:1 -:1 5:1 6:1 8:2 10:2 9:6 -:2 11:2 9:1 7:1 11:2 9:2 8:3 6:1 4:4 9:1 8:1 6:1 4:1 6:2 8:2 7:3 -:1 5:4', wave: 'triangle', drum: 'k.hhs.hk' },
     battle: { bpm: 152, beat: 8, root: 55, sc: [0, 2, 3, 5, 7, 9, 10], ch: [1, 1, 7, 7, 4, 4, 5, 5], lead: '8:1 -:1 5:1 7:1 8:2 10:2 9:2 7:1 5:1 3:3 -:1 7:1 -:1 4:1 6:1 7:2 9:2 11:3 9:1 7:2 -:2 8:2 6:1 4:1 6:2 8:2 11:2 10:1 8:1 6:4 9:1 9:1 -:1 7:1 5:2 7:2 9:2 12:4 -:2', wave: 'square', drum: 'k.hsk.hs' },
     boss: { bpm: 164, beat: 8, root: 50, sc: [0, 1, 4, 5, 7, 8, 10], ch: [1, 1, 2, 1, 4, 4, 2, 5], lead: '1:1 1:1 5:1 1:1 6:2 5:2 4:1 3:1 2:2 1:3 -:1 2:1 2:1 6:1 2:1 7:2 6:2 5:4 8:2 -:2 8:1 6:1 4:2 11:2 10:2 9:2 8:1 6:1 4:3 -:1 9:2 8:1 6:1 9:1 11:1 9:2 8:1 7:1 5:2 12:3 -:1', wave: 'square', drum: 'kkhsk.ss' },
+    quarry: { bpm: 118, beat: 8, root: 52, sc: [0, 2, 3, 5, 7, 9, 10], ch: [1, 1, 4, 1, 7, 4, 5, 1], lead: '1:1 1:1 3:1 -:1 5:2 4:1 3:1 1:2 -:2 7:1 8:1 5:2 6:1 6:1 8:1 -:1 6:2 4:2 5:3 3:1 1:4 9:1 7:1 9:1 -:1 11:2 9:2 8:2 6:2 4:2 6:2 5:1 5:1 7:1 5:1 9:2 7:2 8:3 5:1 1:4', wave: 'square', drum: 'k.s.khs.' },
+    heights: { bpm: 98, beat: 6, root: 62, sc: [0, 2, 4, 6, 7, 9, 11], ch: [1, 2, 1, 6, 4, 2, 5, 1], lead: '5:2 8:1 9:3 10:2 9:1 6:3 8:4 5:2 6:3 10:3 11:2 10:1 8:3 9:4 6:2 7:2 9:1 7:3 8:5 -:1', wave: 'triangle', drum: 'h..h..' },
+    nap: { bpm: 74, beat: 6, root: 57, sc: [0, 2, 4, 7, 9, 12, 14], ch: [1, 3, 1, 4, 2, 3, 5, 1], lead: '4:3 6:3 5:4 -:2 6:2 8:1 6:3 5:5 -:1 3:3 5:3 4:2 6:1 4:3 7:4 5:2 4:5 -:1', wave: 'sine', drum: '......' },
+    finale: { bpm: 170, beat: 8, root: 48, sc: [0, 2, 3, 5, 7, 8, 11], ch: [1, 6, 4, 5, 1, 6, 2, 5], lead: '8:1 8:1 -:1 8:1 9:1 10:1 8:2 10:2 13:2 12:1 10:1 8:2 11:1 11:1 10:1 11:1 13:2 11:2 12:3 9:1 7:1 5:1 7:2 12:1 12:1 -:1 10:1 8:1 10:1 12:2 13:2 12:2 10:2 8:2 9:1 11:1 9:1 11:1 13:2 11:2 9:2 7:2 5:4', wave: 'square', drum: 'k.hsk.ss' },
+    jig: { bpm: 138, beat: 8, root: 60, sc: [0, 2, 4, 5, 7, 9, 11], ch: [1, 4, 5, 1, 6, 4, 5, 1], lead: '5:1 8:1 8:1 10:1 9:1 8:1 5:2 6:1 8:1 8:1 11:1 10:1 8:1 6:2 7:1 9:1 9:1 12:1 11:1 9:1 7:2 8:2 10:2 8:4 10:1 8:1 6:1 8:1 10:1 11:1 10:2 8:1 6:1 4:1 6:1 8:1 10:1 8:2 9:1 7:1 5:1 7:1 9:1 11:1 9:2 8:2 5:1 7:1 8:4', wave: 'triangle', drum: 'k.h.s.h.' },
     dawn: { bpm: 80, beat: 6, root: 60, sc: [0, 2, 4, 5, 7, 9, 11], ch: [4, 1, 2, 6, 4, 5, 1, 1], lead: '6:3 8:3 5:5 -:1 4:2 6:2 9:2 8:6 10:3 9:1 8:2 7:4 5:2 8:9 -:3', wave: 'sine', drum: '......' }
   },
   play(name) {

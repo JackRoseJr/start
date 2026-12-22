@@ -5,8 +5,8 @@ const HERO = {
   tolliver: { name: 'Tolliver', hp: 56, atk: 14, def: 7, mag: 8, spd: 3, up: [10, 2.5, 1.4, 1.4] }
 };
 function stat(id, k) {
-  const h = HERO[id], n = S.lvl - 1, b = S.boost;
-  return { hp: () => Math.round(h.hp + h.up[0] * n + b.hp), atk: () => h.atk + h.up[1] * n + b.atk + (S.flags.goose ? 4 : 0), def: () => h.def + h.up[2] * n + b.def, mag: () => h.mag + h.up[3] * n + b.atk, spd: () => h.spd }[k]();
+  const h = HERO[id], n = S.lvl - 1, b = S.boost, w = (CHARMS[S.worn[id]] || {})[k] || 0;
+  return w + { hp: () => Math.round(h.hp + h.up[0] * n + b.hp), atk: () => h.atk + h.up[1] * n + b.atk + (S.flags.goose ? 4 : 0), def: () => h.def + h.up[2] * n + b.def, mag: () => h.mag + h.up[3] * n + b.atk, spd: () => h.spd + (b.spd || 0) }[k]();
 }
 const EL = { light: 'Light', wind: 'Wind', iron: 'Iron' };
 const ARTS = [
@@ -38,8 +38,8 @@ const FOE = {
 
 const BV = (() => { // the battle stage: its own scene and camera
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, .1, 120);
-  scene.add(new THREE.HemisphereLight('#dcd8ff', '#9a6a80', .54));
-  const sun = new THREE.DirectionalLight('#ffe3bd', .62); sun.position.set(-4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  scene.add(new THREE.HemisphereLight('#ccd3ff', '#8a5058', .46));
+  const sun = new THREE.DirectionalLight('#ffe3bd', .95); sun.position.set(-4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.bias = -.002; scene.add(sun);
   return { scene, cam, look: new V3(0, .5, 0), zoom: 1, shake: 0, set: null };
 })();
@@ -53,7 +53,7 @@ function battleSet(area) {
   for (let i = 0; i < 13; i++) k.ball(3 + R() * 3, far, -34 + i * 5.6, -4.2, -30 - R() * 6, { low: 1, s: [1.5, 1, .6] });
   for (let i = 0; i < 12; i++) {
     const x = -7 + i * 1.25, z = -3.6 - R() * 2.6; if (Math.hypot(x, z) > 8.4) continue;
-    if (area === 'light') PROPS.rock(k, x, 0, z, 1 + R() * 2, '#7d749b'); else if (area === 'town') PROPS.crate(k, x, 0, z, .5 + R() * .4);
+    if (area === 'light' || area === 'quarry') PROPS.rock(k, x, 0, z, 1 + R() * 2, area === 'light' ? '#7d749b' : '#b98068'); else if (area === 'heights' || area === 'nap') PROPS.puff(k, x, 0, z, 1.5 + R(), area === 'nap' ? pick(['#f6c3cf', '#a9c8ea', '#fff1c9']) : '#ffffff'); else if (area === 'town') PROPS.crate(k, x, 0, z, .5 + R() * .4);
     else if (i % 3 === 0) PROPS.tree(k, x, 0, z, 1.3 + R() * .6, area === 'isle' ? ['#f2a65a', '#f9c784', '#e38649'] : ['#4f9a94', '#74bba6', '#c86a8e']); else if (area === 'marsh') PROPS.reeds(k, x, 0, z, R); else PROPS.bush(k, x, 0, z, 1.2, '#5fa886', '#fff6e6');
   }
   const m = new THREE.Mesh(k.bake(), worldMat); m.receiveShadow = m.castShadow = true; g.add(m); BV.scene.add(g); BV.set = g;
@@ -61,7 +61,7 @@ function battleSet(area) {
 function battleCam(dt) {
   const as = innerWidth / innerHeight, half = Math.tan(BV.cam.fov * Math.PI / 360), d = Math.max(10.2, 4.75 / (half * as)) * BV.zoom;
   BV.cam.aspect = as; BV.cam.updateProjectionMatrix();
-  BV.shake = Math.max(0, BV.shake - dt * 2.4); const s = calm ? 0 : BV.shake * .16;
+  BV.shake = Math.max(0, BV.shake - dt * 2.4); const s = calm || !S.opts.shake ? 0 : BV.shake * .16;
   const L = BV.look, low = as < 1 ? 1.3 : .75;
   BV.cam.position.set(L.x * .6 + (Math.random() - .5) * s, L.y + d * .3 + (Math.random() - .5) * s, L.z + d * .95); BV.cam.lookAt(L.x, L.y - low * (d / 10.2) + .55, L.z);
 }
@@ -72,7 +72,7 @@ const over = (u, y = 1.3) => u.m.position.clone().add(new V3(0, y * (u.big ? 1.8
 
 function card(u) {
   const c = u.card; c.querySelector('i').style.width = clamp(u.hp / u.max, 0, 1) * 100 + '%'; const em = c.querySelector('em'), mx = document.createElement('span'); em.textContent = Math.max(0, u.hp); mx.textContent = '/' + u.max; if (u.hero) em.append(mx);
-  const st = []; if (u.dim > 0) st.push('Snuffed'); if (u.veil > 0) st.push('Cosy'); if (u.pep > 0) st.push('Pepped'); if (u.brace) st.push('Braced'); if (u.stun > 0) st.push('Dizzy');
+  const st = []; if (u.dim > 0) st.push('Snuffed'); if (u.veil > 0) st.push('Cosy'); if (u.pep > 0) st.push('Pepped'); if (u.brace) st.push('Braced'); if (u.taunt > 0) st.push('Guarding'); if (u.soggy > 0) st.push('Soggy'); if (u.sleepy > 0) st.push('Sleepy'); if (u.toasty > 0) st.push('Toasty'); if (u.stun > 0) st.push('Dizzy');
   c.querySelector('small').textContent = u.hero ? st.join(', ') : (u.known ? 'Weak: ' + EL[u.d.weak] : '') + (st.length ? ' ' + st.join(', ') : ''); c.classList.toggle('low', u.hero && u.hp <= u.max * .3); c.classList.toggle('out', u.hp <= 0);
   $('glow').textContent = `Glow ${S.glow}/${S.maxGlow}`; $('glowBar').style.width = S.glow / S.maxGlow * 100 + '%';
 }
@@ -85,7 +85,8 @@ function makeCard(u) {
 async function moveTo(u, p, dur, arc = 0) { const a = u.m.position.clone(); u.mode = arc ? 'air' : 'walk'; await tween(dur, k => { u.m.position.lerpVectors(a, p, k); u.m.position.y = lerp(a.y, p.y, k) + Math.sin(k * Math.PI) * arc; }); u.mode = 'idle'; }
 
 function harm(u, n, q = 0, tag = '') {
-  n = Math.max(1, Math.round(n)); u.hp = Math.max(0, u.hp - n); u.m.flash = 1; card(u);
+  n = Math.max(1, Math.round(n)); u.hp = Math.max(0, u.hp - n); if (q === 2 || u.hp <= 0) freeze = .09; if (u.hero) B.hurt += n;
+  if (u.hero && u.hp <= 0 && wears(u, 'luck') && !u.lucky) { u.lucky = true; u.hp = 1; popText(over(u, 1.9), 'Lucky!', 'great'); } u.m.flash = 1; card(u);
   popText(over(u), n + (tag ? ' ' + tag : ''), u.hero ? 'bad' : q === 2 ? 'great' : ''); burst(over(u, .7), u.hero ? '#ef6a5b' : q === 2 ? '#ffe08a' : '#fff6e6', q === 2 ? 22 : 10, 4); BV.shake = Math.max(BV.shake, q === 2 ? 1 : .5); Snd.fx('hit'); Pad.rumble(q === 2 || u.hero ? .8 : .35, q === 2 ? 180 : 110);
   tween(.24, p => { u.m.rotation.z = Math.sin(p * Math.PI) * (u.hero ? .35 : -.35); });
   if (u.hp <= 0) { Snd.fx('down'); if (u.hero) { u.m.rotation.x = 0; tween(.4, p => u.m.rotation.x = -p * 1.4); } else { u.card.hidden = true; burst(over(u, .6), '#ffe9a0', 26, 5); tween(.5, p => { u.m.scale.setScalar(u.sc * (1 - p)); u.m.rotation.y += .4; }).then(() => u.m.visible = false); } }
@@ -93,7 +94,7 @@ function harm(u, n, q = 0, tag = '') {
 function restore(u, n) { if (u.hp <= 0) u.m.rotation.x = 0; u.hp = Math.min(u.max, u.hp + Math.round(n)); popText(over(u), '+' + Math.round(n), 'heal'); burst(over(u, .6), '#9ff0c8', 14, 2.5); Snd.fx('heal'); card(u); }
 const hitFor = (u, t, base, pow, mult, el) => {
   const weak = el && t.d && t.d.weak === el; if (weak && !t.known) { t.known = true; card(t); }
-  return [(base * pow * (u.pep > 0 ? 1.35 : 1)) * mult * (weak ? 1.5 : 1) * (.93 + Math.random() * .14) - (t.def || 0) * .7, weak ? 'weak!' : ''];
+  return [(base * pow * (u.pep > 0 ? 1.35 : 1)) * mult * (1 + Math.min(10, B.streak) * .04) * (weak ? 1.5 : 1) * (.93 + Math.random() * .14) - (t.def || 0) * (t.soggy > 0 ? .35 : .7), weak ? 'weak!' : ''];
 };
 const MULT = [.8, 1.25, 1.7], CHEER = ['', 'Good!', 'Perfect!'];
 
@@ -102,100 +103,213 @@ async function aim(list, title) {
   const i = await choose({ place: 'fight', title, cancel: true, items: list.map(u => ({ label: u.name, note: u.hp + ' HP' })), focus: n => cur = list[n] }); runs.delete(f); mk.hidden = true; return i < 0 ? null : list[i];
 }
 
+const wears = (u, fx) => (CHARMS[S.worn[u.id]] || {}).fx === fx;
+const cost = a => Math.max(0, a.cost - (S.worn[a.who] && CHARMS[S.worn[a.who]].fx === 'thrift' ? 2 : 0));
+const cure = u => { u.soggy = u.sleepy = u.toasty = u.dim = 0; card(u); };
+const foesUp = () => B.foes.filter(alive), teamUp = () => B.team.filter(alive), title1 = s => s[0].toUpperCase() + s.slice(1);
+const swingBolt = (a, b, el, dur) => bolt(a, b, { dark: '#7d63c9', light: '#ffd97a', iron: '#b9c4d2' }[el] || '#bff3e4', dur);
+const cheerAt = (p, n) => { if (n) popText(p, CHEER[n], n === 2 ? 'great' : 'good'); };
+function gauge(n) { S.gauge = clamp(S.gauge + n, 0, 100); $('gaugeBar').style.width = S.gauge + '%'; $('gauge').classList.toggle('full', S.gauge >= 100); $('gaugeText').textContent = S.gauge >= 100 ? 'Team-Up ready!' : 'Team-Up'; }
+
+/* Ailments and turn-start effects. Resolves true if the turn is lost. */
+async function suffer(u) {
+  if (u.hero && wears(u, 'regen') && u.hp < u.max) { restore(u, u.max * .06); await wait(.3); }
+  if (u.toasty > 0) { u.toasty--; popText(over(u, 1.7), 'Toasty', 'bad'); harm(u, u.max * (u.big ? .02 : .07)); await wait(.4); if (!alive(u)) return true; }
+  if (u.soggy > 0) u.soggy--; if (u.taunt > 0) u.taunt--; let lost = false;
+  if (u.sleepy > 0) { u.sleepy--; if (Math.random() < .5) { popText(over(u), 'Zzz...'); await wait(.6); lost = true; } }
+  card(u); return lost;
+}
+function order(list) { // small portraits of who acts next
+  const e = $('order'); e.textContent = '';
+  for (const u of list.filter(x => alive(x) && !x.gone).slice(0, 7)) { const i = document.createElement('img'); i.src = portrait(u.hero ? u.id : u.d.model || u.id); i.alt = u.name; i.className = u.hero ? 'ours' : ''; e.append(i); }
+}
+function makeHero(id, i) {
+  const HP = [[-2.4, .7], [-3.4, -.8], [-3.7, 1.9]], m = MODELS[id]();
+  const u = { hero: 1, id, slot: i, name: HERO[id].name, max: stat(id, 'hp'), hp: S.hp[id], atk: stat(id, 'atk'), def: stat(id, 'def'), mag: stat(id, 'mag'), spd: stat(id, 'spd'), m, home: new V3(HP[i][0], 0, HP[i][1]), mode: 'idle' };
+  m.position.copy(u.home); m.rotation.y = 1.15; if (u.hp <= 0) m.rotation.x = -1.4; BV.scene.add(m); return u;
+}
+async function useItem(u, k, t) {
+  const all = teamUp(), glow = n => { S.glow = Math.min(S.maxGlow, S.glow + n); Snd.fx('heal'); };
+  if (k === 'gerald' || k === 'pie') {
+    const g = k === 'pie' ? MODELS.rubblette() : MODELS.gerald(); if (k === 'pie') g.scale.setScalar(.6); BV.scene.add(g);
+    const a = over(u, .8), b = over(t, .6), q = timeRing(() => over(t, .6), .8); await tween(.8, p => { g.position.lerpVectors(a, b, p); g.position.y += Math.sin(p * Math.PI) * 2; g.rotation.x = p * 14; });
+    const n = await q; harm(t, (k === 'pie' ? 110 + S.lvl * 9 : 26 + S.lvl * 7) * MULT[n], n, k === 'pie' ? 'PIE' : 'GERALD'); BV.scene.remove(g); if (k === 'gerald') { B.gerald = true; await wait(.5); return; }
+  }
+  if (k === 'honey') restore(t, 40); if (k === 'bighoney') restore(t, 120); if (k === 'kindling') restore(t, t.max / 2);
+  if (k === 'oil') glow(15); if (k === 'mtoast') glow(35); if (k === 'salts') { cure(t); popText(over(t), 'Refreshed!', 'heal'); Snd.fx('heal'); }
+  if (k === 'pudding') { cure(t); restore(t, t.max); } if (k === 'stew') all.forEach(h => restore(h, 60));
+  if (k === 'jam') { all.forEach(h => { h.pep = 4; popText(over(h), 'Pepped!', 'heal'); }); Snd.fx('heal'); }
+  if (k === 'tea') { all.forEach(h => { cure(h); h.veil = 3; popText(over(h), 'Cosy!', 'heal'); }); Snd.fx('heal'); }
+  S.bag[k]--; B.team.forEach(card); await wait(.6);
+}
 async function heroTurn(u) {
-  u.brace = false; card(u); u.card.classList.add('turn'); BV.look.set(-.45, .5, 0); BV.zoom = .97; let last = 0;
+  u.brace = false; card(u); if (await suffer(u)) return;
+  u.card.classList.add('turn'); BV.look.set(-.45, .5, 0); BV.zoom = .97; let last = 0;
   try {
     for (; ;) {
-      const foes = B.foes.filter(alive), team = B.team;
-      const c = await choose({ place: 'fight main', title: u.name, at: last, items: [{ label: 'Strike', tip: 'Press as the ring closes for extra damage.' }, { label: 'Arts', note: S.glow + ' Glow', off: u.dim > 0 && 'Snuffed! No Arts until it wears off.', tip: 'Special moves that spend Glow.' }, { label: 'Satchel', tip: 'Use an item.' }, { label: 'Brace', tip: 'Take half damage and recover 5 Glow.' }, { label: 'Run away', off: B.o.boss && 'It would only follow you home.', tip: 'Heroically, in the other direction.' }] }); last = c;
-      if (c === 0) { const t = await aim(foes, 'Strike whom?'); if (t) return await strike(u, t); }
-      if (c === 1) {
-        const arts = ARTS.filter(a => a.who === u.id && a.lvl <= S.lvl), i = await choose({ place: 'fight', title: 'Arts', cancel: true, items: arts.map(a => ({ label: a.name, note: a.cost + (a.el ? ' · ' + EL[a.el] : ''), tip: a.tip, off: a.cost > S.glow && 'Not enough Glow.' })) }); if (i < 0) continue;
-        const a = arts[i], t = a.at === 'foe' ? await aim(foes, a.name) : a.at === 'ally' ? await aim(team.filter(alive), a.name) : a; if (t) return await art(u, a, t);
+      const foes = foesUp(), team = B.team, bench = S.team.filter(id => !team.some(x => x.id === id) && S.hp[id] > 0);
+      const cmd = [
+        ['strike', { label: 'Strike', tip: 'Press as the ring closes for extra damage.' }],
+        ['arts', { label: 'Arts', note: S.glow + ' Glow', off: u.dim > 0 && 'Snuffed! No Arts until it wears off.', tip: 'Special moves that spend Glow.' }],
+        ['bag', { label: 'Satchel', tip: 'Use an item.' }],
+        ['brace', { label: 'Brace', tip: 'Take half damage and recover 5 Glow.' }],
+        ['team', { label: 'Team-Up', off: S.gauge < 100 && 'Fill the gauge with well-timed presses first.', tip: 'Spend the full gauge on something ridiculous.' }],
+        ...(bench.length ? [['swap', { label: 'Swap', tip: 'Tag in a friend. Uses this turn.' }]] : []),
+        ['run', { label: B.o.practice ? 'Finish' : 'Run away', off: B.o.boss && 'It would only follow you home.', tip: B.o.practice ? 'Stop practising.' : 'Heroically, in the other direction.' }]];
+      last = await choose({ place: 'fight main', title: u.name, at: last, items: cmd.map(c => c[1]) }); const c = cmd[last][0];
+      if (c === 'strike') { const t = await aim(foes, 'Strike whom?'); if (t) return await strike(u, t); }
+      if (c === 'arts') {
+        const arts = ARTS.filter(a => a.who === u.id && a.lvl <= S.lvl);
+        const i = await choose({ place: 'fight', title: 'Arts', cancel: true, items: arts.map(a => ({ label: a.name, note: cost(a) + (a.el ? ' · ' + EL[a.el] : ''), tip: a.tip, off: (cost(a) > S.glow && 'Not enough Glow.') || (a.once && B.used[a.id] && 'The mug is empty.') })) }); if (i < 0) continue;
+        const a = arts[i], t = a.at === 'foe' ? await aim(foes, a.name) : a.at === 'ally' ? await aim(teamUp(), a.name) : a; if (t) return await art(u, a, t);
       }
-      if (c === 2) {
+      if (c === 'bag') {
         const ks = Object.keys(ITEMS).filter(k => S.bag[k] > 0); if (!ks.length) { toast('The satchel contains lint, and a second, older lint.'); continue; }
         const i = await choose({ place: 'fight', title: 'Satchel', cancel: true, items: ks.map(k => ({ label: ITEMS[k].name, note: k === 'gerald' ? '' : '×' + S.bag[k], tip: ITEMS[k].tip, off: (k === 'gerald' && B.gerald && 'Gerald is resting.') || (k === 'kindling' && team.every(alive) && 'Nobody has fainted. Yet.') })) }); if (i < 0) continue;
-        const k = ks[i], it = ITEMS[k], t = it.at === 'foe' ? await aim(foes, 'Throw Gerald at?') : it.at === 'party' ? 1 : await aim(team.filter(x => it.at === 'fallen' ? !alive(x) : alive(x)), it.name); if (!t) continue;
-        if (k === 'honey') restore(t, 40); if (k === 'kindling') { restore(t, t.max / 2); } if (k === 'oil') { S.glow = Math.min(S.maxGlow, S.glow + 15); Snd.fx('heal'); team.forEach(card); }
-        if (k === 'gerald') { B.gerald = true; const g = MODELS.gerald(); BV.scene.add(g); const a = over(u, .8), b = over(t, .6), q = timeRing(() => over(t, .6), .8); await tween(.8, p => { g.position.lerpVectors(a, b, p); g.position.y += Math.sin(p * Math.PI) * 2; g.rotation.x = p * 14; }); const n = await q; harm(t, (26 + S.lvl * 7) * MULT[n], n, 'GERALD'); BV.scene.remove(g); } else S.bag[k]--;
-        await wait(.6); return;
+        const k = ks[i], it = ITEMS[k], t = it.at === 'foe' ? await aim(foes, 'Throw it at?') : it.at === 'party' ? 1 : await aim(team.filter(x => it.at === 'fallen' ? !alive(x) : alive(x)), it.name); if (t) return await useItem(u, k, t);
       }
-      if (c === 3) { u.brace = true; S.glow = Math.min(S.maxGlow, S.glow + 5); popText(over(u), '+5 Glow', 'heal'); B.team.forEach(card); Snd.fx('block'); await wait(.45); return; }
-      if (c === 4) { if (Math.random() < .75) { B.ran = true; toast('You left. Bravely.'); for (const h of B.team.filter(alive)) moveTo(h, new V3(-10, 0, h.home.z), .7); await wait(.7); } else { toast('You tripped over your own bravery.'); await wait(.8); } return; }
+      if (c === 'brace') { u.brace = true; S.glow = Math.min(S.maxGlow, S.glow + 5); popText(over(u), '+5 Glow', 'heal'); B.team.forEach(card); Snd.fx('block'); await wait(.45); return; }
+      if (c === 'team') { const i = await choose({ place: 'fight', title: 'Team-Up', cancel: true, items: TEAM.map(t => ({ label: t.name, tip: t.tip })) }); if (i >= 0) return await together(u, TEAM[i].id); }
+      if (c === 'swap') {
+        const i = await choose({ place: 'fight', title: 'Tag in', cancel: true, items: bench.map(id => ({ label: HERO[id].name, note: S.hp[id] + '/' + stat(id, 'hp') })) }); if (i < 0) continue;
+        S.hp[u.id] = u.hp; await moveTo(u, new V3(-9, 0, u.home.z), .4); BV.scene.remove(u.m); u.gone = true;
+        const n = makeHero(bench[i], u.slot), h = n.home.clone(); n.m.position.set(-9, 0, h.z); B.team[B.team.indexOf(u)] = n; makeCard(n); u.card.replaceWith(n.card); toast(n.name + ' tags in!'); await moveTo(n, h, .45, .8); return;
+      }
+      if (c === 'run') {
+        if (B.o.practice || Math.random() < .75) { B.ran = true; toast(B.o.practice ? 'The dummy wishes you well.' : 'You left. Bravely.'); if (!B.o.practice) S.stats.fled++; for (const h of teamUp()) moveTo(h, new V3(-10, 0, h.home.z), .7); await wait(.7); }
+        else { toast('You tripped over your own bravery.'); await wait(.8); } return;
+      }
     }
-  } finally { u.card.classList.remove('turn'); BV.look.set(0, .5, 0); BV.zoom = 1; for (const h of B.team) { for (const k of ['pep', 'veil', 'dim']) if (h === u && h[k] > 0) h[k]--; card(h); } }
+  } finally { u.card.classList.remove('turn'); BV.look.set(0, .5, 0); BV.zoom = 1; for (const k of ['pep', 'veil', 'dim']) if (u[k] > 0) u[k]--; if (!u.gone) card(u); }
 }
 async function strike(u, t) {
-  const near = t.m.position.clone().add(new V3(t.big ? -1.5 : -1, 0, .15)); await moveTo(u, near.clone().add(new V3(-1.1, 0, 0)), .32);
+  const near = t.m.position.clone().add(new V3(t.big ? -1.5 : -1, 0, .15)); near.y = 0; await moveTo(u, near.clone().add(new V3(-1.1, 0, 0)), .32);
   const q = timeRing(() => over(t, .6), .72); await wait(.36); moveTo(u, near, .34, .9); u.m.swing = 0; await wait(.18); u.m.swing = 1; const n = await q;
-  if (n) popText(over(t, 1.7), CHEER[n], n === 2 ? 'great' : 'good'); const [d, w] = hitFor(u, t, u.atk, 1, MULT[n]); harm(t, d, n, w); await wait(.32); await moveTo(u, u.home, .3, .6);
+  cheerAt(over(t, 1.7), n); const [d, w] = hitFor(u, t, u.atk, 1, MULT[n]); harm(t, d, n, w); await wait(.32); await moveTo(u, u.home, .3, .6);
 }
+const ail = (t, st, n) => { if (t.big && st === 'sleepy') return popText(over(t), 'Wide awake'); t[st] = n; card(t); popText(over(t, 1.9), title1(st), 'good'); };
 async function art(u, a, t) {
-  S.glow -= a.cost; B.team.forEach(card); toast(a.name); u.m.swing = 1; burst(over(u, 1.2), '#ffe9a0', 16, 2.5); await wait(.4);
-  const all = () => a.at === 'foes' ? B.foes.filter(alive) : alive(t) ? [t] : [], mid = () => a.at === 'foes' ? new V3(2.6, .8, .3) : over(t, .6);
+  S.glow -= cost(a); B.used[a.id] = 1; B.team.forEach(card); toast(a.name); u.m.swing = 1; burst(over(u, 1.2), a.el === 'dark' ? '#a58ae6' : '#ffe9a0', 16, 2.5); await wait(.4);
+  const all = () => a.at === 'foes' ? foesUp() : alive(t) ? [t] : [], mid = () => a.at === 'foes' ? new V3(2.6, .8, .3) : over(t, .6), up = () => mid().add(new V3(0, 1, 0));
+  const base = ['light', 'wind', 'dark'].includes(a.el) ? u.mag : u.atk; let n = 0;
   if (a.kind === 'rings') for (let i = 0; i < 3 && all().length; i++) {
-    const q = timeRing(mid, .62); if (a.el === 'light') bolt(over(u, 1.2), mid(), '#ffd97a', .6); else { Snd.fx('gust'); for (let j = 0; j < 5; j++) bolt(over(u, .4 + j * .3), mid().add(new V3(1, (Math.random() - .5) * 2, (Math.random() - .5) * 2)), '#bff3e4', .6); }
-    const n = await q; u.m.swing = 1; if (n) popText(mid().add(new V3(0, .9, 0)), CHEER[n], n === 2 ? 'great' : 'good'); for (const x of all()) { const [d, w] = hitFor(u, x, u.mag, a.pow * 1.25, MULT[n], a.el); harm(x, d, n, w); } await wait(.24);
+    const q = timeRing(mid, .62);
+    if (a.el !== 'wind') swingBolt(over(u, 1.2), mid(), a.el, .6); else { Snd.fx('gust'); for (let j = 0; j < 5; j++) swingBolt(over(u, .4 + j * .3), mid().add(new V3(1, (Math.random() - .5) * 2, (Math.random() - .5) * 2)), 'wind', .6); }
+    n = await q; u.m.swing = 1; cheerAt(up(), n); for (const x of all()) { const [d, w] = hitFor(u, x, base, a.pow * 1.25, MULT[n], a.el); harm(x, d, n, w); } await wait(.24);
+  }
+  if (a.kind === 'ring' && (a.pow || a.st)) {
+    const q = timeRing(mid, .75); swingBolt(over(u, 1.2), mid(), a.el || 'light', .73); n = await q; cheerAt(up(), n);
+    for (const x of all()) { if (a.pow) { const [d, w] = hitFor(u, x, base, a.pow * 1.2, MULT[n], a.el); harm(x, d, n, w); } if (a.st && n && alive(x)) ail(x, a.st, n + 1); }
   }
   if (a.kind === 'needle') {
-    const n = await timeNeedle(a.id === 'bell' ? 'Ring it dead centre' : 'Drop it dead centre'); u.m.swing = 1;
-    if (a.id === 'anchor') { const g = new THREE.Mesh(new Kit().add(G.cyl(.09, .09, 1.6, 8), '#6d8299', 0, 0, 0).add(G.ring(.55, .1, Math.PI), '#6d8299', 0, -.4, 0, { r: [0, 0, Math.PI] }).add(G.ring(.18, .05), '#6d8299', 0, .95, 0).bake(), worldMat), p = over(t, .8); BV.scene.add(g); await tween(.4, k => g.position.set(p.x, p.y + 7 * (1 - k * k), p.z)); setTimeout(() => BV.scene.remove(g), 450); } else { Snd.fx('bell'); BV.shake = .6; await wait(.3); }
-    if (n) popText(mid().add(new V3(0, 1, 0)), CHEER[n], n === 2 ? 'great' : 'good'); for (const x of all()) { const [d, w] = hitFor(u, x, u.atk, a.pow, MULT[n], a.el); harm(x, d, n, w); if (a.id === 'bell' && n === 2 && !x.big && alive(x)) { x.stun = 1; card(x); } }
+    n = await timeNeedle({ bell: 'Ring it dead centre', bed: 'Tuck it in, dead centre' }[a.id] || 'Drop it dead centre'); u.m.swing = 1;
+    if (a.id === 'anchor') { const g = new THREE.Mesh(new Kit().add(G.cyl(.09, .09, 1.6, 8), '#6d8299', 0, 0, 0).add(G.ring(.55, .1, Math.PI), '#6d8299', 0, -.4, 0, { r: [0, 0, Math.PI] }).add(G.ring(.18, .05), '#6d8299', 0, .95, 0).bake(), worldMat), p = over(t, .8); BV.scene.add(g); await tween(.4, k => g.position.set(p.x, p.y + 7 * (1 - k * k), p.z)); wait(.45).then(() => BV.scene.remove(g)); }
+    else if (a.id === 'flop') { await moveTo(u, new V3(2.4, 0, .4), .55, 3); BV.shake = 1; Snd.fx('splash'); burst(new V3(2.6, .3, .4), '#9fe0ff', 40, 6); }
+    else { Snd.fx(a.id === 'bell' ? 'bell' : 'door'); BV.shake = .6; await wait(.3); }
+    cheerAt(up(), n);
+    for (const x of all()) { const [d, w] = hitFor(u, x, base, a.pow, MULT[n], a.el); harm(x, d, n, w); if (a.id === 'bell' && n === 2 && !x.big && alive(x)) { x.stun = 1; card(x); } if (a.st && n && alive(x)) ail(x, a.st, n + 1); }
+    if (a.id === 'flop') { await wait(.3); await moveTo(u, u.home, .4, 1.2); }
   }
-  if (a.id === 'mend') { const n = await timeRing(() => over(t, .6), .8); restore(t, 24 + u.mag * [.8, 1.4, 2][n]); }
-  if (a.id === 'chat') { const n = await timeRing(() => over(t, .6), .8); t.known = true; if (n === 2 && !t.big) t.stun = 1; card(t); await bubble(() => over(t, 1.7), pick(t.d.talk), 3); if (n === 2 && !t.big) popText(over(t), 'Distracted', 'good'); }
-  if (a.kind === 'mash') { const n = await timeMash(a.id === 'stoke' ? 'Mash to shout encouragement' : 'Mash to tuck them in'), k = a.id === 'stoke' ? 'pep' : 'veil', len = (a.id === 'stoke' ? 2 : 1) + n; for (const h of B.team.filter(alive)) { h[k] = len + (h === u ? 1 : 0); card(h); popText(over(h), k === 'pep' ? 'Pepped!' : 'Cosy!', 'heal'); burst(over(h, .6), '#ffd97a', 10, 2); } Snd.fx('heal'); }
+  if (a.id === 'mend') { n = await timeRing(() => over(t, .6), .8); restore(t, 24 + u.mag * [.8, 1.4, 2][n]); }
+  if (a.id === 'chat') { n = await timeRing(() => over(t, .6), .8); t.known = true; if (n === 2 && !t.big) t.stun = 1; card(t); await bubble(() => over(t, 1.7), pick(t.d.talk), 3); if (n === 2 && !t.big) popText(over(t), 'Distracted', 'good'); }
+  if (a.id === 'stand') { u.taunt = 3; u.brace = true; card(u); popText(over(u), 'Over here!', 'great'); Snd.fx('block'); }
+  if (a.kind === 'mash') {
+    n = await timeMash({ stoke: 'Mash to shout encouragement', veil: 'Mash to tuck them in', tea: 'Mash to pour the tea', cocoa: 'Mash to stir the cocoa' }[a.id]);
+    if (a.id === 'cocoa') { const g = [12, 18, 26][n]; S.glow = Math.min(S.maxGlow, S.glow + g); popText(over(u), '+' + g + ' Glow', 'heal'); B.team.forEach(card); }
+    else if (a.id === 'tea') for (const h of teamUp()) restore(h, 20 + u.mag * [.8, 1.3, 1.8][n]);
+    else { const k = a.id === 'stoke' ? 'pep' : 'veil', len = (k === 'pep' ? 2 : 1) + n; for (const h of teamUp()) { h[k] = len + (h === u ? 1 : 0); card(h); popText(over(h), k === 'pep' ? 'Pepped!' : 'Cosy!', 'heal'); burst(over(h, .6), '#ffd97a', 10, 2); } }
+    Snd.fx('heal');
+  }
   await wait(.5);
 }
-function bolt(a, b, color, dur) { const m = new THREE.Mesh(new Kit().ball(.16, color, 0, 0, 0).bake(), glowMat); BV.scene.add(m); return tween(dur, p => { m.position.lerpVectors(a, b, p); m.position.y += Math.sin(p * Math.PI) * .7; if (Math.random() < .4) burst(m.position, color, 1, .8); }).then(() => BV.scene.remove(m)); }
+async function together(u, id) { // Team-Ups: the whole party at once
+  gauge(-100); S.stats.teams++; const mates = teamUp(), sum = mates.reduce((a, h) => a + h.atk + h.mag * .5, 0); toast(TEAM.find(t => t.id === id).name + '!'); Snd.fx('level');
+  for (const h of mates) { burst(over(h, .8), '#ffe08a', 18, 4); moveTo(h, h.home, .4, 1); } await wait(.5);
+  if (id === 'hug') {
+    const n = await timeMash('Mash to hug harder'); for (const h of B.team) moveTo(h, new V3(-3 + (h.slot - 1) * .5, 0, .5 + h.slot * .1), .3, .5); await wait(.4);
+    for (const h of B.team) { cure(h); restore(h, h.max * [.45, .7, 1][n]); } await wait(.5);
+  }
+  if (id === 'conga') for (let i = 0; i < 3 && foesUp().length; i++) {
+    const c = () => new V3(2.6, .8, .3), q = timeRing(c, .7); mates.forEach((h, j) => wait(j * .06).then(() => moveTo(h, new V3((i % 2 ? .4 : 4.2) - j * .7, 0, 1.5 - j * .5), .55, .8)));
+    const n = await q; cheerAt(new V3(2.6, 1.8, .3), n); for (const x of foesUp()) harm(x, hitFor(u, x, sum, .42, MULT[n])[0], n); await wait(.3);
+  }
+  if (id === 'lamp') {
+    const t = foesUp().sort((a, b) => b.hp - a.hp)[0], n = await timeNeedle('Everybody shine, dead centre'); for (let i = 0; i < 9; i++) bolt(over(mates[i % mates.length], 1), over(t, .7), '#ffe08a', .3 + i * .05);
+    await wait(.5); cheerAt(over(t, 1.9), n); BV.shake = 1; harm(t, hitFor(u, t, sum, 1.7, MULT[n], 'light')[0], n);
+  }
+  for (const h of B.team) if (alive(h)) moveTo(h, h.home, .35, .6); await wait(.6);
+}
+function bolt(a, b, color, dur) { const m = new THREE.Mesh(new Kit().ball(.16, color, 0, 0, 0).bake(), glowMat); BV.scene.add(m); return tween(dur, p => { m.position.lerpVectors(a, b, p); m.position.y += Math.sin(p * Math.PI) * .7; if (Math.random() < .4) burst(m.position, color, 1, .8); }).then(() => { BV.scene.remove(m); m.geometry.dispose(); }); }
 
 async function foeTurn(u) {
-  if (u.stun > 0) { u.stun--; card(u); popText(over(u), 'Dizzy', ''); await wait(.6); return; }
-  const rage = u.d.rage && u.hp < u.max * .5; if (rage && !u.raged) { u.raged = true; BV.shake = 1; Snd.fx('door'); toast('The Snuffer is overtired!'); await bubble(() => over(u, 1.9), 'That is IT. No dessert.', 2.4); }
-  const team = B.team.filter(alive); if (!team.length) return; const mv = pick(rage ? u.d.rage : u.d.moves), t = pick(team), marks = mv.all ? team : [t]; toast(u.name + ': ' + mv.n); if (mv.sfx) Snd.fx(mv.sfx);
-  const mid = () => mv.all ? new V3(-3, .8, .5) : over(t, .6), ranged = mv.all || mv.shot;
-  await wait(.35); if (!ranged) await moveTo(u, t.m.position.clone().add(new V3(u.big ? 2.6 : 2, u.home.y, .1)), .4);
+  if (u.stun > 0) { u.stun--; card(u); popText(over(u), 'Dizzy'); await wait(.6); return; } if (await suffer(u)) return;
+  const PH = u.d.phases || (u.d.rage ? [[.5, u.d.cry, u.d.rage]] : []), k = PH.filter(x => u.hp < u.max * x[0]).length;
+  if (k > (u.ph || 0)) { u.ph = k; BV.shake = 1; Snd.fx('door'); Pad.rumble(.9, 400); toast(u.name + ' is getting serious!'); await bubble(() => over(u, 1.9), PH[k - 1][1], 2.4); }
+  const team = teamUp(); if (!team.length) return;
+  const mv = pick(k ? PH[k - 1][2] : u.d.moves), t = team.find(x => x.taunt > 0) || pick(team), marks = mv.all ? team : [t]; toast(u.name + ': ' + mv.n); if (!mv.p) { await wait(.7); return; } if (mv.sfx) Snd.fx(mv.sfx);
+  const mid = () => mv.all ? new V3(-3, .8, .5) : over(t, .6), ranged = mv.all || mv.shot, reach = u.big ? 2.6 : 2;
+  await wait(.35); if (!ranged) await moveTo(u, t.m.position.clone().add(new V3(reach, u.home.y, .1)), .4);
   for (let i = 0; i < (mv.twice ? 2 : 1); i++) {
-    const dur = rage ? .66 : .78, st = calm ? 0 : mv.stall || 0, q = timeRing(mid, dur, st); u.m.swing = 0;
+    const dur = k ? .68 : .78, st = calm ? 0 : mv.stall || 0, q = timeRing(mid, dur, st); u.m.swing = 0;
     if (ranged) { u.m.swing = 1; for (const x of marks) bolt(over(u, 1), over(x, .6), mv.shot || (u.id === 'goose' ? '#ffffff' : '#7fd6de'), dur + st); }
-    else { await wait(dur * .5 + st); u.m.swing = 1; tween(dur * .5, p => { u.m.position.x = t.home.x + (u.big ? 2.6 : 2) - Math.sin(p * Math.PI / 2) * (u.big ? 1.1 : 1.1); }); }
-    const n = await q; for (const x of marks) if (alive(x)) {
-      const g = [1, .5, 0][n] * (x.brace ? .5 : 1) * (x.veil > 0 ? .5 : 1), d = (u.atk * mv.p * (.93 + Math.random() * .14) - x.def * .55) * g;
-      if (n === 2) { popText(over(x), 'Blocked!', 'great'); Snd.fx('block'); burst(over(x, .7), '#9fe0ff', 10, 3); } else { if (n) popText(over(x, 1.7), 'Softened', 'good'); harm(x, d); Snd.fx('hurt'); if (mv.dim && alive(x) && !n) { x.dim = 2; card(x); popText(over(x, 1.9), 'Snuffed', 'bad'); } }
+    else { await wait(dur * .5 + st); u.m.swing = 1; tween(dur * .5, p => { u.m.position.x = t.home.x + reach - Math.sin(p * Math.PI / 2) * 1.1; }); }
+    const n = await q;
+    for (const x of marks) if (alive(x)) {
+      const g = [1, .5, 0][n] * (x.brace ? .5 : 1) * (x.veil > 0 ? .5 : 1), d = (u.atk * mv.p * (.93 + Math.random() * .14) - x.def * (x.soggy > 0 ? .28 : .55)) * g;
+      if (n === 2) { popText(over(x), 'Blocked!', 'great'); Snd.fx('block'); burst(over(x, .7), '#9fe0ff', 10, 3); if (!ranged && alive(u)) { popText(over(u, 1.6), 'Counter!', 'good'); harm(u, x.atk * (wears(x, 'counter') ? 1.05 : .35)); } continue; }
+      if (n) popText(over(x, 1.7), 'Softened', 'good'); harm(x, d); Snd.fx('hurt'); if (n || !alive(x)) continue;
+      const dry = wears(x, 'dry'); if (mv.dim && !dry) { x.dim = 2; popText(over(x, 1.9), 'Snuffed', 'bad'); }
+      if (mv.st && !(mv.st === 'soggy' && dry) && !(mv.st === 'sleepy' && wears(x, 'awake'))) { x[mv.st] = 2; popText(over(x, 1.9), title1(mv.st), 'bad'); } card(x);
     }
-    await wait(.3); if (!marks.some(alive)) break;
+    await wait(.3); if (!marks.some(alive) || !alive(u)) break;
   }
-  if (!ranged) await moveTo(u, u.home, .35);
+  if (!ranged && alive(u)) await moveTo(u, u.home, .35);
 }
 
+/* Difficulty: foe attack, foe HP, experience. */
+const DIFF = [[.62, .85, 1], [1, 1, 1], [1.3, 1.25, 1.25]];
 /* Runs a whole battle. Resolves to 'win', 'ran' or 'lost'. */
 async function battle(types, o = {}) {
-  busy++; Snd.fx('encounter'); Snd.play(o.boss ? 'boss' : 'battle'); await iris(false, .4);
-  B = { o, team: [], foes: [] }; battleSet(L.id); const old = view; $('hud').hidden = true; $('fight').hidden = false; $('cards').textContent = $('plates').textContent = '';
-  const HP = [[-2.4, .7], [-3.4, -.8], [-3.7, 1.9]], FP = { 1: [[2.45, .3]], 2: [[2.1, 1.3], [3.1, -.8]], 3: [[1.9, 1.7], [3.2, .4], [2.2, -1.1]] }[types.length];
-  S.team.forEach((id, i) => { const m = MODELS[id](), u = { hero: 1, id, name: HERO[id].name, max: stat(id, 'hp'), hp: S.hp[id], atk: stat(id, 'atk'), def: stat(id, 'def'), mag: stat(id, 'mag'), spd: stat(id, 'spd'), m, home: new V3(HP[i][0], 0, HP[i][1]), mode: 'idle' }; m.position.copy(u.home); m.rotation.y = 1.15; if (u.hp <= 0) m.rotation.x = -1.4; BV.scene.add(m); B.team.push(u); makeCard(u); });
-  types.forEach((id, i) => { const d = FOE[id], m = MODELS[d.model || id](d.big), same = types.filter(x => x === id).length > 1, u = { id, d, name: d.name + (same ? ' ' + 'ABC'[types.slice(0, i + 1).filter(x => x === id).length - 1] : ''), max: d.hp, hp: d.hp, atk: d.atk, def: d.def, spd: d.spd, big: d.big, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' }; m.position.copy(u.home); m.rotation.y = -1.1; BV.scene.add(m); B.foes.push(u); makeCard(u); });
-  view = { scene: BV.scene, cam: BV.cam }; mode = 'battle'; BV.look.set(1.4, .5, 0); BV.zoom = .85; const plates = () => { for (const u of B.foes) pin(u.card, u.m.position.clone().add(new V3(0, -.12, .3))); }; runs.add(plates);
+  busy++; skipScene = false; Snd.fx('encounter'); Snd.play(o.practice ? 'jig' : ['yawn', 'landlord'].includes(types[0]) ? 'finale' : o.boss ? 'boss' : 'battle'); await iris(false, .4);
+  B = { o, team: [], foes: [], used: {}, streak: 0, hurt: 0 }; battleSet(L.id); const old = view, tally = { ...S.stats }; $('hud').hidden = true; $('fight').hidden = false; $('cards').textContent = $('plates').textContent = $('order').textContent = ''; $('streak').hidden = true; gauge(0);
+  const FP = { 1: [[2.45, .3]], 2: [[2.1, 1.3], [3.1, -.8]], 3: [[1.9, 1.7], [3.2, .4], [2.2, -1.1]] }[types.length], [ma, mh, mx] = o.practice ? [1, 1, 1] : DIFF[S.opts.diff], ng = o.practice ? 1 : 1 + S.ng * .55;
+  S.team.slice(0, 3).forEach((id, i) => { const u = makeHero(id, i); B.team.push(u); makeCard(u); });
+  types.forEach((id, i) => {
+    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
+    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng, def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
+    if (gold) m.mat.color.set('#ffcf3f'); m.position.copy(u.home); m.rotation.y = -1.1; BV.scene.add(m); B.foes.push(u); makeCard(u); if (u.big) u.card.classList.add('big');
+  });
+  view = { scene: BV.scene, cam: BV.cam }; mode = 'battle'; BV.look.set(1.4, .5, 0); BV.zoom = .85; const plates = () => { for (const u of B.foes) if (!u.big) pin(u.card, u.m.position.clone().add(new V3(0, -.12, .3))); }; runs.add(plates);
   await iris(true, .4); bubble(() => over(B.foes[0], 1.7), pick(B.foes[0].d.hi), 2); await tween(1.5, p => { BV.look.x = 1.4 * (1 - p); BV.zoom = .85 + .15 * p; });
   if (o.first) { toast('You got the first bonk in!'); for (const f of B.foes) harm(f, f.max * .22); await wait(.5); }
   if (!S.flags.taught) { S.flags.taught = 1; await say('wick', 'Right. Fighting. A ring closes in on the target, and I press just as it touches the circle.', 'Do it when I attack to hit harder. Do it when THEY attack to block. Press ' + (Pad.on ? 'A, or whatever your controller calls the bottom button.' : small ? 'anywhere on screen.' : 'Space or Enter, or click.')); }
   let res = ''; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
-  while (!check()) for (const u of [...B.team, ...B.foes].sort((a, b) => b.spd - a.spd + (Math.random() - .5))) { if (!alive(u)) continue; await (u.hero ? heroTurn(u) : foeTurn(u)); if (check()) break; }
-  S.stats.battles++; for (const u of B.team) S.hp[u.id] = res === 'lost' ? stat(u.id, 'hp') : Math.max(res === 'win' ? 1 : 0, u.hp); if (S.team.every(id => S.hp[id] <= 0)) S.hp.wick = 1;
+  while (!check()) {
+    const q = [...B.team, ...B.foes].map(u => [u, u.spd + Math.random() * .5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    while (q.length) { order(q); const u = q.shift(); if (!alive(u) || u.gone) continue; await (u.hero ? heroTurn(u) : foeTurn(u)); if (check()) break; }
+  }
+  for (const u of B.team) S.hp[u.id] = res === 'lost' || o.practice ? stat(u.id, 'hp') : Math.max(res === 'win' ? 1 : 0, u.hp);
+  if (S.team.every(id => S.hp[id] <= 0)) S.hp.wick = 1; if (!o.practice) S.stats.battles++; $('order').textContent = '';
   if (res === 'win') {
     Snd.fx('level'); B.team.forEach(u => { if (!alive(u)) u.m.rotation.x = 0; }); const cheer = () => { for (const u of B.team) { u.m.position.y = Math.abs(Math.sin(clock * 6 + u.home.x)) * .35; u.m.rotation.y += .06; } }; runs.add(cheer);
-    const xp = types.reduce((a, t) => a + FOE[t].xp, 0), coin = types.reduce((a, t) => a + FOE[t].coin, 0); S.xp += xp; S.coins += coin; S.glow = Math.min(S.maxGlow, S.glow + 4); await wait(.7);
-    if (!o.final) await choose({ title: pick(['Victory!', 'You did a fight!', 'Bonk complete!']), text: [`${xp} experience`, `${coin} coins`, pick(['Wick did a small dance. Nobody saw.', 'The satchel smells of victory, and honey.', 'A nearby frog applauded.', 'Oona is writing this down incorrectly.'])], items: [{ label: 'Onwards' }] });
+    const good = S.stats.good - tally.good, perf = S.stats.perfect - tally.perfect, miss = S.stats.miss - tally.miss, sc = (perf + good * .55) / (good + perf + miss || 1), gr = sc > .82 ? 0 : sc > .62 ? 1 : sc > .4 ? 2 : 3, gold = B.foes[0].gold;
+    if (!gr) S.stats.dazzling++; if (!B.hurt) S.stats.clean++; if (gold) S.stats.golden++;
+    const xp = Math.round(types.reduce((a, t) => a + FOE[t].xp, 0) * mx * (1 + S.ng * .4) * (gold ? 1.5 : 1)), coin = Math.round(types.reduce((a, t) => a + FOE[t].coin, 0) * (gold ? 4 : 1) * [1.6, 1.3, 1.1, 1][gr] * (B.team.some(h => wears(h, 'coins')) ? 1.5 : 1));
+    S.xp += xp; S.coins += coin; S.stats.coins += coin; S.glow = Math.min(S.maxGlow, S.glow + 4); const loot = [];
+    for (const t of types) { S.seen[t] = (S.seen[t] || 0) + 1; const d = DROP[t]; if (d && Math.random() < .6) { S.pantry[d] = (S.pantry[d] || 0) + 1; loot.push(PANTRY[d]); } } await wait(.7);
+    if (!o.final) await choose({ title: pick(['Victory!', 'You did a fight!', 'Bonk complete!']), text: [`Timing: ${['Dazzling', 'Bright', 'Glowing', 'Flickering'][gr]}. ${perf} perfect, ${good} good, ${miss} missed.`, `${xp} experience and ${coin} coins`, ...(loot.length ? ['Picked up: ' + loot.join(', ')] : []), pick(['Wick did a small dance. Nobody saw.', 'The satchel smells of victory, and honey.', 'A nearby frog applauded.', 'Oona is writing this down incorrectly.', 'Somebody sneezed. Nobody admits it.', 'The foe left a two-star review.'])], items: [{ label: 'Onwards' }] });
     while (S.xp >= need()) { S.xp -= need(); S.lvl++; Snd.fx('level'); await levelUp(); } runs.delete(cheer);
   }
-  if (res === 'lost') { await wait(.6); await choose({ title: 'Oh dear', text: ['Everyone fell over.', 'You wake at the last lamp, with a blanket and a strongly worded note.'], items: [{ label: 'Try again' }] }); }
-  await iris(false, .4); runs.delete(plates); for (const u of [...B.team, ...B.foes]) BV.scene.remove(u.m); $('fight').hidden = true; $('hud').hidden = false; view = old; mode = 'field'; B = null; Snd.play(AREAS[L.id].music);
-  if (res === 'lost') { S.glow = S.maxGlow; const c = S.lamp; load(c.area, c.x, c.z, c.f); } hud(); save(); await iris(true, .4); busy--; return res;
+  if (res === 'lost') { S.stats.lost++; await wait(.6); await choose({ title: 'Oh dear', text: ['Everyone fell over.', 'You wake at the last lamp, with a blanket and a strongly worded note.', ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: [{ label: 'Try again' }] }); }
+  await iris(false, .4); runs.delete(plates); for (const u of [...B.team, ...B.foes]) { BV.scene.remove(u.m); u.m.traverse(q => q.geometry && q.geometry.dispose()); }
+  $('fight').hidden = true; $('hud').hidden = false; view = old; mode = 'field'; B = null; Snd.play(AREAS[L.id].music);
+  if (res === 'lost') { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); const c = S.lamp; load(c.area, c.x, c.z, c.f); }
+  hud(); save(); await iris(true, .4); busy--; return res;
 }
 const need = () => 22 + S.lvl * 20;
 async function levelUp() {
   const news = ARTS.filter(a => a.lvl === S.lvl && S.team.includes(a.who)).map(a => HERO[a.who].name + ' learned ' + a.name + '!');
-  const i = await choose({ title: 'Level ' + S.lvl + '!', text: [...news, 'Everyone gets better at everything. Pick a bonus:'], items: [{ label: 'Hearty', note: '+8 HP each' }, { label: 'Bonky', note: '+2 attack each' }, { label: 'Glowy', note: '+6 max Glow' }] });
-  if (i === 0) S.boost.hp += 8; if (i === 1) S.boost.atk += 2; if (i === 2) S.maxGlow += 6; S.maxGlow += 2; for (const id of S.team) S.hp[id] = stat(id, 'hp'); S.glow = S.maxGlow;
+  const i = await choose({ title: 'Level ' + S.lvl + '!', text: [...news, 'Everyone gets better at everything. Pick a bonus:'], items: [{ label: 'Hearty', note: '+8 HP each' }, { label: 'Bonky', note: '+2 attack and Arts' }, { label: 'Glowy', note: '+6 max Glow' }, { label: 'Zippy', note: '+1 speed, +1 defence' }] });
+  if (i === 0) S.boost.hp += 8; if (i === 1) S.boost.atk += 2; if (i === 2) S.maxGlow += 6; if (i === 3) { S.boost.spd = (S.boost.spd || 0) + 1; S.boost.def += 1; }
+  S.maxGlow += 2; for (const id of S.team) S.hp[id] = stat(id, 'hp'); S.glow = S.maxGlow;
 }

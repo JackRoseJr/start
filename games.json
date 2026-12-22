@@ -6,7 +6,7 @@
       "title": "Wick and the Long Dusk",
       "path": "games/wick/index.html",
       "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
-      "tagline": "Someone turned off the lighthouse. You are the nearest lamp.",
+      "tagline": "Someone turned off the lighthouse. You are the nearest lamp. Now in clay.",
       "genres": [
         "RPG",
         "Adventure",
@@ -37,29 +37,45 @@
         ],
         [
           "games/wick/art/shot4.jpg",
-          "Travel between places on the bay map"
+          "Conveyor belts and falling cutlery in Spoonfall Quarry"
         ],
         [
           "games/wick/art/shot5.jpg",
-          "Baron Honkington, who has somebody else's trousers"
+          "Forkenstein, who would like his spoon back"
         ],
         [
           "games/wick/art/shot6.jpg",
-          "The Snuffer would like everyone to go to bed"
+          "Riding the updraft on Cloudberry Heights"
+        ],
+        [
+          "games/wick/art/shot7.jpg",
+          "Seven places on the bay map"
+        ],
+        [
+          "games/wick/art/shot8.jpg",
+          "Herding sheep inside a giant's dream"
+        ],
+        [
+          "games/wick/art/shot9.jpg",
+          "The Big Yawn, up well past its bedtime"
         ]
       ],
       "about": [
         "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
-        "Walk, jump and ride rafts through four places on the bay. Bonk a foe before it reaches you for a head start, then fight in turns: press as the ring closes to hit harder when you attack, and to block when they do.",
-        "Between lamps there are four side missions: a lost rock called Gerald, five runaway pickles, a dash against the clock, and a goose."
+        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending.",
+        "Walk, jump, bounce and ride through seven places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
+        "Between lamps there are ten side missions, cooking, fishing, bounties, 21 odd socks, a foe journal and twenty badges. The full list of 100 upgrades is in the game's menu."
       ],
       "features": [
-        "Turn-based battles with timed presses",
-        "3 heroes with 8 Arts",
-        "3 boss fights",
-        "4 side missions",
-        "World map",
-        "Relaxed timing option",
+        "7 places and a full story",
+        "4 heroes with 18 Arts",
+        "Team-Up moves",
+        "7 boss fights",
+        "10 side missions",
+        "Charms, cooking and fishing",
+        "3 difficulty levels",
+        "Photo mode",
+        "New Game Plus",
         "Works offline"
       ],
       "controls": [
@@ -89,7 +105,12 @@
           "Enter, Esc"
         ],
         [
-          "Menu and quest log",
+          "Skip a scene",
+          "B",
+          "Esc"
+        ],
+        [
+          "Menu, map and quest log",
           "Start or Y",
           "M or Esc"
         ]
