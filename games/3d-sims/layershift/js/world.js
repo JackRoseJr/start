@@ -53,7 +53,7 @@ function buildRoom(){
  [[-5.3,4.3],[5.3,4.4]].forEach(([x,z])=>{cy(.2,.16,.34,mat(0x8a5a3a),x,.17,z,scene);for(let i=0;i<6;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),mat(0x2f8a4a,{roughness:.9}));l.position.set(x+rnd(-.14,.14),.5+rnd(0,.35),z+rnd(-.14,.14));scene.add(l)}});
 }
 let boardNotes,benchParts,clockCtx,clockTex,monCtx,monTex,shelfSpools;
-function sign(txt,col,w,h,font){const t=tex(512,96,(c,W2,H2)=>{c.fillStyle='#10141a';c.fillRect(0,0,W2,H2);c.font='700 '+(font||52)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.shadowColor=col;c.shadowBlur=14;c.fillStyle=col;c.fillText(txt,W2/2,H2/2+2)});return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}))}
+function sign(txt,col,w,h,font){const t=tex(512,96,(c,W2,H2)=>{c.fillStyle='#10141a';c.fillRect(0,0,W2,H2);c.font='700 '+Math.min(font||52,Math.floor(780/txt.length))+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.shadowColor=col;c.shadowBlur=14;c.fillStyle=col;c.fillText(txt,W2/2,H2/2+2)});return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}))}
 function buildStations(){
  // materials shelf (left wall)
  const shelf=new THREE.Group();shelf.position.set(-5.7,0,-.6);shelf.rotation.y=PI/2;scene.add(shelf);

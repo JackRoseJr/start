@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Layer Shift — 3D Fabrication Simulator</title>
+<title>Layer Shift 2.0</title>
+<!-- Produced by Jack Orville Rose Jr -->
 <style>
 :root{--bg:#10141a;--pn:#171d26;--pn2:#1e2632;--ln:#2b3544;--tx:#e6ebf2;--mu:#8d9aae;--ac:#ff8a2b;--ac2:#2fd4c0;--ok:#4cd689;--wn:#f2c14e;--bd:#ff6b5e}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
@@ -106,6 +107,8 @@ pre.ref{background:#06090d;border:1px solid var(--ln);border-radius:8px;padding:
 <script src="js/supplies-ls.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/mobile-ls.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="js/upgrade.js"></script>
 <script>
 (function(){
  const LS=window.LS,$=s=>document.querySelector(s),WARPS=[1,10,60,120,300,1000];
@@ -117,6 +120,5 @@ pre.ref{background:#06090d;border:1px solid var(--ln);border-radius:8px;padding:
  try{LS.UI.initDrop();LS.G.boot()}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="position:fixed;top:0;left:0;z-index:99;background:#400;color:#fff;padding:10px;max-width:100%;white-space:pre-wrap">Startup error: '+e.message+'\n'+e.stack+'</pre>');throw e}
 })();
 </script>
-<div id="lastUpdateStamp" style="position:fixed;right:6px;bottom:4px;font-size:8pt;line-height:1.2;color:#777;background:transparent;border-radius:0;z-index:2147483647;pointer-events:none;user-select:none;margin:0;padding:0">Last updated: 2026-12-04 20:38 EST</div>
 </body>
 </html>
