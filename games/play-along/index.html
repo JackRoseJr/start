@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="stylesheet" href="../practice-deck/kit.css"><script src="../practice-deck/kit.js"></script><script src="../practice-deck/sampler.js"></script>
+<meta charset="utf-8">
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141a3a'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%23d9b04c'/%3E%3Cpath d='M0 22q8-7 16 0t16 0v10H0z' fill='%2333459a'/%3E%3Ccircle cx='12' cy='23' r='5' fill='%23d8241f'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play-Along Studio</title>
+<meta name="description" content="Turn Guitar Pro (gp3/gp4/gp5/gpx/gp) and MIDI files into chord-chart play-along videos with every instrument animated on fretboards, keyboards and drum kits. Batch import, drag-and-drop layout, MP4 export, all in the browser.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a href="../../index.html" data-library class="home">Library</a><span class="logo">♪</span><b>Play-Along Studio</b><span class="sub">tabs &amp; MIDI → chord-chart videos</span></div>
+  <div class="topbtns">
+    <button id="btnReset" title="Clear every song, setting and saved layout">Reset all</button>
+    <button id="btnExport" class="primary" disabled>Export MP4</button>
+    <button id="btnExportAll" disabled>Export all</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="side">
+    <section class="card" id="libCard">
+      <h2>Library <span id="libCount" class="count"></span></h2>
+      <p class="hint">Click a title to open it. <b>+</b> adds it to your Songs list, for exporting many at once.</p>
+      <label>Category<select id="libCat"></select></label>
+      <label>Key for library songs<select id="libKey"><option value="">Original keys</option></select></label>
+      <div class="row"><input id="libSearch" type="search" placeholder="Search title, key, style, scale…" aria-label="Search the library"><select id="libLevel" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+      <ul id="libList" class="songs lib"></ul>
+      <div class="row pager"><button id="libPrev" aria-label="Previous page">‹</button><span id="libPage" class="hint"></span><button id="libNext" aria-label="Next page">›</button><button id="libAddAll">Add all matches</button></div>
+    </section>
+
+    <section class="card" id="importCard">
+      <h2>Import</h2>
+      <div id="drop" class="drop" tabindex="0">
+        <p><b>Drop files or a whole folder here</b></p>
+        <p class="hint">Guitar Pro (.gp .gp3 .gp4 .gp5 .gpx), MIDI (.mid), audio (.mp3 .wav .ogg .m4a), song sheets (.txt). Files with the same name are paired: a GP gives the tab, a MIDI the exact timing, an MP3 the sound.</p>
+        <div class="row">
+          <label class="btn">Choose files<input id="inFiles" type="file" multiple hidden></label>
+          <label class="btn">Choose folder<input id="inFolder" type="file" webkitdirectory multiple hidden></label>
+        </div>
+      </div>
+      <div class="row ex"><span>Examples:</span><button id="ex1" class="link">Jazz trio (GP3 + MIDI + MP3)</button><button id="ex2" class="link">Metal (GP3 + MIDI + MP3)</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Songs <span id="songCount" class="count"></span></h2>
+      <ul id="songs" class="songs"><li class="empty">No songs yet.</li></ul>
+    </section>
+
+    <section class="card" id="songCard" hidden>
+      <h2>This song</h2>
+      <div id="lessonInfo" class="lessoninfo" hidden></div>
+      <label>Title<input id="fTitle" type="text"></label>
+      <label id="keyRow" hidden>Key (transpose)<select id="fKey"></select></label>
+      <label>Credits on the end card (one line each)<textarea id="fCredits" rows="2"></textarea></label>
+      <label>Chord chart <span class="hint" id="chordSrc"></span>
+        <textarea id="fChart" rows="6" spellcheck="false"></textarea></label>
+      <div class="row"><button id="btnApplyChart">Apply chart</button><button id="btnDetect">Re-detect chords</button><button id="btnMidi">Save MIDI</button></div>
+      <label>Scale hint<input id="fScale" type="text"></label>
+      <label>Melody shown on the main fretboard<select id="fMelody"></select></label>
+      <fieldset><legend>Sound</legend>
+        <p class="hint" id="audioInfo">No recording: the band plays the score.</p>
+        <div class="row"><label class="btn">Attach recording (MP3/WAV)…<input id="inAudio" type="file" accept=".mp3,.wav,.ogg,.m4a,.flac,audio/*" hidden></label></div>
+        <label>Sound in the video<select id="fSource"><option value="rec">The recording</option><option value="synth">The band, playing the score</option></select></label>
+        <label>Recording starts at (s, + if the music starts late)<input id="fOffset" type="number" step="0.01" value="0"></label>
+        <label>Recording tempo cap (BPM, 0 = none)<input id="fCap" type="number" step="1" value="0"></label>
+        <div class="row"><button id="btnSync">Auto-sync to recording</button></div>
+        <label>Human feel<input id="fHuman" type="range" min="0" max="100" value="35"></label>
+        <label>Realism (EasyMix polish)<select id="fPolish"></select></label>
+        <label class="chk"><input id="fPolishRec" type="checkbox"> Polish recordings too</label>
+      </fieldset>
+      <fieldset><legend>Instruments</legend>
+        <p class="hint">Hear: plays it in the band. Show: gives it a panel in the lesson and "every instrument" views.</p>
+        <div id="mixer" class="mixer"></div>
+        <div class="row"><button id="btnAllOn" class="link">All on</button><button id="btnOnlyLead" class="link">Only the main guitar</button></div>
+      </fieldset>
+    </section>
+
+    <section class="card">
+      <h2>Look &amp; layout</h2>
+      <label>Style<select id="fTheme"></select></label>
+      <label>Text size on the video <span id="tsVal" class="hint"></span><input id="fTextScale" type="range" min="80" max="160" step="5" value="115"></label>
+      <div class="row"><button id="btnEdit" aria-pressed="false">Edit layout on the preview</button></div>
+      <div class="row"><button id="btnDefault">Default (chart + melody)</button><button id="btnAll">Show every instrument</button></div>
+      <div id="elList" class="ellist"></div>
+      <div class="row"><select id="addTrack"></select><button id="btnAddPanel">Add instrument panel</button></div>
+      <div class="row"><button id="btnSaveLayout">Save layout file</button><label class="btn">Load layout file<input id="inLayout" type="file" accept=".json" hidden></label></div>
+    </section>
+
+    <section class="card">
+      <h2>Export</h2>
+      <div class="grid2">
+        <label>Size<select id="fRes"><option value="1280" selected>1280×720 (fast)</option><option value="1920">1920×1080</option></select></label>
+        <label>Frame rate<select id="fFps"><option>30</option><option>24</option><option>60</option></select></label>
+        <label>Quality<select id="fBitrate"><option value="4" selected>Good (4 Mb/s)</option><option value="8">High (8 Mb/s)</option><option value="14">Very high (14 Mb/s)</option></select></label>
+        <label class="chk"><input id="fCountIn" type="checkbox" checked> Count-in bar</label>
+      </div>
+      <p class="hint" id="encInfo"></p>
+      <div id="progress" class="progress" hidden><div class="bar"><i></i></div><span></span><button id="btnCancel" class="link">Cancel</button></div>
+      <ul id="outputs" class="outputs"></ul>
+      <div class="row"><button id="btnZip" disabled>Save all as ZIP</button></div>
+    </section>
+    <p class="foot">Runs entirely in your browser; nothing is uploaded. Guitar Pro import by <a href="https://alphatab.net" target="_blank" rel="noopener">alphaTab</a> (MPL-2.0), MIDI by <a href="https://github.com/Tonejs/Midi" target="_blank" rel="noopener">@tonejs/midi</a>, MP4 by <a href="https://github.com/Vanilagy/mp4-muxer" target="_blank" rel="noopener">mp4-muxer</a>. Looks after <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">Lemo-Opuscar</a> styles; realism after EasyMix Studio's MIDI polish.</p>
+  </aside>
+
+  <section class="stage">
+    <div id="viewport" class="viewport">
+      <canvas id="preview" width="1920" height="1080"></canvas>
+      <div id="editLayer" class="editlayer" hidden></div>
+      <div id="placeholder" class="placeholder"><p>Import a Guitar Pro or MIDI file, pick something from the Library, or try an example.</p></div>
+    </div>
+    <div class="transport">
+      <button id="btnPlay" disabled aria-label="Play">▶</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" disabled>
+      <span id="time">0:00 / 0:00</span>
+    </div>
+    <p id="status" class="status" role="status"></p>
+
+    <section class="card builder" id="builder">
+      <div class="bhead"><h2>Progression builder</h2><span class="hint">Lay out sections and bars, then click a chord in the palette (or drag it) onto a bar. You can also type chord names (Am7, F#m7b5) or Roman numerals (i, bVII, V7); two chords in a bar split it.</span></div>
+      <div class="bctl">
+        <label>Title<input id="bTitle" type="text"></label>
+        <label>Key<select id="bKey"></select></label>
+        <label>Mode<select id="bMode"><option value="0">Major</option><option value="1">Minor</option></select></label>
+        <label>Style<select id="bStyle"></select></label>
+        <label>Tempo<input id="bBpm" type="number" min="0" max="260" placeholder="auto"></label>
+        <label>Start from<select id="bPreset"><option value="">Choose a progression…</option></select></label>
+      </div>
+      <div class="palette" id="bPalette"></div>
+      <div class="timeline" id="bTimeline"></div>
+      <div class="row"><button id="bAddSec">+ Section</button><button id="bCreate" class="primary">Create song &amp; open it</button><button id="bSaveMine">Save to My progressions</button><select id="bMine" aria-label="My progressions"><option value="">My progressions…</option></select><button id="bDelMine">Delete</button><button id="bExport">Save file</button><label class="btn">Open file<input id="bImport" type="file" accept=".json" hidden></label></div>
+      <p class="hint" id="bMsg"></p>
+    </section>
+  </section>
+</main>
+
+<script src="js/vendor/Midi.js"></script>
+<script src="js/vendor/mp4-muxer.js"></script>
+<script src="js/vendor/jszip.min.js"></script>
+<script src="js/alphaTab.js"></script>
+<script src="js/core.js"></script>
+<script src="js/synth.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/styles99.js"></script>
+<script src="js/render.js"></script>
+<script src="js/library.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

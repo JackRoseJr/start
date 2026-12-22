@@ -2,6 +2,664 @@
   "library": "Game library",
   "games": [
     {
+      "id": "play-along-2",
+      "title": "Play-Along Studio 2",
+      "path": "games/play-along-2/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "The chord now, the chord next, and where both sit on the neck, with a band behind you.",
+      "genres": [
+        "Music",
+        "Guitar",
+        "Video"
+      ],
+      "version": "2.5",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller",
+        "Microphone"
+      ],
+      "cover": "games/play-along-2/art/cover.jpg",
+      "hero": "games/play-along-2/art/hero.jpg",
+      "shots": [
+        [
+          "games/play-along-2/art/shot1.jpg",
+          "The chord now, the next one, and where to put your hand"
+        ],
+        [
+          "games/play-along-2/art/shot2.jpg",
+          "Green bars fit the chord. Red ones need another go"
+        ],
+        [
+          "games/play-along-2/art/shot3.jpg",
+          "Four bars on repeat, in the Blueprint look"
+        ],
+        [
+          "games/play-along-2/art/shot4.jpg",
+          "The built-in library"
+        ],
+        [
+          "games/play-along-2/art/shot5.jpg",
+          "Write your own song on a timeline"
+        ]
+      ],
+      "about": [
+        "Pick from 5,650 songs and lessons, write your own on a timeline, or open MIDI and Guitar Pro files. The picture shows the chord, its shape on the neck, the chart and every part in the song.",
+        "Every song has practice tools under the picture. Drag across the map to repeat a few bars, slow down without changing the pitch, or start at 60% and build up. Turn on Listen to me and it hears your guitar, tells you whether you fit the chord, and colors each bar by how well it went.",
+        "When it looks right, save it as an MP4 video. Your files stay on your computer."
+      ],
+      "features": [
+        "5,650 songs and lessons",
+        "Song writing with 79 bands",
+        "1,000 drum loops",
+        "103 looks",
+        "Hears you play",
+        "Opens MIDI and Guitar Pro",
+        "MP4 video export"
+      ],
+      "controls": [
+        [
+          "Play, pause",
+          "A or Start",
+          "Space"
+        ],
+        [
+          "Repeat this part",
+          "X",
+          "\\"
+        ],
+        [
+          "Slower, faster",
+          "D-pad down, up",
+          "-, ="
+        ],
+        [
+          "Section before, after",
+          "LB, RB",
+          ""
+        ],
+        [
+          "Bar before, after",
+          "D-pad left, right",
+          "Arrows on the map"
+        ],
+        [
+          "Set the ends of a loop",
+          "",
+          "[ and ]"
+        ],
+        [
+          "Listen to me",
+          "Y",
+          "L"
+        ],
+        [
+          "Song before, after",
+          "LT, RT",
+          ""
+        ],
+        [
+          "Change the look",
+          "Click a stick",
+          ""
+        ],
+        [
+          "Full screen",
+          "",
+          "F"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Guitar Pro reading and synthesizer by alphaTab, video by Mediabunny (both MPL-2.0). Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Drums: MuldjordKit by Lars Muldjord (CC BY 4.0). Looks after Lemo-Opuscar by Lemomo. Full list in games/play-along-2/README.md."
+    },
+    {
+      "id": "chalktab",
+      "title": "ChalkTab",
+      "path": "games/chalktab/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "Scrolling guitar and bass tab on a blackboard, with the whole song laid out on a neck.",
+      "genres": [
+        "Music",
+        "Guitar",
+        "Video"
+      ],
+      "version": "5.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller",
+        "Microphone"
+      ],
+      "cover": "games/chalktab/art/cover.jpg",
+      "hero": "games/chalktab/art/hero.jpg",
+      "shots": [
+        [
+          "games/chalktab/art/shot1.jpg",
+          "Tab, chord shapes and scales, with four bars on repeat"
+        ],
+        [
+          "games/chalktab/art/shot2.jpg",
+          "Every instrument has its own diagram"
+        ],
+        [
+          "games/chalktab/art/shot3.jpg",
+          "The same board as a blueprint"
+        ],
+        [
+          "games/chalktab/art/shot4.jpg",
+          "The song builder"
+        ]
+      ],
+      "about": [
+        "Every note is written on the board as it plays: guitar and bass tab, fretboards, pianos and drums, for 6,500 built-in songs and lessons or your own MIDI and Guitar Pro files.",
+        "Every song has practice tools under the picture. Drag across the map to repeat a few bars, slow down without changing the pitch, or start at 60% and build up. Turn on Listen to me and it hears your guitar, tells you whether you fit the chord, and colors each bar by how well it went.",
+        "Move the diagrams where you want them, pick one of 102 looks, and save an MP4 video."
+      ],
+      "features": [
+        "Scrolling tab",
+        "6,500 songs and lessons",
+        "Song builder",
+        "102 looks",
+        "Hears you play",
+        "Opens MIDI and Guitar Pro",
+        "MP4 video export"
+      ],
+      "controls": [
+        [
+          "Play, pause",
+          "A or Start",
+          "Space"
+        ],
+        [
+          "Repeat this part",
+          "X",
+          "\\"
+        ],
+        [
+          "Slower, faster",
+          "D-pad down, up",
+          "-, ="
+        ],
+        [
+          "Section before, after",
+          "LB, RB",
+          ""
+        ],
+        [
+          "Bar before, after",
+          "D-pad left, right",
+          "Arrows on the map"
+        ],
+        [
+          "Set the ends of a loop",
+          "",
+          "[ and ]"
+        ],
+        [
+          "Listen to me",
+          "Y",
+          "L"
+        ],
+        [
+          "Song before, after",
+          "LT, RT",
+          ""
+        ],
+        [
+          "Change the look",
+          "Click a stick",
+          ""
+        ],
+        [
+          "Full screen",
+          "",
+          "F"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Chalk engine from Lemo-Opuscar by Lemomo (MIT). alphaTab and Mediabunny (MPL-2.0). Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Drums: MuldjordKit by Lars Muldjord (CC BY 4.0). Other recordings: Versilian Studios, FreePats and Karoryfer (CC0)."
+    },
+    {
+      "id": "chalk-band",
+      "title": "Chalk Band",
+      "path": "games/chalk-band/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "A whole band drawn in chalk, every instrument played note by note.",
+      "genres": [
+        "Music",
+        "Guitar",
+        "Video"
+      ],
+      "version": "3.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller",
+        "Microphone"
+      ],
+      "cover": "games/chalk-band/art/cover.jpg",
+      "hero": "games/chalk-band/art/hero.jpg",
+      "shots": [
+        [
+          "games/chalk-band/art/shot1.jpg",
+          "The lead player gets the front of the board"
+        ],
+        [
+          "games/chalk-band/art/shot2.jpg",
+          "Play along and watch the map fill in"
+        ],
+        [
+          "games/chalk-band/art/shot3.jpg",
+          "Trumpet valves, piano keys and a bowed bass"
+        ],
+        [
+          "games/chalk-band/art/shot4.jpg",
+          "One of 105 looks"
+        ]
+      ],
+      "about": [
+        "Guitars show the string and fret, trumpets their valves, saxophones their fingerings and pianos their keys, all moving with the music. Now with real recorded instruments, a bigger lead player and bolder chalk.",
+        "Every song has practice tools under the picture. Drag across the map to repeat a few bars, slow down without changing the pitch, or start at 60% and build up. Turn on Listen to me and it hears your guitar, tells you whether you fit the chord, and colors each bar by how well it went.",
+        "Choose from 4,596 built-in songs and lessons or open your own files, then save an MP4 video."
+      ],
+      "features": [
+        "Real instruments, drawn and heard",
+        "4,596 songs and lessons",
+        "105 looks",
+        "Hears you play",
+        "Lyrics",
+        "Opens MIDI and Guitar Pro",
+        "MP4 video export"
+      ],
+      "controls": [
+        [
+          "Play, pause",
+          "A or Start",
+          "Space"
+        ],
+        [
+          "Repeat this part",
+          "X",
+          "\\"
+        ],
+        [
+          "Slower, faster",
+          "D-pad down, up",
+          "-, ="
+        ],
+        [
+          "Section before, after",
+          "LB, RB",
+          ""
+        ],
+        [
+          "Bar before, after",
+          "D-pad left, right",
+          "Arrows on the map"
+        ],
+        [
+          "Set the ends of a loop",
+          "",
+          "[ and ]"
+        ],
+        [
+          "Listen to me",
+          "Y",
+          "L"
+        ],
+        [
+          "Song before, after",
+          "LT, RT",
+          ""
+        ],
+        [
+          "Change the look",
+          "Click a stick",
+          ""
+        ],
+        [
+          "Full screen",
+          "",
+          "F"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Looks after Lemo-Opuscar by Lemomo (MIT). mp4-muxer by Vanilagy (MIT). Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Drums: MuldjordKit by Lars Muldjord (CC BY 4.0). Other recordings: Versilian Studios, FreePats and Karoryfer (CC0). Typefaces: SIL Open Font License."
+    },
+    {
+      "id": "backing-tracks",
+      "title": "Backing Track Video Studio",
+      "path": "games/backing-tracks/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "A theory board for soloing. It shows the notes to land on before the chord changes.",
+      "genres": [
+        "Music",
+        "Guitar",
+        "Video"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller",
+        "Microphone"
+      ],
+      "cover": "games/backing-tracks/art/cover.jpg",
+      "hero": "games/backing-tracks/art/hero.jpg",
+      "shots": [
+        [
+          "games/backing-tracks/art/shot1.jpg",
+          "Yellow rings: aim here for the next chord"
+        ],
+        [
+          "games/backing-tracks/art/shot2.jpg",
+          "It hears you, and marks each bar"
+        ],
+        [
+          "games/backing-tracks/art/shot3.jpg",
+          "On a whiteboard"
+        ],
+        [
+          "games/backing-tracks/art/shot4.jpg",
+          "In neon"
+        ]
+      ],
+      "about": [
+        "Solo over a band while the board shows the chord, its shape and the scale that fits. Just before the chord changes, yellow rings mark the notes to land on.",
+        "Every song has practice tools under the picture. Drag across the map to repeat a few bars, slow down without changing the pitch, or start at 60% and build up. Turn on Listen to me and it hears your guitar, tells you whether you fit the chord, and colors each bar by how well it went.",
+        "There are 3,500 songs, progressions and lessons built in, and it opens MIDI and Guitar Pro files. Save any of them as an MP4 video."
+      ],
+      "features": [
+        "Notes to aim for",
+        "3,500 songs and lessons",
+        "99 looks",
+        "Hears you play",
+        "Recorded instruments",
+        "Opens MIDI and Guitar Pro",
+        "MP4 video export"
+      ],
+      "controls": [
+        [
+          "Play, pause",
+          "A or Start",
+          "Space"
+        ],
+        [
+          "Repeat this part",
+          "X",
+          "\\"
+        ],
+        [
+          "Slower, faster",
+          "D-pad down, up",
+          "-, ="
+        ],
+        [
+          "Section before, after",
+          "LB, RB",
+          ""
+        ],
+        [
+          "Bar before, after",
+          "D-pad left, right",
+          "Arrows on the map"
+        ],
+        [
+          "Set the ends of a loop",
+          "",
+          "[ and ]"
+        ],
+        [
+          "Listen to me",
+          "Y",
+          "L"
+        ],
+        [
+          "Song before, after",
+          "LT, RT",
+          ""
+        ],
+        [
+          "Change the look",
+          "Click a stick",
+          ""
+        ],
+        [
+          "Full screen",
+          "",
+          "F"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Looks after Lemo-Opuscar by Lemomo. Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Drums: MuldjordKit by Lars Muldjord (CC BY 4.0). More instruments from tonejs-instruments by Nicholaus P. Brosowsky (CC BY 3.0), FreePats, VSCO 2 CE and Karoryfer (CC0). Full list in games/backing-tracks/CREDITS.md."
+    },
+    {
+      "id": "chord-charts",
+      "title": "Chord Chart Studio",
+      "path": "games/chord-charts/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "A bar-by-bar chord chart on a 1920s newsreel, with the next shapes ready.",
+      "genres": [
+        "Music",
+        "Guitar",
+        "Video"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller",
+        "Microphone"
+      ],
+      "cover": "games/chord-charts/art/cover.jpg",
+      "hero": "games/chord-charts/art/hero.jpg",
+      "shots": [
+        [
+          "games/chord-charts/art/shot1.jpg",
+          "The chart, this chord, the next one, and the shapes after that"
+        ],
+        [
+          "games/chord-charts/art/shot2.jpg",
+          "The clean look"
+        ],
+        [
+          "games/chord-charts/art/shot3.jpg",
+          "A scale lesson"
+        ],
+        [
+          "games/chord-charts/art/shot4.jpg",
+          "Build your own progression"
+        ]
+      ],
+      "about": [
+        "Read the song bar by bar, with the shape you are playing, the change coming up and the next shapes after it. The whole band plays along the bottom.",
+        "Every song has practice tools under the picture. Drag across the map to repeat a few bars, slow down without changing the pitch, or start at 60% and build up. Turn on Listen to me and it hears your guitar, tells you whether you fit the chord, and colors each bar by how well it went.",
+        "It has 4,740 songs and lessons and a progression builder, opens MIDI and Guitar Pro files, and saves MP4 videos."
+      ],
+      "features": [
+        "Shapes coming up",
+        "4,740 songs and lessons",
+        "Progression builder",
+        "101 looks",
+        "Hears you play",
+        "Opens MIDI and Guitar Pro",
+        "MP4 video export"
+      ],
+      "controls": [
+        [
+          "Play, pause",
+          "A or Start",
+          "Space"
+        ],
+        [
+          "Repeat this part",
+          "X",
+          "\\"
+        ],
+        [
+          "Slower, faster",
+          "D-pad down, up",
+          "-, ="
+        ],
+        [
+          "Section before, after",
+          "LB, RB",
+          ""
+        ],
+        [
+          "Bar before, after",
+          "D-pad left, right",
+          "Arrows on the map"
+        ],
+        [
+          "Set the ends of a loop",
+          "",
+          "[ and ]"
+        ],
+        [
+          "Listen to me",
+          "Y",
+          "L"
+        ],
+        [
+          "Song before, after",
+          "LT, RT",
+          ""
+        ],
+        [
+          "Change the look",
+          "Click a stick",
+          ""
+        ],
+        [
+          "Full screen",
+          "",
+          "F"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. alphaTab (MPL-2.0), @tonejs/midi and mp4-muxer (MIT). Sounds: GeneralUser GS by S. Christian Collins. Looks after Lemo-Opuscar by Lemomo. Typefaces: SIL Open Font License."
+    },
+    {
+      "id": "play-along",
+      "title": "Play-Along Studio",
+      "path": "games/play-along/index.html",
+      "exit": "own",
+      "action": "Open",
+      "tagline": "The tune on one big fretboard, with rings on the notes about to come.",
+      "genres": [
+        "Music",
+        "Guitar",
+        "Video"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller",
+        "Microphone"
+      ],
+      "cover": "games/play-along/art/cover.jpg",
+      "hero": "games/play-along/art/hero.jpg",
+      "shots": [
+        [
+          "games/play-along/art/shot1.jpg",
+          "Play along, and it marks every bar"
+        ],
+        [
+          "games/play-along/art/shot2.jpg",
+          "Four bars on repeat"
+        ],
+        [
+          "games/play-along/art/shot3.jpg",
+          "Every instrument at once"
+        ],
+        [
+          "games/play-along/art/shot4.jpg",
+          "The progression builder"
+        ]
+      ],
+      "about": [
+        "Follow the melody on one large neck, with the next notes ringed before they arrive. The band is now made of real recorded instruments and starts in a second or two.",
+        "Every song has practice tools under the picture. Drag across the map to repeat a few bars, slow down without changing the pitch, or start at 60% and build up. Turn on Listen to me and it hears your guitar, tells you whether you fit the chord, and colors each bar by how well it went.",
+        "Choose Play the melody and Wait for me, and the band stops at each note until you find it. There are 4,500 songs and lessons, and it opens MIDI, Guitar Pro and your own recordings."
+      ],
+      "features": [
+        "Melody on a big fretboard",
+        "Waits for you",
+        "4,500 songs and lessons",
+        "Progression builder",
+        "100 looks",
+        "Follows your recordings",
+        "MP4 video export"
+      ],
+      "controls": [
+        [
+          "Play, pause",
+          "A or Start",
+          "Space"
+        ],
+        [
+          "Repeat this part",
+          "X",
+          "\\"
+        ],
+        [
+          "Slower, faster",
+          "D-pad down, up",
+          "-, ="
+        ],
+        [
+          "Section before, after",
+          "LB, RB",
+          ""
+        ],
+        [
+          "Bar before, after",
+          "D-pad left, right",
+          "Arrows on the map"
+        ],
+        [
+          "Set the ends of a loop",
+          "",
+          "[ and ]"
+        ],
+        [
+          "Listen to me",
+          "Y",
+          "L"
+        ],
+        [
+          "Song before, after",
+          "LT, RT",
+          ""
+        ],
+        [
+          "Change the look",
+          "Click a stick",
+          ""
+        ],
+        [
+          "Full screen",
+          "",
+          "F"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. alphaTab (MPL-2.0), @tonejs/midi, mp4-muxer and JSZip (MIT). Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Drums: MuldjordKit by Lars Muldjord (CC BY 4.0). Other recordings: Versilian Studios, FreePats and Karoryfer (CC0). Looks after Lemo-Opuscar by Lemomo."
+    },
+    {
       "id": "wild-and-wonderful",
       "title": "Wild & Wonderful!",
       "path": "games/wild-and-wonderful/index.html",

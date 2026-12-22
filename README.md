@@ -24,9 +24,17 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Pocket Ref** A trades and science handbook with instant answers and 637 calculators | `games/pocket-ref/` |
 | **PlaySomething!** 263 card, puzzle, casino, word and arcade games | `games/play-something/` |
 | **Hollow Woods II** A puzzle platformer where every level tears open into a second world | `games/hollow-woods-2/` |
+| **Play-Along Studio 2** The chord now and next on the neck, song writing on a timeline, 5,650 songs and lessons | `games/play-along-2/` |
+| **ChalkTab** Scrolling guitar and bass tab on a blackboard | `games/chalktab/` |
+| **Chalk Band** Every instrument of the band drawn in chalk and played note by note | `games/chalk-band/` |
+| **Backing Track Video Studio** A soloing board that shows the notes to land on | `games/backing-tracks/` |
+| **Chord Chart Studio** Bar-by-bar chord charts on a 1920s newsreel | `games/chord-charts/` |
+| **Play-Along Studio** The melody on one big fretboard, and a band that waits for you | `games/play-along/` |
 | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | `games/doing-time/` |
 | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | `games/wild-and-wonderful/` |
 | **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | `games/manufacturing-point/` |
+
+The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
 ## Run it
 
