@@ -520,12 +520,12 @@ class Stage {
     const { n } = this, v = new Float32Array(n), g = 9.81, long = spec && spec.wb > 3.8; // big trucks need more room in tight or steep corners
     for (let i = 0; i < n; i++) {
       const mu = this.isIce[i] ? SURF.ice.mu * 1.25 * grip(SURF.ice) : this.surf.mu * grip(this.surf);
-      const k = Math.abs(this.lineK[i]), room = long ? lerp(1, 0.55, smooth(0.02, 0.06, k)) : 1; v[i] = Math.min(vmax, Math.sqrt(mu * g * room * commit / Math.max(k, 1e-4)));
+      const k = Math.abs(this.lineK[i]), room = long ? lerp(1, 0.52, smooth(0.015, 0.055, k)) : 1; v[i] = Math.min(vmax, Math.sqrt(mu * g * room * commit / Math.max(k, 1e-4)));
     }
     for (const c of this.crests) if (c.jump) for (let i = (c.s - 16) / DS | 0; i < c.s / DS; i++) v[i] = Math.min(v[i], 37);
     for (let i = n - 2; i >= 0; i--) {
       const mu = this.isIce[i] ? SURF.ice.mu * grip(SURF.ice) : this.surf.mu * grip(this.surf);
-      v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * Math.max(1, Math.min(mu * g * 0.62, stop * g * 0.9) + (long ? 1.3 * g * Math.min(0, (this.Y[i + 1] - this.Y[i]) / DS) : 0)) * commit * DS));
+      v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * Math.max(1, Math.min(mu * g * 0.62, stop * g * 0.9) + (long ? 1.8 * g * Math.min(0, (this.Y[i + 1] - this.Y[i]) / DS) : 0)) * commit * DS));
     }
     return v;
   }
@@ -586,12 +586,13 @@ function countyDef(r, i, cond) {
     length: r.p.length * 4, hw: snow ? 4.1 : r.cls === 'secondary' ? 4.4 : tar ? 3.9 : 3.8, mix: {}, straights: [], crests: Math.round((tar ? 4 : 6) * r.p.length / 1050), jumps: tar ? 0 : Math.round(2 * r.p.length / 1050), hill: 0, hillF: 1, blend: 15, env: 'wv_' + c, banks: snow, walls: tar && !snow };
 }
 /* Courses outside West Virginia carry their own look and light. */
-const PLACE_NAMES = { hi: 'Hawaii', de: 'Delaware', gl: 'Greenland', aq: 'Antarctica' };
-const placeSkies = r => r.pack === 'hi' || r.pack === 'de' ? ['day', 'night', 'storm'] : ['day', 'night'];
+const PLACE_NAMES = { hi: 'Hawaii', de: 'Delaware', gl: 'Greenland', aq: 'Antarctica', me: 'Maine', ms: 'Mississippi', mt: 'Montana', ne: 'Nebraska', nh: 'New Hampshire', pr: 'Puerto Rico', ri: 'Rhode Island', sd: 'South Dakota', vt: 'Vermont', wy: 'Wyoming' };
+const PLACE_SKIES = { hi: 'day night storm', de: 'day night storm', pr: 'day night storm', gl: 'day night', aq: 'day night', ms: 'day fog night storm', me: 'day autumn fog winter night storm', nh: 'day autumn fog winter night storm', vt: 'day autumn fog winter night storm', ri: 'day autumn fog winter night storm' };
+const placeSkies = r => (PLACE_SKIES[r.pack] || 'day fog winter night storm').split(' ');
 function placeDef(r, i, cond) {
-  const c = placeSkies(r).includes(cond) ? cond : baseSky(r), ice = r.surf === 'i', tar = r.surf === 'p'; let seed = 7; for (const ch of r.id) seed = (seed * 31 + ch.charCodeAt(0)) & 0xffff; const L = r.p.length / 1050;
-  return { id: r.id, name: r.road, county: r.county, region: r.county + ', ' + PLACE_NAMES[r.pack], pack: r.pack, surface: ice ? 'snow' : tar ? 'tarmac' : c === 'storm' ? 'mud' : r.pack === 'hi' ? 'dirt' : 'gravel', off: ice ? 'neve' : r.pack === 'aq' || r.env === 'lava' ? 'bush' : 'grass', seed, real: r, cond: c, look: r.env,
-    length: r.p.length * 4, hw: ice ? 5.2 : 3.9, mix: {}, straights: [], crests: Math.round((ice ? 7 : tar ? 4 : 6) * L), jumps: Math.round((tar ? 0 : ice ? 3 : 2) * L), hill: 0, hillF: 1, blend: 15, env: r.env + (c === 'day' ? '' : '_' + c), walls: tar, flags: ice, lines: r.pack !== 'gl', water: typeof r.sea === 'number' || (r.g[5] < -1 && r.env !== 'ice') ? -0.25 : undefined };
+  const c = placeSkies(r).includes(cond) ? cond : baseSky(r), snow = c === 'winter', ice = r.surf === 'i', tar = r.surf === 'p'; let seed = 7; for (const ch of r.id) seed = (seed * 31 + ch.charCodeAt(0)) & 0xffff; const N = r.p ? r.p.length : r.n, L = N / 1050, red = r.pack === 'hi' || r.pack === 'pr' || (r.env === 'dixie' && seed % 3 !== 0);
+  return { id: r.id, name: r.road, county: r.county, region: r.county + ', ' + PLACE_NAMES[r.pack], pack: r.pack, surface: ice || snow ? 'snow' : tar ? 'tarmac' : c === 'storm' ? 'mud' : red ? 'dirt' : 'gravel', off: ice ? 'neve' : snow ? 'deep' : r.pack === 'aq' || r.env === 'lava' ? 'bush' : 'grass', seed, real: r, cond: c, look: r.env,
+    length: N * 4, hw: ice ? 5.2 : snow ? 4.1 : 3.9, mix: {}, straights: [], crests: Math.round((ice ? 7 : tar ? 4 : 6) * L), jumps: Math.round((tar ? 0 : ice ? 3 : 2) * L), hill: 0, hillF: 1, blend: 15, env: r.env + (c === 'day' ? '' : '_' + c), banks: snow, walls: tar && !snow, flags: ice, lines: r.pack !== 'gl', water: r.wl !== undefined ? r.wl : typeof r.sea === 'number' || (r.g && r.g[5] < -1 && r.env !== 'ice') ? -0.25 : undefined };
 }
 /* Path only, for maps. */
 function pathOf(r) { let e = 0, n = 0; const X = [], Z = []; for (let i = 0; i < r.p.length; i += 2) { e += r.p[i]; n += r.p[i + 1]; X.push(-e / 10); Z.push(n / 10); } return { X, Z, n: X.length, finishS: (X.length - 1) * 8 - 215, north: true }; }
