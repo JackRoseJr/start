@@ -115,7 +115,7 @@ class Kit {
 
 /* A Model is a group with named moving parts and an animate function. */
 class Model extends THREE.Group {
-  constructor() { super(); this.mat = toon(); this.p = {}; this.seed = Math.random() * 9; this.swing = 0; this.flash = 0; this.lids = []; this.blink = 1 + Math.random() * 4; }
+  constructor() { super(); this.mat = toon(); this.p = {}; this.seed = Math.random() * 9; this.swing = 0; this.flash = 0; this.lids = []; this.more = []; this.talking = false; this.blink = 1 + Math.random() * 4; }
   part(name, x, y, z, kit, glow) {
     const g = new THREE.Group(); g.position.set(x, y, z); g.home = g.position.clone();
     const geo = kit.bake();
@@ -145,7 +145,7 @@ class Model extends THREE.Group {
       p.handR.position.z = p.handR.home.z + Math.sin(this.swing * Math.PI) * .3;
     }
     if (p.handL) { p.handL.position.y = p.handL.home.y + bob + (mode === 'air' ? .2 : 0); p.handL.position.z = p.handL.home.z + w * .1; }
-    if (this.extra) this.extra(t, mode);
+    if (this.extra) this.extra(t, mode); for (const f of this.more) f(t, mode);
   }
 }
 
