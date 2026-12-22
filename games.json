@@ -2,6 +2,133 @@
   "library": "Game library",
   "games": [
     {
+      "id": "acceptable-losses",
+      "title": "Acceptable Losses",
+      "path": "games/acceptable-losses/index.html",
+      "claude": "https://claude.ai/artifact/UnZV8iSbEvap5rLquvSoq8",
+      "tagline": "The world ended over a software update. You have been put in charge of what is left.",
+      "genres": [
+        "Real-time strategy",
+        "Comedy"
+      ],
+      "version": "5.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/acceptable-losses/art/cover.jpg",
+      "hero": "games/acceptable-losses/art/hero.jpg",
+      "shots": [
+        [
+          "games/acceptable-losses/art/shot1.jpg",
+          "The last mission: Synergy Plaza, with the blinds down"
+        ],
+        [
+          "games/acceptable-losses/art/shot2.jpg",
+          "Saturn over the base on Enceladus"
+        ],
+        [
+          "games/acceptable-losses/art/shot3.jpg",
+          "The Straw drills for Europa's ocean. Something noticed"
+        ],
+        [
+          "games/acceptable-losses/art/shot4.jpg",
+          "Mars, with the Big Kettle on"
+        ],
+        [
+          "games/acceptable-losses/art/shot5.jpg",
+          "Waiting for the rocket home from the Moon"
+        ],
+        [
+          "games/acceptable-losses/art/shot6.jpg",
+          "Petrol rain over the export business on Titan"
+        ],
+        [
+          "games/acceptable-losses/art/shot7.jpg",
+          "Holding a magnetic pole on Ganymede"
+        ]
+      ],
+      "about": [
+        "Drill for oil, build a base and bolt together tanks that no engineer would sign for. Your adviser is DOLORES, who has asked for a transfer. Your opponent is Gary, who has a management style.",
+        "Fight a ten-mission campaign where your research, your designs and your best survivors come with you, or play skirmishes on ten maps. Then leave Earth for the Moon, Mars, Europa, Enceladus, Titan and Ganymede, each with its own rules, hazards and ways to win.",
+        "The game saves in this browser by itself. It is heavy on the graphics card, so there is a Potato setting on the title screen."
+      ],
+      "features": [
+        "Ten-mission campaign",
+        "Ten skirmish maps",
+        "Six other worlds",
+        "Design your own vehicles",
+        "Three difficulties",
+        "Up to 4K graphics",
+        "Saves by itself"
+      ],
+      "controls": [
+        [
+          "Move the camera",
+          "Left stick",
+          "Arrow keys or WASD"
+        ],
+        [
+          "Turn and zoom",
+          "Right stick",
+          "Q / E, mouse wheel"
+        ],
+        [
+          "Select",
+          "A, hold to sweep up a group",
+          "Left click or drag"
+        ],
+        [
+          "Move, attack, build or repair",
+          "X",
+          "Right click"
+        ],
+        [
+          "Attack-move",
+          "Y",
+          "A, then click"
+        ],
+        [
+          "Whole army / next idle truck",
+          "LB / RB",
+          "F / T"
+        ],
+        [
+          "Build, units, research",
+          "D-pad left / right / down",
+          "B, U, V"
+        ],
+        [
+          "Design a vehicle",
+          "View",
+          "G"
+        ],
+        [
+          "Save / call back a group",
+          "RT / LT + A, B, X or Y",
+          "Shift + 1 to 9 / 1 to 9"
+        ],
+        [
+          "Look at the latest disaster",
+          "Click right stick",
+          "Space"
+        ],
+        [
+          "Cancel",
+          "B",
+          "Esc"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics use three.js (MIT)."
+    },
+    {
       "id": "iron-perimeter",
       "title": "Iron Perimeter",
       "path": "games/iron-perimeter/index.html",
