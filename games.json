@@ -1040,6 +1040,99 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Built on the jail from LockDown. 3D graphics by three.js (MIT). Lettering: Barlow Semi Condensed and Saira Stencil One, under the SIL Open Font License. All characters are fictional.",
       "exit": "own"
+    },
+    {
+      "id": "manufacturing-point",
+      "title": "Manufacturing Point",
+      "path": "games/manufacturing-point/index.html",
+      "tagline": "Run a factory for one shift. Machines break, readings drift, and the trucks leave at two.",
+      "genres": [
+        "Simulation",
+        "Management"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/manufacturing-point/art/cover.jpg",
+      "hero": "games/manufacturing-point/art/hero.jpg",
+      "shots": [
+        [
+          "games/manufacturing-point/art/shot1.jpg",
+          "Shift Boss: three calls at once in the valve plant"
+        ],
+        [
+          "games/manufacturing-point/art/shot2.jpg",
+          "Work out what broke before you reach in"
+        ],
+        [
+          "games/manufacturing-point/art/shot3.jpg",
+          "Pull a drifting reading back into the green"
+        ],
+        [
+          "games/manufacturing-point/art/shot4.jpg",
+          "Five ways to play"
+        ],
+        [
+          "games/manufacturing-point/art/shot5.jpg",
+          "The full simulator, with every plant's quality records"
+        ]
+      ],
+      "about": [
+        "Shift Boss puts you in charge of one plant for four minutes. Diagnose breakdowns, lock machines out, inspect parts and keep people safe while the line keeps moving. Twelve career shifts, a shift of the day, and 245 plants to try at three speeds.",
+        "The rest of the campus is here too: a 257-plant simulator you can walk through, a tycoon mode that starts with an empty field, 39 narrated quality courses, and 250 real industrial failures explained in 3D.",
+        "Stations, limits, hazards and safety gear come from each plant's own data. They are simplified for training, so check the current standards before using them at work."
+      ],
+      "features": [
+        "12 career shifts",
+        "245 playable plants",
+        "Shift of the day",
+        "Tycoon mode",
+        "Quality courses",
+        "Works offline after loading"
+      ],
+      "controls": [
+        [
+          "Go to a call",
+          "LB / RB",
+          "1 to 6, or click a marker"
+        ],
+        [
+          "Pick an answer",
+          "D-pad and A",
+          "1 to 5"
+        ],
+        [
+          "Adjust a reading",
+          "D-pad up / down",
+          "↑ ↓"
+        ],
+        [
+          "Reject / accept a part",
+          "D-pad left / right",
+          "← →"
+        ],
+        [
+          "Stop the needle",
+          "A",
+          "Space"
+        ],
+        [
+          "Step back",
+          "B",
+          "Esc"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics use three.js (MIT)."
     }
   ]
 }

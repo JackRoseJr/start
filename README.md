@@ -25,6 +25,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **PlaySomething!** 263 card, puzzle, casino, word and arcade games | `games/play-something/` |
 | **Hollow Woods II** A puzzle platformer where every level tears open into a second world | `games/hollow-woods-2/` |
 | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | `games/doing-time/` |
+| **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | `games/manufacturing-point/` |
 
 ## Run it
 
@@ -79,6 +80,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 
 ## Credits
 
+- Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
 - DoingTime is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/doing-time); the files added or changed since 3.0 are in `games/doing-time/src/`. It carries its own copy of three.js (MIT) and the Barlow Semi Condensed and Saira Stencil One typefaces (SIL Open Font License 1.1), with licenses in `games/doing-time/licenses/`.
 - Pocket Ref is produced by Jack Orville Rose Jr. Its source is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/pocket-ref). It uses the Overpass typeface (SIL Open Font License 1.1).
