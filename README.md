@@ -17,7 +17,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
 | **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | `games/living-rough/` |
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
-| **Blackdamp** Survival in the West Virginia mountains, above a gas that rises every night | `games/blackdamp/` |
+| **Wild** (was Blackdamp) Survival in the West Virginia mountains, above a gas that rises every night. Story and endless Survival mode | `games/wild/` |
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
@@ -89,10 +89,10 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
-- Blackdamp uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/blackdamp/index.html` is derived from it. Hill heights are estimates.
+- Wild uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/wild/index.html` is derived from it. Hill heights are estimates.
 - Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It needs an internet connection the first time.
 - Time Served is produced by Jack Orville Rose Jr. Its copy of three.js and its license are in `games/time-served/vendor/`. Its characters are fictional, and its state rules and facility details are approximations.
-- 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; FreePlay runs entirely from the copy in its own; Blackdamp loads its copy first and only falls back to the CDN.
+- 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; FreePlay runs entirely from the copy in its own; Wild loads its copy first and only falls back to the CDN.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
 - Living Rough is produced by Jack Orville Rose Jr and built with [Three.js](https://threejs.org) (MIT, `games/living-rough/vendor/`). Its lettering is Barlow, Barlow Condensed and Kalam, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.

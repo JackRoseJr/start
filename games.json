@@ -543,50 +543,175 @@
       "credits": "Produced by Jack Orville Rose Jr. Runs on Pyodide (MPL-2.0), NumPy and SciPy (BSD), lamejs (LGPL), mp4-muxer and webm-muxer (MIT). Archivo typeface, SIL Open Font License."
     },
     {
-      "id": "blackdamp",
-      "title": "Blackdamp",
-      "path": "games/blackdamp/index.html",
+      "id": "wild",
+      "title": "Wild",
+      "path": "games/wild/index.html",
       "claude": "https://claude.ai/artifact/Xcms6Whw2mAoNJNqC6xa7g",
-      "tagline": "The old mines opened, and bad air floods the hollows every night. Climb above it before dark.",
-      "genres": ["Survival", "First person"],
-      "version": "1.1",
+      "tagline": "Survive the Appalachians above a gas that rises every night. Follow the story, or see how long you last.",
+      "genres": [
+        "Survival",
+        "First person"
+      ],
+      "version": "2.0",
       "added": "2026-12-21",
-      "input": ["Controller", "Keyboard", "Mouse", "Touch"],
-      "cover": "games/blackdamp/art/cover.jpg",
-      "hero": "games/blackdamp/art/hero.jpg",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Mouse",
+        "Touch"
+      ],
+      "cover": "games/wild/art/cover.jpg",
+      "hero": "games/wild/art/hero.jpg",
       "shots": [
-        ["games/blackdamp/art/shot1.jpg", "The miners' stairs out of Kaymoor Bottom"],
-        ["games/blackdamp/art/shot7.jpg", "Blue at the Mine 29 fan house, Coketon"],
-        ["games/blackdamp/art/shot2.jpg", "A log shelter above the line at dusk"],
-        ["games/blackdamp/art/shot3.jpg", "The overlook on Seneca Rocks"],
-        ["games/blackdamp/art/shot4.jpg", "Turn your arm over and dress the cut"],
-        ["games/blackdamp/art/shot5.jpg", "A black bear at Kaymoor No. 1"],
-        ["games/blackdamp/art/shot6.jpg", "The stone tower on Spruce Knob"]
+        [
+          "games/wild/art/shot8.jpg",
+          "A camp at Coketon: lodge, hearth, garden and palisade"
+        ],
+        [
+          "games/wild/art/shot10.jpg",
+          "36 kinds of tree above the New River Gorge"
+        ],
+        [
+          "games/wild/art/shot9.jpg",
+          "Torch posts lit for a Survival night"
+        ],
+        [
+          "games/wild/art/shot1.jpg",
+          "The miners' stairs out of Kaymoor Bottom"
+        ],
+        [
+          "games/wild/art/shot7.jpg",
+          "Blue at the Mine 29 fan house, Coketon"
+        ],
+        [
+          "games/wild/art/shot3.jpg",
+          "The overlook on Seneca Rocks"
+        ],
+        [
+          "games/wild/art/shot4.jpg",
+          "Turn your arm over and dress the cut"
+        ],
+        [
+          "games/wild/art/shot5.jpg",
+          "A black bear at Kaymoor No. 1"
+        ],
+        [
+          "games/wild/art/shot6.jpg",
+          "The stone tower on Spruce Knob"
+        ]
       ],
       "about": [
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
+        "Survival mode drops the story. Pick one of the four places, a starting kit and any mix of 16 extra rules. Something attacks after dark, every fifth night brings something bigger, and each morning you keep one lesson. One life, with your best runs saved.",
         "The rivers, trails, roads, cliffs and place names come from OpenStreetMap. Hill heights are estimated from them, and the mine buildings and supplies are invented."
       ],
-      "features": ["4 West Virginia chapters", "Blue, a coonhound companion", "Rising gas every night", "Wounds you inspect and treat", "Crafting, building and cooking", "Bears, coyotes, hogs and snakes", "Drawn topo maps"],
+      "features": [
+        "Story in 4 West Virginia places",
+        "Endless Survival mode",
+        "36 kinds of tree",
+        "12 skills and 57 feats",
+        "54 things to build, and upgrades for them",
+        "Over 60 dishes to cook",
+        "Blue, a coonhound you can train",
+        "Wounds you inspect and treat"
+      ],
       "controls": [
-        ["Move", "Left stick", "WASD"],
-        ["Look", "Right stick", "Mouse"],
-        ["Use or gather", "A", "E"],
-        ["Swing, stab, loose", "RT", "Left click"],
-        ["Aim, throw", "LT", "Right click"],
-        ["Run", "Left stick click", "Shift"],
-        ["Jump", "X", "Space"],
-        ["Crouch", "B", "C"],
-        ["Light a torch or lamp", "Y", "F"],
-        ["Swap tool", "LB, RB", "1 to 4"],
-        ["Send Blue looking", "Right stick click", "G"],
-        ["Pack and crafting", "Start", "Tab"],
-        ["Build", "D-pad up", "B"],
-        ["Check your body", "D-pad left", "H"],
-        ["Map", "D-pad right", "M"],
-        ["Notes", "D-pad down", "N"],
-        ["Settings", "Select", "Esc"]
+        [
+          "Move",
+          "Left stick",
+          "WASD"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Use or gather",
+          "A",
+          "E"
+        ],
+        [
+          "Swing, stab, loose",
+          "RT",
+          "Left click"
+        ],
+        [
+          "Aim, throw",
+          "LT",
+          "Right click"
+        ],
+        [
+          "Run",
+          "Left stick click",
+          "Shift"
+        ],
+        [
+          "Jump",
+          "X",
+          "Space"
+        ],
+        [
+          "Crouch",
+          "B",
+          "C"
+        ],
+        [
+          "Light a torch or lamp",
+          "Y",
+          "F"
+        ],
+        [
+          "Swap tool",
+          "LB, RB",
+          "1 to 4"
+        ],
+        [
+          "Send Blue looking",
+          "Right stick click",
+          "G"
+        ],
+        [
+          "Next arrow or seed",
+          "From the pack",
+          "R"
+        ],
+        [
+          "Pack and crafting",
+          "Start",
+          "Tab"
+        ],
+        [
+          "Upgrade, Skills",
+          "Tabs in the pack",
+          "U, K"
+        ],
+        [
+          "Build",
+          "D-pad up",
+          "B"
+        ],
+        [
+          "Check your body",
+          "D-pad left",
+          "H"
+        ],
+        [
+          "Map",
+          "D-pad right",
+          "M"
+        ],
+        [
+          "Notes",
+          "D-pad down",
+          "N"
+        ],
+        [
+          "Settings",
+          "Select",
+          "Esc"
+        ]
       ],
       "credits": "Map data © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
     },
