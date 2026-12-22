@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>/* library: hide its Back button while the mouse is captured */addEventListener('pointerlockchange',()=>{if(parent!==window)parent.postMessage({type:'library:back',show:!document.pointerLockElement},location.origin)},true)</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HomeFix 3D</title>
+<title>HomeFix 3D 2.0</title>
+<!-- Produced by Jack Orville Rose Jr -->
 <link href="../offline-fonts/fonts.css" rel="stylesheet">
+<script src="../shared/deck.js"></script>
 <script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/addons/"}}</script>
 <style>
 /* VOICE: a shop-floor instrument panel: plain, exact, no decoration that isn't a gauge
@@ -104,6 +106,13 @@ body.touch #btns{bottom:12px}
 body.touch #hint{display:none}
 @media(max-width:760px){#obj{width:230px;top:70px;font-size:13px}#tl{width:200px}#toolc{width:230px}#toasts{width:min(560px,92vw);top:auto;bottom:220px}h1{font-size:40px}.grid3{grid-template-columns:1fr}}
 @media(max-height:520px){#obj{max-height:30vh}}
+.oncall{width:100%;font-size:calc(26px*var(--ts));padding:14px 18px;margin-top:6px}.oncall small{font-size:14px}
+#callbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:21;background:#15181cf5;border-bottom:4px solid var(--yel);padding:8px 16px;display:flex;gap:20px;align-items:baseline;font:600 17px 'Barlow Condensed',sans-serif;white-space:nowrap}#callbar[hidden]{display:none}#callbar b{color:var(--yel)}#callbar .late{color:var(--bad)}
+.oncall-on #m-pfix,.oncall-on #m-drill{padding-top:62px}.oncall-on #m-pfix .box,.oncall-on #m-drill .box{max-height:calc(100vh - 80px)}
+.bub{background:#dfe9f5;color:#13202e;padding:14px 16px;font-size:18px;line-height:1.35;margin:10px 0;position:relative}.bub::after{content:'';position:absolute;left:26px;bottom:-12px;border:7px solid transparent;border-top-color:#dfe9f5;border-left-color:#dfe9f5}
+.cust{display:flex;gap:12px;align-items:center;margin-top:16px}.cust i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 22px 'Barlow Condensed',sans-serif;font-style:normal;color:#fff}.stars{font-size:34px;letter-spacing:2px;color:#40474f}.stars b{color:var(--yel)}
+#callbody h2{font-size:34px}#callbody dl{display:grid;grid-template-columns:1fr auto;gap:5px 18px;font-size:17px}#callbody dd{margin:0;font-weight:600}
+@media(max-width:640px){#callbar{left:6px;right:6px;transform:none;gap:10px;font-size:14px;justify-content:space-between;padding:7px 10px;top:6px}}
 </style>
 <script>
 window.__fail=function(msg){var l=document.getElementById('load');if(l){l.textContent=msg;l.className='disc'}};
@@ -153,10 +162,11 @@ setTimeout(function(){if(!window.__ok)window.__fail('The 3D engine has not loade
 <div class="modal open" id="m-title"><div class="box">
   <div class="haz"></div>
   <h1>HomeFix 3D</h1>
-  <p class="lead">Diagnose, repair and build it right. Pick a mode, then pick a job and you start right at it.</p>
+  <p class="lead">Nine working fixtures, a full shop and 400 jobs. Take a day of house calls, or pick one job and learn it properly.</p>
   <p id="load" class="sm dim">Loading the 3D engine…</p>
+  <button class="pri oncall" id="b-call" disabled>On call<small id="b-call-s">Five house calls. Find the fault, fix it once, keep your stars.</small></button>
   <div class="grid3">
-    <button class="pri" data-new="guided" disabled>Guided<small>Hints, highlights and explanations</small></button>
+    <button data-new="guided" disabled>Guided<small>Hints, highlights and explanations</small></button>
     <button data-new="pro" disabled>Pro<small>No hints, real consequences</small></button>
     <button data-new="sandbox" disabled>Sandbox<small>Free practice. Break things.</small></button>
   </div>
@@ -168,7 +178,10 @@ setTimeout(function(){if(!window.__ok)window.__fail('The 3D engine has not loade
   </div>
   <p class="disc sm">This simulator is educational. Real work involving electricity, gas, structure, refrigerants, and excavation can injure or kill. Follow local codes, pull permits, and hire licensed professionals where required.</p>
   <p class="sm dim">Click the view to capture the mouse, or drag to look. WASD to walk, E to use, Q for tools, X to explain what you are looking at. A gamepad and touch screens work too.</p>
+  <div class="row"><button id="b-lib2">Back to the library</button></div>
 </div></div>
+<div class="modal" id="m-call"><div class="box" style="width:min(560px,96vw)"><div class="haz"></div><div id="callbody"></div></div></div>
+<button type="button" id="callbar" hidden title="Open this job"></button>
 
 <div class="modal" id="m-menu"><div class="box" style="width:min(460px,96vw)">
   <div class="haz"></div><h2>Paused</h2>
@@ -185,6 +198,8 @@ setTimeout(function(){if(!window.__ok)window.__fail('The 3D engine has not loade
     <button data-open="m-manual">Service manual</button>
     <button data-open="m-set">Settings</button>
     <button data-a="quit">Save and quit to title</button>
+    <button id="b-photo">Take a photo</button>
+    <button id="b-lib">Back to the library</button>
   </div>
 </div></div>
 
@@ -711,7 +726,7 @@ function caption(txt){if(!CFG.subs)return;const s=$('#subs');s.textContent='['+t
 /* ================= RENDERER / SCENE ================= */
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){window.__fail('WebGL is not available in this browser, so the 3D view cannot start.');return}
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 $('#view').appendChild(renderer.domElement);
 const cv=renderer.domElement;
 const scene=new THREE.Scene();
@@ -744,7 +759,7 @@ const texGrate=ctex(128,128,(g,w,h)=>{g.fillStyle='#2b2d30';g.fillRect(0,0,w,h);
 const texAid=ctex(256,192,(g,w,h)=>{g.fillStyle='#f3f1ea';g.fillRect(0,0,w,h);g.fillStyle='#1f8a4c';g.fillRect(108,30,40,100);g.fillRect(78,60,100,40);g.font='700 30px "Barlow Condensed", Arial, sans-serif';g.textAlign='center';g.fillText('FIRST AID',128,168)},null);
 function signTex(lines,bg='#ffc61a',fg='#111',w=512,h=256){return ctex(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';lines.forEach((l,i)=>{g.font=`700 ${l[1]}px "Barlow Condensed", Arial Narrow, sans-serif`;g.fillText(l[0],w/2,h*(i+1)/(lines.length+1))})})}
 
-const std=o=>new THREE.MeshStandardMaterial(o);
+/* whites are held back a little so lit porcelain keeps its shape */const std=o=>{const m=new THREE.MeshStandardMaterial(o),h=m.color.getHex();if(!m.metalness&&Math.min(h>>16,h>>8&255,h&255)>0xb4)m.color.multiplyScalar(.62);return m};
 const M={chrome:std({color:0xdfe3e8,metalness:1,roughness:.2}),steel:std({color:0x81888f,metalness:.9,roughness:.42}),dark:std({color:0x2b2f34,metalness:.5,roughness:.55}),zinc:std({color:0xc4bc98,metalness:.85,roughness:.35}),rubber:std({color:0x141414,roughness:.92}),yel:std({color:0xffc61a,roughness:.5}),black:std({color:0x101113,roughness:.6}),alloy:std({color:0xc9cdd2,metalness:.95,roughness:.3}),rotor:std({color:0x6f6a65,metalness:.85,roughness:.55}),wood:std({map:texWood,roughness:.75}),peg:std({map:texPeg,roughness:.85}),floor:std({map:texFloor,roughness:.88,bumpMap:texFloor,bumpScale:.4}),drive:std({map:texDrive,roughness:.9}),grass:std({color:0x506b34,roughness:1}),ceil:std({color:0xd8d6d0,roughness:.95}),tube:std({color:0xffffff,emissive:0xf4f8ff,emissiveIntensity:2.2}),chestRed:std({color:0x24272b,metalness:.55,roughness:.38}),inv:new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false})};
 for(const k in M){const m=M[k];if(m.isMeshStandardMaterial&&m.metalness<.5)m.envMapIntensity=.35}
 const shadowLights=[];
@@ -776,7 +791,7 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.4);sun.position.set(-5,9,16);sun
 Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:60});sun.shadow.bias=-.0004;shadowLights.push(sun);
 const tubes=[],shopLights=[];
 [[-1.6,-2.2],[1.6,-2.2],[-1.6,1],[1.6,1]].forEach(([x,z])=>{box(.22,.06,1.25,M.dark,x,2.95,z,scene,false);[-.05,.05].forEach(o=>{const t=cyl(.013,.013,1.18,10,M.tube);t.rotation.x=Math.PI/2;t.position.set(x+o,2.91,z);t.castShadow=false;tubes.push(t)});const l=new THREE.PointLight(0xf2f6ff,7,0,2);l.position.set(x,2.8,z);scene.add(l);shopLights.push(l)});
-const work=new THREE.SpotLight(0xfff6e8,9,0,Math.PI/3.2,.5,2);work.position.set(1.2,2.9,-1.6);work.target.position.set(1.3,.9,-2.6);scene.add(work,work.target);work.shadow.bias=-.0005;shadowLights.push(work);shopLights.push(work);
+const work=new THREE.SpotLight(0xfff6e8,6,0,Math.PI/3.2,.5,2);work.position.set(1.2,2.9,-1.6);work.target.position.set(1.3,.9,-2.6);scene.add(work,work.target);work.shadow.bias=-.0005;shadowLights.push(work);shopLights.push(work);
 const torch=new THREE.SpotLight(0xffffff,0,12,.45,.5,2);camera.add(torch);torch.position.set(.1,-.1,0);const torchT=new THREE.Object3D();torchT.position.set(0,0,-1);camera.add(torchT);torch.target=torchT;
 
 /* workbench along back wall */
@@ -1483,7 +1498,7 @@ const PRESETS={low:{pr:.75,sm:0,post:false},medium:{pr:1,sm:1024,post:true,bloom
 let POST=null,post=null,grain=null,QL='medium';
 const GRAIN={uniforms:{tDiffuse:{value:null},t:{value:0},a:{value:.03}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;uniform float t;uniform float a;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb+=(h(vUv*1000.)-.5)*a;gl_FragColor=c;}'};
 async function loadPost(){try{const[a,b,c,d,e]=await Promise.all(['EffectComposer','RenderPass','UnrealBloomPass','OutputPass','ShaderPass'].map(n=>import(`three/addons/postprocessing/${n}.js`)));POST={EC:a.EffectComposer,RP:b.RenderPass,BP:c.UnrealBloomPass,OP:d.OutputPass,SP:e.ShaderPass};try{POST.AO=(await import('three/addons/postprocessing/GTAOPass.js')).GTAOPass}catch(e){}}catch(e){POST=null}}
-function buildPost(q){if(post){post.dispose&&post.dispose()}post=null;grain=null;if(!POST||!q.post)return;try{const c=new POST.EC(renderer);c.addPass(new POST.RP(scene,camera));if(q.ao&&POST.AO){try{c.addPass(new POST.AO(scene,camera,innerWidth,innerHeight))}catch(e){}}if(q.bloom)c.addPass(new POST.BP(new THREE.Vector2(innerWidth,innerHeight),.25,.45,.95));c.addPass(new POST.OP());if(q.grain){grain=new POST.SP(GRAIN);c.addPass(grain)}c.setPixelRatio(renderer.getPixelRatio());c.setSize(innerWidth,innerHeight);post=c}catch(e){console.warn('post-processing off',e);post=null}}
+function buildPost(q){if(post){post.dispose&&post.dispose()}post=null;grain=null;if(!POST||!q.post)return;try{const c=new POST.EC(renderer);c.addPass(new POST.RP(scene,camera));if(q.ao&&POST.AO){try{const ao=new POST.AO(scene,camera,innerWidth,innerHeight),r0=ao.render;let clear=[],n=0;ao.render=function(){/* click boxes and glass must not throw contact shadows */if(n++%90===0){clear=[];scene.traverse(o=>{if(o.isMesh&&o.material&&(o.material.transparent||o.material.colorWrite===false))clear.push(o)})}const w=clear.map(o=>o.layers.mask);clear.forEach(o=>o.layers.mask=0);const rt=r0.apply(this,arguments);clear.forEach((o,i)=>o.layers.mask=w[i]);return rt};c.addPass(ao)}catch(e){}}if(q.bloom)c.addPass(new POST.BP(new THREE.Vector2(innerWidth,innerHeight),.16,.4,.97));c.addPass(new POST.OP());if(q.grain){grain=new POST.SP(GRAIN);c.addPass(grain)}c.setPixelRatio(renderer.getPixelRatio());c.setSize(innerWidth,innerHeight);post=c}catch(e){console.warn('post-processing off',e);post=null}}
 function applyQuality(){QL=CFG.quality==='auto'?AUTOQ:CFG.quality;const q=PRESETS[QL];renderer.setPixelRatio(q.pr);renderer.shadowMap.enabled=q.sm>0;
  shadowLights.forEach(l=>{l.castShadow=q.sm>0;if(q.sm){l.shadow.mapSize.set(q.sm,q.sm);if(l.shadow.map){l.shadow.map.dispose();l.shadow.map=null}}});
  scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)});buildPost(q);resize()}
@@ -1492,7 +1507,10 @@ addEventListener('resize',resize);
 let fpsAcc=0,fpsN=0,fpsLowT=0;
 
 /* environment reflections */
-try{const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture}catch(e){}
+try{const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+ shopLights.forEach(l=>{l.intensity*=l.isSpotLight?1.15:.5;l.color.set(0xffeacb)});tubes.forEach(t=>{t.material.emissive&&t.material.emissive.set(0xfff0d8)});
+ const seen=[];scene.traverse(o=>{if(o.isMesh&&o.geometry.type==='PlaneGeometry'&&o.material.map&&Math.abs(o.geometry.parameters.height-3)<.02&&Math.abs(o.rotation.x)<.01)seen.push(o)});
+ seen.forEach(o=>{const w=o.geometry.parameters.width,m=o.material.clone(),b=new THREE.Mesh(new THREE.PlaneGeometry(w,1.12),m);m.map=o.material.map.clone();m.map.repeat.set(o.material.map.repeat.x,o.material.map.repeat.y*1.12/3);m.map.needsUpdate=true;m.color.set(0x3f6f78);m.roughness=.55;b.position.set(o.position.x,o.position.y-1.5+.56,o.position.z);b.rotation.copy(o.rotation);b.translateZ(.004);b.receiveShadow=true;o.parent.add(b);const s2=new THREE.Mesh(new THREE.PlaneGeometry(w,.035),std({color:0xf0b429,roughness:.6}));s2.position.copy(b.position);s2.position.y+=.57;s2.rotation.copy(o.rotation);s2.translateZ(.005);o.parent.add(s2)})}catch(e){console.warn(e)}
 await loadPost();
 applyCfg();applyQuality();
 
@@ -2134,12 +2152,41 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(post)post.render(dt);else renderer.render(scene,camera);
  if(CFG.quality==='auto'&&playing){fpsAcc+=dt;fpsN++;if(fpsAcc>3){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(fps<38){fpsLowT++;if(fpsLowT>=2&&QL!=='low'){const ord=['low','medium','high','ultra'];CFG.quality=ord[Math.max(0,ord.indexOf(QL)-1)];applyQuality();CFG.quality='auto';toast('Lowered graphics to '+QL+' to keep the frame rate smooth.')}}else fpsLowT=0}}
  requestAnimationFrame(frame)}
+
+/* ================= ON CALL =================
+   Five house calls in a day. A fixture call opens the real station with a hidden fault; a phone call is a procedure drill. */
+const CWHO=[['Dolores','#b4552d'],['Marcus','#2f6f8f'],['Mrs. Pham','#7a4a8c'],['Eddie','#3f7a3f'],['Grace','#a33b5a'],['Old Walt','#6b5b3a'],['Tasha','#2d7f78'],['Father Brennan','#4a4f86'],['Luis','#8a6a1f'],['Bev at the diner','#96402f']];
+const COPEN={toilet:'Hi, it’s my toilet.',vanity:'It’s the bathroom sink.',kitchen:'The kitchen sink is acting up.',tub:'It’s the bathtub.',shower:'Something’s wrong with my shower.',whe:'My water heater’s electric, in the basement.',whg:'It’s the gas water heater.',tankless:'We have one of those tankless heaters.',pipes:'I think it’s the pipes.'};
+let CALL=null;const callBest=()=>window.SimDeck.store.get('hf.call',0);
+function starStr(n){n=Math.round(n);return '<span class="stars" aria-label="'+n+' of 5 stars"><b>'+'★'.repeat(n)+'</b>'+'★'.repeat(5-n)+'</span>'}
+function callStart(){pendingMode='guided';const st=freshState('guided');Object.keys(PPE).forEach(k=>{if(REQ_PPE.includes(k))st.ppe[k]=true});startGame(st);const fx=shuffle(Object.keys(PFIX)),dr=shuffle(Object.keys(TOPICS).filter(t=>{const T=TOPICS[t];return T.st.length>=3&&T.st.length<=6&&T.mi.length>=2&&!T.pro}));
+ const plan=[fx[0],'d',fx[1],'d',fx[2]].map((x,i)=>x==='d'?{drill:dr[i]}:{fix:x});const who=shuffle(CWHO);CALL={n:0,plan:plan.map((p,i)=>({...p,who:who[i]})),done:[],tips:0};document.body.classList.add('oncall-on');callRing()}
+function callRing(){const c=CALL.plan[CALL.n];let msg;if(c.fix){const q=PFIX[c.fix];c.f=(Math.random()*q.faults.length)|0;msg=COPEN[c.fix]+' '+q.faults[c.f].sym;c.limit=Math.max(45,q.repairs.find(r=>r[0]===q.faults[c.f].fix)[3]+q.tests.reduce((a,t)=>a+t[2],0)*.8|0)}else msg='I’d like to do this one myself: '+TOPICS[c.drill].t.replace(/^\d+ · /,'').replace(/^[^:]*\d+: */,'').toLowerCase()+'. Can you talk me through it?';
+ setH($('#callbody'),`<p class="sm dim">Call ${CALL.n+1} of ${CALL.plan.length}</p><h2>${esc(c.who[0])} is calling</h2><div class="bub">“${esc(msg)}”</div><div class="cust"><i style="background:${c.who[1]}">${esc(c.who[0][0])}</i><p>${c.fix?`Promised within <b>${c.limit} minutes</b> on site. Tests take time. The wrong repair costs you a star and the customer money.`:'Put the steps in order, then spot the mistakes. Every slip costs you half a star.'}</p></div><div class="row" style="margin-top:14px"><button class="pri" id="call-go">${c.fix?'On my way':'Talk them through it'}</button><button id="call-quit">Go home</button></div>`);
+ $$('.modal.open').forEach(closeM);openM('m-call');$('#callbar').hidden=true;Snd.ding();$('#call-go').onclick=callGo;$('#call-quit').onclick=callOff;$('#call-go').focus()}
+function callGo(){const c=CALL.plan[CALL.n];closeM($('#m-call'));c.t0=S.clock;c.s0=S.spent;c.live=true;if(c.fix){S.pfx[c.fix]={f:c.f,t:{},ok:false,bad:0,dead:false,tab:'diag'};setJob('pfx-'+c.fix)}else{S.job='shop';openDrill(c.drill)}callBar()}
+function callBar(){const b=$('#callbar');if(!CALL||!CALL.plan[CALL.n]||!CALL.plan[CALL.n].live){b.hidden=true;return}const c=CALL.plan[CALL.n],m=Math.round(S.clock-c.t0);b.hidden=false;setH(b,`<span>Call <b>${CALL.n+1}/${CALL.plan.length}</b></span><span>${esc(c.who[0])}</span>`+(c.fix?`<span class="${m>c.limit?'late':''}">${m} of ${c.limit} min</span><span>Parts ${money(S.spent-c.s0)}</span>`:`<span>Slips ${DR?DR.err:0}</span>`))}
+function callDone(bad){const c=CALL.plan[CALL.n];if(!c.live)return;c.live=false;const m=Math.round(S.clock-c.t0),over=c.fix?Math.max(0,m-c.limit):0;let st=5-(c.fix?bad*1.5:bad*.5)-Math.min(2,over/20);st=clamp(st,1,5);const pay=c.fix?Math.round((85+m*.6)*(.5+st/10)):Math.round(30*(.5+st/10)),tip=st>=4.75?pick2([10,15,20]):0;CALL.tips+=tip;CALL.done.push({st,pay:pay+tip});S.cash+=pay+tip;$('#callbar').hidden=true;
+ const say=st>=4.75?pick2(['First try. I’m telling the whole street.','Knew exactly what it was. Wonderful.','Neat, quick and honest. Five stars.']):st>=3.5?pick2(['Got there in the end. Works fine now.','A bit of back and forth, but it’s fixed.']):st>=2?pick2(['It works, but I paid for parts I didn’t need.','Took a lot longer than you said.']):'I’ll be calling someone else next time.';
+ setTimeout(()=>{if(!CALL)return;const last=CALL.n>=CALL.plan.length-1;$$('.modal.open').forEach(closeM);setH($('#callbody'),`<p class="sm dim">Call ${CALL.n+1} of ${CALL.plan.length}</p><h2>${c.fix?'Fixed: '+esc(PFIX[c.fix].faults[c.f].c.toLowerCase()):'Talked through'}</h2>${starStr(st)}<div class="bub">“${esc(say)}”</div><div class="cust"><i style="background:${c.who[1]}">${esc(c.who[0][0])}</i><p>${esc(c.who[0])} paid ${money(pay)}${tip?' and tipped '+money(tip):''}.${c.fix?` ${m} minutes on site, ${bad} wrong repair${bad===1?'':'s'}.`:` ${bad} slip${bad===1?'':'s'}.`}</p></div><div class="row" style="margin-top:14px"><button class="pri" id="call-go">${last?'Finish the day':'Next call'}</button></div>`);openM('m-call');$('#call-go').onclick=()=>{if(last)callEnd();else{CALL.n++;callRing()}};$('#call-go').focus();window.SimDeck.chime(st>=4?[523,659,784]:[392,330],.09)},c.fix?1100:300)}
+const pick2=a=>a[(Math.random()*a.length)|0];
+function callEnd(){const D2=CALL.done,av=D2.reduce((a,d)=>a+d.st,0)/D2.length,tot=D2.reduce((a,d)=>a+d.pay,0),b=callBest(),nb=av>b;if(nb)window.SimDeck.store.set('hf.call',+av.toFixed(2));setH($('#callbody'),`<h2>${av>=4.7?'The phone won’t stop ringing':av>=3.8?'A good name in town':av>=2.6?'An honest day':'Tomorrow is another day'}</h2>${starStr(av)}<dl><dt>Average rating</dt><dd>${av.toFixed(1)} of 5</dd><dt>Earned</dt><dd>${money(tot)}</dd><dt>Five-star calls</dt><dd>${D2.filter(d=>d.st>=4.75).length} of ${D2.length}</dd><dt>${nb?'New best day':'Best day'}</dt><dd>${Math.max(av,b).toFixed(1)}</dd></dl><div class="row" style="margin-top:14px"><button class="pri" id="call-go">Another day on call</button><button id="call-quit">Stay in the shop</button></div>`);openM('m-call');$('#call-go').onclick=()=>{CALL=null;callStart()};$('#call-quit').onclick=callOff;$('#call-go').focus();window.SimDeck.chime([392,523,659,784],.1)}
+function callOff(){CALL=null;document.body.classList.remove('oncall-on');$('#callbar').hidden=true;$$('.modal.open').forEach(closeM);S.job='shop';setJob('shop');callLabel()}
+function callLabel(){const b=callBest();if(b)$('#b-call-s').textContent='Five house calls. Your best day is '+b.toFixed(1)+' stars.'}
+{const pa=pfxAct,da=drillAct,sm=showTitle;pfxAct=function(a){const c=CALL&&CALL.plan[CALL.n];if(c&&c.live&&a==='next')return;pa(a);if(c&&c.live&&c.fix===PX){callBar();const st=pfxState(PX);if(st.ok)callDone(st.bad)}};
+ drillAct=function(a){const c=CALL&&CALL.plan[CALL.n];if(c&&c.live&&c.drill&&a==='finish'){const e=DR.err;S.drills[DR.tid]={done:true,best:e};addMins(10);callDone(e);return}da(a);if(c&&c.live)callBar()};
+ showTitle=function(){CALL=null;document.body.classList.remove('oncall-on');$('#callbar').hidden=true;callLabel();return sm.apply(this,arguments)}}
+$('#b-call').onclick=callStart;$('#callbar').onclick=()=>{const c=CALL&&CALL.plan[CALL.n];if(!c||!c.live)return;if(c.fix)openPfix(c.fix);else{if(!DR||DR.tid!==c.drill)openDrill(c.drill);else{renderDrill();openM('m-drill')}}};setInterval(()=>{if(CALL&&playing)callBar()},500);
+/* library, photo and controller pointer */
+{const D=window.SimDeck;D.init({title:'HomeFix 3D',version:'2.0',accent:'#ffc61a',noButton:true,file:'homefix-3d',home:'../../../index.html',shot:()=>{if(post)post.render(0);else renderer.render(scene,camera);return renderer.domElement},onLeave:()=>{if(playing&&S&&!CALL)autosave()},
+ pad:{own:()=>playing&&!modalOpen(),start:false,ui:()=>true,back:()=>{},hello:'Controller ready. Left stick moves the pointer in menus. In the shop: sticks walk and look, A uses, triggers turn a fastener, Start opens the menu.'}});
+$('#b-lib').onclick=$('#b-lib2').onclick=D.leave;$('#b-photo').onclick=()=>{$$('.modal.open').forEach(closeM);setTimeout(D.photo,80)};}
+
 updSky();
-$('#load').textContent='Ready. Pick a mode to start.';$$('[data-new]').forEach(b=>b.disabled=false);
-refreshKeyLabels();showTitle();requestAnimationFrame(frame);
+$('#load').hidden=true;$('#b-call').disabled=false;callLabel();$$('[data-new]').forEach(b=>b.disabled=false);
+refreshKeyLabels();showTitle();window.HF={get S(){return S},get CALL(){return CALL},pfxAct:a=>pfxAct(a),drillAct:a=>drillAct(a),get DR(){return DR},PFIX,TOPICS,setQ:q=>{CFG.quality=q;applyQuality()}};requestAnimationFrame(frame);
 addEventListener('visibilitychange',()=>{if(document.hidden&&playing){autosave();if(S.eng)release()}});
 })().catch(e=>{console.error(e);window.__fail('Could not start the simulator: '+e.message)});
 </script>
-<div id="lastUpdateStamp" style="position:fixed;right:6px;bottom:4px;font-size:8pt;line-height:1.2;color:#777;background:transparent;border-radius:0;z-index:2147483647;pointer-events:none;user-select:none;margin:0;padding:0">Last updated: 2026-12-04 20:38 EST</div>
 </body>
 </html>
