@@ -2,8 +2,8 @@
 export const I={mx:0,mz:0,run:false,cam:0,camV:0,zoom:0,use:false,useP:false,useR:false,mode:'key',mouse:{x:0,y:0,t:-9,on:false},press:new Set()};
 const keys=new Set();
 // what each action starts out as. Arrow keys, Enter and Esc always work too
-export const KEYS0={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',run:'ShiftLeft',use:'Space',act:'KeyE',prev:'KeyQ',next:'KeyR',bag:'KeyI',book:'KeyJ',map:'KeyM',camL:'KeyZ',camR:'KeyX'},PAD0={act:0,run:1,use:2,bag:3,prev:4,next:5,map:8,book:12};
-export const bindK={...KEYS0},bindP={...PAD0};let MAP={};export function rebind(k,p){Object.assign(bindK,KEYS0,k||{});Object.assign(bindP,PAD0,p||{});MAP={Enter:'act',Tab:'bag',Escape:'pause'};for(const a of['act','bag','book','map','prev','next'])MAP[bindK[a]]=a}rebind();
+export const KEYS0={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',run:'ShiftLeft',horse:'KeyH',make:'KeyC',photo:'KeyP',use:'Space',act:'KeyE',prev:'KeyQ',next:'KeyR',bag:'KeyI',book:'KeyJ',map:'KeyM',camL:'KeyZ',camR:'KeyX'},PAD0={act:0,run:1,use:2,bag:3,prev:4,next:5,map:8,book:12,horse:13};
+export const bindK={...KEYS0},bindP={...PAD0};let MAP={};export function rebind(k,p){Object.assign(bindK,KEYS0,k||{});Object.assign(bindP,PAD0,p||{});MAP={Enter:'act',Tab:'bag',Escape:'pause'};for(const a of['act','bag','book','map','prev','next','horse','make','photo'])MAP[bindK[a]]=a}rebind();
 let grab=null;export const capture=f=>{grab=f};
 export const keyName=c=>({Space:'Space',ShiftLeft:'Shift',ShiftRight:'Right Shift',ControlLeft:'Ctrl',AltLeft:'Alt',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:'’',BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',Tab:'Tab',CapsLock:'Caps'})[c]||c.replace(/^(Key|Digit|Arrow)/,''),padName=i=>['A','B','X','Y','LB','RB','LT','RT','Select','Start','L3','R3','D-pad up','D-pad down','D-pad left','D-pad right'][i]||'Button '+i;
 let menu=()=>false,onMenu=()=>{};export const hook=(m,f)=>{menu=m;onMenu=f};
@@ -30,6 +30,6 @@ export function poll(dt){let x=0,z=0;const K=bindK;if(keys.has(K.left)||keys.has
     if(b(8)&&b(9)){padT+=dt;if(padT>1){padT=0;onMenu('exit')}}else padT=0;
     if(grab){const i=gp.buttons.findIndex((q,j)=>E(j));if(i>=0){const f=grab;grab=null;f(i===9?null:{pad:i})}}
     else if(menu()){const dirs={up:b(12)||ax(1)<-.55,down:b(13)||ax(1)>.55,left:b(14)||ax(0)<-.55,right:b(15)||ax(0)>.55};for(const d in dirs){if(dirs[d]){if(!rep[d]){rep[d]=.38;onMenu(d)}else if((rep[d]-=dt)<=.01){rep[d]=.11;onMenu(d)}}else rep[d]=0}if(E(0))onMenu('ok');if(E(1))onMenu('back');if(E(4))onMenu('lb');if(E(5))onMenu('rb');if(E(3))onMenu('bag');if(E(9))onMenu('back');const sy=ax(3);if(sy)onMenu('scroll',sy*dt)}
-    else{if(ax(0)||ax(1)){x=ax(0);z=ax(1);}const Q=bindP;I.run=I.run||b(Q.run)||b(10);I.cam-=ax(2)*dt*2.4;I.camV+=ax(3)*dt*1.3;if(E(Q.act))I.press.add('act');if(E(Q.use)||E(7)&&!b(Q.use)){I.use=true;I.useP=true;I.pu=true}if(I.pu&&!b(Q.use)&&!b(7)){I.pu=false;I.use=false;I.useR=true}for(const a of['prev','next','bag','map','book'])if(E(Q[a]))I.press.add(a);if(E(9))I.press.add('pause');if(E(14))I.press.add('prev');if(E(15))I.press.add('next')}
+    else{if(ax(0)||ax(1)){x=ax(0);z=ax(1);}const Q=bindP;I.run=I.run||b(Q.run)||b(10);I.cam-=ax(2)*dt*2.4;I.camV+=ax(3)*dt*1.3;if(E(Q.act))I.press.add('act');if(E(Q.use)||E(7)&&!b(Q.use)){I.use=true;I.useP=true;I.pu=true}if(I.pu&&!b(Q.use)&&!b(7)){I.pu=false;I.use=false;I.useR=true}for(const a of['prev','next','bag','map','book','horse'])if(E(Q[a]))I.press.add(a);if(E(9))I.press.add('pause');if(E(14))I.press.add('prev');if(E(15))I.press.add('next')}
     for(let i=0;i<gp.buttons.length;i++)prev[i]=b(i)}
   const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}I.mx=x;I.mz=z}
