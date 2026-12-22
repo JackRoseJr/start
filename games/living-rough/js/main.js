@@ -35,7 +35,7 @@ class Game{
     this.canvas=byId('c');this.stick={x:0,y:0};this.lib=null;this.level='high';this.scale=1;this.ft=16;this.ftT=0;this.settings={dayLen:24,fov:60,sens:1,invertY:false,quality:'auto',vol:.7,music:.7,buses:true,tempUnit:'F',beacon:true};
     try{Object.assign(this.settings,JSON.parse(store.get('lr_settings')||'{}'));}catch(e){}
     try{this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,powerPreference:'high-performance'});}
-    catch(e){byId('fatal').style.display='flex';return;}
+    catch(e){byId('fatal').style.display='flex';byId('boot').remove();return;}
     this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.0;this.post=new Post(this.renderer);this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.camera=new THREE.PerspectiveCamera(60,1,.15,2600);
     this.audio=new Sound();this.ui=new UI(this);this.keys=new Set();this.mode='menu';this.last=0;this.near=null;this.discT=0;this.menuT=0;this.sim=null;this.player=null;

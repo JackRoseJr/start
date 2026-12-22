@@ -12,7 +12,7 @@
 - A stray dog. Bring it food for a few days and it may choose you. It follows you, keeps you warmer and safer at night, and needs feeding.
 - Making things: a cardboard bed, a paper lining, a can stove, hot meals, a drum, a lean-to and more (R).
 - Five skills that grow with use.
-- 25 street moments: small encounters with choices.
+- 24 street moments: small encounters with choices.
 - 30 small victories to earn, kept in the journal.
 - Photo mode with six looks (O).
 **Easier to play**
