@@ -1,0 +1,56 @@
+# Game library
+
+A launcher for browser games. Open `index.html`, pick a game, press Play. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
+
+## Games
+
+| Game | Folder |
+| --- | --- |
+| **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
+
+## Run it
+
+Browsers block parts of the library when it is opened straight from a folder, so serve it:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. Any static web host works too, with no build step.
+
+## Add a game
+
+1. Put the game in its own folder, such as `games/my-game/`, with an `index.html` inside.
+2. Add an entry to `games.json`:
+
+```json
+{ "id": "my-game", "title": "My game", "path": "games/my-game/index.html" }
+```
+
+That is enough. A game with no artwork gets a plain cover. Optional fields:
+
+| Field | What it is |
+| --- | --- |
+| `tagline` | One line under the title |
+| `genres`, `input`, `features` | Lists of short words |
+| `version`, `added` | Version, and the date as `2026-12-31` |
+| `cover` | Portrait art, 600 × 900 |
+| `hero` | Wide banner, about 1920 × 880 |
+| `shots` | Screenshots, each `["picture.jpg", "Caption"]` |
+| `about` | Paragraphs, one per list item |
+| `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
+| `credits` | Credits and licenses |
+| `claude` | Link to the game's page on claude.ai, used when the library itself runs there |
+
+### Going back to the library
+
+The library shows a Back button when the mouse moves, and holding Select and Start on a controller for a second also leaves the game. A game can add its own exit too. The library opens it with `?library` in the address, and this returns the player:
+
+```js
+parent.postMessage({ type: 'library:exit' }, location.origin);
+```
+
+## Credits
+
+- Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
+- 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN, so Rally!! needs an internet connection the first time.
