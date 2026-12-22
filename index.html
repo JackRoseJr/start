@@ -150,9 +150,9 @@ function play(id) {
 }
 function count() { if (!live) return; const n = Date.now(); if (!document.hidden) rec(live.id).secs += Math.min(10, (n - live.t) / 1000); live.t = n; rec(live.id).last = n; save(); }
 function leave() { if (!live) return; count(); clearInterval(tick); live.f.remove(); const id = live.id; live = null; $('stage').hidden = true; document.title = state.name; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); route(); const b = main.querySelector('.play'); if (b) b.focus(); void id; }
-function wake() { $('leave').classList.remove('dim'); clearTimeout(hush); hush = setTimeout(() => $('leave').classList.add('dim'), 2600); }
+function wake() { if (live && live.quiet) return; $('leave').classList.remove('dim'); clearTimeout(hush); hush = setTimeout(() => $('leave').classList.add('dim'), 2600); }
 $('leave').addEventListener('click', leave); $('stage').addEventListener('mousemove', wake);
-addEventListener('message', e => { if (live && e.source === live.f.contentWindow && e.data && e.data.type === 'library:exit') leave(); });
+addEventListener('message', e => { if (live && e.source === live.f.contentWindow && e.data && e.data.type === 'library:exit') leave(); else if (live && e.source === live.f.contentWindow && e.data && e.data.type === 'library:back') { live.quiet = e.data.show === false; if (live.quiet) { clearTimeout(hush); $('leave').classList.add('dim'); } } });
 addEventListener('pagehide', count);
 
 /* ---------- clicks ---------- */

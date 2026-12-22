@@ -116,6 +116,46 @@
         ["Undo", "", "Ctrl+Z"]
       ],
       "credits": "By Jack Orville Rose Jr. MP3 files by lamejs, LGPL-3. PDF files by jsPDF, MIT. Archivo and JetBrains Mono fonts, SIL Open Font License."
+    },
+    {
+      "id": "inkbound",
+      "title": "Inkbound",
+      "path": "games/inkbound/index.html",
+      "claude": "https://claude.ai/artifact/3uMf54YVTkMzPg2vCabAd1",
+      "tagline": "Draw your own platforms before the ink drips away.",
+      "genres": ["Platformer", "Drawing"],
+      "version": "4.0",
+      "added": "2026-12-21",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/inkbound/art/cover.jpg",
+      "hero": "games/inkbound/art/hero.jpg",
+      "shots": [
+        ["games/inkbound/art/shot1.jpg", "Surfing a freshly drawn bridge"],
+        ["games/inkbound/art/shot2.jpg", "Footnote Fortress, on blueprint paper"],
+        ["games/inkbound/art/shot3.jpg", "Runaway: the Smudge is right behind you"],
+        ["games/inkbound/art/shot4.jpg", "Crumb Caverns, on neon scratchboard"],
+        ["games/inkbound/art/shot5.jpg", "Spring Edition, on old parchment"],
+        ["games/inkbound/art/shot6.jpg", "The Smudge makes its entrance"]
+      ],
+      "about": [
+        "A writer gave up on a story, and the Smudge is rubbing its pages blank. You are Naught, the last drop in the pen. Run, jump and draw your own way across: every line is solid ground until it drips away.",
+        "Your ink is slick, so run along it to surf. Draw in mid-air and time slows down. Beat the first boss and you learn to dash straight through enemies.",
+        "Seven chapters are drawn on seven kinds of paper, each with its own song and boss. Then try Runaway, an endless chase, or the Daily run, with the same pages for everyone that day."
+      ],
+      "features": ["42 pages in 7 chapters", "7 bosses", "12 brushes to unlock", "Runaway and Daily run", "Grades and ghosts", "11-song soundtrack"],
+      "controls": [
+        ["Move", "Left stick", "A / D"],
+        ["Jump", "A", "Space"],
+        ["Draw", "RT, aim with right stick", "Left mouse button"],
+        ["Ink dash", "B", "Shift"],
+        ["Throw a doodle", "LB", "F"],
+        ["Next brush", "D-pad up", "Q"],
+        ["Eraser", "X", "Right mouse button"],
+        ["Clear all ink", "Y", "E"],
+        ["Restart page", "Select", "R"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with Godot Engine (MIT). Lettering: Rubik Wet Paint, Caveat Brush and Patrick Hand (SIL Open Font License)."
     }
   ]
 }

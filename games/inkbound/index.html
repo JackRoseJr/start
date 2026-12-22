@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inkbound</title>
+<meta name="description" content="Draw your own platforms with ink that drips away. A platformer in a spiral notebook.">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+body{background:#f5ecd8;overflow:hidden;touch-action:none;height:100vh}
+#canvas{display:block}#canvas:focus{outline:none}
+#status{position:fixed;inset:0;display:grid;place-content:center;gap:18px;background:#f5ecd8 repeating-linear-gradient(#0000 0 30px,#5285cc4d 30px 32px);color:#1b2238;font:700 26px/1.3 "Comic Neue","Segoe Print",sans-serif;text-align:center;padding:24px}
+#bar{width:min(420px,76vw);height:26px;border:3px solid #1b2238;background:#fff;box-shadow:5px 5px 0 #1b2238}
+#fill{height:100%;width:0;background:#17338c}
+</style>
+<script src="boost.js"></script>
+</head>
+<body>
+<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+<div id="status"><div id="msg">Filling the pen…</div><div id="bar"><div id="fill"></div></div></div>
+<script>
+// The engine (Godot 4.7.2, MIT) is stored gzip-compressed in engine.bin and unpacked here.
+const SIZE = { 'index.wasm': ['engine.bin', 10084298], 'index.pck': ['index.pck', 6836992] }, got = {};
+const fetch0 = window.fetch.bind(window), fill = document.getElementById('fill'), msg = document.getElementById('msg');
+const show = () => { fill.style.width = Math.min(100, Object.values(got).reduce((a, b) => a + b, 0) / (10084298 + 6836992) * 100) + '%'; };
+window.fetch = async (u, o) => {
+  const name = String(u.url || u).split(/[?#]/)[0].split('/').pop(), f = SIZE[name];
+  if (!f) return fetch0(u, o);
+  const r = await fetch0(f[0]); if (!r.ok) throw new Error('Could not load ' + f[0] + ' (' + r.status + ')');
+  let s = r.body.pipeThrough(new TransformStream({ transform(c, k) { got[name] = (got[name] || 0) + c.length; show(); k.enqueue(c); } }));
+  if (name === 'index.wasm') s = s.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(s, { headers: { 'content-type': name === 'index.wasm' ? 'application/wasm' : 'application/octet-stream' } });
+};
+</script>
+<script src="index.js"></script>
+<script>
+{
+  const engine = new Engine({ args: [], canvasResizePolicy: 2, executable: 'index', mainPack: 'index.pck', focusCanvas: true, gdextensionLibs: [], fileSizes: { 'index.pck': 6836992, 'index.wasm': 39514754 } });
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) msg.textContent = 'This browser is missing: ' + missing.join(', ');
+  else engine.startGame({}).then(() => document.getElementById('status').remove(), e => { console.error(e); msg.textContent = 'Inkbound could not start: ' + (e.message || e); });
+}
+</script>
+</body>
+</html>
