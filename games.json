@@ -8,7 +8,7 @@
       "claude": "https://claude.ai/artifact/2bjiDZVy1CgkhB52WMGPHv",
       "tagline": "Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea.",
       "genres": ["Farming", "Life sim"],
-      "version": "3.1",
+      "version": "3.2",
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard and mouse", "Touch"],
       "cover": "games/tansy-hollow/art/cover.jpg",
@@ -62,7 +62,7 @@
         ["Quick bite, last item, next belt row", "", "V, F, T"],
         ["Pause", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/tansy-hollow/vendor/. Lettering is Sansita and Cabin (SIL Open Font License 1.1). The characters, places, music and sounds are original and made in code by the game."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/tansy-hollow/vendor/. Lettering is Sansita and Asap (SIL Open Font License 1.1). The characters, places, music and sounds are original and made in code by the game."
     },
     {
       "id": "wick",
