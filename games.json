@@ -3282,13 +3282,13 @@
       "id": "rain-walk",
       "title": "Rain Walk",
       "path": "games/rain-walk/index.html",
-      "tagline": "A quiet walk through 29 places, from a rainy jungle river to a campfire under the stars.",
+      "tagline": "A quiet walk through 58 places, from a rainy jungle river to the sea floor and the Moon.",
       "genres": [
         "Simulation",
         "Exploration",
         "First person"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3303,48 +3303,64 @@
           "The river trail, with clay, ferns and mossy stones"
         ],
         [
+          "games/rain-walk/art/glow.jpg",
+          "The glowing shore"
+        ],
+        [
+          "games/rain-walk/art/gates.jpg",
+          "Red gates climbing the hill"
+        ],
+        [
+          "games/rain-walk/art/winter.jpg",
+          "Winter lights"
+        ],
+        [
           "games/rain-walk/art/camp.jpg",
           "Night camp, with a fire you can hear"
+        ],
+        [
+          "games/rain-walk/art/seafloor.jpg",
+          "The sea floor"
+        ],
+        [
+          "games/rain-walk/art/neon.jpg",
+          "Neon street in the rain"
         ],
         [
           "games/rain-walk/art/aurora.jpg",
           "Northern lights over a frozen lake"
         ],
         [
-          "games/rain-walk/art/park.jpg",
-          "Autumn park, mirrored in the pond"
+          "games/rain-walk/art/tulips.jpg",
+          "Tulip fields"
         ],
         [
-          "games/rain-walk/art/sing.jpg",
-          "Singapore under a yellow umbrella"
+          "games/rain-walk/art/salt.jpg",
+          "Salt flats at sunset"
+        ],
+        [
+          "games/rain-walk/art/park.jpg",
+          "Autumn park, mirrored in the pond"
         ],
         [
           "games/rain-walk/art/canyon.jpg",
           "Red canyon"
         ],
         [
-          "games/rain-walk/art/alley.jpg",
-          "Lantern alley after rain"
-        ],
-        [
-          "games/rain-walk/art/lavender.jpg",
-          "Lavender rows in late sun"
-        ],
-        [
-          "games/rain-walk/art/bayou.jpg",
-          "Cypress bayou"
+          "games/rain-walk/art/moon.jpg",
+          "The Moon"
         ]
       ],
       "about": [
-        "Pick a place and walk. There are 29, and each goes on for as long as you do: jungle river, mountain village, old town, country road, autumn park, gorge, woods, snow, boardwalk, rainforest, New York and Singapore in the rain, a night camp, canyon, dunes, beach, sea cliffs, alps, lavender, bamboo, cherry blossom, rice terraces, wheat, bayou, lava, a cave, a lantern alley and the northern lights.",
-        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it. There is nothing to win."
+        "Pick a place from the wall of pictures and walk. There are 58, and each goes on for as long as you do: jungle and birch wood, beaches and fjords, canyon, glacier and salt flats, lavender, tulips and tea, rainy streets, canals and a harbour, a campfire under the Milky Way, the northern lights, the sea floor and the Moon.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
       ],
       "features": [
-        "29 endless places",
+        "58 endless places",
         "Rain, snow, mist and four kinds of light",
         "Black or yellow umbrella",
         "Mirror reflections in ponds and wet streets",
-        "Campfires, aurora, waterfalls and surf",
+        "Campfires, aurora, fireflies, waterfalls and surf",
         "Every sound made in code",
         "Walks by itself or by hand"
       ],
@@ -3412,7 +3428,7 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
       "exit": "own",
-      "readme": "A quiet first-person walk through 29 places, from a rainy jungle river to a campfire under the Milky Way"
+      "readme": "A quiet first-person walk through 58 places, from a rainy jungle river to the sea floor and the Moon"
     }
   ]
 }

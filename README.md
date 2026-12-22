@@ -53,7 +53,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
 | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, eight places and twelve side missions | `games/wick/` |
 | **Tansy Hollow** Grow a farm, make a home, and light the twelve lanterns of a giant oak | `games/tansy-hollow/` |
-| **Rain Walk** A quiet first-person walk through 29 places, from a rainy jungle river to a campfire under the Milky Way | `games/rain-walk/` |
+| **Rain Walk** A quiet first-person walk through 58 places, from a rainy jungle river to the sea floor and the Moon | `games/rain-walk/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
