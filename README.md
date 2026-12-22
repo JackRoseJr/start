@@ -6,6 +6,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 
 | Game | Folder |
 | --- | --- |
+| **LockDown** Keep a landing of neighbours alive through a siege winter, by lamplight, in 24 modes | `games/lockdown/` |
 | **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | `games/street-illegal-rally/` |
 | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | `games/rally/` |
 | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
@@ -135,3 +136,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Iron Perimeter is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/iron-perimeter/vendor/`) and the Big Shoulders Display and Saira Semi Condensed typefaces (SIL Open Font License 1.1, `games/iron-perimeter/fonts/`). Its machines, worlds, music and sounds are made in code.
 - Acceptable Losses is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/acceptable-losses/vendor/`) and the Saira Stencil One, Barlow and Barlow Condensed typefaces (SIL Open Font License 1.1, `games/acceptable-losses/fonts/`). Its characters, places, music and sounds are made in code.
 - Patch and the Broken Moon, Frizz and the Nine Sunshards, and the Twirl engine are produced by Jack Orville Rose Jr. The engine carries its own copy of three.js (MIT, `games/twirl-engine/vendor/`). Their lettering is Chicle, Bagel Fat One and Figtree, under the SIL Open Font License 1.1, in each game's `fonts/` folder. Their characters, places, music and sounds are made in code.
+- LockDown is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/lockdown); its full source, with the 3.0 changes, is in `games/lockdown/src/`. Everything in it is drawn and sounded in code. Its lettering is Sofia Sans and Vollkorn, under the SIL Open Font License 1.1, with licenses in `games/lockdown/fonts/`.
