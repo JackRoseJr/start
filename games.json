@@ -1005,26 +1005,26 @@
       "cover": "games/biosim-3d/art/cover.jpg",
       "hero": "games/biosim-3d/art/hero.jpg",
       "shots": [
-        ["games/biosim-3d/art/shot1.jpg", "BioSim: inside an animal cell"],
+        ["games/biosim-3d/art/shot1.jpg", "Every part is numbered, with a key under the plate"],
         ["games/biosim-3d/art/shot2.jpg", "Field test: point at the right part"],
         ["games/biosim-3d/art/shot3.jpg", "Then answer against the clock"],
-        ["games/biosim-3d/art/shot5.jpg", "EcoSim: fishing without emptying the sea"],
+        ["games/biosim-3d/art/shot4.jpg", "ChemSim: 200 topics on one index"], ["games/biosim-3d/art/shot5.jpg", "EcoSim: fishing without emptying the sea"],
         ["games/biosim-3d/art/shot6.jpg", "MechSim: planetary gears"],
         ["games/biosim-3d/art/shot7.jpg", "AISim: a robot learning by reward"]
       ],
       "about": [
         "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering or ecology. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
-        "Field test gives you ten specimens against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all fifteen.",
-        "Version 2.1 adds ten labs with 60 topics, from the phases of the Moon to a neural network that trains as you watch. The BioSim film is included."
+        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all fifteen.",
+        "Version 3.0 is laid out like a pocket field guide. Numbers on the model match a printed key, thumb tabs down the edge open each lab, and one index lists every topic. On a phone the model stays in view while you move its controls."
       ],
       "features": ["636 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Archivo and DM Mono, under the SIL Open Font License.",
-      "version": "2.1",
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Alegreya Sans, under the SIL Open Font License.",
+      "version": "3.0",
       "controls": [
-        ["Turn the specimen", "Right stick", "Drag"],
+        ["Turn the model", "Right stick", "Drag"],
         ["Zoom", "LT, RT", "Wheel or pinch"],
         ["Point and press", "Left stick, A", "Mouse"],
-        ["Next or last topic", "LB, RB", "The list on the left"],
+        ["Next or last topic", "LB, RB", "The arrows beside Index"],
         ["Pause", "X", "Space"],
         ["Labels", "Y", "L"],
         ["Wide view", "R3", "W"],
@@ -2839,7 +2839,7 @@
         "Survival",
         "First person"
       ],
-      "version": "3.3.0",
+      "version": "3.4.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2850,11 +2850,11 @@
       "cover": "games/wild/art/cover.jpg",
       "hero": "games/wild/art/hero.jpg",
       "shots": [
+        ["games/wild/art/shot23.jpg", "Dusk at the coke ovens. The rod shows how far the air has to rise"],
         ["games/wild/art/shot16.jpg", "Walking with the paper map open, New River Gorge"],
         ["games/wild/art/shot17.jpg", "Sitting down to warm cold hands"],
-        ["games/wild/art/shot18.jpg", "Under the New River"],
-        ["games/wild/art/shot22.jpg", "The pack, with what each kind weighs and how long your food will last"],
-        ["games/wild/art/shot21.jpg", "The map, with your markers and every place listed beside it"],
+        ["games/wild/art/shot24.jpg", "The pack, with what each kind weighs and how long your food will last"],
+        ["games/wild/art/shot25.jpg", "The map, with your markers and every place listed beside it"],
         ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
         ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
         ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
@@ -2866,6 +2866,7 @@
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
         "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
+        "The screens are drawn like a survey map sheet. A leveling rod at the edge of the view shows your height, tonight’s line, and the air as it climbs.",
         "Patch 1.2 adds 100 more: take everything in reach at once, make a thing and its parts in one press, move buildings, tidy and light a whole camp, find anything from one box, metric units, dark pages, new controller buttons and a pause key.",
         "Patch 1.1 adds 100 quality of life changes: search, sort and star your pack, make things in batches, use what is in baskets close by, put markers on the map, change any key, and saves you can go back to or move to another device.",
         "Patch 1.0 adds 100 changes to how it feels in first person: your own body when you look down, weight and breath in every step, climbing, sliding, dodging, diving, charged swings, timed blocks and attacks you can read and step away from. The full list is on the title screen.",
@@ -2873,6 +2874,7 @@
         "The rivers, trails, roads, lakes, coasts, cliffs and place names come from OpenStreetMap. Hill heights are estimated, and the settlements, people and supplies are invented."
       ],
       "features": [
+        "A leveling rod that shows your height against the rising air",
         "Move buildings and run a camp in a few presses",
         "Search, sort and craft in batches",
         "Map markers, any key you like, and earlier saves",
@@ -3360,13 +3362,13 @@
       "id": "rain-walk",
       "title": "Rain Walk",
       "path": "games/rain-walk/index.html",
-      "tagline": "A quiet walk through 58 places, from a rainy jungle river to the sea floor and the Moon.",
+      "tagline": "A quiet walk through 116 places, from a rainy jungle river to a lava field, an old library and Mars.",
       "genres": [
         "Simulation",
         "Exploration",
         "First person"
       ],
-      "version": "3.0",
+      "version": "4.1",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3379,6 +3381,46 @@
         [
           "games/rain-walk/art/shot1.jpg",
           "The river trail, with clay, ferns and mossy stones"
+        ],
+        [
+          "games/rain-walk/art/lavanight.jpg",
+          "Lava field at night"
+        ],
+        [
+          "games/rain-walk/art/marble.jpg",
+          "Marble ruins, with real sun shadows"
+        ],
+        [
+          "games/rain-walk/art/library.jpg",
+          "Old library, rain on the skylight"
+        ],
+        [
+          "games/rain-walk/art/castle.jpg",
+          "Castle ward by torchlight"
+        ],
+        [
+          "games/rain-walk/art/wisteria.jpg",
+          "Wisteria tunnel"
+        ],
+        [
+          "games/rain-walk/art/lagoon.jpg",
+          "Lagoon pier"
+        ],
+        [
+          "games/rain-walk/art/funfair.jpg",
+          "Wet funfair"
+        ],
+        [
+          "games/rain-walk/art/maples.jpg",
+          "Red maples"
+        ],
+        [
+          "games/rain-walk/art/painted.jpg",
+          "Painted street"
+        ],
+        [
+          "games/rain-walk/art/himalaya.jpg",
+          "Prayer flag pass"
         ],
         [
           "games/rain-walk/art/glow.jpg",
@@ -3430,12 +3472,13 @@
         ]
       ],
       "about": [
-        "Pick a place from the wall of pictures and walk. There are 58, and each goes on for as long as you do: jungle and birch wood, beaches and fjords, canyon, glacier and salt flats, lavender, tulips and tea, rainy streets, canals and a harbour, a campfire under the Milky Way, the northern lights, the sea floor and the Moon.",
+        "Pick a place from the signpost and its board of pictures, or type a word like snow or river to find one. There are 116, and each goes on for as long as you do: jungle and tree-top bridge, black sand and icebergs, canyons, caves and a lava field, poppies and corn, a castle, a library, a subway platform, a funfair, the sea floor, a shipwreck, the Moon and Mars.",
         "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
       ],
       "features": [
-        "58 endless places",
-        "Rain, snow, mist and four kinds of light",
+        "116 endless places",
+        "Draws in up to 4K, with shadows from the sun",
+        "Rain, snow, mist, storms and four kinds of light",
         "Black or yellow umbrella",
         "Mirror reflections in ponds and wet streets",
         "Campfires, aurora, fireflies, waterfalls and surf",
@@ -3506,7 +3549,7 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
       "exit": "own",
-      "readme": "A quiet first-person walk through 58 places, from a rainy jungle river to the sea floor and the Moon"
+      "readme": "A quiet first-person walk through 116 places in up to 4K, from a rainy jungle river to a lava field, an old library and Mars"
     }
   ]
 }
