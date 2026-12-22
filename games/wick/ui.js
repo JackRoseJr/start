@@ -20,18 +20,28 @@ addEventListener('keydown', e => {
   e.preventDefault(); if (['up', 'down', 'left', 'right', 'jump'].includes(a)) held.add(a); if (!e.repeat || a === 'up' || a === 'down') press(a);
 });
 addEventListener('keyup', e => { const a = KEY[e.code]; if (a) held.delete(a); });
-addEventListener('blur', () => held.clear());
+/* A released key or stick must never be missed, or Wick keeps walking by himself. Anything that can
+   swallow the release (switching window or tab, a menu, a scene) lets go of everything. */
+let stickLock = false; // after letting go, a stick has to return to the middle before it counts again
+function letGo() { held.clear(); joy.x = joy.y = 0; joyDrop(); Pad.x = Pad.y = 0; stickLock = true; }
+for (const n of ['blur', 'pagehide', 'contextmenu', 'focusin']) addEventListener(n, letGo);
+document.addEventListener('visibilitychange', letGo);
+addEventListener('keyup', e => { if (e.key === 'Meta' || e.key === 'Control' || e.key === 'Alt') letGo(); }); // browsers drop key-ups while these are down
 
 /* Game controllers, polled every step. Standard layout: bottom button jumps and confirms,
    left or right button acts, stick or d-pad moves, Start opens the menu. */
 const Pad = {
   on: false, was: [], x: 0, y: 0, rep: 0, dir: '', gp: null,
   use(v) { if (this.on === v) return; this.on = v; document.body.classList.toggle('padded', v); if (v) toast('Controller ready'); },
+  rest: [0, 0], calm: 0, id: '',
+  /* Worn sticks rest off-centre. If a stick sits still near the middle, that spot becomes the middle. */
+  centre(g, dt) { const a = [g.axes[0] || 0, g.axes[1] || 0]; if (g.id !== this.id) { this.id = g.id; this.rest = [0, 0]; this.calm = 0; } const still = Math.hypot(a[0] - (this.px || 0), a[1] - (this.py || 0)) < .012; this.px = a[0]; this.py = a[1]; this.calm = still && Math.hypot(...a) < .4 ? this.calm + dt : 0; if (this.calm > .8) this.rest = a; const x = a[0] - this.rest[0], y = a[1] - this.rest[1], l = Math.hypot(x, y); if (l < .3) return [0, 0]; const k = Math.min(1, (l - .3) / .6) / l; return [x * k, y * k]; },
   poll(dt) {
-    let list = []; try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { return; } // blocked by the host page
+    let list = []; try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { this.x = this.y = 0; return; } // blocked by the host page
     const g = list.find(p => p && p.connected); this.gp = g || null; if (!g) { this.x = this.y = 0; this.use(false); return; }
-    const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), dead = v => Math.abs(v || 0) < .22 ? 0 : v;
-    this.x = clamp(dead(g.axes[0]) + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(dead(g.axes[1]) + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
+    const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), [sx, sy] = this.centre(g, dt);
+    this.x = clamp(sx + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(sy + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
+    if (stickLock) { if (!this.x && !this.y) stickLock = false; else this.x = this.y = 0; }
     this.jump = down(0); const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
     const menu = H.length > 0, ab = S.opts.ab && menu, act = { 0: ab ? 'back' : 'jump', 1: ab ? 'jump' : menu ? 'back' : 'ok', 2: 'ok', 3: menu ? '' : 'menu', 9: menu ? 'ok' : 'menu', 8: menu ? 'back' : 'menu' };
     now.forEach((d, i) => { if (d && !this.was[i] && act[i]) press(act[i]); }); this.was = now;
