@@ -2,6 +2,119 @@
   "library": "Game library",
   "games": [
     {
+      "id": "street-illegal-rally",
+      "title": "Street Illegal Rally",
+      "path": "games/street-illegal-rally/index.html",
+      "tagline": "Outrun the police in a golf cart. Reach the county line and collect the price on your head.",
+      "genres": [
+        "Racing",
+        "Rally"
+      ],
+      "version": "3.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/street-illegal-rally/art/cover.jpg",
+      "hero": "games/street-illegal-rally/art/hero.jpg",
+      "shots": [
+        [
+          "games/street-illegal-rally/art/shot1.jpg",
+          "Out of the gap and away, Switchback Summit, Colorado"
+        ],
+        [
+          "games/street-illegal-rally/art/shot2.jpg",
+          "Every getaway prints a wanted poster"
+        ],
+        [
+          "games/street-illegal-rally/art/shot3.jpg",
+          "A roadblock in the rain at Cedar Hairpins, Japan"
+        ],
+        [
+          "games/street-illegal-rally/art/shot4.jpg",
+          "The charges, added up from how you drove"
+        ],
+        [
+          "games/street-illegal-rally/art/shot5.jpg",
+          "Two wheels on the Front Nine Sprint"
+        ],
+        [
+          "games/street-illegal-rally/art/shot6.jpg",
+          "Fourteen warrants down, sixteen to go"
+        ]
+      ],
+      "about": [
+        "Pass the parked police car too fast and the chase is on. Heat brings more cars, then roadblocks, spike strips and a helicopter with a searchlight. Stop beside a police car for too long and you are busted. Cross the county line and you are free.",
+        "Afterwards you get the charge sheet, written from what you actually did: the speeding, the roadblocks, the dents, the fences. The total becomes the price on your head, paid to you, and you can save the wanted poster.",
+        "There are 30 places to be wanted in. Earn a warrant in every one.",
+        "The rally game is all still here: 145 maps, 400 vehicles, five rivals on the road, a championship, a new stage every day, and roads nobody has driven before."
+      ],
+      "features": [
+        "Police chases with roadblocks and a helicopter",
+        "30 warrants to earn",
+        "Wanted posters you can save",
+        "145 maps in any weather",
+        "400 vehicles",
+        "Championship and daily stage",
+        "Surf music that follows the chase"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Gas",
+          "RT",
+          "W"
+        ],
+        [
+          "Brake, reverse",
+          "LT",
+          "S"
+        ],
+        [
+          "Handbrake",
+          "B",
+          "Space"
+        ],
+        [
+          "Boost, if fitted",
+          "Click left stick",
+          "Shift"
+        ],
+        [
+          "Next view",
+          "Y",
+          "C"
+        ],
+        [
+          "Recover to road",
+          "D-pad down",
+          "R"
+        ],
+        [
+          "Fit the spare",
+          "D-pad up",
+          "J"
+        ],
+        [
+          "Lights",
+          "RB",
+          "L"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Barlow and IBM Plex Mono, under the SIL Open Font License. The police and their patrol cars are fictional."
+    },
+    {
       "id": "layershift",
       "title": "Layer Shift",
       "path": "games/3d-sims/layershift/index.html",

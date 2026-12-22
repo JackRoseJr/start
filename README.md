@@ -6,6 +6,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 
 | Game | Folder |
 | --- | --- |
+| **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | `games/street-illegal-rally/` |
 | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | `games/rally/` |
 | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
 | **Time Served** Life inside the US justice system, as a prisoner or as an officer | `games/time-served/` |
@@ -124,6 +125,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Living Rough is produced by Jack Orville Rose Jr and built with [Three.js](https://threejs.org) (MIT, `games/living-rough/vendor/`). Its lettering is Barlow, Barlow Condensed and Kalam, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.
 - Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.
+- Street Illegal Rally is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/street-illegal-rally). It carries its own copy of three.js (MIT), and its lettering is Barlow and IBM Plex Mono, under the SIL Open Font License, in `games/street-illegal-rally/fonts/`. Its engine recordings came with the original, which does not say where they were recorded. The chase music is synthesised by the game.
 - Wild & Wonderful! is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/wild-and-wonderful). Its roads, rivers and buildings are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data, available under the Open Database License, and its county outlines from US Census Bureau data (public domain) by way of [us-atlas](https://github.com/topojson/us-atlas) (ISC). Hill heights come from public elevation tiles when online and are estimates otherwise. It carries its own copy of three.js (MIT) and the Archivo typeface (SIL Open Font License 1.1).
 - Dead Mile is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/dead-mile/vendor/`) and the Overpass typeface (SIL Open Font License 1.1, `games/dead-mile/fonts/`). Its characters, places, music and sounds are made in code.
 - Iron Perimeter is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/iron-perimeter/vendor/`) and the Big Shoulders Display and Saira Semi Condensed typefaces (SIL Open Font License 1.1, `games/iron-perimeter/fonts/`). Its machines, worlds, music and sounds are made in code.
