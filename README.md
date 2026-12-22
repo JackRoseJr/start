@@ -51,7 +51,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
 | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |
 | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
-| **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, seven places and ten side missions | `games/wick/` |
+| **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, eight places and twelve side missions | `games/wick/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
