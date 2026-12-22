@@ -34,6 +34,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | `games/wild-and-wonderful/` |
 | **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | `games/manufacturing-point/` |
 | **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | `games/dead-mile/` |
+| **Tansy Hollow** Grow a farm through four seasons and light the twelve lanterns of a giant oak | `games/tansy-hollow/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
@@ -111,3 +112,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.
 - Wild & Wonderful! is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/wild-and-wonderful). Its roads, rivers and buildings are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data, available under the Open Database License, and its county outlines from US Census Bureau data (public domain) by way of [us-atlas](https://github.com/topojson/us-atlas) (ISC). Hill heights come from public elevation tiles when online and are estimates otherwise. It carries its own copy of three.js (MIT) and the Archivo typeface (SIL Open Font License 1.1).
 - Dead Mile is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/dead-mile/vendor/`) and the Overpass typeface (SIL Open Font License 1.1, `games/dead-mile/fonts/`). Its characters, places, music and sounds are made in code.
+- Tansy Hollow is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/tansy-hollow/vendor/`) and the Sansita and Cabin typefaces (SIL Open Font License 1.1, `games/tansy-hollow/fonts/`). Its characters, places, music and sounds are original and made in code.

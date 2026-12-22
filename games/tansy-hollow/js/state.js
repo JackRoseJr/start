@@ -1,0 +1,47 @@
+// The save game and what happens overnight. No drawing here, so it can be tested on its own.
+import {CROPS,ITEMS,FISH,FOLK,FORAGE,SEASONS,DAYS,ANIMALS,LEVEL,LANTERNS,QMUL,RECIPES} from './data.js';
+export const FW=26,FH=18,START=360,LATE=1560,key=(i,j)=>i+','+j;
+export const chance=p=>Math.random()<p,ri=n=>Math.random()*n|0,pickA=a=>a[ri(a.length)];
+export function fresh(o){const S={v:1,name:o.name||'Robin',farm:o.farm||'Tansy',look:o.look,pet:o.pet||'dog',day:1,season:0,year:1,time:START,gold:500,energy:100,sel:0,inv:Array(20).fill(null),tiles:{},trees:{},rocks:{},cut:{},forage:[],drops:[],ship:[],animals:[],build:{},tools:{hoe:0,can:0,scythe:0,axe:0,pick:0,rod:0},friends:{},stats:{},shipped:{},caught:{},cooked:{},lit:Array(12).fill(false),queue:[],hay:0,weather:'clear',next:'clear',step:0,mail:[1],read:{},req:null,fest:null,played:0,pos:[-38.3,-3.2]};
+  for(const k in FOLK)S.friends[k]={p:0};['hoe','can','scythe','axe','pick','rod'].forEach((t,i)=>S.inv[i]={id:t,n:1});S.inv[6]={id:'seed_radish',n:12};
+  for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const clear=i>5&&i<15&&j<5,r=Math.random();if(clear?r<.0:r>.46)continue;if(clear)continue;S.tiles[key(i,j)]={d:r<.24?'weed':r<.35?'rock':'branch'}}
+  for(let i=0;i<24;i++)S.rocks[i]=rock(S);S.forage=forage(S);S.req=request(S);return S}
+const rock=S=>{const r=Math.random();return r<.62?'stone':r<.86?'copper':r<.975?'silver':'glimmer'};
+const forage=S=>Array.from({length:9},()=>({id:pickA(FORAGE[S.season]),s:ri(400)}));
+export function request(S){const c=Object.keys(CROPS).filter(k=>CROPS[k].s.includes(S.season)&&(CROPS[k].d<S.day+1||S.stats.shipCrop>5)),o=[...c,...FORAGE[S.season],'wood','stone',...Object.keys(FISH).filter(k=>FISH[k][2].includes(String(S.season))&&FISH[k][1]<130)],id=pickA(o),big=['wood','stone'].includes(id),n=big?10+ri(3)*5:1+ri(ITEMS[id].p<50?4:2),who=pickA(Object.keys(FOLK).filter(k=>!FOLK[k].bad.includes(id)));return{who,id,n,pay:Math.round((ITEMS[id].p*n*1.7+40)/5)*5,till:S.day+3}}
+// ---- pockets
+export const cap=S=>S.build.pack?30:20;
+export function add(S,id,n=1,q=0){for(const s of S.inv)if(s&&s.id===id&&(s.q||0)===q&&s.n<99){const k=Math.min(n,99-s.n);s.n+=k;n-=k;if(!n)return 0}while(S.inv.length<cap(S))S.inv.push(null);for(let i=0;i<S.inv.length&&n;i++)if(!S.inv[i]){const k=Math.min(n,99);S.inv[i]={id,n:k,...(q?{q}:{})};n-=k}return n}
+export const room=(S,id,q=0)=>S.inv.length<cap(S)||S.inv.some(s=>!s||(s.id===id&&(s.q||0)===q&&s.n<99));
+export const count=(S,id)=>S.inv.reduce((a,s)=>a+(s&&s.id===id?s.n:0),0);
+export function take(S,id,n=1){if(count(S,id)<n)return false;for(const q of[0,1,2])for(let i=0;i<S.inv.length&&n;i++){const s=S.inv[i];if(s&&s.id===id&&(s.q||0)===q){const k=Math.min(n,s.n);s.n-=k;n-=k;if(!s.n)S.inv[i]=null}}return true}
+export const useSel=(S,n=1)=>{const s=S.inv[S.sel];if(!s)return;s.n-=n;if(s.n<=0)S.inv[S.sel]=null};
+export const has=(S,need)=>Object.entries(need).every(([k,n])=>count(S,k)>=n),pay=(S,need)=>Object.entries(need).forEach(([k,n])=>take(S,k,n));
+export const worth=s=>Math.round(ITEMS[s.id].p*QMUL[s.q||0]),bump=(S,k,n=1)=>S.stats[k]=(S.stats[k]||0)+n;
+export const level=S=>k=>LEVEL.filter(l=>S.friends[k].p>=l).length-1;
+export const stage=t=>{const c=CROPS[t.c];if(t.a>=c.d)return 4;return t.re?3:Math.min(3,Math.floor(t.a/c.d*4))};
+export const grade=t=>{const r=Math.random(),s=t.f?.26:.06,f=t.f?.6:.26;return r<s?2:r<f?1:0};
+export const absDay=S=>((S.year-1)*4+S.season)*DAYS+S.day,weekday=S=>(absDay(S)-1)%7;
+const roll=(s,d)=>{if(d===DAYS)return'clear';const r=Math.random();return s===3?(r<.42?'snow':r<.62?'cloud':'clear'):s===1?(r<.17?'rain':r<.28?'cloud':'clear'):(r<.26?'rain':r<.42?'cloud':r<.52?'wind':'clear')};
+export const hayFed=S=>S.weather==='rain'||S.weather==='snow'||S.season===3;
+export function lanterns(S){let n=0;LANTERNS.forEach((l,i)=>{if(!S.lit[i]&&l[2](S)){S.lit[i]=true;S.queue.push(i);n++}});return n}
+// ---- night: sell, grow, change the day. Returns what to show on the summary page
+export function night(S,late){const R={sold:[],total:0,notes:[],season:false,late};
+  for(const s of S.ship){const v=worth(s)*s.n;R.total+=v;const e=R.sold.find(x=>x.id===s.id&&(x.q||0)===(s.q||0));e?(e.n+=s.n,e.v+=v):R.sold.push({...s,v});S.shipped[s.id]=(S.shipped[s.id]||0)+s.n;if(ITEMS[s.id].t==='crop')bump(S,'shipCrop',s.n)}S.ship=[];S.gold+=R.total;bump(S,'earned',R.total);
+  if(late){const l=Math.min(500,Math.round(S.gold*.08));S.gold-=l;R.notes.push(`You fell asleep outside. Someone carried you home, and ${l} coins fell out of your pocket.`)}
+  lanterns(S);const rained=S.weather==='rain',ate=hayFed(S);
+  S.day++;if(S.day>DAYS){S.day=1;S.season=(S.season+1)%4;if(!S.season)S.year++;R.season=true}
+  let lost=0,plants=0;for(const[k,t]of Object.entries(S.tiles)){if(t.c){const c=CROPS[t.c];if(!c.s.includes(S.season)){delete t.c;delete t.a;delete t.re;lost++}else{plants++;if((t.w||rained)&&t.a<c.d)t.a++}}t.w=0;if(t.t&&!t.c&&!t.f&&!t.o&&chance(.14)||R.season&&t.t&&!t.c){delete t.t;delete t.f}if(!Object.keys(t).some(q=>q!=='w'&&t[q]))delete S.tiles[k]}
+  if(lost)R.notes.push(`${lost} plant${lost>1?'s':''} could not live past the end of ${SEASONS[(S.season+3)%4].toLowerCase()}.`);
+  if(plants>14&&!Object.values(S.tiles).some(t=>t.o==='scare')&&chance(.3)){const v=Object.entries(S.tiles).filter(([,t])=>t.c&&t.a>1);if(v.length){const[k,t]=pickA(v);delete t.c;delete t.a;delete t.re;R.notes.push('Crows took one of your plants. A scarecrow would help.')}}
+  S.weather=S.next;if(S.season===3&&S.weather==='rain')S.weather='snow';if(S.season!==3&&S.weather==='snow')S.weather='rain';if(S.day===DAYS)S.weather='clear';S.next=roll(S.day===DAYS?(S.season+1)%4:S.season,S.day+1>DAYS?1:S.day+1);
+  for(const[k,t]of Object.entries(S.tiles)){if(t.t&&S.weather==='rain')t.w=1;if(t.o==='sprinkler'){const[i,j]=k.split(',').map(Number);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const q=S.tiles[key(i+a,j+b)];if(q&&q.t)q.w=1}}if(t.o==='hive'&&S.season!==3){t.h=(t.h||0)+1}}
+  for(let i=0;i<2+(S.season<3?1:0);i++){const k=key(ri(FW),ri(FH));if(!S.tiles[k]&&chance(S.season===3?.25:.7))S.tiles[k]={d:pickA(['weed','weed','branch','rock'])}}
+  let hungry=0;for(const a of S.animals){let ok=!ate;if(ate){if(S.hay>0){S.hay--;ok=true}else hungry++}a.love=Math.max(0,Math.min(100,(a.love||0)+(ok?2:-6)+(a.pet?4:-1)));a.pet=false;a.days=(a.days||0)+1;const every=ANIMALS[a.k][4];if(ok&&a.days>=1){a.prog=(a.prog||0)+1;if(a.prog>=every&&!a.ready){a.prog=0;const q=a.love>80&&chance(.45)?2:a.love>45&&chance(.5)?1:0;if(a.k==='hen'){if(S.drops.length<14)S.drops.push({id:'egg',q,x:-13.6+Math.random()*5.2,z:-4.9+Math.random()*1.3})}else a.ready={q}}}}
+  if(hungry)R.notes.push(`${hungry} animal${hungry>1?'s':''} went without hay. Fill the trough before bad weather and winter.`);
+  const d=absDay(S);for(const k in S.trees)if(S.trees[k].gone&&d-S.trees[k].gone>12)delete S.trees[k];for(let i=0;i<24;i++)if(!S.rocks[i]&&chance(.3))S.rocks[i]=rock(S);for(const k in S.cut)if(S.season!==3&&d-S.cut[k]>5)delete S.cut[k];
+  S.forage=forage(S);if(!S.req||S.req.done||S.day>S.req.till||S.day===1)S.req=request(S);for(const k in S.friends){const f=S.friends[k];f.talk=f.gift=false}S.fest=null;
+  for(const n of[2,3,5,7])if(S.year===1&&S.season===0&&S.day===n)S.mail.push(n);if(S.day===12&&!S.read[12])S.mail.push(12);
+  S.time=START;S.energy=late?70:maxE(S);return R}
+export const maxE=S=>S.build.kitchen?130:100;
+const K='tansy-hollow:';export const store={get(k){try{return JSON.parse(localStorage.getItem(K+k))}catch{return null}},set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(K+k)}catch{}}};

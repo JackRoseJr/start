@@ -2,6 +2,54 @@
   "library": "Game library",
   "games": [
     {
+      "id": "tansy-hollow",
+      "title": "Tansy Hollow",
+      "path": "games/tansy-hollow/index.html",
+      "claude": "https://claude.ai/artifact/2bjiDZVy1CgkhB52WMGPHv",
+      "tagline": "Grow a farm through four seasons and light the twelve lanterns of a giant oak.",
+      "genres": ["Farming", "Life sim"],
+      "version": "1.0",
+      "added": "2026-12-21",
+      "input": ["Controller", "Keyboard and mouse", "Touch"],
+      "cover": "games/tansy-hollow/art/cover.jpg",
+      "hero": "games/tansy-hollow/art/hero.jpg",
+      "shots": [
+        ["games/tansy-hollow/art/shot1.jpg", "A summer field, ready to pick"],
+        ["games/tansy-hollow/art/shot2.jpg", "Lantern Night at the oak"],
+        ["games/tansy-hollow/art/shot4.jpg", "Morning in the pasture"],
+        ["games/tansy-hollow/art/shot3.jpg", "Snow on the village square"],
+        ["games/tansy-hollow/art/shot5.jpg", "Pumpkins at the end of autumn"],
+        ["games/tansy-hollow/art/shot6.jpg", "Fishing off the dock with Elias"],
+        ["games/tansy-hollow/art/shot7.jpg", "Odessa runs the seed shop"]
+      ],
+      "about": [
+        "You answered a notice for a free farm. The only condition: help the hollow light its oak again. Twelve lanterns hang there, and one comes back each time you do something worth remembering.",
+        "Clear the field, plant, water and pick seventeen crops, each with its own season. Raise hens, cows and sheep, keep bees, fish the river and the lake, look for wild food, mine the quarry and cook what you grow.",
+        "Eight neighbours keep their own hours, remember what you give them and have more to say as they come to trust you. On the last night of each season everyone climbs the hill for Lantern Night."
+      ],
+      "features": [
+        "17 crops in 4 seasons",
+        "Day, night, rain and snow",
+        "8 neighbours to befriend",
+        "Hens, cows, sheep and bees",
+        "12 kinds of fish",
+        "3 save slots",
+        "Works offline"
+      ],
+      "controls": [
+        ["Move", "Left stick", "WASD or arrows"],
+        ["Run", "B", "Shift"],
+        ["Use what you hold", "X or RT", "Space or click"],
+        ["Talk, open, pick up", "A", "E or right-click"],
+        ["Change item", "LB / RB", "1 to 0, or Q / R"],
+        ["Turn the camera", "Right stick", "Right-drag, or Z / X"],
+        ["Zoom", "", "Mouse wheel"],
+        ["Bag, journal, map", "Y, D-pad up, Select", "I, J, M"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/tansy-hollow/vendor/. Lettering is Sansita and Cabin (SIL Open Font License 1.1). The characters, places, music and sounds are original and made in code by the game."
+    },
+    {
       "id": "dead-mile",
       "title": "Dead Mile",
       "path": "games/dead-mile/index.html",
