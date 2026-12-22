@@ -72,7 +72,7 @@ export class Person{
     p.sL[0]*=1;hy=Math.abs(c)*.045*mv*lerp(.7,1.3,run)+br*.004;
     if(this.tk&&!this.act){p.aR=[s*arm*.35-.25,0,-.12];p.fR=[-.75,0,0]}
     if(this.ck){p.aL=[-2.75,0,.32];p.aR=[-2.75,0,-.32];p.fL=[-.42,0,0];p.fR=[-.42,0,0]}
-    if(this.sit){p.tL=[-1.5,0,.08];p.tR=[-1.5,0,-.08];p.sL=[1.45,0,0];p.sR=[1.45,0,0];hy=-.22}
+    if(this.sit){p.aL=[-.55,0,.05];p.aR=[-.55,0,-.05];p.fL=p.fR=[-.75,0,0];p.tL=[-1.5,0,.08];p.tR=[-1.5,0,-.08];p.sL=[1.45,0,0];p.sR=[1.45,0,0];hy=-.22}
     if(this.act){this.at+=dt;const u=clamp(this.at/this.dur),a=this.act;k=30;
       if(a==='swing'||a==='chop'){const q=u<.42?u/.42:1-(u-.42)/.58*.3,up=u<.42;const v=up?lerp(-.6,-2.75,Math.sin(q*PI/2)):lerp(-2.75,-.25,Math.min(1,(u-.42)/.2));p.aR=[v,0,-.05];p.aL=[v*.92,0,.35];p.fR=[up?-.75:-.18,0,0];p.fL=[up?-.95:-.4,0,0];p.chest=[up?-.16:.42,0,0];hy-=up?0:.05}
       if(a==='sweep'){const v=u<.3?lerp(0,1.1,u/.3):lerp(1.1,-1.35,Math.min(1,(u-.3)/.35));p.chest=[.18,v*.75,0];p.aR=[-1.05,v*.55,-.45];p.aL=[-1.05,v*.55,.2];p.fR=[-.35,0,0];p.fL=[-.7,0,0]}
@@ -84,13 +84,33 @@ export class Person{
       if(a==='give'){const v=Math.sin(u*PI);p.aL=[-1.35*v,0,.05];p.aR=[-1.35*v,0,-.05];p.fL=p.fR=[-.3,0,0]}
       if(a==='cheer'){hy+=Math.abs(Math.sin(u*PI*3))*.16;p.aL=[-2.9,0,.35];p.aR=[-2.9,0,-.35];p.fL=p.fR=[-.2,0,0]}
       if(a==='pet'){const v=Math.min(1,u*5,(1-u)*5);p.chest=[.55*v,0,0];p.aR=[-1.3*v+Math.sin(this.t*9)*.12,0,-.05];p.fR=[-.2,0,0];p.tL=[-.5*v,0,0];p.sL=[.7*v,0,0]}
-      if(u>=1&&!this.loop){this.act=null}}
+      if(a==='talk1'){p.aR=[-.75-Math.sin(this.t*5)*.16,0,-.2];p.fR=[-.95+Math.sin(this.t*6.1)*.22,0,0];p.head=[Math.sin(this.t*4.4)*.05,Math.sin(this.t*1.7)*.12,0]}
+      if(a==='talk2'){const q=Math.sin(this.t*4.2);p.aL=[-.7+q*.14,0,.24];p.aR=[-.7-q*.14,0,-.24];p.fL=[-.85-q*.2,0,0];p.fR=[-.85+q*.2,0,0];p.head=[q*.04,0,Math.sin(this.t*2)*.07]}
+      if(a==='think'){p.aR=[-1.05,0,.32];p.fR=[-1.85,0,0];p.aL=[-.5,0,-.3];p.fL=[-1.4,0,0];p.head=[-.1,.18+Math.sin(this.t*.9)*.1,.1]}
+      if(a==='nod')p.head=[.12+Math.sin(u*PI*5)*.16,0,0];
+      if(a==='laugh'){const q=Math.abs(Math.sin(u*PI*5))*Math.min(1,(1-u)*3);p.chest=[-.1-q*.07,0,0];p.head=[-.16-q*.1,0,0];p.aL=[-.5,0,-.2];p.fL=[-1.5,0,0];hy+=q*.02;this.grin=1}
+      if(a==='hug'){const v=Math.min(1,u*5,(1-u)*5);p.aL=[-1.42*v,0,-.32*v];p.aR=[-1.42*v,0,.32*v];p.fL=[-.5*v,0,0];p.fR=[-.5*v,0,0];p.chest=[.12*v,0,Math.sin(this.t*2)*.03];p.head=[.05,.3*v,.08*v]}
+      if(a==='kneel'){const v=Math.min(1,u*4,(1-u)*5);p.tL=[-1.5*v,0,0];p.sL=[1.5*v,0,0];p.tR=[.1*v,0,0];p.sR=[1.55*v,0,0];hy-=.26*v;p.aL=[-1.25*v,0,.1];p.aR=[-1.25*v,0,-.1];p.fL=p.fR=[-.5*v,0,0];p.head=[-.25*v,0,0]}
+      if(a==='dance'){const q=this.t*6.3;hy+=Math.abs(Math.sin(q*.5))*.07;p.hips=[0,Math.sin(q*.5)*.28,Math.sin(q*.5)*.09];p.chest=[0,-Math.sin(q*.5)*.2,-Math.sin(q*.5)*.08];p.aL=[-.9+Math.sin(q)*.55,0,.75];p.aR=[-.9-Math.sin(q)*.55,0,-.75];p.fL=[-1.1,0,0];p.fR=[-1.1,0,0];p.tL=[-.25*Math.max(0,Math.sin(q*.5)),0,.05];p.sL=[.5*Math.max(0,Math.sin(q*.5)),0,0];p.tR=[-.25*Math.max(0,-Math.sin(q*.5)),0,-.05];p.sR=[.5*Math.max(0,-Math.sin(q*.5)),0,0];p.head=[0,Math.sin(q*.5)*.15,Math.sin(q)*.06]}
+      if(a==='clap'){const q=Math.abs(Math.sin(this.t*9))*.3;p.aL=[-1.05,0,-.05-q*.5];p.aR=[-1.05,0,.05+q*.5];p.fL=[-.9,0,-.2];p.fR=[-.9,0,.2]}
+      if(a==='throw'){const v=u<.35?lerp(0,-2.9,u/.35):lerp(-2.9,-.4,Math.min(1,(u-.35)/.2));p.aR=[v,0,-.2];p.fR=[u<.35?-1.2:-.1,0,0];p.aL=[-.9,0,.2];p.chest=[u<.35?-.14:.28,u<.35?-.35:.25,0]}
+      if(a==='stretch'){const v=Math.sin(u*PI);p.aL=[-3*v,0,.25];p.aR=[-3*v,0,-.25];p.fL=p.fR=[-.35*v,0,0];p.chest=[-.16*v,0,0];p.head=[-.25*v,0,0];hy+=.025*v}
+      if(a==='yawn'){const v=Math.min(1,u*3,(1-u)*3);p.aR=[-1.35*v,0,.5*v];p.fR=[-1.75*v,0,0];p.head=[-.22*v,0,.05];this.shut=v>.5}
+      if(a==='shiver'){const q=Math.sin(this.t*38)*.03;p.aL=[-.75,0,-.35];p.aR=[-.75,0,.35];p.fL=p.fR=[-1.75,0,0];p.chest=[.15,q,0];p.head=[.12,q*2,0]}
+      if(a==='scratch'){p.aR=[-2.2,0,.35];p.fR=[-1.75+Math.sin(this.t*17)*.12,0,0];p.head=[.06,.1,.16]}
+      if(a==='tap'){p.tR=[-.12,0,0];p.sR=[.12+Math.max(0,Math.sin(this.t*9))*.22,0,0];p.aL=[-.35,0,.42];p.fL=[-1.55,0,-.6];p.aR=[-.35,0,-.42];p.fR=[-1.55,0,.6];p.head=[0,.3,0]}
+      if(a==='ouch'){p.chest=[.5*(1-u),0,0];p.aL=[-2.4*(1-u),0,.3];p.aR=[-2.4*(1-u),0,-.3];p.fL=p.fR=[-1.4*(1-u),0,0];hy-=.12*(1-u)}
+      if(a==='read'){p.aL=[-.85,0,.02];p.aR=[-.85,0,-.02];p.fL=p.fR=[-1.05,0,0];p.head=[.24,Math.sin(this.t*.9)*.1,0]}
+      if(u>=1){if(this.loop){this.at=0}else{this.act=null}}}
+    if(this.act!=='laugh')this.grin=0;if(this.act!=='yawn')this.shut=0;
+    // small habits while standing about
+    if(!this.act&&sp<.1&&!this.ck&&!this.fish&&!this.play1&&!this.sit&&!this.tk){this.idle=(this.idle??4+Math.random()*8)-dt;if(this.idle<0){this.idle=6+Math.random()*10;const L=['stretch','scratch','tap','think'];if(this.late)L.push('yawn','yawn');if(this.cold)L.push('shiver','shiver','shiver');const q=L[Math.random()*L.length|0];this.play(q,q==='stretch'?2:q==='yawn'?2.2:q==='shiver'?1.8:2.6)}}else if(sp>.1)this.idle=5
     if(this.fish){p.aR=[-1.02+Math.sin(this.t*2)*.02,0,-.05];p.fR=[-.5,0,0];p.aL=[-.85,0,.0];p.fL=[-1.05,0,0]}
     if(this.play1){p.aL=[-.75,.2,.35];p.fL=[-1.5,0,0];p.aR=[-.62+Math.sin(this.t*6.3)*.1,0,.0];p.fR=[-1.45,0,.25];p.head=[.1,Math.sin(this.t*1.6)*.12,Math.sin(this.t*3.15)*.06]}
     if(this.look!==undefined&&!this.act){p.head[1]=clamp(this.look,-.8,.8)}
     for(const n in p)R(n,...p[n],n.startsWith('t')||n.startsWith('s')?22:k);if(!p.hR)R('hR');
     b.hips.position.y=b.hips.rest.y+hy;
-    this.blink-=dt;const bl=this.blink<.13?.08:1;if(this.blink<0)this.blink=1.6+Math.random()*3.4;b.eyes.scale.y=this.happy?.25:bl;
+    this.blink-=dt;const bl=this.blink<.13?.08:1;if(this.blink<0)this.blink=1.6+Math.random()*3.4;b.eyes.scale.y=this.happy||this.grin?.25:this.shut?.1:bl;
     this.g.rotation.y=dampAngle(this.g.rotation.y,this.yaw,13,dt)}
 }
 // ---- animals. Legs and head are separate meshes so they can move
@@ -113,6 +133,6 @@ export class Animal{
     this.g.scale.setScalar(d.s);this.pos=this.g.position;this.yaw=Math.random()*6;this.maxsp=d.sp;this.sp=0;this.ph=0;this.t=Math.random()*20;this.hop=0;this.graze=0;this.wait=Math.random()*4;this.goal=null;scene.add(this.g)}
   update(dt){this.t+=dt;const mv=clamp(this.sp/this.maxsp*1.4),f=this.kind==='hen'?13:this.kind==='dog'||this.kind==='cat'?4+this.sp*2.6:6;this.ph+=dt*f*(this.sp>.05?1:0);const s=Math.sin(this.ph);this.legs.forEach((l,i)=>{const q=(i===0||i===3)?1:-1;l.rotation.x=damp(l.rotation.x,this.sitting&&i>1?-1.2:s*q*.55*mv,14,dt)});
     this.hop=Math.max(0,this.hop-dt*1.8);const h=Math.sin(this.hop*PI)*.18;this.body.position.y=Math.abs(Math.cos(this.ph))*.02*mv+h;this.body.rotation.x=damp(this.body.rotation.x,this.sitting?-.38:0,8,dt);this.body.position.y-=this.sitting?.05:0;
-    const gz=this.graze>0?1:0;this.graze-=dt;const peck=this.kind==='hen'?Math.max(0,Math.sin(this.t*9))*.35:Math.sin(this.t*4)*.05;this.head.rotation.x=damp(this.head.rotation.x,gz*(this.kind==='hen'?.9:.95)+gz*peck+(this.kind==='hen'?Math.sin(this.ph*2)*.12*mv:0),9,dt);const bh=this._hy??=this.head.position.y,bz=this._hz??=this.head.position.z;const dn={hen:.2,cow:.52,sheep:.34}[this.kind]||0;this.head.position.y=damp(this.head.position.y,bh-gz*dn,8,dt);this.head.position.z=damp(this.head.position.z,bz+gz*dn*.35,8,dt);this.head.rotation.y=Math.sin(this.t*.6)*.3*(1-gz);
+    if(this.sleep){this.body.position.y-={hen:.09,cow:.4,sheep:.28}[this.kind]||0;for(const l of this.legs)l.visible=false;this.graze=0}else if(!this.legs[0].visible)for(const l of this.legs)l.visible=true;const gz=this.graze>0?1:0;this.graze-=dt;const peck=this.kind==='hen'?Math.max(0,Math.sin(this.t*9))*.35:Math.sin(this.t*4)*.05;this.head.rotation.x=damp(this.head.rotation.x,gz*(this.kind==='hen'?.9:.95)+gz*peck+(this.kind==='hen'?Math.sin(this.ph*2)*.12*mv:0),9,dt);const bh=this._hy??=this.head.position.y,bz=this._hz??=this.head.position.z;const dn={hen:.2,cow:.52,sheep:.34}[this.kind]||0;this.head.position.y=damp(this.head.position.y,bh-gz*dn,8,dt);this.head.position.z=damp(this.head.position.z,bz+gz*dn*.35,8,dt);this.head.rotation.y=Math.sin(this.t*.6)*.3*(1-gz);
     if(this.tail)this.tail.rotation.z=Math.sin(this.t*(this.kind==='dog'?11:1.8))*(this.kind==='dog'?.5:.25);this.g.rotation.y=dampAngle(this.g.rotation.y,this.yaw,7,dt)}
 }

@@ -58,14 +58,14 @@ export class Geo{
   a(geo,color,p,r,s,o={}){
     _e.set(...(r||[0,0,0]));_q.setFromEuler(_e);_p.set(...(p||[0,0,0]));Array.isArray(s)?_s.set(...s):_s.setScalar(s||1);_m.compose(_p,_q,_s);
     if(o.m)_m.premultiply(o.m);if(this.base)_m.premultiply(this.base);_n.getNormalMatrix(_m);
-    const P=geo.attributes.position,N=geo.attributes.normal,start=this.pos.length/3,flip=_m.determinant()<0;_c.set(color);
+    const P=geo.attributes.position,N=geo.attributes.normal,K=o.keep&&geo.attributes.color,start=this.pos.length/3,flip=_m.determinant()<0;_c.set(color);
     if(o.v){const k=1+(Math.random()*2-1)*o.v;_c.multiplyScalar(k);_c.r*=1+(Math.random()-.5)*o.v*.4}
     let y0=0,y1=1;if(o.top!==undefined){_c2.set(o.top);geo.boundingBox||geo.computeBoundingBox();y0=geo.boundingBox.min.y;y1=geo.boundingBox.max.y}
     for(let i=0;i<P.count;i++){const oy=P.getY(i);
       _v.fromBufferAttribute(P,i).applyMatrix4(_m);this.pos.push(_v.x,_v.y,_v.z);
       if(this.si){const w=o.w?o.w(_v):[this.bone,0,1];this.si.push(w[0],w[1],0,0);this.sw.push(w[2],1-w[2],0,0)}
       _v.fromBufferAttribute(N,i).applyMatrix3(_n).normalize();this.nor.push(_v.x,_v.y,_v.z);
-      if(o.top!==undefined){const t=(oy-y0)/(y1-y0||1);this.col.push(lerp(_c.r,_c2.r,t),lerp(_c.g,_c2.g,t),lerp(_c.b,_c2.b,t))}else this.col.push(_c.r,_c.g,_c.b)}
+      if(K)this.col.push(K.getX(i),K.getY(i),K.getZ(i));else if(o.top!==undefined){const t=(oy-y0)/(y1-y0||1);this.col.push(lerp(_c.r,_c2.r,t),lerp(_c.g,_c2.g,t),lerp(_c.b,_c2.b,t))}else this.col.push(_c.r,_c.g,_c.b)}
     const I=geo.index,n=I?I.count:P.count;for(let i=0;i<n;i+=3){const a=start+(I?I.getX(i):i),b=start+(I?I.getX(i+1):i+1),c=start+(I?I.getX(i+2):i+2);flip?this.idx.push(a,c,b):this.idx.push(a,b,c)}
     return this}
   add(other,p,r,s){const m=mat(p,r,s),nm=new T.Matrix3().getNormalMatrix(m),st=this.pos.length/3;

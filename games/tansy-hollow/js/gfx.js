@@ -41,7 +41,7 @@ export function patch(m,o={}){
       vWP=(modelMatrix*w).xyz;vWN=mat3(modelMatrix)*wn;}`);
     s.fragmentShader=`varying vec3 vWP,vWN,vOP;uniform float uSnow,uWet,uRim,uNight;uniform vec4 uSee;uniform vec3 uSunD,uSunC;\n${NOISE3}\n`+s.fragmentShader
       .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
-      ${o.fade?`${o.fade?'if(uSee.w>0.&&vViewPosition.z<7.&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(3.5,7.,vViewPosition.z))discard;':''}if(uSee.w>0.&&vViewPosition.z<uSee.z-1.2){float q=length((gl_FragCoord.xy-uSee.xy)*vec2(1.,.8))/(uSee.w*${o.leaf?'1.5':'1.'});float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(d>smoothstep(.45,1.,q)+.12)discard;}`:''}`)
+      ${o.fade?`${o.fade?'if(uSee.w>=0.&&vViewPosition.z<7.&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>smoothstep(2.5,5.5,vViewPosition.z))discard;':''}if(uSee.w>0.&&vViewPosition.z<uSee.z-1.2){float q=length((gl_FragCoord.xy-uSee.xy)*vec2(1.,.8))/(uSee.w*${o.leaf?'1.5':'1.'});float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(d>smoothstep(.45,1.,q)+.12)discard;}`:''}`)
       .replace('#include <color_fragment>',`#include <color_fragment>
       vec3 wN=normalize(vWN);float gr=${o.leaf?'.5':`vn3(vOP*${(o.scale||7).toFixed(1)})*.6+vn3(vOP*${((o.scale||7)*3.3).toFixed(1)})*.4`};
       ${o.leaf?'{float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(lm)*vec3(.9,1.,.85),uNight*.65);}':`diffuseColor.rgb*=mix(${(1-(o.grain??.13)).toFixed(3)},${(1+(o.grain??.13)).toFixed(3)},gr);`}
@@ -142,12 +142,15 @@ export class Gfx{
     const dip=smooth(0,.05,e)*smooth(1,.95,e);this.sun.intensity*=dip;
     U.uSunC.value.copy(this.sun.color).multiplyScalar(this.sun.intensity/3.2);U.uSkyC.value.copy(SKY.uHor.value).lerp(SKY.uTop.value,.62);U.uNight.value=nt;
     this.scene.fog.color.copy(SKY.uHor.value).lerp(SKY.uTop.value,.12);U.uFogC.value.copy(this.scene.fog.color);const f=w.fog||0;this.scene.fog.near=lerp(55,18,f);this.scene.fog.far=lerp(210,95,f);
-    M.glow.emissiveIntensity=nt*2.6;M.lamp.emissiveIntensity=.15+nt*5;U.uRim.value=lerp(.4,.7,nt);this.fin.uniforms.uExp.value=lerp(1.0,1.12,nt);this.fin.uniforms.uSat.value=lerp(1.0,1.02,Math.max(nt,g*.8));this.fin.uniforms.uLift.value.set(0,.002*nt,.012*nt);if(this.bloom)this.bloom.strength=lerp(.2,.36,nt)}
+    M.glow.emissiveIntensity=nt*2.6;M.lamp.emissiveIntensity=.15+nt*5;U.uRim.value=lerp(.4,.7,nt);this.fin.uniforms.uExp.value=lerp(1.0,1.12,nt);this.fin.uniforms.uSat.value=lerp(1.0,1.02,Math.max(nt,g*.8));this.fin.uniforms.uLift.value.set(0,.002*nt,.012*nt);if(this.bloom)this.bloom.strength=lerp(.2*(1-U.uSnow.value*.9),.36,nt)}
+  // inside, the sun is replaced by soft light from above the open side, and the lamps do the rest
+  room(o){const n=day.night,d=1-n;this.sky.visible=false;this.scene.fog.near=400;this.scene.fog.far=900;this.r.setClearColor(o.dark?'#0b0908':'#1f1815');this.sun.color.set(o.dark?'#9fb0c8':'#fff0d8').lerp(col('#9fb0e6'),o.dark?0:n*.7);this.sun.intensity=o.dark?.6:lerp(2.05,.5,n);this.hemi.color.set(o.dark?'#8a8478':'#fff6ea');this.hemi.groundColor.set(o.dark?'#3a3230':'#9a7a5c');this.hemi.intensity=o.dark?1.5:lerp(1.75,1.0,n);U.uSunD.value.set(-.36,.84,.42).normalize();U.uSunC.value.copy(this.sun.color).multiplyScalar(this.sun.intensity/3.2);U.uRim.value=.35;this.fin.uniforms.uExp.value=1;if(this.bloom)this.bloom.strength=.16}
+  outside(){this.sky.visible=true;this.r.setClearColor('#cfe8f2')}
   follow(p){const R=this.shadowR,s=this.sun.shadow.camera;if(s.right!==R){s.left=-R;s.right=R;s.top=R;s.bottom=-R;s.updateProjectionMatrix()}
     // snap the shadow box to whole texels so edges do not crawl as you walk
     const d=U.uSunD.value,tx=2*R/this.sun.shadow.mapSize.x,x=V().crossVectors(V(0,1,0),d).normalize(),y=V().crossVectors(d,x),a=Math.round(p.dot(x)/tx)*tx,b=Math.round(p.dot(y)/tx)*tx,c=p.dot(d);
     const q=V().addScaledVector(x,a).addScaledVector(y,b).addScaledVector(d,c);this.sun.target.position.copy(q);this.sun.position.copy(q).addScaledVector(d,80);
     // six real lights go to the nearest lamps
-    if(day.night>.02){const L=this.lampPos.map(l=>[l,(l.x-p.x)**2+(l.z-p.z)**2]).sort((a,b)=>a[1]-b[1]);this.lights.forEach((l,i)=>{const k=L[i];if(k&&k[1]<1600){l.position.set(k[0].x,k[0].y,k[0].z);l.intensity=(k[0].i||16)*day.night*smooth(1600,900,k[1]);l.color.set(k[0].c||'#ffb765')}else l.intensity=0})}else for(const l of this.lights)l.intensity=0}
+    const on=this.indoor?this.indoor.lamps:day.night;if(on>.02){const L=(this.indoor?this.indoor.list():this.lampPos).map(l=>[l,(l.x-p.x)**2+(l.z-p.z)**2]).sort((a,b)=>a[1]-b[1]);this.lights.forEach((l,i)=>{const k=L[i];if(k&&k[1]<1600){l.position.set(k[0].x,k[0].y,k[0].z);l.intensity=(k[0].i||16)*on*smooth(1600,900,k[1]);l.color.set(k[0].c||'#ffb765')}else l.intensity=0})}else for(const l of this.lights)l.intensity=0}
   render(){this.comp.render()}
 }
