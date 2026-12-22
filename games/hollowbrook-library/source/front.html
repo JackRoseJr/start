@@ -1,0 +1,59 @@
+<style>
+/* Splash + library select. Hollowbrook Library Simulator, produced by Jack Orville Rose Jr. */
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 38%,#2e2e31 0%,#0b0b0c 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4ecd8;transition:opacity .9s ease;cursor:pointer;text-align:center;padding:20px}
+#splash.out{opacity:0;pointer-events:none}
+#splash .crest{width:118px;height:118px;opacity:0;animation:spIn 1.4s .2s forwards}
+#splash h1{font:600 clamp(28px,6vw,58px)/1 Spectral,Georgia,serif;letter-spacing:.3em;text-indent:.3em;margin:26px 0 10px;opacity:0;animation:spIn 1.4s .8s forwards}
+#splash h2{font:500 clamp(12px,2vw,18px) Figtree,sans-serif;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:#d9b45f;margin:0;opacity:0;animation:spIn 1.4s 1.3s forwards}
+#splash .rule{width:0;height:1px;background:linear-gradient(90deg,transparent,#d9b45f,transparent);margin:22px 0 0;animation:spRule 1.8s 1.5s forwards}
+#splash .st{margin-top:30px;font:500 13px Figtree,sans-serif;color:#a0a0a6;opacity:0;animation:spIn 1s 2s forwards,spPulse 2.4s 3s infinite}
+#splash .by{position:absolute;bottom:24px;left:0;right:0;font:400 12px Figtree,sans-serif;letter-spacing:.18em;color:rgba(244,236,216,.5);opacity:0;animation:spIn 1.6s 2.2s forwards}
+@keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spRule{to{width:min(320px,60vw)}}
+@keyframes spPulse{50%{opacity:.45}}
+#sel{position:fixed;inset:0;z-index:45;background:radial-gradient(ellipse at 30% 20%,#2e2e31 0%,#0b0b0c 70%);display:none;align-items:center;justify-content:center;gap:56px;padding:14px;font-family:Figtree,-apple-system,system-ui,sans-serif}
+#sel.on{display:flex}
+#sel .hero{max-width:340px;color:#f4ecd8;display:none}
+@media(min-width:960px){#sel .hero{display:block}}
+#sel .hero h1{font:600 46px/1.05 Spectral,Georgia,serif;margin:0 0 14px}
+#sel .hero p{color:#b4b4b8;font-size:16px;line-height:1.5;margin:0 0 18px}
+#sel .hero .by{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d9b45f}
+#sel .phone{width:min(414px,100%);height:min(94vh,880px);background:#000;border:11px solid #17171a;border-radius:58px;box-shadow:0 0 0 2px #3a3a3e,0 0 0 4px #0a0a0b,0 30px 80px rgba(0,0,0,.7);position:relative;overflow:hidden;display:flex;flex-direction:column;color:#fff}
+#sel .ph{padding:4px 20px 8px;flex:none}
+#sel .ph h2{margin:0;font:700 32px/1.1 Figtree,sans-serif;letter-spacing:-.02em}
+#selbody{padding:4px 16px 34px;overflow:auto;flex:1;scrollbar-width:none}
+#selbody::-webkit-scrollbar{display:none}
+#selbody input[type=search]{width:100%;box-sizing:border-box;background:#1c1c1e;color:#fff;border:0;border-radius:12px;padding:11px 14px;font:16px Figtree,sans-serif;margin:2px 0 6px}
+#selbody input:focus{outline:2px solid #0a84ff}
+#selbody .grp{background:#1c1c1e;border-radius:14px;overflow:hidden;margin:6px 0 12px}
+#selbody .gh{color:#8e8e93;font:600 12.5px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:12px 6px 0}
+#selbody .none{padding:18px;color:#8e8e93;text-align:center}
+#selbody .cr,#panel .cr{color:#6e6e73;font-size:11.5px;text-align:center;margin:16px 0 4px;letter-spacing:.04em;line-height:1.6}
+#selbody .back button{background:none;border:0;color:#0a84ff;font:600 17px Figtree,sans-serif;padding:6px 0;cursor:pointer}
+#selbody .dt{font:700 26px/1.15 Figtree,sans-serif;margin:8px 2px 2px;letter-spacing:-.01em}
+#selbody .sub,#panel .sub2{color:#8e8e93;font-size:14px;margin:0 2px 8px}
+#selbody .kv,#panel .kv{background:#1c1c1e;border-radius:14px;overflow:hidden;margin:10px 0}
+#selbody .kv div,#panel .kv div{padding:11px 14px;border-bottom:1px solid #2c2c2e}
+#selbody .kv div:last-child,#panel .kv div:last-child{border:0}
+#selbody .kv small,#panel .kv small{display:block;color:#8e8e93;font-size:11.5px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+#selbody .kv span,#panel .kv span{font-size:15px;line-height:1.42}
+#selbody .go2{width:100%;background:#0a84ff;color:#fff;border:0;border-radius:14px;padding:14px;font:700 17px Figtree,sans-serif;margin:8px 0;min-height:50px;cursor:pointer}
+#selbody .note{color:#8e8e93;font-size:12.5px;margin:6px 4px}
+
+#start{background:radial-gradient(ellipse at 50% 30%,#2e2e31 0%,#0b0b0c 70%)!important}
+#start .in{width:min(404px,100%);max-width:none!important;height:min(94vh,840px);box-sizing:border-box;background:#000;border:11px solid #17171a;border-radius:58px;box-shadow:0 0 0 2px #3a3a3e,0 0 0 4px #0a0a0b,0 30px 80px rgba(0,0,0,.7);position:relative;overflow:auto;padding:70px 22px 40px;scrollbar-width:none;font-family:Figtree,-apple-system,system-ui,sans-serif}
+#start .in::-webkit-scrollbar{display:none}
+#start .in::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:31px;background:#000;border-radius:20px;z-index:4}
+#start h1{font:700 30px/1.1 Figtree,sans-serif!important;letter-spacing:-.02em}
+#start p{color:#8e8e93!important;font-size:14px!important}
+#start .ctl{grid-template-columns:1fr 1fr!important;background:#1c1c1e;border-radius:14px;padding:12px 14px;font-size:13px!important}
+#start kbd{background:#2c2c2e!important;color:#fff!important;border-radius:0!important}
+#start #crest circle{fill:#2c2c2e}
+#go{background:#0a84ff!important;color:#fff!important;border-radius:14px!important;width:100%;min-height:50px}
+</style>
+<div id="splash" role="dialog" aria-label="Hollowbrook Library Simulator">
+<svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#2c2c2e" stroke="#d9b45f" stroke-width="3"/><path d="M22 66 L50 58 L78 66 L78 34 L50 26 L22 34Z" fill="#f4ecd8"/><path d="M50 26 V58" stroke="#6b4428" stroke-width="3"/><path d="M28 40 L44 36 M28 47 L44 43 M28 54 L44 50 M56 36 L72 40 M56 43 L72 47 M56 50 L72 54" stroke="#b39a6e" stroke-width="2"/></svg>
+<h1>Welcome</h1><div class="rule"></div><div class="st" id="spl">Building the stacks…</div>
+<div class="by">Produced by Jack Orville Rose Jr.</div></div>
+<div id="sel"><div class="hero"><h1>Choose a library to visit</h1><p>Walk the Hollowbrook textbook library, or step into forty of the world’s great libraries, from medieval halls to modern glass atria.</p><div class="by">Produced by Jack Orville Rose Jr.</div></div>
+<div class="phone"><div class="isl"></div><div class="sbar"><span id="selt">9:41</span><span class="sbi"><span class="sg"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div><div class="ph"><h2>Libraries</h2></div><div id="selbody"></div><div class="hbar"></div></div></div>

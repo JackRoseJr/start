@@ -14,12 +14,13 @@ const clayTex = (() => {
   function clampB(v) { return Math.max(0, Math.min(255, v)); }
   const t = new THREE.DataTexture(px, N, N, THREE.RGBFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 })();
+const claySimple = { v: false }; // on low quality the relief map is skipped
 const clayBoil = { value: 0 }; // nudged a few times a second, like clay re-posed between frames
 /* scale: how large the marks are; bump: how deep; boil: whether the surface shifts */
 function clay(o = {}) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: !o.tiles, roughness: o.rough || .5, metalness: 0 });
   m.onBeforeCompile = s => {
-    s.uniforms.clayMap = { value: clayTex }; s.uniforms.boil = o.boil ? clayBoil : { value: 0 };
+    const flat = claySimple.v; s.uniforms.clayMap = { value: clayTex }; s.uniforms.boil = o.boil ? clayBoil : { value: 0 };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCP,vCN;').replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
         vCP=(instanceMatrix*vec4(position,1.)).xyz;
@@ -29,14 +30,14 @@ function clay(o = {}) {
       vCN=normal; transformed+=normal*(sin(vCP.x*7.+vCP.z*5.)*sin(vCP.y*8.+vCP.x*3.))*${(o.lump === undefined ? .009 : o.lump).toFixed(4)};`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCP,vCN; uniform sampler2D clayMap; uniform float boil; uniform mat3 normalMatrix; float clayH;')
       .replace('#include <color_fragment>', 'diffuseColor.rgb*=pow(vColor,vec3(2.2));')
-      .replace('#include <normal_fragment_maps>', `vec3 cw=pow(abs(normalize(vCN)),vec3(4.)); cw/=cw.x+cw.y+cw.z; vec3 cq=vCP*${(o.scale || .55).toFixed(3)}+boil;
+      .replace('#include <normal_fragment_maps>', flat ? 'clayH=0.;' : `vec3 cw=pow(abs(normalize(vCN)),vec3(4.)); cw/=cw.x+cw.y+cw.z; vec3 cq=vCP*${(o.scale || .55).toFixed(3)}+boil;
         vec3 cx=texture2D(clayMap,cq.zy).rgb-.5, cy=texture2D(clayMap,cq.xz).rgb-.5, cz=texture2D(clayMap,cq.xy).rgb-.5;
         clayH=cx.z*cw.x+cy.z*cw.y+cz.z*cw.z; normal=normalize(normal+normalMatrix*(vec3(0.,cx.y,cx.x)*cw.x+vec3(cy.x,0.,cy.y)*cw.y+vec3(cz.x,cz.y,0.)*cw.z)*${(o.bump || 1).toFixed(2)});`)
       .replace('#include <emissivemap_fragment>', `diffuseColor.rgb*=1.+clayH*.35; vec3 cv=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition); float cr=1.-saturate(dot(normal,cv));
         totalEmissiveRadiance+=diffuseColor.rgb*pow(cr,2.5)*.32;`)
       .replace('#include <encodings_fragment>', 'vec3 cc=gl_FragColor.rgb; cc=cc/(1.+max(cc-.62,vec3(0.))*.75); gl_FragColor.rgb=pow(max(cc,vec3(0.)),vec3(1./2.2));');
   };
-  m.customProgramCacheKey = () => 'clay' + JSON.stringify(o); return m;
+  m.customProgramCacheKey = () => 'clay' + claySimple.v + JSON.stringify(o); return m;
 }
 const toon = () => clay({ boil: 1, scale: .62, bump: .95 });
 const glowMat = new THREE.MeshBasicMaterial({ vertexColors: true });
@@ -53,7 +54,7 @@ const G = {
     if (b >= .004) p.push(new THREE.Vector2(0, -h / 2)); arc(b, -h / 2, false); arc(a, h / 2, true); if (a >= .004) p.push(new THREE.Vector2(0, h / 2)); return new THREE.LatheGeometry(p, Math.max(n, 9));
   },
   /* A brick of clay with soft corners, built at its true size so the corners stay round. */
-  brick: (w, h, d, r = Math.min(.07, Math.min(w, h, d) * .34), n = 4) => {
+  brick: (w, h, d, r = Math.min(.07, Math.min(w, h, d) * .34), n = 3) => {
     const k = [w, h, d, r].map(v => v.toFixed(3)).join(); if (G.cache[k]) return G.cache[k]; const g = new THREE.BoxGeometry(w, h, d, n, n, n), p = g.attributes.position, q = g.attributes.normal, v = new V3(), c = new V3(), lim = [w / 2 - r, h / 2 - r, d / 2 - r];
     for (let i = 0; i < p.count; i++) { const o = [p.getX(i), p.getY(i), p.getZ(i)].map((x, a) => { const half = lim[a] + r, t = x / half; return Math.abs(t) > .99 ? Math.sign(t) * half : Math.abs(t) > .01 ? Math.sign(t) * (lim[a] + r * .35) : 0; }); c.set(...o.map((x, a) => Math.max(-lim[a], Math.min(lim[a], x)))); v.set(...o).sub(c).normalize(); p.setXYZ(i, c.x + v.x * r, c.y + v.y * r, c.z + v.z * r); q.setXYZ(i, v.x, v.y, v.z); }
     return G.cache[k] = g;
@@ -114,17 +115,19 @@ class Kit {
 
 /* A Model is a group with named moving parts and an animate function. */
 class Model extends THREE.Group {
-  constructor() { super(); this.mat = toon(); this.p = {}; this.seed = Math.random() * 9; this.swing = 0; this.flash = 0; }
+  constructor() { super(); this.mat = toon(); this.p = {}; this.seed = Math.random() * 9; this.swing = 0; this.flash = 0; this.lids = []; this.more = []; this.talking = false; this.blink = 1 + Math.random() * 4; }
   part(name, x, y, z, kit, glow) {
     const g = new THREE.Group(); g.position.set(x, y, z); g.home = g.position.clone();
     const geo = kit.bake();
     const m = new THREE.Mesh(geo, this.mat); m.castShadow = true; g.add(m);
     if (glow) g.add(new THREE.Mesh(glow.bake(), glowMat));
+    if (kit.eyes) for (const e of kit.eyes) { const q = new THREE.Mesh(e.k.bake(), this.mat); q.position.y = e.y; g.add(q); this.lids.push(q); }
     this.p[name] = g; this.add(g); return g;
   }
   /* mode: idle, walk, air, down */
   tick(t, dt, mode) {
     const p = this.p; t += this.seed;
+    if ((this.blink -= dt) < 0) this.blink = 1.5 + Math.random() * 4.5; const lid = this.blink < .13 || mode === 'down' ? .12 : 1; for (const q of this.lids) q.scale.y = lid;
     this.swing = Math.max(0, this.swing - dt * 3.4);
     this.flash = Math.max(0, this.flash - dt * 5);
     this.mat.emissive.setRGB(this.flash, this.flash, this.flash);
@@ -142,16 +145,13 @@ class Model extends THREE.Group {
       p.handR.position.z = p.handR.home.z + Math.sin(this.swing * Math.PI) * .3;
     }
     if (p.handL) { p.handL.position.y = p.handL.home.y + bob + (mode === 'air' ? .2 : 0); p.handL.position.z = p.handL.home.z + w * .1; }
-    if (this.extra) this.extra(t, mode);
+    if (this.extra) this.extra(t, mode); for (const f of this.more) f(t, mode);
   }
 }
 
-const eyes = (k, gap, y, z, r, c = INK) => {
-  for (const s of [-1, 1]) {
-    k.ball(r, c, s * gap, y, z, { s: [.72, 1.25, .5] });
-    k.ball(r * .3, '#ffffff', s * gap + r * .18, y + r * .5, z + r * .42);
-  }
-  return k;
+const eyes = (k, gap, y, z, r, c = INK) => { // kept as a separate piece so they can blink
+  const e = new Kit(); for (const s of [-1, 1]) e.ball(r, c, s * gap, 0, z, { s: [.72, 1.25, .5] }).ball(r * .3, '#ffffff', s * gap + r * .18, r * .5, z + r * .42);
+  (k.eyes = k.eyes || []).push({ k: e, y }); return k;
 };
 const feet = (m, gap, y, c, r = .11) => {
   for (const [n, s] of [['footL', -1], ['footR', 1]])
@@ -164,7 +164,7 @@ const MODELS = {
     const m = new Model();
     feet(m, .12, .09, '#4a2f57');
     m.part('body', 0, .4, 0, new Kit()
-      .add(G.cyl(.15, .3, .42), '#ef6a5b', 0, 0, 0)
+      .add(G.cyl(.15, .3, .42), coat(), 0, 0, 0)
       .add(G.cyl(.3, .315, .07), '#fff0d2', 0, -.19, 0)
       .ball(.035, '#fff0d2', 0, .05, .235).ball(.035, '#fff0d2', 0, -.07, .27)
       .add(G.ring(.17, .075), '#2f9c95', 0, .21, 0, { r: [Math.PI / 2, 0, 0] })

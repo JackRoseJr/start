@@ -34,6 +34,15 @@ function shared(){
  };
  return G;
 }
+/* one small shape per kind of print, a unit tall */
+const SH={};
+function shape(k){if(SH[k])return SH[k];const V=(a)=>a.map(p=>new THREE.Vector2(...p));const merge=l=>{const pos=[],nor=[];for(const g0 of l){const g=g0.index?g0.toNonIndexed():g0;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array)}const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return o};let g;
+ if(k==='vase')g=new THREE.LatheGeometry(V([[0,0],[.13,0],[.2,.16],[.25,.42],[.2,.68],[.12,.86],[.14,1],[.1,1],[.09,.86]]),24);
+ else if(k==='rocket')g=merge([new THREE.CylinderGeometry(.1,.13,.62,18).translate(0,.37,0),new THREE.ConeGeometry(.1,.32,18).translate(0,.84,0),...[0,1,2].map(i=>new THREE.BoxGeometry(.16,.3,.035).translate(.17,.15,0).rotateY(i*2.094))]);
+ else if(k==='robot')g=merge([new THREE.BoxGeometry(.26,.34,.2).translate(0,.42,0),new THREE.BoxGeometry(.2,.2,.18).translate(0,.76,0),new THREE.CylinderGeometry(.018,.018,.14,8).translate(0,.93,0),...[-1,1].flatMap(s=>[new THREE.BoxGeometry(.08,.25,.12).translate(s*.075,.125,0),new THREE.BoxGeometry(.06,.28,.1).translate(s*.18,.42,0)])]);
+ else if(k==='planter')g=new THREE.LatheGeometry(V([[0,0],[.18,0],[.25,.8],[.28,.82],[.28,1],[.22,1],[.2,.7]]),6);
+ else if(k==='gear'){const s=new THREE.Shape();for(let i=0;i<48;i++){const a=i/48*Math.PI*2,r=(i%4<2)?.27:.22;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(r,0)}const h=new THREE.Path();h.absarc(0,0,.08,0,Math.PI*2,true);s.holes.push(h);g=new THREE.ExtrudeGeometry(s,{depth:.42,bevelEnabled:false}).rotateX(-Math.PI/2)}
+ else g=shared().print;return SH[k]=g}
 const frameMat=()=>mat('#2b3436',.45,.55),glassMat=()=>new THREE.MeshStandardMaterial({color:'#9cc6d0',roughness:.1,metalness:0,transparent:true,opacity:.1,depthWrite:false});
 
 function mini(i,slot,theme){
@@ -82,7 +91,7 @@ const ENV={
   add(g,40,.1,60,'#ffffff',0,-.05,-2,{mat:new THREE.MeshStandardMaterial({map:conc,roughness:.9})});
   for(const x of [-1.5,1.5])add(g,.12,.02,22,'#e8c83a',x,.01,0,{mat:basic('#e8c83a')});
   add(g,24,10,.3,'#2a3238',0,5,-9,{r:.9,m:.1});
-  const signTex=tex(1024,256,(c,w,h)=>{c.fillStyle='#26418a';c.fillRect(0,0,w,h);c.strokeStyle='#8fb0ff';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#fff';c.textAlign='center';c.font='bold 74px sans-serif';c.fillText('MASSIVE 3D PRINT FARM',w/2,118);c.font='600 40px sans-serif';c.fillStyle='#c8d8ff';c.fillText('PRINT LAB · FLOOR 1',w/2,190)});
+  const signTex=tex(1024,256,(c,w,h)=>{c.fillStyle='#26418a';c.fillRect(0,0,w,h);c.strokeStyle='#8fb0ff';c.lineWidth=8;c.strokeRect(8,8,w-16,h-16);c.fillStyle='#fff';c.textAlign='center';c.font='bold 62px sans-serif';c.fillText('MASSIVE 3D PRINT FARM',w/2,118);c.font='600 40px sans-serif';c.fillStyle='#c8d8ff';c.fillText('PRINT LAB · FLOOR 1',w/2,190)});
   const sign=new THREE.Mesh(new THREE.BoxGeometry(8,2,.1),new THREE.MeshBasicMaterial({map:signTex}));sign.position.set(0,5.6,-8.8);g.add(sign);
   for(const s of [-1,1]){rack(g,{cols,rows,x0:s*X,rotY:s>0?-Math.PI/2:Math.PI/2,pitchY:1.45,base:.5,board:'#c9d3dc',steel:'#2c4a86',depth:1.2})}
   for(let i=-3;i<=3;i++)add(g,5,.08,.3,'#ffffff',0,9,i*3,{mat:basic('#eaf2ff')});
@@ -116,14 +125,15 @@ export function createFarm(scene){
   if(!root.visible)return;const th=env.theme;
   for(let i=0;i<minis.length;i++){const m=machines[i],v=minis[i];if(!m)continue;
    const st=m.state,p=m.progress||0;
-   if(v.st!==st){v.st=st;v.lightMat.color.set(st==='printing'?th.busy:st==='paused'?'#ffd24a':st==='complete'?'#bbd87a':th.ready)}
-   v.lightMat.opacity=st==='printing'?.62+.3*Math.sin(t*3+i):st==='complete'?.95:st==='paused'?.8:.42;
+   if(m.kind&&v.kd!==m.kind){v.kd=m.kind;v.print.geometry=shape(m.kind)}
+   if(v.st!==st){v.st=st;v.lightMat.color.set(st==='fault'?'#ff3b30':st==='printing'?th.busy:st==='paused'?'#ffd24a':st==='complete'?'#bbd87a':th.ready)}
+   v.lightMat.opacity=st==='fault'?.45+.5*Math.abs(Math.sin(t*6)):st==='printing'?.62+.3*Math.sin(t*3+i):st==='complete'?.95:st==='paused'?.8:.42;
    if(v.col!==m.color){v.col=m.color;v.printMat.color.set(m.color);v.spoolMat.color.set(m.color)}
-   const show=st!=='ready',h=show?Math.max(.03,p*.52):0;v.print.visible=show;v.print.scale.y=Math.max(.001,h);
+   const show=st!=='ready'&&(st!=='fault'||p>0),h=show?Math.max(.03,p*.52):0;v.print.visible=show;v.print.scale.y=Math.max(.001,h);
    const printing=st==='printing';v.gantry.position.y=show?.3+h+.1:.85;v.head.position.x=printing?Math.sin(t*2.6+i*1.7)*.26:0;
    v.spool.scale.setScalar(.65+.35*Math.min(1,(m.spoolLeft||0)/250));
   }
  }
- return{root,build,clear,setSelected,setHover,pick,update,get cfg(){return cfg},get env(){return env},get count(){return minis.length},slotPos:i=>minis[i]?.g.position,slotRot:i=>minis[i]?.g.rotation.y||0,
+ return{root,build,clear,setSelected,setHover,pick,update,get cfg(){return cfg},get env(){return env},get count(){return minis.length},mini:i=>minis[i],slotPos:i=>minis[i]?.g.position,slotRot:i=>minis[i]?.g.rotation.y||0,
   setVisible:v=>{root.visible=v}};
 }

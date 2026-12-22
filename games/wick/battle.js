@@ -4,7 +4,12 @@ const HERO = {
   oona: { name: 'Oona', hp: 34, atk: 8, def: 3, mag: 13, spd: 9, up: [6, 1.6, .9, 2.4] },
   tolliver: { name: 'Tolliver', hp: 56, atk: 14, def: 7, mag: 8, spd: 3, up: [10, 2.5, 1.4, 1.4] }
 };
+/* Everything a hero has: levels, charms, forged tools and, on the Long Stair, treats. */
 function stat(id, k) {
+  let v = stat0(id, k) + (k === 'atk' || k === 'mag' ? (S.tool[id] || 0) * 4 : 0);
+  if (tower) v = k === 'spd' ? v + tower.spd : v * (k === 'mag' ? tower.atk : tower[k]); return k === 'hp' ? Math.round(v) : v;
+}
+function stat0(id, k) {
   const h = HERO[id], n = S.lvl - 1, b = S.boost, w = (CHARMS[S.worn[id]] || {})[k] || 0;
   return w + { hp: () => Math.round(h.hp + h.up[0] * n + b.hp), atk: () => h.atk + h.up[1] * n + b.atk + (S.flags.goose ? 4 : 0), def: () => h.def + h.up[2] * n + b.def, mag: () => h.mag + h.up[3] * n + b.atk, spd: () => h.spd + (b.spd || 0) }[k]();
 }
@@ -46,14 +51,14 @@ const BV = (() => { // the battle stage: its own scene and camera
 const SKIES = { town: ['#f7b98f', '#8a6bb0', '#d8b9b4', '#7e63b5'], marsh: ['#f3c58e', '#3f7f8c', '#8fae72', '#2f6b78'], isle: ['#ffe0a6', '#4bb3b8', '#f3d3a0', '#3a95a6'], light: ['#d98fa6', '#33306a', '#a59cb8', '#2b2658'] };
 function battleSet(area) {
   if (BV.set) { BV.scene.remove(BV.set); BV.set.traverse(o => o.geometry && o.geometry.dispose()); }
-  const [a, b, ground, far] = SKIES[area], cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; const c = cv.getContext('2d'), gr = c.createLinearGradient(0, 0, 0, 256);
+  let [a, b, ground, far] = SKIES[area]; if (dayTime()) { b = '#' + new THREE.Color(b).lerp(new THREE.Color('#8fd0ff'), .72).getHexString(); a = '#' + new THREE.Color(a).lerp(new THREE.Color('#fff6e0'), .5).getHexString(); } const [_a, _b] = [a, b], cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; const c = cv.getContext('2d'), gr = c.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, b); gr.addColorStop(.62, a); gr.addColorStop(1, far); c.fillStyle = gr; c.fillRect(0, 0, 4, 256); BV.scene.background = new THREE.CanvasTexture(cv);
   const g = new THREE.Group(), k = new Kit(), R = rng(77);
   k.add(G.cyl(9, 8.2, 1.2, 40), ground, 0, -.6, 0).add(G.cyl(9.02, 9.02, .14, 40), '#fdf1da', 0, -.2, 0).add(G.cyl(8.2, 5, 2, 40), '#7a5568', 0, -2.2, 0).add(G.cyl(5.2, 5.2, .03, 40), new THREE.Color(ground).offsetHSL(0, 0, .05), 0, .005, .3);
   for (let i = 0; i < 13; i++) k.ball(3 + R() * 3, far, -34 + i * 5.6, -4.2, -30 - R() * 6, { low: 1, s: [1.5, 1, .6] });
   for (let i = 0; i < 12; i++) {
     const x = -7 + i * 1.25, z = -3.6 - R() * 2.6; if (Math.hypot(x, z) > 8.4) continue;
-    if (area === 'light' || area === 'quarry') PROPS.rock(k, x, 0, z, 1 + R() * 2, area === 'light' ? '#7d749b' : '#b98068'); else if (area === 'heights' || area === 'nap') PROPS.puff(k, x, 0, z, 1.5 + R(), area === 'nap' ? pick(['#f6c3cf', '#a9c8ea', '#fff1c9']) : '#ffffff'); else if (area === 'town') PROPS.crate(k, x, 0, z, .5 + R() * .4);
+    if (area === 'light' || area === 'quarry') PROPS.rock(k, x, 0, z, 1 + R() * 2, area === 'light' ? '#7d749b' : '#b98068'); else if (SCATTER[area]) SCATTER[area](k, x, z, R); else if (area === 'heights' || area === 'nap') PROPS.puff(k, x, 0, z, 1.5 + R(), area === 'nap' ? pick(['#f6c3cf', '#a9c8ea', '#fff1c9']) : '#ffffff'); else if (area === 'town') PROPS.crate(k, x, 0, z, .5 + R() * .4);
     else if (i % 3 === 0) PROPS.tree(k, x, 0, z, 1.3 + R() * .6, area === 'isle' ? ['#f2a65a', '#f9c784', '#e38649'] : ['#4f9a94', '#74bba6', '#c86a8e']); else if (area === 'marsh') PROPS.reeds(k, x, 0, z, R); else PROPS.bush(k, x, 0, z, 1.2, '#5fa886', '#fff6e6');
   }
   const m = new THREE.Mesh(k.bake(), worldMat); m.receiveShadow = m.castShadow = true; g.add(m); BV.scene.add(g); BV.set = g;
@@ -66,6 +71,9 @@ function battleCam(dt) {
   BV.cam.position.set(L.x * .6 + (Math.random() - .5) * s, L.y + d * .3 + (Math.random() - .5) * s, L.z + d * .95); BV.cam.lookAt(L.x, L.y - low * (d / 10.2) + .55, L.z);
 }
 
+const knows = (id, a) => a.who === id && a.lvl <= S.lvl && (!a.need || !!S.flags[a.need]), dayTime = () => !!(S.flags.dawn && S.opts.day);
+/* What stands about at the back of a battle */
+const SCATTER = { wood: (k, x, z, R) => PROPS.tree(k, x, 0, z, 1.3 + R() * .7, ['#7f9a4c', '#93ad5a', '#6c873f']), larder: (k, x, z, R) => { k.ball(.9 + R() * .7, '#eaf4fc', x, 0, z, { low: 1, s: [1.4, .7, 1] }); if (R() < .5) k.add(G.cyl(0, .22, 1.3 + R(), 7), '#cfeaff', x + .5, .6, z, { r: [.1, 0, .15] }); }, clock: (k, x, z, R) => k.add(G.cyl(.7 + R() * .5, .7 + R() * .5, .24, 22), R() < .5 ? '#c58b3c' : '#8a6a50', x, .6 + R() * .5, z, { r: [1.4, 0, R()] }), crumb: (k, x, z, R) => k.ball(.7 + R() * .6, R() < .5 ? '#c97f42' : '#e8b878', x, .1, z, { low: 1, s: [1.5, .9, 1] }), lost: (k, x, z, R) => k.box(.8 + R(), .5 + R(), .7, pick(['#c08a55', '#8d6cc4', '#3f7fa8', '#ef6a5b']), x, .4, z, { r: [0, R() * 2, 0] }), static: (k, x, z, R) => k.box(1.1, .95, .8, '#7a5138', x, .5, z, { r: [0, R() - .5, 0] }).box(.8, .64, .84, pick(['#8fd6ee', '#b7dc8f', '#f7a8c9']), x, .52, z + .01, { r: [0, 0, 0] }), paper: (k, x, z, R) => k.add(G.cyl(0, .8 + R() * .4, 1.4 + R(), 4), pick(['#ffffff', '#f7b9c9', '#c9c2ee']), x, .7, z, { r: [0, R(), 0] }), home: (k, x, z) => PROPS.crate(k, x, 0, z, .7) };
 let B = null; // the battle in progress
 const alive = u => u.hp > 0;
 const over = (u, y = 1.3) => u.m.position.clone().add(new V3(0, y * (u.big ? 1.8 : 1), 0));
@@ -113,7 +121,7 @@ function gauge(n) { S.gauge = clamp(S.gauge + n, 0, 100); $('gaugeBar').style.wi
 
 /* Ailments and turn-start effects. Resolves true if the turn is lost. */
 async function suffer(u) {
-  if (u.hero && wears(u, 'regen') && u.hp < u.max) { restore(u, u.max * .06); await wait(.3); }
+  const rg = u.hero ? (wears(u, 'regen') ? .06 : 0) + (tower ? tower.regen : 0) : 0; if (rg && u.hp < u.max) { restore(u, u.max * rg); await wait(.3); }
   if (u.toasty > 0) { u.toasty--; popText(over(u, 1.7), 'Toasty', 'bad'); harm(u, u.max * (u.big ? .02 : .07)); await wait(.4); if (!alive(u)) return true; }
   if (u.soggy > 0) u.soggy--; if (u.taunt > 0) u.taunt--; let lost = false;
   if (u.sleepy > 0) { u.sleepy--; if (Math.random() < .5) { popText(over(u), 'Zzz...'); await wait(.6); lost = true; } }
@@ -124,17 +132,18 @@ function order(list) { // small portraits of who acts next
   for (const u of list.filter(x => alive(x) && !x.gone).slice(0, 7)) { const i = document.createElement('img'); i.src = portrait(u.hero ? u.id : u.d.model || u.id); i.alt = u.name; i.className = u.hero ? 'ours' : ''; e.append(i); }
 }
 function makeHero(id, i) {
-  const HP = [[-2.4, .7], [-3.4, -.8], [-3.7, 1.9]], m = MODELS[id]();
+  const HP = [[-2.4, .7], [-3.4, -.8], [-3.7, 1.9]], m = dress(MODELS[id](), id);
   const u = { hero: 1, id, slot: i, name: HERO[id].name, max: stat(id, 'hp'), hp: S.hp[id], atk: stat(id, 'atk'), def: stat(id, 'def'), mag: stat(id, 'mag'), spd: stat(id, 'spd'), m, home: new V3(HP[i][0], 0, HP[i][1]), mode: 'idle' };
   m.position.copy(u.home); m.rotation.y = 1.15; if (u.hp <= 0) m.rotation.x = -1.4; BV.scene.add(m); return u;
 }
 async function useItem(u, k, t) {
   const all = teamUp(), glow = n => { S.glow = Math.min(S.maxGlow, S.glow + n); Snd.fx('heal'); };
-  if (k === 'gerald' || k === 'pie') {
-    const g = k === 'pie' ? MODELS.rubblette() : MODELS.gerald(); if (k === 'pie') g.scale.setScalar(.6); BV.scene.add(g);
+  if (k === 'gerald' || k === 'pie' || ITEMS[k].dmg) {
+    const g = k !== 'gerald' ? MODELS.rubblette() : MODELS.gerald(); if (k !== 'gerald') g.scale.setScalar(.6); BV.scene.add(g);
     const a = over(u, .8), b = over(t, .6), q = timeRing(() => over(t, .6), .8); await tween(.8, p => { g.position.lerpVectors(a, b, p); g.position.y += Math.sin(p * Math.PI) * 2; g.rotation.x = p * 14; });
-    const n = await q; harm(t, (k === 'pie' ? 110 + S.lvl * 9 : 26 + S.lvl * 7) * MULT[n], n, k === 'pie' ? 'PIE' : 'GERALD'); BV.scene.remove(g); if (k === 'gerald') { B.gerald = true; await wait(.5); return; }
+    const n = await q; harm(t, (ITEMS[k].dmg ? ITEMS[k].dmg + S.lvl * 9 : k === 'pie' ? 110 + S.lvl * 9 : 26 + S.lvl * 7) * MULT[n], n, k === 'pie' ? 'PIE' : k === 'gerald' ? 'GERALD' : 'CRUNCH'); BV.scene.remove(g); if (k === 'gerald') { B.gerald = true; await wait(.5); return; }
   }
+  if (ITEMS[k].do) ITEMS[k].do(all, t, u);
   if (k === 'honey') restore(t, 40); if (k === 'bighoney') restore(t, 120); if (k === 'kindling') restore(t, t.max / 2);
   if (k === 'oil') glow(15); if (k === 'mtoast') glow(35); if (k === 'salts') { cure(t); popText(over(t), 'Refreshed!', 'heal'); Snd.fx('heal'); }
   if (k === 'pudding') { cure(t); restore(t, t.max); } if (k === 'stew') all.forEach(h => restore(h, 60));
@@ -159,7 +168,7 @@ async function heroTurn(u) {
       last = await choose({ place: 'fight main', title: u.name, at: last, items: cmd.map(c => c[1]) }); const c = cmd[last][0];
       if (c === 'strike') { const t = await aim(foes, 'Strike whom?'); if (t) return await strike(u, t); }
       if (c === 'arts') {
-        const arts = ARTS.filter(a => a.who === u.id && a.lvl <= S.lvl);
+        const arts = ARTS.filter(a => knows(u.id, a));
         const i = await choose({ place: 'fight', title: 'Arts', cancel: true, items: arts.map(a => ({ label: a.name, note: cost(a) + (a.el ? ' · ' + EL[a.el] : ''), tip: a.tip, off: (cost(a) > S.glow && 'Not enough Glow.') || (a.once && B.used[a.id] && 'The mug is empty.') })) }); if (i < 0) continue;
         const a = arts[i], t = a.at === 'foe' ? await aim(foes, a.name) : a.at === 'ally' ? await aim(teamUp(), a.name) : a; if (t) return await art(u, a, t);
       }
@@ -214,10 +223,13 @@ async function art(u, a, t) {
   if (a.id === 'chat') { n = await timeRing(() => over(t, .6), .8); t.known = true; if (n === 2 && !t.big) t.stun = 1; card(t); await bubble(() => over(t, 1.7), pick(t.d.talk), 3); if (n === 2 && !t.big) popText(over(t), 'Distracted', 'good'); }
   if (a.id === 'stand') { u.taunt = 3; u.brace = true; card(u); popText(over(u), 'Over here!', 'great'); Snd.fx('block'); }
   if (a.kind === 'mash') {
-    n = await timeMash({ stoke: 'Mash to shout encouragement', veil: 'Mash to tuck them in', tea: 'Mash to pour the tea', cocoa: 'Mash to stir the cocoa' }[a.id]);
+    n = await timeMash({ stoke: 'Mash to shout encouragement', veil: 'Mash to tuck them in', tea: 'Mash to pour the tea', cocoa: 'Mash to stir the cocoa', early: 'Mash to flap', nerves: 'Mash to panic', pilot: 'Mash to turn up the heat', sparkle: 'Mash to sweep', rise: 'Mash to greet the day' }[a.id]);
     if (a.id === 'cocoa') { const g = [12, 18, 26][n]; S.glow = Math.min(S.maxGlow, S.glow + g); popText(over(u), '+' + g + ' Glow', 'heal'); B.team.forEach(card); }
+    else if (a.id === 'early') { gauge([18, 32, 48][n]); popText(over(u), 'Flap flap!', 'heal'); }
+    else if (a.do === 'cure') for (const h of teamUp()) { cure(h); h.veil = 1 + n + (h === u ? 1 : 0); card(h); popText(over(h), 'Spotless!', 'heal'); burst(over(h, .6), '#fff6e6', 10, 2); }
+    else if (a.do === 'heal') for (const h of teamUp()) restore(h, 40 + u.mag * [1.1, 1.8, 2.5][n]);
     else if (a.id === 'tea') for (const h of teamUp()) restore(h, 20 + u.mag * [.8, 1.3, 1.8][n]);
-    else { const k = a.id === 'stoke' ? 'pep' : 'veil', len = (k === 'pep' ? 2 : 1) + n; for (const h of teamUp()) { h[k] = len + (h === u ? 1 : 0); card(h); popText(over(h), k === 'pep' ? 'Pepped!' : 'Cosy!', 'heal'); burst(over(h, .6), '#ffd97a', 10, 2); } }
+    else { const k = a.id === 'stoke' || a.id === 'nerves' ? 'pep' : 'veil', len = (k === 'pep' ? 2 : 1) + n; for (const h of teamUp()) { h[k] = len + (h === u ? 1 : 0); card(h); popText(over(h), k === 'pep' ? 'Pepped!' : 'Cosy!', 'heal'); burst(over(h, .6), '#ffd97a', 10, 2); } }
     Snd.fx('heal');
   }
   await wait(.5);
@@ -244,7 +256,7 @@ function bolt(a, b, color, dur) { const m = new THREE.Mesh(new Kit().ball(.16, c
 async function foeTurn(u) {
   if (u.stun > 0) { u.stun--; card(u); popText(over(u), 'Dizzy'); await wait(.6); return; } if (await suffer(u)) return;
   const PH = u.d.phases || (u.d.rage ? [[.5, u.d.cry, u.d.rage]] : []), k = PH.filter(x => u.hp < u.max * x[0]).length;
-  if (k > (u.ph || 0)) { u.ph = k; BV.shake = 1; Snd.fx('door'); Pad.rumble(.9, 400); toast(u.name + ' is getting serious!'); await bubble(() => over(u, 1.9), PH[k - 1][1], 2.4); }
+  if (k > (u.ph || 0)) { u.ph = k; BV.shake = 1; Snd.fx('door'); Pad.rumble(.9, 400); toast(u.name + ' is getting serious!'); await bubble(() => over(u, 1.9), PH[k - 1][1], 2.4); if (PHASE[u.id]) { skipScene = false; await PHASE[u.id](k, u); } }
   const team = teamUp(); if (!team.length) return;
   const mv = pick(k ? PH[k - 1][2] : u.d.moves), t = team.find(x => x.taunt > 0) || pick(team), marks = mv.all ? team : [t]; toast(u.name + ': ' + mv.n); if (!mv.p) { await wait(.7); return; } if (mv.sfx) Snd.fx(mv.sfx);
   const mid = () => mv.all ? new V3(-3, .8, .5) : over(t, .6), ranged = mv.all || mv.shot, reach = u.big ? 2.6 : 2;
@@ -270,23 +282,24 @@ async function foeTurn(u) {
 const DIFF = [[.62, .85, 1], [1, 1, 1], [1.3, 1.25, 1.25]];
 /* Runs a whole battle. Resolves to 'win', 'ran' or 'lost'. */
 async function battle(types, o = {}) {
-  busy++; skipScene = false; Snd.fx('encounter'); Snd.play(o.practice ? 'jig' : ['yawn', 'landlord'].includes(types[0]) ? 'finale' : o.boss ? 'boss' : 'battle'); await iris(false, .4);
+  busy++; skipScene = false; Snd.fx('encounter'); Snd.play(o.practice ? 'jig' : ['yawn', 'landlord', 'blanc', 'threeam', 'crease', 'gull'].includes(types[0]) ? 'finale' : o.boss ? 'boss' : 'battle'); if (!o.quick) await iris(false, .4);
   B = { o, team: [], foes: [], used: {}, streak: 0, hurt: 0 }; battleSet(L.id); const old = view, tally = { ...S.stats }; $('hud').hidden = true; $('fight').hidden = false; $('cards').textContent = $('plates').textContent = $('order').textContent = ''; $('streak').hidden = true; gauge(0);
   const FP = { 1: [[2.45, .3]], 2: [[2.1, 1.3], [3.1, -.8]], 3: [[1.9, 1.7], [3.2, .4], [2.2, -1.1]] }[types.length], [ma, mh, mx] = o.practice ? [1, 1, 1] : DIFF[S.opts.diff], ng = o.practice ? 1 : 1 + S.ng * .55;
   S.team.slice(0, 3).forEach((id, i) => { const u = makeHero(id, i); B.team.push(u); makeCard(u); });
   types.forEach((id, i) => {
-    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
-    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng, def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
+    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1) * (o.hx || 1)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
+    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng * (o.ax || 1), def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
     if (gold) m.mat.color.set('#ffcf3f'); m.position.copy(u.home); m.rotation.y = -1.1; BV.scene.add(m); B.foes.push(u); makeCard(u); if (u.big) u.card.classList.add('big');
   });
   view = { scene: BV.scene, cam: BV.cam }; mode = 'battle'; BV.look.set(1.4, .5, 0); BV.zoom = .85; const plates = () => { for (const u of B.foes) if (!u.big) pin(u.card, u.m.position.clone().add(new V3(0, -.12, .3))); }; runs.add(plates);
   await iris(true, .4); bubble(() => over(B.foes[0], 1.7), pick(B.foes[0].d.hi), 2); await tween(1.5, p => { BV.look.x = 1.4 * (1 - p); BV.zoom = .85 + .15 * p; });
+  if (o.floor) toast(`Floor ${o.floor}`); if (o.encore) toast(`Encore: ${o.encore} of 6`);
   if (o.first) { toast('You got the first bonk in!'); for (const f of B.foes) harm(f, f.max * .22); await wait(.5); }
   if (!S.flags.taught) { S.flags.taught = 1; await say('wick', 'Right. Fighting. A ring closes in on the target, and I press just as it touches the circle.', 'Do it when I attack to hit harder. Do it when THEY attack to block. Press ' + (Pad.on ? 'A, or whatever your controller calls the bottom button.' : small ? 'anywhere on screen.' : 'Space or Enter, or click.')); }
-  let res = ''; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
+  let res = '', retry = false; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
   while (!check()) {
     const q = [...B.team, ...B.foes].map(u => [u, u.spd + Math.random() * .5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-    while (q.length) { order(q); const u = q.shift(); if (!alive(u) || u.gone) continue; await (u.hero ? heroTurn(u) : foeTurn(u)); if (check()) break; }
+    while (q.length) { order(q); const u = q.shift(); if (!alive(u) || u.gone) continue; await (u.hero ? heroTurn(u) : foeTurn(u)); if (check()) break; if (u.hero && !u.gone && alive(u) && wears(u, 'again') && Math.random() < .25) { popText(over(u, 1.8), 'Again!', 'great'); await heroTurn(u); if (check()) break; } }
   }
   for (const u of B.team) S.hp[u.id] = res === 'lost' || o.practice ? stat(u.id, 'hp') : Math.max(res === 'win' ? 1 : 0, u.hp);
   if (S.team.every(id => S.hp[id] <= 0)) S.hp.wick = 1; if (!o.practice) S.stats.battles++; $('order').textContent = '';
@@ -294,21 +307,22 @@ async function battle(types, o = {}) {
     Snd.fx('level'); B.team.forEach(u => { if (!alive(u)) u.m.rotation.x = 0; }); const cheer = () => { for (const u of B.team) { u.m.position.y = Math.abs(Math.sin(clock * 6 + u.home.x)) * .35; u.m.rotation.y += .06; } }; runs.add(cheer);
     const good = S.stats.good - tally.good, perf = S.stats.perfect - tally.perfect, miss = S.stats.miss - tally.miss, sc = (perf + good * .55) / (good + perf + miss || 1), gr = sc > .82 ? 0 : sc > .62 ? 1 : sc > .4 ? 2 : 3, gold = B.foes[0].gold;
     if (!gr) S.stats.dazzling++; if (!B.hurt) S.stats.clean++; if (gold) S.stats.golden++;
-    const xp = Math.round(types.reduce((a, t) => a + FOE[t].xp, 0) * mx * (1 + S.ng * .4) * (gold ? 1.5 : 1)), coin = Math.round(types.reduce((a, t) => a + FOE[t].coin, 0) * (gold ? 4 : 1) * [1.6, 1.3, 1.1, 1][gr] * (B.team.some(h => wears(h, 'coins')) ? 1.5 : 1));
+    const xp = Math.round(types.reduce((a, t) => a + FOE[t].xp, 0) * mx * (1 + S.ng * .4) * (gold ? 1.5 : 1) * (B.team.some(h => wears(h, 'xp')) ? 1.25 : 1)), coin = Math.round(types.reduce((a, t) => a + FOE[t].coin, 0) * (gold ? 4 : 1) * [1.6, 1.3, 1.1, 1][gr] * (B.team.some(h => wears(h, 'coins')) ? 1.5 : 1));
     S.xp += xp; S.coins += coin; S.stats.coins += coin; S.glow = Math.min(S.maxGlow, S.glow + 4); const loot = [];
     for (const t of types) { S.seen[t] = (S.seen[t] || 0) + 1; const d = DROP[t]; if (d && Math.random() < .6) { S.pantry[d] = (S.pantry[d] || 0) + 1; loot.push(PANTRY[d]); } } await wait(.7);
     if (!o.final) await choose({ title: pick(['Victory!', 'You did a fight!', 'Bonk complete!']), text: [`Timing: ${['Dazzling', 'Bright', 'Glowing', 'Flickering'][gr]}. ${perf} perfect, ${good} good, ${miss} missed.`, `${xp} experience and ${coin} coins`, ...(loot.length ? ['Picked up: ' + loot.join(', ')] : []), pick(['Wick did a small dance. Nobody saw.', 'The satchel smells of victory, and honey.', 'A nearby frog applauded.', 'Oona is writing this down incorrectly.', 'Somebody sneezed. Nobody admits it.', 'The foe left a two-star review.'])], items: [{ label: 'Onwards' }] });
     while (S.xp >= need()) { S.xp -= need(); S.lvl++; Snd.fx('level'); await levelUp(); } runs.delete(cheer);
   }
-  if (res === 'lost') { S.stats.lost++; await wait(.6); await choose({ title: 'Oh dear', text: ['Everyone fell over.', 'You wake at the last lamp, with a blanket and a strongly worded note.', ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: [{ label: 'Try again' }] }); }
+  if (res === 'lost') { S.stats.lost++; await wait(.6); const i = await choose({ title: 'Oh dear', text: ['Everyone fell over.', ...(o.once ? [] : ['Dust yourselves off, or wake at the last lamp with a blanket and a strongly worded note.']), ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: o.once ? [{ label: 'Take a bow' }] : [{ label: 'Try this fight again' }, { label: 'Wake at the last lamp' }] }); retry = !o.once && i === 0; }
   await iris(false, .4); runs.delete(plates); for (const u of [...B.team, ...B.foes]) { BV.scene.remove(u.m); u.m.traverse(q => q.geometry && q.geometry.dispose()); }
   $('fight').hidden = true; $('hud').hidden = false; view = old; mode = 'field'; B = null; Snd.play(AREAS[L.id].music);
-  if (res === 'lost') { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); const c = S.lamp; load(c.area, c.x, c.z, c.f); }
+  if (retry) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); busy--; return battle(types, { ...o, first: false, quick: true }); }
+  if (res === 'lost' && !o.once) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); const c = S.lamp; load(c.area, c.x, c.z, c.f); }
   hud(); save(); await iris(true, .4); busy--; return res;
 }
 const need = () => 22 + S.lvl * 20;
 async function levelUp() {
-  const news = ARTS.filter(a => a.lvl === S.lvl && S.team.includes(a.who)).map(a => HERO[a.who].name + ' learned ' + a.name + '!');
+  const news = ARTS.filter(a => a.lvl === S.lvl && !a.need && S.team.includes(a.who)).map(a => HERO[a.who].name + ' learned ' + a.name + '!');
   const i = await choose({ title: 'Level ' + S.lvl + '!', text: [...news, 'Everyone gets better at everything. Pick a bonus:'], items: [{ label: 'Hearty', note: '+8 HP each' }, { label: 'Bonky', note: '+2 attack and Arts' }, { label: 'Glowy', note: '+6 max Glow' }, { label: 'Zippy', note: '+1 speed, +1 defence' }] });
   if (i === 0) S.boost.hp += 8; if (i === 1) S.boost.atk += 2; if (i === 2) S.maxGlow += 6; if (i === 3) { S.boost.spd = (S.boost.spd || 0) + 1; S.boost.def += 1; }
   S.maxGlow += 2; for (const id of S.team) S.hp[id] = stat(id, 'hp'); S.glow = S.maxGlow;

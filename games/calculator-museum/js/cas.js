@@ -1,11 +1,11 @@
 /* Shared computer-algebra layer for the CAS exhibits. The symbolic engine is Algebrite
-   (MIT licence, loaded from jsDelivr on first use). This file translates TI-style input
+   (MIT licence, bundled, loaded on first use). This file translates TI-style input
    (solve, zeros, cSolve, factor, expand, derivative, integral, limit, comDenom, approx…)
    into Algebrite, pretty-prints the answers (√, π, e^, ·) and adds numeric fallbacks
    where Algebrite has no symbolic method (transcendental equations, limits). */
 (function (root) {
   const isNode = typeof module !== 'undefined' && module.exports;
-  const CAS = { ready: false, error: null, A: null, bases: ['vendor/algebrite/algebrite.bundle-for-browser.js', 'https://cdn.jsdelivr.net/npm/algebrite@1.4.0/dist/algebrite.bundle-for-browser.js'] };
+  const CAS = { ready: false, error: null, A: null, bases: ['js/algebrite.js'] };
   let loading = null;
   CAS.load = function () {
     if (CAS.ready) return Promise.resolve(CAS.A);

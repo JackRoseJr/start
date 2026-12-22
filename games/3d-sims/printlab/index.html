@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#151d20">
   <link rel="icon" href="data:,">
-  <title>Print Lab</title>
+  <title>PrintLab 2.0</title>
+  <!-- Produced by Jack Orville Rose Jr -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pace.css">
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="farm.css">
   <link rel="stylesheet" href="../shared/mobile-pf.css">
   <link rel="stylesheet" href="assembly.css">
+  <link rel="stylesheet" href="lab.css">
 </head>
 <body>
   <main class="game-shell">
@@ -27,6 +29,7 @@
           <canvas id="scene"></canvas>
           <div class="scene-shade"></div>
           <div class="scene-label"><span class="live-dot"></span><span>FDM PRINTER</span><span class="label-divider">/</span><span class="muted">MK. II</span></div>
+          <button type="button" class="film-btn" id="film-btn">Film a time-lapse</button>
           <button class="view-reset" id="reset-view" aria-label="Reset camera view" title="Reset view">⟳</button>
           <div class="farm-ui" id="farm-ui" hidden>
             <div class="farm-hud">
@@ -45,26 +48,26 @@
         </div>
       </div>
       <aside class="control-panel">
-        <div class="panel-heading"><div><p class="overline">PRINT QUEUE <span>·</span> <span id="queue-count" class="plain">05</span> FILES</p><h1>Choose a build</h1></div><span class="queue-icon">↗</span></div>
+        <div class="order" id="order" aria-live="polite"></div><span id="queue-count" hidden></span>
         <div class="selected-job">
           <div class="selected-copy"><span class="selected-label">CURRENT FILE</span><h2 id="selected-name">Orbital rocket</h2><span class="file-detail"><span id="file-weight">18</span> g <i></i> <span id="file-layers">142</span> layers <i></i> <span id="file-time">1h 42m</span></span></div>
           <div class="mini-badge"><span id="badge-kind">STL</span><br><b>READY</b></div>
         </div>
         <div class="material-line"><span class="selected-label">FILAMENT · PLA</span><div class="color-options" aria-label="Choose filament color"><button class="color-chip active" data-color="#2878dd" style="--chip:#2878dd" aria-label="Ocean blue"></button><button class="color-chip" data-color="#dd7954" style="--chip:#dd7954" aria-label="Terracotta"></button><button class="color-chip" data-color="#a2b79c" style="--chip:#a2b79c" aria-label="Sage green"></button><button class="color-chip" data-color="#e6d9bd" style="--chip:#e6d9bd" aria-label="Bone white"></button></div></div>
-        <div class="studio-row fil-row"><button type="button" class="tool-btn" id="open-fil" title="Choose from 650 filament types and 1,000 colours"><span>🎨</span> FILAMENT · 650 TYPES · 1,000 COLOURS</button><button type="button" class="tool-btn" id="open-tools" title="500 tools"><span>🧰</span> TOOLBOX · 500 TOOLS</button></div>
+        <div class="studio-row fil-row"><button type="button" class="tool-btn" id="open-fil" title="Choose from 650 filament types and 1,000 colours"><span>🎨</span> FILAMENT</button><button type="button" class="tool-btn" id="open-tools" title="500 tools"><span>🧰</span> TOOLBOX</button></div>
         <div class="studio-row files-row"><button type="button" class="tool-btn primary" id="open-studio" title="Edit models, pick a machine, slice and save G-code"><span>✎</span> PRINT STUDIO</button><button type="button" class="tool-btn" id="load-gcode" title="Load a .gcode file from your computer"><span>⇪</span> G-CODE</button><button type="button" class="tool-btn" id="open-sd" title="Files saved from Print Studio"><span>▤</span> SD CARD</button><input type="file" id="gcode-input" accept=".gcode,.gco,.g,.nc,.txt,text/plain" hidden></div>
         <div class="studio-row files-row xr-row"><button type="button" class="tool-btn" id="open-export" title="Download the model as a zip: STL, OBJ, PLY, OFF, AMF, 3MF, SVG, G-code"><span>⬇</span> EXPORT ZIP</button><button type="button" class="tool-btn" id="open-real" title="Connect a real Ender or Marlin printer"><span>🔌</span> REAL PRINTER</button><button type="button" class="tool-btn" id="open-info" hidden></button></div>
         <div class="lib-bar"><select id="lib-cat" aria-label="Object library category"><option value="demo">Demo objects &amp; my files</option></select><input id="lib-q" type="search" placeholder="Search this category" hidden></div>
         <div class="job-list" id="job-list" aria-label="Print files"></div>
         <div class="panel-footer">
-          <div class="speed-row"><span class="selected-label">PRINT PACE</span><div class="speed-switch" role="group" aria-label="Print pace"><button type="button" class="speed-option active" data-mode="real" aria-pressed="true">REAL TIME</button><button type="button" class="speed-option" data-mode="quick" aria-pressed="false">QUICK</button></div></div>
+          <div class="speed-row"><span class="selected-label">PRINT PACE</span><div class="speed-switch" role="group" aria-label="Print pace"><button type="button" class="speed-option active" data-mode="quick" aria-pressed="true">30 SECONDS</button><button type="button" class="speed-option" data-mode="real" aria-pressed="false">REAL TIME</button></div></div>
           <div class="print-stats"><div><span class="selected-label">NOZZLE TEMP</span><strong><span id="panel-temp">205</span><small>°C</small></strong></div><div><span class="selected-label">BUILD PLATE</span><strong><span id="panel-bed">60</span><small>°C</small></strong></div><div id="spool-stat" class="spool-stat" role="button" tabindex="0" title="Click to buy a fresh 250 g spool (60 CR)"><span class="selected-label">FILAMENT ＋</span><strong><span id="spool-left">248</span><small>g</small></strong></div></div>
           <button class="print-button" id="print-button"><span class="button-icon">▶</span><span id="button-label">START PRINT</span><span class="button-cost" id="button-cost">− 18g</span></button>
           <p class="touch-note"><span>↔</span> DRAG TO ORBIT <i>·</i> SCROLL TO ZOOM</p>
         </div>
       </aside>
     </section>
-    <footer class="bottom-bar"><span><i class="footer-indicator"></i> SIMULATION RUNNING</span><span>PRINT LAB <b>v1.4</b></span><span id="collection-count">COLLECTION <b>0</b></span></footer>
+    <footer class="bottom-bar"><span><i class="footer-indicator"></i> SIMULATION RUNNING</span><span>PRINTLAB <b>2.0</b></span><span id="collection-count">COLLECTION <b>0</b></span></footer>
   </main>
   <div class="farm-picker" id="farm-picker" hidden role="dialog" aria-label="Choose a farm layout"><div class="farm-picker-box"><div class="farm-picker-head"><div><span class="selected-label">ZOOM OUT</span><h2>Choose your print farm</h2><p>Your printer joins the farm as machine 01. Click any machine to run it yourself.</p></div><button type="button" id="farm-close" aria-label="Close">✕</button></div><div class="farm-cards" id="farm-cards"></div></div></div>
   <div class="assembly" id="assembly" hidden>
@@ -84,7 +87,7 @@
   <script src="../shared/exporter.js"></script>
   <script src="../shared/realprinter.js"></script>
   <script src="../shared/mobile-pf.js"></script>
+  <script src="../shared/deck.js"></script>
   <script type="module" src="app.js"></script>
-<div id="lastUpdateStamp" style="position:fixed;right:6px;bottom:4px;font-size:8pt;line-height:1.2;color:#777;background:transparent;border-radius:0;z-index:2147483647;pointer-events:none;user-select:none;margin:0;padding:0">Last updated: 2026-12-04 20:38 EST</div>
 </body>
 </html>

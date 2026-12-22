@@ -97,9 +97,9 @@ G.benchSync=()=>W.setBenchParts(S.parts.filter(p=>!p.onBed&&!p.gone).map(p=>({co
 
 /* ---------- camera ---------- */
 const cam={x:0,z:2.6,yaw:0,pitch:-.12,tw:null};
-const SPOTS={machine:{p:[0,1.62,1.6],l:[0,1.25,-1.7]},machineClose:{p:[0,1.5,0],l:[0,1.2,-1.7]},comp:{p:[2.6,1.5,2.5],l:[2.6,1.2,4.5]},shelf:{p:[-3.7,1.55,-.6],l:[-5.7,1.35,-.6]},bench:{p:[3.6,1.6,-1.3],l:[5.4,1.0,-1.3]},board:{p:[-3.9,1.7,3.0],l:[-5.9,1.9,3.0]},racks:{p:[0,1.65,-1.0],l:[0,1.3,-4.6]},machineL:{p:[-1.1,1.55,-.1],l:[0,1.2,-1.7]},machineR:{p:[1.1,1.55,-.1],l:[0,1.2,-1.7]}};
+const SPOTS={machine:{p:[0,1.62,1.6],l:[0,1.25,-1.7]},machineClose:{p:[0,1.5,0],l:[0,1.2,-1.7]},comp:{p:[2.6,1.5,2.5],l:[2.6,1.2,4.5]},shelf:{p:[-3.7,1.55,-.6],l:[-5.7,1.35,-.6]},bench:{p:[3.6,1.6,-1.3],l:[5.4,1.0,-1.3]},board:{p:[-3.9,1.7,3.0],l:[-5.9,1.9,3.0]},racks:{p:[2.7,1.75,1.0],l:[-.5,1.15,-4.6]},near:{p:[-.5,1.72,.35],l:[0,1.17,-1.7]},machineL:{p:[-1.1,1.55,-.1],l:[0,1.2,-1.7]},machineR:{p:[1.1,1.55,-.1],l:[0,1.2,-1.7]}};
 function look(p,l){const dx=l[0]-p[0],dz=l[2]-p[2];return{yaw:Math.atan2(-dx,-dz),pitch:Math.atan2(l[1]-p[1],Math.hypot(dx,dz))}}
-G.fly=function(name,instant){const s=SPOTS[name];if(!s)return;const a=look(s.p,s.l);
+G.fly=function(name,instant){if(name==='machine'&&S.mc&&!S.mc.floor)name='near';const s=SPOTS[name];if(!s)return;const a=look(s.p,s.l);
  if(instant){cam.x=s.p[0];cam.z=s.p[2];cam.y=s.p[1];cam.yaw=a.yaw;cam.pitch=a.pitch;return}
  let dy=a.yaw-cam.yaw;while(dy>PI)dy-=2*PI;while(dy<-PI)dy+=2*PI;
  cam.tw={t:0,x0:cam.x,z0:cam.z,y0:cam.y||1.6,yaw0:cam.yaw,x1:s.p[0],z1:s.p[2],y1:s.p[1],yaw1:cam.yaw+dy,p0:cam.pitch,p1:a.pitch}};

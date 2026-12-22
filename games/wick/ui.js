@@ -13,25 +13,38 @@ const wait = s => tween(s);
 const held = new Set(), H = []; // held directions, and a stack of input handlers
 function press(a) { if (H.length) H[H.length - 1](a); else fieldPress(a); }
 const pop = f => { const i = H.lastIndexOf(f); if (i >= 0) H.splice(i, 1); };
-const KEY = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', Enter: 'ok', KeyE: 'ok', KeyZ: 'ok', KeyJ: 'ok', Escape: 'back', KeyX: 'back', Backspace: 'back', KeyM: 'menu' };
+const KEY = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', Enter: 'ok', KeyE: 'ok', KeyZ: 'ok', KeyJ: 'ok', Escape: 'back', KeyX: 'back', Backspace: 'back', KeyM: 'menu', ShiftLeft: 'run', ShiftRight: 'run' };
+const keyFor = c => (S.opts.keys && S.opts.keys[c]) || KEY[c]; // the player's own keys come first
 addEventListener('keydown', e => {
-  const a = KEY[e.code]; if (!a || e.metaKey || e.ctrlKey || e.altKey) return;
-  e.preventDefault(); if (['up', 'down', 'left', 'right'].includes(a)) held.add(a); if (!e.repeat || a === 'up' || a === 'down') press(a);
+  if (e.target.tagName === 'TEXTAREA') { if (e.code === 'Escape') { e.preventDefault(); press('back'); } return; }
+  if (capture) { e.preventDefault(); const f = capture; capture = null; f(e.code); return; }
+  const a = keyFor(e.code); if (!a || e.metaKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault(); if (['up', 'down', 'left', 'right', 'jump', 'run'].includes(a)) held.add(a); if (a === 'run') return; if (!e.repeat || a === 'up' || a === 'down') press(a);
 });
-addEventListener('keyup', e => { const a = KEY[e.code]; if (a) held.delete(a); });
-addEventListener('blur', () => held.clear());
+addEventListener('keyup', e => { const a = keyFor(e.code); if (a) held.delete(a); });
+/* A released key or stick must never be missed, or Wick keeps walking by himself. Anything that can
+   swallow the release (switching window or tab, a menu, a scene) lets go of everything. */
+let stickLock = false; // after letting go, a stick has to return to the middle before it counts again
+function letGo() { held.clear(); joy.x = joy.y = 0; joyDrop(); Pad.x = Pad.y = 0; stickLock = true; }
+for (const n of ['blur', 'pagehide', 'contextmenu', 'focusin']) addEventListener(n, letGo);
+document.addEventListener('visibilitychange', letGo);
+addEventListener('keyup', e => { if (e.key === 'Meta' || e.key === 'Control' || e.key === 'Alt') letGo(); }); // browsers drop key-ups while these are down
 
 /* Game controllers, polled every step. Standard layout: bottom button jumps and confirms,
    left or right button acts, stick or d-pad moves, Start opens the menu. */
 const Pad = {
   on: false, was: [], x: 0, y: 0, rep: 0, dir: '', gp: null,
   use(v) { if (this.on === v) return; this.on = v; document.body.classList.toggle('padded', v); if (v) toast('Controller ready'); },
+  rest: [0, 0], calm: 0, id: '',
+  /* Worn sticks rest off-centre. If a stick sits still near the middle, that spot becomes the middle. */
+  centre(g, dt) { const a = [g.axes[0] || 0, g.axes[1] || 0]; if (g.id !== this.id) { this.id = g.id; this.rest = [0, 0]; this.calm = 0; } const still = Math.hypot(a[0] - (this.px || 0), a[1] - (this.py || 0)) < .012; this.px = a[0]; this.py = a[1]; this.calm = still && Math.hypot(...a) < .4 ? this.calm + dt : 0; if (this.calm > .8) this.rest = a; const x = a[0] - this.rest[0], y = a[1] - this.rest[1], l = Math.hypot(x, y); if (l < .3) return [0, 0]; const k = Math.min(1, (l - .3) / .6) / l; return [x * k, y * k]; },
   poll(dt) {
-    let list = []; try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { return; } // blocked by the host page
+    let list = []; try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { this.x = this.y = 0; return; } // blocked by the host page
     const g = list.find(p => p && p.connected); this.gp = g || null; if (!g) { this.x = this.y = 0; this.use(false); return; }
-    const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), dead = v => Math.abs(v || 0) < .22 ? 0 : v;
-    this.x = clamp(dead(g.axes[0]) + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(dead(g.axes[1]) + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
-    const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
+    const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), [sx, sy] = this.centre(g, dt);
+    this.x = clamp(sx + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(sy + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
+    if (stickLock) { if (!this.x && !this.y) stickLock = false; else this.x = this.y = 0; }
+    this.jump = down(0); this.run = down(5) || down(7); const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
     const menu = H.length > 0, ab = S.opts.ab && menu, act = { 0: ab ? 'back' : 'jump', 1: ab ? 'jump' : menu ? 'back' : 'ok', 2: 'ok', 3: menu ? '' : 'menu', 9: menu ? 'ok' : 'menu', 8: menu ? 'back' : 'menu' };
     now.forEach((d, i) => { if (d && !this.was[i] && act[i]) press(act[i]); }); this.was = now;
     const dir = Math.abs(this.x) > .55 || Math.abs(this.y) > .55 ? (Math.abs(this.x) > Math.abs(this.y) ? (this.x > 0 ? 'right' : 'left') : (this.y > 0 ? 'down' : 'up')) : '';
@@ -53,15 +66,16 @@ async function say(who, ...lines) {
   const box = $('talk'), [name] = WHO[who] || [who], rate = [28, 55, 9999][S.opts.text];
   box.hidden = false; $('who').textContent = name;
   const f = faces[who]; $('face').hidden = !f; if (f) $('face').src = f;
+  const mouth = v => { const n = L && L.npcs.find(n => n.id === who); if (n) n.m.talking = v; };
   for (const line of lines) {
     if (skipScene) break;
     const el = $('line'); let n = calm ? line.length : 0, done; $('live').textContent = name + ': ' + line;
     const p = new Promise(r => done = r);
-    const f = dt => { if (n < line.length) { const a = Math.floor(n); n = Math.min(line.length, n + dt * rate); if (Math.floor(n / 4) !== Math.floor(a / 4)) Snd.fx('talk'); } el.textContent = line.slice(0, Math.floor(n)); $('more').style.visibility = n >= line.length ? 'visible' : 'hidden'; };
+    const f = dt => { if (n < line.length) { const a = Math.floor(n); n = Math.min(line.length, n + dt * rate); mouth(n < line.length); if (Math.floor(n / 4) !== Math.floor(a / 4)) Snd.fx('talk'); } el.textContent = line.slice(0, Math.floor(n)); $('more').style.visibility = n >= line.length ? 'visible' : 'hidden'; };
     const h = a => { if (a === 'back') { skipScene = true; done(); } else if (a === 'ok' || a === 'jump') { if (n < line.length) n = line.length; else done(); } };
     runs.add(f); H.push(h); f(0); await p; runs.delete(f); pop(h);
   }
-  box.hidden = true;
+  mouth(false); box.hidden = true;
 }
 $('skip').addEventListener('click', e => { e.stopPropagation(); press('back'); });
 $('talk').addEventListener('click', () => press('ok'));
@@ -119,7 +133,7 @@ const win = () => (S.opts.time ? 1.7 : 1) * (1 + .15 * (S.bag.button || 0));
 const auto = () => S.opts.time === 2;
 function score(n) { // counts the press, the streak and the Team-Up gauge
   S.stats[n === 2 ? 'perfect' : n ? 'good' : 'miss']++; if (!B) return n;
-  B.streak = n ? B.streak + 1 : 0; S.stats.streak = Math.max(S.stats.streak, B.streak); gauge(n === 2 ? 9 : n ? 5 : 0); const e = $('streak'); e.hidden = B.streak < 2; e.textContent = B.streak + ' in a row'; return n;
+  B.streak = n ? B.streak + 1 : 0; S.stats.streak = Math.max(S.stats.streak, B.streak); gauge((n === 2 ? 9 : n ? 5 : 0) * (B.team.some(u => wears(u, 'gauge')) ? 1.5 : 1) * (tower ? tower.gauge : 1)); const e = $('streak'); e.hidden = B.streak < 2; e.textContent = B.streak + ' in a row'; return n;
 }
 const taps = $('stage'); taps.addEventListener('pointerdown', () => { if (H.length && H[H.length - 1].tap) press('ok'); });
 let ringNo = 0; // only the latest ring may hide the meter

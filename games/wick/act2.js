@@ -95,7 +95,7 @@ Object.assign(AREAS, {
     foes: [{ x: 10, z: 8.4, t: ['pickaxel', 'pickaxel'] }, { x: 28.5, z: 11, t: ['rubblette', 'pickaxel'] }, { x: 33.6, z: 12.6, t: ['pickaxel', 'rubblette', 'pickaxel'] }],
     boss: { id: 'fork', x: 31, z: 2.6, r: 2.3 }, crates: [[2.6, 14.4], [12.4, 6.6], [29.6, 15.4], [35.4, 9], [27.6, 5]],
     belts: [[10, 12, 16, 13, 1.7, 0], [30, 9, 30, 15, 0, 1.5]], pads: [[36.3, 10.6, 10.4]],
-    rafts: [[18.55, 12.8], [20.95, 12.8], [23.35, 12.8]].map(([x, z]) => ({ w: 2.1, d: 2, crumb: 1, at: () => [x, 1, z] })),
+    rafts: [[18.5, 12.8], [21, 12.8], [23.5, 12.8]].map(([x, z]) => ({ w: 2.35, d: 2, crumb: 1, at: () => [x, 1, z] })),
     socks: [[11.5, 3.6], [13.6, 18.4], [39, 9.6]], spots: [{ id: 'sign_q', x: 2.7, z: 11.6, label: 'Read', sign: 1 }, { id: 'peb1', x: 6.6, z: 6.8, label: 'Listen', model: 'pebble' }, { id: 'peb2', x: 34.8, z: 5.4, label: 'Listen', model: 'pebble' }, { id: 'peb3', x: 27, z: 18.8, label: 'Listen', model: 'pebble' }],
     glims: [[4, 13], [8.6, 12], [12, 11.5], [15.6, 14.2], [11, 9], [8, 8], [9.5, 5], [12, 4], [7.4, 5.4], [3, 12.6]], enter: [2.9, 12.8, 1.57], exits: [{ r: [-1, 10, 1.7, 16] }]
   },
@@ -229,13 +229,13 @@ const TALK2 = { // joined to the Act One dialogue in main.js
   },
   async argyle() {
     const n = S.socks.length, got = S.flags.sockTier || 0, want = [7, 14, 21][got]; if (got === 3) return say('argyle', 'Twenty-one socks. All odd. It is the most beautiful drawer in the world.');
-    if (!S.flags.sockJob) { S.flags.sockJob = 1; await say('argyle', 'My washing line snapped in the wind, and I have lost twenty-one socks. All odd ones. I knew each of them by name.', 'There are three in every place on the bay. Bring me what you find.'); toast('Side mission: The Odd Socks'); if (!n) return; }
+    if (!S.flags.sockJob) { S.flags.sockJob = 1; await say('argyle', 'My washing line snapped in the wind, and I have lost twenty-one socks. All odd ones. I knew each of them by name.', 'They came down in seven places, three in each. It was a very tidy wind. Bring me what you find.'); toast('Side mission: The Odd Socks'); if (!n) return; }
     if (n >= want) { S.flags.sockTier = got + 1; await say('argyle', ['Seven! That is Gregory, and Little Stripe... take this, you deserve it.', 'Fourteen! I can wear a full week of mismatches.', 'All twenty-one! I am going to need a bigger foot.'][got]); await giveCharm(['stub', 'piggy', 'duck'][got]); if (got === 2) toast('Side mission done: The Odd Socks'); } else await say('argyle', `You have found ${n}. Come back when you have ${want}. I will be here, with one cold foot.`);
   },
   async zap() { await say('zap', S.bests.quarry ? `Best time: ${S.bests.quarry.toFixed(1)} seconds. Zip is my brother. I am faster. Tell him.` : 'Zip\'s little brother here! My course is better. It has a hill, and fewer geese.'); await dash(10, 24, 100); },
   async zoom() { await say('zoom', S.bests.heights ? `${S.bests.heights.toFixed(1)} seconds is your best. Mine is not legal to print.` : 'I am Zoom, the fastest of the three. This course has a bouncy bit. I screamed. You will scream.'); await dash(10, 28, 120); },
   async pinch() {
-    await say('landlord', 'Ah, tenants. I own this square. And that shop. And the air between them.'); await say('dot', 'He wants nine hundred coins for "atmosphere"!'); const i = await choose({ title: 'A rent dispute', text: ['Lord Pinchworth is by far the toughest fight on the bay. Level 14 or so would be wise.'], items: [{ label: 'Dispute it' }, { label: 'Read the small print first' }] }); if (i) return;
+    await say('landlord', 'Ah, tenants. I own this square. And that shop. And the air between them.'); await say('dot', 'He wants nine hundred coins for "atmosphere"!'); const i = await choose({ title: 'A rent dispute', text: ['Lord Pinchworth hits like a surprise invoice. Level 14 or so would be wise.'], items: [{ label: 'Dispute it' }, { label: 'Read the small print first' }] }); if (i) return;
     S.flags.rentJob = 1; const r = await battle(['landlord'], { boss: true }); if (r !== 'win') return; S.flags.landlord = 1; removeNpc('pinch'); await say('landlord', 'Fine! FINE! A rent FREEZE. My accountant will weep.'); await say('dot', 'You did it! Everything in the shop is HALF PRICE! Forever! Quick, before I regret it!'); Snd.fx('level'); toast('Side mission done: Rent Is Too Crab. Dot is half price!'); save();
   }
 };
@@ -260,7 +260,7 @@ async function finale() {
   await say('yawn', '...sniff...', 'It is just... when I close my eyes... it is really dark. And it goes on for hundreds of years.'); await say('mort', '...You are afraid of the dark?', 'Three hundred years my family put out every light in the bay for you. Nobody ever thought to ASK.');
   await say('wick', 'You know what I am, right?'); await say('yawn', '...a lamp?'); await say('wick', 'I am a NIGHT light.'); lookAt(20, 2.8); camWant = 7; Snd.play('dawn'); Snd.fx('lamp'); burst(new V3(20, 7, 3), '#ffe08a', 90, 6); await wait(2);
   await say('wick', 'We will keep the lighthouse on low. One slow beam, all night. If you open your eyes, it will be there.'); await say('mort', 'And I shall look after the dimmer switch. Personally. In my slippers.'); await say('yawn', '...and the cocoa?'); await say('tolliver', 'Extra marshmallows, big fella.'); await say('yawn', 'mmm... good night... small... lamp...'); await wait(1.4);
-  S.flags.fin = 1; camWant = zoomed(); save(); await credits(); await enterLater('town'); await say('pim', 'Shhh! Everybody is asleep! It is the correct time to be asleep, and everybody IS!', 'I have never been so happy. I might scream. Quietly.'); toast('The End! Dot has a new problem, and New Game Plus is on the title screen.'); save();
+  S.flags.fin = 1; if (!S.open.includes('fair')) S.open.push('fair'); camWant = zoomed(); save(); await credits(); await enterLater('town'); await say('pim', 'Shhh! Everybody is asleep! It is the correct time to be asleep, and everybody IS!', 'I have never been so happy. I might scream. Quietly.'); toast('The End! Dot has a new problem, and New Game Plus is on the title screen.'); save();
 }
 /* Conversations by lamplight. The first that fits and has not been heard plays when you rest. */
 const CHATS = [
@@ -277,6 +277,9 @@ const CHATS = [
   ['c11', s => s.nimbus, ['oona', 'I slept on the pillow. For research.'], ['wick', 'How was it?'], ['oona', 'I have forgotten how to feel sad.']],
   ['c12', s => s.inNap, ['wick', 'If we are in its dream, are WE dreaming?'], ['mort', 'Do not. I have only just got my head around the sheep.']],
   ['c13', s => s.pickleDone, ['oona', 'The pickles elected a mayor.'], ['wick', 'Good for them.'], ['oona', 'It is you. You won by a landslide.']],
+  ['c15', s => s.inFair, ['tolliver', 'I had a go on the big wheel.'], ['wick', 'How was it?'], ['tolliver', 'It goes up. Then it regrets it.']],
+  ['c16', s => s.blanc, ['oona', 'The Duchess sent us a trifle.'], ['mort', 'That is her nephew. Put the spoon down.']],
+  ['c17', s => s.blanc && s.mort, ['wick', 'Do you miss being a villain?'], ['mort', 'The cape was nice.'], ['wick', 'You still wear the cape.'], ['mort', 'Then no.']],
   ['c14', s => s.fin, ['mort', 'Forty years, and I finally got a good night\'s sleep.'], ['wick', 'And?'], ['mort', 'I overslept. It was MAGNIFICENT.']]
 ];
 const CHATTER = { wick: ['I can see my own nose glow.', 'Left, right, left... I have only got the two.', 'Is it getting dark, or is it me?', 'I should have brought a spare head.'], oona: ['Ooh, a bug! ...I am also a bug.', 'I am NOT circling you. I am exploring in a circle.', 'Noted. Everything is noted.', 'Did anyone else pack nine sandwiches?'], tolliver: ['My knees! I just remembered I have knees.', 'Bit of weather about.', 'Eleven years and nobody moved the marsh.', 'I could murder a kipper. Not literally. We talked it out.'], mort: ['Mind the noise. Someone, somewhere, is napping.', 'These slippers are NOT made for gravel.', 'In my day we had one candle, and we shared it with the moths.', 'I am not lost. I am brooding with direction.'] };

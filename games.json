@@ -56,7 +56,7 @@
         ["Turn the camera", "Right stick", "Right-drag, or Z / X"],
         ["Zoom", "", "Mouse wheel"],
         ["Bag, journal, map", "Y, D-pad up, Select", "I, J, M"],
-        ["Whistle for your horse", "D-pad right", "H"],
+        ["Whistle for your horse", "D-pad down", "H"],
         ["Make things, take a picture", "", "C, P"],
         ["Pause", "Start", "Esc"]
       ],
@@ -67,13 +67,13 @@
       "title": "Wick and the Long Dusk",
       "path": "games/wick/index.html",
       "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
-      "tagline": "Someone turned off the lighthouse. You are the nearest lamp. Now in clay.",
+      "tagline": "First you put the bay to bed. Then you find out who took the morning.",
       "genres": [
         "RPG",
         "Adventure",
         "Comedy"
       ],
-      "version": "1.0",
+      "version": "2.0.1",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -110,7 +110,7 @@
         ],
         [
           "games/wick/art/shot7.jpg",
-          "Seven places on the bay map"
+          "Fifteen places on the bay map, and a house of your own"
         ],
         [
           "games/wick/art/shot8.jpg",
@@ -119,23 +119,65 @@
         [
           "games/wick/art/shot9.jpg",
           "The Big Yawn, up well past its bedtime"
+        ],
+        [
+          "games/wick/art/shot10.jpg",
+          "The Midnight Carnival, open after the ending"
+        ],
+        [
+          "games/wick/art/shot11.jpg",
+          "Duchess Blancmange expects a standing ovation"
+        ],
+        [
+          "games/wick/art/shot12.jpg",
+          "Turning platforms in Tickwood, a forest that keeps time"
+        ],
+        [
+          "games/wick/art/shot13.jpg",
+          "Sliding ice blocks onto plates in the Cold Larder"
+        ],
+        [
+          "games/wick/art/shot14.jpg",
+          "Three A.M., the last thing between the bay and breakfast"
+        ],
+        [
+          "games/wick/art/shot15.jpg",
+          "The Paper Kingdom, where the paths are folded"
+        ],
+        [
+          "games/wick/art/shot16.jpg",
+          "Static Shoals, home of the longest rerun on record"
+        ],
+        [
+          "games/wick/art/shot17.jpg",
+          "Wickhaven, once the sun remembers to come up"
+        ],
+        [
+          "games/wick/art/shot18.jpg",
+          "Wick's house, with a shelf for tiny clay rivals"
         ]
       ],
       "about": [
         "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
-        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending.",
-        "Walk, jump, bounce and ride through seven places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
-        "Between lamps there are ten side missions, cooking, fishing, bounties, 21 odd socks, a foe journal and twenty badges. The full list of 100 upgrades is in the game's menu."
+        "That is Act One. In Act Two something enormous under the bay needs tucking in. In Act Three, new in Patch 2.0, everyone is finally asleep and the sun has not come up. A nervous rooster called Reggie joins to find out why, and the trail leads to a clock where it is always three in the morning.",
+        "Walk, run, jump, bounce, push blocks and slide on ice through sixteen places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
+        "Between lamps there are 24 side missions, carnival stalls, a forge, an endless staircase, a house to furnish, cooking, fishing, bounties, 21 odd socks, sixteen hats, a foe journal and 48 badges. The full patch notes are in the game's menu."
       ],
       "features": [
-        "7 places and a full story",
-        "4 heroes with 18 Arts",
+        "16 places and a full story in three acts",
+        "5 heroes with 36 Arts",
         "Team-Up moves",
-        "7 boss fights",
-        "10 side missions",
-        "Charms, cooking and fishing",
+        "16 boss fights and a boss rush",
+        "24 side missions",
+        "Block, lever and ice puzzles",
+        "An endless staircase of fights",
+        "A house to furnish",
+        "Carnival games, 16 hats and dyes",
+        "Charms, a forge, cooking and fishing",
+        "Daylight, once you earn it",
         "3 difficulty levels",
-        "Photo mode",
+        "Choose your own keys",
+        "Save codes",
         "New Game Plus",
         "Works offline"
       ],
@@ -149,6 +191,11 @@
           "Jump",
           "A",
           "Space"
+        ],
+        [
+          "Run",
+          "RB or RT",
+          "Hold Shift"
         ],
         [
           "Talk, open, light, bonk",
@@ -731,528 +778,289 @@
       "id": "layershift",
       "title": "Layer Shift",
       "path": "games/3d-sims/layershift/index.html",
-      "tagline": "Run a 3D print shop in first person, with 155 machines and more than 285 materials.",
-      "genres": [
-        "Simulation",
-        "3D printing"
-      ],
+      "tagline": "Run a 3D print shop in first person. Rush Hour gives you five minutes and a queue at the door.",
+      "genres": ["Simulation", "3D printing"],
       "added": "2026-12-22",
-      "input": [
-        "Mouse",
-        "Keyboard",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/layershift/art/cover.jpg",
       "hero": "games/3d-sims/layershift/art/hero.jpg",
       "shots": [
-        [
-          "games/3d-sims/layershift/art/shot1.jpg",
-          "Your machine, and the panel that runs it"
-        ],
-        [
-          "games/3d-sims/layershift/art/shot2.jpg",
-          "Slice a model at the shop computer"
-        ],
-        [
-          "games/3d-sims/layershift/art/shot3.jpg",
-          "Pick the one machine your shop will run"
-        ],
-        [
-          "games/3d-sims/layershift/art/shot4.jpg",
-          "Or take on a whole farm"
-        ]
+        ["games/3d-sims/layershift/art/shot1.jpg", "Rush Hour: a queue, a clock and one printer"],
+        ["games/3d-sims/layershift/art/shot2.jpg", "The showroom prints while you browse 155 machines"],
+        ["games/3d-sims/layershift/art/shot3.jpg", "Run a whole farm from the racks"]
       ],
       "about": [
-        "Pick a machine, build it piece by piece, then level it, slice a model and print it. Take jobs from the board to earn money, or choose Just print and skip the setup.",
-        "Machines run from desktop printers to resin, powder and metal printers, CNC routers and cutters. Specs and prices are approximate.",
+        "Rush Hour is new: customers walk in, you choose draft, standard or fine, and you handle whatever goes wrong before their patience runs out. Your best shift is kept.",
+        "The full shop is still here. Pick one of 155 machines, build it piece by piece, level it, slice a model and take jobs from the board. Machines run from desktop printers to resin, powder and metal printers, CNC routers and cutters. Specs and prices are approximate.",
         "Shape models download the first time you open them, so that part needs an internet connection."
       ],
-      "features": [
-        "155 machines",
-        "285+ materials",
-        "Piece-by-piece build",
-        "Slicer and G-code",
-        "Four farm layouts",
-        "Job board"
+      "features": ["Rush Hour shifts", "155 machines", "285+ materials", "Live showroom", "Piece-by-piece build", "Slicer and G-code", "Four farm layouts", "Photo mode"],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT).",
+      "version": "2.0",
+      "controls": [
+        ["Walk", "Left stick", "W A S D or arrows"],
+        ["Look", "Right stick", "Drag"],
+        ["Use what you point at", "A", "Click"],
+        ["Guide, computer, machine, shelf", "D-pad", "G, C, M, T"],
+        ["Workbench, job board", "X, Y", "B, J"],
+        ["Slow down, speed up time", "LB, RB", "The - and + at the top"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+      "exit": "own"
     },
     {
       "id": "printlab",
       "title": "PrintLab",
       "path": "games/3d-sims/printlab/index.html",
-      "tagline": "Build a 3D printer step by step, then slice and print your own models on it.",
-      "genres": [
-        "Simulation",
-        "3D printing"
-      ],
-      "version": "1.4",
+      "tagline": "Build a 3D printer, take orders for it, and film every print as a time-lapse.",
+      "genres": ["Simulation", "3D printing"],
+      "version": "2.0",
       "added": "2026-12-22",
-      "input": [
-        "Mouse",
-        "Keyboard",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printlab/art/cover.jpg",
       "hero": "games/3d-sims/printlab/art/hero.jpg",
       "shots": [
-        [
-          "games/3d-sims/printlab/art/shot1.jpg",
-          "The workshop, ready for a build"
-        ],
-        [
-          "games/3d-sims/printlab/art/shot2.jpg",
-          "Put the printer together, one part at a time"
-        ],
-        [
-          "games/3d-sims/printlab/art/shot3.jpg",
-          "Print Studio: move, turn, scale and slice"
-        ]
+        ["games/3d-sims/printlab/art/shot1.jpg", "A ribbed vase, layer by layer"],
+        ["games/3d-sims/printlab/art/shot2.jpg", "Choose the machine to slice for"]
       ],
       "about": [
-        "Assemble an Ender-style printer in eight steps, choose a model and watch it print. Print Studio lets you edit models, slice them and send them to the printer.",
-        "Bring in your own STL or G-code files, and save the G-code you make. Your models stay on your device."
+        "Customers ask for a model in a color. Set it up, print it, collect it and get paid, and your finished prints line up on the shelf. Any print can be filmed as a nine-second time-lapse and saved as a video.",
+        "Print Studio lets you edit models, slice them and send them to the printer. Bring in your own STL or G-code files and save the G-code you make. Your models stay on your device.",
+        "Shape models from the big library need an internet connection."
       ],
-      "features": [
-        "Guided assembly",
-        "Print Studio editor and slicer",
-        "STL and G-code import",
-        "650 filament types",
-        "Model export",
-        "Farm view"
+      "features": ["Customer orders", "Time-lapse films", "Guided assembly", "Print Studio editor and slicer", "STL and G-code import", "650 filament types", "Day, evening and night light", "Farm view"],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Manrope and DM Mono, under the SIL Open Font License.",
+      "controls": [
+        ["Point and press", "Left stick, A", "Mouse"],
+        ["Turn the printer", "Right stick", "Drag"],
+        ["Zoom", "LT, RT", "Wheel"],
+        ["Start, pause, collect", "X", "The big green button"],
+        ["Farm view", "Y", "Farm view button"],
+        ["Film a time-lapse", "R3", "Film button"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+      "exit": "own"
     },
     {
       "id": "printfarm",
       "title": "PrintFarm",
       "path": "games/3d-sims/printfarm/index.html",
-      "tagline": "Zoom out from one printer to a farm of 64, and keep them all running.",
-      "genres": [
-        "Simulation",
-        "3D printing"
-      ],
-      "version": "1.4",
+      "tagline": "Start with nine printers and a full order book. Clear the jams, make the deadlines, fill a warehouse.",
+      "genres": ["Management", "3D printing"],
+      "version": "2.0",
       "added": "2026-12-22",
-      "input": [
-        "Mouse",
-        "Keyboard",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printfarm/art/cover.jpg",
       "hero": "games/3d-sims/printfarm/art/hero.jpg",
       "shots": [
-        [
-          "games/3d-sims/printfarm/art/shot1.jpg",
-          "Mega Farm: 64 machines down one aisle"
-        ],
-        [
-          "games/3d-sims/printfarm/art/shot2.jpg",
-          "Showcase Shelf: nine machines on display"
-        ],
-        [
-          "games/3d-sims/printfarm/art/shot3.jpg",
-          "Four farms to choose from"
-        ]
+        ["games/3d-sims/printfarm/art/shot1.jpg", "Nine printers and two contracts"],
+        ["games/3d-sims/printfarm/art/shot2.jpg", "The 64-printer hall"],
+        ["games/3d-sims/printfarm/art/shot3.jpg", "Spend the day's money on the farm"]
       ],
       "about": [
-        "Press Farm View, pick a layout, then start, collect and service the machines. Double-click one to work at it yourself.",
-        "It shares its workshop, Print Studio and assembly with PrintLab."
+        "Take contracts, then sweep across the racks to start printers, collect parts and clear jams before each deadline. At the end of the day you see what you earned and what it cost.",
+        "Money buys faster nozzles, self-clearing plates, a job queue, a salesperson and bigger buildings, up to 64 printers. The farm saves by itself.",
+        "Version 2.0 is a new game. The earlier farm view, with its cameras and walk-up service, is inside PrintLab."
       ],
-      "features": [
-        "Four farm layouts",
-        "Up to 64 machines",
-        "Several cameras",
-        "Walk-up service",
-        "Print Studio editor and slicer"
+      "features": ["Contracts with deadlines", "Four farms, 9 to 64 printers", "Upgrades", "Jams to clear", "Day reports", "Saves by itself"],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT).",
+      "controls": [
+        ["Start, collect or clear a printer", "A", "Click, or press and sweep"],
+        ["Choose a printer", "D-pad", "Point"],
+        ["Work four at once", "X", "Sweep across them"],
+        ["Choose a contract", "LB, RB", "1 to 4"],
+        ["Turn and zoom", "Right stick, LT, RT", "Drag empty space, wheel"],
+        ["Slide along the racks", "Left stick", "A, D"],
+        ["Upgrades", "Y", "U"],
+        ["Change view", "R3", "V"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+      "exit": "own"
     },
     {
       "id": "homefix3d",
       "title": "HomeFix 3D",
       "path": "games/3d-sims/homefix3d/index.html",
-      "tagline": "Find out what broke and fix it: plumbing, electrical, cars and building work.",
-      "genres": [
-        "Simulation",
-        "First person"
-      ],
+      "tagline": "Five house calls a day. Find the fault, fix it once, and keep your stars.",
+      "genres": ["Simulation", "First person"],
       "added": "2026-12-22",
-      "input": [
-        "Keyboard and mouse",
-        "Controller",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/homefix3d/art/cover.jpg",
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
-        [
-          "games/3d-sims/homefix3d/art/shot1.jpg",
-          "In the shop, with the job list up"
-        ],
-        [
-          "games/3d-sims/homefix3d/art/shot2.jpg",
-          "Pick a job"
-        ]
+        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick one job"],
+        ["games/3d-sims/homefix3d/art/shot2.jpg", "A complaint, some tests and four suspects"],
+        ["games/3d-sims/homefix3d/art/shot3.jpg", "Each test costs time and narrows it down"]
       ],
       "about": [
-        "Walk up to the job, choose the right tool and do the work by hand. Pick the socket, set the torque and turn the wrench the right way. Guided mode explains each step, Pro gives no hints, and Sandbox lets you break things.",
+        "On call is new: five customers a day, each with a hidden fault. Test first, then repair. Wrong guesses cost time, parts and stars, and some callers only need talking through the job over the phone.",
+        "The workshop is still here. Choose the tool, pick the socket, set the torque and turn the wrench the right way. Guided mode explains each step, Pro gives no hints, and Sandbox lets you break things.",
         "This is for learning only. Real electrical, gas and structural work can injure or kill, so use a licensed professional."
       ],
-      "features": [
-        "3D jobs and procedure drills",
-        "Guided, Pro and Sandbox modes",
-        "Working torque wrench",
-        "Service manual",
-        "Safety gear"
-      ],
+      "features": ["Five-call days with ratings", "Nine working fixtures", "400 jobs", "Guided, Pro and Sandbox modes", "Working torque wrench", "Service manual", "Photo mode"],
       "controls": [
-        [
-          "Walk",
-          "Left stick",
-          "W A S D"
-        ],
-        [
-          "Look",
-          "Right stick",
-          "Mouse"
-        ],
-        [
-          "Use, pick up",
-          "A",
-          "E"
-        ],
-        [
-          "Turn a fastener",
-          "RT / LT",
-          "Hold the mouse button and drag"
-        ],
-        [
-          "Tools",
-          "Y",
-          "Q"
-        ],
-        [
-          "Explain",
-          "X",
-          "X"
-        ],
-        [
-          "Socket size",
-          "LB / RB",
-          ", and ."
-        ],
-        [
-          "Torque setting",
-          "D-pad up / down",
-          "[ and ]"
-        ],
-        [
-          "Wrench direction",
-          "D-pad left / right",
-          "R"
-        ],
-        [
-          "Menu",
-          "Start",
-          "Esc"
-        ]
+        ["Walk", "Left stick", "W A S D"],
+        ["Look", "Right stick", "Mouse"],
+        ["Use, pick up", "A", "E"],
+        ["Turn a fastener", "RT / LT", "Hold the mouse button and drag"],
+        ["Tools", "Y", "Q"],
+        ["Explain", "X", "X"],
+        ["Socket size", "LB / RB", ", and ."],
+        ["Torque setting", "D-pad up / down", "[ and ]"],
+        ["Wrench direction", "D-pad left / right", "R"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Barlow, under the SIL Open Font License.",
+      "version": "2.0",
+      "exit": "own"
     },
     {
       "id": "offcut-workshop",
       "title": "Offcut Workshop",
       "path": "games/3d-sims/offcut-workshop/index.html",
-      "tagline": "A woodshop you can walk around, with 525 plans to mark, saw, sand and finish.",
-      "genres": [
-        "Simulation",
-        "Woodworking"
-      ],
+      "tagline": "A woodshop you can walk around, with 525 plans and a stand to show off what you made.",
+      "genres": ["Simulation", "Woodworking"],
       "added": "2026-12-22",
-      "input": [
-        "Mouse",
-        "Keyboard",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/offcut-workshop/art/cover.jpg",
       "hero": "games/3d-sims/offcut-workshop/art/hero.jpg",
       "shots": [
-        [
-          "games/3d-sims/offcut-workshop/art/shot1.jpg",
-          "The tool wall and the bench"
-        ],
-        [
-          "games/3d-sims/offcut-workshop/art/shot2.jpg",
-          "Plans, sorted by what you want to make"
-        ],
-        [
-          "games/3d-sims/offcut-workshop/art/shot3.jpg",
-          "At the bench, saw in hand"
-        ]
+        ["games/3d-sims/offcut-workshop/art/shot1.jpg", "The show stand: turn it, photograph it, film it"],
+        ["games/3d-sims/offcut-workshop/art/shot2.jpg", "After dark"],
+        ["games/3d-sims/offcut-workshop/art/shot3.jpg", "At the bench in golden hour"]
       ],
       "about": [
-        "Choose a plan and work through it at the bench: mark the line, make the cut, drill, plane, join, sand and finish.",
-        "Walk the shop to find your tools, or switch to the bench view and work from there."
+        "Choose a plan and work through it at the bench: mark the line, make the cut, drill, plane, join, sand and finish. A new build of the day waits by the door, and a streak counts the days you finish it.",
+        "When it is done, put it on the show stand. Pick a backdrop, save a photo, or record a slow spin as a video. Set the shop to golden hour, noon or after dark, and turn on the radio."
       ],
-      "features": [
-        "525 plans",
-        "Hand tools you can pick up",
-        "Bench and walking views",
-        "Undo"
-      ],
+      "features": ["525 plans", "Build of the day", "Show stand with photos and video", "Three times of day", "Guitar radio", "Hand tools you can pick up", "Bench and walking views", "Undo"],
       "controls": [
-        [
-          "Walk",
-          "",
-          "W A S D or arrows"
-        ],
-        [
-          "Hurry",
-          "",
-          "Shift"
-        ],
-        [
-          "Look",
-          "",
-          "Click the view, then the mouse"
-        ],
-        [
-          "Grab",
-          "",
-          "Click"
-        ],
-        [
-          "Set down",
-          "",
-          "G"
-        ],
-        [
-          "Work at the bench",
-          "",
-          "B"
-        ],
-        [
-          "Tools",
-          "",
-          "1 to 0"
-        ],
-        [
-          "Free the mouse",
-          "",
-          "Esc"
-        ]
+        ["Walk, look", "Left stick, right stick", "W A S D, mouse"],
+        ["Grab, pry or use", "A, hold to keep working", "Click, or hold E"],
+        ["Set it down", "B", "G"],
+        ["Bench or walk", "Y", "B"],
+        ["Saw, plane, sand", "Hold A, push left stick", "Press and drag"],
+        ["Change tool", "LB, RB", "1 to 0"],
+        ["Tools and plans", "X", "Tab at the right"],
+        ["Undo", "L3", "Ctrl Z"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Barlow, under the SIL Open Font License.",
+      "version": "2.0",
+      "exit": "own"
     },
     {
       "id": "hollowbrook-library",
-      "title": "Library",
+      "title": "Hollowbrook Library",
       "path": "games/hollowbrook-library/index.html",
-      "tagline": "Wander a nine-floor library, then visit 40 more from around the world.",
-      "genres": [
-        "Exploration",
-        "First person"
-      ],
-      "version": "1",
+      "tagline": "Wander nine floors by day. After hours, find nine lost pages by flashlight.",
+      "genres": ["Exploration", "First person"],
+      "version": "2.0",
       "added": "2026-12-22",
-      "input": [
-        "Keyboard and mouse",
-        "Controller",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/hollowbrook-library/art/cover.jpg",
       "hero": "games/hollowbrook-library/art/hero.jpg",
       "shots": [
-        [
-          "games/hollowbrook-library/art/shot1.jpg",
-          "The ground floor"
-        ],
-        [
-          "games/hollowbrook-library/art/shot2.jpg",
-          "Fast travel to any floor"
-        ]
+        ["games/hollowbrook-library/art/shot1.jpg", "Day, night, or forty other libraries"],
+        ["games/hollowbrook-library/art/shot2.jpg", "After hours in the computer lab"],
+        ["games/hollowbrook-library/art/shot3.jpg", "A page in the dark"],
+        ["games/hollowbrook-library/art/shot4.jpg", "The archives at midnight"]
       ],
       "about": [
-        "Read at the desks, ride the elevator, talk to people and hunt for glowing brass bookmarks. Small goals change as you explore.",
-        "The Hollowbrook building includes a planetarium, a computer lab and a wing of digital textbooks. The world tour takes in 40 real libraries, drawn as simplified versions."
+        "After Hours is new. The lights are out, one page of a story is hidden on every floor, your battery is short, and somebody else is still in the building. Bring back all nine before six to read it through.",
+        "By day, read at the desks, ride the elevator, talk to people and hunt for glowing brass bookmarks. The building has a planetarium, a cinema, a dinosaur hall and a wing of digital textbooks.",
+        "The world tour takes in 40 real libraries, drawn as simplified versions."
       ],
-      "features": [
-        "Nine floors",
-        "40 world libraries",
-        "Books to read",
-        "Hidden bookmarks",
-        "Fast travel"
-      ],
+      "features": ["After Hours night mode", "Nine floors", "40 world libraries", "Books to read", "Hidden bookmarks", "Fast travel", "Photo mode"],
       "controls": [
-        [
-          "Walk",
-          "Left stick",
-          "W A S D"
-        ],
-        [
-          "Look",
-          "Right stick",
-          "Mouse"
-        ],
-        [
-          "Use, talk, sit",
-          "A",
-          "E"
-        ],
-        [
-          "Read",
-          "X",
-          "R"
-        ],
-        [
-          "Put a book back",
-          "",
-          "G"
-        ],
-        [
-          "Map",
-          "RB",
-          "M"
-        ],
-        [
-          "Travel",
-          "D-pad up",
-          "T"
-        ],
-        [
-          "Flashlight",
-          "",
-          "F"
-        ],
-        [
-          "Pause",
-          "Start",
-          "Esc"
-        ]
+        ["Walk", "Left stick", "W A S D"],
+        ["Look", "Right stick", "Mouse"],
+        ["Use, talk, sit", "A", "E"],
+        ["Read", "X", "R"],
+        ["Put a book back", "", "G"],
+        ["Map", "RB", "M"],
+        ["Travel", "D-pad up", "T"],
+        ["Flashlight", "", "F"],
+        ["Pause", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Lora and Outfit, under the SIL Open Font License."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Lora and Outfit, under the SIL Open Font License.",
+      "exit": "own"
     },
     {
       "id": "labsim",
       "title": "LabSim",
       "path": "games/biosim-3d/index.html",
       "action": "Open",
-      "tagline": "Five 3D science labs with 576 topics you can turn, change and be quizzed on.",
-      "genres": [
-        "Science",
-        "Learning"
-      ],
+      "tagline": "Fifteen 3D labs with 636 topics, and a field test that asks you to point.",
+      "genres": ["Science", "Learning"],
       "added": "2026-12-22",
-      "input": [
-        "Mouse",
-        "Keyboard",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/biosim-3d/art/cover.jpg",
       "hero": "games/biosim-3d/art/hero.jpg",
       "shots": [
-        [
-          "games/biosim-3d/art/shot1.jpg",
-          "BioSim: inside an animal cell"
-        ],
-        [
-          "games/biosim-3d/art/shot2.jpg",
-          "GeoSim: what a mineral is"
-        ],
-        [
-          "games/biosim-3d/art/shot3.jpg",
-          "PhysSim: units and scale"
-        ],
-        [
-          "games/biosim-3d/art/shot4.jpg",
-          "ChemSim: models of the atom"
-        ]
+        ["games/biosim-3d/art/shot1.jpg", "BioSim: inside an animal cell"],
+        ["games/biosim-3d/art/shot2.jpg", "Field test: point at the right part"],
+        ["games/biosim-3d/art/shot3.jpg", "Then answer against the clock"],
+        ["games/biosim-3d/art/shot5.jpg", "EcoSim: fishing without emptying the sea"],
+        ["games/biosim-3d/art/shot6.jpg", "MechSim: planetary gears"],
+        ["games/biosim-3d/art/shot7.jpg", "AISim: a robot learning by reward"]
       ],
       "about": [
-        "Pick a topic in biology, chemistry, physics, electricity or Earth science. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a three-question quiz.",
-        "Search covers all five labs. The BioSim film streams from the internet; everything else is in the library."
+        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering or ecology. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
+        "Field test gives you ten specimens against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all fifteen.",
+        "Version 2.1 adds ten labs with 60 topics, from the phases of the Moon to a neural network that trains as you watch. The BioSim film is included."
       ],
-      "features": [
-        "576 topics",
-        "Live 3D models",
-        "Concept animations",
-        "Quizzes",
-        "Read aloud"
+      "features": ["636 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Archivo and DM Mono, under the SIL Open Font License.",
+      "version": "2.1",
+      "controls": [
+        ["Turn the specimen", "Right stick", "Drag"],
+        ["Zoom", "LT, RT", "Wheel or pinch"],
+        ["Point and press", "Left stick, A", "Mouse"],
+        ["Next or last topic", "LB, RB", "The list on the left"],
+        ["Pause", "X", "Space"],
+        ["Labels", "Y", "L"],
+        ["Wide view", "R3", "W"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Archivo and DM Mono, under the SIL Open Font License."
+      "exit": "own"
     },
     {
       "id": "calculator-museum",
       "title": "Calculator Museum",
       "path": "games/calculator-museum/index.html",
-      "tagline": "Walk a hall of 51 calculators inspired by TI, HP and Casio, and use every one.",
-      "genres": [
-        "Museum",
-        "Calculators"
-      ],
+      "tagline": "Walk a hall of 51 working calculators and fill a stamp book by using them.",
+      "genres": ["Museum", "Calculators"],
       "added": "2026-12-22",
-      "input": [
-        "Keyboard and mouse",
-        "Controller",
-        "Touch"
-      ],
+      "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/calculator-museum/art/cover.jpg",
       "hero": "games/calculator-museum/art/hero.jpg",
       "shots": [
-        [
-          "games/calculator-museum/art/shot1.jpg",
-          "The hall, with every exhibit on its own desk"
-        ],
-        [
-          "games/calculator-museum/art/shot2.jpg",
-          "The same calculators, one at a time"
-        ]
+        ["games/calculator-museum/art/shot1.jpg", "Every bored student in 1978 knew this one"],
+        ["games/calculator-museum/art/shot2.jpg", "A calculator on its table"],
+        ["games/calculator-museum/art/shot3.jpg", "Twelve stamps to earn"],
+        ["games/calculator-museum/art/shot4.jpg", "The hall"]
       ],
       "about": [
-        "Pick up a calculator and press its keys. They run from four-function models to graphing calculators and ones that solve algebra.",
-        "Each is an original design with firmware written for this project, not the makers’ software. Leave the hall to use them on a flat page with a choice of styles. The Python app and some algebra need an internet connection."
+        "Pick up a calculator and press its keys. They run from four-function models to graphing calculators and ones that solve algebra. The stamp book sets twelve tasks and checks the display, from a restaurant tip to the number that says hello upside down.",
+        "Each is an original design with firmware written for this project, inspired by TI, HP and Casio, not the makers’ software. Leave the hall to use them on a flat page with a choice of styles.",
+        "Python and the algebra engine are now included, so everything works without the internet."
       ],
-      "features": [
-        "51 working calculators",
-        "Walkable 3D hall",
-        "Flat view",
-        "Graphing and algebra",
-        "Python app"
-      ],
+      "features": ["51 working calculators", "Stamp book", "Walkable 3D hall", "Flat view", "Graphing and algebra", "Python app", "Works without the internet"],
       "controls": [
-        [
-          "Walk",
-          "Left stick",
-          "W A S D or arrows"
-        ],
-        [
-          "Look",
-          "Right stick",
-          "Mouse"
-        ],
-        [
-          "Pick up",
-          "A",
-          "E"
-        ],
-        [
-          "Press a key",
-          "D-pad and A",
-          "Click or type"
-        ],
-        [
-          "Zoom",
-          "LT / RT",
-          "Wheel"
-        ],
-        [
-          "Put down",
-          "B",
-          "Tab"
-        ]
+        ["Walk, look", "Left stick, right stick", "W A S D, mouse"],
+        ["Pick up", "A", "E"],
+        ["Press the key under the dot", "RT", "Click"],
+        ["In your hand: choose a key", "D-pad and A", "Click or type"],
+        ["2ND or SHIFT, ALPHA", "X, Y", "Click them"],
+        ["Zoom", "LT, RT", "Wheel"],
+        ["Put down", "B", "Tab"],
+        ["Hall or flat page", "Select", "Buttons at the top"],
+        ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Style palettes adapted from Lemo-Opuscar by Lemomo."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Python by Pyodide (MPL 2.0), algebra by Algebrite (MIT). Style palettes adapted from Lemo-Opuscar by Lemomo.",
+      "version": "2.0",
+      "exit": "own"
     },
     {
       "id": "polyglot",
@@ -3024,7 +2832,7 @@
         "Survival",
         "First person"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -3035,6 +2843,9 @@
       "cover": "games/wild/art/cover.jpg",
       "hero": "games/wild/art/hero.jpg",
       "shots": [
+        ["games/wild/art/shot16.jpg", "Walking with the paper map open, New River Gorge"],
+        ["games/wild/art/shot17.jpg", "Sitting down to warm cold hands"],
+        ["games/wild/art/shot18.jpg", "Under the New River"],
         ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
         ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
         ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
@@ -3042,18 +2853,19 @@
         ["games/wild/art/shot15.jpg", "A fishing pole at Portland Head Light, Maine"],
         ["games/wild/art/shot8.jpg", "A camp at Coketon: lodge, hearth, garden and palisade"],
         ["games/wild/art/shot10.jpg", "36 kinds of tree above the New River Gorge"],
-        ["games/wild/art/shot1.jpg", "The miners' stairs out of Kaymoor Bottom"],
-        ["games/wild/art/shot7.jpg", "Blue at the Mine 29 fan house, Coketon"],
         ["games/wild/art/shot4.jpg", "Turn your arm over and dress the cut"]
       ],
       "about": [
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
         "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
+        "Patch 1.0 adds 100 changes to how it feels in first person: your own body when you look down, weight and breath in every step, climbing, sliding, dodging, diving, charged swings, timed blocks and attacks you can read and step away from. The full list is on the title screen.",
         "Every place has about a hundred buildings near the start and around 65 things to do: repairs, errands, buried boxes, foot races, target ranges, sketching wildlife, people to help and trading posts to spend what you earn.",
         "The rivers, trails, roads, lakes, coasts, cliffs and place names come from OpenStreetMap. Hill heights are estimated, and the settlements, people and supplies are invented."
       ],
       "features": [
+        "See your own body, and feel its weight",
+        "Climb, slide, dodge, dive and kick",
         "Story in 4 West Virginia places",
         "1,566 more real places on 16 maps",
         "About 65 things to do at each one",
@@ -3074,6 +2886,16 @@
         ["Run", "Left stick click", "Shift"],
         ["Jump", "X", "Space"],
         ["Crouch", "B", "C"],
+        ["Climb or haul up", "X, facing a ledge", "Space, facing a ledge"],
+        ["Slide", "B at a run", "C at a run"],
+        ["Dodge", "X while blocking", "Tap A, S or D twice"],
+        ["Kick", "RT while blocking", "V"],
+        ["Dive", "Hold B in deep water", "Hold C in deep water"],
+        ["Lean", "Not on a controller", "Q, X"],
+        ["Sit and rest", "Crouch still by a fire", "Z"],
+        ["Paper map in hand", "Not on a controller", "P"],
+        ["Dress your worst wound", "From the pack", "Y"],
+        ["Look a tool over", "Not on a controller", "L"],
         ["Light a torch or lamp", "Y", "F"],
         ["Swap tool", "LB, RB", "1 to 4"],
         ["Send Blue looking", "Right stick click", "G"],
@@ -3505,6 +3327,158 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics use three.js (MIT)."
+    },
+    {
+      "id": "rain-walk",
+      "title": "Rain Walk",
+      "path": "games/rain-walk/index.html",
+      "tagline": "A quiet walk through 58 places, from a rainy jungle river to the sea floor and the Moon.",
+      "genres": [
+        "Simulation",
+        "Exploration",
+        "First person"
+      ],
+      "version": "3.0",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/rain-walk/art/cover.jpg",
+      "hero": "games/rain-walk/art/hero.jpg",
+      "shots": [
+        [
+          "games/rain-walk/art/shot1.jpg",
+          "The river trail, with clay, ferns and mossy stones"
+        ],
+        [
+          "games/rain-walk/art/glow.jpg",
+          "The glowing shore"
+        ],
+        [
+          "games/rain-walk/art/gates.jpg",
+          "Red gates climbing the hill"
+        ],
+        [
+          "games/rain-walk/art/winter.jpg",
+          "Winter lights"
+        ],
+        [
+          "games/rain-walk/art/camp.jpg",
+          "Night camp, with a fire you can hear"
+        ],
+        [
+          "games/rain-walk/art/seafloor.jpg",
+          "The sea floor"
+        ],
+        [
+          "games/rain-walk/art/neon.jpg",
+          "Neon street in the rain"
+        ],
+        [
+          "games/rain-walk/art/aurora.jpg",
+          "Northern lights over a frozen lake"
+        ],
+        [
+          "games/rain-walk/art/tulips.jpg",
+          "Tulip fields"
+        ],
+        [
+          "games/rain-walk/art/salt.jpg",
+          "Salt flats at sunset"
+        ],
+        [
+          "games/rain-walk/art/park.jpg",
+          "Autumn park, mirrored in the pond"
+        ],
+        [
+          "games/rain-walk/art/canyon.jpg",
+          "Red canyon"
+        ],
+        [
+          "games/rain-walk/art/moon.jpg",
+          "The Moon"
+        ]
+      ],
+      "about": [
+        "Pick a place from the wall of pictures and walk. There are 58, and each goes on for as long as you do: jungle and birch wood, beaches and fjords, canyon, glacier and salt flats, lavender, tulips and tea, rainy streets, canals and a harbour, a campfire under the Milky Way, the northern lights, the sea floor and the Moon.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
+      ],
+      "features": [
+        "58 endless places",
+        "Rain, snow, mist and four kinds of light",
+        "Black or yellow umbrella",
+        "Mirror reflections in ponds and wet streets",
+        "Campfires, aurora, fireflies, waterfalls and surf",
+        "Every sound made in code",
+        "Walks by itself or by hand"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Drag the mouse"
+        ],
+        [
+          "Stop or go",
+          "A",
+          "Space"
+        ],
+        [
+          "Hurry",
+          "RT",
+          "Shift"
+        ],
+        [
+          "Go somewhere else",
+          "View",
+          "P"
+        ],
+        [
+          "Umbrella",
+          "X",
+          "U"
+        ],
+        [
+          "Less or more rain",
+          "LB / RB",
+          "Weather panel"
+        ],
+        [
+          "Less or more mist",
+          "D-pad down / up",
+          "Weather panel"
+        ],
+        [
+          "Change the light",
+          "Y",
+          "Weather panel"
+        ],
+        [
+          "Look straight ahead",
+          "R3",
+          ""
+        ],
+        [
+          "Sound on or off",
+          "Weather panel",
+          "M"
+        ],
+        [
+          "Weather and settings",
+          "Start",
+          "Weather button"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
+      "exit": "own",
+      "readme": "A quiet first-person walk through 58 places, from a rainy jungle river to the sea floor and the Moon"
     }
   ]
 }
