@@ -13,6 +13,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
 | **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | `games/hollow-woods/` |
 | **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
+| **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | `games/fretly/` |
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
 | **Blackdamp** Survival in the West Virginia mountains, above a gas that rises every night | `games/blackdamp/` |
@@ -81,6 +82,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Hollow Woods is produced by Jack Orville Rose Jr. Its lettering is IM Fell English, under the SIL Open Font License, in `games/hollow-woods/fonts/`.
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - ManicRulesGuitar by Jack Orville Rose Jr. Third-party notices are in `games/fretlab/THIRD-PARTY-NOTICES.txt`.
+- Fretly by Jack Orville Rose Jr. Its songs are public domain or written for it. The Barlow typeface keeps its own license, in `games/fretly/fonts/OFL.txt`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.

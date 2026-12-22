@@ -389,6 +389,43 @@
       "credits": "By Jack Orville Rose Jr. MP3 files by lamejs, LGPL-3. PDF files by jsPDF, MIT. Archivo and JetBrains Mono fonts, SIL Open Font License."
     },
     {
+      "id": "fretly",
+      "title": "Fretly",
+      "path": "games/fretly/index.html",
+      "exit": "own",
+      "tagline": "Learn guitar, then get on stage. It listens to you play.",
+      "genres": ["Music", "Guitar"],
+      "version": "2",
+      "added": "2026-12-21",
+      "input": ["Guitar", "Microphone", "Mouse", "Touch", "Keyboard"],
+      "cover": "games/fretly/art/cover.jpg",
+      "hero": "games/fretly/art/hero.jpg",
+      "shots": [
+        ["games/fretly/art/shot1.jpg", "On stage with Amazing Grace"],
+        ["games/fretly/art/shot2.jpg", "Spanish Romance, with its own fingering"],
+        ["games/fretly/art/shot3.jpg", "The strum pad on the Today page"],
+        ["games/fretly/art/shot4.jpg", "The needle tuner"],
+        ["games/fretly/art/shot5.jpg", "The Jam station playing soul"]
+      ],
+      "about": [
+        "A guitar course you can start with no experience. Thirty short lessons go from your first note to playing a set for someone.",
+        "The Songbook has 24 pieces to play full screen. The band can keep going while you're scored, or the music can stop and wait until you find each note. Play a real guitar through the microphone, click the neck, or press Space in time.",
+        "Between songs there is a tuner that hears your strings, a jam band in 12 styles with a map of notes to solo with, chords, scales, tab exercises, rhythm reading and ear training. Your progress is saved in this browser."
+      ],
+      "features": ["30 lessons", "24 songs on stage", "Hears your guitar", "Needle tuner", "Jam band in 12 styles", "Five guitar sounds", "Left-handed mode", "Works offline"],
+      "controls": [
+        ["Play a note in time, on stage", "", "Space, F or J"],
+        ["Play, pause", "", "P"],
+        ["Restart, loop", "", "R, L"],
+        ["Slower, faster", "", "-, +"],
+        ["Leave the stage", "", "Esc"],
+        ["Strum pad chords", "", "1 to 8"],
+        ["Strum down, up", "", "Arrow keys"],
+        ["Find anything", "", "Ctrl+K"]
+      ],
+      "credits": "By Jack Orville Rose Jr. Songs are public domain or written for Fretly. Barlow typeface by Jeremy Tribby, SIL Open Font License."
+    },
+    {
       "id": "inkbound",
       "title": "Inkbound",
       "path": "games/inkbound/index.html",
