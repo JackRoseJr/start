@@ -71,7 +71,7 @@ Export uses WebCodecs: Chrome and Edge (recommended), Safari 17+, recent Firefox
 | `vendor/alphatab.core.mjs` | alphaTab 1.9.0 (Guitar Pro import, MIDI generation, synthesizer), MPL-2.0. Changed: the importer's 1,000-bar and 100-beat safety limits are raised, so long Guitar Pro files load |
 | `vendor/tonejs-midi.mjs` | @tonejs/midi 2.0.28 (MIDI import), MIT |
 | `vendor/mp4-muxer.mjs` | mp4-muxer 5.2.2, MIT |
-| `soundfonts/GeneralUser-GS.sf2` | GeneralUser GS 2.0.3 by S. Christian Collins (license in `soundfonts/GeneralUser-GS-LICENSE.txt`) |
+| `chord-charts/GeneralUser-GS.sf2` on the `app-data` branch | GeneralUser GS 2.0.3 by S. Christian Collins (license in `soundfonts/GeneralUser-GS-LICENSE.txt`) |
 | `soundfonts/sonivox.sf2` | Sonivox EAS soundfont (Apache-2.0) |
 | `fonts/` | style fonts from Fontsource / Google Fonts (SIL Open Font License) |
 | `examples/chopin/` | Favs Progressions Vol. 1, Pack 003 (Chopin) |

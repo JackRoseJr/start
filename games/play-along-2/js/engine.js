@@ -26,7 +26,7 @@ export class Band {
   close() { this.w.terminate(); for (const p of this.q.values()) p[1](Error('stopped')); this.q.clear(); }
 }
 let _font = null; const onFont = new Set(); export const fontProgress = f => onFont.add(f);
-const font = () => _font ??= (async () => { const r = await fetch(new URL('../vendor/band.sf3', import.meta.url)); if (!r.ok) throw Error('The instrument sounds (vendor/band.sf3) could not be loaded'); const n = +r.headers.get('content-length') || 14.5e6, R = r.body.getReader(), P = []; let k = 0; for (; ;) { const { done, value } = await R.read(); if (done) break; P.push(value); k += value.length; onFont.forEach(f => f(Math.min(1, k / n))); } const a = new Uint8Array(k); k = 0; for (const p of P) { a.set(p, k); k += p.length; } return a.buffer; })().catch(e => { _font = null; throw e; });
+const font = () => _font ??= (async () => { const r = await fetch('https://raw.githubusercontent.com/JackRoseJr/start/app-data/play-along-2/band.sf3'); if (!r.ok) throw Error('The instrument sounds could not be loaded. Check the connection'); const n = +r.headers.get('content-length') || 14.5e6, R = r.body.getReader(), P = []; let k = 0; for (; ;) { const { done, value } = await R.read(); if (done) break; P.push(value); k += value.length; onFont.forEach(f => f(Math.min(1, k / n))); } const a = new Uint8Array(k); k = 0; for (const p of P) { a.set(p, k); k += p.length; } return a.buffer; })().catch(e => { _font = null; throw e; });
 
 // ---- small sounds for the reveal and the count-in ----
 const rnd = n => { n = Math.sin(n * 127.1) * 43758.5453; return (n - Math.floor(n)) * 2 - 1; };

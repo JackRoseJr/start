@@ -1,6 +1,6 @@
 # Where the instrument sounds come from
 
-`vendor/band.sf3` was built for this project from recordings of real instruments. They were trimmed, tuned, levelled, looped where needed and compressed. The overdriven, distorted and muted guitars were made from the clean electric guitar.
+`play-along-2/band.sf3` on the `app-data` branch was built for this project from recordings of real instruments. They were trimmed, tuned, levelled, looped where needed and compressed. The overdriven, distorted and muted guitars were made from the clean electric guitar.
 
 | Instruments | Recordings | Licence |
 | --- | --- | --- |

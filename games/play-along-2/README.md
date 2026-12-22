@@ -68,7 +68,7 @@ Thumbnails in `thumbs/` are pictures of the looks and do not update by themselve
 | Style names, colours and type choices, reworked for this screen | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab); Memphis Diorama by EianLu, Crayon World 3D by 2nd1st | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for the style guides. Videos you make are yours |
 | Guitar Pro reading and synthesiser | [alphaTab 1.9.0](https://github.com/CoderLine/alphaTab) | MPL-2.0. Changed here: the limit of 1,000 bars is raised to 20,000 and four internal classes are exported. Readable source in `vendor/src/` |
 | MP4 writing | [Mediabunny 1.66.8](https://github.com/Vanilagy/mediabunny) and its AAC encoder | MPL-2.0, and see `licenses/aac-encoder` |
-| Instrument sounds (`vendor/band.sf3`) | Piano: "Salamander Grand Piano V3" by Alexander Holm. Drums: "MuldjordKit" by Lars Muldjord. Others: see `licenses/SOUNDS.md` | CC BY 3.0, CC BY 4.0, CC0 and MIT |
+| Instrument sounds (`band.sf3`, on the `app-data` branch) | Piano: "Salamander Grand Piano V3" by Alexander Holm. Drums: "MuldjordKit" by Lars Muldjord. Others: see `licenses/SOUNDS.md` | CC BY 3.0, CC BY 4.0, CC0 and MIT |
 | Christmas MIDI files (`examples/christmas/`) | [Nottingham Music Database](https://github.com/jukedeck/nottingham-dataset), cleaned by Jukedeck | GPL-3.0, text in that folder |
 | Christmas band arrangements | public domain tunes, written out and arranged for this project | the author's own |
 | Typefaces in `fonts/` | their designers, via [Fontsource](https://fontsource.org) | SIL Open Font License 1.1 |

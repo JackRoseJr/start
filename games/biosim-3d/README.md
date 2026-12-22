@@ -58,6 +58,6 @@ Open `index.html` in a modern browser. No build step or server is needed.
 - `index.html`: the whole app. In the twenty labs from AstroSim to HomeSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
-- `demo.mp4`, `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
+- `demo.mp4` (on the `app-data` branch), `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
 
 Produced by Jack Orville Rose Jr.

@@ -348,7 +348,7 @@ function assignFrets(T) {                         // choose string/fret for MIDI
 
 // ============================================================== audio
 // Sound settings: soundfont, humanize, and the "make it not sound like MIDI" polish chain (after EasyMix Studio's MIDI Polish)
-const SOUNDFONTS = { gugs: { name: 'GeneralUser GS (studio, 32 MB)', url: 'soundfonts/GeneralUser-GS.sf2' }, sonivox: { name: 'Sonivox (light, 1.3 MB)', url: 'soundfonts/sonivox.sf2' } };
+const SOUNDFONTS = { gugs: { name: 'GeneralUser GS (studio, 32 MB)', url: 'https://raw.githubusercontent.com/JackRoseJr/start/app-data/chord-charts/GeneralUser-GS.sf2' }, sonivox: { name: 'Sonivox (light, 1.3 MB)', url: 'soundfonts/sonivox.sf2' } };
 const FX = [ // id, label, min, max, step, unit
   ['smooth', 'Smooth out harsh synth', 0, 100, 1, '%'], ['body', 'Add instrument body', 0, 100, 1, '%'], ['soften', 'Soften robotic note starts', 0, 100, 1, '%'],
   ['pitch', 'Living pitch (analog drift)', 0, 100, 1, '%'], ['ensemble', 'Ensemble warmth', 0, 100, 1, '%'], ['drift', 'Human volume drift', 0, 6, .1, ' dB'],

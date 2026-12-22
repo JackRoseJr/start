@@ -329,7 +329,6 @@ body.wide.bare #sd-btn#sd-btn{color:var(--plate-ink)}
 <dialog id="demoDlg" aria-label="LabSim film">
   <div class="bar">The LabSim film <span>7 minutes, narrated, with subtitles</span><button type="button" id="demoClose" aria-label="Close film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
   <video id="demoVid" controls playsinline preload="none" poster="demo-poster.jpg">
-    <source src="demo.mp4" type="video/mp4">
     <track kind="captions" src="demo.vtt" srclang="en" label="English">
   </video>
 </dialog>
@@ -934,7 +933,8 @@ function renderNav() {
     const cats = [...new Set(mine.map(m => m.cat))]; nav.className = mine.length > 60 ? 'dense' : '';
     nav.innerHTML = cats.map(c => `<section class="sect"><h3>${esc(c)}</h3><div class="ents">${mine.filter(m => m.cat === c).map(m => entry(m, no(m), `<small>${esc(m.tag)}</small>`)).join('')}</div></section>`).join('') +
       `<p class="credit">${subject === 'bio' ? '<button type="button" class="other" id="demoBtn" aria-haspopup="dialog">Watch the seven-minute film</button><br>' : ''}Produced by Jack Orville Rose Jr</p>`;
-    const db = $('#demoBtn'); if (db) db.addEventListener('click', () => { $('#demoDlg').showModal(); $('#demoVid').play().catch(() => { }); });
+    const db = $('#demoBtn'); if (db) db.addEventListener('click', async () => { $('#demoDlg').showModal(); const v = $('#demoVid'), t = $('#demoDlg .bar span'), say = t.dataset.say || (t.dataset.say = t.textContent);
+      if (!v.src) { /* the film is kept off the website, on the app-data branch, and fetched when it is asked for */ t.textContent = 'Loading the film, 15 MB…'; try { const r = await fetch('https://raw.githubusercontent.com/JackRoseJr/start/app-data/biosim-3d/demo.mp4'); if (!r.ok) throw 0; v.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' })); } catch (e) { t.textContent = 'The film could not be loaded. Check the connection and try again.'; return; } t.textContent = say; } v.play().catch(() => { }); });
   }
   if (cur) { renderProgress(); nav.querySelectorAll('a').forEach(a => { if (a.dataset.id === cur.def.id) a.setAttribute('aria-current', 'page'); }); }
 }
