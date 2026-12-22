@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1b19">
+<title>PopStudio03</title>
+<link rel="icon" href="img/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/skin.css">
+<script src="../shared/leave.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <!-- ============ LIBRARY (kiosk home) ============ -->
+  <section id="library" class="screen active" aria-label="Book library">
+    <header class="topbar">
+      <h1>PopStudio03</h1>
+      <div class="spacer"></div>
+      <input id="search" type="search" placeholder="Find a story…" aria-label="Find a story">
+      <button class="leave" onclick="Library.leave()">Leave</button>
+      <button id="gear" class="gear" aria-label="Settings for grown-ups (press and hold)"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg><i class="hold"></i></button>
+    </header>
+    <nav id="chips" class="chips" aria-label="Story types"></nav>
+    <div id="grid" class="grid" role="list"></div>
+  </section>
+
+  <!-- ============ READER ============ -->
+  <section id="reader" class="screen" aria-label="Reading a book">
+    <canvas id="stage"></canvas>
+    <div class="reader-ui">
+      <button id="home" class="round" aria-label="Back to the library"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button>
+      <div id="title" class="booktitle"></div>
+      <button id="gear2" class="gear round" aria-label="Settings for grown-ups (press and hold)"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg><i class="hold"></i></button>
+    </div>
+    <div id="prompt" class="prompt" aria-live="polite"></div>
+    <div id="progress" class="dots" aria-hidden="true"></div>
+    <div id="theend" class="theend hidden">
+      <h2>The End</h2>
+      <div class="row"><button id="again" class="big">Read again</button><button id="tolib" class="big">More stories</button></div>
+    </div>
+    <div id="loading" class="loading hidden"><div class="spinner"></div><p>Opening the book…</p></div>
+  </section>
+
+  <!-- ============ GROWN-UPS PANEL ============ -->
+  <dialog id="panel" aria-label="Settings for grown-ups">
+    <form method="dialog">
+      <h2>For grown-ups</h2>
+      <fieldset><legend>Sound</legend>
+        <label><input type="checkbox" id="s-narration"> Read the story aloud</label>
+        <label>Voice <select id="s-voice"></select></label>
+        <label>Reading speed <input type="range" id="s-rate" min="0.6" max="1.4" step="0.05"></label>
+        <label><input type="checkbox" id="s-music"> Music box</label>
+        <label>Music volume <input type="range" id="s-volume" min="0" max="1" step="0.05"></label>
+        <label><input type="checkbox" id="s-sfx"> Paper sounds</label>
+      </fieldset>
+      <fieldset><legend>Reading</legend>
+        <label><input type="checkbox" id="s-hints"> Show the pointing hand</label>
+        <label><input type="checkbox" id="s-autoplay"> Play by itself (no tapping)</label>
+        <label><input type="checkbox" id="s-hold"> Press-and-hold the gear to open this panel</label>
+        <label>Picture quality <select id="s-quality"><option value="high">Beautiful (soft focus, sharp shadows)</option><option value="fast">Fast (older computers)</option></select></label>
+      </fieldset>
+      <fieldset><legend>Make a video</legend>
+        <p class="muted">Plays the open book as a film and saves it as a WebM video with music and paper sounds. (Browsers cannot record their own speaking voice.)</p>
+        <button type="button" id="record">Record this book</button>
+      </fieldset>
+      <fieldset id="desktop-only" class="hidden"><legend>PopStudio03</legend>
+        <button type="button" id="fullapp">🧰 Open the full app (editor, render queue, exports)</button>
+      </fieldset>
+      <p class="muted" id="about"></p>
+      <div class="row"><button value="close" class="primary">Done</button></div>
+    </form>
+  </dialog>
+</div>
+<script type="module" src="js/app.js"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+</body>
+</html>

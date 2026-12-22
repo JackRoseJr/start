@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PopStudio05</title>
+<meta name="theme-color" content="#2a2233">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/skin.css">
+<script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
+<script src="../shared/leave.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- Library -->
+  <section id="library" class="screen">
+    <header class="lib-head">
+      <div class="logo">PopStudio05</div>
+      <div class="tabs" id="tabs"></div>
+<button id="leaveBtn" class="leave" onclick="Library.leave()">Leave</button>
+      <button id="gearLib" class="gear" title="Grown-ups (hold for 2 seconds)" aria-label="Grown-ups settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.9 7.9 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg><i class="hold"></i></button>
+    </header>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- Reader -->
+  <section id="reader" class="screen hidden">
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div id="caption" class="caption"><span id="captionText"></span></div>
+    <button id="btnHome" class="round left-top" aria-label="Back to the books"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button>
+    <div class="right-top">
+      <button id="btnRead" class="round" aria-label="Read aloud"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+      <button id="btnMusic" class="round" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg></button>
+      <button id="gearReader" class="gear round" aria-label="Grown-ups settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.9 7.9 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5a.5.5 0 0 0 .6.2l2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6a.5.5 0 0 0 .5.4h4a.5.5 0 0 0 .5-.4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1a.5.5 0 0 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg><i class="hold"></i></button>
+    </div>
+    <button id="btnPrev" class="arrow left" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+    <button id="btnNext" class="arrow right" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m8.6 5.4 1.4-1.4 8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+  </section>
+
+  <!-- Grown-ups panel -->
+  <div id="panel" class="panel hidden" role="dialog" aria-label="Grown-ups settings">
+    <div class="panel-box">
+      <h2>Grown-ups</h2>
+      <label class="row"><input type="checkbox" id="optRead"> Read the story aloud</label>
+      <label class="row">Voice <select id="optVoice"></select></label>
+      <label class="row">Reading speed <input type="range" id="optRate" min="0.6" max="1.3" step="0.05"></label>
+      <label class="row"><input type="checkbox" id="optMusic"> Music-box music</label>
+      <label class="row">Music volume <input type="range" id="optVol" min="0" max="1" step="0.05"></label>
+      <label class="row"><input type="checkbox" id="optSfx"> Sound effects</label>
+      <label class="row"><input type="checkbox" id="optHints"> Show "tap here" pointers</label>
+      <label class="row"><input type="checkbox" id="optWatch"> Watch mode (the book plays itself)</label>
+      <div class="row buttons">
+        <button id="btnFull" class="big" hidden>Full app</button>
+        <button id="btnClose" class="big alt">Back to the books</button>
+      </div>
+      <p class="hint" id="fullHint"></p>
+    </div>
+  </div>
+</div>
+<script src="js/audio.js"></script>
+<script type="module" src="js/engine3d.js"></script>
+<script type="module" src="js/app.js"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+</body>
+</html>

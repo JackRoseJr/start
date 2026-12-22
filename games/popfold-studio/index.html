@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>PopFold Studio</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/skin.css">
+<script type="importmap">{"imports":{"three":"../3d-sims/shared/vendor/three.module.min.js","three/addons/":"../3d-sims/shared/vendor/addons/"}}</script>
+<script src="../shared/leave.js"></script>
+<script>window.PF = { books: {}, index: [] };</script>
+<script src="data/index.js"></script>
+</head>
+<body>
+<main id="shelf">
+  <header>
+    <h1>PopFold Studio</h1>
+    <input id="search" type="search" placeholder="Find a book..." aria-label="Find a book">
+  </header>
+  <div id="tabs"></div><div id="count" style="padding:0 22px;opacity:.7;font-size:14px"></div>
+  <div id="grid"></div>
+  <button id="leaveBtn" class="leave" onclick="Library.leave()">Leave</button><div id="shelfgear" class="gearwrap"><button class="gearbtn" title="Press and hold for grown-ups" aria-label="Grown-up settings (press and hold)">&#9881;<span class="gring"></span></button></div>
+</main>
+<section id="reader" hidden>
+  <div id="stagewrap">
+    <canvas id="stage" aria-label="Pop-up book"></canvas>
+    <div id="top"><button class="round" id="home" title="Back to the shelf" aria-label="Back to the shelf">&#8962;</button><button class="round" id="readbtn" title="Read this page aloud" aria-label="Read aloud">&#128266;</button></div>
+    <div id="gearwrap"><button class="gearbtn" title="Press and hold for grown-ups" aria-label="Grown-up settings (press and hold)">&#9881;<span class="gring"></span></button></div>
+    <div id="hintnext" hidden>Turn the page!</div>
+    <div id="pg"></div>
+    <div id="loading">Opening the book...</div>
+    <div id="end" hidden><h2>The End</h2><div><button class="big-btn" id="again">Read it again</button><button class="big-btn alt" id="more">More books</button></div></div>
+  </div>
+  <div id="bar"><button class="big-btn alt" id="prev">&#9664; Back</button><div id="cap"></div><button class="big-btn" id="next">Next &#9654;</button></div>
+</section>
+<div id="settings" hidden><div>
+  <h3>Grown-up settings</h3>
+  <label><input type="checkbox" id="s_narration"> Read the story aloud</label>
+  <label><input type="checkbox" id="s_music"> Music-box music</label>
+  <label><input type="checkbox" id="s_hints"> Show pointing arrows</label>
+  <label><input type="checkbox" id="s_bigtext"> Large story text</label>
+  <button class="big-btn alt" id="fullapp" hidden>Open the full app</button>
+  
+  <button class="big-btn" id="closeSet">Done</button>
+</div></div>
+<script src="js/popfold.js"></script>
+<script type="module" src="js/stage3d.js"></script>
+<script type="module" src="js/app.js"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+</body>
+</html>
