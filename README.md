@@ -18,6 +18,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
+| **Pocket Ref** A trades and science handbook with instant answers and 637 calculators | `games/pocket-ref/` |
 | **PlaySomething!** 263 card, puzzle, casino, word and arcade games | `games/play-something/` |
 | **Hollow Woods II** A puzzle platformer where every level tears open into a second world | `games/hollow-woods-2/` |
 
@@ -75,6 +76,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ## Credits
 
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
+- Pocket Ref is produced by Jack Orville Rose Jr. Its source is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/pocket-ref). It uses the Overpass typeface (SIL Open Font License 1.1).
 - Hollow Woods is produced by Jack Orville Rose Jr. Its lettering is IM Fell English, under the SIL Open Font License, in `games/hollow-woods/fonts/`.
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.

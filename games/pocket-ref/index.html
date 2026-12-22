@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head><script src="remote.js" data-dir="pocket-ref" data-paths="books/"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="producer" content="Produced by Jack Orville Rose Jr">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8fbf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8fbf5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pocket Ref">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Pocket Ref</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="modulepreload" href="app.js">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="A pocket reference for trades, science and everyday work: 47 chapters, 637 calculators, instant answers, a slide rule and working instruments.">
+</head>
+<body>
+<header id="top">
+ <button class="ib" id="menu" aria-label="Menu">☰</button>
+ <a class="brand" href="#home">Pocket Ref</a>
+ <div id="sbox"><input id="q" type="search" placeholder="Search, convert or calculate" autocomplete="off" aria-label="Search"><div id="sres"></div></div>
+ <button class="ib" id="gear" aria-label="Settings" title="Settings">⚙︎</button>
+</header>
+<div id="layout"><nav id="side" aria-label="Chapters"></nav><main id="main"><p class="lead">Opening Pocket Ref</p></main></div>
+<div id="veil"></div><div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div>
+<script type="module" src="desk.js"></script>
+
+</body>
+</html>

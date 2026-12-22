@@ -2,6 +2,66 @@
   "library": "Game library",
   "games": [
     {
+      "id": "pocket-ref",
+      "title": "Pocket Ref",
+      "path": "games/pocket-ref/index.html?library",
+      "page": "full",
+      "action": "Open",
+      "tagline": "A trades and science handbook that answers back: conversions, tap drills, wire sizes and sums.",
+      "genres": [
+        "Reference",
+        "App"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/pocket-ref/art/cover.jpg",
+      "hero": "games/pocket-ref/art/hero.jpg",
+      "shots": [
+        [
+          "games/pocket-ref/art/shot1.jpg",
+          "Home: ask anything, or slide the rule"
+        ],
+        [
+          "games/pocket-ref/art/shot2.jpg",
+          "Ask for a thread and get the tap drill"
+        ],
+        [
+          "games/pocket-ref/art/shot3.jpg",
+          "One of 637 calculators"
+        ],
+        [
+          "games/pocket-ref/art/shot4.jpg",
+          "A chapter, with its sections alongside"
+        ],
+        [
+          "games/pocket-ref/art/shot5.jpg",
+          "The protractor, with slope and miter angles"
+        ],
+        [
+          "games/pocket-ref/art/shot6.jpg",
+          "The periodic table"
+        ]
+      ],
+      "about": [
+        "Type a conversion, a sum in feet and inches, a thread, a wire gauge or a resistor's colors and read the answer. Drag the slide rule, keep the calculators you use on the home page, and look things up in 47 chapters.",
+        "Notes, pins and inputs stay in this browser. It opens without a connection after the first visit; the PDF textbooks need the internet. Values are for general guidance, so check codes and manufacturer data before relying on them."
+      ],
+      "features": [
+        "Instant answers",
+        "Working slide rule",
+        "637 calculators",
+        "Ruler, level, protractor and compass",
+        "38 PDF textbooks",
+        "Light and dark"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr."
+    },
+    {
       "id": "apex-rally",
       "title": "Apex Rally",
       "path": "games/apex-rally/index.html",
