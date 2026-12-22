@@ -1,3 +1,151 @@
+# Tansy Hollow 3.1: 100 quality of life improvements
+
+Small things that save time, clicks or worry. Most of the choices are on the new Comfort page in the menu.
+
+## In the field
+
+1. Wild food, eggs and shells are picked up as you walk over them, on foot or in the saddle.
+2. Hold the button to keep picking ripe crops as you walk along a row.
+3. Hold the button to keep spreading compost, or laying paths and fences.
+4. The right tool is used by itself on weeds, branches, rocks, trees and ore, whichever tool you hold.
+5. When something on your belt runs out, more of the same comes up from your pack.
+6. Look at a plant to read its name, the days to go, if it is thirsty, and if it will not ripen in time.
+7. Hold the watering can and every thirsty plant nearby is marked.
+8. Hold seeds and every empty square of soil is marked.
+9. Hold or look at a sprinkler and the squares it reaches are marked.
+10. A message tells you when every plant in the field is watered.
+11. Ripe plants glint.
+
+## Machines and animals
+
+12. Look at a machine to see what it is making and how many days are left.
+13. Use a machine with empty hands to choose from what you carry that fits.
+14. Filling one machine fills the empty ones of the same kind beside it.
+15. Emptying one finished machine empties the finished ones beside it.
+16. A small heart floats over each animal you have not petted today.
+17. Milk, wool and the rest float over the animals that have some for you.
+18. Each animal has a card with its trust, its next gift and its name, which you can change.
+19. The trough says how many days the hay will last, and can call your animals over.
+20. Give your dog, cat, rabbit or duck a name.
+
+## Energy
+
+21. One key, or a tap on the energy bar, eats the plainest food you carry.
+22. The game shows what your energy will be after eating, and how much would be wasted.
+23. A warning when you are getting tired.
+
+## Your belt and pack
+
+24. A key goes back to what you held before.
+25. A key and a button bring up the next ten things on your belt.
+26. The mouse wheel can change what you hold.
+27. Things you mark to keep show a small lock, and are never eaten, given, thrown away or put in a machine.
+28. Press a number in your pack to put something in that belt pocket.
+29. Bring back the last thing you threw away.
+30. A purple dot marks what the Hall does not have yet.
+
+## Your chest and the shipping box
+
+31. Making things uses what is in your chest at home.
+32. Cooking uses what is in your chest.
+33. Building work, better tools and town projects use what is in your chest.
+34. Requests on the board use what is in your chest.
+35. Move all, half or one of a pile in and out of the chest.
+36. Move all, half or one of a pile in and out of the shipping box.
+37. One button ships all of today’s goods, and leaves fish that the Hall still needs.
+38. One button takes everything back out of the shipping box.
+39. The shipping box tells you how many coins you would have tomorrow, and hides what you are keeping.
+
+## Shops, making and cooking
+
+40. Buy one, five, ten or as many as you can.
+41. Shops show how many you already have, and the price for the amount you chose.
+42. Seeds show how many harvests there is time for, and warn you when it is too late.
+43. You only pay for what fits in your pack.
+44. Make one, five or as many as you can.
+45. Cook one, five or as many as you can.
+46. Follow a plan, and what you still need stays under your goal.
+47. A find box for plans and dishes.
+
+## Journal
+
+48. The journal opens at the page you left.
+49. Choose which lantern to follow.
+50. A bar under your goal shows how far you are.
+51. A find box for people, crops and fish.
+52. See where everyone is right now.
+53. See everyone’s birthday on their page.
+54. See how close you are to the next leaf.
+55. See who has a story for you.
+56. See how many people you have not talked to today.
+57. Fish that are biting now come first.
+58. Insects that are out now are marked.
+59. Crops show how many coins a day they earn.
+60. Mark any day in the calendar, and be reminded that morning.
+
+## Map and signs
+
+61. The map shows which shops are closed.
+62. People with a story for you are gold on the map.
+63. The small map can be bigger.
+64. A sign floats over people who have a story for you or a birthday today.
+65. A sign floats over your mailbox and over the board when you can answer a request.
+
+## Fishing and the mine
+
+66. While you wait you can see how many kinds bite here now, how many are new to you, and your bait.
+67. A fish you have caught before is easy to recognise by the way it pulls.
+68. Fishing can be press to reel and press to stop, with no holding.
+69. The level you are on stays on screen in the mine.
+70. A sign floats over the way down once you find it.
+71. Take the lift from inside the mine, to any level it reaches.
+
+## Talking
+
+72. Number keys choose an answer.
+73. The gift button shows how that person feels about it, once you know.
+74. Any story scene can be skipped.
+75. Talk can carry on by itself.
+
+## Time and mornings
+
+76. The clock can wait while you are indoors.
+77. A 24-hour clock.
+78. A very long day of 40 minutes.
+79. Nodding off in your own house costs nothing.
+80. Go home from the menu, wherever you are.
+81. Morning notes give today’s weather and tomorrow’s.
+82. Morning notes say which requests you can already answer, and which end today.
+83. Morning notes warn you when the hay is low.
+
+## Screen and controls
+
+84. Press run once to keep running.
+85. The camera stays how you left it.
+86. A key puts the camera back.
+87. A key hides everything on screen.
+88. The same message adds up instead of filling the screen.
+89. A page of recent messages.
+
+## Saving
+
+90. The game saves the moment you wake.
+91. Go back to this morning if a day goes wrong.
+92. Save whenever you like, and see when it last saved.
+93. Load a farm from a file on your device.
+94. Copy a farm.
+95. Bring back the last farm you deleted.
+96. Saved farms show how long you have played.
+97. Change your name and the name of your farm.
+
+## Home and looks
+
+98. A Surprise me button for your farmer.
+99. Save three outfits and change in one press.
+100. Move furniture without packing it away first, and get your old wallpaper or floor back when you change it.
+
+---
+
 # Tansy Hollow 3.0: 524 improvements
 
 Every line here is something that is in the game and was not in version 2.1. The lists of crops, fish, people and so on are written straight from the game's own tables.

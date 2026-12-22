@@ -17,7 +17,8 @@ export const sceneFor=k=>{const S=X.S,f=S.friends[k];if(!f||!f.met||S.scd===absD
 // a camera that glides between speakers instead of cutting hard
 function director(){const p=V(),a=V(),tp=V(),ta=V();let init=true;return{to(pos,at,cut){tp.copy(pos);ta.copy(at);if(cut||init){p.copy(tp);a.copy(ta);init=false}},f:()=>{const k=1-Math.exp(-(1/60)*2.6*(X.dt||.016)*60);p.lerp(tp,k);a.lerp(ta,k);return[p,a]}}}
 const spot=(sc,o)=>{if(sc.room){const r=ROOMS[sc.room];return[r.x+o[0],1000+o[1]]}const b=N[sc.at[0]];return[b[0]+sc.at[1]+o[0],b[1]+sc.at[2]+o[1]]};
-export async function play(sc,o={}){const S=X.S,keep={t:S.time,w:S.weather,room:X.room,px:X.P.pos.x,pz:X.P.pos.z,f:X.face};X.lock(true);snd.play('ok');await fade(true,600);$('hud').classList.remove('on');
+let skipping=false;
+export async function play(sc,o={}){const S=X.S,keep={t:S.time,w:S.weather,room:X.room,px:X.P.pos.x,pz:X.P.pos.z,f:X.face};skipping=false;X.lock(true);snd.play('ok');await fade(true,600);$('hud').classList.remove('on');
   if(sc.room)X.setRoom(sc.room);else if(X.room)X.setRoom(null);S.time=(sc.h||18)*60;if(!sc.room&&(S.weather==='rain'||S.weather==='snow'&&S.season!==3))S.weather='clear';X.snapLight();
   const cast={...sc.cast};if(sc.w&&!cast[sc.w])cast[sc.w]=[-.7,-.2,.9];const people={};for(const k in X.npc)if(!cast[k])X.npc[k].g.visible=false;if(X.pet)X.pet.g.visible=false;X.hideVisitor?.();
   for(const k in cast){const n=X.npc[k];if(!n)continue;const[x,z]=spot(sc,cast[k]);n.pos.set(x,ground(x,z),z);n.path=null;n.sp=0;n.yaw=n.g.rotation.y=cast[k][2];n.g.visible=true;n.setTool(null);n.fish=n.play1=false;n.sit=false;if(n.inst)n.inst.visible=false;n.look=undefined;n.happy=false;people[k]=n}
@@ -34,7 +35,7 @@ export async function play(sc,o={}){const S=X.S,keep={t:S.time,w:S.weather,room:
   while(L.length){const l=L.shift(),i=l.indexOf('|'),w=l.slice(0,i),tx=l.slice(i+1);
     if(w==='!'){await direct(tx,people,mid);continue}
     if(w==='?'){const ch=[];while(Array.isArray(L[0]))ch.push(L.shift());wide();const a=await say({name:tx,text:'',opts:ch.map((c,j)=>[c[0],j]),bare:1});const c=ch[a]||ch[0];pts+=c[2];X.P.play('nod',.8);const k=sc.w&&people[sc.w]?sc.w:last,rep=replier(sc,ch,a,last);await line(rep,c[1],people,on);continue}
-    last=w;if(tx==='...'){wide();await sleepMs(1700);continue}await line(w,tx,people,on)}
+    last=w;if(tx==='...'){if(skipping)continue;wide();await sleepMs(1700);continue}await line(w,tx,people,on)}
   await fade(true,700);for(const p of props){p.g?X.G.scene.remove(p.g):X.G.scene.remove(p)}for(const k in people){const n=people[k];n.play1=false;n.loop=false;n.act=null;if(n.inst)n.inst.visible=false}X.P.act=null;X.P.loop=false;X.setCine(null);if(sc.w&&sc.lv){S.seen[sc.w+sc.lv]=1;S.scd=absDay(S)}
   if(pts&&sc.w)X.love(sc.w,pts);S.time=o.keepTime?keep.t:Math.max(keep.t,Math.min(keep.t+60,1500));S.weather=keep.w;X.snapLight();if(X.room!==keep.room)X.setRoom(keep.room);X.P.pos.set(keep.px,ground(keep.px,keep.pz),keep.pz);X.setFace(keep.f);X.setFolk();if(X.pet)X.pet.g.visible=true;if(o.hold)return;X.unmood();$('hud').classList.add('on');X.lock(false);X.hotbar();X.hud();X.snap();await fade(false,600);if(sc.w&&sc.lv)X.save()}
 // things a scene needs that are not usually there
@@ -48,8 +49,8 @@ function stage(sc,spot){const out=[],id=(sc.w||'')+(sc.lv||0),put=(fn,x,z,y=0,r=
   if(id==='marigold5')put(g=>{g.a(sph(1,18,12),'#c98a42',[0,0,0],null,[.26,.15,.18],{top:'#e8b060'});for(let i=0;i<3;i++)g.a(rbox(.03,.02,.2,.006),'#f7dca0',[(i-1)*.11,.135,0],[0,.4,0])},-.35,.4,1.08);
   return out}
 const replier=(sc,ch,a,last)=>sc.reply?.[a]||(sc.w==='marigold'&&sc.lv===5&&a===1?'odessa':sc.w||last);
-async function line(k,tx,people,on){const n=people[k],F=FOLK[k];if(n){on(n);n.act=null;n.play(tx.includes('!')?'laugh':['talk1','talk2','think'][Math.random()*3|0],Math.min(3.4,1+tx.length*.02))}await say({id:k,name:F?F.n:'',text:tx,opts:[['Go on',0]]})}
-async function direct(d,people,mid){const[a,k,q]=d.split(' '),who=k==='all'?Object.values(people):k&&people[k]?[people[k]]:[];const P=X.P;
+async function line(k,tx,people,on){if(skipping)return;const n=people[k],F=FOLK[k];if(n){on(n);n.act=null;n.play(tx.includes('!')?'laugh':['talk1','talk2','think'][Math.random()*3|0],Math.min(3.4,1+tx.length*.02))}if(await say({id:k,name:F?F.n:'',text:tx,opts:[['Go on',0]],skip:1})==='skip')skipping=true}
+async function direct(d,people,mid){if(skipping&&!d.startsWith('gift'))return;const[a,k,q]=d.split(' '),who=k==='all'?Object.values(people):k&&people[k]?[people[k]]:[];const P=X.P;
   if(a==='hearts'){for(let i=0;i<3;i++){X.hearts(V(mid.x+(i-1)*.5,mid.y,mid.z),1.3);await sleepMs(160)}snd.play('love');await sleepMs(500)}
   if(a==='spark'){X.spark(mid.x,mid.y+1.2,mid.z);X.spark(mid.x,mid.y+1.5,mid.z);snd.play('lantern');await sleepMs(1100)}
   if(a==='cheer'){for(const n of who)n.play('cheer',1.5);if(k==='all')P.play('cheer',1.5);snd.play('love');await sleepMs(1400)}
