@@ -2874,7 +2874,7 @@
         "Survival",
         "First person"
       ],
-      "version": "3.4.0",
+      "version": "3.5.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2887,9 +2887,9 @@
       "shots": [
         ["games/wild/art/shot23.jpg", "Dusk at the coke ovens. The rod shows how far the air has to rise"],
         ["games/wild/art/shot16.jpg", "Walking with the paper map open, New River Gorge"],
-        ["games/wild/art/shot17.jpg", "Sitting down to warm cold hands"],
         ["games/wild/art/shot24.jpg", "The pack, with what each kind weighs and how long your food will last"],
-        ["games/wild/art/shot25.jpg", "The map, with your markers and every place listed beside it"],
+        ["games/wild/art/shot26.jpg", "The map, with a side view of the climb and when you would get there"],
+        ["games/wild/art/shot27.jpg", "Today: light left, tonight’s line, the weather and your bed"],
         ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
         ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
         ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
@@ -2902,6 +2902,7 @@
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
         "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
         "The screens are drawn like a survey map sheet. A leveling rod at the edge of the view shows your height, tonight’s line, and the air as it climbs.",
+        "Patch 1.3 adds 100 more: the nearest safe ground in one press, what time the air will reach you, your own tracks back to camp, a side view of any climb, eat until full, choose the hour you wake, touch buttons you can drag anywhere, and a name for your dog.",
         "Patch 1.2 adds 100 more: take everything in reach at once, make a thing and its parts in one press, move buildings, tidy and light a whole camp, find anything from one box, metric units, dark pages, new controller buttons and a pause key.",
         "Patch 1.1 adds 100 quality of life changes: search, sort and star your pack, make things in batches, use what is in baskets close by, put markers on the map, change any key, and saves you can go back to or move to another device.",
         "Patch 1.0 adds 100 changes to how it feels in first person: your own body when you look down, weight and breath in every step, climbing, sliding, dodging, diving, charged swings, timed blocks and attacks you can read and step away from. The full list is on the title screen.",
@@ -2910,6 +2911,7 @@
       ],
       "features": [
         "A leveling rod that shows your height against the rising air",
+        "Find the nearest safe ground, or follow your tracks back, in one press",
         "Move buildings and run a camp in a few presses",
         "Search, sort and craft in batches",
         "Map markers, any key you like, and earlier saves",
@@ -2957,6 +2959,21 @@
         ["Other four quick slots", "Not on a controller", "8"],
         ["Mark where you stand", "Map page", "'"],
         ["Find anything", "Find tab in the pack", "/"],
+        ["See every key", "Not on a controller", "Hold F1"],
+        [
+          "Nearest safe ground",
+          "Map page",
+          "["
+        ],
+        [
+          "Follow your tracks back",
+          "Map page",
+          "]"
+        ],
+        ["Look closer, turn around", "Not on a controller", "0, −"],
+        ["Make the last thing again", "Pack", "\\"],
+        ["Build another of what you look at", "Build page", "Shift + B"],
+        ["Sound off and on", "Settings", "F7"],
         ["Pause", "Settings", "Backspace"],
         ["Take a picture, full screen", "Not on a controller", "F9, F10"],
         ["While placing: line up, nearer, farther", "Not on a controller", "R, Q, X"],
