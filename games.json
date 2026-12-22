@@ -615,13 +615,14 @@
       "claude": "https://claude.ai/artifact/KHwhqhUCNLZhTvAPwJzLHT",
       "tagline": "263 games in one cupboard. Pick a mood and get dealt three.",
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "2.0",
+      "version": "2.1",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, with today's quests underneath"],
+        ["games/play-something/art/shot7.jpg", "Mancala on a carved walnut board, mid-sow"],
         ["games/play-something/art/shot2.jpg", "Roulette, with the ball on its way round"],
         ["games/play-something/art/shot4.jpg", "Flag Finder, five right in a row"],
         ["games/play-something/art/shot3.jpg", "Klondike, freshly dealt"],
@@ -633,7 +634,7 @@
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "Two-player board games", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "19 board games in wood, stone and glass", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],

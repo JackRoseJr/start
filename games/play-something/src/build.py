@@ -6,6 +6,7 @@ Run:  python3 src/build.py      then bump the cache version in sw.js.
   store.js early.js game.js game.css hub.js   accessibility, layout and robustness layer
   covers.js home.js home.css slab.woff2       home screen and cover art
   fx.js fx.css                                in-game effects, desktop sizing, dice, wheels
+  boards.js                                   board games in wood, stone, glass, chalk and paper
 """
 import base64
 import datetime
@@ -34,7 +35,8 @@ slab = ("@font-face{font-family:'PS Slab';font-display:swap;src:url(data:font/wo
 blocks = {  # id: (tag, type, body)
     'gd__qae': ('script', 'text/plain', read('early.js')),
     'gd__qa': ('script', 'text/plain', read('game.js').replace('__QACSS__', as_js('game.css'))
-               + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))),
+               + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))
+                + '\n' + read('boards.js')),
     'psslab': ('style', None, slab),
     'pshome': ('style', None, read('home.css')),
     'qahub': ('script', None, read('hub.js')),
@@ -86,6 +88,17 @@ cue = ("t=t.replace('try{S[n]()}catch(e){}}','try{S[n]()}catch(e){}"
        "try{window.__fxev&&window.__fxev(n)}catch(e){}}');")
 if cue not in html:
     html = html.replace(hook, cue + hook, 1)
+
+# boards.js paints its own light, so the older dust, glow and flash are skipped there
+for old, new in (
+        ('FX.dust.forEach(function(d){', 'if(!window.__bdx)FX.dust.forEach(function(d){'),
+        ("c.fillStyle=g;c.fillRect(0,0,W,H);\\n if(!FX.dust)", "c.fillStyle=g;if(!window.__bdx)c.fillRect(0,0,W,H);\\n if(!FX.dust)"),
+        ("if(!B.over&&B.state==='play'&&B.s&&B.s.turn!=null){var col", "if(!window.__bdx&&!B.over&&B.state==='play'&&B.s&&B.s.turn!=null){var col"),
+        ('if(B.over&&B.over.w>=0){if(!FX.cf)', 'if(!window.__bdx&&B.over&&B.over.w>=0){if(!FX.cf)'),
+        ("if(B.busy){cx.fillStyle='rgba(0,0,0,.45)'", "if(B.busy&&!window.__bdx){cx.fillStyle='rgba(0,0,0,.45)'")):
+    swap = 't=t.replace("%s","%s");' % (old.replace('"', '\\"'), new.replace('"', '\\"'))
+    if swap not in html:
+        html = html.replace(hook, swap + hook, 1)
 
 today = datetime.datetime.now().strftime('%Y-%m-%d')
 html = re.sub(r'Last updated: \d{4}-\d\d-\d\d[^<]*', 'Last updated: ' + today, html, count=1)

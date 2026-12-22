@@ -34,6 +34,8 @@ html.gxm #modal.on .mb{position:relative}
 /* quiz questions sit in the middle of the screen, within thumb reach on phones */
 html.ps-quiz #table:not(:has(.kb)){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
 html.ps-quiz #table:not(:has(.kb))>div:only-child{height:auto!important;max-height:100%}
+html.ps-bg #table{display:flex!important;align-items:center!important;justify-content:center!important}
+@media(max-width:500px){html.ps-bg #hud .cell.mid b{font-size:15px!important}}
 /* ---- larger screens: play in the middle at a comfortable size ---- */
 @media(min-width:760px){
  html.gxm #menu .mscroll>*,html.gxm #menu .mwrap>*{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
