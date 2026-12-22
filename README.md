@@ -9,6 +9,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
 | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
 | **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
+| **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | `games/hollow-woods/` |
 | **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
@@ -72,6 +73,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ## Credits
 
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
+- Hollow Woods is produced by Jack Orville Rose Jr. Its lettering is IM Fell English, under the SIL Open Font License, in `games/hollow-woods/fonts/`.
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.

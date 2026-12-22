@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Hollow Woods",
+  "short_name": "Hollow Woods",
+  "description": "A boy and his firefly cross ten dark worlds.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050607",
+  "theme_color": "#07090a",
+  "icons": [
+    { "src": "pwa-icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "pwa-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

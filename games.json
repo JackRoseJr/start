@@ -121,6 +121,42 @@
       "credits": "By Jack Orville Rose Jr. TimGM6mb SoundFont by Tim Brechbill, GPL-2. Neural Amp Modeler by Steven Atkinson and TONE3000, MIT. ManicRulesGuitar 3.0 opens from the ScaleApp menu."
     },
     {
+      "id": "hollow-woods",
+      "title": "Hollow Woods",
+      "path": "games/hollow-woods/index.html",
+      "exit": "own",
+      "tagline": "A boy, a firefly, and the long way through the dark.",
+      "genres": ["Platformer", "Adventure"],
+      "version": "3",
+      "added": "2026-12-21",
+      "input": ["Controller", "Keyboard", "Mouse", "Touch"],
+      "cover": "games/hollow-woods/art/cover.jpg",
+      "hero": "games/hollow-woods/art/hero.jpg",
+      "shots": [
+        ["games/hollow-woods/art/shot1.jpg", "Lanterns bring you back when you fall"],
+        ["games/hollow-woods/art/shot2.jpg", "The shadow chases you through the Embers"],
+        ["games/hollow-woods/art/shot3.jpg", "Over the thorns in the desert, in a crimson scarf"],
+        ["games/hollow-woods/art/shot4.jpg", "Rain over the Citadel"],
+        ["games/hollow-woods/art/shot5.jpg", "The road through the Marsh"]
+      ],
+      "about": [
+        "Something hungry took the only light he had, so the boy went after it. Run, climb, swing and sneak through ten worlds of silhouettes, from the winter woods to a sky of floating ruins.",
+        "A firefly goes with you. Ask it to flare and saws, traps and boulders slow to a crawl, and the shadow on your heels recoils. Each level hides three memories, which unlock scarves and fireflies.",
+        "When the story is over, try the Long Night: one endless chase through every world, for as many metres as you can last."
+      ],
+      "features": ["75 levels in ten worlds", "225 hidden memories", "The Long Night endless chase", "Forgiving story mode or five lives", "Save codes", "Works offline"],
+      "controls": [
+        ["Move", "Left stick", "Arrow keys or A, D"],
+        ["Jump, hold for higher", "A", "Space, Up or W"],
+        ["Crouch", "Stick down", "Down or S"],
+        ["Pull levers, drag crates and chains", "Hold X", "Hold E"],
+        ["Firefly flare", "Y", "F or click"],
+        ["Sneak", "Push gently", "Hold X"],
+        ["Pause", "Start", "Escape or P"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. IM Fell English font by Igino Marini, SIL Open Font License."
+    },
+    {
       "id": "music-toolkit",
       "title": "Music Toolkit",
       "path": "games/music-toolkit/index.html",

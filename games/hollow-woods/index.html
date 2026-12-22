@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hollow Woods</title>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="description" content="A silhouette platformer. A boy and his firefly cross ten dark worlds and 75 levels.">
+<meta name="theme-color" content="#07090a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="pwa-icons/icon-192.png"><link rel="apple-touch-icon" href="pwa-icons/icon-192.png">
+<style>
+@font-face{font-family:HWF;font-style:italic;src:url(fonts/im-fell-english-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:HWF;font-style:normal;src:url(fonts/im-fell-english-latin-400-normal.woff2) format('woff2')}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#050607;overflow:hidden;color:#fff;font:italic 19px/1.4 HWF,Georgia,serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#c{position:fixed;left:50%;transform:translateX(-50%);touch-action:none;opacity:0;transition:opacity .8s}.ready #c{opacity:1}
+#touch{display:none}.play #touch{display:block}
+#tp{position:fixed;left:0;bottom:0;width:46%;height:72%;touch-action:none}
+#tn{display:none;position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(255,255,255,.28);pointer-events:none}#tn i{position:absolute;left:33px;top:33px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.4)}
+#touch button{position:fixed;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(10,12,14,.42);color:#fff;font:inherit;font-size:20px;touch-action:none;padding:0}#touch button.on{background:rgba(255,255,255,.3)}
+#bj{right:calc(22px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));width:98px;height:98px}
+#bu{right:calc(130px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:76px;height:76px}
+#bf{right:calc(56px + env(safe-area-inset-right));bottom:calc(134px + env(safe-area-inset-bottom));width:76px;height:76px;border-color:rgba(255,226,160,.8);color:#ffe9b8}
+#touch #bp{right:calc(12px + env(safe-area-inset-right));top:calc(52px + env(safe-area-inset-top));width:48px;height:48px;border:0;background:rgba(10,12,14,.3)}#bp::before,#bp::after{content:'';position:absolute;top:15px;width:5px;height:18px;background:#fff;left:16px}#bp::after{left:27px}
+#turn{display:none;position:fixed;left:0;right:0;top:2.5%;text-align:center;color:rgba(255,255,255,.7)}.tall #turn{display:block}
+#hwm{display:none;position:fixed;inset:0;background:rgba(3,4,5,.8);align-items:center;justify-content:center;padding:16px}#hwm.on{display:flex}
+#hwm>div{width:min(560px,100%);background:#14171a;border-radius:6px;padding:22px}#hwm h2{margin:0 0 6px;font-weight:400;font-size:30px}#hwm p{margin:0 0 14px;color:#c6c8c6}#hwm textarea{width:100%;height:110px;background:#07090a;color:#e6e4da;border:1px solid #42484a;border-radius:4px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;resize:none;user-select:text;-webkit-user-select:text}#hwm .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#hwm button{flex:1 1 120px;min-height:46px;background:#2a3034;color:#fff;border:0;border-radius:4px;font:inherit;cursor:pointer}#hw1{background:#ffe9b8!important;color:#1a1408!important}#hwm button:focus-visible,#hwm textarea:focus-visible{outline:2px solid #ffe9b8;outline-offset:2px}#hwms{min-height:26px;margin-top:10px;color:#ffe9b8}
+</style></head><body>
+<canvas id="c" width="960" height="540" role="img" aria-label="Hollow Woods, a silhouette platformer"></canvas>
+<div id="turn">Turn your phone sideways for a bigger picture</div>
+<div id="touch"><div id="tp"></div><div id="tn"><i></i></div><button id="bj">Jump</button><button id="bu">Hand</button><button id="bf">Light</button><button id="bp" aria-label="Pause"></button></div>
+<div id="hwm" role="dialog" aria-modal="true" aria-labelledby="hwt"><div><h2 id="hwt"></h2><p id="hwp"></p><textarea id="hwta" spellcheck="false" autocomplete="off" aria-label="Save code"></textarea><div class="r"><button id="hw1"></button><button id="hw2"></button><button id="hw4">Undo last code</button><button id="hw3">Close</button></div><div id="hwms" role="status"></div></div></div>
+<script src="core.js"></script><script src="art.js"></script><script src="play.js"></script><script src="sound.js"></script><script src="save.js"></script><script src="ui.js"></script>
+<script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
