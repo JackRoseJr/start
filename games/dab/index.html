@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- Produced by Jack Orville Rose Jr --><meta charset="utf-8"><title>Dab and the Colourless Book</title>
+<meta name="claude:search" content="A hand-painted 2D platformer in a pen-and-watercolour sketchbook style. Run, jump, double jump and dash through 20 levels across 5 overworlds, stomp smudges, beat five bosses and watch colour bloom back into the pages, with animated cutscenes between worlds. Similar to a cozy Mario-style sidescroller.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Caveat;font-weight:500;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Reenie Beanie';font-weight:400;src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2')}
+html,body{margin:0;height:100%;background:#2B2420;overflow:hidden;font-family:Caveat,cursive}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{display:block;background:#F3EBDA;touch-action:none;box-shadow:0 0 40px #0008}
+#touch{display:none;position:fixed;left:0;right:0;bottom:10px;justify-content:space-between;padding:0 16px;pointer-events:none}
+#touch div{display:flex;gap:12px;pointer-events:auto}
+#touch button{width:76px;height:76px;border-radius:50%;border:3px solid #3A2E27;background:#F3EBDAcc;font:700 28px Caveat;color:#3A2E27;touch-action:none}
+</style></head><body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div id="touch"><div><button data-k="l">&larr;</button><button data-k="r">&rarr;</button></div><div><button data-k="d">dash</button><button data-k="j">jump</button></div></div>
+<script src="src/physics.js"></script><script src="src/levels.js"></script><script src="src/story.js"></script><script src="src/audio.js"></script><script src="src/narr.js"></script><script src="src/looks.js"></script><script src="src/game.js"></script>
+<script src="../shared/glowfx.js"></script><script>GlowFX.attach(document.getElementById("c"),{paper:.85,bloom:.12,knee:.93,grain:.015,vig:.22,sat:1.08,warm:.25});</script>
+</body></html>
