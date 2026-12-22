@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#02040a">
+<meta name="description" content="The Listening Dark: a stealth game played by sound. Call into the dark, read the echoes, and slip past what hears you.">
+<title>The Listening Dark</title>
+<script src="../shared/leave.js"></script>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/*CSS*/
+</style>
+</head>
+<body data-device="kb">
+<canvas id="cv" aria-label="The cave"></canvas>
+<div id="sat"></div>
+<div id="ui" role="dialog" aria-live="polite"></div>
+<div id="touch" aria-hidden="true">
+  <div id="stick"><div id="knob"></div></div>
+  <button id="tDash" type="button">Dart</button>
+  <button id="tCall" type="button">Call</button>
+</div>
+<button id="pauseBtn" type="button" aria-label="Pause">II</button>
+<div id="toast" role="status"></div>
+<div id="err" role="alert"></div>
+<div id="boot">
+  <div class="b-inner">
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="w w1" cx="60" cy="60" r="20"/><circle class="w w2" cx="60" cy="60" r="20"/><circle class="w w3" cx="60" cy="60" r="20"/>
+      <path class="bat" d="M60 63c-3-6-9-8-17-6 4-4 10-6 15-4l2-4 2 4c5-2 11 0 15 4-8-2-14 0-17 6z"/>
+    </svg>
+    <p class="b-title">The Listening Dark</p>
+    <div class="b-bar"><i id="bootFill"></i></div>
+    <p id="bootMsg">Waking the cave</p>
+    <p id="bootPrompt" class="b-go" hidden></p>
+    <p class="b-tip" id="bootTip"></p>
+  </div>
+</div>
+<noscript><p style="color:#dee9e4;font:20px Georgia;padding:40px">The Listening Dark needs JavaScript to run.</p></noscript>
+<script>
+(() => {
+'use strict';
+/*JS*/
+})();
+</script>
+</body>
+</html>

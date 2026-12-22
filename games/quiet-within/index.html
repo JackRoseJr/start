@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head><!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="producer" content="Produced by Jack Orville Rose Jr">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111918">
+  <meta name="description" content="A quiet, choice-driven journey through the Unquiet Kingdom.">
+  <link rel="apple-touch-icon" href="icons/apple-touch.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="road.css">
+  <script src="../shared/leave.js"></script><script src="../shared/ambience.js"></script>
+  <title>The Quiet Within</title>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main id="app" class="app-shell">
+    <section id="titleScreen" class="title-screen" aria-busy="true" aria-labelledby="gameTitle">
+      <div class="title-art" aria-hidden="true"><div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="river"></div><div class="path"></div></div>
+      <div class="title-content">
+        <p class="eyebrow">60 chapters, 3,000 choices, one road</p>
+        <h1 id="gameTitle">The Quiet<br><em>Within</em></h1>
+        <p class="title-copy">The kingdom is restless. You are, too.</p>
+        <div class="title-actions">
+          <button id="continueButton" disabled class="button button-primary" hidden>Continue journey </button>
+          <button id="newGameButton" disabled class="button button-primary">Begin a new journey </button>
+          <button id="savesButton" disabled class="button button-quiet">Saves & files</button>
+          <button id="titleSettingsButton" disabled class="button button-quiet">Reading & settings</button><button id="titleLeave" class="button button-quiet">Leave</button>
+        </div>
+        
+      </div>
+      <span class="art-caption">THE UNQUIET KINGDOM · THE CHANGING SKY</span>
+    </section>
+
+    <section id="gameScreen" class="game-screen" hidden>
+      <header class="topbar">
+        <button id="homeButton" class="wordmark" aria-label="Return to title screen">THE QUIET <span>WITHIN</span></button>
+        <div class="journey-meta"><span id="chapterMeta">CHAPTER I</span><span class="meta-dot">·</span><span id="levelMeta">LEVEL 001</span><span class="progress-track" aria-label="Journey progress"><i id="progressBar"></i></span><span id="progressText">1 / 3,000</span></div>
+        <div class="top-tools"><button id="soundButton">Sound on</button><button id="lookButton">Look around</button><button id="photoButton">Photo</button><button id="leaveButton">Leave</button></div>
+        <button id="saveIndicator" class="save-indicator" aria-live="polite" title="Save status">Saved</button>
+      </header>
+      <div class="game-layout">
+        <aside class="side-rail" aria-label="Journey tools">
+          <button data-panel="journal" class="rail-button"><span aria-hidden="true">⌕</span><small>Journal</small></button>
+          <button data-panel="map" class="rail-button"><span aria-hidden="true">⌖</span><small>World</small></button>
+          <button data-panel="inventory" class="rail-button"><span aria-hidden="true">◇</span><small>Things</small><b id="inventoryCount" class="count-badge" hidden>0</b></button>
+          <button data-panel="status" class="rail-button"><span aria-hidden="true">◌</span><small>Self</small></button>
+          <button data-panel="meditations" class="rail-button"><span aria-hidden="true">☾</span><small>Meditations</small></button>
+          <button data-panel="settings" class="rail-button"><span aria-hidden="true">⚙</span><small>Settings</small></button>
+        </aside>
+        <article class="story-column" aria-live="polite">
+          <header class="location-header">
+            <p id="chapterLabel" class="eyebrow">CHAPTER I · THE RESTLESS BEGINNING</p>
+            <h2 id="sceneTitle">The Road That Never Ends</h2>
+            <p id="scenePlace" class="location-line"></p>
+            <div class="weather-line"><span class="weather-mark" aria-hidden="true">✳</span><span id="sceneWeather"></span></div>
+          </header>
+          <div class="ornament" aria-hidden="true"><span></span>✳<span></span></div>
+          <div id="storyText" class="story-text"></div>
+          <section class="choice-section" aria-labelledby="choiceHeading">
+            <h3 id="choiceHeading" class="choice-heading">What do you do?</h3>
+            <div id="choices" class="choices"></div>
+          </section>
+          <div id="outcomeBox" class="outcome-box" hidden>
+            <p class="eyebrow">THE MOMENT AFTER</p><div id="outcomeText" class="story-text outcome-text"></div>
+            <button id="nextButton" class="button button-primary next-button">Continue along the road <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="journeyEnd" class="journey-end" hidden></div>
+        </article>
+        <aside class="right-column">
+          <div class="side-card pinned-card"><p class="eyebrow">YOUR BEARING</p><p id="bearingText">You have just arrived.</p><div class="bearing-rule"></div><p id="questMini" class="mini-label">No promises yet.</p></div>
+          <button id="quietModeButton" class="quiet-mode">◐ <span>Quiet reading</span></button>
+          <p class="side-note">There is no need to hurry.</p>
+        </aside>
+      </div>
+      <nav class="mobile-nav" aria-label="Journey tools">
+        <button data-panel="journal"><span>⌕</span>Journal</button><button data-panel="map"><span>⌖</span>World</button><button data-panel="inventory"><span>◇</span>Things</button><button data-panel="status"><span>◌</span>Self</button><button data-panel="meditations"><span>☾</span>Meditate</button><button data-panel="settings"><span>⚙</span>More</button>
+      </nav>
+    </section>
+  </main>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script defer src="story.js"></script>
+  <script defer src="chapter-arcs.js"></script>
+  <script defer src="campaign.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="offline.js"></script>
+  <script defer src="meditations.js"></script>
+  <script defer src="scenery.js"></script><script defer src="sky.js"></script>
+  <script defer src="read-aloud.js"></script>
+  <script defer src="game.js"></script><script defer src="road.js"></script>
+
+</body>
+</html>

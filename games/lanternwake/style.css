@@ -1,0 +1,14 @@
+body{font:400 18px/1.55 Fraunces,Georgia,serif;color:#fbeed4;background:#0a0f1a}
+.kit-screen{display:grid;align-content:center;background:linear-gradient(90deg,#080c16ee,#080c1688 46%,#080c1600 74%)}
+.card{padding:26px clamp(20px,7vw,110px);max-width:560px}
+.card h1{font-weight:700;font-size:clamp(50px,9vw,118px);line-height:.92;letter-spacing:-.045em;margin:0 0 22px;color:#ffc56b}
+.card h2{font-weight:700;font-size:clamp(30px,4.6vw,54px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;color:#ffc56b}
+.card p{margin:0 0 20px;max-width:32em}.card blockquote{margin:0 0 14px;font-style:italic;font-size:19px;line-height:1.45;color:#ffe2b0}
+.card button{display:block;background:none;border:0;color:#fbeed4;padding:9px 0;min-height:46px;font-size:22px;text-align:left}
+.card button.main{font-weight:700;font-size:30px;color:#fff}
+.card button:hover,.card button:focus-visible{outline:0;color:#ffb347;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+#q{position:absolute;left:clamp(14px,3vw,36px);top:clamp(12px,2.8vw,30px);line-height:1.3}#q b{display:block;font-size:25px;letter-spacing:-.02em;color:#ffc56b}
+#oil{position:absolute;left:clamp(14px,3vw,36px);bottom:clamp(16px,3.4vw,36px);width:min(230px,44vw)}#oil i{display:block;height:9px;border:1px solid #ffc56b88;margin-top:5px}#oil u{display:block;height:100%;background:#ffb347}
+#oil.low u{background:#ff5b3c}.kit-touch #oil{bottom:auto;top:92px}
+.kit-toast{font-style:italic;font-size:clamp(20px,2.3vw,27px);line-height:1.35;bottom:13vh;text-shadow:0 1px 3px #000,0 0 20px #000}
+.kit-pads button{font:700 17px Fraunces;border-color:#ffc56b}

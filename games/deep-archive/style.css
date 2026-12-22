@@ -1,0 +1,16 @@
+body{font:400 18px/1.5 Marcellus,Georgia,serif;color:#f3e6c8;background:#071316}
+.kit-screen{display:grid;place-items:center;text-align:center;background:radial-gradient(#07131677,#07131699 75%)}
+.card{padding:26px;max-width:660px}
+.card h1{font-weight:400;font-size:clamp(46px,9vw,112px);line-height:.98;margin:0 0 18px;color:#f0cf8a}
+.card h2{font-weight:400;font-size:clamp(32px,5vw,58px);line-height:1.05;margin:0 0 14px;color:#f0cf8a}
+.card p{margin:0 auto 20px;max-width:32em;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.card button{background:#f0cf8a14;border:1px solid #f0cf8a66;color:#f3e6c8;padding:12px 24px;min-height:50px;font-size:19px}
+.card button.main{background:#f0cf8a;color:#14100a}
+.card button:hover,.card button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#cst{display:block;margin:0 auto 14px;width:min(420px,78vw);height:auto}
+#n{position:absolute;left:50%;top:clamp(12px,2.6vh,26px);transform:translateX(-50%);text-align:center;white-space:nowrap}#n b{font-weight:400;display:block;font-size:24px}
+#n .s{letter-spacing:.3em;margin-right:-.3em;color:#f0cf8a;font-size:20px}#n .h{color:#ff9f7a;letter-spacing:.2em}
+#pl{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);width:120px;height:4px;background:#fff2}#pl u{display:block;height:100%;background:#f0cf8a}
+.kit-toast{font-size:clamp(19px,2.2vw,25px);line-height:1.35;text-shadow:0 0 14px #000,0 0 4px #000;bottom:11vh}
+.kit-pads button{font:400 18px Marcellus;border-color:#f0cf8a;height:84px;min-width:84px;border-radius:50%}
