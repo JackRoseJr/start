@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Write everything in src/ into index.html.
+
+Run:  python3 src/build.py      then bump the cache version in sw.js.
+
+  store.js early.js game.js game.css hub.js   accessibility, layout and robustness layer
+  covers.js home.js home.css slab.woff2       home screen and cover art
+  fx.js fx.css                                in-game effects, desktop sizing, dice, wheels
+"""
+import base64
+import datetime
+import json
+import re
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent
+INDEX = SRC.parent / 'index.html'
+
+
+def read(name):
+    text = (SRC / name).read_text(encoding='utf-8')
+    if '</script' in text.lower():
+        raise SystemExit(name + ' must not contain a closing script tag')
+    return text
+
+
+def as_js(name):
+    return json.dumps(read(name)).replace('</', '<\\/')
+
+
+slab = ("@font-face{font-family:'PS Slab';font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}"
+        % base64.b64encode((SRC / 'slab.woff2').read_bytes()).decode())
+
+blocks = {  # id: (tag, type, body)
+    'gd__qae': ('script', 'text/plain', read('early.js')),
+    'gd__qa': ('script', 'text/plain', read('game.js').replace('__QACSS__', as_js('game.css'))
+               + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))),
+    'psslab': ('style', None, slab),
+    'pshome': ('style', None, read('home.css')),
+    'qahub': ('script', None, read('hub.js')),
+    'pscov': ('script', None, read('covers.js')),
+    'psjs': ('script', None, read('home.js')),
+}
+head = '<script id="qastore">' + read('store.js') + '</script>'
+
+with open(INDEX, encoding='utf-8', newline='') as f:
+    html = f.read()
+
+for ident, (name, kind, body) in blocks.items():
+    tag = '<%s%s id="%s">' % (name, ' type="%s"' % kind if kind else '', ident)
+    block = tag + body + '</%s>' % name
+    if tag in html:
+        html = re.sub(re.escape(tag) + r'.*?</%s>' % name, lambda m: block, html, count=1, flags=re.S)
+    else:
+        # game layers must be parsed before the loader can run, so they sit with gd__gx
+        if kind:
+            at = html.index('<script type="text/plain" id="gd__gx">')
+        elif name == 'style':
+            at = html.index('<style id="implp">')
+        else:
+            at = html.rindex('</body>')
+        html = html[:at] + block + html[at:]
+
+# the storage repair must run before any other script
+if '<script id="qastore">' in html:
+    html = re.sub(r'<script id="qastore">.*?</script>', lambda m: head, html, count=1, flags=re.S)
+else:
+    at = html.index('>', html.index('<meta charset')) + 1
+    html = html[:at] + head + html[at:]
+
+# make the game loader add the layer to every game document
+hook = 'var qe=document.getElementById(\'gd__qae\'),qa=document.getElementById(\'gd__qa\');'
+if hook not in html:
+    old = "t=bi>=0?t.slice(0,bi)+gs+t.slice(bi):t+gs}return t}"
+    if html.count(old) != 1:
+        raise SystemExit('game loader not found')
+    new = ("t=bi>=0?t.slice(0,bi)+gs+t.slice(bi):t+gs}" + hook +
+           "if(qa){var qs='<script>'+qa.textContent+'<\\/script>',qi=t.lastIndexOf('</body>');"
+           "t=qi>=0?t.slice(0,qi)+qs+t.slice(qi):t+qs}"
+           "if(qe){var es='<script>'+qe.textContent+'<\\/script>';"
+           "t=t.indexOf('<head>')>=0?t.replace('<head>',function(){return '<head>'+es}):es+t}return t}")
+    html = html.replace(old, new)
+
+# let the sound cues of each game also drive the visual effects
+cue = ("t=t.replace('try{S[n]()}catch(e){}}','try{S[n]()}catch(e){}"
+       "try{window.__fxev&&window.__fxev(n)}catch(e){}}');")
+if cue not in html:
+    html = html.replace(hook, cue + hook, 1)
+
+today = datetime.datetime.now().strftime('%Y-%m-%d')
+html = re.sub(r'Last updated: \d{4}-\d\d-\d\d[^<]*', 'Last updated: ' + today, html, count=1)
+
+with open(INDEX, 'w', encoding='utf-8', newline='') as f:
+    f.write(html)
+print('Updated', INDEX)

@@ -15,6 +15,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
+| **PlaySomething!** 263 card, puzzle, casino, word and arcade games | `games/play-something/` |
 
 ## Run it
 
