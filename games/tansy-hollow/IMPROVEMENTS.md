@@ -42,7 +42,7 @@ Small things that save time, clicks or worry. Most of the choices are on the new
 27. Things you mark to keep show a small lock, and are never eaten, given, thrown away or put in a machine.
 28. Press a number in your pack to put something in that belt pocket.
 29. Bring back the last thing you threw away.
-30. A purple dot marks what the Hall does not have yet.
+30. A small H tag marks what the Hall does not have yet.
 
 ## Your chest and the shipping box
 

@@ -17,8 +17,9 @@ let C=null;export const setup=o=>{C=o};           // what main.js lends: OPT, ti
 
 // ================= amounts: one row of buttons used by every shop, box and stove =================
 export const amt={shop:'1',ship:'all',chest:'all',make:'1',cook:'1'};
-const AN={1:'One',5:'Five',10:'Ten',max:'As many as I can',all:'All',half:'Half',pin:'Follow this plan'};
-export const seg=(k,L)=>`<div class="seg" role="group" aria-label="How many">${L.map(v=>`<button data-a="am" data-v="${v}" class="${amt[k]===String(v)?'on':''}" aria-pressed="${amt[k]===String(v)}">${AN[v]}</button>`).join('')}</div>`;
+const AN={1:'One',5:'Five',10:'Ten',max:'All I can',all:'All',half:'Half',pin:'Follow this plan'};
+const SW={shop:'Buy',ship:'Put in',chest:'Move',make:'Make',cook:'Cook'};
+export const seg=(k,L)=>`<div class="seg" role="group" aria-label="How many"><span>${SW[k]}</span>${L.map(v=>`<button data-a="am" data-v="${v}" class="${amt[k]===String(v)?'on':''}" aria-pressed="${amt[k]===String(v)}">${AN[v]}</button>`).join('')}</div>`;
 export const setAmt=(k,v)=>{amt[k]=v;snd.play('move')};
 // how much of a pile of n the chosen amount means
 export const part=(k,n)=>amt[k]==='half'?Math.ceil(n/2):amt[k]==='1'?1:n;
@@ -55,13 +56,15 @@ export const markCount=()=>mk?.n||0;
 
 // ================= signs that float over people and things =================
 const texs={};function tex(k){if(texs[k])return texs[k];const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');const t=texs[k]=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
-  const disc=(f,s='#fffdf6')=>{x.fillStyle=s;x.beginPath();x.arc(48,48,44,0,7);x.fill();x.fillStyle=f;x.beginPath();x.arc(48,48,37,0,7);x.fill()};x.textAlign='center';x.textBaseline='middle';
-  if(ITEMS[k]){disc('#fffdf6','#ffc83a');const im=new Image;im.onload=()=>{x.drawImage(im,14,14,68,68);t.needsUpdate=true};im.src=icon(k)}
-  else if(k==='story'){disc('#e39c18');x.fillStyle='#fff';x.beginPath();for(let i=0;i<8;i++){const a=i*PI/4-PI/2,r=i%2?9:29;x.lineTo(48+Math.cos(a)*r,48+Math.sin(a)*r)}x.fill()}
-  else if(k==='heart'||k==='bday'){disc(k==='bday'?'#d0432b':'#fffdf6',k==='bday'?'#fffdf6':'#f0a8a0');x.fillStyle=k==='bday'?'#fff':'#e0584a';x.beginPath();x.moveTo(48,72);x.bezierCurveTo(14,48,24,22,48,38);x.bezierCurveTo(72,22,82,48,48,72);x.fill()}
-  else if(k==='mail'){disc('#4f86b0');x.fillStyle='#fff';x.fillRect(24,33,48,32);x.strokeStyle='#4f86b0';x.lineWidth=5;x.beginPath();x.moveTo(25,36);x.lineTo(48,53);x.lineTo(71,36);x.stroke()}
-  else if(k==='down'){disc('#2f7a5c');x.fillStyle='#fff';x.beginPath();x.moveTo(48,72);x.lineTo(24,44);x.lineTo(39,44);x.lineTo(39,24);x.lineTo(57,24);x.lineTo(57,44);x.lineTo(72,44);x.fill()}
-  else{disc('#d0432b');x.fillStyle='#fff';x.fillRect(43,24,10,30);x.beginPath();x.arc(48,66,6.5,0,7);x.fill()}
+  // each sign is the thing itself, cut out with a dark edge so it shows against grass, snow and night
+  const INK='#1d2b22',PAPER='#f6f9f0',poly=(p,f)=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.lineWidth=9;x.lineJoin='round';x.strokeStyle=INK;x.stroke();x.fillStyle=f;x.fill()},heart=(f,y=0)=>{x.beginPath();x.moveTo(48,78+y);x.bezierCurveTo(4,48+y,20,14+y,48,34+y);x.bezierCurveTo(76,14+y,92,48+y,48,78+y);x.lineWidth=9;x.strokeStyle=INK;x.stroke();x.fillStyle=f;x.fill()};
+  if(ITEMS[k]){x.fillStyle=INK;x.beginPath();x.arc(48,42,38,0,7);x.fill();x.beginPath();x.moveTo(36,74);x.lineTo(60,74);x.lineTo(48,94);x.fill();x.fillStyle=PAPER;x.beginPath();x.arc(48,42,33,0,7);x.fill();const im=new Image;im.onload=()=>{x.drawImage(im,17,11,62,62);t.needsUpdate=true};im.src=icon(k)}
+  else if(k==='story'){x.lineWidth=7;x.strokeStyle=INK;x.beginPath();x.arc(48,20,13,PI,0);x.stroke();poly([[24,30],[34,18],[62,18],[72,30]],'#b98d62');poly([[27,34],[69,34],[64,78],[32,78]],'#f5b921');poly([[30,80],[66,80],[66,88],[30,88]],'#b98d62');x.fillStyle='#fff3c4';x.beginPath();x.moveTo(48,42);x.bezierCurveTo(60,56,58,70,48,70);x.bezierCurveTo(38,70,36,56,48,42);x.fill()}
+  else if(k==='heart')heart('#f09a8c');
+  else if(k==='bday'){poly([[16,40],[80,40],[80,84],[16,84]],'#b0507a');poly([[10,26],[86,26],[86,42],[10,42]],'#c9698f');x.fillStyle='#f5b921';x.fillRect(42,26,12,58);x.lineWidth=7;x.strokeStyle='#f5b921';for(const s of[-1,1]){x.beginPath();x.ellipse(48+s*13,17,12,7,s*-.5,0,7);x.stroke()}}
+  else if(k==='mail'){poly([[10,24],[86,24],[86,74],[10,74]],PAPER);x.lineWidth=6;x.strokeStyle=INK;x.beginPath();x.moveTo(12,28);x.lineTo(48,54);x.lineTo(84,28);x.stroke()}
+  else if(k==='down')poly([[48,88],[14,50],[34,50],[34,12],[62,12],[62,50],[82,50]],'#8fc455');
+  else{poly([[22,16],[74,12],[78,82],[26,86]],PAPER);x.fillStyle='#4c5c4d';for(const y of[36,48,60])x.fillRect(34,y,y===60?20:32,5);x.fillStyle='#b0301b';x.beginPath();x.arc(48,17,8,0,7);x.fill()}
   t.needsUpdate=true;return t}
 let signs=[],signT=0,want=[];
 export const signList=()=>want.map(w=>w.k);
@@ -72,7 +75,7 @@ function wants(){const S=X.S,o=[],P=X.P,near=(x,z,r)=>Math.hypot(x-P.pos.x,z-P.p
   if(room==='mine'&&Mi.mine.hole)o.push({k:'down',x:Mi.mine.hole.x,z:Mi.mine.hole.z,y:1.9,through:1});return o}
 export const canAnswer=S=>S.reqs.filter(r=>r&&!r.done&&st.all(S,r.id)>=r.n);
 function stepSigns(dt,on){if((signT-=dt)<0){signT=.3;want=on?wants():[]}if(!on)want=[];
-  want.forEach((w,i)=>{let s=signs[i];if(!s){s=signs[i]=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false}));s.renderOrder=5;X.G.scene.add(s)}const tx=tex(w.k);if(s.material.map!==tx){s.material.map=tx;s.material.needsUpdate=true}s.material.depthTest=!w.through;const x=w.o?w.o.pos.x:w.x,z=w.o?w.o.pos.z:w.z,y=(w.o?w.o.pos.y:ground(x,z))+w.y+(C.still()?0:Math.sin(X.t*2.2+i)*.05);s.position.set(x,y,z);s.scale.setScalar(.46*(w.s||1));s.visible=true});for(let i=want.length;i<signs.length;i++)signs[i].visible=false}
+  want.forEach((w,i)=>{let s=signs[i];if(!s){s=signs[i]=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false}));s.renderOrder=5;X.G.scene.add(s)}const tx=tex(w.k);if(s.material.map!==tx){s.material.map=tx;s.material.needsUpdate=true}s.material.depthTest=!w.through;const x=w.o?w.o.pos.x:w.x,z=w.o?w.o.pos.z:w.z,y=(w.o?w.o.pos.y:ground(x,z))+w.y+(C.still()?0:Math.sin(X.t*2.2+i)*.05);s.position.set(x,y,z);s.scale.setScalar(.5*(w.s||1));s.visible=true});for(let i=want.length;i<signs.length;i++)signs[i].visible=false}
 
 // ================= every moment =================
 let autoT=0,glT=0,lastT='',sel=0,was=0,lowE=false;
