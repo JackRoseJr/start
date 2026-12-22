@@ -96,7 +96,7 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog.pic{padding:0;background:none
 {
 const $ = id => document.getElementById(id), main = $('main'), dlg = $('dlg');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEY = 'game-library', state = { games: [], name: 'Game library', q: '', sort: 'recent', cur: '' };
+const KEY = 'game-library', state = { games: [], name: 'Game library', q: '', sort: 'name', cur: '' };
 let log = {}; try { log = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* starts empty */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) { /* not kept */ } };
 const rec = id => log[id] || (log[id] = { secs: 0, runs: 0, last: 0, fav: false });
