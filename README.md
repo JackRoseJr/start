@@ -8,6 +8,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | --- | --- |
 | **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
 | **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
+| **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
 
 ## Run it
 
@@ -41,6 +42,7 @@ That is enough. A game with no artwork gets a plain cover. Optional fields:
 | `about` | Paragraphs, one per list item |
 | `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
 | `credits` | Credits and licenses |
+| `exit` | `"own"` when the game has its own way back, so the library's Back button stays out of the way |
 | `claude` | Link to the game's page on claude.ai, used when the library itself runs there |
 
 ### Going back to the library
@@ -53,6 +55,7 @@ parent.postMessage({ type: 'library:exit' }, location.origin);
 
 ## Credits
 
+- Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN, so Rally!! needs an internet connection the first time.

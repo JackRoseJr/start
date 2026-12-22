@@ -79,6 +79,43 @@
         ["All shortcuts", "", "F1"]
       ],
       "credits": "By Jack Orville Rose Jr. TimGM6mb SoundFont by Tim Brechbill, GPL-2. Neural Amp Modeler by Steven Atkinson and TONE3000, MIT. ManicRulesGuitar 3.0 opens from the ScaleApp menu."
+    },
+    {
+      "id": "music-toolkit",
+      "title": "Music Toolkit",
+      "path": "games/music-toolkit/index.html",
+      "claude": "https://claude.ai/artifact/9M64dmH37VMsQqtr7JMieW",
+      "exit": "own",
+      "tagline": "157 music tools and a band that plays along in your key.",
+      "genres": ["Music", "Tools"],
+      "version": "2",
+      "added": "2026-12-21",
+      "input": ["Mouse", "Touch", "Keyboard", "MIDI keyboard", "Microphone"],
+      "cover": "games/music-toolkit/art/cover.jpg",
+      "hero": "games/music-toolkit/art/hero.jpg",
+      "shots": [
+        ["games/music-toolkit/art/shot1.jpg", "Sixteen keys that are always in tune, with the band playing"],
+        ["games/music-toolkit/art/shot2.jpg", "The Drum Machine, with four patterns in a chain"],
+        ["games/music-toolkit/art/shot3.jpg", "Choose the band's players, chords and sound"],
+        ["games/music-toolkit/art/shot4.jpg", "The Circle of Fifths"],
+        ["games/music-toolkit/art/shot5.jpg", "Start from what you want to do"]
+      ],
+      "about": [
+        "Open it and play. Sixteen coloured keys are tuned to your song, so nothing you press is a wrong note. Start the band and it backs you with drums, bass and chords in 19 styles.",
+        "The band keeps going under every tool: drum machine, looper, piano, synths, ear trainers, guitar chords, scales, songwriting helpers, a tuner and a metronome.",
+        "Played something good? Keep last minute saves it as an MP3 or WAV, even if you weren't recording."
+      ],
+      "features": ["157 tools", "Band with 19 styles", "Keep the last minute", "Eight drum kits", "Ear and rhythm training", "Works offline"],
+      "controls": [
+        ["Play the lower keys", "", "A to K"],
+        ["Play the upper keys", "", "Q to I"],
+        ["Play chords", "", "1 to 7"],
+        ["Start or stop the band", "", "Shift+Space"],
+        ["Play or stop the open tool", "", "Space"],
+        ["Find a tool, tempo or key", "", "Ctrl+K"],
+        ["Undo", "", "Ctrl+Z"]
+      ],
+      "credits": "By Jack Orville Rose Jr. MP3 files by lamejs, LGPL-3. PDF files by jsPDF, MIT. Archivo and JetBrains Mono fonts, SIL Open Font License."
     }
   ]
 }
