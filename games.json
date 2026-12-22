@@ -2,6 +2,115 @@
   "library": "Game library",
   "games": [
     {
+      "id": "night-and-day",
+      "title": "Night and Day",
+      "path": "games/night-and-day/index.html",
+      "tagline": "Switch the world between night and day to find the way through 96 levels.",
+      "genres": [
+        "Platformer",
+        "Puzzle"
+      ],
+      "version": "5.0",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/night-and-day/art/cover.jpg",
+      "hero": "games/night-and-day/art/hero.jpg",
+      "shots": [
+        [
+          "games/night-and-day/art/shot1.jpg",
+          "Night spreads out from Lumi and takes the day with it"
+        ],
+        [
+          "games/night-and-day/art/shot2.jpg",
+          "The 25th Hour: light the next lantern before the wall gets there"
+        ],
+        [
+          "games/night-and-day/art/shot3.jpg",
+          "The Great Sundial, one hour for every world"
+        ],
+        [
+          "games/night-and-day/art/shot4.jpg",
+          "After dark, lanterns are the only light"
+        ],
+        [
+          "games/night-and-day/art/shot5.jpg",
+          "Violet blocks appear as the wave passes over them"
+        ],
+        [
+          "games/night-and-day/art/shot6.jpg",
+          "Six rays and all three seals"
+        ]
+      ],
+      "about": [
+        "Golden blocks are only there by day. Violet blocks are only there by night. Lumi carries a lantern with both flames in it, and can swap one for the other at any moment, even in mid-air.",
+        "Press the button and the new hour spreads out from where you stand, putting out the sun and lighting the stars as it goes. Fell anyway? Hold a button and turn back time.",
+        "The Great Sundial has cracked. Each of its twenty-four hours is a world with four levels, and finishing them makes that hour whole. Every level has six rays to find, three seals to earn and the ghost of your best run to beat.",
+        "Past the last hour there is a 25th, where time comes apart behind you. It strings together pieces of all the other worlds, in a new order every run, or in the same order for everyone in the daily run."
+      ],
+      "features": [
+        "96 levels in 24 worlds",
+        "Switch day and night at any moment",
+        "Rewind time",
+        "The 25th Hour, an endless chase",
+        "Daily run",
+        "288 seals and eight cloaks",
+        "Ghost of your best run",
+        "Assist options"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Switch day and night",
+          "X",
+          "X, E or click"
+        ],
+        [
+          "Rewind time",
+          "LT",
+          "Q"
+        ],
+        [
+          "Redo",
+          "RT",
+          "F"
+        ],
+        [
+          "Turn the clock",
+          "Right stick",
+          "C / V or mouse wheel"
+        ],
+        [
+          "Drop through a plank",
+          "Down + A",
+          "S + Space"
+        ],
+        [
+          "Restart level",
+          "Back",
+          "R"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Godot Engine (MIT). Lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License."
+    },
+    {
       "id": "lockdown",
       "title": "LockDown",
       "path": "games/lockdown/index.html",

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night and Day</title>
+<meta name="description" content="Switch the world between night and day to find the way through 96 levels.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12132e">
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
+<style>
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2")}
+html,body,#canvas{margin:0;padding:0;border:0}
+body{background:#12132e;overflow:hidden;touch-action:none;height:100vh}
+#canvas{display:block}#canvas:focus{outline:none}
+#status{--k:0;position:fixed;inset:0;overflow:hidden;font-family:Caprasimo,Georgia,serif;transition:opacity .5s;user-select:none}
+#status.gone{opacity:0;pointer-events:none}
+.half{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
+.night{background:radial-gradient(1px 1px at 12% 18%,#fff,#0000 2px),radial-gradient(1.5px 1.5px at 27% 9%,#fff,#0000 2.5px),radial-gradient(1px 1px at 41% 27%,#fff,#0000 2px),radial-gradient(1.5px 1.5px at 63% 12%,#fff,#0000 2.5px),radial-gradient(1px 1px at 78% 31%,#fff,#0000 2px),radial-gradient(1.5px 1.5px at 91% 15%,#fff,#0000 2.5px),radial-gradient(1px 1px at 8% 44%,#fff,#0000 2px),radial-gradient(1px 1px at 55% 41%,#fff,#0000 2px),linear-gradient(#070b24,#2b2f6e 74%,#141a3d 74.1%);color:#cfc2ff}
+.day{background:linear-gradient(#4fa8ff,#d4efff 74%,#6fbf73 74.1%);color:#ffd84d;clip-path:polygon(0 0,calc(var(--k)*116% - 4%) 0,calc(var(--k)*116% - 14%) 100%,0 100%)}
+h1{margin:0;font-weight:400;font-size:clamp(46px,min(12vw,17vh),140px);line-height:1;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.13em #1a1446}
+.day h1{-webkit-text-stroke-color:#7a3a12}
+h1 small{font-size:.38em;color:#fff;margin:0 .35em;vertical-align:.25em}
+p{margin:18px 0 0;font-size:clamp(17px,2.6vh,24px);color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px #1a1446;min-height:1.4em}
+.day p{-webkit-text-stroke-color:#24507e}
+</style>
+<script src="boost.js"></script>
+</head>
+<body>
+<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+<div id="status" role="status" aria-label="Loading Night and Day">
+  <div class="half night"><h1>Night<small>and</small>Day</h1><p>Lighting the lantern</p></div>
+  <div class="half day" aria-hidden="true"><h1>Night<small>and</small>Day</h1><p>Lighting the lantern</p></div>
+</div>
+<script>
+// The engine (Godot 4.7.2, MIT) is stored gzip-compressed in engine.bin and unpacked here.
+const SIZE = { 'index.wasm': ['engine.bin', 10084298], 'index.pck': ['index.pck', 2615876] }, got = {};
+const fetch0 = window.fetch.bind(window), box = document.getElementById('status');
+const say = t => box.querySelectorAll('p').forEach(p => { p.textContent = t; });
+const show = () => box.style.setProperty('--k', Math.min(1, Object.values(got).reduce((a, b) => a + b, 0) / (10084298 + 2615876)));
+window.fetch = async (u, o) => {
+  const name = String(u.url || u).split(/[?#]/)[0].split('/').pop(), f = SIZE[name];
+  if (!f) return fetch0(u, o);
+  const r = await fetch0(f[0] + (name === 'index.pck' ? '?v=5ab5130b' : '')); if (!r.ok) throw new Error('Could not load ' + f[0] + ' (' + r.status + ')');
+  let s = r.body.pipeThrough(new TransformStream({ transform(c, k) { got[name] = (got[name] || 0) + c.length; show(); k.enqueue(c); } }));
+  if (name === 'index.wasm') s = s.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(s, { headers: { 'content-type': name === 'index.wasm' ? 'application/wasm' : 'application/octet-stream' } });
+};
+</script>
+<script src="index.js"></script>
+<script>
+{
+  const engine = new Engine({ args: [], canvasResizePolicy: 2, executable: 'index', mainPack: 'index.pck', focusCanvas: true, gdextensionLibs: [], fileSizes: { 'index.pck': 2615876, 'index.wasm': 39514754 } });
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) say('This browser is missing: ' + missing.join(', '));
+  else engine.startGame({}).then(() => { box.classList.add('gone'); setTimeout(() => box.remove(), 600); }, e => { console.error(e); say('Night and Day could not start: ' + (e.message || e)); });
+}
+</script>
+</body>
+</html>
