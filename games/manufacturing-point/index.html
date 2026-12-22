@@ -9,7 +9,7 @@
 <!-- Manufacturing Point Plant Simulator — Release 1.0 (official). Produced by Jack Orville Rose Jr. -->
 <meta charset="utf-8">
 <script>/* build stamp: if a newer build is on the server than this (possibly cached) page, reload once with a cache-busting query */
-window.MP_BUILD='2026-12-21-r50';window.MP_RELEASE='2.0.0';window.MP_UPDATED='2026-12-22T03:44:00Z';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.build||j.build===window.MP_BUILD)return;var k='mp.reloadFor';if(sessionStorage.getItem(k)===j.build)return;sessionStorage.setItem(k,j.build);var u=new URL(location.href);u.searchParams.set('b',j.build);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
+window.MP_BUILD='2026-12-22-r61';window.MP_RELEASE='2.1.0';window.MP_UPDATED='2026-12-22T04:58:00Z';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.build||j.build===window.MP_BUILD)return;var k='mp.reloadFor';if(sessionStorage.getItem(k)===j.build)return;sessionStorage.setItem(k,j.build);var u=new URL(location.href);u.searchParams.set('b',j.build);location.replace(u.toString());}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manufacturing Point Plant Simulator</title>
 <meta name="description" content="Manufacturing Point: a 3D industrial campus simulator. Run production lines, answer alarms, explore over 2,000 stations and learn quality and safety with practice games and courses.">
@@ -19,13 +19,13 @@ window.MP_BUILD='2026-12-21-r50';window.MP_RELEASE='2.0.0';window.MP_UPDATED='20
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Manufacturing Point">
-<link rel="stylesheet" href="mp-improve.css?v=1">
+<link rel="stylesheet" href="dist/improve.css?v=2026-12-22-r61">
 
 <meta name="author" content="Jack Orville Rose Jr.">
 <meta name="version" content="1.0.1">
 <meta name="generator" content="Manufacturing Point Release 1.0.1 — produced by Jack Orville Rose Jr.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<link href="offline-fonts/fonts.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="offline-fonts/fonts.css" rel="stylesheet"></noscript>
+<link rel="preload" href="offline-fonts/roboto.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="offline-fonts/bigshoulders-700.woff2" as="font" type="font/woff2" crossorigin><link href="offline-fonts/fonts.css" rel="stylesheet"><link rel="preload" href="dist/app.js?v=2026-12-22-r61" as="script">
 <style>
 /* VOICE: a plant control room — calm, exact, nothing decorative; colour only when something is abnormal.
    IDEA: an ISA-101 high-performance HMI laid over a live 3D campus.
@@ -180,7 +180,7 @@ body.estop #top{box-shadow:inset 0 -3px 0 var(--bad)}
 
 @media (prefers-reduced-motion:reduce){.dot.bad{animation:none}#panel,#nav,.toast{transition:none}}
 </style>
-<script defer src="ll-data.js"></script><script defer src="ql-data.js"></script>
+<script>/* only a campus started from a Lessons Learned case needs the case list before the plant data */if(/[?&]llp=/.test(location.search))document.write('<script defer src="dist/ll-data.js?v=2026-12-22-r61"><\/script>');</script>
 <script>/* Graphics engine. Auto uses WebGL for now; WebGPU (Three.js r187 WebGPURenderer, gpu/*.js) is a beta you pick in the Engine menu or with ?gpu=webgpu.
  Choice: Engine menu, ?gpu=webgpu|webgl|auto, saved as mp.gpu. A browser whose WebGPU failed once is remembered (mp.gpu.bad) and uses WebGL. */
 (function(){var LS={};try{LS.p=localStorage.getItem('mp.gpu');LS.b=localStorage.getItem('mp.gpu.bad');}catch(e){}
@@ -196,7 +196,7 @@ if(use){var post='./gpu/post.js?v=3';im["three"]="./gpu/three.js?v=3";
  ["EffectComposer","RenderPass","UnrealBloomPass","OutputPass","ShaderPass","GTAOPass"].forEach(function(n){im["three/addons/postprocessing/"+n+".js"]=post;});
  im["three/addons/objects/Sky.js"]="./gpu/sky.js?v=3";}
 else im["three"]=B+"three.module.min.js";
-document.write('<script type="importmap">'+JSON.stringify({imports:im})+'<\/script>');
+document.write('<script type="importmap">'+JSON.stringify({imports:im})+'<\/script>'+(use?'':'<link rel="modulepreload" href="'+B+'three.core.min.js"><link rel="modulepreload" href="'+B+'three.module.min.js"><link rel="modulepreload" href="dist/world.js?v=2026-12-22-r61">'));
 document.addEventListener('DOMContentLoaded',function(){var sel=document.getElementById('gpuSel');if(!sel)return;var G=window.MP_GPU;
  sel.value=G.pref;var run=G.api==='webgpu'?'WebGPU':'WebGL';
  sel.parentNode.title='Graphics engine — running '+run+(G.pref==='webgpu'&&G.api==='webgl'?(G.has?' (WebGPU failed on this browser)':' (this browser has no WebGPU)'):'')+'. Changing it reloads the page.';
@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded',function(){var sel=document.getElem
  if(note)setTimeout(function(){if(window.SIM&&SIM.toast)SIM.toast('WebGPU could not start here, so the game is using WebGL','warn');},4000);});})();
 </script>
 <style>body.ty-on>*:not(#ty):not(#ty-cv):not(#ty-end):not(.ty-float):not(#ll-scrub):not(#ty-setup):not(#kp-story):not(#ll):not(#ll-out):not(#modal):not(#ty-nav):not(#ty-tip):not(#kpn-btn):not(#kpn-toast):not(#ll-cap):not(#mp-grip):not(#mp-phone):not(#qu-ov):not(#mpw-bar):not(#mp-uictl):not(#mp-setup):not(#qu-load):not(script):not(style){display:none!important}</style>
-<link rel="stylesheet" href="ui-polish.css?v=14"><link rel="stylesheet" href="v2.css?v=1"><link rel="stylesheet" href="shift.css?v=1">
+<link rel="stylesheet" href="dist/app.css?v=2026-12-22-r61">
 <style>/* start screen campus picker (also injected by mp-start.js) */#kp-campbox{max-width:620px;margin:0 auto 22px;text-align:left;background:#10161bcc;border:1px solid #2b3744;border-left:4px solid #ffcf1f;border-radius:10px;padding:12px 14px;backdrop-filter:blur(6px)}#kp-campbox label{display:block;margin-bottom:6px}#kp-campbox label small{color:#8e9aa3;margin-left:6px}#kp-campbox input,#kp-campbox select{width:100%;box-sizing:border-box;background:#0b1014;color:#e7ecef;border:1px solid #2b3744;border-radius:8px;padding:9px 10px;font:inherit;margin-bottom:6px}#kp-campinfo{color:#b7c2ca;font-size:14px;min-height:38px}#kp-campinfo small{color:#8e9aa3}</style>
 </head>
 <body>
@@ -243,11 +243,6 @@ document.addEventListener('DOMContentLoaded',function(){var sel=document.getElem
 <div id="tip" hidden></div>
 <div id="nogl" hidden><h3>3D view unavailable</h3><p>The 3D engine could not start (no WebGL, or the engine failed to download). Every console, calculator and scenario still works.</p></div>
 <div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mhd"><h3 id="mTitle"></h3><button class="icon" data-act="mclose" aria-label="Close">✕</button></div><div id="mBody"></div></div></div>
-<script defer src="qu-data-1.js?v=3"></script><script defer src="qu-data-2.js?v=3"></script><script defer src="qu-data-3.js?v=3"></script><script defer src="qu-data-p1.js?v=2"></script><script defer src="qu-data-p2.js?v=2"></script><script defer src="qu-data-p3.js?v=2"></script><script defer src="qu-data-p4.js?v=1"></script><script defer src="qu-data-p5.js?v=1"></script><script defer src="qu-data-p6.js?v=1"></script><script defer src="qu-data-p7.js?v=1"></script><script defer src="qu-data-p8.js?v=1"></script><script defer src="qu-data-p9.js?v=1"></script><script defer src="qu-data-p10.js?v=1"></script><script defer src="qu-data-p11.js?v=1"></script><script defer src="qu-data-p12.js?v=1"></script><script defer src="qu-data-p13.js?v=1"></script><script defer src="qu-data-p14.js?v=1"></script><script defer src="qu-data-hq.js?v=1"></script><script defer src="qu-data-so.js?v=1"></script><script defer src="park-teach.js?v=2"></script><script defer src="park-teach-a.js?v=1"></script><script defer src="park-teach-b.js?v=1"></script><script defer src="park-teach-c.js?v=1"></script><script defer src="park-teach-d.js?v=1"></script><script defer src="park-teach-e.js?v=1"></script><script defer src="park-teach-f.js?v=1"></script>
-<script defer src="mp-data.js?v=22"></script>
-<script defer src="mp-engine.js?v=3"></script>
-<script defer src="mp-matclass.js?v=1"></script><script defer src="mp-actions.js?v=6"></script>
-<script defer src="mp-boot.js?v=1"></script>
 <!-- 3D world module: loaded last (end of body) -->
 <style id="kp-css">
 #mp-updated{position:fixed;right:8px;bottom:max(6px,env(safe-area-inset-bottom));z-index:2;font:8pt/1.2 Barlow,system-ui,sans-serif;color:#9aa6ae;background:rgba(10,13,16,.75);padding:2px 6px;border-radius:4px;pointer-events:none;text-align:right}#kp-start{position:fixed;inset:0;z-index:99999;background:radial-gradient(1200px 700px at 70% 20%,#1b2630 0,#0c0f12 70%);color:#e7ecef;font:16px/1.45 Barlow,system-ui,sans-serif;overflow:auto;display:flex;flex-direction:column}
@@ -298,17 +293,9 @@ body.kp-play #kp-modebtn{display:none}
 </div>
 <div id="kp-ctl"><button data-act="mkNav" data-v="-1" aria-label="Previous step">◀</button><button data-act="mkAuto" id="kp-auto">▶ Auto</button><button data-act="mkNav" data-v="1" aria-label="Next step">▶</button><button data-kpn="toggle" title="Narration on/off (N)">🔇 Narration</button><button data-kpn="voice" title="Change voice (Y)">🗣</button><button data-act="mkRec" id="kp-recbtn" title="Play the whole run and save it as a video">⏺ Export MP4</button><button data-act="mkStop">Exit</button></div><div id="kp-rec" hidden><span class="rd"></span><b id="kp-rec-t">Recording</b> <button data-act="mkRecStop">Cancel</button></div><button id="kp-hudtog">▾ Hide steps</button><button id="kp-modebtn" hidden>☰ Menu</button>
 <script>/* start-screen clicks made before the game code has loaded are remembered and replayed by mp-ready.js */
-(function(){var ids=['kp-sb','kp-go','kp-ty','kp-ll','kp-qu','kp-key'];document.addEventListener('click',function(e){if(window.__mpReady)return;var b=e.target.closest&&e.target.closest('button');if(!b||ids.indexOf(b.id)<0)return;e.preventDefault();e.stopImmediatePropagation();if(b.id==='kp-ll'){window.__llEarly=true;var st=document.getElementById('kp-start');document.body.classList.add('ty-on');st.hidden=true;(function w(){if(!window.LLDATA||!window.QLDATA)return setTimeout(w,30);import('./ll.js?v=13').then(function(){window.KPLessons.start(window.__lld);}).catch(function(err){alert('Lessons Learned failed to load: '+err.message);location.href=location.pathname;});})();return;}window.__startQ=b.id;document.querySelectorAll('#kp-start .mp-wait').forEach(function(x){x.classList.remove('mp-wait');});b.classList.add('mp-wait');},true);})();</script>
-<script defer src="mp-start.js?v=10"></script>
+(function(){var ids=['kp-sb','kp-go','kp-ty','kp-ll','kp-qu','kp-key'];document.addEventListener('click',function(e){if(window.__mpReady)return;var b=e.target.closest&&e.target.closest('button');if(!b||ids.indexOf(b.id)<0)return;e.preventDefault();e.stopImmediatePropagation();if(b.id==='kp-ll'){window.__llEarly=true;var st=document.getElementById('kp-start');document.body.classList.add('ty-on');st.hidden=true;(function w(){if(!window.LLDATA||!window.QLDATA){if(!window.__lld1){window.__lld1=1;var sc=document.createElement('script');sc.src='dist/ll-data.js?v=2026-12-22-r61';document.head.appendChild(sc);}return setTimeout(w,30);}import('./dist/ll.js?v=2026-12-22-r61').then(function(){window.KPLessons.start(window.__lld);}).catch(function(err){alert('Lessons Learned failed to load: '+err.message);location.href=location.pathname;});})();return;}window.__startQ=b.id;document.querySelectorAll('#kp-start .mp-wait').forEach(function(x){x.classList.remove('mp-wait');});b.classList.add('mp-wait');},true);})();</script>
 
-<script defer src="ui-polish.js?v=10"></script>
-<script defer src="learn-data.js"></script><script defer src="learn.js?v=4"></script><script defer src="host.js"></script><script defer src="narr.js?v=8"></script>
-<script defer src="qu.js?v=26"></script>
-<script defer src="mp-panels.js?v=1"></script><script defer src="mp-sound.js?v=1"></script>
-<script defer src="mp-setup.js?v=9"></script>
-<script defer src="mp-ready.js?v=7"></script>
-<script type="module" src="mp-world.js?v=18"></script>
-<script defer src="mp-improve.js?v=2"></script>
-<script defer src="shift.js?v=1"></script><script defer src="v2.js?v=1"></script>
+<script defer src="dist/app.js?v=2026-12-22-r61"></script>
+<script>/* the bundled 3D world, or the separate files when the WebGPU engine swaps some of them */document.write('<script type="module" src="'+(MP_GPU.api==='webgpu'?'mp-world.js':'dist/world.js?v=2026-12-22-r61')+'"><\/script>');</script>
 </body>
 </html>

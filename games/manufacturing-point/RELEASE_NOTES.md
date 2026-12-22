@@ -1,3 +1,33 @@
+# Manufacturing Point 2.1
+
+Produced by Jack Orville Rose Jr.
+
+**Faster**
+- The start screen needs 11 files instead of about 70, and 0.95 MB instead of 1.6 MB.
+- Shifts and campuses open in roughly half to two thirds of the time.
+- The full campus draws each frame with far less work: machines and buildings that are far away or not moving are left alone, a small fixed set of lights replaces hundreds, and graphics programs are prepared once.
+
+**Shift Boss**
+- Four kinds of hands-on repair, chosen by machine: stop the needle, tighten bolts crosswise, build pressure, repeat a start-up sequence.
+- Send your crew to one call while you handle another (C, or Y on a controller).
+- A rush order partway through the shift.
+- Broken machines smoke and spark. Close-ups are no longer blocked by the front wall.
+- Shifts 7, 10 and 11 have fairer targets.
+
+**Tycoon**
+- An advisor shows the next step and the reason for it, and can do it for you.
+- Rebalanced. Before, one cheap plant could earn over a billion dollars a month, some products could not be stored, and no plant could meet its customers' quality limits. Saved companies are converted when you continue them.
+- Offers say whether you have the output and the quality for them. New: add a whole line, upgrade a whole plant, automatic hiring, 8x speed.
+- Machines have recognisable shapes, finished parts move along the lines, and you can see into upgraded plants.
+- Tapping the map to place a building works on touch screens.
+
+**Everywhere else**
+- Lessons Learned remembers which cases you have watched, continues from there, sorts, and can pick one for you.
+- Quality University opens with the course to continue or start, and general subjects come first.
+- Sound and narration buttons sit with the other small controls instead of covering the panels.
+
+---
+
 # Manufacturing Point 2.0
 
 Produced by Jack Orville Rose Jr.

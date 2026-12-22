@@ -1,7 +1,4 @@
-/* Offline fonts: bundled so nothing loads from the internet. Families marked "stand-in" use a close open-licence match. */
-/* Barlow: stand-in Roboto */
-@font-face{font-family:'Barlow';font-style:normal;font-weight:100 900;font-display:swap;src:url(roboto-var.woff) format('woff')}
-@font-face{font-family:'Barlow';font-style:italic;font-weight:100 900;font-display:swap;src:url(roboto-var-italic.woff) format('woff')}
-/* Barlow Condensed: stand-in Big Shoulders */
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:100 550;font-display:swap;src:url(bigshoulders-400.woff) format('woff')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:551 1000;font-display:swap;src:url(bigshoulders-700.woff) format('woff')}
+/* Bundled so nothing loads from the internet, and trimmed to the characters the game uses. Barlow: stand-in Roboto. Barlow Condensed: stand-in Big Shoulders. */
+@font-face{font-family:'Barlow';font-weight:100 900;font-display:swap;src:url(roboto.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:100 550;font-display:swap;src:url(bigshoulders-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:551 1000;font-display:swap;src:url(bigshoulders-700.woff2) format('woff2')}

@@ -14,7 +14,7 @@ function init(){if(S.ctx)return true;var AC=window.AudioContext||window.webkitAu
   src.connect(f);f.connect(g);o.connect(lp);lp.connect(og);og.connect(g);if(p){g.connect(p);p.connect(S.out);}else g.connect(S.out);src.start();o.start();S.voices.push({f:f,g:g,o:o,og:og,p:p,id:null});}
  return true;}catch(e){console.warn('sound',e);S.ctx=null;return false;}}
 S.set=function(on){S.on=!!on;try{localStorage.setItem(KEY,on?'1':'0');}catch(e){}if(on){if(!init()){S.on=false;return;}if(S.ctx.state==='suspended')S.ctx.resume();}else if(S.ctx){S.voices.forEach(function(v){v.g.gain.setTargetAtTime(0,S.ctx.currentTime,.1);});S.ctx.suspend&&setTimeout(function(){if(!S.on&&S.ctx)S.ctx.suspend();},400);}
- var b=document.getElementById('mp-snd');if(b){b.textContent=S.on?'🔊 Sound on':'🔈 Sound off';b.setAttribute('aria-pressed',S.on);}};
+ var b=document.getElementById('mp-snd');if(b){b.textContent=S.on?'🔊 Machines: on':'🔈 Machines: off';b.setAttribute('aria-pressed',S.on);}};
 function build(WS){var o=[],st=WS.st||{};for(var id in st){var w=st[id];if(!w.g)continue;var e=w.g.matrixWorld.elements,d=window.SIM&&SIM.st&&SIM.st[id]&&SIM.st[id].def;o.push({id:id,x:e[12],y:e[13],z:e[14],rec:REC[KIND[d&&d.k]||'def']});}return o;}
 S.tick=function(cam,yaw,WS,dt){if(!S.on||!S.ctx||S.ctx.state!=='running')return;S.tNext-=dt;if(S.tNext>0)return;S.tNext=.12;
  if(!S.list||S.list.n!==Object.keys(WS.st).length){S.list=build(WS);S.list.n=Object.keys(WS.st).length;}
@@ -25,7 +25,7 @@ S.tick=function(cam,yaw,WS,dt){if(!S.on||!S.ctx||S.ctx.state!=='running')return;
   var r=b.s.rec;if(v.id!==b.s.id){v.id=b.s.id;v.f.type=r.nt;v.f.Q.value=r.nq;v.o.frequency.setTargetAtTime(r.tone||80,c,.05);}
   v.f.frequency.setTargetAtTime(r.nf*(b.lv?.5:1),c,.1);v.g.gain.setTargetAtTime(Math.min(1,b.g*1.4)*r.ng*3,c,.12);v.og.gain.setTargetAtTime(r.tone?r.tg*5:0,c,.12);
   if(v.p){var rx=Math.cos(yaw),rz=-Math.sin(yaw);var side=(b.dx*rx+b.dz*rz)/Math.max(4,Math.hypot(b.dx,b.dz));v.p.pan.setTargetAtTime(Math.max(-1,Math.min(1,side)),c,.1);}}};
-function ui(){if(document.getElementById('mp-snd'))return;var b=document.createElement('button');b.id='mp-snd';b.type='button';b.textContent='🔈 Sound off';b.title='Machine sound: louder near running machines, muffled through floors. Click to turn on.';b.onclick=function(){S.set(!S.on);};document.body.appendChild(b);}
+function ui(){if(document.getElementById('mp-snd'))return;var b=document.createElement('button');b.id='mp-snd';b.type='button';b.textContent='🔈 Machines: off';b.title='Machine sound: louder near running machines, muffled through floors. Click to turn on.';b.onclick=function(){S.set(!S.on);};document.body.appendChild(b);}
 document.addEventListener('visibilitychange',function(){if(!S.ctx)return;if(document.hidden)S.ctx.suspend();else if(S.on)S.ctx.resume();});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui);else ui();
 })();

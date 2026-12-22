@@ -2041,7 +2041,7 @@
         "Simulation",
         "Management"
       ],
-      "version": "2.0",
+      "version": "2.1",
       "added": "2026-12-21",
       "input": [
         "Mouse",
@@ -2062,11 +2062,11 @@
         ],
         [
           "games/manufacturing-point/art/shot3.jpg",
-          "Pull a drifting reading back into the green"
+          "Four kinds of repair, depending on the machine"
         ],
         [
           "games/manufacturing-point/art/shot4.jpg",
-          "Five ways to play"
+          "Tycoon: see your lines run and what is sold"
         ],
         [
           "games/manufacturing-point/art/shot5.jpg",
@@ -2075,7 +2075,7 @@
       ],
       "about": [
         "Shift Boss puts you in charge of one plant for four minutes. Diagnose breakdowns, lock machines out, inspect parts and keep people safe while the line keeps moving. Twelve career shifts, a shift of the day, and 245 plants to try at three speeds.",
-        "The rest of the campus is here too: a 257-plant simulator you can walk through, a tycoon mode that starts with an empty field, 39 narrated quality courses, and 250 real industrial failures explained in 3D.",
+        "The rest of the campus is here too: a 257-plant simulator you can walk through, a tycoon mode that starts with an empty field, 103 narrated quality courses, and 250 real industrial failures explained in 3D.",
         "Stations, limits, hazards and safety gear come from each plant's own data. They are simplified for training, so check the current standards before using them at work."
       ],
       "features": [
@@ -2111,6 +2111,11 @@
           "Stop the needle",
           "A",
           "Space"
+        ],
+        [
+          "Send the crew",
+          "Y",
+          "C"
         ],
         [
           "Step back",

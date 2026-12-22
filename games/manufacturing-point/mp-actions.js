@@ -478,7 +478,7 @@ if(S.installPPE)S.installPPE();
 // boot extras
 {const qs=$('#qSel');if(qs){qs.value=S.quality;qs.addEventListener('change',()=>A.quality(qs.value));}$$('[data-act="quality"]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.quality));}
 S.autoRes=(()=>{try{return localStorage.getItem('mp.autores')!=='0';}catch(e){return true;}})();
-const ab0=S.renderPanel;setTimeout(()=>{S.renderTabs2();S.renderNav2();},50);setTimeout(()=>{if(S.loadLib)S.loadLib().then(()=>S.log1('Catalog','3D part library merged into the product catalogs')).catch(()=>{});},4000);
+const ab0=S.renderPanel;setTimeout(()=>{S.renderTabs2();S.renderNav2();},50);setTimeout(()=>{if(window.SBOSS&&SBOSS.on)return;if(S.loadLib)S.loadLib().then(()=>S.log1('Catalog','3D part library merged into the product catalogs')).catch(()=>{});},4000);
 })();
 
 /* ===== Manufacturing Point — generated Safety, Quality and Operations manuals ===== */
