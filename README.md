@@ -176,7 +176,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | **W** | **A Walk in the Woods** A stroll through 500 places in living light or 355 painted styles, with furnished houses, a camera and field notes | Walking and exploring | `games/walk-in-the-woods/` |
 |  | **Wanderkith** A creature-befriending adventure across a photo-real country, with 40 Kith, 11 towns and eight Lanterns to light | Adventure | `games/wanderkith/` |
 |  | **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | Adventure | `games/river-turns/` |
-|  | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | Adventure | `games/wick/` |
+|  | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions, a story in three acts and 100 comforts such as quick travel and quest markers | Adventure | `games/wick/` |
 |  | **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1, 1.2 and 1.3 each add 100 quality of life changes | Survival and horror | `games/wild/` |
 |  | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | Racing | `games/wild-and-wonderful/` |
 |  | **Wildroot** Realistic 3D survival across 190 lands, with a long story, a sandbox and a quiet farming mode | Survival and horror | `games/wildroot/` |

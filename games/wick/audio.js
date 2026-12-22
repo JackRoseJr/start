@@ -25,6 +25,7 @@ const Snd = {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + d);
     o.connect(g); g.connect(dest); o.start(t); o.stop(t + d + .03);
   },
+  tick(last) { if (this.ctx && this.sv) this.tone(last ? 1320 : 880, this.ctx.currentTime, .07, 'square', .22, this.sg); },
   hiss(t, d, vol, freq, dest) {
     const s = this.ctx.createBufferSource(), g = this.ctx.createGain(), f = this.ctx.createBiquadFilter();
     s.buffer = this.noise; f.type = 'bandpass'; f.frequency.value = freq;

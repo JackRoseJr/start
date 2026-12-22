@@ -1012,7 +1012,7 @@
         "Adventure",
         "Comedy"
       ],
-      "version": "2.0.1",
+      "version": "2.1",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -1101,7 +1101,7 @@
         "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
         "That is Act One. In Act Two something enormous under the bay needs tucking in. In Act Three, new in Patch 2.0, everyone is finally asleep and the sun has not come up. A nervous rooster called Reggie joins to find out why, and the trail leads to a clock where it is always three in the morning.",
         "Walk, run, jump, bounce, push blocks and slide on ice through sixteen places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
-        "Between lamps there are 24 side missions, carnival stalls, a forge, an endless staircase, a house to furnish, cooking, fishing, bounties, 21 odd socks, sixteen hats, a foe journal and 48 badges. The full patch notes are in the game's menu."
+        "Between lamps there are 24 side missions, carnival stalls, a forge, an endless staircase, a house to furnish, cooking, fishing, bounties, 21 odd socks, sixteen hats, a foe journal and 48 badges. Patch 2.1 adds 100 comforts: quest markers, quick travel, a list of what is left to find, automatic battles, dark menus, left-handed touch controls and more. The full patch notes are in the game's menu."
       ],
       "features": [
         "16 places and a full story in three acts",
@@ -1117,7 +1117,10 @@
         "Daylight, once you earn it",
         "3 difficulty levels",
         "Choose your own keys",
-        "Save codes",
+        "Quest markers and quick travel",
+        "Automatic battles, if you like",
+        "Dark menus, larger text and gentler timing",
+        "Autosave, backups and save codes",
         "New Game Plus",
         "Works offline"
       ],

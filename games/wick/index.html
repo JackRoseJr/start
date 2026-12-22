@@ -58,7 +58,7 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 @media(max-width:560px){#goal{position:absolute;top:80px;left:0;right:0;width:fit-content}#purse{margin-left:auto}#toast{top:138px}#mini{top:auto;bottom:180px;width:110px}}
 </style>
 <div id="hud" hidden>
-  <div id="top"><div id="party"></div><div id="goal" class="panel"></div><div id="purse" class="panel"><span id="coins">0</span></div><button id="btnM" class="panel" type="button">Menu</button></div>
+  <div id="marks"></div><div id="top"><div><div id="party"></div><div id="glowBox"><u><i id="fieldGlow"></i></u></div></div><div id="goal" class="panel"></div><div id="purse" class="panel"><span id="coins">0</span></div><button id="btnM" class="panel" type="button">Menu</button></div>
   <canvas id="mini" width="150" height="100" aria-hidden="true"></canvas><div id="guide" hidden></div>
   <div id="prompt" hidden><span><kbd class="k">Enter</kbd><kbd class="x">X</kbd><b id="promptText"></b></span></div>
   <div id="pad" aria-label="Movement stick"><div id="nub"></div></div>
@@ -95,13 +95,14 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 <div id="fight" hidden>
   <div id="order" aria-hidden="true"></div><div id="streak" hidden></div><div id="plates"></div><div id="mark" hidden></div>
   <div id="side"><div id="pool" class="panel"><span id="glow"></span><u><i id="glowBar"></i></u><div id="gauge"><span id="gaugeText">Team-Up</span><u><i id="gaugeBar"></i></u></div></div><div id="cards"></div></div>
-  <div id="ring" hidden><i></i><div id="ringOut"></div></div>
-  <div id="meter" class="panel" hidden><span id="meterLabel"></span><div id="bar"><i id="zone"></i><i id="bull"></i><i id="fill"></i><i id="needle"></i></div></div>
+  <button id="autoStop" type="button" hidden>Auto: stop</button>
 </div>
+<div id="ring" hidden><i></i><div id="ringOut"></div></div>
+<div id="meter" class="panel" hidden><span id="meterLabel"></span><div id="bar"><i id="zone"></i><i id="bull"></i><i id="fill"></i><i id="needle"></i></div></div>
 <div id="fx"></div>
 
 <style>
-#map{position:fixed;inset:0;background:#2f8f98;display:grid;place-items:center}#map{align-items:start!important}#map svg{width:100%;height:calc(100vh - 268px);overflow:visible}#map text{font:900 27px var(--show);fill:var(--cream);stroke:var(--ink);stroke-width:7px;paint-order:stroke;text-anchor:middle}
+#map{position:fixed;inset:0;background:#2f8f98;display:grid;place-items:center}#map{align-items:start!important}#map svg{width:100%;height:calc(100vh - 282px);overflow:visible}#map text{font:900 27px var(--show);fill:var(--cream);stroke:var(--ink);stroke-width:7px;paint-order:stroke;text-anchor:middle}
 </style>
 <div id="map" hidden>
 <svg viewBox="-10 -40 1200 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the bay: Wickhaven, Gullsneeze Isle, Saltreed Marsh and the Dark Lighthouse">
@@ -144,7 +145,7 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 #choice.two .list{grid-template-columns:repeat(2,minmax(0,1fr))}#choice.wide{width:min(720px,94vw)}#choice h3{font:900 23px/1.1 var(--show);margin:16px 0 6px;color:#b03a48}#choice .pic{float:right;width:112px;height:112px;border-radius:16px;border:3px solid var(--ink);margin:0 0 8px 12px}#choice.wide .list{position:sticky;bottom:-16px;padding:8px 0 16px;background:var(--cream)}
 #choice.start{right:max(6vw,20px);bottom:max(7vh,20px);width:min(310px,86vw);max-height:94%;background:none;border:0;box-shadow:none;padding:0 0 6px}#choice.start button{min-height:52px;font:900 23px/1 var(--show);box-shadow:0 5px 0 var(--ink);border-width:3px}#choice.start small{font:800 14px Nunito,sans-serif}
 #choice.atlas{left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));width:min(1160px,calc(100vw - 28px));padding:10px 14px}#choice.atlas .list{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#choice.atlas button{padding:3px 9px;font-size:15px;min-height:40px}@media(max-width:1000px){#choice.atlas .list{grid-template-columns:repeat(4,minmax(0,1fr))}}#choice.atlas .tip{min-height:1.3em}#choice.atlas h2{font-size:26px}
-#choice.fight{left:46%;transform:translateX(-50%);bottom:108px;width:410px;padding:12px}#choice.main{width:500px}#choice.main .list{grid-template-columns:repeat(4,minmax(0,1fr))}#choice.main button{padding:4px 9px;gap:4px}#choice.main small{font-size:13px;white-space:nowrap}#choice.fight:not(.main) .list{grid-template-columns:repeat(2,minmax(0,1fr))}#choice.fight .tip{min-height:1.3em;margin-top:7px}#choice.fight h2{font-size:24px;margin-bottom:6px}#choice.fight .list{gap:5px}#choice.fight button{min-height:42px;padding:4px 12px}
+#choice.fight{left:46%;transform:translateX(-50%);bottom:108px;width:410px;padding:12px}#choice.main{width:min(530px,94vw)}#choice.main .list{grid-template-columns:repeat(5,minmax(0,1fr))}#choice.main button{font-size:14.5px;white-space:nowrap;padding-left:10px;padding-right:8px}#choice.main button{padding:4px 9px;gap:4px}#choice.main small{font-size:13px;white-space:nowrap}#choice.fight:not(.main) .list{grid-template-columns:repeat(2,minmax(0,1fr))}#choice.fight .tip{min-height:1.3em;margin-top:7px}#choice.fight h2{font-size:24px;margin-bottom:6px}#choice.fight .list{gap:5px}#choice.fight button{min-height:42px;padding:4px 12px}
 @media(max-aspect-ratio:1/1){#choice.start{right:auto;left:max(6vw,20px)}#choice.start button{min-height:46px}}
 @media(max-width:700px){#choice.atlas .list{grid-template-columns:repeat(2,minmax(0,1fr))}#choice.atlas button{min-height:40px;padding:3px 10px}#map svg{height:calc(100vh - 440px)}#choice.atlas button{font-size:14px;min-height:36px}#gauge{grid-column:1/-1;margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}}
 @media(max-height:480px){#map svg{height:calc(100vh - 150px)!important}#choice.atlas h2,#choice.atlas .tip{display:none}#choice.atlas{padding:7px 9px;bottom:6px}#choice.atlas .list{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#choice.atlas button{min-height:36px;font-size:13px;padding:1px 7px;border-width:2px;white-space:nowrap}}
@@ -161,6 +162,23 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 #more{position:absolute;right:18px;bottom:10px;border:9px solid transparent;border-top:12px solid var(--coral);border-bottom:0;animation:nod .7s infinite alternate}@keyframes nod{to{transform:translateY(4px)}}
 @media(max-width:560px){#face{width:64px;height:64px}#line{font-size:17px;grid-column:1/3}#face{grid-row:1}#who{align-self:center}}
 #iris{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}#iris::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--r,0vmax)*2);height:calc(var(--r,0vmax)*2);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 200vmax var(--ink)}
+#away{position:fixed;inset:0;z-index:40;display:grid;place-content:center;gap:10px;text-align:center;background:#2b1b3dcc;color:var(--cream);font-size:18px;padding:24px}#away b{font:900 clamp(30px,6vw,54px)/1.05 var(--show)}
+#marks .who{position:fixed;left:0;top:0;will-change:transform;width:0;font:900 38px/1 var(--show);color:#ffd23f;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;display:flex;justify-content:center;align-items:flex-end;height:0;white-space:nowrap}#marks .wait{color:#ff9d8f}
+#glowBox{margin-top:4px}#glowBox u{height:9px}#glowBox i{background:var(--butter)}#party .low i{background:var(--coral);animation:low .7s infinite alternate}@keyframes low{to{opacity:.35}}
+#prompt span{pointer-events:auto;cursor:pointer}#sign small{display:block;font:800 18px/1.3 Nunito,sans-serif;-webkit-text-stroke:0;background:var(--ink);width:fit-content;margin:10px auto 0;padding:3px 14px;border-radius:11px}
+#autoStop{position:absolute;right:max(16px,env(safe-area-inset-right));top:56px;pointer-events:auto;min-height:44px;padding:4px 16px;font-weight:800;background:var(--butter);border:3px solid var(--ink);border-radius:13px;box-shadow:0 4px 0 var(--ink)}
+/* Inside the library on a phone, the stick and buttons get their own room in a fight. --phone-* comes from mobile/inside.js. */
+@media(orientation:portrait){.phone-view #side{bottom:calc(var(--phone-b) + 24px)}.phone-view #order{bottom:calc(var(--phone-b) + 182px)}.phone-view #streak{bottom:calc(var(--phone-b) + 188px)}}
+@media(orientation:landscape){.phone-view #side{left:var(--phone-l);right:var(--phone-r)}.phone-view #cards{flex:1;min-width:0}.phone-view .card{flex:1;width:auto;min-width:0;grid-template-columns:1fr auto;padding:6px 9px}.phone-view .card :is(b,em){grid-column:auto}.phone-view .card :is(u,small){grid-column:1/3}.phone-view .card :is(img,em span){display:none}.phone-view #autoStop{right:var(--phone-r);top:10px}}
+#choice.atlas .cancel{display:none}#choice.atlas .tip{max-width:none;min-height:2.6em}#meter{background:var(--cream);border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink)}
+.foehp .plate em{display:block}.foehp .plate{font-size:14px}.bigmap #mini{width:240px}
+#choice.low{left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,94vw)}#choice.low .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hugetext #line,.hugetext #choice p{font-size:27px}.hugetext #choice button{font-size:23px}.hugetext #choice button small{font-size:19px}.hugetext .bubble span{font-size:23px}.hugetext #talk{width:min(920px,calc(100vw - 24px))}.hugetext #goal,.hugetext #toast{font-size:20px}.bigtext #goal,.bigtext #toast{font-size:18px}.bigtext #choice.fight button{font-size:16px}.hugetext #choice.fight button{font-size:18px}.hugetext #choice.main{width:min(620px,94vw)}
+.bigring #ring i,.bigring #ringOut{left:-66px;top:-66px;width:132px;height:132px}
+.cb u i{background:#3a8fe0}.cb .plate i,.cb .card.low i,.cb #party .low i{background:#ff8a1f}.cb #glowBox i,.cb #pool i{background:var(--butter)}.cb #gauge i{background:#8d6cc4}.cb #zone{background:#6fb7f2}.cb .pop.good,.cb .pop.heal{color:#8fd0ff}.cb .pop.bad{color:#ffb066}.cb #ring.good i{background:#6fb7f2aa}.cb #marks .wait{color:#8fd0ff}
+.dark #choice:not(.start),.dark #talk,.dark #goal,.dark #purse,.dark #btnM,.dark .card,.dark #pool,.dark #meter,.dark #bells,.dark #code{background:#2f2444;color:#f6ecd8;border-color:#8f7bb8;box-shadow:0 5px 0 #17102a}.dark #choice:not(.start) button{background:#40325c;color:#f6ecd8;border-color:#8f7bb8}.dark #choice:not(.start) button small{color:#cdb9ea}.dark #choice:not(.start) button.on{background:var(--butter);color:var(--ink);box-shadow:0 3px 0 #17102a}.dark #choice:not(.start) button.on small{color:#5a3a63}.dark #choice:not(.start) .cancel{background:none}.dark #choice.wide .list{background:#2f2444}.dark #who,.dark #choice h3{color:#ffab9c}.dark .card.turn{background:#6a5312}.dark .card small{color:#ffab9c}.dark #gauge.full{color:#ffab9c}.dark .bubble span{background:#2f2444;color:#f6ecd8;border-color:#8f7bb8}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.lefty #pad{left:auto;right:max(18px,env(safe-area-inset-right))}.lefty #btnA{right:auto;left:max(18px,env(safe-area-inset-left))}.lefty #btnB{right:auto;left:104px}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <div id="bells" class="panel" hidden><b id="bellText"></b><button class="up" type="button" aria-label="Up bell"></button><button class="left" type="button" aria-label="Left bell"></button><button class="right" type="button" aria-label="Right bell"></button><button class="down" type="button" aria-label="Down bell"></button></div>
@@ -171,6 +189,7 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 <div id="talk" class="panel" hidden><img id="face" alt=""><b id="who"></b><p id="line"></p><i id="more"></i><button id="skip" type="button">Skip scene</button></div>
 <div id="choice" hidden></div>
 <div id="iris" hidden></div>
+<div id="away" hidden><b id="awayText">Paused</b><span>Press or click anything to carry on.</span></div>
 <div id="live" aria-live="polite"></div>
 
 <script src="../shared/truelight.js" data-look='{"detail":0.7,"scale":0.6,"bump":0.9,"gloss":1,"ao":1,"radius":0.5,"reach":80,"bounce":0.8,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.15,"sharp":0.2,"vig":0,"grain":0,"warm":0.05}'></script>
@@ -187,6 +206,7 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 <script src="act3.js"></script>
 <script src="postcards.js"></script>
 <script src="details.js"></script>
+<script src="qol.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
