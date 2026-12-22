@@ -2,6 +2,107 @@
   "library": "Game library",
   "games": [
     {
+      "id": "dead-mile",
+      "title": "Dead Mile",
+      "path": "games/dead-mile/index.html",
+      "claude": "https://claude.ai/artifact/8BQebnAWTPACs2QFhakWnY",
+      "tagline": "Outrun a zombie horde through eight zones, with the pack always in your rear-view mirror.",
+      "genres": [
+        "Endless runner",
+        "Action"
+      ],
+      "version": "2.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/dead-mile/art/cover.jpg",
+      "hero": "games/dead-mile/art/hero.jpg",
+      "shots": [
+        [
+          "games/dead-mile/art/shot7.jpg",
+          "The County Fair, closed until further notice"
+        ],
+        [
+          "games/dead-mile/art/shot3.jpg",
+          "Snow on Maple Street"
+        ],
+        [
+          "games/dead-mile/art/shot4.jpg",
+          "A train coming the other way on Metro Line 6"
+        ],
+        [
+          "games/dead-mile/art/shot1.jpg",
+          "Downtown, with the horde right behind"
+        ],
+        [
+          "games/dead-mile/art/shot6.jpg",
+          "The corridors of St. Agnes Hospital"
+        ],
+        [
+          "games/dead-mile/art/shot5.jpg",
+          "Shooting a barrel on Interstate 13"
+        ],
+        [
+          "games/dead-mile/art/shot2.jpg",
+          "Route 9, through the corn"
+        ]
+      ],
+      "about": [
+        "The horde is right behind you and it does not tire. Sprint, turn, jump and slide through a ruined city and the country around it. Stumble once and the pack closes in. Stumble again too soon and they have you.",
+        "A car mirror shows what is chasing you. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
+        "Collect serum to buy upgrades and four runners, each with a perk. Finish missions to raise your score multiplier, and start from any zone you have reached."
+      ],
+      "features": [
+        "8 zones",
+        "Live rear-view mirror",
+        "Shotgun and explosions",
+        "4 runners with perks",
+        "37 missions",
+        "Up to 4K, adjusts itself to your computer"
+      ],
+      "controls": [
+        [
+          "Change lane, turn",
+          "Left stick or D-pad",
+          "Left / Right or A / D"
+        ],
+        [
+          "Jump",
+          "A",
+          "Up, W or Space"
+        ],
+        [
+          "Slide",
+          "B",
+          "Down or S"
+        ],
+        [
+          "Shoot",
+          "RB or RT",
+          "F or click"
+        ],
+        [
+          "Adrenaline",
+          "X or LT",
+          "E or Shift"
+        ],
+        [
+          "Look back",
+          "Y or LB",
+          "Q"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/dead-mile/vendor/. Lettering is Overpass (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
+    },
+    {
       "id": "play-along-2",
       "title": "Play-Along Studio 2",
       "path": "games/play-along-2/index.html",
