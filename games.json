@@ -3263,6 +3263,142 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics use three.js (MIT)."
+    },
+    {
+      "id": "rain-walk",
+      "title": "Rain Walk",
+      "path": "games/rain-walk/index.html",
+      "tagline": "A quiet walk through 29 places, from a rainy jungle river to a campfire under the stars.",
+      "genres": [
+        "Simulation",
+        "Exploration",
+        "First person"
+      ],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/rain-walk/art/cover.jpg",
+      "hero": "games/rain-walk/art/hero.jpg",
+      "shots": [
+        [
+          "games/rain-walk/art/shot1.jpg",
+          "The river trail, with clay, ferns and mossy stones"
+        ],
+        [
+          "games/rain-walk/art/camp.jpg",
+          "Night camp, with a fire you can hear"
+        ],
+        [
+          "games/rain-walk/art/aurora.jpg",
+          "Northern lights over a frozen lake"
+        ],
+        [
+          "games/rain-walk/art/park.jpg",
+          "Autumn park, mirrored in the pond"
+        ],
+        [
+          "games/rain-walk/art/sing.jpg",
+          "Singapore under a yellow umbrella"
+        ],
+        [
+          "games/rain-walk/art/canyon.jpg",
+          "Red canyon"
+        ],
+        [
+          "games/rain-walk/art/alley.jpg",
+          "Lantern alley after rain"
+        ],
+        [
+          "games/rain-walk/art/lavender.jpg",
+          "Lavender rows in late sun"
+        ],
+        [
+          "games/rain-walk/art/bayou.jpg",
+          "Cypress bayou"
+        ]
+      ],
+      "about": [
+        "Pick a place and walk. There are 29, and each goes on for as long as you do: jungle river, mountain village, old town, country road, autumn park, gorge, woods, snow, boardwalk, rainforest, New York and Singapore in the rain, a night camp, canyon, dunes, beach, sea cliffs, alps, lavender, bamboo, cherry blossom, rice terraces, wheat, bayou, lava, a cave, a lantern alley and the northern lights.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it. There is nothing to win."
+      ],
+      "features": [
+        "29 endless places",
+        "Rain, snow, mist and four kinds of light",
+        "Black or yellow umbrella",
+        "Mirror reflections in ponds and wet streets",
+        "Campfires, aurora, waterfalls and surf",
+        "Every sound made in code",
+        "Walks by itself or by hand"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Drag the mouse"
+        ],
+        [
+          "Stop or go",
+          "A",
+          "Space"
+        ],
+        [
+          "Hurry",
+          "RT",
+          "Shift"
+        ],
+        [
+          "Go somewhere else",
+          "View",
+          "P"
+        ],
+        [
+          "Umbrella",
+          "X",
+          "U"
+        ],
+        [
+          "Less or more rain",
+          "LB / RB",
+          "Weather panel"
+        ],
+        [
+          "Less or more mist",
+          "D-pad down / up",
+          "Weather panel"
+        ],
+        [
+          "Change the light",
+          "Y",
+          "Weather panel"
+        ],
+        [
+          "Look straight ahead",
+          "R3",
+          ""
+        ],
+        [
+          "Sound on or off",
+          "Weather panel",
+          "M"
+        ],
+        [
+          "Weather and settings",
+          "Start",
+          "Weather button"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
+      "exit": "own",
+      "readme": "A quiet first-person walk through 29 places, from a rainy jungle river to a campfire under the Milky Way"
     }
   ]
 }

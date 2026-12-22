@@ -53,6 +53,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
 | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, eight places and twelve side missions | `games/wick/` |
 | **Tansy Hollow** Grow a farm, make a home, and light the twelve lanterns of a giant oak | `games/tansy-hollow/` |
+| **Rain Walk** A quiet first-person walk through 29 places, from a rainy jungle river to a campfire under the Milky Way | `games/rain-walk/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
@@ -143,3 +144,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Night and Day is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/night-and-day). `games/night-and-day/engine.bin` is the engine, compressed. Its lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License, in `games/night-and-day/fonts/`.
 - Wick and the Long Dusk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/wick/vendor/`), and its lettering is Londrina Solid and Nunito, under the SIL Open Font License 1.1, in `games/wick/fonts/`. Its characters, places, story, music and sounds are made in code.
 - Tansy Hollow is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/tansy-hollow/vendor/`) and the Sansita and Cabin typefaces (SIL Open Font License 1.1, `games/tansy-hollow/fonts/`). Its characters, places, music and sounds are original and made in code.
+- Rain Walk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/rain-walk/vendor/`) and the National Park typeface (SIL Open Font License 1.1, `games/rain-walk/fonts/`). Its places, weather and sounds are made in code.
