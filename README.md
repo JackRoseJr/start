@@ -15,6 +15,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
 | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | `games/fretly/` |
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
+| **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | `games/living-rough/` |
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
 | **Blackdamp** Survival in the West Virginia mountains, above a gas that rises every night | `games/blackdamp/` |
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
@@ -91,5 +92,6 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Time Served is produced by Jack Orville Rose Jr. Its copy of three.js and its license are in `games/time-served/vendor/`. Its characters are fictional, and its state rules and facility details are approximations.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; FreePlay runs entirely from the copy in its own; Blackdamp loads its copy first and only falls back to the CDN.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
+- Living Rough is produced by Jack Orville Rose Jr and built with [Three.js](https://threejs.org) (MIT, `games/living-rough/vendor/`). Its lettering is Barlow, Barlow Condensed and Kalam, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.
 - Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.

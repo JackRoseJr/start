@@ -466,6 +466,47 @@
       "credits": "Produced by Jack Orville Rose Jr. Made with Godot Engine (MIT). Lettering: Rubik Wet Paint, Caveat Brush and Patrick Hand (SIL Open Font License)."
     },
     {
+      "id": "living-rough",
+      "title": "Living Rough",
+      "path": "games/living-rough/index.html",
+      "tagline": "What is in your pockets, and a leaflet with four addresses on it.",
+      "genres": ["Survival", "Life sim", "Open world"],
+      "version": "1.0",
+      "added": "2026-12-21",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/living-rough/art/cover.jpg",
+      "hero": "games/living-rough/art/hero.jpg",
+      "shots": [
+        ["games/living-rough/art/shot1.jpg", "Rain on the way back from the library"],
+        ["games/living-rough/art/shot2.jpg", "The fire is lit from five o'clock"],
+        ["games/living-rough/art/shot3.jpg", "Winter in Old Town"],
+        ["games/living-rough/art/shot4.jpg", "Downtown at closing time"],
+        ["games/living-rough/art/shot6.jpg", "Biscuit, who chose you"],
+        ["games/living-rough/art/shot5.jpg", "Warm, quiet, and nobody asks why you are here"],
+        ["games/living-rough/art/shot7.jpg", "Port Maren, one of six towns"],
+        ["games/living-rough/art/shot8.jpg", "The price of a coffee buys an hour indoors"]
+      ],
+      "about": [
+        "You lost your home last night. Find water, a meal and somewhere to sleep, then start the long way back: ID, an address, a phone, work, savings, a door of your own.",
+        "Every building in the city has an inside. The shelter, the library, the soup kitchen and the clinic keep their own hours, buses run to a timetable, and the weather decides more than you do. The people you meet remember you.",
+        "A stray dog may choose you. Strangers will surprise you. It is a serious game about homelessness, told plainly and with respect."
+      ],
+      "features": ["6 towns to live in", "56 ways it can begin", "5 endings", "A dog who might choose you", "30 small victories", "Photo mode"],
+      "controls": [
+        ["Walk", "Left stick", "W A S D"],
+        ["Look", "Right stick", "Mouse"],
+        ["Use, talk, open", "A", "E"],
+        ["Walk to your goal", "D-pad right", "F"],
+        ["What can I do here", "X", "G"],
+        ["Run", "RT", "Shift"],
+        ["Bag", "Y", "Tab"],
+        ["Journal", "LB", "J"],
+        ["Map", "RB", "M"],
+        ["Phone and pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Built with Three.js (MIT). Lettering: Barlow and Kalam (SIL Open Font License)."
+    },
+    {
       "id": "easymix",
       "title": "EasyMix Studio",
       "path": "games/easymix/index.html",
