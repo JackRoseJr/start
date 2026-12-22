@@ -3001,7 +3001,7 @@
       "claude": "https://claude.ai/artifact/CsWarZifUtUhTjd1inWm3R",
       "tagline": "A Backrooms horror story. It counts to a hundred, and then it comes looking for you.",
       "genres": ["Horror", "Survival"],
-      "version": "1.3",
+      "version": "1.4",
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/oxen-free/art/cover.jpg",
@@ -3018,7 +3018,7 @@
         "While it counts, it covers its eyes and leaves you alone. At a hundred it comes looking. Hide in wardrobes, under desks and in the backs of cars, hold your breath, and do not run unless you have to.",
         "Ten chapters, three endings, and rooms that are laid out differently each time. Contains jump scares, sudden loud sound, flickering light and themes of grief and a missing child."
       ],
-      "features": ["10 chapters", "3 endings", "Rooms change every new game", "Hide, creep and hold your breath", "Three difficulty levels", "Option to reduce flashing and shake"],
+      "features": ["10 chapters", "3 endings", "Rooms change every new game", "Hide, creep and hold your breath", "Three difficulty levels", "Option to reduce flashing and shake", "Plays even when the browser has 3D graphics switched off"],
       "controls": [
         ["Walk", "Left stick", "W A S D"],
         ["Look", "Right stick", "Mouse"],
