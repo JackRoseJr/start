@@ -34,7 +34,7 @@ class Strike { constructor(p, o = {}) { this.p = p.clone(); this.t = -(o.wait ??
 class Boss {
   constructor(name, hp) { this.hp = this.max = hp; this.name = name; this.st = 'wait'; this.t = 0; this.p = V(); this.inv = 0; G.boss = this; }
   go(s) { this.st = s; this.t = 0; }
-  damage() { this.hp--; G.audio.fx('hitboss'); G.shake = .8; G.flash = .25; G.slow = .35; G.fx.emit({ p: this.aim(), n: 34, sp: 10, c: [0xffe08a, 0xffffff], b: 2.5, life: .7, size: .6, kind: 1 }); G.ui.boss(this); if (this.hp <= 0) { this.go('ko'); G.audio.stop(); G.audio.song = null; for (const e of G.ents) if (e.temp) e.rm = true; for (const e of G.ents) if (e instanceof Foe && !e.dead) e.kill(V(0, 0, 1), 1); setTimeout(() => G.level && G.boss === this && G.game.bossDown(), 2300); return true; } return false; }
+  damage() { this.hp--; G.audio.fx('hitboss'); G.shake = .8; G.flash = .25; G.slow = .35; G.fx.emit({ p: this.aim(), n: 34, sp: 10, c: [0xffe08a, 0xffffff], b: 2.5, life: .7, size: .6, kind: 1 }); G.ui.boss(this); if (this.hp <= 0) { G.level.done = G.level.time; this.go('ko'); G.audio.stop(); G.audio.song = null; for (const e of G.ents) if (e.temp) e.rm = true; for (const e of G.ents) if (e instanceof Foe && !e.dead) e.kill(V(0, 0, 1), 1); setTimeout(() => G.level && G.boss === this && G.game.bossDown(), 2300); return true; } return false; }
   touchHit() { const p = P(), c = this.p; return inSpin(c, 1.6, 2.6) || (p.slamR > 0 && flat(c, p.pos) < p.slamR + 1.2) || (p.vel.y < -1 && flat(c, p.pos) < 1.7 && p.pos.y > c.y + 1.2 && p.pos.y < c.y + 3.6); }
   aim() { return V(this.p.x, this.p.y + 1.5, this.p.z); }
   reset() { }

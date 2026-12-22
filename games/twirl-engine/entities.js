@@ -51,7 +51,7 @@ export class Sparks {
   constructor(list) { this.l = list.map(p => ({ p, on: true })); this.m = new THREE.InstancedMesh(...SK().spark(), Math.max(1, list.length)); this.m.frustumCulled = false; this.m.count = 0; this.m.castShadow = true; G.scene.add(this.m); this.o = new THREE.Object3D(); this.combo = 0; this.ct = 0; }
   update(dt) {
     const p = P(), c = V(p.pos.x, p.pos.y + .75, p.pos.z), o = this.o, reach = p.ride === 'plane' ? 2 : 1.15; let n = 0; this.ct -= dt; if (this.ct < 0) this.combo = 0;
-    for (const s of this.l) { if (!s.on) continue; const d = s.p.distanceTo(c); if (d > 70) continue; if (p.can.magnet && !p.dead && !p.ride && d < 5) s.p.lerp(c, Math.min(1, dt * (9 - d))); if (!p.dead && d < reach) { s.on = false; G.audio.fx('spark', this.combo = Math.min(7, this.combo + 1)); this.ct = 1; G.game.spark(1, s.p, true); continue; } o.position.copy(s.p); o.position.y += Math.sin(G.time * 2.6 + s.p.x + s.p.z) * .07; o.rotation.y = G.time * 2.8 + s.p.z; o.updateMatrix(); this.m.setMatrixAt(n++, o.matrix); }
+    for (const s of this.l) { if (!s.on) continue; const d = s.p.distanceTo(c); if (d > 70) continue; if ((p.can.magnet || Save.o.pull) && !p.dead && !p.ride && d < 5) s.p.lerp(c, Math.min(1, dt * (9 - d))); if (!p.dead && d < reach) { s.on = false; G.audio.fx('spark', this.combo = Math.min(7, this.combo + 1)); this.ct = 1; G.game.spark(1, s.p, true); continue; } o.position.copy(s.p); o.position.y += Math.sin(G.time * 2.6 + s.p.x + s.p.z) * .07; o.rotation.y = G.time * 2.8 + s.p.z; o.updateMatrix(); this.m.setMatrixAt(n++, o.matrix); }
     this.m.count = n; this.m.instanceMatrix.needsUpdate = true;
   }
   reset() { }
@@ -116,7 +116,7 @@ export class Foe {
   /** o: a,b patrol endpoints; sp speed */
   constructor(k, p, o = {}) { this.k = k; this.o = o; this.m = GAME.foes[k](); this.ai = this.m.still ? 'lunge' : this.m.fly ? 'fly' : this.m.slides ? 'slide' : 'walk'; this.g = this.m.g; this.p = p.clone(); this.home = p.clone(); this.t = Math.random() * 9; this.dir = 1; this.dead = false; this.v = V(); G.scene.add(this.g); this.a = o.a ?? p; this.b = o.b ?? p; this.len = this.a.distanceTo(this.b); this.u = this.len ? this.a.distanceTo(p) / this.len : 0; this.yaw = 0; this.atk = 0; this.cd = 1; }
   update(dt) {
-    const p = P(), g = this.g; if (!show(this)) return; this.t += dt;
+    const p = P(), g = this.g; if (!show(this)) return; if (!this.dead) dt *= Save.o.foes / 100; this.t += dt;
     if (this.dead) { this.v.y -= 30 * dt; this.p.addScaledVector(this.v, dt); g.position.copy(this.p); g.rotation.x += dt * 12; g.rotation.z += dt * 7; this.life -= dt; if (this.life < 0) { this.gone = true; g.visible = false; G.fx.emit({ p: this.p, n: 8, sp: 3, c: 0xffffff, life: .5, size: .5, kind: 2 }); } return; }
     let mv = 1; const d = flat(this.p, p.pos), dy = p.pos.y - this.p.y;
     if (this.ai === 'lunge') { this.cd -= dt; if (this.atk > 0) { this.atk -= dt * 1.5; if (this.atk <= 0) this.cd = 1.1; } else if (d < 3.1 && this.cd < 0 && Math.abs(dy) < 2.5) { this.atk = 1; G.audio.fx('bonk'); } const want = Math.atan2(p.pos.x - this.p.x, p.pos.z - this.p.z); if (this.atk <= .0 && d < 14) this.yaw = want; const k = this.atk > 0 ? smooth(1, .78, this.atk) * smooth(0, .35, this.atk) : 0; this.m.anim(this.t, 0, k); this.reach = k; g.rotation.y = this.yaw; if (k > .6) { const hd = V(this.p.x + Math.sin(this.yaw) * 1.4, this.p.y, this.p.z + Math.cos(this.yaw) * 1.4); if (touching(hd, .42, 1.2) && p.spinT <= 0 && !(p.vel.y < 0 && p.pos.y > this.p.y + .8)) p.hurt('bite', this.p); } }

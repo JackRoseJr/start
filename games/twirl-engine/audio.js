@@ -5,6 +5,7 @@ import { GAME } from './game.js';
 const f = n => 440 * Math.pow(2, (n - 69) / 12);
 // Songs live in the game (GAME.songs): 16 steps per bar. Chords are MIDI roots + quality.
 // Melody uses scale steps relative to the chord root, '.' = rest.
+const LOUD = { boom: 1, crush: 1, slam: 1, hitboss: 1, zap: 1, die: 1, break: 1, bonk: 1 };
 const SCALE = { M: [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
 
 export class Audio {
@@ -66,7 +67,7 @@ export class Audio {
   }
   /** One-shot effects. p is an optional pitch or strength. */
   fx(k, p = 0) {
-    G.ui?.caption?.(k, p); if (!this.on || this.c.state !== 'running') return; const t = this.c.currentTime, o = k === 'say' ? this.voc : this.sfx, O = (ty, a, b, d, v, at = 0) => this.osc(ty, a, t + at, .004, d, v, o, b), N = (d, v, ty, a, b, q = 1, at = 0) => this.noise(t + at, d, v, ty, a, q, o, b);
+    G.ui?.caption?.(k, p); if (k === 'step' && !Save.o.steps) return; if (k === 'say' && Save.o.aloud && window.speechSynthesis) return; if (!this.on || this.c.state !== 'running') return; const t = this.c.currentTime, soft = Save.o.night && LOUD[k] ? .3 : 1, o = k === 'say' ? this.voc : this.sfx, O = (ty, a, b, d, v, at = 0) => this.osc(ty, a, t + at, .004, d, v * soft, o, b), N = (d, v, ty, a, b, q = 1, at = 0) => this.noise(t + at, d, v * soft, ty, a, q, o, b);
     switch (k) {
       case 'jump': O('triangle', 300, 640, .14, .22); break;
       case 'jump2': O('triangle', 460, 980, .16, .2); O('sine', 900, 1500, .1, .08); break;
@@ -105,6 +106,6 @@ export class Audio {
   }
   rumble(v) {
     if (v > .45) G.ui?.caption?.('rumble'); if (!this.on) return; if (!this.rb) { const c = this.c, n = c.createBufferSource(), b = c.createBiquadFilter(), g = this.rb = c.createGain(); n.buffer = this.nb; n.loop = true; b.type = 'lowpass'; b.frequency.value = 130; g.gain.value = 0; n.connect(b); b.connect(g); g.connect(this.sfx); n.start(); }
-    this.rb.gain.setTargetAtTime(clamp(v) * 1.6, this.c.currentTime, .08);
+    this.rb.gain.setTargetAtTime(clamp(v) * (Save.o.night ? .5 : 1.6), this.c.currentTime, .08);
   }
 }

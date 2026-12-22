@@ -30,7 +30,7 @@ Two games use it: **Frizz and the Nine Sunshards** (the demo) and **Patch and th
 | `sdf.js`, `rig.js` | Organic modeller, eyes, feet, small helpers |
 | `gfx.js`, `audio.js`, `pad.js`, `core.js` | Renderer, sound, controllers, input and saves |
 | `menus.js`, `menus.css` | Settings, extras, save slots, photo mode, counters, and their plain styles |
-| `improvements.js` | The 100 quality-of-life improvements, as listed in the game under Extras |
+| `improvements.js` | The 200 quality-of-life improvements, as listed in the game under Extras |
 
 ## Making a new game
 

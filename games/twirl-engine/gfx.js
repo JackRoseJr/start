@@ -183,7 +183,7 @@ export class Fx {
   }
   /** kind: 0 glow, 1 star, 2 puff, 3 envelope, 4 ring, 5 wrapped sweet, 6 bat */
   emit(o) {
-    const n = o.n ?? 1;
+    let n = o.n ?? 1; const less = Save.o.dots / 100; if (less < 1 && !o.keep) n = n > 1 ? Math.ceil(n * less) : Math.random() < less ? 1 : 0;
     for (let i = 0; i < n; i++) {
       const p = this.p[this.i = (this.i + 1) % PMAX], a = Math.random() * TAU, e = Math.random() * 2 - 1, s = (o.sp ?? 3) * (.4 + .6 * Math.random()), r = Math.sqrt(1 - e * e);
       p.x = o.p.x + (Math.random() - .5) * (o.box ?? .2); p.y = o.p.y + (Math.random() - .5) * (o.box ?? .2); p.z = o.p.z + (Math.random() - .5) * (o.box ?? .2);
@@ -216,6 +216,18 @@ export function makeMotes(t) {
   })); m.frustumCulled = false; m.renderOrder = 6; return m;
 }
 
+// ---------- colour blindness ----------
+// Work out what each kind of colour blindness loses (Machado, Oliveira and Fernandes, 2009) and move it into colours that can be seen.
+const LOSS = {
+  protan: [.152286, 1.052583, -.204868, .114503, .786281, .099216, -.003882, -.048116, 1.051998],
+  deutan: [.367322, .860646, -.227968, .280085, .672501, .047413, -.01182, .04294, .968881],
+  tritan: [1.255528, -.076749, -.178779, -.078411, .930809, .147602, .004733, .691367, .3039],
+};
+export function colourHelp(k) {
+  const m = new THREE.Matrix3(); if (!LOSS[k]) return m; const S = LOSS[k], E = k === 'tritan' ? [1, 0, .7, 0, 1, .7, 0, 0, 0] : [0, 0, 0, .7, 1, 0, .7, 0, 1], out = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { let v = r === c ? 1 : 0; for (let j = 0; j < 3; j++) v += E[r * 3 + j] * ((j === c ? 1 : 0) - S[j * 3 + c]); out.push(v); } return m.set(...out);
+}
+
 // ---------- renderer ----------
 const PRE = {
   low: { h: 720, sh: 1024, bloom: false, rays: 0, fol: .4, aa: 0, sd: 26 }, medium: { h: 1080, sh: 2048, bloom: true, rays: 0, fol: .7, aa: 2, sd: 32 },
@@ -231,15 +243,15 @@ export class Gfx {
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 1); this.fill = new THREE.PointLight(GAME.fill, 0, 9, 1.6);
     this.lamps = Array.from({ length: 4 }, () => new THREE.PointLight(0xffb45a, 0, 16, 1.7)); this.lampPos = [];
     this.coarse = matchMedia?.('(pointer:coarse)').matches;
-    this.post = { uniforms: { tDiffuse: { value: null }, uExp: { value: 1 }, uSat: { value: 1.1 }, uTint: { value: new THREE.Color(1, 1, 1) }, uLift: { value: new THREE.Color(0, 0, 0) }, uIris: { value: 2.6 }, uIC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1.77 }, uRays: { value: 0 }, uSP: { value: new THREE.Vector3() }, uRC: { value: new THREE.Color() }, uFlash: { value: 0 }, uHurt: { value: 0 }, uTime: U.uTime, uSpeed: { value: 0 } },
+    this.post = { uniforms: { tDiffuse: { value: null }, uExp: { value: 1 }, uSat: { value: 1.1 }, uTint: { value: new THREE.Color(1, 1, 1) }, uLift: { value: new THREE.Color(0, 0, 0) }, uIris: { value: 2.6 }, uIC: { value: new THREE.Vector2(.5, .5) }, uAsp: { value: 1.77 }, uRays: { value: 0 }, uSP: { value: new THREE.Vector3() }, uRC: { value: new THREE.Color() }, uFlash: { value: 0 }, uHurt: { value: 0 }, uTime: U.uTime, uSpeed: { value: 0 }, uCon: { value: 1 }, uCB: { value: new THREE.Matrix3() } },
       vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uExp,uSat,uIris,uAsp,uRays,uFlash,uHurt,uTime,uSpeed;uniform vec3 uTint,uLift,uSP,uRC;uniform vec2 uIC;
+      fragmentShader: `varying vec2 vUv;uniform sampler2D tDiffuse;uniform float uExp,uSat,uIris,uAsp,uRays,uFlash,uHurt,uTime,uSpeed;uniform vec3 uTint,uLift,uSP,uRC;uniform vec2 uIC;uniform float uCon;uniform mat3 uCB;
         vec3 aces(vec3 x){mat3 a=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);x=a*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(b*x,0.,1.);}
         void main(){vec2 q=vUv-.5;vec3 c;if(uSpeed>.01){c=vec3(0.);float w=dot(q,q)*uSpeed;for(int i=0;i<6;i++){c+=texture2D(tDiffuse,.5+q*(1.-w*float(i)*.05)).rgb;}c/=6.;}else c=texture2D(tDiffuse,vUv).rgb;
         if(uRays>0.&&uSP.z>0.){vec2 dl=(uSP.xy-vUv)*.045;float dt=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec2 p=vUv+dl*dt;float s=0.;float w=1.;for(int i=0;i<14;i++){vec3 t=texture2D(tDiffuse,p).rgb;s+=max(0.,dot(t,vec3(.3,.5,.2))-1.)*w;p+=dl;w*=.93;}c+=uRC*min(s,10.)*.035*uRays*uSP.z;}
         c*=uExp*uTint;c=aces(c*1.55);c=c+uLift*(1.-c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uSat);c=mix(c,c*c*(3.-2.*c),.22);
         float v=1.-dot(q,q)*.62;c*=v;c=mix(c,vec3(1.),uFlash);c=mix(c,vec3(.85,.1,.2),uHurt*dot(q,q)*1.8);
-        c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;
+        c=clamp(uCB*c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));c=clamp((c-.5)*uCon+.5,0.,1.);c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)/255.;
         vec2 ip=(vUv-uIC)*vec2(uAsp,1.);float d=length(ip);c=mix(c,vec3(.075,.05,.13),smoothstep(uIris-.004,uIris+.004,d));c=mix(c,vec3(1.,.36,.36),smoothstep(.012,.008,abs(d-uIris-.012))*step(uIris,2.4));
         gl_FragColor=vec4(c,1.);}` };
     addEventListener('resize', () => this.size());
@@ -286,7 +298,7 @@ export class Gfx {
     if (this.lampPos.length) { const L = this.lampPos.map(p => [p.distanceToSquared(focus), p]).sort((a, b) => a[0] - b[0]); this.lamps.forEach((l, i) => { const q = L[i]; if (q) { l.position.copy(q[1]); l.intensity = (this.t.lampI ?? 30) * clamp(1.4 - Math.sqrt(q[0]) / 30); } }); }
     const sp = V().copy(c.position).addScaledVector(U.uSun.value, 100).project(c), on = this.pre.rays && sp.z < 1 ? clamp(1.6 - Math.max(Math.abs(sp.x), Math.abs(sp.y))) : 0;
     this.fin.uniforms.uSP.value.set(sp.x * .5 + .5, sp.y * .5 + .5, on); this.fin.uniforms.uRays.value = on > 0 ? (this.t.rays ?? 1) : 0;
-    const o = Save.o; this.fin.uniforms.uExp.value = (this.t.exp ?? 1) * o.bright / 100; this.fin.uniforms.uFlash.value = G.flash * (o.soft ? .2 : 1); G.flash = damp(G.flash, 0, 5, dt); if (this.bloom) this.bloom.strength = (this.t.bloom ?? .35) * o.glow / 100;
+    const o = Save.o, u = this.fin.uniforms; u.uCon.value = o.con / 100; u.uSat.value = (this.t.sat ?? 1.1) * o.sat / 100; if (this.cb !== o.filter) { this.cb = o.filter; u.uCB.value.copy(colourHelp(o.filter)); } U.uFogD.value = this.t.fogD * o.haze / 100; this.fin.uniforms.uExp.value = (this.t.exp ?? 1) * o.bright / 100; this.fin.uniforms.uFlash.value = G.flash * (o.soft ? .2 : 1); G.flash = damp(G.flash, 0, 5, dt); if (this.bloom) this.bloom.strength = (this.t.bloom ?? .35) * o.glow / 100;
     const ph = this.res[1] / (2 * Math.tan(c.fov * Math.PI / 360)) * 2; G.fx.mat.uniforms.uH.value = ph; if (this.motes) this.motes.material.uniforms.uH.value = ph;
     this.r.info.reset(); this.comp.render(dt);
   }
