@@ -2,6 +2,58 @@
   "library": "Game library",
   "games": [
     {
+      "id": "tansy-hollow",
+      "title": "Tansy Hollow",
+      "path": "games/tansy-hollow/index.html",
+      "claude": "https://claude.ai/artifact/2bjiDZVy1CgkhB52WMGPHv",
+      "tagline": "Grow a farm, make a home, and light the twelve lanterns of a giant oak.",
+      "genres": ["Farming", "Life sim"],
+      "version": "2.1",
+      "added": "2026-12-21",
+      "input": ["Controller", "Keyboard and mouse", "Touch"],
+      "cover": "games/tansy-hollow/art/cover.jpg",
+      "hero": "games/tansy-hollow/art/hero.jpg",
+      "shots": [
+        ["games/tansy-hollow/art/shot1.jpg", "A summer field, ready to pick"],
+        ["games/tansy-hollow/art/shot8.jpg", "An evening at home"],
+        ["games/tansy-hollow/art/shot2.jpg", "Lantern Night at the oak"],
+        ["games/tansy-hollow/art/shot10.jpg", "Fourteen levels down in the old mine"],
+        ["games/tansy-hollow/art/shot9.jpg", "Odessa opens the good drawer"],
+        ["games/tansy-hollow/art/shot4.jpg", "Morning in the pasture"],
+        ["games/tansy-hollow/art/shot3.jpg", "The winter festival in the square"],
+        ["games/tansy-hollow/art/shot5.jpg", "Pumpkins at the end of autumn"],
+        ["games/tansy-hollow/art/shot6.jpg", "Fishing off the dock with Elias"]
+      ],
+      "about": [
+        "You answered a notice for a free farm. The only condition: help the hollow light its oak again. Twelve lanterns hang there, and one comes back each time you do something worth remembering.",
+        "Grow twenty-three crops across four seasons, raise animals, fish, cook, and dig through thirty levels of mine. Walk into every building, furnish your house, and keep a greenhouse going through the snow.",
+        "Nine neighbours keep their own hours, and each has a story that unfolds as they come to trust you. Fall in love, get married and raise a child if you like. Every season ends with a festival of its own, a second year brings a new neighbour and an old orchard, and the last lantern brings the ending."
+      ],
+      "features": [
+        "23 crops in 4 seasons",
+        "27 story scenes",
+        "12 interiors and a home to furnish",
+        "A 30-level mine",
+        "4 seasonal festivals",
+        "Courtship, marriage and family",
+        "Changeable controls and larger text",
+        "3 save slots",
+        "Works offline"
+      ],
+      "controls": [
+        ["Move", "Left stick", "WASD or arrows"],
+        ["Run", "B", "Shift"],
+        ["Use what you hold", "X or RT", "Space or click"],
+        ["Talk, open, pick up", "A", "E or right-click"],
+        ["Change item", "LB / RB", "1 to 0, or Q / R"],
+        ["Turn the camera", "Right stick", "Right-drag, or Z / X"],
+        ["Zoom", "", "Mouse wheel"],
+        ["Bag, journal, map", "Y, D-pad up, Select", "I, J, M"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/tansy-hollow/vendor/. Lettering is Sansita and Cabin (SIL Open Font License 1.1). The characters, places, music and sounds are original and made in code by the game."
+    },
+    {
       "id": "wick",
       "title": "Wick and the Long Dusk",
       "path": "games/wick/index.html",
