@@ -3,7 +3,11 @@ import { nature, skyline, pit } from '../../twirl-engine/deco.js';
 import { Save } from '../../twirl-engine/core.js';
 
 /** The moon in the sky heals as moon drops come home. */
-const bite = () => 1 - Object.keys(Save.d.done).filter(k => k[0] !== 'b').length / 18;
+const found = re => Object.keys(Save.d.done).filter(k => re.test(k)).length;
+/** Slices of the moon in the sky, out of 18. The mice eat half once the first story ends. */
+export const moonCount = () => !Save.has('b3') ? Math.min(17, found(/^[jsw]\d/)) : Save.has('b6') ? 18 : 9 + Math.floor(found(/^[dcm]\d/) / 2.001);
+export const moonBite = () => 1 - moonCount() / 18;
+const bite = moonBite;
 const acres = nature({
   bank: [['weed', 2.8, 0, 3.2, .9, 1.7], ['daisy', .7, .1, 2.6, .9, 1.5], ['pumpA', .22, .4, 3.6, .7, 1.4], ['pumpB', .26, .2, 2.6, .8, 1.3], ['pumpG', .1, .4, 3.4, .8, 1.3], ['jack', .16, .4, 3, .8, 1.35], ['bramble', .22, .5, 4, .8, 1.5], ['fence', .1, .35, .7, .95, 1.1, .02], ['eyes', .07, 1.6, 4.5, .9, 1.3, 0], ['rock', .07, .6, 4, .5, 1.1]],
   back: [['corn', 1.5, 3, 8, .9, 1.25], ['corn', .7, 6, 13, 1.1, 1.5], ['maple', .12, 5, 13, .9, 1.35], ['mapleR', .06, 5, 12, .9, 1.4], ['dead', .1, 3.4, 9, .9, 1.35], ['hay', .07, 1.8, 5, .85, 1.15, .05], ['scarecrow', .05, 1.8, 3.6, 1, 1.25, .02]],

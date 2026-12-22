@@ -1,12 +1,13 @@
-// The first half of each of Patch's worlds, and the bosses, written with the engine's level kit.
+// The first half of Patch's first three worlds, the bosses, and the order everything opens in, written with the engine's level kit.
 // s = metres along the path, u = metres to the side, h = height.
 import { G } from '../../twirl-engine/core.js';
 import { rig } from '../../twirl-engine/kit.js';
 import { LV2 } from './levels2.js';
+import { LV3 } from './levels3.js';
 import { Sparks, Chaser, Shard, Ring, Air } from '../../twirl-engine/entities.js';
 
 export const LV = {
-  ...LV2,
+  ...LV2, ...LV3,
   // ---------- WORLD 1: HOLLOW ACRES ----------
   j1: { name: 'Trick or Retreat', kind: 'Pumpkin patch run', world: 0, th: 'acres', par: 80, tip: 'Smash every cauldron in a level and a full-size bar appears by the moon drop.', build() {
     const { b, k, g, x } = rig('acres', 131); b.p.set(0, 0, 4);
@@ -96,9 +97,13 @@ export const LV = {
   } },
   b1: { name: 'Lord Bucket the Bottomless', kind: 'Boss', world: 0, boss: 1, th: 'blaze', tip: 'He is very full and very heavy. Wait until his eyes roll.' },
   b2: { name: 'Granny Ladle', kind: 'Boss', world: 1, boss: 2, th: 'brew', tip: 'If the soup glows, send it back to the kitchen.' },
-  b3: { name: 'Dr. Grimsby Molar', kind: 'Final boss', world: 2, boss: 3, th: 'clinic', tip: 'Everyone has a sweet tooth. Even him.' },
+  b3: { name: 'Dr. Grimsby Molar', kind: 'Boss', world: 2, boss: 3, th: 'clinic', tip: 'Everyone has a sweet tooth. Even him.' },
+  b4: { name: 'Admiral Inkwell', kind: 'Boss', world: 3, boss: 4, th: 'bay', tip: 'Eight arms, one eye, and he keeps throwing the same cannonball.' },
+  b5: { name: 'Jolly Jumbles', kind: 'Boss', world: 4, boss: 5, th: 'fair', tip: 'Somebody wound him up. Wait until he winds down.' },
+  b6: { name: 'King Nibbleton XIII', kind: 'Final boss', world: 5, boss: 6, th: 'palace', tip: 'He will drop everything for a real cheese.' },
+  // doorways between the two halves of the story
+  act1: { name: 'Doorstep Hill', kind: 'Back through the clock', act: 1 }, act2: { name: 'The Thirteenth Hour', kind: 'A door in the clock', act: 2, needs: 'b3', locked: 'Beat Dr. Molar first' },
 };
-export const ORDER = [['j1', 'j2', 'j4', 'j3', 'j5', 'j6', 'b1'], ['s1', 's2', 's4', 's3', 's5', 's6', 'b2'], ['w1', 'w2', 'w4', 'w5', 'w3', 'w6', 'b3']];
-/** How many moon drops there are to find. */
-export const DROPS = ORDER.flat().filter(k => !LV[k].boss).length;
-export const WORLDS = ['Hollow Acres', 'Witchwater Bog', 'Toothache Heights'];
+export const ORDER = [['j1', 'j2', 'j4', 'j3', 'j5', 'j6', 'b1'], ['s1', 's2', 's4', 's3', 's5', 's6', 'b2'], ['w1', 'w2', 'w4', 'w5', 'w3', 'w6', 'b3'],
+  ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'b4'], ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'b5'], ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'b6']];
+export const WORLDS = ['Hollow Acres', 'Witchwater Bog', 'Toothache Heights', 'Barnacle Bay', 'Midnight Carnival', 'Far Side of the Moon'];

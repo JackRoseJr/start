@@ -3,7 +3,7 @@ import { G, Save, Input } from './core.js';
 import { GAME } from './game.js';
 
 /** A level opens when the previous world's boss is beaten; a boss, last in its row, opens when the rest of its world is done. */
-export const unlocked = id => { for (let w = 0; w < GAME.order.length; w++) { const row = GAME.order[w], i = row.indexOf(id); if (i < 0) continue; if (w > 0 && !Save.has('b' + w)) return false; return i < row.length - 1 || row.slice(0, -1).every(x => Save.has(x)); } return false; };
+export const unlocked = id => { const l = GAME.levels[id]; if (l?.act) return !l.needs || Save.has(l.needs); for (let w = 0; w < GAME.order.length; w++) { const row = GAME.order[w], i = row.indexOf(id); if (i < 0) continue; if (w > 0 && !Save.has('b' + w)) return false; return i < row.length - 1 || row.slice(0, -1).every(x => Save.has(x)); } return false; };
 export class Portal {
   constructor(p, id, w, big) {
     this.p = p.clone(); this.id = id; this.s = big ? 1.3 : 1; this.open = unlocked(id); this.m = GAME.skins.portal(p, w, { open: this.open, done: Save.has(id), big, s: this.s, id }); this.g = this.m.g; G.scene.add(this.g);

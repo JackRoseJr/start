@@ -58,7 +58,9 @@ x(8.8, {}, f => k.plat(f, 4.4, 0, { w: 3, d: 3 })); // a gap with a platform
 b.turn('E'); b.cam = 'side';                       // turn, and go side-on
 ```
 
-Also: `k.wheel(f, s, u, { R, n, T, h })` a turning ring of platforms, `k.gust(f, s, u, { y, h, r })` rising air, `k.fly(f, length, rings)` a flight level (mark it `fly: 1`). `bank: 1` or `2` leaves out the hillside where a side-on camera has to stand. They need `skins.wheel` and `skins.gust`; see Patch.
+Also: `k.wheel(f, s, u, { R, n, T, h })` a turning ring of platforms, `k.gust(f, s, u, { y, h, r })` rising air, `k.fly(f, length, rings)` a flight level (mark it `fly: 1`). `bank: 1` or `2` leaves out the hillside where a side-on camera has to stand. `k.carousel(f, s, u, { R, n, T })` turns platforms flat round a pole, `k.cannon(f, s, by, { hi, dh })` fires the hero across a big gap, and `G.level.grav = .5` halves gravity. These need `skins.wheel`, `gust`, `carousel` and `cannon`; see Patch.
+
+A long game can have several hubs. Give a doorway in `levels` an `act` number, say which hub a level belongs to with `actOf(id)`, and build the right one in `buildHub(night, act)`. `scenes.finale` plays an ending part-way through; `scenes.act` plays the first time a hub is entered.
 A world is a row in `order`: any number of levels, with its boss last.
 
 `s` is metres along the piece, `u` is metres sideways, `h` is height.

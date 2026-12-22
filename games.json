@@ -466,7 +466,7 @@
         "3D",
         "Adventure"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -482,47 +482,52 @@
         ],
         [
           "games/patch/art/shot2.jpg",
-          "Plaque Attack: a gobstopper with eleven layers and no manners"
+          "Merry-Go-Wrong: riding a skeleton carousel horse"
         ],
         [
           "games/patch/art/shot3.jpg",
-          "Crop Duster, over floating pumpkin islands"
+          "Huff and Puffer, through the glowing reef"
         ],
         [
           "games/patch/art/shot4.jpg",
-          "Leap of Broth: pumpkins float, for a while"
+          "One Small Step: light gravity on the far side of the moon"
         ],
         [
           "games/patch/art/shot5.jpg",
-          "The big wheel at Stalk Market"
+          "Plaque Attack: a gobstopper with eleven layers and no manners"
         ],
         [
           "games/patch/art/shot6.jpg",
-          "Soot the cat on the midnight rooftops"
+          "Admiral Inkwell, eight arms and one eye"
         ],
         [
           "games/patch/art/shot7.jpg",
-          "Riding the cold green breath of the crypt"
+          "Crop Duster, over floating pumpkin islands"
         ],
         [
           "games/patch/art/shot8.jpg",
-          "The potion works in Double Double Trouble"
+          "The Hall of Terrors"
         ],
         [
           "games/patch/art/shot9.jpg",
+          "King Nibbleton XIII, who ate the moon"
+        ],
+        [
+          "games/patch/art/shot10.jpg",
           "Dr. Grimsby Molar will see you now"
         ]
       ],
       "about": [
         "Every Halloween, Doorstep Hill hoists the Harvest Moon, which is made entirely of candy. Dr. Grimsby Molar, a skeleton dentist, has smashed it and filed the eighteen pieces away. Patch, a white pumpkin who carved himself without a mirror, sets out to knock on every door in the county with Percy, a ghost who is scared of most things.",
-        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, cross graves that fall over on purpose, step onto a haunted big wheel, and fly a broom over floating pumpkin islands. Each of the three worlds has six levels and ends with a boss: Lord Bucket, Granny Ladle and the doctor himself.",
+        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, step onto a haunted big wheel, climb into cannons, and fly a broom over floating pumpkin islands.",
+        "Then the clock strikes thirteen. A door opens to a second hill with three more worlds: a ghost harbour, a midnight carnival and the far side of the moon, where everything falls slowly and the mice have eaten half of what you saved. Each of the six worlds has six levels and a boss.",
         "Smash every cauldron in a level to win a full-size bar, then come back for a gold fang on the clock."
       ],
       "features": [
-        "18 levels in 3 worlds",
-        "3 boss fights",
-        "Full story",
-        "Runs, chases, cat rides and broom flights",
+        "36 levels in 6 worlds",
+        "6 boss fights",
+        "Full story in two acts",
+        "Runs, chases, rides, cannons and broom flights",
         "Time trials",
         "Up to 4K"
       ],
@@ -2834,7 +2839,7 @@
         "Survival",
         "First person"
       ],
-      "version": "3.1.0",
+      "version": "3.3.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2848,24 +2853,29 @@
         ["games/wild/art/shot16.jpg", "Walking with the paper map open, New River Gorge"],
         ["games/wild/art/shot17.jpg", "Sitting down to warm cold hands"],
         ["games/wild/art/shot18.jpg", "Under the New River"],
+        ["games/wild/art/shot22.jpg", "The pack, with what each kind weighs and how long your food will last"],
+        ["games/wild/art/shot21.jpg", "The map, with your markers and every place listed beside it"],
         ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
         ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
         ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
         ["games/wild/art/shot14.jpg", "Stragglers at dusk in Mississippi"],
         ["games/wild/art/shot15.jpg", "A fishing pole at Portland Head Light, Maine"],
-        ["games/wild/art/shot8.jpg", "A camp at Coketon: lodge, hearth, garden and palisade"],
-        ["games/wild/art/shot10.jpg", "36 kinds of tree above the New River Gorge"],
-        ["games/wild/art/shot4.jpg", "Turn your arm over and dress the cut"]
+        ["games/wild/art/shot8.jpg", "A camp at Coketon: lodge, hearth, garden and palisade"]
       ],
       "about": [
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
         "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
+        "Patch 1.2 adds 100 more: take everything in reach at once, make a thing and its parts in one press, move buildings, tidy and light a whole camp, find anything from one box, metric units, dark pages, new controller buttons and a pause key.",
+        "Patch 1.1 adds 100 quality of life changes: search, sort and star your pack, make things in batches, use what is in baskets close by, put markers on the map, change any key, and saves you can go back to or move to another device.",
         "Patch 1.0 adds 100 changes to how it feels in first person: your own body when you look down, weight and breath in every step, climbing, sliding, dodging, diving, charged swings, timed blocks and attacks you can read and step away from. The full list is on the title screen.",
         "Every place has about a hundred buildings near the start and around 65 things to do: repairs, errands, buried boxes, foot races, target ranges, sketching wildlife, people to help and trading posts to spend what you earn.",
         "The rivers, trails, roads, lakes, coasts, cliffs and place names come from OpenStreetMap. Hill heights are estimated, and the settlements, people and supplies are invented."
       ],
       "features": [
+        "Move buildings and run a camp in a few presses",
+        "Search, sort and craft in batches",
+        "Map markers, any key you like, and earlier saves",
         "See your own body, and feel its weight",
         "Climb, slide, dodge, dive and kick",
         "Story in 4 West Virginia places",
@@ -2898,6 +2908,22 @@
         ["Paper map in hand", "Not on a controller", "P"],
         ["Dress your worst wound", "From the pack", "Y"],
         ["Look a tool over", "Not on a controller", "L"],
+        ["Keep gathering", "Hold A", "Hold E"],
+        ["Right tool for what you see", "Bumpers", "5 or middle button"],
+        ["Last tool", "Bumpers", "`"],
+        ["Eat, drink", "From the pack", "6, 7"],
+        ["Walk by yourself", "Not on a controller", "="],
+        ["Blue stays or comes", "Upgrade page", ";"],
+        ["Clear screen", "Not on a controller", "O"],
+        ["Take everything in reach", "Not on a controller", "Shift + E"],
+        ["All your tools", "Bumpers", "9"],
+        ["Other four quick slots", "Not on a controller", "8"],
+        ["Mark where you stand", "Map page", "'"],
+        ["Find anything", "Find tab in the pack", "/"],
+        ["Pause", "Settings", "Backspace"],
+        ["Take a picture, full screen", "Not on a controller", "F9, F10"],
+        ["While placing: line up, nearer, farther", "Not on a controller", "R, Q, X"],
+        ["Save now", "Settings", "F8"],
         ["Light a torch or lamp", "Y", "F"],
         ["Swap tool", "LB, RB", "1 to 4"],
         ["Send Blue looking", "Right stick click", "G"],

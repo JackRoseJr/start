@@ -85,3 +85,4 @@ export const PROPS = {
   sign: ['wood', () => merge([tint(new THREE.BoxGeometry(.14, 1.5, .14).translate(0, .75, 0), 0x6a4a36), tint(new THREE.BoxGeometry(1.4, .4, .08).rotateZ(.08).translate(.2, 1.35, .08), 0xb98a5a), tint(new THREE.BoxGeometry(1.2, .34, .08).rotateZ(-.1).translate(-.15, .9, .08), 0xa87a4a)]), { face: 1 }],
 };
 export const MATS2 = { stonework: () => M.terrain('soft', 'soft', { ts: .8, ss: .8, bump: .7 }), straw: () => M.terrain('grass', 'grass', { ts: 1, ss: 1, bump: .9 }), slimec: () => M.crystal(0x6ae04a), house: () => M.terrain('plate', 'plank', { ts: .4, ss: .28, bump: .7 }) };
+export { box, gable, pane, crookF, tuft, still };
