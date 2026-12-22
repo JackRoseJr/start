@@ -2,6 +2,125 @@
   "library": "Game library",
   "games": [
     {
+      "id": "iron-perimeter",
+      "title": "Iron Perimeter",
+      "path": "games/iron-perimeter/index.html",
+      "claude": "https://claude.ai/artifact/AnhQKFMeseU1EEXf176u5P",
+      "tagline": "Hold the line from a desert gun turret all the way to the edge of a black hole.",
+      "genres": [
+        "Shooter",
+        "Arcade",
+        "Vehicle combat"
+      ],
+      "version": "1.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/iron-perimeter/art/cover.jpg",
+      "hero": "games/iron-perimeter/art/hero.jpg",
+      "shots": [
+        [
+          "games/iron-perimeter/art/shot5.jpg",
+          "Ganymede: Jupiter, auroras and five targets"
+        ],
+        [
+          "games/iron-perimeter/art/shot4.jpg",
+          "Night Harbour, one rooftop nest at a time"
+        ],
+        [
+          "games/iron-perimeter/art/shot1.jpg",
+          "Castaway Coast: five crews to lift out"
+        ],
+        [
+          "games/iron-perimeter/art/shot7.jpg",
+          "Black Sun, the last mission"
+        ],
+        [
+          "games/iron-perimeter/art/shot8.jpg",
+          "The Abyss, in a submersible"
+        ],
+        [
+          "games/iron-perimeter/art/shot3.jpg",
+          "Iron Rail: the gun car on a moving train"
+        ],
+        [
+          "games/iron-perimeter/art/shot6.jpg",
+          "Methane rigs in the haze of Titan"
+        ],
+        [
+          "games/iron-perimeter/art/shot2.jpg",
+          "Skitters on the ice of Europa"
+        ]
+      ],
+      "about": [
+        "They came through the sky at dusk. Take the flak turret, the gunship, the hovertank, the strike jet, a gun car on a moving train, a submersible and a captured alien raider, and push the invasion back across twenty missions.",
+        "The fight starts in a desert canyon and runs through open sea, lava fields, a polar convoy, two cities, the sea floor and an asteroid belt. Four missions are set on real moons: Europa, Enceladus, Titan and Ganymede. The last one is at the edge of a black hole.",
+        "Each battlefield can also be played in seven other modes, from endless waves to boss rush, and Mars Outpost gives you a colony to hold for twelve days with an upgrade to pick after each wave. Level 1 is the standard fight. By level 5 the aliens have two and a half times the health."
+      ],
+      "features": [
+        "20 missions, 7 vehicles",
+        "9 modes",
+        "Mars Outpost with upgrades",
+        "5 difficulty levels",
+        "Bosses up to a mothership",
+        "Draws at up to 4K",
+        "Direct mouse aim and aim assist",
+        "Controller vibration"
+      ],
+      "controls": [
+        [
+          "Aim",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Move",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Fire",
+          "RT",
+          "Left click or Space"
+        ],
+        [
+          "Homing missiles",
+          "RB or X",
+          "Right click or E"
+        ],
+        [
+          "Zoom",
+          "Press right stick",
+          "Middle click or C"
+        ],
+        [
+          "Boost",
+          "LT",
+          "Shift"
+        ],
+        [
+          "Climb, descend",
+          "A, B",
+          "R, F"
+        ],
+        [
+          "Sound on or off",
+          "Back",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/iron-perimeter/vendor/. Lettering is Big Shoulders Display and Saira Semi Condensed (SIL Open Font License 1.1). The machines, worlds, music and sounds are made in code by the game.",
+      "exit": "own"
+    },
+    {
       "id": "dead-mile",
       "title": "Dead Mile",
       "path": "games/dead-mile/index.html",
