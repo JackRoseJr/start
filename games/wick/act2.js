@@ -260,7 +260,7 @@ async function finale() {
   await say('yawn', '...sniff...', 'It is just... when I close my eyes... it is really dark. And it goes on for hundreds of years.'); await say('mort', '...You are afraid of the dark?', 'Three hundred years my family put out every light in the bay for you. Nobody ever thought to ASK.');
   await say('wick', 'You know what I am, right?'); await say('yawn', '...a lamp?'); await say('wick', 'I am a NIGHT light.'); lookAt(20, 2.8); camWant = 7; Snd.play('dawn'); Snd.fx('lamp'); burst(new V3(20, 7, 3), '#ffe08a', 90, 6); await wait(2);
   await say('wick', 'We will keep the lighthouse on low. One slow beam, all night. If you open your eyes, it will be there.'); await say('mort', 'And I shall look after the dimmer switch. Personally. In my slippers.'); await say('yawn', '...and the cocoa?'); await say('tolliver', 'Extra marshmallows, big fella.'); await say('yawn', 'mmm... good night... small... lamp...'); await wait(1.4);
-  S.flags.fin = 1; camWant = zoomed(); save(); await credits(); await enterLater('town'); await say('pim', 'Shhh! Everybody is asleep! It is the correct time to be asleep, and everybody IS!', 'I have never been so happy. I might scream. Quietly.'); toast('The End! Dot has a new problem, and New Game Plus is on the title screen.'); save();
+  S.flags.fin = 1; if (!S.open.includes('fair')) S.open.push('fair'); camWant = zoomed(); save(); await credits(); await enterLater('town'); await say('pim', 'Shhh! Everybody is asleep! It is the correct time to be asleep, and everybody IS!', 'I have never been so happy. I might scream. Quietly.'); toast('The End! Dot has a new problem, and New Game Plus is on the title screen.'); save();
 }
 /* Conversations by lamplight. The first that fits and has not been heard plays when you rest. */
 const CHATS = [
@@ -277,6 +277,9 @@ const CHATS = [
   ['c11', s => s.nimbus, ['oona', 'I slept on the pillow. For research.'], ['wick', 'How was it?'], ['oona', 'I have forgotten how to feel sad.']],
   ['c12', s => s.inNap, ['wick', 'If we are in its dream, are WE dreaming?'], ['mort', 'Do not. I have only just got my head around the sheep.']],
   ['c13', s => s.pickleDone, ['oona', 'The pickles elected a mayor.'], ['wick', 'Good for them.'], ['oona', 'It is you. You won by a landslide.']],
+  ['c15', s => s.inFair, ['tolliver', 'I had a go on the big wheel.'], ['wick', 'How was it?'], ['tolliver', 'It goes up. Then it regrets it.']],
+  ['c16', s => s.blanc, ['oona', 'The Duchess sent us a trifle.'], ['mort', 'That is her nephew. Put the spoon down.']],
+  ['c17', s => s.blanc && s.mort, ['wick', 'Do you miss being a villain?'], ['mort', 'The cape was nice.'], ['wick', 'You still wear the cape.'], ['mort', 'Then no.']],
   ['c14', s => s.fin, ['mort', 'Forty years, and I finally got a good night\'s sleep.'], ['wick', 'And?'], ['mort', 'I overslept. It was MAGNIFICENT.']]
 ];
 const CHATTER = { wick: ['I can see my own nose glow.', 'Left, right, left... I have only got the two.', 'Is it getting dark, or is it me?', 'I should have brought a spare head.'], oona: ['Ooh, a bug! ...I am also a bug.', 'I am NOT circling you. I am exploring in a circle.', 'Noted. Everything is noted.', 'Did anyone else pack nine sandwiches?'], tolliver: ['My knees! I just remembered I have knees.', 'Bit of weather about.', 'Eleven years and nobody moved the marsh.', 'I could murder a kipper. Not literally. We talked it out.'], mort: ['Mind the noise. Someone, somewhere, is napping.', 'These slippers are NOT made for gravel.', 'In my day we had one candle, and we shared it with the moths.', 'I am not lost. I am brooding with direction.'] };

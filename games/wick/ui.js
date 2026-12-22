@@ -15,8 +15,9 @@ function press(a) { if (H.length) H[H.length - 1](a); else fieldPress(a); }
 const pop = f => { const i = H.lastIndexOf(f); if (i >= 0) H.splice(i, 1); };
 const KEY = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', Enter: 'ok', KeyE: 'ok', KeyZ: 'ok', KeyJ: 'ok', Escape: 'back', KeyX: 'back', Backspace: 'back', KeyM: 'menu' };
 addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') { if (e.code === 'Escape') { e.preventDefault(); press('back'); } return; }
   const a = KEY[e.code]; if (!a || e.metaKey || e.ctrlKey || e.altKey) return;
-  e.preventDefault(); if (['up', 'down', 'left', 'right'].includes(a)) held.add(a); if (!e.repeat || a === 'up' || a === 'down') press(a);
+  e.preventDefault(); if (['up', 'down', 'left', 'right', 'jump'].includes(a)) held.add(a); if (!e.repeat || a === 'up' || a === 'down') press(a);
 });
 addEventListener('keyup', e => { const a = KEY[e.code]; if (a) held.delete(a); });
 addEventListener('blur', () => held.clear());
@@ -31,7 +32,7 @@ const Pad = {
     const g = list.find(p => p && p.connected); this.gp = g || null; if (!g) { this.x = this.y = 0; this.use(false); return; }
     const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), dead = v => Math.abs(v || 0) < .22 ? 0 : v;
     this.x = clamp(dead(g.axes[0]) + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(dead(g.axes[1]) + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
-    const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
+    this.jump = down(0); const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
     const menu = H.length > 0, ab = S.opts.ab && menu, act = { 0: ab ? 'back' : 'jump', 1: ab ? 'jump' : menu ? 'back' : 'ok', 2: 'ok', 3: menu ? '' : 'menu', 9: menu ? 'ok' : 'menu', 8: menu ? 'back' : 'menu' };
     now.forEach((d, i) => { if (d && !this.was[i] && act[i]) press(act[i]); }); this.was = now;
     const dir = Math.abs(this.x) > .55 || Math.abs(this.y) > .55 ? (Math.abs(this.x) > Math.abs(this.y) ? (this.x > 0 ? 'right' : 'left') : (this.y > 0 ? 'down' : 'up')) : '';
@@ -119,7 +120,7 @@ const win = () => (S.opts.time ? 1.7 : 1) * (1 + .15 * (S.bag.button || 0));
 const auto = () => S.opts.time === 2;
 function score(n) { // counts the press, the streak and the Team-Up gauge
   S.stats[n === 2 ? 'perfect' : n ? 'good' : 'miss']++; if (!B) return n;
-  B.streak = n ? B.streak + 1 : 0; S.stats.streak = Math.max(S.stats.streak, B.streak); gauge(n === 2 ? 9 : n ? 5 : 0); const e = $('streak'); e.hidden = B.streak < 2; e.textContent = B.streak + ' in a row'; return n;
+  B.streak = n ? B.streak + 1 : 0; S.stats.streak = Math.max(S.stats.streak, B.streak); gauge((n === 2 ? 9 : n ? 5 : 0) * (B.team.some(u => wears(u, 'gauge')) ? 1.5 : 1)); const e = $('streak'); e.hidden = B.streak < 2; e.textContent = B.streak + ' in a row'; return n;
 }
 const taps = $('stage'); taps.addEventListener('pointerdown', () => { if (H.length && H[H.length - 1].tap) press('ok'); });
 let ringNo = 0; // only the latest ring may hide the meter

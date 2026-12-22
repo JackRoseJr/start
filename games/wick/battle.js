@@ -124,7 +124,7 @@ function order(list) { // small portraits of who acts next
   for (const u of list.filter(x => alive(x) && !x.gone).slice(0, 7)) { const i = document.createElement('img'); i.src = portrait(u.hero ? u.id : u.d.model || u.id); i.alt = u.name; i.className = u.hero ? 'ours' : ''; e.append(i); }
 }
 function makeHero(id, i) {
-  const HP = [[-2.4, .7], [-3.4, -.8], [-3.7, 1.9]], m = MODELS[id]();
+  const HP = [[-2.4, .7], [-3.4, -.8], [-3.7, 1.9]], m = dress(MODELS[id](), id);
   const u = { hero: 1, id, slot: i, name: HERO[id].name, max: stat(id, 'hp'), hp: S.hp[id], atk: stat(id, 'atk'), def: stat(id, 'def'), mag: stat(id, 'mag'), spd: stat(id, 'spd'), m, home: new V3(HP[i][0], 0, HP[i][1]), mode: 'idle' };
   m.position.copy(u.home); m.rotation.y = 1.15; if (u.hp <= 0) m.rotation.x = -1.4; BV.scene.add(m); return u;
 }
@@ -270,20 +270,21 @@ async function foeTurn(u) {
 const DIFF = [[.62, .85, 1], [1, 1, 1], [1.3, 1.25, 1.25]];
 /* Runs a whole battle. Resolves to 'win', 'ran' or 'lost'. */
 async function battle(types, o = {}) {
-  busy++; skipScene = false; Snd.fx('encounter'); Snd.play(o.practice ? 'jig' : ['yawn', 'landlord'].includes(types[0]) ? 'finale' : o.boss ? 'boss' : 'battle'); await iris(false, .4);
+  busy++; skipScene = false; Snd.fx('encounter'); Snd.play(o.practice ? 'jig' : ['yawn', 'landlord', 'blanc'].includes(types[0]) ? 'finale' : o.boss ? 'boss' : 'battle'); if (!o.quick) await iris(false, .4);
   B = { o, team: [], foes: [], used: {}, streak: 0, hurt: 0 }; battleSet(L.id); const old = view, tally = { ...S.stats }; $('hud').hidden = true; $('fight').hidden = false; $('cards').textContent = $('plates').textContent = $('order').textContent = ''; $('streak').hidden = true; gauge(0);
   const FP = { 1: [[2.45, .3]], 2: [[2.1, 1.3], [3.1, -.8]], 3: [[1.9, 1.7], [3.2, .4], [2.2, -1.1]] }[types.length], [ma, mh, mx] = o.practice ? [1, 1, 1] : DIFF[S.opts.diff], ng = o.practice ? 1 : 1 + S.ng * .55;
   S.team.slice(0, 3).forEach((id, i) => { const u = makeHero(id, i); B.team.push(u); makeCard(u); });
   types.forEach((id, i) => {
-    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
-    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng, def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
+    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1) * (o.hx || 1)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
+    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng * (o.ax || 1), def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
     if (gold) m.mat.color.set('#ffcf3f'); m.position.copy(u.home); m.rotation.y = -1.1; BV.scene.add(m); B.foes.push(u); makeCard(u); if (u.big) u.card.classList.add('big');
   });
   view = { scene: BV.scene, cam: BV.cam }; mode = 'battle'; BV.look.set(1.4, .5, 0); BV.zoom = .85; const plates = () => { for (const u of B.foes) if (!u.big) pin(u.card, u.m.position.clone().add(new V3(0, -.12, .3))); }; runs.add(plates);
   await iris(true, .4); bubble(() => over(B.foes[0], 1.7), pick(B.foes[0].d.hi), 2); await tween(1.5, p => { BV.look.x = 1.4 * (1 - p); BV.zoom = .85 + .15 * p; });
+  if (o.encore) toast(`Encore: ${o.encore} of 6`);
   if (o.first) { toast('You got the first bonk in!'); for (const f of B.foes) harm(f, f.max * .22); await wait(.5); }
   if (!S.flags.taught) { S.flags.taught = 1; await say('wick', 'Right. Fighting. A ring closes in on the target, and I press just as it touches the circle.', 'Do it when I attack to hit harder. Do it when THEY attack to block. Press ' + (Pad.on ? 'A, or whatever your controller calls the bottom button.' : small ? 'anywhere on screen.' : 'Space or Enter, or click.')); }
-  let res = ''; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
+  let res = '', retry = false; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
   while (!check()) {
     const q = [...B.team, ...B.foes].map(u => [u, u.spd + Math.random() * .5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     while (q.length) { order(q); const u = q.shift(); if (!alive(u) || u.gone) continue; await (u.hero ? heroTurn(u) : foeTurn(u)); if (check()) break; }
@@ -294,16 +295,17 @@ async function battle(types, o = {}) {
     Snd.fx('level'); B.team.forEach(u => { if (!alive(u)) u.m.rotation.x = 0; }); const cheer = () => { for (const u of B.team) { u.m.position.y = Math.abs(Math.sin(clock * 6 + u.home.x)) * .35; u.m.rotation.y += .06; } }; runs.add(cheer);
     const good = S.stats.good - tally.good, perf = S.stats.perfect - tally.perfect, miss = S.stats.miss - tally.miss, sc = (perf + good * .55) / (good + perf + miss || 1), gr = sc > .82 ? 0 : sc > .62 ? 1 : sc > .4 ? 2 : 3, gold = B.foes[0].gold;
     if (!gr) S.stats.dazzling++; if (!B.hurt) S.stats.clean++; if (gold) S.stats.golden++;
-    const xp = Math.round(types.reduce((a, t) => a + FOE[t].xp, 0) * mx * (1 + S.ng * .4) * (gold ? 1.5 : 1)), coin = Math.round(types.reduce((a, t) => a + FOE[t].coin, 0) * (gold ? 4 : 1) * [1.6, 1.3, 1.1, 1][gr] * (B.team.some(h => wears(h, 'coins')) ? 1.5 : 1));
+    const xp = Math.round(types.reduce((a, t) => a + FOE[t].xp, 0) * mx * (1 + S.ng * .4) * (gold ? 1.5 : 1) * (B.team.some(h => wears(h, 'xp')) ? 1.25 : 1)), coin = Math.round(types.reduce((a, t) => a + FOE[t].coin, 0) * (gold ? 4 : 1) * [1.6, 1.3, 1.1, 1][gr] * (B.team.some(h => wears(h, 'coins')) ? 1.5 : 1));
     S.xp += xp; S.coins += coin; S.stats.coins += coin; S.glow = Math.min(S.maxGlow, S.glow + 4); const loot = [];
     for (const t of types) { S.seen[t] = (S.seen[t] || 0) + 1; const d = DROP[t]; if (d && Math.random() < .6) { S.pantry[d] = (S.pantry[d] || 0) + 1; loot.push(PANTRY[d]); } } await wait(.7);
     if (!o.final) await choose({ title: pick(['Victory!', 'You did a fight!', 'Bonk complete!']), text: [`Timing: ${['Dazzling', 'Bright', 'Glowing', 'Flickering'][gr]}. ${perf} perfect, ${good} good, ${miss} missed.`, `${xp} experience and ${coin} coins`, ...(loot.length ? ['Picked up: ' + loot.join(', ')] : []), pick(['Wick did a small dance. Nobody saw.', 'The satchel smells of victory, and honey.', 'A nearby frog applauded.', 'Oona is writing this down incorrectly.', 'Somebody sneezed. Nobody admits it.', 'The foe left a two-star review.'])], items: [{ label: 'Onwards' }] });
     while (S.xp >= need()) { S.xp -= need(); S.lvl++; Snd.fx('level'); await levelUp(); } runs.delete(cheer);
   }
-  if (res === 'lost') { S.stats.lost++; await wait(.6); await choose({ title: 'Oh dear', text: ['Everyone fell over.', 'You wake at the last lamp, with a blanket and a strongly worded note.', ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: [{ label: 'Try again' }] }); }
+  if (res === 'lost') { S.stats.lost++; await wait(.6); const i = await choose({ title: 'Oh dear', text: ['Everyone fell over.', ...(o.once ? [] : ['Dust yourselves off, or wake at the last lamp with a blanket and a strongly worded note.']), ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: o.once ? [{ label: 'Take a bow' }] : [{ label: 'Try this fight again' }, { label: 'Wake at the last lamp' }] }); retry = !o.once && i === 0; }
   await iris(false, .4); runs.delete(plates); for (const u of [...B.team, ...B.foes]) { BV.scene.remove(u.m); u.m.traverse(q => q.geometry && q.geometry.dispose()); }
   $('fight').hidden = true; $('hud').hidden = false; view = old; mode = 'field'; B = null; Snd.play(AREAS[L.id].music);
-  if (res === 'lost') { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); const c = S.lamp; load(c.area, c.x, c.z, c.f); }
+  if (retry) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); busy--; return battle(types, { ...o, first: false, quick: true }); }
+  if (res === 'lost' && !o.once) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); const c = S.lamp; load(c.area, c.x, c.z, c.f); }
   hud(); save(); await iris(true, .4); busy--; return res;
 }
 const need = () => 22 + S.lvl * 20;

@@ -96,7 +96,7 @@ fragmentShader: `varying vec2 p;uniform float t,dim;uniform sampler2D m;uniform 
 
 function buildArea(id, S) {
   const A = AREAS[id], H = heights(A), g = new THREE.Group(), k = new Kit(), lit = new Kit(), R = rng(id.length * 7919 + 13);
-  const L = { id, A, H, group: g, solids: [], crates: [], spots: [], socks: [], sheep: [], pads: [], drafts: [], belts: [], lamps: [], chests: [], npcs: [], foes: [], rafts: [], t: 0 };
+  const L = { id, A, H, group: g, solids: [], crates: [], spots: [], socks: [], sheep: [], pads: [], drafts: [], belts: [], tickers: [], lamps: [], chests: [], npcs: [], foes: [], rafts: [], t: 0 };
   const top = (x, z) => H.h[Math.floor(z) * A.W + Math.floor(x)] || 0;
   // Ground tiles
   const cells = []; for (let z = 0; z < A.H; z++) for (let x = 0; x < A.W; x++) if (H.h[z * A.W + x] && H.ty[z * A.W + x] !== 'T') cells.push([x, z, H.h[z * A.W + x], TILE[H.ty[z * A.W + x]], H.ty[z * A.W + x]]);
@@ -231,6 +231,6 @@ function buildArea(id, S) {
   const n = 60, fp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { fp[i * 3] = R() * A.W; fp[i * 3 + 1] = 1 + R() * 3.5 + (id === 'light' ? R() * 9 : 0); fp[i * 3 + 2] = R() * A.H; }
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
   L.flies = new THREE.Points(fg, new THREE.PointsMaterial({ color: '#ffe9a0', size: 5, sizeAttenuation: false, transparent: true, opacity: .75, depthWrite: false })); g.add(L.flies);
-  makeWeather(L, R);
+  makeWeather(L, R); if (LIVE[id]) LIVE[id](L, g);
   return L;
 }

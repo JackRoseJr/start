@@ -64,7 +64,7 @@
         "Adventure",
         "Comedy"
       ],
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -110,23 +110,32 @@
         [
           "games/wick/art/shot9.jpg",
           "The Big Yawn, up well past its bedtime"
+        ],
+        [
+          "games/wick/art/shot10.jpg",
+          "The Midnight Carnival, open after the ending"
+        ],
+        [
+          "games/wick/art/shot11.jpg",
+          "Duchess Blancmange expects a standing ovation"
         ]
       ],
       "about": [
         "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
-        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending.",
-        "Walk, jump, bounce and ride through seven places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
-        "Between lamps there are ten side missions, cooking, fishing, bounties, 21 odd socks, a foe journal and twenty badges. The full list of 100 upgrades is in the game's menu."
+        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending. Patch 1.1 adds the Midnight Carnival, which opens once everyone is asleep.",
+        "Walk, jump, bounce and ride through eight places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
+        "Between lamps there are twelve side missions, carnival stalls, cooking, fishing, bounties, 21 odd socks, eight hats, a foe journal and 24 badges. The patch notes are in the game's menu."
       ],
       "features": [
-        "7 places and a full story",
+        "8 places and a full story",
         "4 heroes with 18 Arts",
         "Team-Up moves",
-        "7 boss fights",
-        "10 side missions",
+        "8 boss fights and a boss rush",
+        "12 side missions",
+        "Carnival games, hats and dyes",
         "Charms, cooking and fishing",
         "3 difficulty levels",
-        "Photo mode",
+        "Save codes",
         "New Game Plus",
         "Works offline"
       ],
