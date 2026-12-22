@@ -3,8 +3,8 @@
 <title>Olly Olly Oxen Free</title>
 <meta name="claude:search" content="A first-person 3D horror game set in the Backrooms, played in the browser. You search yellow rooms, an office, a hotel, flooded pools, a car park, a birthday party, a night river road and an endless copy of a family home for a brother lost during hide-and-seek, while a tall creature counts to one hundred and then comes looking. Camcorder look, keyboard, touch and controller play, ten chapters, hiding in wardrobes, under desks and in cars, collectible drawings and three endings. Survival horror, liminal space, creepypasta style.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Courier+Prime:wght@400;700&family=Reenie+Beanie&family=VT323&display=swap">
 <style>
+@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(fonts/courier-prime-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(fonts/courier-prime-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Reenie Beanie';font-weight:400;font-display:swap;src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(fonts/vt323-latin-400-normal.woff2) format('woff2')}
 :root{color-scheme:dark;--ink:#efe6c8;--yel:#d9bf5a;--red:#e0452f;--bg:#0a0906;--osd:"VT323",ui-monospace,monospace;--kid:"Reenie Beanie","Segoe Print",cursive;--type:"Courier Prime","Courier New",monospace}
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.5 var(--type);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -50,9 +50,9 @@ details{max-width:600px}summary{cursor:pointer;min-height:36px;font:23px/1.5 var
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 26px;margin:0;padding:6px 0;font-size:16px}.keys div{display:flex;gap:10px}.keys b{color:var(--yel);min-width:5.4em}
 .pad :focus{outline:3px solid #fff6cf;outline-offset:4px}.pad #dot{opacity:.6}details h2{font:23px/1 var(--osd);margin:18px 0 6px;color:var(--ink)}#padS{margin:0 0 4px;font-size:16px;opacity:.85}
 .warn{font-size:15px;opacity:.85;max-width:38em;margin:16px 0 0}
-#boot{background:var(--bg);display:grid;place-content:center;z-index:60;gap:14px;text-align:center}#boot .t{font:54px/.9 var(--kid);color:#f3e7b6}#boot div.b{width:min(320px,70vw);height:4px;background:#2b2616;margin:auto}#bar{display:block;height:100%;width:0;background:var(--yel);transition:width .2s}
+#boot{background:var(--bg);display:grid;place-content:center;z-index:60;gap:14px;text-align:center}#boot .t{font:54px/.9 var(--kid);color:#f3e7b6}#boot div.b{width:min(320px,70vw);height:4px;background:#2b2616;margin:auto}#bootL{max-width:34em;margin:auto;padding:0 20px}#bootB{justify-content:center;margin:10px 0 0}#bootB[hidden]{display:none}#bar{display:block;height:100%;width:0;background:var(--yel);transition:width .2s}
 </style>
-<div class="lay on" id="boot"><div class="t">olly olly oxen free</div><div class="b"><i id="bar"></i></div><div id="bootL">Turning the lamps on</div></div>
+<div class="lay on" id="boot"><div class="t">olly olly oxen free</div><div class="b"><i id="bar"></i></div><div id="bootL" role="status">Turning the lamps on</div><div class="go" id="bootB" hidden><button id="bR">Try again</button><button id="bS" class="alt">Try lighter graphics</button></div></div>
 <div class="lay" id="menu"><div><h1>olly olly oxen free</h1>
  <p class="in">Twelve years ago your little brother went missing in the middle of a game of hide-and-seek. You were the one counting. Something in the Backrooms never stopped.</p>
  <div class="go"><button id="mCont" hidden>Continue<small></small></button><button id="mNew">New game</button><button id="fs" class="alt">Full screen</button><button id="mLib" class="alt" hidden>Exit to library</button></div>
@@ -78,8 +78,8 @@ details{max-width:600px}summary{cursor:pointer;min-height:36px;font:23px/1.5 var
 <div class="lay" id="choice"><button id="ch1"><b>1</b><span>Run for the door</span></button><button id="ch2"><b>2</b><span>Cover your eyes and take her turn</span></button><button id="ch3"><b>3</b><span></span></button></div>
 <div class="lay" id="end"><div id="endB"></div><h2 id="endT"></h2><div id="endF"><p id="endS"></p><button class="big" id="eM">Back to the menu</button></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-<script>window.THREE||document.write('<script src="vendor/three.min.js"><\/script>')</script>
-<script>if(!window.THREE)document.getElementById("bootL").textContent="The 3D library did not load. Check your connection and reload the page."</script>
+<script src="vendor/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"><\/script>')</script>
+<script>if(!window.THREE){document.getElementById("bootL").textContent="The 3D library did not load. Check your connection.";document.getElementById("bootB").hidden=false;document.getElementById("bR").onclick=document.getElementById("bS").onclick=function(){location.reload()}}</script>
 <script src="js/core.js"></script><script src="js/audio.js"></script><script src="js/seeker.js"></script><script src="js/world.js"></script><script src="js/story.js"></script><script src="js/maps.js"></script><script src="js/pad.js"></script><script src="js/fear.js"></script><script src="js/post.js"></script><script src="js/game.js"></script>
 </body></html>
