@@ -8,7 +8,7 @@
       "claude": "https://claude.ai/artifact/2bjiDZVy1CgkhB52WMGPHv",
       "tagline": "Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea.",
       "genres": ["Farming", "Life sim"],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard and mouse", "Touch"],
       "cover": "games/tansy-hollow/art/cover.jpg",
@@ -344,7 +344,7 @@
         "Stealth",
         "Platformer"
       ],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -670,7 +670,7 @@
         "Racing",
         "Rally"
       ],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -1736,7 +1736,7 @@
         "Guitar",
         "Video"
       ],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-21",
       "input": [
         "Mouse",
@@ -2169,7 +2169,7 @@
         "Racing",
         "Rally"
       ],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2339,7 +2339,7 @@
       "path": "games/apex-rally/index.html",
       "tagline": "Win a championship against eleven rivals, on gravel, snow and tarmac around the world.",
       "genres": ["Racing", "Rally"],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/apex-rally/art/cover.jpg",
@@ -3090,7 +3090,7 @@
         "Platformer",
         "Puzzle"
       ],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-21",
       "input": [
         "Keyboard",
@@ -3338,7 +3338,7 @@
         "Exploration",
         "First person"
       ],
-      "version": "3.0",
+      "version": "3.0.1",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
