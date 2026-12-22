@@ -3585,6 +3585,1205 @@
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
       "exit": "own",
       "readme": "A quiet first-person walk through 116 places in up to 4K, from a rainy jungle river to a lava field, an old library and Mars"
+    },
+    {
+      "id": "listening-dark",
+      "title": "The Listening Dark",
+      "path": "games/listening-dark/index.html",
+      "tagline": "You are a bat in a flooded cave. Every call lights the walls, and everything in the dark hears it.",
+      "genres": ["Adventure", "Stealth"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/listening-dark/art/cover.jpg",
+      "hero": "games/listening-dark/art/hero.jpg",
+      "shots": [
+        ["games/listening-dark/art/shot1.jpg", "Your call lights the cave for a moment"],
+        ["games/listening-dark/art/shot2.jpg", "The story begins with the water coming up"],
+        ["games/listening-dark/art/shot3.jpg", "Hold the call to see farther"]
+      ],
+      "about": [
+        "Call and the cave appears for a second, drawn by the sound as it passes. A short chirp is quiet and close. A held call reaches far and wakes whatever is listening. What you see is where things were, not where they are.",
+        "Follow the story down to find the six who were lost, or play Descent, a new cave each day, or an endless run. Gather violet shards to open the way, slip past hunters that go where they last heard something, and mend a wing with moths."
+      ],
+      "features": ["Echo that paints the cave", "Story in seven chapters", "A shared cave each day", "Endless descent", "Lost verses to find", "Best with headphones"],
+      "controls": [
+        ["Fly", "Left stick", "W A S D or arrows"],
+        ["Call, hold to call farther", "A or RT", "Space or click"],
+        ["Glide silently", "LB or LT", "Shift"],
+        ["Dart", "B, X or RB", "E or right click"],
+        ["Pause", "Menu", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A bat finds its lost colony by echo, in caves where every sound is heard"
+    },
+    {
+      "id": "lanternwake",
+      "title": "Lanternwake",
+      "path": "games/lanternwake/index.html",
+      "tagline": "Row a lantern through a drowned city, light the street lamps, and carry its lost voices to the tower.",
+      "genres": ["Adventure", "3D"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/lanternwake/art/cover.jpg",
+      "hero": "games/lanternwake/art/hero.jpg",
+      "shots": [
+        ["games/lanternwake/art/shot1.jpg", "A lit lamp keeps the shadows out of its street"],
+        ["games/lanternwake/art/shot2.jpg", "The Quiet Shelf, before the lamps"],
+        ["games/lanternwake/art/shot3.jpg", "The north light"]
+      ],
+      "about": [
+        "The sea took the city and kept everything it was saying. Your lantern burns oil, and every street lamp you light fills it again and keeps the shadows off that street.",
+        "Find three voices in green bottles in each of four districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
+      ],
+      "features": ["Four drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "Rebuilt in full 3D"],
+      "controls": [
+        ["Row and turn", "Left stick", "W A S D or arrows"],
+        ["Look", "Right stick", "Mouse"],
+        ["Light a lamp, pick up a voice", "A or RT", "Space or click"],
+        ["Flare up", "X or LT", "F or right click"],
+        ["Row hard", "LB", "Shift"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Row through a drowned city at night, lighting lamps and carrying lost voices home"
+    },
+    {
+      "id": "walk-in-the-woods",
+      "title": "A Walk in the Woods",
+      "path": "games/walk-in-the-woods/index.html",
+      "tagline": "Five hundred places to stroll through, in 355 painted styles, with a camera for what you find.",
+      "genres": ["Walking", "Exploration"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/walk-in-the-woods/art/cover.jpg",
+      "hero": "games/walk-in-the-woods/art/hero.jpg",
+      "shots": [
+        ["games/walk-in-the-woods/art/shot1.jpg", "Photograph what you find for your field notes"],
+        ["games/walk-in-the-woods/art/shot2.jpg", "Five hundred places"],
+        ["games/walk-in-the-woods/art/shot3.jpg", "Fifty-eight things to find"]
+      ],
+      "about": [
+        "Pick a place and walk. There are forests, cities, deserts, rooms and whole houses with a guided tour. Then change how it is painted: candlelight, charcoal, golden hour, or a style you make yourself.",
+        "New here: a camera and a field notebook with 58 animals, plants and sights to photograph along the way."
+      ],
+      "features": ["500 places", "355 styles and a style maker", "Field notes with 58 finds", "House tours and blueprints", "3D view", "Horror mode, if you want it"],
+      "controls": [
+        ["Walk", "Left stick", "W A S D"],
+        ["Look", "Right stick", "Mouse"],
+        ["Take a photo", "Right stick click", "Space"],
+        ["Use or open", "A", "E"],
+        ["Next style, last style", "RB, LB", "V, B"],
+        ["Next place", "Y", "N"],
+        ["Pause", "Menu", "Esc or P"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A stroll through 500 places in 355 painted styles, with a camera and field notes"
+    },
+    {
+      "id": "river-turns",
+      "title": "Where the River Turns",
+      "path": "games/river-turns/index.html",
+      "tagline": "A gentle adventure up a changing river, with 162 places, seasons, puzzles and people to meet.",
+      "genres": ["Adventure", "RPG"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/river-turns/art/cover.jpg",
+      "hero": "games/river-turns/art/hero.jpg",
+      "shots": [
+        ["games/river-turns/art/shot1.jpg", "Autumn on the trail"],
+        ["games/river-turns/art/shot2.jpg", "The same valley under snow"],
+        ["games/river-turns/art/shot3.jpg", "Early in the journey"],
+        ["games/river-turns/art/shot4.jpg", "Stone puzzles below"]
+      ],
+      "about": [
+        "Follow the river from place to place. Some ask you to solve something, some to stand your ground, and some only to sit for a while. The valley moves through its seasons as you go.",
+        "You can also skip the journey and explore the forest, tend a garden, play as an animal, or take a quiet walk. Friendly mode takes the pressure off."
+      ],
+      "features": ["162 places on the journey", "Forest, garden and quiet walks", "Four seasons and weather", "Play as a person or an animal", "Friendly mode", "Saves by itself"],
+      "controls": [
+        ["Move", "Left stick", "W A S D or arrows"],
+        ["Interact", "A", "Space"],
+        ["Strike", "X", "J"],
+        ["Skill", "Y", "K"],
+        ["Dodge", "B", "Shift"],
+        ["Change skill, bag", "LB, LT", "Q, Tab"],
+        ["Map", "View", "M"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A gentle adventure up a changing river, with 162 places and seasons"
+    },
+    {
+      "id": "quiet-within",
+      "title": "The Quiet Within",
+      "path": "games/quiet-within/index.html",
+      "tagline": "A long, reflective story with 60 chapters and 3,000 choices, told beside a road that changes with you.",
+      "genres": ["Reading", "Adventure"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/quiet-within/art/cover.jpg",
+      "hero": "games/quiet-within/art/hero.jpg",
+      "shots": [
+        ["games/quiet-within/art/shot1.jpg", "Snow on the road"],
+        ["games/quiet-within/art/shot2.jpg", "Read, choose, walk on"],
+        ["games/quiet-within/art/shot3.jpg", "Early light"]
+      ],
+      "about": [
+        "Read a scene, make a choice, and walk on. The road beside the words shows the season, the weather and the hour of the story you are in.",
+        "There are 60 chapters, meditations between them, and a voice to read aloud if you would rather listen. It can be saved for use without the internet."
+      ],
+      "features": ["60 chapters, 3,000 choices", "A living landscape for every scene", "Reads aloud", "Guided meditations", "Saves and backups", "Works offline"],
+      "controls": [
+        ["Choose", "D-pad and A", "Click, or 1 to 4"],
+        ["Scroll", "Right stick", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A reflective story of 60 chapters and 3,000 choices beside a changing road"
+    },
+    {
+      "id": "deep-archive",
+      "title": "The Deep Archive",
+      "path": "games/deep-archive/index.html",
+      "tagline": "The stars came loose and sank. Take a light down through six drowned halls and bring them home.",
+      "genres": ["Adventure", "Puzzle"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/deep-archive/art/cover.jpg",
+      "hero": "games/deep-archive/art/hero.jpg",
+      "shots": [
+        ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
+        ["games/deep-archive/art/shot2.jpg", "The Reading Well"],
+        ["games/deep-archive/art/shot3.jpg", "A constellation back on the ceiling"]
+      ],
+      "about": [
+        "Each hall is a maze of shelves in the dark. Gather every star, then find the stairs. Your light pulse dazes the wraiths and lights braziers, and a lit brazier is safe ground.",
+        "Finish a hall and its stars go back on the ceiling as a constellation. Get through without a scratch to earn its mark."
+      ],
+      "features": ["Six halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "Rebuilt in 3D"],
+      "controls": [
+        ["Walk", "Left stick or D-pad", "W A S D or arrows"],
+        ["Light pulse", "A or X", "Space or click"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Collect fallen stars in six drowned library halls, with one light and wraiths about"
+    },
+    {
+      "id": "deep-current",
+      "title": "Deep Current",
+      "path": "games/deep-current/index.html",
+      "tagline": "Four dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
+      "genres": ["Adventure", "3D"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/deep-current/art/cover.jpg",
+      "hero": "games/deep-current/art/hero.jpg",
+      "shots": [
+        ["games/deep-current/art/shot1.jpg", "The Glass Trench"],
+        ["games/deep-current/art/shot2.jpg", "It comes to your lights"],
+        ["games/deep-current/art/shot3.jpg", "The Black Tide"]
+      ],
+      "about": [
+        "Streams of bubbles are currents. Get inside one and it carries you at three times your speed. A ping shows signals and air, and tells the leviathan where you are.",
+        "It also comes to your lights. Switch them off and drift, and it forgets you. Three signals open each gate."
+      ],
+      "features": ["Four dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Rebuilt in 3D"],
+      "controls": [
+        ["Move", "Left stick", "W A S D or arrows"],
+        ["Steer", "Right stick", "Mouse"],
+        ["Rise, sink", "RB, B", "E, Q"],
+        ["Ping", "A or RT", "Click or Space"],
+        ["Boost", "LB or LT", "Shift"],
+        ["Lights off", "X", "F or right click"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Pilot a small submarine through four dives, riding currents and hiding from a leviathan"
+    },
+    {
+      "id": "deep-signal",
+      "title": "Deep Signal",
+      "path": "games/deep-signal/index.html",
+      "tagline": "The city went under in one night. You can't see down there. You can only make a sound and watch where it goes.",
+      "genres": ["Adventure", "Stealth"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/deep-signal/art/cover.jpg",
+      "hero": "games/deep-signal/art/hero.jpg",
+      "shots": [
+        ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
+        ["games/deep-signal/art/shot2.jpg", "Something in the Promenade"]
+      ],
+      "about": [
+        "A ping lights the streets as the sound passes over them, and the picture fades in seconds. Memory cores chime back. The hunter growls back.",
+        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Five depths lead down to whoever is still transmitting."
+      ],
+      "features": ["Sonar you can watch travel", "Five depths", "A hunter that listens", "Flares and a map", "Best with headphones"],
+      "controls": [
+        ["Swim", "Left stick", "W A S D or arrows"],
+        ["Look", "Right stick", "Mouse"],
+        ["Ping", "A or RT", "Click or Space"],
+        ["Throw a flare", "X or LT", "F or right click"],
+        ["Kick hard", "LB", "Shift"],
+        ["Map", "Y", "M"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Swim a sunken city you can only see by sonar, with a blind hunter listening"
+    },
+    {
+      "id": "pelagic",
+      "title": "Pelagic",
+      "path": "games/pelagic/index.html",
+      "tagline": "You are the only light in the deep. Call, and whatever is sleeping in the dark wakes up and glows.",
+      "genres": ["Adventure", "Relaxing"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/pelagic/art/cover.jpg",
+      "hero": "games/pelagic/art/hero.jpg",
+      "shots": [
+        ["games/pelagic/art/shot1.jpg", "The first sea, with sun still in it"],
+        ["games/pelagic/art/shot2.jpg", "Call, and the sound runs out ahead"],
+        ["games/pelagic/art/shot3.jpg", "The second sea is darker"]
+      ],
+      "about": [
+        "Steer, and the water carries you. Call, and creatures nearby wake, glow and share some of their light. Your own light fades slowly.",
+        "Five golden notes are hidden in each of three seas. Each one you find adds a voice to the music. Bring all five to the ring."
+      ],
+      "features": ["Three seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones"],
+      "controls": [
+        ["Steer", "Either stick", "Mouse, or W A S D"],
+        ["Call", "A or RT", "Click or Space"],
+        ["Rush", "X or LT", "Shift or right click"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A creature made of light wakes the sleeping sea, one call at a time"
+    },
+    {
+      "id": "steeped-500-doors",
+      "title": "Steeped · 500 Doors",
+      "path": "games/steeped-500-doors/index.html",
+      "tagline": "A cup of tea, a rainy night, and a hallway where 500 doors open onto places that go on too long.",
+      "genres": ["Horror", "Exploration", "First person"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/steeped-500-doors/art/cover.jpg",
+      "hero": "games/steeped-500-doors/art/hero.jpg",
+      "shots": [
+        ["games/steeped-500-doors/art/shot1.jpg", "No. 34, the Executive Floor"],
+        ["games/steeped-500-doors/art/shot2.jpg", "Every door in the ledger"]
+      ],
+      "about": [
+        "You are at Sam's flat. The rain is going, the kettle is on. Then the hallway has more doors than it should. Behind each is a place that keeps going: pool halls, offices, stairwells, a house with one room too many.",
+        "The ledger lists all 500 doors and marks the ones you have opened. Stay out of the dark when something is walking in it."
+      ],
+      "features": ["500 doors", "A ledger to fill", "Flashlight with a failing battery", "Things that notice running", "Film look you can turn down"],
+      "controls": [
+        ["Walk, look", "Left stick, right stick", "W A S D, mouse"],
+        ["Use, open, talk", "A", "E"],
+        ["Flashlight", "X or RB", "F"],
+        ["Run", "LB or LT", "Shift"],
+        ["What was I doing?", "Y", "Tab"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A first-person hallway of 500 doors into endless rooms, after a cup of tea"
+    },
+    {
+      "id": "threadbare",
+      "title": "Threadbare",
+      "path": "games/threadbare/index.html",
+      "tagline": "A lost rag rabbit climbs through the strange kingdoms under a house, one stitch at a time.",
+      "genres": ["Platformer", "Adventure"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/threadbare/art/cover.jpg",
+      "hero": "games/threadbare/art/hero.jpg",
+      "shots": [
+        ["games/threadbare/art/shot1.jpg", "The Cellar Kingdom"],
+        ["games/threadbare/art/shot2.jpg", "Pick a candle"],
+        ["games/threadbare/art/shot3.jpg", "The House"]
+      ],
+      "about": [
+        "Patch fell through the floorboards. Far above there is one gold window, and between here and there are thirty kingdoms, each with its own rules about who belongs.",
+        "Run, slide, toss and hide through them, collect the pieces of the Long Seam, and be home before the lamp goes out. The sky, the light and the picture were redone for this version."
+      ],
+      "features": ["Thirty kingdoms", "A boss for each one", "Sewing box upgrades", "Three save slots", "Hand-drawn silhouettes"],
+      "controls": [
+        ["Move", "Left stick", "W A S D"],
+        ["Jump", "A", "Space"],
+        ["Slide, dash", "", "S, Shift"],
+        ["Use", "", "E"],
+        ["Toss", "", "F"],
+        ["Mend", "", "H"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "readme": "A lost rag rabbit climbs a house of thirty hidden kingdoms to get home"
+    },
+    {
+      "id": "dab",
+      "title": "Dab and the Colourless Book",
+      "path": "games/dab/index.html",
+      "tagline": "A small, stubborn drop of paint runs through a picture book and colours it back in.",
+      "genres": ["Platformer"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/dab/art/cover.jpg",
+      "hero": "games/dab/art/hero.jpg",
+      "shots": [
+        ["games/dab/art/shot1.jpg", "Colour comes back where you run"],
+        ["games/dab/art/shot2.jpg", "The first page"],
+        ["games/dab/art/shot3.jpg", "Dab and the pencil"]
+      ],
+      "about": [
+        "Every page starts as bare pencil on paper. Wherever Dab goes, the watercolour floods back in: awnings, orchards, rooftops.",
+        "Dash through ink, grab droplets and stickers, and paint each page to the edges. You can change the whole book to another drawing style from the cover."
+      ],
+      "features": ["20 levels in 5 worlds", "Pages that colour themselves in", "A choice of drawing styles", "Remappable keys", "Assist options"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "Arrows or A D"],
+        ["Jump", "A", "Space, W or Z"],
+        ["Dash", "X, B or RB", "Shift, X or J"],
+        ["Run", "RT or LB", "C or Ctrl"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "readme": "A drop of paint runs through a picture book and colours it back in"
+    },
+    {
+      "id": "lantern-run",
+      "title": "Lantern Run",
+      "path": "games/lantern-run/index.html",
+      "tagline": "A 16-bit adventure. Wick the lamplighter relights five beacons and brings the colour back.",
+      "genres": ["Platformer", "Pixel art"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/lantern-run/art/cover.jpg",
+      "hero": "games/lantern-run/art/hero.jpg",
+      "shots": [
+        ["games/lantern-run/art/shot1.jpg", "Flares light lamps and scare enemies"],
+        ["games/lantern-run/art/shot2.jpg", "Mossglen Meadows"],
+        ["games/lantern-run/art/shot3.jpg", "Good morning, little lamp"]
+      ],
+      "about": [
+        "Run, jump and flare across five lands. Your flare lights lamps, wakes platforms and frightens the things that like the dark. Each land ends in a boss and a beacon.",
+        "The title menu has 99 art styles, an options page with assists, and a theater to replay the cutscenes."
+      ],
+      "features": ["20 levels, 5 bosses", "99 art styles", "Bonus stage", "Hard mode after you finish", "Remappable keys", "Cutscene theater"],
+      "controls": [
+        ["Move", "D-pad or left stick", "Arrows"],
+        ["Jump", "A", "Z"],
+        ["Flare", "B", "X"],
+        ["Run", "", "Left Shift"],
+        ["Pause", "", "Esc or P"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Style palettes adapted from Lemo-Opuscar by Lemomo (CC BY-NC 4.0). Lettering under the SIL Open Font License.",
+      "readme": "A 16-bit platformer about a lamplighter relighting five beacons"
+    },
+    {
+      "id": "cat-quest",
+      "title": "Cat Quest",
+      "path": "games/cat-quest/index.html",
+      "tagline": "A cat platformer and thirteen more cat games in one box.",
+      "genres": ["Platformer", "Arcade"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/cat-quest/art/cover.jpg",
+      "hero": "games/cat-quest/art/hero.jpg",
+      "shots": [
+        ["games/cat-quest/art/shot1.jpg", "Cat Quest"],
+        ["games/cat-quest/art/shot2.jpg", "Cross Road"],
+        ["games/cat-quest/art/shot3.jpg", "The hedge maze"],
+        ["games/cat-quest/art/shot4.jpg", "Fourteen games"]
+      ],
+      "about": [
+        "The main game is a long, friendly platformer with a pack of cats to choose from. Around it are thirteen more: a road to cross, a maze to run, blocks to stack, jewels to swap, a temple to flee.",
+        "The music is new, ten original tunes written for this version."
+      ],
+      "features": ["14 games", "Several cats to play as", "2D and 3D", "Worlds you can redraw", "Ten new tunes"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "Arrows or A D"],
+        ["Jump", "A", "Space or up"],
+        ["Action", "X", "Down, S or X"],
+        ["Pause", "Menu button", "Menu button"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A cat platformer and thirteen more cat games in one box"
+    },
+    {
+      "id": "platformer-62",
+      "title": "! platformer: 62 styles",
+      "path": "games/platformer-62/index.html",
+      "tagline": "One exclamation mark runs through thirty levels, each drawn 62 different ways.",
+      "genres": ["Platformer"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/platformer-62/art/cover.jpg",
+      "hero": "games/platformer-62/art/hero.jpg",
+      "shots": [
+        ["games/platformer-62/art/shot1.jpg", "Autumn forest"],
+        ["games/platformer-62/art/shot2.jpg", "Stained glass"],
+        ["games/platformer-62/art/shot3.jpg", "Blueprint"],
+        ["games/platformer-62/art/shot4.jpg", "Pick a look, any look"]
+      ],
+      "about": [
+        "Every level can be played as stained glass, a blueprint, neon tubes, a chalkboard, ukiyo-e, a jungle at night and 56 more. Swap the look or the hero whenever you like.",
+        "A new picture wall shows every look before you choose it."
+      ],
+      "features": ["62 looks", "30 levels", "26 characters", "Up to three stars a level", "Picture wall of every look"],
+      "controls": [
+        ["Move", "D-pad", "Arrows"],
+        ["Jump", "A", "Space"],
+        ["Choose a look", "D-pad and A", "Click"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Thirty levels drawn in 62 looks, with 26 characters to play"
+    },
+    {
+      "id": "hundred-nodes",
+      "title": "The Hundred Nodes",
+      "path": "games/hundred-nodes/index.html",
+      "tagline": "One little bit. A hundred broken nodes, drawn in glowing text. Reboot them all.",
+      "genres": ["Platformer"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/hundred-nodes/art/cover.jpg",
+      "hero": "games/hundred-nodes/art/hero.jpg",
+      "shots": [
+        ["games/hundred-nodes/art/shot1.jpg", "First steps"],
+        ["games/hundred-nodes/art/shot2.jpg", "One bit fell free"],
+        ["games/hundred-nodes/art/shot3.jpg", "Clover Hollow"]
+      ],
+      "about": [
+        "The network's root went out, and you are the one bit that fell free. Every world is made of letters on an old screen: hedges, foxes, lightning, sea.",
+        "Run, jump, dash and stomp through ten levels a world, face its guardian, and take back its key. Follow the little one if you get lost."
+      ],
+      "features": ["100 worlds, 1,000 levels", "Guardians and keys", "Three difficulties", "Screen styles", "Stats for everything"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "Arrows or A D"],
+        ["Jump", "A", "Space or Z"],
+        ["Dash", "X or RB", "Shift or X"],
+        ["Run", "B or RT", "E or F"],
+        ["Shoot, when you can", "Y or LB", "C or V"],
+        ["Pause", "Start", "P"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. ",
+      "readme": "A platformer in glowing text, with 100 worlds and 1,000 levels"
+    },
+    {
+      "id": "paint-runner",
+      "title": "Paint Runner",
+      "path": "games/paint-runner/index.html",
+      "tagline": "A white world with no rules yet. Blue bounces, red runs, green sticks. You decide where.",
+      "genres": ["Platformer", "Puzzle"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/paint-runner/art/cover.jpg",
+      "hero": "games/paint-runner/art/hero.jpg",
+      "shots": [
+        ["games/paint-runner/art/shot1.jpg", "Two colours to work with"],
+        ["games/paint-runner/art/shot2.jpg", "Green holds you to the wall"],
+        ["games/paint-runner/art/shot3.jpg", "Masterpiece"]
+      ],
+      "about": [
+        "Everything is blank until you paint it. Blue throws you up, red makes you fast, and green lets you climb. The levels show you where to go and leave the how to you.",
+        "The white room is an open space with nothing to win and all the paint you want."
+      ],
+      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Rebuilt in 3D"],
+      "controls": [
+        ["Run", "Left stick or D-pad", "A D or arrows"],
+        ["Jump", "A", "Space"],
+        ["Paint", "X or RT, right stick aims", "Click to aim, or K"],
+        ["Change colour", "LB, RB", "Q, E"],
+        ["Climb", "Up, down", "W, S"],
+        ["Last easel", "View", "R"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Paint the floor to bounce, run and climb through a white world"
+    },
+    {
+      "id": "cardboard-hero",
+      "title": "Cardboard Hero",
+      "path": "games/cardboard-hero/index.html",
+      "tagline": "One sheet of card, four ways to fold it, and a parcel to deliver: you.",
+      "genres": ["Platformer", "Puzzle"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/cardboard-hero/art/cover.jpg",
+      "hero": "games/cardboard-hero/art/hero.jpg",
+      "shots": [
+        ["games/cardboard-hero/art/shot1.jpg", "Desk Fan Drafts"],
+        ["games/cardboard-hero/art/shot2.jpg", "Heavy Package"],
+        ["games/cardboard-hero/art/shot3.jpg", "Night Shift"]
+      ],
+      "about": [
+        "Fold flat to ride the draft from a desk fan. Roll up to go fast. Box up to be heavy and hold a switch. Unfold to be yourself.",
+        "Eight levels run from the unboxing to the final delivery, through a recycling plant and across a shelf of books. Everything is made of card, tape and paper."
+      ],
+      "features": ["Four folds", "Eight levels", "Stars and strips of tape to find", "A whole world of cardboard", "Rebuilt in 3D"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "A D or arrows"],
+        ["Jump", "A", "Space"],
+        ["Fold flat, roll, box", "X, Y, B", "2, 3, 4"],
+        ["Next, last fold", "RB, LB", "E, Q"],
+        ["Last stamp", "View", "R"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Fold yourself flat, round or square to post yourself across a cardboard world"
+    },
+    {
+      "id": "grapple-cat",
+      "title": "Grapple Cat",
+      "path": "games/grapple-cat/index.html",
+      "tagline": "The way home is over the rooftops. All you have is a ball of yarn.",
+      "genres": ["Platformer", "Action"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/grapple-cat/art/cover.jpg",
+      "hero": "games/grapple-cat/art/hero.jpg",
+      "shots": [
+        ["games/grapple-cat/art/shot1.jpg", "Swing, let go, swing again"],
+        ["games/grapple-cat/art/shot2.jpg", "Rooftop Pounce"],
+        ["games/grapple-cat/art/shot3.jpg", "The endless skyline"]
+      ],
+      "about": [
+        "Throw the yarn at a ring, hold on, and let go at the top of the swing. Reel in to go higher, and leap off to catch the next one.",
+        "Six rooftops lead home, and an endless skyline is there when you just want to swing."
+      ],
+      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Rebuilt in 3D"],
+      "controls": [
+        ["Run", "Left stick or D-pad", "A D or arrows"],
+        ["Jump, leap off a swing", "A", "Space"],
+        ["Throw yarn, hold to swing", "X or RT", "Hold click or Shift"],
+        ["Reel in and out", "Up, down", "W, S"],
+        ["Last bed", "View", "R"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Swing across city rooftops on a ball of yarn, home by dawn"
+    },
+    {
+      "id": "melody-steps",
+      "title": "Melody Steps",
+      "path": "games/melody-steps/index.html",
+      "tagline": "The floor keeps time. So should you.",
+      "genres": ["Platformer", "Music"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/melody-steps/art/cover.jpg",
+      "hero": "games/melody-steps/art/hero.jpg",
+      "shots": [
+        ["games/melody-steps/art/shot1.jpg", "Bass Bounce"],
+        ["games/melody-steps/art/shot2.jpg", "Vertical Verse"],
+        ["games/melody-steps/art/shot3.jpg", "Moving Melody"]
+      ],
+      "about": [
+        "Platforms appear, slide and vanish on the beat. Jump on it and you go higher, and the notes you pick up join the tune.",
+        "Eight levels build from first steps to a grand finale, each with its own piece of music made in code."
+      ],
+      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Rebuilt in 3D"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "A D or arrows"],
+        ["Jump, higher on the beat", "A", "Space"],
+        ["Last amp", "View", "R"],
+        ["Menu", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A platformer where the floor moves to the beat and landing on it counts"
+    },
+    {
+      "id": "critter-haven",
+      "title": "Critter Haven",
+      "path": "games/critter-haven/index.html",
+      "tagline": "A garden full of animals to raise, feed, train and spoil, from tabby cats to capybaras.",
+      "genres": ["Life sim", "Animals"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/critter-haven/art/cover.jpg",
+      "hero": "games/critter-haven/art/hero.jpg",
+      "shots": [
+        ["games/critter-haven/art/shot1.jpg", "The garden"],
+        ["games/critter-haven/art/shot2.jpg", "Settling in"],
+        ["games/critter-haven/art/shot3.jpg", "At the door"]
+      ],
+      "about": [
+        "Adopt from 23 kinds of animal and look after them in a cottage garden. Every one has needs, tastes and moods. There are 23 storylines to follow, or a sandbox with everything unlocked.",
+        "Between feedings, run the vet clinic, cook their meals, and lead the pet parade home."
+      ],
+      "features": ["394 breeds", "23 storylines", "Vet clinic", "Kitchen", "Pet parade", "New sculpted animals with real fur"],
+      "controls": [
+        ["Pet an animal", "A on it", "Click it"],
+        ["Move the pointer, press", "Left stick, A", "Mouse"],
+        ["Turn and zoom the view", "Right stick, LT and RT", "Drag, wheel"],
+        ["Scroll a list", "LB, RB", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade"
+    },
+    {
+      "id": "petverse",
+      "title": "PetVerse",
+      "path": "games/petverse/index.html",
+      "tagline": "A house by the sea and room for every animal you love.",
+      "genres": ["Life sim", "Animals"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/petverse/art/cover.jpg",
+      "hero": "games/petverse/art/hero.jpg",
+      "shots": [
+        ["games/petverse/art/shot1.jpg", "The house by the sea"],
+        ["games/petverse/art/shot2.jpg", "Out on the grass"],
+        ["games/petverse/art/shot3.jpg", "Room for everyone"]
+      ],
+      "about": [
+        "Fill a seaside house and its garden with animals, from huskies to deer. The sandbox has unlimited coins and every breed. Story mode has a different tale for each of 28 kinds of animal.",
+        "In the clinic you examine, test, diagnose and treat. The encyclopedia covers every species."
+      ],
+      "features": ["28 kinds of animal, each with a story", "Vet clinic", "Encyclopedia", "Sandbox with time and weather", "New sculpted animals with real fur"],
+      "controls": [
+        ["Choose a pet", "A on it", "Click it"],
+        ["Move the pointer, press", "Left stick, A", "Mouse"],
+        ["Turn and zoom the view", "Right stick, LT and RT", "Drag, wheel"],
+        ["Scroll a list", "LB, RB", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A seaside house with room for 28 kinds of animal, each with a story"
+    },
+    {
+      "id": "zoo-garden",
+      "title": "Zoo Garden",
+      "path": "games/zoo-garden/index.html",
+      "tagline": "301 exotic animals, 36 species, one keeper.",
+      "genres": ["Life sim", "Animals"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/zoo-garden/art/cover.jpg",
+      "hero": "games/zoo-garden/art/hero.jpg",
+      "shots": [
+        ["games/zoo-garden/art/shot1.jpg", "Red panda"],
+        ["games/zoo-garden/art/shot2.jpg", "An aquarium to look after"],
+        ["games/zoo-garden/art/shot3.jpg", "Hamster bedding, wheel and all"],
+        ["games/zoo-garden/art/shot4.jpg", "A ferret indoors"]
+      ],
+      "about": [
+        "Raccoons, otters, red pandas, snakes, fish, tortoises. Each needs the right food, warmth and water, and each has its own five-part story.",
+        "As zoo vet you choose tests, read X-rays and build a reputation. Habitats change with the animal: jungle, aquarium, terrarium, pasture, bedding box."
+      ],
+      "features": ["301 animals, 36 species", "Planted habitats", "A story for each kind", "Zoo vet career", "Encyclopedia"],
+      "controls": [
+        ["Quick actions", "A on the dock", "1 to 9"],
+        ["Move the pointer, press", "Left stick, A", "Mouse"],
+        ["Turn and zoom the view", "Right stick, LT and RT", "Drag, wheel"],
+        ["Scroll a list", "LB, RB", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Keep 301 exotic animals of 36 species in habitats that suit them"
+    },
+    {
+      "id": "pocket-paws",
+      "title": "Pocket Paws Island",
+      "path": "games/pocket-paws/index.html",
+      "tagline": "A tiny island, a pastel house, and as many animals as you can hug.",
+      "genres": ["Life sim", "Animals"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/pocket-paws/art/cover.jpg",
+      "hero": "games/pocket-paws/art/hero.jpg",
+      "shots": [
+        ["games/pocket-paws/art/shot1.jpg", "The island"],
+        ["games/pocket-paws/art/shot2.jpg", "Someone to look after"],
+        ["games/pocket-paws/art/shot3.jpg", "The front garden"]
+      ],
+      "about": [
+        "Rescue a kitten, nurse a raccoon, let a fawn go free. Every animal on the island has a tale in three parts.",
+        "In the sandbox the bells never run out and nobody gets hungry unless you want them to. The clinic has a waiting room full of worried owners."
+      ],
+      "features": ["A tale for every animal", "Sandbox", "Vet clinic with a waiting room", "Pet-o-pedia", "New sculpted animals"],
+      "controls": [
+        ["Choose a pet", "A on it", "Click it"],
+        ["Move the pointer, press", "Left stick, A", "Mouse"],
+        ["Turn and zoom the view", "Right stick, LT and RT", "Drag, wheel"],
+        ["Scroll a list", "LB, RB", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "A cozy island for pets, with three-part tales and a vet clinic"
+    },
+    {
+      "id": "pawprint",
+      "title": "PawPrint",
+      "path": "games/pawprint/index.html",
+      "tagline": "Bring one home. Learn what it needs. Watch it grow.",
+      "genres": ["Life sim", "Animals"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/pawprint/art/cover.jpg",
+      "hero": "games/pawprint/art/hero.jpg",
+      "shots": [
+        ["games/pawprint/art/shot1.jpg", "A yard to run in"],
+        ["games/pawprint/art/shot2.jpg", "A fawn, visiting"],
+        ["games/pawprint/art/shot3.jpg", "Every bar tells you something"]
+      ],
+      "about": [
+        "You do the caring by hand: set down the bowl, throw the ball, brush off the dirt, tuck in the blanket. Harder breeds want more and forgive less.",
+        "Teach tricks, cook favourites, take a job to pay for it, and get through four seasons. There is a story for every species and a vet mode too."
+      ],
+      "features": ["Care done by hand", "Seasons and weather", "Tricks, jobs and cooking", "A story for each species", "Vet mode"],
+      "controls": [
+        ["Feed, water, play, groom", "A on the dock", "F, W, P, G"],
+        ["Photo", "", "K"],
+        ["Move the pointer, press", "Left stick, A", "Mouse"],
+        ["Turn and zoom the view", "Right stick, LT and RT", "Drag, wheel"],
+        ["Scroll a list", "LB, RB", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Raise one pet by hand, from the first bowl of food to old age"
+    },
+    {
+      "id": "hollow-paws",
+      "title": "Hollow Paws",
+      "path": "games/hollow-paws/index.html",
+      "tagline": "443 strange animals need a home, and yours has a graveyard.",
+      "genres": ["Life sim", "Animals", "Horror"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/hollow-paws/art/cover.jpg",
+      "hero": "games/hollow-paws/art/hero.jpg",
+      "shots": [
+        ["games/hollow-paws/art/shot1.jpg", "Wormwood in the churchyard"],
+        ["games/hollow-paws/art/shot2.jpg", "The crooked house"]
+      ],
+      "about": [
+        "The animals here are ordinary animals, mostly. Five chapters for every kind, all under the same moon. In the sandbox you can set the weather and call up a Blood Moon.",
+        "At midnight the clinic opens, and you examine and treat whatever comes to the door."
+      ],
+      "features": ["443 animals", "Five chapters for each kind", "Midnight clinic", "Bestiary", "Blood Moon"],
+      "controls": [
+        ["Look over the whole yard", "", "0"],
+        ["Move the pointer, press", "Left stick, A", "Mouse"],
+        ["Turn and zoom the view", "Right stick, LT and RT", "Drag, wheel"],
+        ["Scroll a list", "LB, RB", "Wheel"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Adopt 443 strange animals at a crooked house beside a graveyard"
+    },
+    {
+      "id": "night-keeper",
+      "title": "Night Keeper",
+      "path": "games/night-keeper/index.html",
+      "tagline": "Someone has to look after the animals after dark.",
+      "genres": ["Life sim", "Animals", "Horror", "First person"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/night-keeper/art/cover.jpg",
+      "hero": "games/night-keeper/art/hero.jpg",
+      "shots": [
+        ["games/night-keeper/art/shot1.jpg", "The living room, nearly dark"],
+        ["games/night-keeper/art/shot2.jpg", "The kitchen"],
+        ["games/night-keeper/art/shot3.jpg", "Choosing who stays"]
+      ],
+      "about": [
+        "You walk the lodge in first person with a flashlight. Fill the bowls, keep the stove going, cook from the laptop's groceries. Their eyes shine when the light finds them.",
+        "Darkness wears on your nerve, and lamps and good company bring it back. When your nerve is low, you are not alone. There is a night clinic as well."
+      ],
+      "features": ["First-person care", "Nerve that fades in the dark", "Power cuts and a fuse box", "Night clinic", "Breed gallery"],
+      "controls": [
+        ["Move, look", "Left stick, right stick", "W A S D, mouse"],
+        ["Use, care for a pet", "A", "E or click"],
+        ["Flashlight", "", "F"],
+        ["Bag", "", "I or Tab"],
+        ["Call your pets", "", "C"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "Look after animals in a dark lodge by flashlight, in first person"
+    },
+    {
+      "id": "kept",
+      "title": "KEPT",
+      "path": "games/kept/index.html",
+      "tagline": "Keep them fed, keep the lights on. 459 animals to take in.",
+      "genres": ["Life sim", "Animals", "Horror", "First person"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/kept/art/cover.jpg",
+      "hero": "games/kept/art/hero.jpg",
+      "shots": [
+        ["games/kept/art/shot1.jpg", "By the hearth"],
+        ["games/kept/art/shot2.jpg", "The hall"],
+        ["games/kept/art/shot3.jpg", "The bedroom"]
+      ],
+      "about": [
+        "An old house at night, and a lot of animals who need you. Food, water, warmth, play. Neglect them and they sicken, and at night they change.",
+        "Salt, candles and night lights calm the dread. You can switch the horror off and simply keep house. Stories run five chapters for each kind of animal, and vet mode has you reading charts on the night shift."
+      ],
+      "features": ["459 animals", "A house to explore", "Horror you can switch off", "Five-chapter stories", "Vet mode", "Photo mode"],
+      "controls": [
+        ["Move, look", "Left stick, right stick", "W A S D, mouse"],
+        ["Use, care for a pet", "A", "E"],
+        ["Flashlight", "B or X", "F"],
+        ["Pets", "Y", "Tab"],
+        ["Store, recipes, journal", "", "B, R, J"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Animals, coats and rooms are made in code. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "readme": "An old house, 459 animals to keep, and something that dislikes the light"
+    },
+    {
+      "id": "popstudio-3",
+      "title": "PopStudio03",
+      "path": "games/popstudio-3/index.html",
+      "tagline": "A shelf of 245 pop-up books that open, fold and move on a wooden desk.",
+      "genres": ["Reading", "Kids"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/popstudio-3/art/cover.jpg",
+      "hero": "games/popstudio-3/art/hero.jpg",
+      "shots": [
+        ["games/popstudio-3/art/shot1.jpg", "A shelf of 245"],
+        ["games/popstudio-3/art/shot2.jpg", "The cow jumps over the moon"],
+        ["games/popstudio-3/art/shot3.jpg", "Pull the tab"],
+        ["games/popstudio-3/art/shot4.jpg", "Opening the book"]
+      ],
+      "about": [
+        "Rhymes, fairy tales, Christmas, funny ones, spooky ones, and a few about how things work. Open one and the pictures stand up. Pull tabs, turn wheels, lift flaps.",
+        "The animals and people were redrawn for this version, the light is warmer, and tapping anywhere does the next thing, so small hands can manage it. You can film a book and keep it."
+      ],
+      "features": ["245 books", "Real paper mechanisms", "Reads aloud", "Music for every book", "Film a book"],
+      "controls": [
+        ["Do the next thing", "A", "Click the page"],
+        ["Turn the page", "LB, RB or D-pad", "Arrows"],
+        ["Back to the shelf", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "245 pop-up books with tabs to pull and wheels to turn, on a 3D desk"
+    },
+    {
+      "id": "popstudio-5",
+      "title": "PopStudio05",
+      "path": "games/popstudio-5/index.html",
+      "tagline": "Two hundred bedtime pop-ups under a warm lamp.",
+      "genres": ["Reading", "Kids"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/popstudio-5/art/cover.jpg",
+      "hero": "games/popstudio-5/art/hero.jpg",
+      "shots": [
+        ["games/popstudio-5/art/shot1.jpg", "The spider and the spout"],
+        ["games/popstudio-5/art/shot2.jpg", "The third little pig's house"],
+        ["games/popstudio-5/art/shot3.jpg", "The shelf"],
+        ["games/popstudio-5/art/shot4.jpg", "Lift it and see"]
+      ],
+      "about": [
+        "Two hundred short books that rise off the page in layers: spouts, beanstalks, moons, brick houses. Each spread has something to pull, spin or unfold.",
+        "This version is drawn in full 3D on a night-time desk, with a lamp that lights the paper from the side."
+      ],
+      "features": ["200 books", "Pop-ups in full 3D", "Reads aloud", "A tune for each book", "Tap anywhere to go on"],
+      "controls": [
+        ["Do the next thing", "A", "Click the page"],
+        ["Turn the page", "LB, RB or D-pad", "Arrows"],
+        ["Back to the shelf", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "200 bedtime pop-up books under a warm lamp"
+    },
+    {
+      "id": "popfold-studio",
+      "title": "PopFold Studio",
+      "path": "games/popfold-studio/index.html",
+      "tagline": "Two hundred pop-up books on a sunny playroom table.",
+      "genres": ["Reading", "Kids"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/popfold-studio/art/cover.jpg",
+      "hero": "games/popfold-studio/art/hero.jpg",
+      "shots": [
+        ["games/popfold-studio/art/shot1.jpg", "The shelf"],
+        ["games/popfold-studio/art/shot2.jpg", "Hey Diddle Diddle"],
+        ["games/popfold-studio/art/shot3.jpg", "Turning the page"],
+        ["games/popfold-studio/art/shot4.jpg", "Everything up"]
+      ],
+      "about": [
+        "Classics, silly ones, spooky ones and ones to learn from. The pop-ups fold flat as the page turns and stand up again on the next.",
+        "Tap a page to make its pieces move. The books now sit on a real table with toys around them."
+      ],
+      "features": ["200 books", "Folds that open as you turn", "Pieces to play with", "Reads aloud", "Playroom table"],
+      "controls": [
+        ["Do the next thing", "A", "Click the page"],
+        ["Turn the page", "LB, RB or D-pad", "Arrows"],
+        ["Back to the shelf", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "200 playroom pop-up books with folds that open as the page turns"
+    },
+    {
+      "id": "budget",
+      "title": "0h $hit",
+      "path": "games/budget/index.html",
+      "tagline": "The one number that matters: what is safe to spend until payday.",
+      "genres": ["Money", "App"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Mouse and keyboard", "Touch"],
+      "cover": "games/budget/art/cover.jpg",
+      "hero": "games/budget/art/hero.jpg",
+      "shots": [
+        ["games/budget/art/shot1.jpg", "Safe to spend, day by day until payday"],
+        ["games/budget/art/shot2.jpg", "Give every dollar a job"],
+        ["games/budget/art/shot3.jpg", "Loans and a payoff plan"],
+        ["games/budget/art/shot4.jpg", "A shopping list that knows the budget"]
+      ],
+      "about": [
+        "Put in your pay and your bills and it tells you what is left to spend, with a stub for each day until payday showing what comes out. Ask it whether you can afford something before you buy it.",
+        "Bills, shopping, meals, cars, utilities, subscriptions, loans and savings all feed the same number. Everything stays in your browser, and you can back it up or bring in a spreadsheet. Try the sample household first."
+      ],
+      "features": ["Safe-to-spend number", "Can I afford this?", "60-day balance forecast", "Shopping and price checks", "Debt payoff planner", "Excel import and export"],
+      "controls": [
+        ["Go to a section", "", "Click the list"],
+        ["Add something", "", "The + button"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "A household budget built around what is safe to spend until payday"
+    },
+    {
+      "id": "gsd",
+      "title": "Get Stuff Done!",
+      "path": "games/gsd/index.html",
+      "tagline": "Three things to do today, and 200 apps to do them with.",
+      "genres": ["Work", "App"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Mouse and keyboard", "Touch"],
+      "cover": "games/gsd/art/cover.jpg",
+      "hero": "games/gsd/art/hero.jpg",
+      "shots": [
+        ["games/gsd/art/shot1.jpg", "Today: three things, one ring, one line"],
+        ["games/gsd/art/shot2.jpg", "Sheets, with 600 templates"],
+        ["games/gsd/art/shot3.jpg", "Calendar"],
+        ["games/gsd/art/shot4.jpg", "Two hundred apps"]
+      ],
+      "about": [
+        "The Today board shows what to do first, how the day is laid out and how much is done. Tick something off and it lets you know.",
+        "Behind it are docs, spreadsheets, slides, calendar, notes, projects, contacts and tools, 200 apps in all, with 1,300 templates. It opens and saves Word, Excel and PowerPoint files, and keeps everything in your browser."
+      ],
+      "features": ["Today board", "200 apps", "1,300 templates", "Word, Excel and PowerPoint files", "Search everything", "Backups"],
+      "controls": [
+        ["Search or run a command", "", "Ctrl K"],
+        ["Something new", "", "Alt N"],
+        ["Undo", "", "Ctrl Z"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab"
+    },
+    {
+      "id": "newstart",
+      "title": "NewStart",
+      "path": "games/newstart/index.html",
+      "tagline": "Rebuild your life one day at a time, and watch a valley grow while you do.",
+      "genres": ["Wellbeing", "App"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Mouse and keyboard", "Touch"],
+      "cover": "games/newstart/art/cover.jpg",
+      "hero": "games/newstart/art/hero.jpg",
+      "shots": [
+        ["games/newstart/art/shot1.jpg", "The valley after seventy days"],
+        ["games/newstart/art/shot2.jpg", "Life, area by area"],
+        ["games/newstart/art/shot3.jpg", "Your progress"],
+        ["games/newstart/art/shot4.jpg", "Tools for right now"]
+      ],
+      "about": [
+        "Check in each morning, keep a few habits, pick your top three. The sun over the valley climbs as you go. A tree goes in for every day, a flower for every habit kept, and a window lights in the house for every goal you finish.",
+        "It covers mind, body, money, work, people, home, habits and purpose, with a journal, a budget, a resume builder and over 100 short tools for hard moments. It is not a replacement for professional help, and the red button is always there."
+      ],
+      "features": ["A valley that grows with you", "Habits, goals and journal", "Over 100 coping tools", "Days-free counters", "Money and job tools", "Private to your browser"],
+      "controls": [
+        ["Go to a section", "", "Click the list"],
+        ["Get help", "", "The red button"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "A daily planner for starting over, with a valley that grows as you go"
+    },
+    {
+      "id": "tidewatch",
+      "title": "Tidewatch",
+      "path": "games/tidewatch/index.html",
+      "tagline": "The markets as a stretch of night water: red buoys lean sell, green ones lean buy.",
+      "genres": ["Money", "App"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Mouse and keyboard", "Touch"],
+      "cover": "games/tidewatch/art/cover.jpg",
+      "hero": "games/tidewatch/art/hero.jpg",
+      "shots": [
+        ["games/tidewatch/art/shot1.jpg", "Every buoy is a market"],
+        ["games/tidewatch/art/shot2.jpg", "The Signal desk"],
+        ["games/tidewatch/art/shot3.jpg", "Market weather"],
+        ["games/tidewatch/art/shot4.jpg", "A 500-lesson course"]
+      ],
+      "about": [
+        "The height of the waves is the volatility index. Each buoy is a stock, fund, coin or commodity, scored by the same twelve models. Pick one to open its chart and see why.",
+        "There are backtests with honest costs, simulations, a trading game with pretend money, and a course of 500 short lessons. Prices are daily closes to December 8, 2026, not live quotes, and nothing here is financial advice."
+      ],
+      "features": ["Live 3D sea of markets", "1,937 markets", "Twelve models, backtested", "Trading game", "500 lessons", "Portfolio and alerts"],
+      "controls": [
+        ["Open a market", "", "Click a buoy, or search"],
+        ["Change section", "", "Click a tab"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "Market signals as buoys on a night sea, with backtests, a trading game and a 500-lesson course"
+    },
+    {
+      "id": "quiet-corner",
+      "title": "Quiet Corner",
+      "path": "games/quiet-corner/index.html",
+      "tagline": "A window seat, rain on the glass, and three notebooks for the things on your mind.",
+      "genres": ["Wellbeing", "App"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/quiet-corner/art/cover.jpg",
+      "hero": "games/quiet-corner/art/hero.jpg",
+      "shots": [
+        ["games/quiet-corner/art/shot1.jpg", "Evening rain"],
+        ["games/quiet-corner/art/shot2.jpg", "One question at a time"],
+        ["games/quiet-corner/art/shot3.jpg", "Six hundred questions"],
+        ["games/quiet-corner/art/shot4.jpg", "Four in, six out"]
+      ],
+      "about": [
+        "Pick a book from the seat. Quiet Pages has short workbooks for hard days, Quiet Notebook has guided journals, and Personal Reset asks 600 questions about the life you want. One question at a time, and you can skip any of them.",
+        "Change the hour, listen to the rain, or breathe with the light for a minute. What you write stays in your browser, and you can save it as a Word file. These pages are for reflection, not treatment."
+      ],
+      "features": ["Three guided notebooks", "600 questions", "Dawn, day, evening and night", "Breathing light", "Rain you can hear", "Save as Word"],
+      "controls": [
+        ["Choose a book", "Left stick, A", "Click, or 1 to 3"],
+        ["Next, back", "A, D-pad left", "Ctrl Enter, arrows"],
+        ["Close the book", "B", "Esc"],
+        ["Change the hour", "X", "The button at the top"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "A rainy window seat with three guided notebooks and somewhere to write"
+    },
+    {
+      "id": "recipe-book",
+      "title": "Recipe Book",
+      "path": "games/recipe-book/index.html",
+      "tagline": "Cook from big, clear steps with timers built in, then plan the week and get the shopping list.",
+      "genres": ["Cooking", "App"],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/recipe-book/art/cover.jpg",
+      "hero": "games/recipe-book/art/hero.jpg",
+      "shots": [
+        ["games/recipe-book/art/shot1.jpg", "Twenty-four to start with"],
+        ["games/recipe-book/art/shot2.jpg", "Change the servings and the amounts follow"],
+        ["games/recipe-book/art/shot3.jpg", "Cook mode"],
+        ["games/recipe-book/art/shot4.jpg", "A week in one press"]
+      ],
+      "about": [
+        "Every recipe has a painted picture of the dish. Change the number of servings or switch to grams and the amounts follow. Cook mode shows one step at a time in large type, with the ingredients for that step and a timer when it mentions minutes.",
+        "Drag meals around the week and the shopping list writes itself, sorted by aisle. Add your own recipes with a photo."
+      ],
+      "features": ["24 recipes, plus yours", "Cook mode with timers", "Cups or grams", "Week planner", "Shopping list by aisle", "Prints cleanly"],
+      "controls": [
+        ["Next step, last step", "A, D-pad left", "Arrows or Space"],
+        ["Back", "B", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "exit": "own",
+      "page": "full",
+      "action": "Open",
+      "readme": "Recipes with painted pictures, a cook mode with timers, a week planner and a shopping list"
     }
   ]
 }

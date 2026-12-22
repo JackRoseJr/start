@@ -54,8 +54,49 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | `games/wick/` |
 | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | `games/tansy-hollow/` |
 | **Rain Walk** A quiet first-person walk through 116 places in up to 4K, from a rainy jungle river to a lava field, an old library and Mars | `games/rain-walk/` |
+| **The Listening Dark** A bat finds its lost colony by echo, in caves where every sound is heard | `games/listening-dark/` |
+| **Lanternwake** Row through a drowned city at night, lighting lamps and carrying lost voices home | `games/lanternwake/` |
+| **A Walk in the Woods** A stroll through 500 places in 355 painted styles, with a camera and field notes | `games/walk-in-the-woods/` |
+| **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | `games/river-turns/` |
+| **The Quiet Within** A reflective story of 60 chapters and 3,000 choices beside a changing road | `games/quiet-within/` |
+| **The Deep Archive** Collect fallen stars in six drowned library halls, with one light and wraiths about | `games/deep-archive/` |
+| **Deep Current** Pilot a small submarine through four dives, riding currents and hiding from a leviathan | `games/deep-current/` |
+| **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | `games/deep-signal/` |
+| **Pelagic** A creature made of light wakes the sleeping sea, one call at a time | `games/pelagic/` |
+| **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | `games/steeped-500-doors/` |
+| **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | `games/threadbare/` |
+| **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | `games/dab/` |
+| **Lantern Run** A 16-bit platformer about a lamplighter relighting five beacons | `games/lantern-run/` |
+| **Cat Quest** A cat platformer and thirteen more cat games in one box | `games/cat-quest/` |
+| **! platformer: 62 styles** Thirty levels drawn in 62 looks, with 26 characters to play | `games/platformer-62/` |
+| **The Hundred Nodes** A platformer in glowing text, with 100 worlds and 1,000 levels | `games/hundred-nodes/` |
+| **Paint Runner** Paint the floor to bounce, run and climb through a white world | `games/paint-runner/` |
+| **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | `games/cardboard-hero/` |
+| **Grapple Cat** Swing across city rooftops on a ball of yarn, home by dawn | `games/grapple-cat/` |
+| **Melody Steps** A platformer where the floor moves to the beat and landing on it counts | `games/melody-steps/` |
+| **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | `games/critter-haven/` |
+| **PetVerse** A seaside house with room for 28 kinds of animal, each with a story | `games/petverse/` |
+| **Zoo Garden** Keep 301 exotic animals of 36 species in habitats that suit them | `games/zoo-garden/` |
+| **Pocket Paws Island** A cozy island for pets, with three-part tales and a vet clinic | `games/pocket-paws/` |
+| **PawPrint** Raise one pet by hand, from the first bowl of food to old age | `games/pawprint/` |
+| **Hollow Paws** Adopt 443 strange animals at a crooked house beside a graveyard | `games/hollow-paws/` |
+| **Night Keeper** Look after animals in a dark lodge by flashlight, in first person | `games/night-keeper/` |
+| **KEPT** An old house, 459 animals to keep, and something that dislikes the light | `games/kept/` |
+| **PopStudio03** 245 pop-up books with tabs to pull and wheels to turn, on a 3D desk | `games/popstudio-3/` |
+| **PopStudio05** 200 bedtime pop-up books under a warm lamp | `games/popstudio-5/` |
+| **PopFold Studio** 200 playroom pop-up books with folds that open as the page turns | `games/popfold-studio/` |
+| **0h $hit** A household budget built around what is safe to spend until payday | `games/budget/` |
+| **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | `games/gsd/` |
+| **NewStart** A daily planner for starting over, with a valley that grows as you go | `games/newstart/` |
+| **Tidewatch** Market signals as buoys on a night sea, with backtests, a trading game and a 500-lesson course | `games/tidewatch/` |
+| **Quiet Corner** A rainy window seat with three guided notebooks and somewhere to write | `games/quiet-corner/` |
+| **Recipe Book** Recipes with painted pictures, a cook mode with timers, a week planner and a shopping list | `games/recipe-book/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
+
+The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day uses the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
+
+The largest files (soundfonts, films, market data, pop-up book pictures) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
 
 Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
 
