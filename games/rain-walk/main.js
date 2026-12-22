@@ -25,7 +25,7 @@ renderer.autoClear=false;renderer.info.autoReset=false;
 
 const U={uTime:{value:0},uRain:{value:.7},uFog:{value:.03},uTorch:{value:0},uWet:{value:1},uGlow:{value:0},uOpen:{value:0},uCam:{value:V3()},uFwd:{value:V3(0,0,-1)},uSky:{value:V3()},uFogLo:{value:V3()},uFogHi:{value:V3()},uGnd:{value:V3()},uDeep:{value:V3()},uVel:{value:V3()},uAspect:{value:1},uNoise:{value:null},uNrm:{value:null},uAtlas:{value:null},uClay:{value:null},uFloor:{value:null},uClayN:{value:null},uFloorN:{value:null},
   uLamp:{value:Array.from({length:6},()=>new THREE.Vector4(0,-99,0,0))},uLampC:{value:Array.from({length:6},()=>V3(1,.66,.34))},
-  uSnow:{value:0},uFarK:{value:.13},uSand:{value:0},uSea:{value:0},uAurora:{value:0},uFlakeC:{value:new THREE.Vector4(0,0,0,0)},uDap:{value:0},uRidge:{value:0},uReflOn:{value:0},uUmb:{value:0},uAir:{value:1},uSunD:{value:V3(0,1,0)},uSunC:{value:V3()},uReflM:{value:new THREE.Matrix4},uRefl:{value:null},uPathC:{value:new THREE.Vector4(1,1,1,1)},uFloorC:{value:new THREE.Vector4(1,1,1,1)},uRockC:{value:new THREE.Vector4(0,0,0,0)},uLeafy:{value:0},uGrass:{value:0},uStill:{value:0},uMurk:{value:1},uMud:{value:V3(.205,.150,.098)},uCloud:{value:0},uLine:{value:0},uStars:{value:0},uBlue:{value:V3()},uPave:{value:1},uFlake:{value:0},uUmbC:{value:V3(.02,.02,.025)}};
+  uSnow:{value:0},uFarK:{value:.13},uCaus:{value:0},uLow:{value:-99},uGlowSea:{value:0},uPaveC:{value:V3(1,1,1)},uSand:{value:0},uSea:{value:0},uAurora:{value:0},uFlakeC:{value:new THREE.Vector4(0,0,0,0)},uDap:{value:0},uRidge:{value:0},uReflOn:{value:0},uUmb:{value:0},uAir:{value:1},uSunD:{value:V3(0,1,0)},uSunC:{value:V3()},uReflM:{value:new THREE.Matrix4},uRefl:{value:null},uPathC:{value:new THREE.Vector4(1,1,1,1)},uFloorC:{value:new THREE.Vector4(1,1,1,1)},uRockC:{value:new THREE.Vector4(0,0,0,0)},uLeafy:{value:0},uGrass:{value:0},uStill:{value:0},uMurk:{value:1},uMud:{value:V3(.205,.150,.098)},uCloud:{value:0},uLine:{value:0},uStars:{value:0},uBlue:{value:V3()},uPave:{value:1},uFlake:{value:0},uUmbC:{value:V3(.02,.02,.025)}};
 
 // ---------- screen passes ----------
 const quadS=new THREE.Scene,quadC=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);quad.frustumCulled=false;quadS.add(quad);
@@ -142,7 +142,7 @@ const OFF=[0,0,0];const now={};function weather(dt){const L=place.light[set.ligh
   U.uTorch.value=now.torch;U.uGlow.value=now.glow;U.uFog.value=(place==Village||place.paved?.0135:.021)*now.fog;U.uRain.value=now.rain;U.uWet.value=now.wet;U.uSunC.value.set(...now.sun).multiplyScalar(1-.75*smooth(.1,.6,wetR));U.uBlue.value.set(...now.blue).multiplyScalar(1-smooth(.1,.5,wetR));
   PU.uExp.value=now.exp;PU.uSat.value=now.sat;PU.uLens.value+=((set.lens&&set.umb=='off'?wetR*(.25+.75*smooth(-.35,.5,me.pitch)):0)-PU.uLens.value)*k;
   rainG.instanceCount=Math.round(RAIN*(wetR<.01?0:.06+.94*Math.pow(wetR,1.3))*(hq?1:.6));rain.visible=wetR>.01;
-  flakes.visible=!!(place.snow||place.flake);flakeG.instanceCount=place.snow?Math.round(FLAKES*Math.pow(set.rain,1.2)):place.flakes||46;U.uFlake.value=place.flake?1:0;
+  flakes.visible=!!(place.snow||place.flake);flakeG.instanceCount=place.snow?Math.round(FLAKES*Math.pow(set.rain,1.2)):place.flakes||46;U.uFlake.value=!place.flake||place.flake=='dust'?0:place.flake=='fly'?.5:1;
   const um=set.umb!='off';brolly.visible=um;U.uUmb.value=um?1:0;if(set.umb=='yellow')U.uUmbC.value.set(.86,.56,.012);else U.uUmbC.value.set(.016,.018,.026);
   // the six lights that matter most from here, fading at the edge of the list
   let ls=[];if(place.lamps)ls=place.lamps(me.t).map(l=>[l[0],l[1],l[2],l[3],[1,.66,.34]]);else if(world&&now.glow>.01){const z=-me.t,fx=U.uFwd.value.x,fz=U.uFwd.value.z;for(const[ci,c]of world.chunks)if(c.lights)for(const l of c.lights){const wz=l[2]-ci*CL,dx=l[0]-me.x,dz=wz-z,D=Math.hypot(dx,dz),ah=(dx*fx+dz*fz)/Math.max(D,.1);if(D<70)ls.push([l[0],l[1],wz,l[3]*(l[5]?.80+.12*Math.sin(U.uTime.value*7.3+Math.sin(U.uTime.value*3.1)*2)+.10*Math.sin(U.uTime.value*17.7+1):1),l[4],D*(ah<-.3?2.2:1)/(l[3]+.35)])}
@@ -165,14 +165,14 @@ function far(dt){if(horizon)horizon.position.z=-me.t;for(const m of cars){const 
   if(brolly.visible){const c=camera.position,y=me.yaw,sw=Math.sin(me.phase)*.010*me.bobA;brolly.position.set(c.x+Math.cos(y)*(.10+sw)-Math.sin(y)*.10,c.y+.235+Math.abs(sw),c.z-Math.sin(y)*.10-Math.cos(y)*.10);brolly.rotation.set(-.05+me.pitch*.30,y+.22,.05+sw,'YXZ')}}
 
 // ---------- places ----------
-const U0={path:[1,1,1,1],floor:[1,1,1,1],rock:[0,0,0,0],leafy:0,grass:0,murk:1,mud:[.205,.150,.098],open:0,ridge:0,cloud:0,line:0,stars:0,dap:0,farK:.06,sand:0,sea:0,aurora:0,flake:[0,0,0,0],pave:1,sun:[0,1,0]};
+const U0={path:[1,1,1,1],floor:[1,1,1,1],rock:[0,0,0,0],leafy:0,grass:0,murk:1,mud:[.205,.150,.098],open:0,ridge:0,cloud:0,line:0,stars:0,dap:0,farK:.06,caus:0,low:-99,glowSea:0,paveC:[1,1,1],sand:0,sea:0,aurora:0,flake:[0,0,0,0],pave:1,sun:[0,1,0]};
 function enter(name,keep){place=PLACES[name];set.place=name;const mm=set.mem[name]||place.def;for(const k of['light','rain','mist','umb'])set[k]=mm[k]??place.def[k];
   // let go of the last place's memory; plant shapes stay for a return visit
   if(world&&world.place!=place){for(const c of[...world.chunks.values(),...world.free]){c.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();else if(o.geometry)o.geometry.dispose()});scene.remove(c.group)}world=null}
   if(!world)world=new World(scene,M,name=='river'?(plants=plants||buildPlants(M)):place.plants(name=='village'?(plants=plants||buildPlants(M)):null,M),place);
   if(horizon){scene.remove(horizon);horizon.traverse(o=>o.geometry&&o.geometry.dispose());horizon=null}for(const m of cars){scene.remove(m);m.geometry.dispose()}cars=[];
-  if(place.horizon){horizon=place.horizon(M);horizon.traverse(o=>o.layers.enable(1));scene.add(horizon)}if(place.traffic){cars=place.traffic(M);for(const m of cars)scene.add(m)}
-  const u={...U0,...place.u};U.uPathC.value.set(...u.path);U.uFloorC.value.set(...u.floor);U.uRockC.value.set(...u.rock);U.uLeafy.value=u.leafy;U.uGrass.value=u.grass;U.uMurk.value=u.murk;U.uMud.value.set(...u.mud);U.uOpen.value=u.open;U.uAir.value=u.open>.2?0:1;U.uRidge.value=u.ridge;U.uCloud.value=u.cloud;U.uLine.value=u.line;U.uStars.value=u.stars;U.uDap.value=u.dap;U.uFarK.value=u.farK;U.uSand.value=u.sand;U.uSea.value=u.sea;U.uAurora.value=u.aurora;U.uFlakeC.value.set(...u.flake);U.uPave.value=u.pave;U.uSunD.value.set(...u.sun).normalize();U.uSnow.value=place.snow?1:0;U.uStill.value=place.still?1:0;
+  if(place.horizon){horizon=place.horizon(M);horizon.traverse(o=>{if(!o.userData.sea)o.layers.enable(1)});scene.add(horizon)}if(place.traffic){cars=place.traffic(M);for(const m of cars)scene.add(m)}
+  const u={...U0,...place.u};U.uPathC.value.set(...u.path);U.uFloorC.value.set(...u.floor);U.uRockC.value.set(...u.rock);U.uLeafy.value=u.leafy;U.uGrass.value=u.grass;U.uMurk.value=u.murk;U.uMud.value.set(...u.mud);U.uOpen.value=u.open;U.uAir.value=u.open>.2?0:1;U.uRidge.value=u.ridge;U.uCloud.value=u.cloud;U.uLine.value=u.line;U.uStars.value=u.stars;U.uDap.value=u.dap;U.uFarK.value=u.farK;U.uCaus.value=u.caus;U.uLow.value=u.low;U.uGlowSea.value=u.glowSea;U.uPaveC.value.set(...u.paveC);U.uSand.value=u.sand;U.uSea.value=u.sea;U.uAurora.value=u.aurora;U.uFlakeC.value.set(...u.flake);U.uPave.value=u.pave;U.uSunD.value.set(...u.sun).normalize();U.uSnow.value=place.snow?1:0;U.uStill.value=place.still?1:0;
   if(!keep){me.t=place.start||8;me.dist=0}for(const m of cars)m.userData.p+=me.t;me.x=place.x(me.t);me.y=place.floor?place.floor(me.x,me.t):place.height(me.x,me.t);me.yaw=yawTo=-heading(me.t)+(place.gaze||0);me.pitch=pitchTo=place.pitch??(place.gaze!=null?-.08:-.13);me.v=0;me.dx=me.dt=0;setAuto(place.def.auto!==false);for(const k in now)delete now[k]}
 async function grow(name,bar){enter(name);const n=9*7;let i=0;while(world.step(me.t)){i++;if(i%3==0){bar&&bar(Math.min(1,i/n));await new Promise(r=>setTimeout(r))}}world.thin(me.t)}
 async function go(name){if(held)return;if(name==set.place)return;save();const n=$('note');n.hidden=false;n.textContent=PLACES[name].arriving;held=true;await new Promise(r=>setTimeout(r,60));await grow(name);tick(.016);held=false;n.hidden=true;ui();save()}
@@ -181,7 +181,7 @@ async function go(name){if(held)return;if(name==set.place)return;save();const n=
 function setAuto(v){me.auto=v;$('walk').setAttribute('aria-pressed',v);$('walkText').textContent=v?'Walking':'On foot'}
 function ui(){for(const k of['rain','mist','pace','vol'])$(k).value=set[k];$('lens').checked=set.lens;$('bob').checked=set.bob;
   for(const id of['light','quality','umb'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==set[id]);
-  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.v==set.place);$('rainName').textContent=PLACES[set.place].snow?'Snow':'Rain';$('here').textContent=PLACES[set.place].name;
+  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.v==set.place);$('rainName').textContent=PLACES[set.place].snow?'Snow':'Rain';$('rain').closest('label').hidden=$('umb').parentNode.hidden=!!PLACES[set.place].dry;$('here').textContent=PLACES[set.place].name;
   $('mute').textContent=set.muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',set.muted);snd.muted=set.muted;snd.vol=set.vol;
   const p=PLACES[set.place];if($('blurb'))$('blurb').textContent=p.blurb||''}
 for(const k of['rain','mist','pace','vol'])$(k).oninput=e=>{set[k]=+e.target.value;ui();save()};
@@ -189,6 +189,10 @@ for(const k of['lens','bob'])$(k).onchange=e=>{set[k]=e.target.checked;save()};
 $('light').onclick=e=>{if(e.target.dataset.v){set.light=e.target.dataset.v;ui();save()}};
 $('quality').onclick=e=>{if(e.target.dataset.v){set.quality=e.target.dataset.v;quality(set.quality);ui();save()}};
 $('umb').onclick=e=>{if(e.target.dataset.v){set.umb=e.target.dataset.v;ui();save()}};
+const KIND={woods:'river wood snow board steps jungle camp bamboo redwood birches bluebells fireflies gates railway',water:'park beach cliffs cherry bayou salt fjord mangrove oasis glow canalcity harbour island seafloor',open:'gorge canyon dunes alps lava glacier savanna moor saguaro clouds cave aurora moon road',fields:'lavender rice wheat tulips sunflowers vineyard tea',towns:'village oldtown york sing alley canalcity harbour terrace island medina neon winter'};
+const narrow=v=>{const s=v=='all'?null:new Set(KIND[v].split(' '));for(const b of $('picks').children)b.hidden=!!s&&!s.has(b.dataset.v);for(const b of $('sift').children)b.setAttribute('aria-pressed',b.dataset.k==v);$('picks').scrollTop=0};
+$('sift').onclick=e=>{const v=e.target.dataset.k;if(v)narrow(v)};
+$('lucky').onclick=async()=>{const a=[...$('picks').children].filter(b=>!b.hidden&&b.dataset.v!=set.place);if(!a.length)return;await go(a[Math.random()*a.length|0].dataset.v);begin()};
 $('picks').innerHTML=Object.keys(PLACES).map(k=>`<button data-v="${k}"><img src="thumbs/${k}.jpg" alt="" width="264" height="176"><span>${PLACES[k].name}</span></button>`).join('');
 $('picks').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const again=b.dataset.v==set.place;await go(b.dataset.v);if(started&&!again||again&&started)begin()};
 // the picture wall doubles as the start screen and the "somewhere else" screen
@@ -230,8 +234,9 @@ function readPad(dt){let g=null;try{for(const p of navigator.getGamepads?navigat
   if(!padSeen){padSeen=true;padHelp()}
   dt=Math.min(dt,.05);const ax=g.axes,B=g.buttons.map(b=>b.pressed),hit=i=>B[i]&&!padWas[i],open=!$('panel').hidden;
   pad.mx=dead(ax[0]||0);pad.my=dead(ax[1]||0);look(dead(ax[2]||0)*2.5*dt,dead(ax[3]||0)*1.7*dt);pad.run=g.buttons[7]?g.buttons[7].value:0;
-  if(wallOpen()){const P=[...$('picks').children],i=P.indexOf(document.activeElement),cols=Math.max(1,Math.round($('picks').clientWidth/P[0].offsetWidth));if(hit(0)||hit(9)){if(i>=0&&P[i].dataset.v!=set.place&&hit(0))P[i].click();else begin()}else if(hit(1)&&started)begin();
-    const st=(hit(15)?1:0)-(hit(14)?1:0)+((hit(13)?1:0)-(hit(12)?1:0))*cols;if(st){const q=P[i<0?P.findIndex(b=>b.dataset.v==set.place):clamp(i+st,0,P.length-1)];q.focus();q.scrollIntoView({block:'nearest'})}}
+  if(wallOpen()){if(hit(4)||hit(5)){const F=[...$('sift').children],q=F.findIndex(b=>b.getAttribute('aria-pressed')=='true');F[(q+(hit(5)?1:-1)+F.length)%F.length].click()}if(hit(3))$('lucky').click();
+    const P=[...$('picks').children].filter(b=>!b.hidden),i=P.indexOf(document.activeElement),cols=Math.max(1,Math.round($('picks').clientWidth/P[0].offsetWidth));if(hit(0)||hit(9)){if(i>=0&&P[i].dataset.v!=set.place&&hit(0))P[i].click();else begin()}else if(hit(1)&&started)begin();
+    const st=(hit(15)?1:0)-(hit(14)?1:0)+((hit(13)?1:0)-(hit(12)?1:0))*cols;if(st){const q=P[i<0?Math.max(0,P.findIndex(b=>b.dataset.v==set.place)):clamp(i+st,0,P.length-1)];q.focus();q.scrollIntoView({block:'nearest'})}}
   else{
     if(hit(8)&&!B[9]&&!open){wall()}
     else if(hit(9)&&!B[8]){panel(!open);if(!open)fields()[0]?.focus()}

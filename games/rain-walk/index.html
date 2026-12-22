@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rain walk</title>
-<meta name="claude:search" content="A first-person 3D walking simulator with 29 endless places: jungle river, mountain village, old town, country road, autumn park, gorge, woods, snow, boardwalk, rainforest, New York, Singapore, night camp, canyon, dunes, beach, sea cliffs, alps, lavender, bamboo, cherry canal, rice terraces, wheat, bayou, lava plain, cave, lantern alley and northern lights. Walks by itself or with keyboard, mouse, touch or controller; set rain, mist, light and umbrella. A relaxing POV walk.">
+<meta name="claude:search" content="A first-person 3D walking simulator with 58 endless places: woods, rivers, beaches, canyons, glaciers, flower fields, rainy city streets, canal and harbour towns, a night campfire, northern lights, the sea floor and the Moon. Pick one from a wall of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella. A relaxing POV nature and city walk with ambient sound.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'National Park';font-weight:400;font-display:swap;src:url(fonts/national-park-latin-400-normal.woff2) format('woff2')}
@@ -26,13 +26,15 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 #view:active{cursor:grabbing}
 #start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;align-items:flex-start;overflow-y:auto;padding:clamp(16px,4.5vw,56px);background:linear-gradient(to top,rgb(12 16 12/.90),rgb(12 16 12/.50) 55%,rgb(12 16 12/.34));transition:opacity .9s;pointer-events:none}
 #start>*{pointer-events:auto;flex:none}
-#picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:min(1080px,100%);margin:0 0 14px;padding:4px;max-height:52vh;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--leaf) transparent}
+#sift{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}#sift button{padding:0 14px;background:rgb(18 24 18/.72);font-size:15px}#sift [aria-pressed=true]{background:var(--leaf);color:#16200a;font-weight:700}
+#acts{display:flex;flex-wrap:wrap;gap:10px}#lucky{background:rgb(18 24 18/.72);padding:0 20px;font-size:17px;font-weight:500}#go:disabled+#lucky{visibility:hidden}
+#picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:min(1080px,100%);margin:0 0 14px;padding:4px;max-height:46vh;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--leaf) transparent}
 #picks button{position:relative;display:block;padding:0;min-height:0;overflow:hidden;background:#26352f;text-align:left}
 #picks img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 #picks span{position:absolute;inset:auto 0 0 0;padding:16px 8px 5px;font-size:14px;line-height:1.15;font-weight:500;background:linear-gradient(transparent,rgb(8 12 8/.88))}
 #picks [aria-pressed=true]{outline:3px solid var(--leaf);outline-offset:0}
 #picks :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@media(max-width:1000px){#picks{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:640px){#picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:56vh}#picks span{font-size:13px;padding:14px 6px 4px}}
+@media(max-width:1000px){#picks{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:640px){#picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:44vh}#sift button{padding:0 11px;font-size:14px}#picks span{font-size:13px;padding:14px 6px 4px}}
 #start.gone{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
 #start h1{font-size:clamp(40px,9vw,52px);line-height:1.05;font-weight:700;margin:0 0 10px}
 #start p{margin:0 0 20px;max-width:40ch;font-size:17px}
@@ -45,9 +47,10 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <canvas id="view" tabindex="0" aria-label="First-person view of a rainy jungle trail beside a river"></canvas>
 <div id="start">
   <h1>Rain walk</h1>
+  <div id="sift" role="group" aria-label="Kind of place"><button data-k="all" aria-pressed="true">All</button><button data-k="woods">Woods</button><button data-k="water">Water</button><button data-k="open">Wild and far</button><button data-k="fields">Fields</button><button data-k="towns">Towns</button></div>
   <div id="picks" role="group" aria-label="Where to walk"></div>
   <p id="blurb">A red clay trail above a jungle river, in steady rain.</p>
-  <button id="go" disabled><span id="goText">Growing the forest</span><i></i></button>
+  <div id="acts"><button id="go" disabled><span id="goText">Growing the forest</span><i></i></button><button id="lucky">Surprise me</button></div>
   <p id="keys"></p>
 </div>
 <style>
@@ -104,6 +107,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <script src="nature.js"></script>
 <script src="streets.js"></script>
 <script src="worlds.js"></script>
+<script src="places3.js"></script>
 <script src="sound.js"></script>
 <script src="main.js"></script>
 </body>
