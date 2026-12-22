@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="stylesheet" href="../practice-deck/kit.css"><script src="../practice-deck/kit.js"></script>
+<meta charset="utf-8">
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e9e1cf'/%3E%3Cpath d='M4 4h11v11H4zM4 17h11v11H4zM17 17h11v11H17z' fill='none' stroke='%231d1b18' stroke-width='2'/%3E%3Cpath d='M17 4h11v11H17z' fill='%231d1b18'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Chart Studio</title>
+<meta name="claude:search" content="A studio that turns MIDI and Guitar Pro files (GP3, GP4, GP5, GPX, GP) into play-along chord chart videos and exports them as MP4. Import one file or a whole folder, preview the 1920s newsreel style with animated fretboards, drum kit and keyboard for every instrument, drag the panels into your own layout, edit chords and guitar voicings, then export. Also called a backing track video maker or chord chart animator.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a href="../../index.html" data-library class="home">Library</a>
+  <h1>Chord Chart Studio</h1>
+  <button id="bReset2" style="margin-left:auto;background:#b8322a;color:#fff;border-color:#b8322a">Reset all</button>
+</header>
+<main>
+<aside>
+  <h2>Library</h2>
+  <div class="row"><select id="libCat" aria-label="Library category" style="flex:1"></select></div>
+  <div class="row"><input type="text" id="libQ" placeholder="Search: key, style, scale…" aria-label="Search the library" style="flex:1"></div>
+  <ul id="cat"></ul>
+  <div class="row"><button id="bCatAdd">Add all shown</button><span class="note" id="catN"></span></div>
+  <h2>Import</h2>
+  <div class="drop" id="drop">Drop files or a folder here<br>MIDI, Guitar Pro, plus optional MP3/WAV with the same name</div>
+  <div class="row">
+    <button id="bFiles">Add files</button>
+    <button id="bFolder">Add folder</button>
+  </div>
+  <input type="file" id="inFiles" multiple accept=".mid,.midi,.gp3,.gp4,.gp5,.gpx,.gp,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+  <input type="file" id="inFolder" webkitdirectory multiple hidden>
+  <div class="row"><select id="examples" aria-label="Examples"><option value="">Load an example…</option></select></div>
+  <h2>Your list</h2>
+  <ul id="lib"></ul>
+  <p class="note" id="libNote">No files yet.</p>
+</aside>
+
+<section class="stage">
+  <div class="view" id="view"><canvas id="cv" width="1920" height="1080"></canvas><div id="ov"></div></div>
+  <div class="transport">
+    <button id="bPlay" hidden class="pri" disabled>Play</button>
+    <input type="range" id="seek" min="0" max="1000" value="0" disabled aria-label="Position">
+    <span id="time">0:00 / 0:00</span>
+    <button id="bEdit">Edit layout</button>
+  </div>
+  <div id="status">Setting up the picture</div>
+  <div class="prog"><b id="bar"></b></div>
+</section>
+
+<aside>
+  <h2>Style</h2>
+  <div class="row">
+    <select id="style" aria-label="Style"></select>
+  </div>
+  <h2>Transpose</h2>
+  <div class="row"><select id="trans" aria-label="Transpose this song"></select><button id="bTransAll">Apply to all in list</button></div>
+  <p class="note">Library songs and your progressions are rebuilt in the new key. Imported MIDI/Guitar Pro shift their notes, chords and synthesized sound (an attached MP3 is not shifted).</p>
+  <h2>Board</h2>
+  <div id="board"></div>
+  <h2>Layout</h2>
+  <div class="row">
+    <select id="preset" aria-label="Layout preset">
+      <option value="auto">Auto (chart, plus instruments for tab files)</option>
+      <option value="chart">Chord chart</option>
+      <option value="band">Chord chart + instruments</option>
+      <option value="instr">Instruments only</option>
+      <option value="lesson">Lesson (neck + notes)</option>
+    </select>
+    <button id="bReset">Reset layout</button>
+  </div>
+  <div id="panels"></div>
+  <h2>Instruments included (all songs)</h2>
+  <div id="inc" class="row"></div>
+  <h2>Instruments in this song</h2>
+  <div id="tracks" class="note">—</div>
+  <h2>Chords (bar by bar, two chords split the bar)</h2>
+  <div id="chords"></div>
+  <h2>Guitar voicings (click to change)</h2>
+  <div id="voicings"></div>
+  <h2>Sound (for MIDI and Guitar Pro playback)</h2>
+  <div class="row"><select id="sf" aria-label="Soundfont"></select></div>
+  <div class="row"><select id="recipe" aria-label="Sound recipe"></select></div>
+  <label class="chk" for="human">Human feel <input type="range" id="human" min="0" max="100" value="35" style="flex:1"> <span id="humanV">35%</span></label>
+  <details><summary class="note">Fine-tune the polish</summary><div id="fx"></div></details>
+  <p class="note">Recipes and effects follow EasyMix Studio's MIDI Polish. They apply to synthesized sound, not to your own MP3/WAV.</p>
+  <h2>Export</h2>
+  <div class="row">
+    <select id="res" aria-label="Resolution"><option value="1920x1080" selected>1080p</option><option value="1280x720">720p</option></select>
+    <select id="fps" aria-label="Frame rate"><option>24</option><option>30</option><option>12</option></select>
+    <label class="chk"><input type="checkbox" id="ident" checked> Intro ident</label>
+    <select id="maxLen" aria-label="Maximum video length"><option value="300" selected>Max 5:00 per video</option><option value="600">Max 10:00</option><option value="0">Full length</option></select>
+  </div>
+  <h2>Audio for this song</h2>
+  <p class="note">Chart and instruments are built from the MIDI/Guitar Pro file. The video can play its synthesized band, or your own recording.</p>
+  <div class="row"><button id="bAud">Attach MP3/WAV…</button><button id="bAud2" hidden></button><button id="bAudDel">Remove</button></div>
+  <p class="note">Attached: <b id="audName">none</b></p>
+  <label class="chk" for="audOff">Audio offset (seconds) <input type="number" id="audOff" step="0.01" value="0" style="width:110px"></label>
+  <input type="file" id="inAud" accept=".mp3,.wav,.ogg,.m4a,.flac" hidden>
+  <label class="chk"><input type="checkbox" id="useAudio" checked> Use attached or same-name MP3/WAV when present (else synthesized band)</label>
+  <div class="row">
+    <button id="bExport" class="pri" disabled>Export MP4</button>
+    <button id="bExportAll" disabled>Export all</button>
+    <button id="bStop" disabled>Stop</button>
+  </div>
+  <p class="note">Encoding runs in your browser (WebCodecs: Chrome, Edge, Safari 17+, recent Firefox). Long pieces take a few minutes.</p>
+</aside>
+</main>
+<section class="builder" id="builder">
+  <h2 style="font:400 26px Limelight,serif;color:var(--ink);margin:0 0 8px">Progression builder</h2>
+  <p class="note">Map your own progression: each row is a section, each box is a bar. Click a box, then click chords in the palette (two chords split the bar), or type names like C, Am, G7, Fmaj7, Bm7b5. Then <b>Build &amp; preview</b> and export it like any song.</p>
+  <div class="row">
+    <input type="text" id="bTitleB" aria-label="Progression title" style="flex:1;min-width:180px">
+    <label for="bKey">Key</label><select id="bKey"></select>
+    <select id="bMode" aria-label="Major or minor"><option value="major">major</option><option value="minor">minor</option></select>
+    <label for="bBand">Style</label><select id="bBand"></select>
+    <label for="bBpm">BPM</label><input type="number" id="bBpm" min="40" max="240" style="width:90px">
+  </div>
+  <div class="row" id="palette"></div>
+  <div id="lanes"></div>
+  <div class="row">
+    <button id="bAddSec">+ Section</button><button id="bNew">New</button>
+    <button id="bBuild" class="pri">Build &amp; preview</button>
+    <select id="bMy" aria-label="My progressions"></select><button id="bSaveMy">Save</button><button id="bDelMy">Delete</button>
+    <button id="bExportJ">Export JSON</button><button id="bImportJ">Import JSON</button>
+    <input type="file" id="inJ" accept=".json" hidden>
+  </div>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
