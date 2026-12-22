@@ -6,6 +6,8 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 
 | Game | Folder |
 | --- | --- |
+| **LockDown** Keep a landing of neighbours alive through a siege winter, by lamplight, in 24 modes | `games/lockdown/` |
+| **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | `games/street-illegal-rally/` |
 | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | `games/rally/` |
 | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
 | **Time Served** Life inside the US justice system, as a prisoner or as an officer | `games/time-served/` |
@@ -33,10 +35,30 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | `games/doing-time/` |
 | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | `games/wild-and-wonderful/` |
 | **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | `games/manufacturing-point/` |
+| **Layer Shift** A first-person 3D print shop with 155 machines | `games/3d-sims/layershift/` |
+| **PrintLab** Build a 3D printer step by step, then slice and print on it | `games/3d-sims/printlab/` |
+| **PrintFarm** Run a farm of up to 64 3D printers | `games/3d-sims/printfarm/` |
+| **HomeFix 3D** Diagnose and fix plumbing, electrical, car and building jobs | `games/3d-sims/homefix3d/` |
+| **Offcut Workshop** A walkable woodshop with 525 plans | `games/3d-sims/offcut-workshop/` |
+| **Library** A nine-floor library and 40 more from around the world | `games/hollowbrook-library/` |
+| **LabSim** Five 3D science labs with 576 topics | `games/biosim-3d/` |
+| **Calculator Museum** A 3D hall of 51 working calculators | `games/calculator-museum/` |
+| **Polyglot** Six languages side by side, with 50 lessons and 20 games | `games/polyglot/` |
+| **Bible Verses** A King James Bible reader with notes, devotionals and prayers | `games/bible-verses/` |
 | **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | `games/dead-mile/` |
-| **Tansy Hollow** Grow a farm through four seasons and light the twelve lanterns of a giant oak | `games/tansy-hollow/` |
+| **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy, in 18 levels | `games/patch/` |
+| **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | `games/frizz/` |
+| **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
+| **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |
+| **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
+| **Wick and the Long Dusk** A comic role-playing game about a walking lantern, with timed battles, a world map and side missions | `games/wick/` |
+| **Tansy Hollow** Grow a farm, make a home, and light the twelve lanterns of a giant oak | `games/tansy-hollow/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
+
+Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
+
+Layer Shift, PrintLab, PrintFarm, HomeFix 3D and Offcut Workshop share the `shared/`, `shapes-pack-1/` and `offline-fonts/` folders in `games/3d-sims/`, so keep that folder together.
 
 ## Run it
 
@@ -91,6 +113,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 
 ## Credits
 
+- Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository, and LabSim its film from `app-data`.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
 - DoingTime is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/doing-time); the files added or changed since 3.0 are in `games/doing-time/src/`. It carries its own copy of three.js (MIT) and the Barlow Semi Condensed and Saira Stencil One typefaces (SIL Open Font License 1.1), with licenses in `games/doing-time/licenses/`.
@@ -110,6 +133,13 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Living Rough is produced by Jack Orville Rose Jr and built with [Three.js](https://threejs.org) (MIT, `games/living-rough/vendor/`). Its lettering is Barlow, Barlow Condensed and Kalam, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.
 - Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.
+- Street Illegal Rally is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/street-illegal-rally). It carries its own copy of three.js (MIT), and its lettering is Barlow and IBM Plex Mono, under the SIL Open Font License, in `games/street-illegal-rally/fonts/`. Its engine recordings came with the original, which does not say where they were recorded. The chase music is synthesised by the game.
 - Wild & Wonderful! is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/wild-and-wonderful). Its roads, rivers and buildings are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data, available under the Open Database License, and its county outlines from US Census Bureau data (public domain) by way of [us-atlas](https://github.com/topojson/us-atlas) (ISC). Hill heights come from public elevation tiles when online and are estimates otherwise. It carries its own copy of three.js (MIT) and the Archivo typeface (SIL Open Font License 1.1).
 - Dead Mile is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/dead-mile/vendor/`) and the Overpass typeface (SIL Open Font License 1.1, `games/dead-mile/fonts/`). Its characters, places, music and sounds are made in code.
+- Iron Perimeter is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/iron-perimeter/vendor/`) and the Big Shoulders Display and Saira Semi Condensed typefaces (SIL Open Font License 1.1, `games/iron-perimeter/fonts/`). Its machines, worlds, music and sounds are made in code.
+- Acceptable Losses is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/acceptable-losses/vendor/`) and the Saira Stencil One, Barlow and Barlow Condensed typefaces (SIL Open Font License 1.1, `games/acceptable-losses/fonts/`). Its characters, places, music and sounds are made in code.
+- Patch and the Broken Moon, Frizz and the Nine Sunshards, and the Twirl engine are produced by Jack Orville Rose Jr. The engine carries its own copy of three.js (MIT, `games/twirl-engine/vendor/`). Their lettering is Chicle, Bagel Fat One and Figtree, under the SIL Open Font License 1.1, in each game's `fonts/` folder. Their characters, places, music and sounds are made in code.
+- LockDown is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/lockdown); its full source, with the 3.0 changes, is in `games/lockdown/src/`. Everything in it is drawn and sounded in code. Its lettering is Sofia Sans and Vollkorn, under the SIL Open Font License 1.1, with licenses in `games/lockdown/fonts/`.
+- Night and Day is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/night-and-day). `games/night-and-day/engine.bin` is the engine, compressed. Its lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License, in `games/night-and-day/fonts/`.
+- Wick and the Long Dusk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/wick/vendor/`), and its lettering is Londrina Solid and Nunito, under the SIL Open Font License 1.1, in `games/wick/fonts/`. Its characters, places, story, music and sounds are made in code.
 - Tansy Hollow is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/tansy-hollow/vendor/`) and the Sansita and Cabin typefaces (SIL Open Font License 1.1, `games/tansy-hollow/fonts/`). Its characters, places, music and sounds are original and made in code.

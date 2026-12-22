@@ -1,0 +1,331 @@
+WEBVTT
+
+00:00:01.600 --> 00:00:03.126
+Welcome to BioSim 3D:
+
+00:00:03.166 --> 00:00:07.814
+an interactive biology lab that runs right in your browser.
+
+00:00:08.064 --> 00:00:13.445
+22 simulations take you from single molecules to whole ecosystems.
+
+00:00:15.800 --> 00:00:18.844
+Every topic has its own concept animation.
+
+00:00:18.884 --> 00:00:21.708
+Watch a cell make a protein for export:
+
+00:00:21.748 --> 00:00:24.792
+an mRNA copy of a gene leaves the nucleus,
+
+00:00:24.832 --> 00:00:28.606
+and a ribosome on the rough ER builds the chain.
+
+00:00:28.856 --> 00:00:31.600
+The chain folds, rides a vesicle to the Golgi,
+
+00:00:31.640 --> 00:00:34.977
+gets finished and tagged, and is packed for export.
+
+00:00:35.227 --> 00:00:37.908
+A motor protein hauls it along a microtubule,
+
+00:00:37.948 --> 00:00:41.463
+and the vesicle fuses with the membrane to release it.
+
+00:00:43.000 --> 00:00:45.016
+Plant cells stay stiff because a full
+
+00:00:45.056 --> 00:00:47.584
+vacuole pushes out against the cell wall.
+
+00:00:47.834 --> 00:00:50.233
+On a dry day, water leaves by osmosis,
+
+00:00:50.273 --> 00:00:53.090
+the vacuoles shrink, and the stem wilts.
+
+00:00:53.340 --> 00:00:55.649
+Water it, and osmosis brings water back
+
+00:00:55.689 --> 00:00:58.590
+in until turgor pressure stands it up again.
+
+00:01:00.133 --> 00:01:05.507
+A bacterium copies its single loop of DNA and its plasmids, then grows longer.
+
+00:01:05.757 --> 00:01:09.780
+A new wall forms across the middle, making two identical cells.
+
+00:01:10.030 --> 00:01:12.765
+Every twenty minutes the population can double.
+
+00:01:12.805 --> 00:01:14.649
+That is exponential growth.
+
+00:01:16.200 --> 00:01:17.400
+Some viruses hide.
+
+00:01:17.440 --> 00:01:22.926
+This phage injects its DNA, which slips into the bacterium’s own chromosome.
+
+00:01:23.176 --> 00:01:27.083
+Now, every time the cell divides, it copies the virus too.
+
+00:01:27.333 --> 00:01:28.968
+Then stress flips a switch.
+
+00:01:29.008 --> 00:01:33.354
+The virus cuts itself out, builds new copies, and bursts the cell.
+
+00:01:34.900 --> 00:01:38.367
+The sodium–potassium pump grabs three Na⁺ ions,
+
+00:01:38.407 --> 00:01:41.493
+takes a phosphate from ATP, and flips.
+
+00:01:41.743 --> 00:01:46.171
+It releases the Na⁺ outside, and picks up two K⁺ ions.
+
+00:01:46.421 --> 00:01:49.244
+Then it flips back and lets them go inside.
+
+00:01:49.284 --> 00:01:51.731
+Three out, two in, for every ATP.
+
+00:01:53.267 --> 00:01:56.573
+Zoom into a chromosome and you find one long fibre,
+
+00:01:56.613 --> 00:02:00.341
+wrapped around histone proteins like thread on reels.
+
+00:02:00.591 --> 00:02:02.982
+Unwrap it, and there is the double helix,
+
+00:02:03.022 --> 00:02:05.762
+with A always paired with T, and G with C.
+
+00:02:06.012 --> 00:02:10.949
+Read the bases three at a time, and each codon stands for one amino acid.
+
+00:02:12.500 --> 00:02:15.415
+A new protein starts as a chain of amino acids,
+
+00:02:15.455 --> 00:02:17.968
+then twists into helices and sheets.
+
+00:02:18.218 --> 00:02:22.276
+The chain folds up, and in haemoglobin, four chains lock together.
+
+00:02:22.526 --> 00:02:23.815
+Its shape is its job:
+
+00:02:23.855 --> 00:02:26.637
+each haem group can now carry an oxygen.
+
+00:02:28.200 --> 00:02:30.345
+The cell cycle runs like a clock.
+
+00:02:30.385 --> 00:02:34.343
+The cell grows, passes a checkpoint, and copies its DNA.
+
+00:02:34.593 --> 00:02:39.046
+After a final check, mitosis splits it into two identical cells.
+
+00:02:39.296 --> 00:02:41.300
+If mutations break the checkpoints,
+
+00:02:41.340 --> 00:02:44.276
+cells divide out of control and form a tumour.
+
+00:02:45.833 --> 00:02:48.461
+In meiosis, matching chromosomes from each
+
+00:02:48.501 --> 00:02:51.672
+parent pair up, cross over, and swap sections.
+
+00:02:51.922 --> 00:02:54.053
+That makes four different chromatids.
+
+00:02:54.303 --> 00:02:56.817
+Each pair also lines up either way round,
+
+00:02:56.857 --> 00:03:00.532
+giving millions of combinations in every egg and sperm.
+
+00:03:02.067 --> 00:03:04.164
+These two pea plants are both yellow,
+
+00:03:04.204 --> 00:03:07.286
+but each carries one yellow and one green allele.
+
+00:03:07.536 --> 00:03:10.527
+The Punnett square shows every way they can combine:
+
+00:03:10.567 --> 00:03:13.966
+three yellow to one green, because yellow is dominant.
+
+00:03:14.216 --> 00:03:15.984
+But it is only a probability.
+
+00:03:16.024 --> 00:03:18.270
+A real pod can differ by chance.
+
+00:03:19.833 --> 00:03:22.818
+A substrate slips into the enzyme’s active site.
+
+00:03:22.858 --> 00:03:26.826
+The enzyme grips it, a bond breaks, and the products leave.
+
+00:03:27.076 --> 00:03:29.133
+An inhibitor can block the site.
+
+00:03:29.383 --> 00:03:33.605
+And too much heat unfolds the enzyme, destroying the site for good.
+
+00:03:35.167 --> 00:03:38.029
+Inside a chloroplast, light splits water,
+
+00:03:38.069 --> 00:03:41.646
+releasing oxygen and charging up ATP and NADPH.
+
+00:03:41.896 --> 00:03:46.934
+The Calvin cycle uses them to fix CO₂ and build glucose.
+
+00:03:48.500 --> 00:03:52.220
+Glucose splits into pyruvate, which enters the mitochondrion
+
+00:03:52.260 --> 00:03:54.891
+and is broken down in the Krebs cycle.
+
+00:03:55.141 --> 00:03:58.722
+Electrons pass along a chain that pumps H⁺ ions,
+
+00:03:58.762 --> 00:04:01.664
+which spin ATP synthase like a turbine.
+
+00:04:01.704 --> 00:04:05.047
+Oxygen collects the electrons at the end.
+
+00:04:06.600 --> 00:04:08.104
+Follow one red blood cell.
+
+00:04:08.144 --> 00:04:10.599
+It returns from the body to the right side
+
+00:04:10.639 --> 00:04:13.383
+of the heart, which pumps it to the lungs.
+
+00:04:13.633 --> 00:04:17.180
+It loads up with oxygen, then comes back to the left side.
+
+00:04:17.430 --> 00:04:19.726
+The left ventricle sends it out through
+
+00:04:19.766 --> 00:04:22.472
+the aorta, to deliver oxygen to the body.
+
+00:04:24.033 --> 00:04:26.277
+At threshold, Na⁺ channels open,
+
+00:04:26.317 --> 00:04:30.064
+and Na⁺ rushes in, flipping the voltage positive.
+
+00:04:30.314 --> 00:04:35.215
+K⁺ channels let K⁺ out to reset it, and pumps restore the balance.
+
+00:04:35.465 --> 00:04:38.773
+Patch by patch, the spike races along the axon.
+
+00:04:40.333 --> 00:04:43.466
+Out of millions of B cells, only one has the right
+
+00:04:43.506 --> 00:04:47.435
+receptor for this virus, and a helper T cell activates it.
+
+00:04:47.685 --> 00:04:50.691
+It multiplies into clones that pour out antibodies,
+
+00:04:50.731 --> 00:04:52.772
+clumping the viruses together.
+
+00:04:53.022 --> 00:04:55.573
+Memory cells stay behind for next time.
+
+00:04:57.133 --> 00:04:59.679
+In the lungs, haemoglobin picks up oxygen,
+
+00:04:59.719 --> 00:05:03.047
+and each one that binds makes the next one easier.
+
+00:05:03.297 --> 00:05:07.158
+At a working muscle, it lets go, right where oxygen is needed.
+
+00:05:07.408 --> 00:05:12.377
+Carbon monoxide is dangerous because it grabs those sites and won’t let go.
+
+00:05:13.933 --> 00:05:15.979
+When your blood is short of water,
+
+00:05:16.019 --> 00:05:19.766
+the pituitary releases ADH, which travels to the kidneys.
+
+00:05:20.016 --> 00:05:22.902
+It puts water channels into the collecting duct,
+
+00:05:22.942 --> 00:05:25.934
+so water is reabsorbed and urine gets darker.
+
+00:05:26.184 --> 00:05:28.513
+Then negative feedback switches it off.
+
+00:05:30.067 --> 00:05:34.679
+Water enters the roots, travels up the xylem, and evaporates from the leaves.
+
+00:05:34.929 --> 00:05:37.757
+Hydrogen bonds hold the molecules in one chain,
+
+00:05:37.797 --> 00:05:40.854
+so each one that leaves pulls the next one up.
+
+00:05:41.104 --> 00:05:43.976
+Guard cells close the stomata to save water.
+
+00:05:45.533 --> 00:05:48.441
+A few bacteria carry a resistance mutation.
+
+00:05:48.481 --> 00:05:51.198
+Add an antibiotic, and the rest die.
+
+00:05:51.448 --> 00:05:55.645
+The survivors multiply, and can even pass the gene to their neighbours.
+
+00:05:55.895 --> 00:05:57.881
+Now the antibiotic is useless.
+
+00:05:57.921 --> 00:06:00.804
+That is evolution by natural selection.
+
+00:06:02.367 --> 00:06:04.783
+Plants capture about 1% of sunlight,
+
+00:06:04.823 --> 00:06:08.689
+and rabbits get only about 10% of the plants’ energy.
+
+00:06:08.939 --> 00:06:14.044
+The rest is lost as heat, so foxes get even less, and food chains stay short.
+
+00:06:15.600 --> 00:06:19.407
+Sunlight warms the ground, which gives off heat as infrared.
+
+00:06:19.657 --> 00:06:23.995
+CO₂ and methane absorb some of it, and send it back down.
+
+00:06:24.245 --> 00:06:27.503
+Add more CO₂, and the planet warms.
+
+00:06:29.167 --> 00:06:34.165
+22 topics, each with a 3D model, live experiments and a quiz.
+
+00:06:34.415 --> 00:06:37.608
+Open BioSim 3D, and start exploring.

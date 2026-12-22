@@ -6,33 +6,37 @@
       "title": "Tansy Hollow",
       "path": "games/tansy-hollow/index.html",
       "claude": "https://claude.ai/artifact/2bjiDZVy1CgkhB52WMGPHv",
-      "tagline": "Grow a farm through four seasons and light the twelve lanterns of a giant oak.",
+      "tagline": "Grow a farm, make a home, and light the twelve lanterns of a giant oak.",
       "genres": ["Farming", "Life sim"],
-      "version": "1.0",
+      "version": "2.0",
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard and mouse", "Touch"],
       "cover": "games/tansy-hollow/art/cover.jpg",
       "hero": "games/tansy-hollow/art/hero.jpg",
       "shots": [
         ["games/tansy-hollow/art/shot1.jpg", "A summer field, ready to pick"],
+        ["games/tansy-hollow/art/shot8.jpg", "An evening at home"],
         ["games/tansy-hollow/art/shot2.jpg", "Lantern Night at the oak"],
+        ["games/tansy-hollow/art/shot10.jpg", "Fourteen levels down in the old mine"],
+        ["games/tansy-hollow/art/shot9.jpg", "Odessa opens the good drawer"],
         ["games/tansy-hollow/art/shot4.jpg", "Morning in the pasture"],
-        ["games/tansy-hollow/art/shot3.jpg", "Snow on the village square"],
+        ["games/tansy-hollow/art/shot3.jpg", "The winter festival in the square"],
         ["games/tansy-hollow/art/shot5.jpg", "Pumpkins at the end of autumn"],
-        ["games/tansy-hollow/art/shot6.jpg", "Fishing off the dock with Elias"],
-        ["games/tansy-hollow/art/shot7.jpg", "Odessa runs the seed shop"]
+        ["games/tansy-hollow/art/shot6.jpg", "Fishing off the dock with Elias"]
       ],
       "about": [
         "You answered a notice for a free farm. The only condition: help the hollow light its oak again. Twelve lanterns hang there, and one comes back each time you do something worth remembering.",
-        "Clear the field, plant, water and pick seventeen crops, each with its own season. Raise hens, cows and sheep, keep bees, fish the river and the lake, look for wild food, mine the quarry and cook what you grow.",
-        "Eight neighbours keep their own hours, remember what you give them and have more to say as they come to trust you. On the last night of each season everyone climbs the hill for Lantern Night."
+        "Grow twenty-three crops across four seasons, raise animals, fish, cook, and dig through thirty levels of mine. Walk into every building, furnish your house, and keep a greenhouse going through the snow.",
+        "Nine neighbours keep their own hours, and each has a story that unfolds as they come to trust you. Fall in love, get married and raise a child if you like. Every season ends with a festival of its own, a second year brings a new neighbour and an old orchard, and the last lantern brings the ending."
       ],
       "features": [
-        "17 crops in 4 seasons",
-        "Day, night, rain and snow",
-        "8 neighbours to befriend",
-        "Hens, cows, sheep and bees",
-        "12 kinds of fish",
+        "23 crops in 4 seasons",
+        "27 story scenes",
+        "12 interiors and a home to furnish",
+        "A 30-level mine",
+        "4 seasonal festivals",
+        "Courtship, marriage and family",
+        "Changeable controls and larger text",
         "3 save slots",
         "Works offline"
       ],
@@ -48,6 +52,1516 @@
         ["Pause", "Start", "Esc"]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/tansy-hollow/vendor/. Lettering is Sansita and Cabin (SIL Open Font License 1.1). The characters, places, music and sounds are original and made in code by the game."
+    },
+    {
+      "id": "wick",
+      "title": "Wick and the Long Dusk",
+      "path": "games/wick/index.html",
+      "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
+      "tagline": "Someone turned off the lighthouse. You are the nearest lamp.",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Comedy"
+      ],
+      "version": "1.0",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Mouse",
+        "Touch"
+      ],
+      "cover": "games/wick/art/cover.jpg",
+      "hero": "games/wick/art/hero.jpg",
+      "shots": [
+        [
+          "games/wick/art/shot1.jpg",
+          "Bad news at the harbour in Wickhaven"
+        ],
+        [
+          "games/wick/art/shot2.jpg",
+          "Stepping stones and lamps in Saltreed Marsh"
+        ],
+        [
+          "games/wick/art/shot3.jpg",
+          "Press as the ring closes to hit harder, or to block"
+        ],
+        [
+          "games/wick/art/shot4.jpg",
+          "Travel between places on the bay map"
+        ],
+        [
+          "games/wick/art/shot5.jpg",
+          "Baron Honkington, who has somebody else's trousers"
+        ],
+        [
+          "games/wick/art/shot6.jpg",
+          "The Snuffer would like everyone to go to bed"
+        ]
+      ],
+      "about": [
+        "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
+        "Walk, jump and ride rafts through four places on the bay. Bonk a foe before it reaches you for a head start, then fight in turns: press as the ring closes to hit harder when you attack, and to block when they do.",
+        "Between lamps there are four side missions: a lost rock called Gerald, five runaway pickles, a dash against the clock, and a goose."
+      ],
+      "features": [
+        "Turn-based battles with timed presses",
+        "3 heroes with 8 Arts",
+        "3 boss fights",
+        "4 side missions",
+        "World map",
+        "Relaxed timing option",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Talk, open, light, bonk",
+          "X or B",
+          "Enter or E"
+        ],
+        [
+          "Timed press in battle",
+          "A or X",
+          "Space or Enter"
+        ],
+        [
+          "Choose, go back",
+          "A, B",
+          "Enter, Esc"
+        ],
+        [
+          "Menu and quest log",
+          "Start or Y",
+          "M or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Londrina Solid and Nunito (SIL Open Font License 1.1). The characters, places, story, music and sounds are original and made in code by the game."
+    },
+    {
+      "id": "night-and-day",
+      "title": "Night and Day",
+      "path": "games/night-and-day/index.html",
+      "tagline": "Switch the world between night and day to find the way through 96 levels.",
+      "genres": [
+        "Platformer",
+        "Puzzle"
+      ],
+      "version": "5.0",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/night-and-day/art/cover.jpg",
+      "hero": "games/night-and-day/art/hero.jpg",
+      "shots": [
+        [
+          "games/night-and-day/art/shot1.jpg",
+          "Night spreads out from Lumi and takes the day with it"
+        ],
+        [
+          "games/night-and-day/art/shot2.jpg",
+          "The 25th Hour: light the next lantern before the wall gets there"
+        ],
+        [
+          "games/night-and-day/art/shot3.jpg",
+          "The Great Sundial, one hour for every world"
+        ],
+        [
+          "games/night-and-day/art/shot4.jpg",
+          "After dark, lanterns are the only light"
+        ],
+        [
+          "games/night-and-day/art/shot5.jpg",
+          "Violet blocks appear as the wave passes over them"
+        ],
+        [
+          "games/night-and-day/art/shot6.jpg",
+          "Six rays and all three seals"
+        ]
+      ],
+      "about": [
+        "Golden blocks are only there by day. Violet blocks are only there by night. Lumi carries a lantern with both flames in it, and can swap one for the other at any moment, even in mid-air.",
+        "Press the button and the new hour spreads out from where you stand, putting out the sun and lighting the stars as it goes. Fell anyway? Hold a button and turn back time.",
+        "The Great Sundial has cracked. Each of its twenty-four hours is a world with four levels, and finishing them makes that hour whole. Every level has six rays to find, three seals to earn and the ghost of your best run to beat.",
+        "Past the last hour there is a 25th, where time comes apart behind you. It strings together pieces of all the other worlds, in a new order every run, or in the same order for everyone in the daily run."
+      ],
+      "features": [
+        "96 levels in 24 worlds",
+        "Switch day and night at any moment",
+        "Rewind time",
+        "The 25th Hour, an endless chase",
+        "Daily run",
+        "288 seals and eight cloaks",
+        "Ghost of your best run",
+        "Assist options"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Switch day and night",
+          "X",
+          "X, E or click"
+        ],
+        [
+          "Rewind time",
+          "LT",
+          "Q"
+        ],
+        [
+          "Redo",
+          "RT",
+          "F"
+        ],
+        [
+          "Turn the clock",
+          "Right stick",
+          "C / V or mouse wheel"
+        ],
+        [
+          "Drop through a plank",
+          "Down + A",
+          "S + Space"
+        ],
+        [
+          "Restart level",
+          "Back",
+          "R"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Godot Engine (MIT). Lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License."
+    },
+    {
+      "id": "lockdown",
+      "title": "LockDown",
+      "path": "games/lockdown/index.html",
+      "tagline": "Keep four neighbours alive through a siege winter. By day you hold the flat together; by night the dark is all you have.",
+      "genres": [
+        "Survival",
+        "Stealth",
+        "Platformer"
+      ],
+      "version": "3.0",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/lockdown/art/cover.jpg",
+      "hero": "games/lockdown/art/hero.jpg",
+      "shots": [
+        [
+          "games/lockdown/art/shot2.jpg",
+          "Lights Out: crouch, aim, and put out the lamp"
+        ],
+        [
+          "games/lockdown/art/shot3.jpg",
+          "Dusk at the flat, with the candle lit"
+        ],
+        [
+          "games/lockdown/art/shot5.jpg",
+          "A night out for supplies, past the Grey Coats' torches"
+        ],
+        [
+          "games/lockdown/art/shot4.jpg",
+          "The Long Walk, chapter three: The Drowned Streets"
+        ],
+        [
+          "games/lockdown/art/shot6.jpg",
+          "Arrested: 48 hours in County, or a whole year"
+        ],
+        [
+          "games/lockdown/art/shot1.jpg",
+          "The block, with its name on the roof"
+        ]
+      ],
+      "about": [
+        "The river city of Greywater is under siege, and one landing of a lopsided apartment block has decided to share its soup. By day you cook, mend, comfort and answer the door. By night one of you slips out to search dark buildings, past patrols, gangs, dogs and snipers, and tries to be home before dawn.",
+        "There is a lot more winter behind the front door: a thirty-day story, The Long Walk with fifty platforming levels, Hold the Door, a night market, and a jail sim you can fall into when you are caught or choose to serve for a year.",
+        "Version 3.0 repaints all of it. Rooms, streets and skies have colour, and light is real: floors, walls and closed doors stop it, open doors and hatches let it through. You can put out lamps to make your own dark, and a new mode, Lights Out, sends you down five streets to do exactly that."
+      ],
+      "features": [
+        "24 modes",
+        "29 survivors, each with a story",
+        "38 places, different every visit",
+        "Lamplight that casts real shadows",
+        "Lamps you can put out",
+        "The Long Walk: 50 levels",
+        "Five jails and a year inside",
+        "Up to 4 players on one screen"
+      ],
+      "controls": [
+        [
+          "Move, climb",
+          "Left stick or D-pad",
+          "A / D, W / S or arrows"
+        ],
+        [
+          "Search, use, hold to work",
+          "A",
+          "E"
+        ],
+        [
+          "Throw or swing",
+          "X",
+          "F"
+        ],
+        [
+          "Crouch, hide",
+          "B",
+          "C"
+        ],
+        [
+          "Put out a lamp",
+          "B, then X",
+          "C, then F"
+        ],
+        [
+          "Flashlight",
+          "LT",
+          "Q"
+        ],
+        [
+          "Sprint",
+          "RT",
+          "Shift"
+        ],
+        [
+          "Jump",
+          "Up",
+          "Space"
+        ],
+        [
+          "Switch survivor",
+          "RB",
+          "Tab"
+        ],
+        [
+          "Journal",
+          "Y",
+          "I"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Art, animation, music and sound are made in code. Lettering: Sofia Sans and Vollkorn, under the SIL Open Font License. No real places, people or conflicts are depicted."
+    },
+    {
+      "id": "patch",
+      "title": "Patch and the Broken Moon",
+      "path": "games/patch/index.html",
+      "claude": "https://claude.ai/artifact/4BBe8BzibHKarUoU5tCr7f",
+      "tagline": "A pumpkin kid and a nervous ghost go door to door to win back a moon made of candy.",
+      "genres": [
+        "Platformer",
+        "3D",
+        "Adventure"
+      ],
+      "version": "2.0",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/patch/art/cover.jpg",
+      "hero": "games/patch/art/hero.jpg",
+      "shots": [
+        [
+          "games/patch/art/shot1.jpg",
+          "The pumpkin patch at Hollow Acres"
+        ],
+        [
+          "games/patch/art/shot2.jpg",
+          "Plaque Attack: a gobstopper with eleven layers and no manners"
+        ],
+        [
+          "games/patch/art/shot3.jpg",
+          "Crop Duster, over floating pumpkin islands"
+        ],
+        [
+          "games/patch/art/shot4.jpg",
+          "Leap of Broth: pumpkins float, for a while"
+        ],
+        [
+          "games/patch/art/shot5.jpg",
+          "The big wheel at Stalk Market"
+        ],
+        [
+          "games/patch/art/shot6.jpg",
+          "Soot the cat on the midnight rooftops"
+        ],
+        [
+          "games/patch/art/shot7.jpg",
+          "Riding the cold green breath of the crypt"
+        ],
+        [
+          "games/patch/art/shot8.jpg",
+          "The potion works in Double Double Trouble"
+        ],
+        [
+          "games/patch/art/shot9.jpg",
+          "Dr. Grimsby Molar will see you now"
+        ]
+      ],
+      "about": [
+        "Every Halloween, Doorstep Hill hoists the Harvest Moon, which is made entirely of candy. Dr. Grimsby Molar, a skeleton dentist, has smashed it and filed the eighteen pieces away. Patch, a white pumpkin who carved himself without a mirror, sets out to knock on every door in the county with Percy, a ghost who is scared of most things.",
+        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, cross graves that fall over on purpose, step onto a haunted big wheel, and fly a broom over floating pumpkin islands. Each of the three worlds has six levels and ends with a boss: Lord Bucket, Granny Ladle and the doctor himself.",
+        "Smash every cauldron in a level to win a full-size bar, then come back for a gold fang on the clock."
+      ],
+      "features": [
+        "18 levels in 3 worlds",
+        "3 boss fights",
+        "Full story",
+        "Runs, chases, cat rides and broom flights",
+        "Time trials",
+        "Up to 4K"
+      ],
+      "controls": [
+        [
+          "Run, steer",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump, hold to glide",
+          "A",
+          "Space"
+        ],
+        [
+          "Leaf twirl, throw sweets",
+          "X, RB or RT",
+          "J, X or Shift"
+        ],
+        [
+          "Slide, flop in the air",
+          "B, LB or LT",
+          "K, C or Ctrl"
+        ],
+        [
+          "Knock on a door",
+          "Y",
+          "E or Enter"
+        ],
+        [
+          "Pause, skip a scene",
+          "Start",
+          "Esc or P"
+        ],
+        [
+          "Door map",
+          "Select",
+          "From the pause menu"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Twirl engine in games/twirl-engine/. 3D graphics by three.js (MIT). Lettering is Chicle and Figtree (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
+    },
+    {
+      "id": "frizz",
+      "title": "Frizz and the Nine Sunshards",
+      "path": "games/frizz/index.html",
+      "claude": "https://claude.ai/artifact/ARkcupkwACydnVuD5HEGdn",
+      "tagline": "The worst mail carrier on Wobble Atoll has to deliver the light back to a lighthouse.",
+      "genres": [
+        "Platformer",
+        "3D",
+        "Adventure"
+      ],
+      "version": "1.1",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/frizz/art/cover.jpg",
+      "hero": "games/frizz/art/hero.jpg",
+      "shots": [
+        [
+          "games/frizz/art/shot1.jpg",
+          "Wobble Jungle, on the way to the first sunshard"
+        ],
+        [
+          "games/frizz/art/shot2.jpg",
+          "Riding Bean the capybara through Snowglobe Peaks"
+        ],
+        [
+          "games/frizz/art/shot3.jpg",
+          "Swinging gongs over the rooftops of Moonwick Works"
+        ],
+        [
+          "games/frizz/art/shot4.jpg",
+          "King Gulpington can jump. He cannot land"
+        ],
+        [
+          "games/frizz/art/shot5.jpg",
+          "Flying the last delivery through rings of light"
+        ],
+        [
+          "games/frizz/art/shot6.jpg",
+          "Cold Call: slippery ice and floating floes"
+        ]
+      ],
+      "about": [
+        "The Great Lantern had not gone out in nine hundred years. Then Baron Mothsworth III, a moth with expensive taste, came to take it home and broke it into nine pieces. Frizz, a frilled lizard who once delivered a birthday cake to the sea, turns up with a parcel at exactly the wrong moment.",
+        "Take the mail tubes to a jungle, a snowbound mountain and a city of gears. Run, slide, glide and twirl, outrun a giant mothball, ride Bean the capybara, and fly the last delivery yourself. King Gulpington, Donna Tuskana and the Baron are waiting.",
+        "Break every glow jar in a level to earn its prism, then beat the clock for a gold stamp. Frizz is also the demo game for the Twirl engine, which is included."
+      ],
+      "features": [
+        "9 levels in 3 worlds",
+        "3 boss fights",
+        "Full story",
+        "Runs, chases, rides and a flight",
+        "Time trials",
+        "Up to 4K"
+      ],
+      "controls": [
+        [
+          "Run, steer",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump, hold to glide",
+          "A",
+          "Space"
+        ],
+        [
+          "Frill twirl, fire letters",
+          "X, RB or RT",
+          "J, X or Shift"
+        ],
+        [
+          "Slide, flop in the air",
+          "B, LB or LT",
+          "K, C or Ctrl"
+        ],
+        [
+          "Enter a mail tube",
+          "Y",
+          "E or Enter"
+        ],
+        [
+          "Pause, skip a scene",
+          "Start",
+          "Esc or P"
+        ],
+        [
+          "Mail map",
+          "Select",
+          "From the pause menu"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Twirl engine in games/twirl-engine/. 3D graphics by three.js (MIT). Lettering is Bagel Fat One and Figtree (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
+    },
+    {
+      "id": "street-illegal-rally",
+      "title": "Street Illegal Rally",
+      "path": "games/street-illegal-rally/index.html",
+      "tagline": "Outrun the police in a golf cart. Reach the county line and collect the price on your head.",
+      "genres": [
+        "Racing",
+        "Rally"
+      ],
+      "version": "3.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/street-illegal-rally/art/cover.jpg",
+      "hero": "games/street-illegal-rally/art/hero.jpg",
+      "shots": [
+        [
+          "games/street-illegal-rally/art/shot1.jpg",
+          "Out of the gap and away, Switchback Summit, Colorado"
+        ],
+        [
+          "games/street-illegal-rally/art/shot2.jpg",
+          "Every getaway prints a wanted poster"
+        ],
+        [
+          "games/street-illegal-rally/art/shot3.jpg",
+          "A roadblock in the rain at Cedar Hairpins, Japan"
+        ],
+        [
+          "games/street-illegal-rally/art/shot4.jpg",
+          "The charges, added up from how you drove"
+        ],
+        [
+          "games/street-illegal-rally/art/shot5.jpg",
+          "Two wheels on the Front Nine Sprint"
+        ],
+        [
+          "games/street-illegal-rally/art/shot6.jpg",
+          "Fourteen warrants down, sixteen to go"
+        ]
+      ],
+      "about": [
+        "Pass the parked police car too fast and the chase is on. Heat brings more cars, then roadblocks, spike strips and a helicopter with a searchlight. Stop beside a police car for too long and you are busted. Cross the county line and you are free.",
+        "Afterwards you get the charge sheet, written from what you actually did: the speeding, the roadblocks, the dents, the fences. The total becomes the price on your head, paid to you, and you can save the wanted poster.",
+        "There are 30 places to be wanted in. Earn a warrant in every one.",
+        "The rally game is all still here: 145 maps, 400 vehicles, five rivals on the road, a championship, a new stage every day, and roads nobody has driven before."
+      ],
+      "features": [
+        "Police chases with roadblocks and a helicopter",
+        "30 warrants to earn",
+        "Wanted posters you can save",
+        "145 maps in any weather",
+        "400 vehicles",
+        "Championship and daily stage",
+        "Surf music that follows the chase"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Gas",
+          "RT",
+          "W"
+        ],
+        [
+          "Brake, reverse",
+          "LT",
+          "S"
+        ],
+        [
+          "Handbrake",
+          "B",
+          "Space"
+        ],
+        [
+          "Boost, if fitted",
+          "Click left stick",
+          "Shift"
+        ],
+        [
+          "Next view",
+          "Y",
+          "C"
+        ],
+        [
+          "Recover to road",
+          "D-pad down",
+          "R"
+        ],
+        [
+          "Fit the spare",
+          "D-pad up",
+          "J"
+        ],
+        [
+          "Lights",
+          "RB",
+          "L"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Barlow and IBM Plex Mono, under the SIL Open Font License. The police and their patrol cars are fictional."
+    },
+    {
+      "id": "layershift",
+      "title": "Layer Shift",
+      "path": "games/3d-sims/layershift/index.html",
+      "tagline": "Run a 3D print shop in first person, with 155 machines and more than 285 materials.",
+      "genres": [
+        "Simulation",
+        "3D printing"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/layershift/art/cover.jpg",
+      "hero": "games/3d-sims/layershift/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/layershift/art/shot1.jpg",
+          "Your machine, and the panel that runs it"
+        ],
+        [
+          "games/3d-sims/layershift/art/shot2.jpg",
+          "Slice a model at the shop computer"
+        ],
+        [
+          "games/3d-sims/layershift/art/shot3.jpg",
+          "Pick the one machine your shop will run"
+        ],
+        [
+          "games/3d-sims/layershift/art/shot4.jpg",
+          "Or take on a whole farm"
+        ]
+      ],
+      "about": [
+        "Pick a machine, build it piece by piece, then level it, slice a model and print it. Take jobs from the board to earn money, or choose Just print and skip the setup.",
+        "Machines run from desktop printers to resin, powder and metal printers, CNC routers and cutters. Specs and prices are approximate.",
+        "Shape models download the first time you open them, so that part needs an internet connection."
+      ],
+      "features": [
+        "155 machines",
+        "285+ materials",
+        "Piece-by-piece build",
+        "Slicer and G-code",
+        "Four farm layouts",
+        "Job board"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "printlab",
+      "title": "PrintLab",
+      "path": "games/3d-sims/printlab/index.html",
+      "tagline": "Build a 3D printer step by step, then slice and print your own models on it.",
+      "genres": [
+        "Simulation",
+        "3D printing"
+      ],
+      "version": "1.4",
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/printlab/art/cover.jpg",
+      "hero": "games/3d-sims/printlab/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/printlab/art/shot1.jpg",
+          "The workshop, ready for a build"
+        ],
+        [
+          "games/3d-sims/printlab/art/shot2.jpg",
+          "Put the printer together, one part at a time"
+        ],
+        [
+          "games/3d-sims/printlab/art/shot3.jpg",
+          "Print Studio: move, turn, scale and slice"
+        ]
+      ],
+      "about": [
+        "Assemble an Ender-style printer in eight steps, choose a model and watch it print. Print Studio lets you edit models, slice them and send them to the printer.",
+        "Bring in your own STL or G-code files, and save the G-code you make. Your models stay on your device."
+      ],
+      "features": [
+        "Guided assembly",
+        "Print Studio editor and slicer",
+        "STL and G-code import",
+        "650 filament types",
+        "Model export",
+        "Farm view"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "printfarm",
+      "title": "PrintFarm",
+      "path": "games/3d-sims/printfarm/index.html",
+      "tagline": "Zoom out from one printer to a farm of 64, and keep them all running.",
+      "genres": [
+        "Simulation",
+        "3D printing"
+      ],
+      "version": "1.4",
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/printfarm/art/cover.jpg",
+      "hero": "games/3d-sims/printfarm/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/printfarm/art/shot1.jpg",
+          "Mega Farm: 64 machines down one aisle"
+        ],
+        [
+          "games/3d-sims/printfarm/art/shot2.jpg",
+          "Showcase Shelf: nine machines on display"
+        ],
+        [
+          "games/3d-sims/printfarm/art/shot3.jpg",
+          "Four farms to choose from"
+        ]
+      ],
+      "about": [
+        "Press Farm View, pick a layout, then start, collect and service the machines. Double-click one to work at it yourself.",
+        "It shares its workshop, Print Studio and assembly with PrintLab."
+      ],
+      "features": [
+        "Four farm layouts",
+        "Up to 64 machines",
+        "Several cameras",
+        "Walk-up service",
+        "Print Studio editor and slicer"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "homefix3d",
+      "title": "HomeFix 3D",
+      "path": "games/3d-sims/homefix3d/index.html",
+      "tagline": "Find out what broke and fix it: plumbing, electrical, cars and building work.",
+      "genres": [
+        "Simulation",
+        "First person"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/homefix3d/art/cover.jpg",
+      "hero": "games/3d-sims/homefix3d/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/homefix3d/art/shot1.jpg",
+          "In the shop, with the job list up"
+        ],
+        [
+          "games/3d-sims/homefix3d/art/shot2.jpg",
+          "Pick a job"
+        ]
+      ],
+      "about": [
+        "Walk up to the job, choose the right tool and do the work by hand. Pick the socket, set the torque and turn the wrench the right way. Guided mode explains each step, Pro gives no hints, and Sandbox lets you break things.",
+        "This is for learning only. Real electrical, gas and structural work can injure or kill, so use a licensed professional."
+      ],
+      "features": [
+        "3D jobs and procedure drills",
+        "Guided, Pro and Sandbox modes",
+        "Working torque wrench",
+        "Service manual",
+        "Safety gear"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Use, pick up",
+          "A",
+          "E"
+        ],
+        [
+          "Turn a fastener",
+          "RT / LT",
+          "Hold the mouse button and drag"
+        ],
+        [
+          "Tools",
+          "Y",
+          "Q"
+        ],
+        [
+          "Explain",
+          "X",
+          "X"
+        ],
+        [
+          "Socket size",
+          "LB / RB",
+          ", and ."
+        ],
+        [
+          "Torque setting",
+          "D-pad up / down",
+          "[ and ]"
+        ],
+        [
+          "Wrench direction",
+          "D-pad left / right",
+          "R"
+        ],
+        [
+          "Menu",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "offcut-workshop",
+      "title": "Offcut Workshop",
+      "path": "games/3d-sims/offcut-workshop/index.html",
+      "tagline": "A woodshop you can walk around, with 525 plans to mark, saw, sand and finish.",
+      "genres": [
+        "Simulation",
+        "Woodworking"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/offcut-workshop/art/cover.jpg",
+      "hero": "games/3d-sims/offcut-workshop/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/offcut-workshop/art/shot1.jpg",
+          "The tool wall and the bench"
+        ],
+        [
+          "games/3d-sims/offcut-workshop/art/shot2.jpg",
+          "Plans, sorted by what you want to make"
+        ],
+        [
+          "games/3d-sims/offcut-workshop/art/shot3.jpg",
+          "At the bench, saw in hand"
+        ]
+      ],
+      "about": [
+        "Choose a plan and work through it at the bench: mark the line, make the cut, drill, plane, join, sand and finish.",
+        "Walk the shop to find your tools, or switch to the bench view and work from there."
+      ],
+      "features": [
+        "525 plans",
+        "Hand tools you can pick up",
+        "Bench and walking views",
+        "Undo"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "",
+          "W A S D or arrows"
+        ],
+        [
+          "Hurry",
+          "",
+          "Shift"
+        ],
+        [
+          "Look",
+          "",
+          "Click the view, then the mouse"
+        ],
+        [
+          "Grab",
+          "",
+          "Click"
+        ],
+        [
+          "Set down",
+          "",
+          "G"
+        ],
+        [
+          "Work at the bench",
+          "",
+          "B"
+        ],
+        [
+          "Tools",
+          "",
+          "1 to 0"
+        ],
+        [
+          "Free the mouse",
+          "",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "hollowbrook-library",
+      "title": "Library",
+      "path": "games/hollowbrook-library/index.html",
+      "tagline": "Wander a nine-floor library, then visit 40 more from around the world.",
+      "genres": [
+        "Exploration",
+        "First person"
+      ],
+      "version": "1",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/hollowbrook-library/art/cover.jpg",
+      "hero": "games/hollowbrook-library/art/hero.jpg",
+      "shots": [
+        [
+          "games/hollowbrook-library/art/shot1.jpg",
+          "The ground floor"
+        ],
+        [
+          "games/hollowbrook-library/art/shot2.jpg",
+          "Fast travel to any floor"
+        ]
+      ],
+      "about": [
+        "Read at the desks, ride the elevator, talk to people and hunt for glowing brass bookmarks. Small goals change as you explore.",
+        "The Hollowbrook building includes a planetarium, a computer lab and a wing of digital textbooks. The world tour takes in 40 real libraries, drawn as simplified versions."
+      ],
+      "features": [
+        "Nine floors",
+        "40 world libraries",
+        "Books to read",
+        "Hidden bookmarks",
+        "Fast travel"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Use, talk, sit",
+          "A",
+          "E"
+        ],
+        [
+          "Read",
+          "X",
+          "R"
+        ],
+        [
+          "Put a book back",
+          "",
+          "G"
+        ],
+        [
+          "Map",
+          "RB",
+          "M"
+        ],
+        [
+          "Travel",
+          "D-pad up",
+          "T"
+        ],
+        [
+          "Flashlight",
+          "",
+          "F"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Lora and Outfit, under the SIL Open Font License."
+    },
+    {
+      "id": "labsim",
+      "title": "LabSim",
+      "path": "games/biosim-3d/index.html",
+      "action": "Open",
+      "tagline": "Five 3D science labs with 576 topics you can turn, change and be quizzed on.",
+      "genres": [
+        "Science",
+        "Learning"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/biosim-3d/art/cover.jpg",
+      "hero": "games/biosim-3d/art/hero.jpg",
+      "shots": [
+        [
+          "games/biosim-3d/art/shot1.jpg",
+          "BioSim: inside an animal cell"
+        ],
+        [
+          "games/biosim-3d/art/shot2.jpg",
+          "GeoSim: what a mineral is"
+        ],
+        [
+          "games/biosim-3d/art/shot3.jpg",
+          "PhysSim: units and scale"
+        ],
+        [
+          "games/biosim-3d/art/shot4.jpg",
+          "ChemSim: models of the atom"
+        ]
+      ],
+      "about": [
+        "Pick a topic in biology, chemistry, physics, electricity or Earth science. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a three-question quiz.",
+        "Search covers all five labs. The BioSim film streams from the internet; everything else is in the library."
+      ],
+      "features": [
+        "576 topics",
+        "Live 3D models",
+        "Concept animations",
+        "Quizzes",
+        "Read aloud"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Archivo and DM Mono, under the SIL Open Font License."
+    },
+    {
+      "id": "calculator-museum",
+      "title": "Calculator Museum",
+      "path": "games/calculator-museum/index.html",
+      "tagline": "Walk a hall of 51 calculators inspired by TI, HP and Casio, and use every one.",
+      "genres": [
+        "Museum",
+        "Calculators"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/calculator-museum/art/cover.jpg",
+      "hero": "games/calculator-museum/art/hero.jpg",
+      "shots": [
+        [
+          "games/calculator-museum/art/shot1.jpg",
+          "The hall, with every exhibit on its own desk"
+        ],
+        [
+          "games/calculator-museum/art/shot2.jpg",
+          "The same calculators, one at a time"
+        ]
+      ],
+      "about": [
+        "Pick up a calculator and press its keys. They run from four-function models to graphing calculators and ones that solve algebra.",
+        "Each is an original design with firmware written for this project, not the makers’ software. Leave the hall to use them on a flat page with a choice of styles. The Python app and some algebra need an internet connection."
+      ],
+      "features": [
+        "51 working calculators",
+        "Walkable 3D hall",
+        "Flat view",
+        "Graphing and algebra",
+        "Python app"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Pick up",
+          "A",
+          "E"
+        ],
+        [
+          "Press a key",
+          "D-pad and A",
+          "Click or type"
+        ],
+        [
+          "Zoom",
+          "LT / RT",
+          "Wheel"
+        ],
+        [
+          "Put down",
+          "B",
+          "Tab"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Style palettes adapted from Lemo-Opuscar by Lemomo."
+    },
+    {
+      "id": "polyglot",
+      "title": "Polyglot",
+      "path": "games/polyglot/index.html",
+      "action": "Open",
+      "tagline": "Learn Spanish, French, Italian, German, Portuguese and Dutch side by side.",
+      "genres": [
+        "Languages",
+        "Learning"
+      ],
+      "version": "2.3",
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/polyglot/art/cover.jpg",
+      "hero": "games/polyglot/art/hero.jpg",
+      "shots": [
+        [
+          "games/polyglot/art/shot1.jpg",
+          "Today: a word in every language"
+        ],
+        [
+          "games/polyglot/art/shot2.jpg",
+          "A lesson, chapter by chapter"
+        ],
+        [
+          "games/polyglot/art/shot3.jpg",
+          "Quick Choice"
+        ],
+        [
+          "games/polyglot/art/shot4.jpg",
+          "20 games"
+        ]
+      ],
+      "about": [
+        "50 lessons take you from A1 to B1 with flashcards, spelling, word order, listening and a final challenge. Compare all the languages as you go, or practise one with 20 games.",
+        "Progress is saved in this browser, and you can export a backup. This is a beta: the vocabulary has not been reviewed by native speakers."
+      ],
+      "features": [
+        "Six languages",
+        "50 lessons",
+        "20 games",
+        "Dictionary and grammar",
+        "Conjugation tables",
+        "Backup file"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. © 2026, all rights reserved."
+    },
+    {
+      "id": "bible-verses",
+      "title": "Bible Verses",
+      "path": "games/bible-verses/index.html",
+      "action": "Open",
+      "tagline": "A quiet King James Bible to read, search and mark, with devotionals and prayers.",
+      "genres": [
+        "Reading",
+        "Devotional"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/bible-verses/art/cover.jpg",
+      "hero": "games/bible-verses/art/hero.jpg",
+      "shots": [
+        [
+          "games/bible-verses/art/shot1.jpg",
+          "Psalm 23"
+        ],
+        [
+          "games/bible-verses/art/shot2.jpg",
+          "A devotional from 25 passages"
+        ]
+      ],
+      "about": [
+        "Read all 66 books, with the words of Jesus in red. Browse by topic, save verses and notes, or take a short survey that picks verses for the moment.",
+        "Notes and highlights stay in this browser, and you can back them up to a file. It works offline after the first visit."
+      ],
+      "features": [
+        "All 66 books",
+        "Notes and highlights",
+        "Topics",
+        "Devotionals and prayers",
+        "Downloads",
+        "Works offline"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The King James Version is in the public domain in most countries. Lettering is Crimson Pro and DM Sans, under the SIL Open Font License."
+    },
+    {
+      "id": "acceptable-losses",
+      "title": "Acceptable Losses",
+      "path": "games/acceptable-losses/index.html",
+      "claude": "https://claude.ai/artifact/UnZV8iSbEvap5rLquvSoq8",
+      "tagline": "The world ended over a software update. You have been put in charge of what is left.",
+      "genres": [
+        "Real-time strategy",
+        "Comedy"
+      ],
+      "version": "5.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/acceptable-losses/art/cover.jpg",
+      "hero": "games/acceptable-losses/art/hero.jpg",
+      "shots": [
+        [
+          "games/acceptable-losses/art/shot1.jpg",
+          "The last mission: Synergy Plaza, with the blinds down"
+        ],
+        [
+          "games/acceptable-losses/art/shot2.jpg",
+          "Saturn over the base on Enceladus"
+        ],
+        [
+          "games/acceptable-losses/art/shot3.jpg",
+          "The Straw drills for Europa's ocean. Something noticed"
+        ],
+        [
+          "games/acceptable-losses/art/shot4.jpg",
+          "Mars, with the Big Kettle on"
+        ],
+        [
+          "games/acceptable-losses/art/shot5.jpg",
+          "Waiting for the rocket home from the Moon"
+        ],
+        [
+          "games/acceptable-losses/art/shot6.jpg",
+          "Petrol rain over the export business on Titan"
+        ],
+        [
+          "games/acceptable-losses/art/shot7.jpg",
+          "Holding a magnetic pole on Ganymede"
+        ]
+      ],
+      "about": [
+        "Drill for oil, build a base and bolt together tanks that no engineer would sign for. Your adviser is DOLORES, who has asked for a transfer. Your opponent is Gary, who has a management style.",
+        "Fight a ten-mission campaign where your research, your designs and your best survivors come with you, or play skirmishes on ten maps. Then leave Earth for the Moon, Mars, Europa, Enceladus, Titan and Ganymede, each with its own rules, hazards and ways to win.",
+        "The game saves in this browser by itself. It is heavy on the graphics card, so there is a Potato setting on the title screen."
+      ],
+      "features": [
+        "Ten-mission campaign",
+        "Ten skirmish maps",
+        "Six other worlds",
+        "Design your own vehicles",
+        "Three difficulties",
+        "Up to 4K graphics",
+        "Saves by itself"
+      ],
+      "controls": [
+        [
+          "Move the camera",
+          "Left stick",
+          "Arrow keys or WASD"
+        ],
+        [
+          "Turn and zoom",
+          "Right stick",
+          "Q / E, mouse wheel"
+        ],
+        [
+          "Select",
+          "A, hold to sweep up a group",
+          "Left click or drag"
+        ],
+        [
+          "Move, attack, build or repair",
+          "X",
+          "Right click"
+        ],
+        [
+          "Attack-move",
+          "Y",
+          "A, then click"
+        ],
+        [
+          "Whole army / next idle truck",
+          "LB / RB",
+          "F / T"
+        ],
+        [
+          "Build, units, research",
+          "D-pad left / right / down",
+          "B, U, V"
+        ],
+        [
+          "Design a vehicle",
+          "View",
+          "G"
+        ],
+        [
+          "Save / call back a group",
+          "RT / LT + A, B, X or Y",
+          "Shift + 1 to 9 / 1 to 9"
+        ],
+        [
+          "Look at the latest disaster",
+          "Click right stick",
+          "Space"
+        ],
+        [
+          "Cancel",
+          "B",
+          "Esc"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics use three.js (MIT)."
+    },
+    {
+      "id": "iron-perimeter",
+      "title": "Iron Perimeter",
+      "path": "games/iron-perimeter/index.html",
+      "claude": "https://claude.ai/artifact/AnhQKFMeseU1EEXf176u5P",
+      "tagline": "Hold the line from a desert gun turret all the way to the edge of a black hole.",
+      "genres": [
+        "Shooter",
+        "Arcade",
+        "Vehicle combat"
+      ],
+      "version": "1.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/iron-perimeter/art/cover.jpg",
+      "hero": "games/iron-perimeter/art/hero.jpg",
+      "shots": [
+        [
+          "games/iron-perimeter/art/shot5.jpg",
+          "Ganymede: Jupiter, auroras and five targets"
+        ],
+        [
+          "games/iron-perimeter/art/shot4.jpg",
+          "Night Harbour, one rooftop nest at a time"
+        ],
+        [
+          "games/iron-perimeter/art/shot1.jpg",
+          "Castaway Coast: five crews to lift out"
+        ],
+        [
+          "games/iron-perimeter/art/shot7.jpg",
+          "Black Sun, the last mission"
+        ],
+        [
+          "games/iron-perimeter/art/shot8.jpg",
+          "The Abyss, in a submersible"
+        ],
+        [
+          "games/iron-perimeter/art/shot3.jpg",
+          "Iron Rail: the gun car on a moving train"
+        ],
+        [
+          "games/iron-perimeter/art/shot6.jpg",
+          "Methane rigs in the haze of Titan"
+        ],
+        [
+          "games/iron-perimeter/art/shot2.jpg",
+          "Skitters on the ice of Europa"
+        ]
+      ],
+      "about": [
+        "They came through the sky at dusk. Take the flak turret, the gunship, the hovertank, the strike jet, a gun car on a moving train, a submersible and a captured alien raider, and push the invasion back across twenty missions.",
+        "The fight starts in a desert canyon and runs through open sea, lava fields, a polar convoy, two cities, the sea floor and an asteroid belt. Four missions are set on real moons: Europa, Enceladus, Titan and Ganymede. The last one is at the edge of a black hole.",
+        "Each battlefield can also be played in seven other modes, from endless waves to boss rush, and Mars Outpost gives you a colony to hold for twelve days with an upgrade to pick after each wave. Level 1 is the standard fight. By level 5 the aliens have two and a half times the health."
+      ],
+      "features": [
+        "20 missions, 7 vehicles",
+        "9 modes",
+        "Mars Outpost with upgrades",
+        "5 difficulty levels",
+        "Bosses up to a mothership",
+        "Draws at up to 4K",
+        "Direct mouse aim and aim assist",
+        "Controller vibration"
+      ],
+      "controls": [
+        [
+          "Aim",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Move",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Fire",
+          "RT",
+          "Left click or Space"
+        ],
+        [
+          "Homing missiles",
+          "RB or X",
+          "Right click or E"
+        ],
+        [
+          "Zoom",
+          "Press right stick",
+          "Middle click or C"
+        ],
+        [
+          "Boost",
+          "LT",
+          "Shift"
+        ],
+        [
+          "Climb, descend",
+          "A, B",
+          "R, F"
+        ],
+        [
+          "Sound on or off",
+          "Back",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/iron-perimeter/vendor/. Lettering is Big Shoulders Display and Saira Semi Condensed (SIL Open Font License 1.1). The machines, worlds, music and sounds are made in code by the game.",
+      "exit": "own"
     },
     {
       "id": "dead-mile",
@@ -1970,7 +3484,7 @@
         "Simulation",
         "Management"
       ],
-      "version": "2.0",
+      "version": "2.1",
       "added": "2026-12-21",
       "input": [
         "Mouse",
@@ -1991,11 +3505,11 @@
         ],
         [
           "games/manufacturing-point/art/shot3.jpg",
-          "Pull a drifting reading back into the green"
+          "Four kinds of repair, depending on the machine"
         ],
         [
           "games/manufacturing-point/art/shot4.jpg",
-          "Five ways to play"
+          "Tycoon: see your lines run and what is sold"
         ],
         [
           "games/manufacturing-point/art/shot5.jpg",
@@ -2004,7 +3518,7 @@
       ],
       "about": [
         "Shift Boss puts you in charge of one plant for four minutes. Diagnose breakdowns, lock machines out, inspect parts and keep people safe while the line keeps moving. Twelve career shifts, a shift of the day, and 245 plants to try at three speeds.",
-        "The rest of the campus is here too: a 257-plant simulator you can walk through, a tycoon mode that starts with an empty field, 39 narrated quality courses, and 250 real industrial failures explained in 3D.",
+        "The rest of the campus is here too: a 257-plant simulator you can walk through, a tycoon mode that starts with an empty field, 103 narrated quality courses, and 250 real industrial failures explained in 3D.",
         "Stations, limits, hazards and safety gear come from each plant's own data. They are simplified for training, so check the current standards before using them at work."
       ],
       "features": [
@@ -2040,6 +3554,11 @@
           "Stop the needle",
           "A",
           "Space"
+        ],
+        [
+          "Send the crew",
+          "Y",
+          "C"
         ],
         [
           "Step back",

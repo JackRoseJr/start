@@ -10,7 +10,9 @@ function fold(){const nav=$('#nav');if(!nav||$('#v2-view'))return;const h=[...na
  while(nav.firstChild&&nav.firstChild!==h)d.appendChild(nav.firstChild);nav.insertBefore(d,h);}
 /* the weather and camera extras are added a little later by another script: fold those in too */
 const more=()=>{const nav=$('#nav'),d=$('#v2-view');if(!nav||!d)return;const w=[...nav.querySelectorAll('h5')].find(h=>/^Weather/.test(h.textContent.trim())&&!d.contains(h));if(!w)return;let n=w;while(n.parentNode!==nav)n=n.parentNode;const one=n!==w,h=n;do{const x=n.nextSibling;d.appendChild(n);n=x;}while(!one&&n&&n.tagName!=='H5'&&n.id!=='navPlants');};
-setTimeout(()=>{fold();more();},900);[2500,6000,12000].forEach(t=>setTimeout(more,t));
+/* sound buttons join the other small controls instead of floating over the panels */
+function dock(){const c=$('#mp-uictl'),m=$('#mp-snd'),k=$('#kpn-btn');if(!c)return;if(k&&k.parentNode!==c)c.prepend(k);if(m&&m.parentNode!==c)c.prepend(m);}dock();
+setTimeout(()=>{fold();more();dock();},900);if(window.MPLoad&&MPLoad.learn)Promise.resolve(document.readyState).then(()=>{const t=setInterval(()=>{if($('#kpn-btn')){dock();clearInterval(t);}},700);});[2500,6000,12000].forEach(t=>setTimeout(more,t));
 /* graphics start at a level chosen for this computer; if it stays slow, step down once or twice. A level the player picks is never touched. */
 let low=0,n=0,last=0,picked=false;document.addEventListener('change',e=>{if(e.target.id==='qSel')picked=true;},true);document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-act="quality"],[data-sb="qual"]'))picked=true;},true);
 (function tick(t){requestAnimationFrame(tick);n++;if(!last)last=t;if(t-last<3000)return;const fps=n*1000/(t-last);n=0;last=t;

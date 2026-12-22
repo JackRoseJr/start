@@ -31,7 +31,12 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 renderer.debug.checkShaderErrors=false;/* the check makes the game wait for the graphics card after every shader */renderer.setSize(W,H);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.95;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=(+THREE.REVISION>=186?THREE.PCFShadowMap:THREE.PCFSoftShadowMap)/* soft PCF since r186 */;
 view.appendChild(renderer.domElement);
-const labelR=new CSS2DRenderer();labelR.setSize(W,H);Object.assign(labelR.domElement.style,{position:'absolute',left:'0',top:'0',pointerEvents:'none'});view.appendChild(labelR.domElement);
+/* labels are kept in a list, so drawing them does not walk every object on the campus */
+const LBL=new Set();function mkLabel(el){const o=new CSS2DObject(el);LBL.add(o);return o;}
+const labelR=new CSS2DRenderer();labelR.render=(()=>{const v=new THREE.Vector3(),m=new THREE.Matrix4();return (sc,cam)=>{const w=W/2,h=H/2,dom=labelR.domElement;m.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+ for(const o of LBL){let on=o.visible;for(let p=o.parent;on&&p;p=p.parent){if(!p.visible)on=false;else if(p===sc)break;else if(!p.parent)on=false;}if(on&&!o.parent)on=false;const e=o.element;
+  if(on){v.setFromMatrixPosition(o.matrixWorld);const near=v.distanceToSquared(cam.position);v.applyMatrix4(m);on=v.z>=-1&&v.z<=1;if(on){e.style.transform=`translate(-50%,-50%) translate(${(v.x*w+w).toFixed(1)}px,${(-v.y*h+h).toFixed(1)}px)`;e.style.zIndex=Math.max(0,100000-Math.round(Math.sqrt(near)*20));if(e.parentNode!==dom)dom.appendChild(e);}}
+  if(o._on!==on){o._on=on;e.style.display=on?'':'none';}}};})();labelR.setSize(W,H);Object.assign(labelR.domElement.style,{position:'absolute',left:'0',top:'0',pointerEvents:'none'});view.appendChild(labelR.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xbfc9d1,420,2400);
 const camera=new THREE.PerspectiveCamera(48,W/H,0.25,4000);camera.position.set(120,330,420);scene.add(camera);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,-10);controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxPolarAngle=1.5;controls.minDistance=2.5;controls.maxDistance=1600;controls.screenSpacePanning=false;
@@ -129,10 +134,26 @@ const FLAT=(p,w,d,mat,x,y,z,us,ry=0)=>{const m=mk(G.plane(w,d,us||0),mat,p,x,y,z
 const grp=(p,x=0,y=0,z=0,ry=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;if(p)p.add(g);return g;};
 const dyn=o=>{o.userData.dyn=true;return o;};const DG=(p,x,y,z,ry)=>dyn(grp(p,x,y,z,ry));
 const noShadow=o=>{o.traverse(c=>{if(c.isMesh){c.castShadow=false;}});return o;};
-function vcol(geo,hex){const g=geo.index?geo.clone():geo.clone();const c=new THREE.Color(hex);const n=g.attributes.position.count;const a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=c.r;a[i*3+1]=c.g;a[i*3+2]=c.b;}g.setAttribute('color',new THREE.BufferAttribute(a,3));return g;}
-function part(geo,hex,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){const g=vcol(geo,hex);const m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz));g.applyMatrix4(m);return g;}
+const _pc=new THREE.Color(),_pm4=new THREE.Matrix4(),_pn=new THREE.Matrix3(),_pq=new THREE.Quaternion(),_pe=new THREE.Euler(),_pp=new THREE.Vector3(),_ps=new THREE.Vector3();
+function vcol(geo,hex){const g=geo.clone();const n=g.attributes.position.count,a=new Float32Array(n*3);_pc.set(hex);for(let i=0;i<n;i++){a[i*3]=_pc.r;a[i*3+1]=_pc.g;a[i*3+2]=_pc.b;}g.setAttribute('color',new THREE.BufferAttribute(a,3));return g;}
+/* write src's vectors, transformed, into dst starting at vertex o */
+function xfPos(src,dst,o,e){for(let i=0,j=o*3,L=src.length;i<L;i+=3,j+=3){const x=src[i],y=src[i+1],z=src[i+2];dst[j]=e[0]*x+e[4]*y+e[8]*z+e[12];dst[j+1]=e[1]*x+e[5]*y+e[9]*z+e[13];dst[j+2]=e[2]*x+e[6]*y+e[10]*z+e[14];}}
+function xfNor(src,dst,o,e){for(let i=0,j=o*3,L=src.length;i<L;i+=3,j+=3){const x=src[i],y=src[i+1],z=src[i+2];let a=e[0]*x+e[3]*y+e[6]*z,b=e[1]*x+e[4]*y+e[7]*z,c=e[2]*x+e[5]*y+e[8]*z;const l=Math.sqrt(a*a+b*b+c*c)||1;dst[j]=a/l;dst[j+1]=b/l;dst[j+2]=c/l;}}
+const plainGeo=g=>{for(const k in g.attributes){const a=g.attributes[k];if(a.isInterleavedBufferAttribute||a.normalized||!(a.array instanceof Float32Array))return false;}return !!g.attributes.normal&&!g.attributes.tangent&&!Object.keys(g.morphAttributes).length;};
+/* a transformed copy that shares what does not change (texture coordinates and the triangle list) */
+function xgeo(geo,m){if(!plainGeo(geo)){const g=geo.clone();g.applyMatrix4(m);return g;}const g=new THREE.BufferGeometry(),P=geo.attributes.position.array,N=geo.attributes.normal.array,p=new Float32Array(P.length),n=new Float32Array(N.length);xfPos(P,p,0,m.elements);xfNor(N,n,0,_pn.getNormalMatrix(m).elements);
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3));for(const k in geo.attributes)if(k!=='position'&&k!=='normal')g.setAttribute(k,geo.attributes[k]);if(geo.index)g.setIndex(geo.index);return g;}
+function part(geo,hex,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){_pm4.compose(_pp.set(x,y,z),_pq.setFromEuler(_pe.set(rx,ry,rz)),_ps.set(sx,sy,sz));const g=xgeo(geo,_pm4),n=g.attributes.position.count,a=new Float32Array(n*3);_pc.set(hex);for(let i=0;i<n;i++){a[i*3]=_pc.r;a[i*3+1]=_pc.g;a[i*3+2]=_pc.b;}g.setAttribute('color',new THREE.BufferAttribute(a,3));return g;}
+/* merge many placed shapes in one pass, without copying each one first. items: [{g,m,col}]; with tint, only position, normal and a colour are kept. Returns null when a shape is unusual */
+function fastMerge(items,tint){const g0=items[0].g,hasI=!!g0.index,names=tint?['position','normal']:Object.keys(g0.attributes);let nv=0,ni=0;for(const it of items){const g=it.g;if(!!g.index!==hasI||!plainGeo(g))return null;for(const k of names)if(!g.attributes[k]||g.attributes[k].itemSize!==g0.attributes[k].itemSize)return null;nv+=g.attributes.position.count;if(hasI)ni+=g.index.count;}
+ const out={};for(const k of names)out[k]=new Float32Array(nv*g0.attributes[k].itemSize);const col=tint?new Uint16Array(nv*3):null,ix=hasI?(nv>65535?new Uint32Array(ni):new Uint16Array(ni)):null;let o=0,q=0;
+ for(const it of items){const A=it.g.attributes,n=A.position.count;for(const k of names){const src=A[k].array;if(k==='position')xfPos(src,out[k],o,it.m.elements);else if(k==='normal')xfNor(src,out[k],o,_pn.getNormalMatrix(it.m).elements);else out[k].set(src.length===n*A[k].itemSize?src:src.subarray(0,n*A[k].itemSize),o*A[k].itemSize);}
+  if(col){const c=[it.col.r,it.col.g,it.col.b].map(v=>Math.round(Math.min(1,Math.max(0,v))*65535));for(let i=o*3,L=(o+n)*3;i<L;i+=3){col[i]=c[0];col[i+1]=c[1];col[i+2]=c[2];}}
+  if(ix){const I=it.g.index.array,L=it.g.index.count;for(let i=0;i<L;i++)ix[q++]=I[i]+o;}o+=n;}
+ const g=new THREE.BufferGeometry();for(const k of names)g.setAttribute(k,new THREE.BufferAttribute(out[k],g0.attributes[k].itemSize));if(col)g.setAttribute('color',new THREE.BufferAttribute(col,3,true));if(ix)g.setIndex(new THREE.BufferAttribute(ix,1));return g;}
+function mergeItems(items,tint){const f=fastMerge(items,tint);if(f)return f;const L=items.map(it=>{const c=it.g.clone();c.applyMatrix4(it.m);c.clearGroups();if(tint)tintGeo(c,it.col);return c;});const m=mergeGeometries(L,false);L.forEach(g=>g.dispose());return m;}
 function mergeVC(parts){return mergeGeometries(parts.map(p=>p.index?p:p),false);}
-function xform(geo,x=0,y=0,z=0,rx=0,ry=0,rz=0){const g=geo.clone();g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(1,1,1)));return g;}
+function xform(geo,x=0,y=0,z=0,rx=0,ry=0,rz=0){_pm4.compose(_pp.set(x,y,z),_pq.setFromEuler(_pe.set(rx,ry,rz)),_ps.set(1,1,1));return xgeo(geo,_pm4);}
 
 // ---------- particles ----------
 const ptVS=`attribute float a;attribute float s;uniform float scale;varying float va;void main(){va=a;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=s*scale/max(.1,-mv.z);gl_Position=projectionMatrix*mv;}`;
@@ -220,7 +241,9 @@ K.melt=(g)=>{B(g,6,1.1,3.4,M.frame,-1.2,0,-2.6);FLAT(g,6,3.4,M.grate,-1.2,1.12,-
  return {h:6,anim(ph,k,t,dt){const go=seg(ph,.12,.35),back=seg(ph,.62,.88);const f=go-back;boom.rotation.y=thF+(thC-thF)*ease(f);trol.position.x=rF+(rC-rF)*ease(f);
   const pour=ph>.38&&ph<.6?Math.sin(seg(ph,.38,.6)*PI):0;lad.rotation.z=-pour*1.1;stream.visible=pour>.3&&k>0;const sl=Math.max(.01,1.35*pour);stream.scale.y=sl;stream.position.y=-2.35-sl/2;
   lad.getWorldPosition(wp);em.update(dt,stream.visible?120:0,wp.set(wp.x,1.5,wp.z+0));L.intensity=(stream.visible?40:12)*(0.85+Math.random()*.3)*(k?1:.4);L.position.set(boom.position.x+Math.cos(boom.rotation.y)*trol.position.x,2.4,boom.position.z-Math.sin(boom.rotation.y)*trol.position.x);}};};
-function procLight(g,x,y,z,col,dist=14){const l=new THREE.PointLight(col,0,dist||14,1.6);l.position.set(x,y,z);g.add(l);WS.lights.proc.push(l);return l;}
+/* a light that only holds its settings. Real lights come from one small fixed pool (LP): adding a real light per plant would recompile every shader and slow every pixel */
+function vLight(col,int,dist,decay){const o=new THREE.Object3D();o.color=new THREE.Color(col);o.intensity=int||0;o.distance=dist||0;o.decay=decay||2;return o;}
+function procLight(g,x,y,z,col,dist=14){const l=vLight(col,0,dist||14,1.6);l.position.set(x,y,z);g.add(l);WS.lights.proc.push(l);return l;}
 K.blast=(g)=>{B(g,5,3.6,4,M.greyD,0,0,-2.4);B(g,5.2,.3,4.2,M.dark,0,3.6,-2.4);B(g,1.6,.25,1.6,M.dark,0,3.9,-2.4);C(g,.6,.8,M.grey,-1.5,3.9,-3.2);mk(G.plane(2.4,2.6),M.black,g,0,1.4,-.39);
  const door=DG(g,0,0,-.35);B(door,2.6,2.8,.08,M.greyD,0,0,0);B(g,1.8,4.6,1.6,M.grey,3.6,0,-3.2);for(let i=0;i<3;i++)mk(G.cyl(.3,0,.8,12,false),M.grey,g,3.6,-.0+0.4,-3.2+(i-1)*.5,PI,0,0);C(g,.25,6,M.greyD,3.6,4.6,-3.6);
  const em=new Emitter(120,{size:.35,life:1.2,spd:.6,up:.4,grav:.2,color:0x8a8680,add:false,alpha:.45,grow:2});cabinet(g,-3.2,-3.7);
@@ -399,7 +422,7 @@ function hall(p){if(p.bld&&BLD[p.bld])return BLD[p.bld](p);const [cx,cz]=p.pos,[
    const sign=mk(G.plane(9,1.5),new THREE.MeshStandardMaterial({map:tex(signCanvas(p.code+' · '+p.name.toUpperCase(),'',' #1b2a38'.trim(),'#ffffff',1024,170)),roughness:.6}),g,x+s*.05,Hh-1.6,-8,0,ry,0);
    mk(G.plane(.5,.5),M.exit,g,x-s*.05,3.3,4.2,0,-ry,0);}
   // front wall: low (cutaway) and full
-  const low=grp(g,0,0,Wd/2+.25);B(low,L/2-2.5,1.1,.3,M.wallConc,-(L/4+1.25),0,0);B(low,L/2-2.5,1.1,.3,M.wallConc,L/4+1.25,0,0);
+  const low=dyn(grp(g,0,0,Wd/2+.25));WS.frontsLow.push(low);B(low,L/2-2.5,1.1,.3,M.wallConc,-(L/4+1.25),0,0);B(low,L/2-2.5,1.1,.3,M.wallConc,L/4+1.25,0,0);
   const sign=mk(G.plane(18,1.6),new THREE.MeshStandardMaterial({map:tex(signCanvas(p.code+'  '+p.name.toUpperCase(),p.products.split(',')[0],'#11181e','#ffcf1f',1280,140)),roughness:.6}),low,-L/4,1.5,.2);sign.castShadow=false;
   const full=dyn(grp(g,0,0,Wd/2+.25));mk(G.plane(L/2-2.5,Hh,1.2),cladM,full,-(L/4+1.25),Hh/2,0);mk(G.plane(L/2-2.5,Hh,1.2),cladM,full,L/4+1.25,Hh/2,0);mk(G.plane(5,Hh-3,1.2),cladM,full,0,3+(Hh-3)/2,0);mk(G.plane(L-6,1.4),M.glass,full,0,4,.05);full.visible=!SIM.cutaway;WS.fronts.push(full);
   // roof
@@ -415,7 +438,7 @@ function hall(p){if(p.bld&&BLD[p.bld])return BLD[p.bld](p);const [cx,cz]=p.pos,[
   WS.cranes.push({cr,tro,hk,cab,L,Wd,ph:Math.random()*10});
   // lamp positions
   for(let i=0;i<12;i++)for(const z of [-7,7])WS.lampPos.push([cx-L/2+3.5+i*7,Hh-1.1,cz+z]);
-  const hl=new THREE.PointLight(0xfff0d8,0,80,1.1);hl.position.set(cx,Hh-2,cz+2);scene.add(hl);WS.lights.hall.push(hl);
+  const hl=vLight(0xfff0d8,0,80,1.1);hl.position.set(cx,Hh-2,cz+2);scene.add(hl);WS.lights.hall.push(hl);
   // racks, pallets, extinguishers, benches along back aisle
   for(let i=0;i<5;i++){const x=-34+i*17;const r=grp(g,x,0,-14.2);for(const xx of [-2.4,2.4])for(const zz of [-.5,.5])B(r,.1,4.2,.1,M.blue,xx,0,zz);for(let j=0;j<3;j++){B(r,4.9,.12,1.1,M.orange,0,1.2+j*1.4,0);if(Math.random()<.85)B(r,1.1,.9,1,[M.card,M.wood,M.grey][j],-1.4+Math.random()*2.6,1.32+j*1.4,0);}}
   for(let i=0;i<8;i++){C(g,.12,.55,M.red,-38+i*11,.6,-16.6,10);}
@@ -424,12 +447,12 @@ function hall(p){if(p.bld&&BLD[p.bld])return BLD[p.bld](p);const [cx,cz]=p.pos,[
   const Hb=9;const back=B(g,L,Hb,.3,M.wallConc,0,0,-Wd/2);for(const s of [-1,1])B(g,.3,Hb,Wd,M.wallConc,s*L/2,0,0);B(g,L,.35,Wd,M.wallConc,0,4.3,0);const rf=dyn(B(g,L+.4,.4,Wd+.4,M.wallConc,0,Hb,0));rf.visible=!SIM.cutaway;WS.roofs.push(rf);
   FLAT(g,L-.6,Wd-.6,M.epoxy,0,4.67,0,6);mk(G.plane(L,Hb,0),M.glass,g,0,Hb/2,Wd/2);for(let i=0;i<=11;i++)B(g,.08,Hb,.12,M.dark,-L/2+i*L/11,0,Wd/2);B(g,L,.15,.2,M.dark,0,4.4,Wd/2);
   for(let i=0;i<4;i++)C(g,1,.7,M.grey,-15+i*10,Hb+.4,-3,16);mk(G.plane(18,1.6),new THREE.MeshStandardMaterial({map:tex(signCanvas('QA LABORATORY & CENTRAL CONTROL','ISO/IEC 17025 · ISA-18.2 · ISA-101','#11181e','#ffcf1f',1280,140))}),g,0,Hb+1.2,Wd/2+.25).castShadow=false;
-  for(let i=0;i<4;i++)for(const z of [-5,5])WS.lampPos.push([cx-15+i*10,4,cz+z]);const hl=new THREE.PointLight(0xfff0d8,0,40,1.1);hl.position.set(cx,7.5,cz);scene.add(hl);WS.lights.hall.push(hl);
+  for(let i=0;i<4;i++)for(const z of [-5,5])WS.lampPos.push([cx-15+i*10,4,cz+z]);const hl=vLight(0xfff0d8,0,40,1.1);hl.position.set(cx,7.5,cz);scene.add(hl);WS.lights.hall.push(hl);
   B(g,3,1.1,1,M.white,-17,0,6);B(g,3,1.1,1,M.white,17,0,6);
  }
  // labels
  const el=document.createElement('div');el.className='lbl';el.style.setProperty('--c',p.color);el.innerHTML=`<span class="dot"></span><b>${p.code}</b>${p.short}<small></small>`;el.addEventListener('click',e=>{e.stopPropagation();SIM.selectPlant(p.id);});
- const lb=new CSS2DObject(el);lb.position.set(cx,(p.lab?11:15.5)+(p.y||0),cz);scene.add(lb);lb.visible=false;WS.plants[p.id]={g,cx,cz,y:p.y||0,L,Wd,lb,el,lab:!!p.lab};
+ const lb=mkLabel(el);lb.position.set(cx,(p.lab?11:15.5)+(p.y||0),cz);scene.add(lb);lb.visible=false;WS.plants[p.id]={g,cx,cz,y:p.y||0,L,Wd,lb,el,lab:!!p.lab};
  // walls collision AABBs (gaps at end doors and front centre)
  if(!p.lab){WS.aabb.push([cx-L/2,cz-Wd/2-.5,cx+L/2,cz-Wd/2+.1],[cx-L/2,cz+Wd/2,cx-2.5,cz+Wd/2+.6],[cx+2.5,cz+Wd/2,cx+L/2,cz+Wd/2+.6]);for(const s of [-1,1]){const x=cx+s*L/2;WS.aabb.push([x-.4,cz-Wd/2,x+.4,cz-3.2],[x-.4,cz+3.2,x+.4,cz+Wd/2]);}}
  else WS.aabb.push([cx-L/2,cz-Wd/2-.3,cx+L/2,cz-Wd/2+.3],[cx-L/2-.3,cz-Wd/2,cx-L/2+.3,cz+Wd/2],[cx+L/2-.3,cz-Wd/2,cx+L/2+.3,cz+Wd/2],[cx-L/2,cz+Wd/2-.2,cx-2,cz+Wd/2+.2],[cx+2,cz+Wd/2-.2,cx+L/2,cz+Wd/2+.2]);
@@ -515,6 +538,9 @@ function grimePlant(p){const P=WS.plants[p.id];if(!P||!P.g)return;const K_=grime
 // ---------- stations ----------
 try{Object.assign(K,makeModels({THREE,M,G,B,C,mk,grp,DG,FLAT,PI,cabinet}));}catch(e){console.warn('custom models',e);}
 const PFX=makePFX({THREE,M,B,C,mk,grp});try{PFX.fixData(window.SIMDATA.PLANTS);}catch(e){console.warn('plantfx data',e);}window.PFX=PFX;
+/* a machine that is far away or off screen does not move, so its parts keep their last positions instead of being recalculated every frame */
+function plSleep(f){if(this._awake||(WS.wakeT||0)>performance.now())THREE.Object3D.prototype.updateMatrixWorld.call(this,f);}
+function stSleep(f){if(this._awake)THREE.Object3D.prototype.updateMatrixWorld.call(this,f);}
 let w_hb=null;function placeStations(p){const P=WS.plants[p.id];const hp=p.id==='hdpe';const PFL=[];
  const HP={H1:[-37,12],H2:[-30,0],H3:[-16,0],H4:[-2.5,0],H5:[8,0],H6:[14,0],H7:[21,0],H8:[31,10]};const QP={Q1:[-15,0,-3],Q2:[-6,0,-3],Q3:[3,0,-3],Q4:[12,0,-3],Q5:[0,4.67,-3]};
  p.stations.forEach((d,i)=>{let x,y=0,z;if(d.at){x=d.at[0];z=d.at[1];y=d.at[2]||0;}else if(hp)[x,z]=HP[d.id];else if(p.lab)[x,y,z]=QP[d.id];else{x=STX[i%STX.length];z=-1.5;}
@@ -523,8 +549,8 @@ let w_hb=null;function placeStations(p){const P=WS.plants[p.id];const hp=p.id===
   if(!p.lab&&!d.fw)hazardBorder(g,fw,fd-.6,fcz-.1);
   const lamps=andon(g,inline?fw/2-.3:3.7,inline?-1.6:1.9,inline?2.4:2.7);const lock=disconnect(g,inline?-fw/2+.3:-3.8,inline?-1.6:1.6);
   const hb=mk(G.box(fw,h+.6,fd),M.hit,g,0,(h+.6)/2,fcz);hb.castShadow=false;hb.receiveShadow=false;hb.userData.keep=true;hb.userData.st=d.id;hb.layers.set(1);WS.hit.push(hb);w_hb=hb;
-  const el=document.createElement('div');el.className='lbl st';el.textContent=`${d.id} · ${d.n}`;el.addEventListener('click',e=>{e.stopPropagation();SIM.select(d.id);});const lb=new CSS2DObject(el);lb.position.set(0,h+.9,fcz);g.add(lb);lb.visible=false;
-  WS.st[d.id]={g,b,lamps,lock,lb,el,k:0,h,fcz,v:'STOP',hb:w_hb};g.updateMatrixWorld(true);
+  const el=document.createElement('div');el.className='lbl st';el.textContent=`${d.id} · ${d.n}`;el.addEventListener('click',e=>{e.stopPropagation();SIM.select(d.id);});const lb=mkLabel(el);lb.position.set(0,h+.9,fcz);g.add(lb);lb.visible=false;
+  WS.st[d.id]={g,b,lamps,lock,lb,el,k:0,h,fcz,v:'STOP',hb:w_hb};g.updateMatrixWorld(true);g._awake=true;g.updateMatrixWorld=stSleep;
   if(!hp&&!p.lab){try{const o=PFX.decorate({pid:p.id},d,g);if(o)PFL.push({id:d.id,g,o});}catch(e){console.warn('plantfx',d.id,e);}}
   if(!p.lab||d.id!=='Q5'){const wpos=new THREE.Vector3(0,0,fcz);g.localToWorld(wpos);if(d.id!=='Q5')WS.aabb.push([wpos.x-fw/2+.3,wpos.z-fd/2+.3,wpos.x+fw/2-.3,wpos.z+fd/2-.3,(d.at&&d.at[2])||0]);}
  });
@@ -621,6 +647,10 @@ function movers(){
 
 // ---------- lighting / sky ----------
 const hemi=new THREE.HemisphereLight(0xdfe9f3,0x3b4034,1.1);scene.add(hemi);
+/* the pool exists from the start, so shaders compiled early stay valid for the whole session */
+const LP={virt:[],pool:[],acc:0,nh:0,np:0};const lightVis=q=>{LP.pool.forEach((l,i)=>l.visible=!['potato','vlow'].includes(q)&&(q!=='low'||i<4));WS.hlight.forEach(l=>l.visible=!['potato','vlow'].includes(q));};
+for(let i=0;i<10;i++){const l=new THREE.PointLight(0xffffff,0,20,1.4);l.userData.keep=true;scene.add(l);LP.pool.push(l);}
+WS.hlight=[0,1].map(()=>{const l=new THREE.PointLight(0xff8a3a,0,26,1.6);l.userData.keep=true;scene.add(l);return l;});lightVis(SIM.quality);renderer.shadowMap.enabled=!['potato','vlow','low'].includes(SIM.quality);
 const sun=new THREE.DirectionalLight(0xfff1dc,3.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;Object.assign(sun.shadow.camera,{near:5,far:900,left:-240,right:240,top:240,bottom:-240});scene.add(sun);scene.add(sun.target);
 const sky=new Sky();sky.scale.setScalar(3000);sky.userData.keep=true;scene.add(sky);const su=sky.material.uniforms;su.turbidity.value=7;su.rayleigh.value=1.6;su.mieCoefficient.value=.005;su.mieDirectionalG.value=.8;
 const sunDir=new THREE.Vector3();let dayAmt=1,lastNight=null;
@@ -755,14 +785,14 @@ const clock=new (THREE.Timer||THREE.Clock)();let at=0,uiAcc=0,skyAcc=9,vwAcc=9;c
 let fpsT=0,fpsN=0,fpsWarned=false;const FR={near:[],t:0,lt:0,pr:null,lo:0,hi:0,menuN:0};const _fr=new THREE.Frustum(),_pm=new THREE.Matrix4(),_sp=new THREE.Sphere();
 function detailRange(){return {potato:160,vlow:190,low:230,high:320,ultra:420,extreme:560,max:800}[SIM.quality]||320;}
 function nearRange(){return {potato:85,vlow:100,low:120,high:150,ultra:180,extreme:210,max:240}[SIM.quality]||150;}
-function frame(){requestAnimationFrame(frame);const raw=(clock.update&&clock.update(),clock.getDelta());if(window.MPSound&&MPSound.on)MPSound.tick(camera.position,yaw,WS,raw);const rdt=Math.min(.05,raw);fpsT+=raw;fpsN++;if(fpsT>2){const fps=fpsN/fpsT;fpsT=0;fpsN=0;FR.fps=fps;if(!document.hidden&&!WS.qBusy&&SIM.autoRes!==false){const base=renderer._mpBase||renderer.getPixelRatio();renderer._mpBase=base;const pr=renderer.getPixelRatio();if(fps<28){FR.lo++;FR.hi=0;if(FR.lo>=2&&pr>Math.max(.45,base*.65)+.01){const n=Math.max(.45,base*.65,pr*.85);renderer.setPixelRatio(n);if(composer){composer.setPixelRatio(n);composer.setSize(W,H);}FR.lo=0;if(!fpsWarned){fpsWarned=true;SIM.toast('Lowering resolution a little to keep the view smooth (Settings → Auto resolution)');}}}else if(fps>52){FR.hi++;FR.lo=0;if(FR.hi>=3&&pr<base){const n=Math.min(base,pr*1.12);renderer.setPixelRatio(n);if(composer){composer.setPixelRatio(n);composer.setSize(W,H);}FR.hi=0;}}else{FR.lo=0;FR.hi=0;}}}const vs=SIM.speed?Math.min(SIM.speed,3):0;const dt=rdt*vs;at+=dt;
+frame.loop=1;function frame(){requestAnimationFrame(frame);const raw=(clock.update&&clock.update(),clock.getDelta());if(window.MPSound&&MPSound.on)MPSound.tick(camera.position,yaw,WS,raw);const rdt=Math.min(.05,raw);fpsT+=raw;fpsN++;if(fpsT>2){const fps=fpsN/fpsT;fpsT=0;fpsN=0;FR.fps=fps;if(!document.hidden&&!WS.qBusy&&SIM.autoRes!==false){const base=renderer._mpBase||renderer.getPixelRatio();renderer._mpBase=base;const pr=renderer.getPixelRatio();if(fps<28){FR.lo++;FR.hi=0;if(FR.lo>=2&&pr>Math.max(.45,base*.65)+.01){const n=Math.max(.45,base*.65,pr*.85);renderer.setPixelRatio(n);if(composer){composer.setPixelRatio(n);composer.setSize(W,H);}FR.lo=0;if(!fpsWarned){fpsWarned=true;SIM.toast('Lowering resolution a little to keep the view smooth (Settings → Auto resolution)');}}}else if(fps>52){FR.hi++;FR.lo=0;if(FR.hi>=3&&pr<base){const n=Math.min(base,pr*1.12);renderer.setPixelRatio(n);if(composer){composer.setPixelRatio(n);composer.setSize(W,H);}FR.hi=0;}}else{FR.lo=0;FR.hi=0;}}}const vs=SIM.speed?Math.min(SIM.speed,3):0;const dt=rdt*vs;at+=dt;
  if(tw){tw.k+=rdt/tw.dur;const e=ease(Math.min(1,tw.k));camera.position.lerpVectors(tw.p0,tw.p1,e);camera.position.y+=Math.sin(e*PI)*tw.h;controls.target.lerpVectors(tw.t0,tw.t1,e);if(tw.k>=1)tw=null;}
  if(mode==='walk')walkStep(rdt);else if(mode!=='drive')controls.update();
  skyAcc+=rdt;if(skyAcc>(POL&&POL.skyBusy()?.04:.5)){skyAcc=0;updateSky();}shadowFollow();sky.position.copy(camera.position);
  const __F=window.__F||(window.__F={n:0,st:0,pfx:0,prod:0,ws:0,pol:0,rend:0,lab:0});__F.n++;let __a=performance.now(),__b;
  // stations: the near, on-screen list is rebuilt 3 times a second; only those are animated. Stack lights change only when the state does.
- FR.t-=rdt;if(FR.t<=0||!FR.all){FR.t=.33;tinyCull();FR.all=FR.all||Object.keys(WS.st).map(id=>{const w=WS.st[id];w.wp=new THREE.Vector3(0,0,w.fcz||0);w.g.localToWorld(w.wp);return id;});_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);const R=nearRange(),cp=camera.position;FR.near.length=0;
-  const DR=detailRange(),DR2=DR*DR;for(const id of FR.all){const w=WS.st[id];const dx=w.wp.x-cp.x,dz=w.wp.z-cp.z,dy=w.wp.y-cp.y;const d2=dx*dx+dz*dz+dy*dy;const lod=d2<DR2||id===SIM.selSt;if(w.lod!==lod){w.lod=lod;w.g.children.forEach(c=>{if(c===w.hb||c.isCSS2DObject||c===w.lock)return;c.visible=lod;});if(!lod)w.lock.visible=false;else w._lk=null;}if(id===SIM.selSt||(d2<R*R&&(d2<400||_fr.intersectsSphere(_sp.set(w.wp,10)))))FR.near.push(id);}}
+ FR.t-=rdt;if(FR.t<=0||!FR.all){FR.t=.33;tinyCull();{const R=detailRange()+140,cp=camera.position;for(const pid in WS.plants){const P=WS.plants[pid],g=P.g;if(!g||P.stub)continue;if(!g._sl){g._sl=1;g._awake=true;g.updateMatrixWorld=plSleep;continue;}const dx=P.cx-cp.x,dz=P.cz-cp.z;g._awake=dx*dx+dz*dz<R*R;}}FR.all=FR.all||Object.keys(WS.st).map(id=>{const w=WS.st[id];w.wp=new THREE.Vector3(0,0,w.fcz||0);w.g.localToWorld(w.wp);return id;});_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);const R=nearRange(),cp=camera.position;FR.near.length=0;
+  const DR=detailRange(),DR2=DR*DR;for(const id of FR.all){const w=WS.st[id];const dx=w.wp.x-cp.x,dz=w.wp.z-cp.z,dy=w.wp.y-cp.y;const d2=dx*dx+dz*dz+dy*dy;const lod=d2<DR2||id===SIM.selSt;if(w.lod!==lod){w.lod=lod;w.g.children.forEach(c=>{if(c===w.hb||c.isCSS2DObject||c===w.lock)return;c.visible=lod;});if(!lod)w.lock.visible=false;else w._lk=null;}if(id===SIM.selSt||(d2<R*R&&(d2<400||_fr.intersectsSphere(_sp.set(w.wp,10))))){FR.near.push(id);w.g._awake=true;}else w.g._awake=false;}}
  for(const id of FR.near){const w=WS.st[id];if(!w)continue;const v=SIM.vis(id);w.v=v;const tgt=v==='RUN'?1:0;w.k+=(tgt-w.k)*Math.min(1,rdt*2.5);const ph=SIM.st[id].cyc;try{w.b.anim&&w.b.anim(ph,w.k*(vs?1:0),at,dt);}catch(e){if(!w.err){w.err=e;console.warn('anim',id,e);}}}
  FR.lt-=rdt;const bl=Math.sin(performance.now()*.008)>0;if(FR.lt<=0||bl!==FR.bl){const full=FR.lt<=0;if(full)FR.lt=.25;FR.bl=bl;for(const id of (full?FR.all:FR.near)){const w=WS.st[id];if(!w)continue;const v=full?SIM.vis(id):w.v;w.v=v;const key=v+(v==='FAULT'&&bl?'1':'0');if(w._lk===key)continue;w._lk=key;const L=w.lamps;L.g.material=M.and.g[v==='RUN'?1:0];L.a.material=M.and.a[(v==='IDLE'||v==='STOP')?1:0];L.r.material=M.and.r[(v==='FAULT'&&bl)||v==='ESTOP'?1:0];L.b.material=M.and.b[v==='LOTO'?1:0];w.lock.visible=v==='LOTO'&&w.lod!==false;}}
  __b=performance.now();__F.st+=__b-__a;__a=__b;try{const cp=camera.position,R=Math.max(nearRange()+40,detailRange());PFX.tick(dt,id=>WS.st[id]&&WS.st[id].v,rec=>{const p=rec.pg.position;return Math.abs(p.x-cp.x)<R&&Math.abs(p.z-cp.z)<R&&cp.y<R*2.5;});}catch(e){if(!PFX.err){PFX.err=e;console.warn('plantfx tick',e);}}
@@ -797,9 +827,9 @@ addEventListener('resize',()=>{W=innerWidth;H=innerHeight;camera.aspect=W/H;came
 // ---------- static batching ----------
 const BAKECELL=(()=>{try{return +localStorage.getItem('mp.bakecell')||420;}catch(e){return 420;}})();/* geometry is merged per material inside 420 m cells, so a merged batch that is off screen is skipped by frustum culling */
 function mergeGroup(g){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert();const bk=new Map(),rm=[];
- g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.material||Array.isArray(o.material)||!o.visible)return;const gg=o.geometry;const key=o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+(gg.index?1:0)+'|'+Object.keys(gg.attributes).sort().join(',');let b=bk.get(key);if(!b){b={mat:o.material,cast:o.castShadow,recv:o.receiveShadow,list:[]};bk.set(key,b);}const c=gg.clone();c.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));c.clearGroups();b.list.push(c);rm.push(o);});
- if(rm.length<3)return 0;let made=0;for(const b of bk.values()){try{b.m=mergeGeometries(b.list,false);}catch(e){b.m=null;}if(!b.m){b.list.forEach(x=>x.dispose());return 0;}}
- rm.forEach(o=>o.parent&&o.parent.remove(o));for(const b of bk.values()){const m=new THREE.Mesh(b.m,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;g.add(m);b.list.forEach(x=>x.dispose());made++;}return rm.length-made;}
+ g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.material||Array.isArray(o.material)||!o.visible)return;const gg=o.geometry;const key=o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+(gg.index?1:0)+'|'+Object.keys(gg.attributes).sort().join(',');let b=bk.get(key);if(!b){b={mat:o.material,cast:o.castShadow,recv:o.receiveShadow,list:[]};bk.set(key,b);}b.list.push({g:gg,m:new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)});rm.push(o);});
+ if(rm.length<3)return 0;let made=0;for(const b of bk.values()){try{b.m=mergeItems(b.list);}catch(e){b.m=null;}if(!b.m)return 0;}
+ rm.forEach(o=>o.parent&&o.parent.remove(o));for(const b of bk.values()){const m=new THREE.Mesh(b.m,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;g.add(m);made++;}return rm.length-made;}
 const TINT={mats:new Map(),skip:null,maps:['map','normalMap','roughnessMap','metalnessMap','emissiveMap','bumpMap','alphaMap','aoMap','envMap','lightMap','displacementMap']};
 function tintKey(m,g){if(!TINT.skip)TINT.skip=new Set([M.lamp,M.street,M.win,M.molten,M.glass,M.glassT,M.asphalt,M.concrete,M.glowFurn,M.hot,M.selRing].filter(Boolean));
  if(m.type!=='MeshStandardMaterial'||m.transparent||m.vertexColors||m.wireframe||m.flatShading||g.attributes.color||g.morphAttributes.position||!g.attributes.normal||TINT.skip.has(m)||m.emissive.getHex()||TINT.maps.some(k=>m[k])||Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')||m.polygonOffset||m.alphaTest)return null;
@@ -811,14 +841,14 @@ function tinyCull(){const cp=camera.position,k=H/(2*Math.tan(camera.fov*PI/360))
 function bake(){scene.updateMatrixWorld(true);let saved=0;WS.roofs.concat(WS.fronts).forEach(g=>{try{saved+=mergeGroup(g);}catch(e){}});console.info('roof and wall groups merged, objects saved:',saved);const buckets=new Map(),rm=[];
  scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.material||Array.isArray(o.material))return;let a=o;while(a){if(a.userData.dyn||a.userData.keep)return;a=a.parent;}if(!o.visible)return;if(window.KPC&&(KPC.mode==='campaign'||(KPC.mode==='llp'||KPC.mode==='campus'))){let h=o.parent;while(h){if(h.visible===false)return;h=h.parent;}}
   const g=o.geometry;const me=o.matrixWorld.elements;const cell=Math.floor(me[12]/BAKECELL)+':'+Math.floor(me[14]/BAKECELL);const tk=tintKey(o.material,g);const key=cell+'|'+(tk||o.material.uuid)+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+(g.index?1:0)+'|'+(tk?'':Object.keys(g.attributes).sort().join(','));let b=buckets.get(key);if(!b){b={mat:tk?tintMat(tk,o.material):o.material,cast:o.castShadow,recv:o.receiveShadow,list:[]};buckets.set(key,b);}
-  const c=g.clone();c.applyMatrix4(o.matrixWorld);c.clearGroups();if(tk)tintGeo(c,o.material.color);b.list.push(c);rm.push(o);});
- rm.forEach(o=>o.parent.remove(o));let n=0;for(const b of buckets.values()){let merged=null;try{merged=mergeGeometries(b.list,false);}catch(e){merged=null;}if(!merged){continue;}const m=new THREE.Mesh(merged,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.keep=true;(WS.merged=WS.merged||[]).push(m);scene.add(m);b.list.forEach(g=>g.dispose());n++;}
+  b.tk=tk;b.list.push({g,m:o.matrixWorld,col:o.material.color});rm.push(o);});
+ rm.forEach(o=>o.parent.remove(o));let n=0;for(const b of buckets.values()){let merged=null;try{merged=mergeItems(b.list,b.tk);}catch(e){merged=null;}if(!merged){continue;}const m=new THREE.Mesh(merged,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.keep=true;(WS.merged=WS.merged||[]).push(m);scene.add(m);n++;}
  return {removed:rm.length,batches:n};}
 
 function bakeRoots(roots){const buckets=new Map(),rm=[];roots.forEach(r=>{r.updateMatrixWorld(true);r.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.material||Array.isArray(o.material))return;let a=o;while(a){if(a.userData.dyn||a.userData.keep)return;a=a.parent;}if(!o.visible)return;
   const g=o.geometry;const me=o.matrixWorld.elements;const cell=Math.floor(me[12]/BAKECELL)+':'+Math.floor(me[14]/BAKECELL);const tk=tintKey(o.material,g);const key=cell+'|'+(tk||o.material.uuid)+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+(g.index?1:0)+'|'+(tk?'':Object.keys(g.attributes).sort().join(','));let b=buckets.get(key);if(!b){b={mat:tk?tintMat(tk,o.material):o.material,cast:o.castShadow,recv:o.receiveShadow,list:[]};buckets.set(key,b);}
-  const c=g.clone();c.applyMatrix4(o.matrixWorld);c.clearGroups();if(tk)tintGeo(c,o.material.color);b.list.push(c);rm.push(o);});});
- rm.forEach(o=>o.parent.remove(o));let n=0;for(const b of buckets.values()){let merged=null;try{merged=mergeGeometries(b.list,false);}catch(e){merged=null;}if(!merged)continue;const m=new THREE.Mesh(merged,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.keep=true;(WS.merged=WS.merged||[]).push(m);scene.add(m);b.list.forEach(g=>g.dispose());n++;}return {removed:rm.length,batches:n};}
+  b.tk=tk;b.list.push({g,m:o.matrixWorld,col:o.material.color});rm.push(o);});});
+ rm.forEach(o=>o.parent.remove(o));let n=0;for(const b of buckets.values()){let merged=null;try{merged=mergeItems(b.list,b.tk);}catch(e){merged=null;}if(!merged)continue;const m=new THREE.Mesh(merged,b.mat);m.castShadow=b.cast;m.receiveShadow=b.recv;m.matrixAutoUpdate=false;m.updateMatrix();m.userData.keep=true;(WS.merged=WS.merged||[]).push(m);scene.add(m);n++;}return {removed:rm.length,batches:n};}
 // ---------- streaming: on the full campus the 200 Industrial Park plants are built after the game is playable, nearest first ----------
 const SS0={el:document.getElementById('kp-start')};
 /* time given to building plants before yielding: much more while Setup is running or the tab is in the background (a background tab gets one timer tick a second, so small slices made the park crawl) */
@@ -827,7 +857,7 @@ const yieldMsg=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessag
 async function streamLater(){const L=WS.later;if(!L||!L.length)return;WS.later=null;WS.streaming=true;const tg=controls.target;
  L.sort((a,b)=>Math.hypot(a.pos[0]-tg.x,a.pos[1]-tg.z)-Math.hypot(b.pos[0]-tg.x,b.pos[1]-tg.z));
  let roofs0=WS.roofs.length,fronts0=WS.fronts.length,lamps0=WS.lampPos.length,roots=[],done=0,t=performance.now();const t0=performance.now();
- const flush=()=>{try{for(let k=roofs0;k<WS.roofs.length;k++)mergeGroup(WS.roofs[k]);for(let k=fronts0;k<WS.fronts.length;k++)mergeGroup(WS.fronts[k]);}catch(e){}roofs0=WS.roofs.length;fronts0=WS.fronts.length;
+ const flush=()=>{for(const r of roots)r.traverse(o=>{if(o._awake===false)o._awake=true;});try{for(let k=roofs0;k<WS.roofs.length;k++)mergeGroup(WS.roofs[k]);for(let k=fronts0;k<WS.fronts.length;k++)mergeGroup(WS.fronts[k]);}catch(e){}roofs0=WS.roofs.length;fronts0=WS.fronts.length;
   if(roots.length)bakeRoots(roots);roots=[];const nl=WS.lampPos.length-lamps0;if(nl>0){const lim=new THREE.InstancedMesh(G.cyl(.32,.4,.3,12),M.lamp,nl);const m4=new THREE.Matrix4();for(let i=0;i<nl;i++){const q=WS.lampPos[lamps0+i];m4.makeTranslation(q[0],q[1],q[2]);lim.setMatrixAt(i,m4);}lim.userData.keep=true;scene.add(lim);lamps0=WS.lampPos.length;}
   FR.all=null;SIM.streamInfo={done,total:L.length};};
  for(const p of L){delete WS.plants[p.id];try{hall(p);placeStations(p);if(POL)POL.plant(p);kpSign1(p);}catch(e){console.warn('stream plant',p.id,e);}const P=WS.plants[p.id];if(P&&P.g)roots.push(P.g);done++;
@@ -835,10 +865,14 @@ async function streamLater(){const L=WS.later;if(!L||!L.length)return;WS.later=n
  flush();WS.streaming=false;mark('streamed');console.info('streamed',L.length,'plants in',Math.round(performance.now()-t0),'ms');SIM.toast&&SIM.toast('Industrial Park ready — '+L.length+' plants built around you','ok');}
 // ---------- shader pre-warm: while the start screen is up, generate the textures and materials and compile their shader programs ----------
 let PRE=null;
+/* compile against the same kind of target the game will draw to, or the result cannot be reused */
+let _crt=null;function compileFor(){const post=!['potato','vlow','low'].includes(SIM.quality);if(post&&!_crt)_crt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:SIM.quality==='high'?4:8});const r0=renderer.getRenderTarget();if(post)renderer.setRenderTarget(_crt);let p;try{p=renderer.compileAsync?renderer.compileAsync(scene,camera):(renderer.compile(scene,camera),Promise.resolve());}finally{renderer.setRenderTarget(r0);}return p;}
+function warmMats(){if(warmMats.p)return warmMats.p;const g=new THREE.Group();const geo=new THREE.BoxGeometry(1,1,1);let n=0;const add=(m,o)=>{o.castShadow=o.receiveShadow=true;o.position.set((n%20)*2,-400,Math.floor(n/20)*2);g.add(o);n++;};for(const k in M){const m=M[k];if(m&&m.isMaterial)add(m,new THREE.Mesh(geo,m));}
+ for(const m of [M.lamp,M.steel,M.vc])if(m)add(m,new THREE.InstancedMesh(geo,m,1));{const t=M.steel.clone();t.vertexColors=true;add(t,new THREE.Mesh(geo,t));}
+ scene.add(g);warmMats.p=Promise.race([compileFor().catch(()=>{}),new Promise(r=>setTimeout(r,8000))]).then(()=>{geo.dispose();return n;});scene.remove(g);return warmMats.p;}
 function prewarm(){if(PRE)return PRE;PRE=(async()=>{const t0=performance.now();try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);}catch(e){}
  if(!WS.matsReady){makeTextures();SPRITE=tex(TX.sprite,1,false);makeMaterials();makeProducts();WS.matsReady=true;}
- const g=new THREE.Group();const geo=new THREE.BoxGeometry(1,1,1);let n=0;for(const k in M){const m=M[k];if(m&&m.isMaterial){const me=new THREE.Mesh(geo,m);me.castShadow=me.receiveShadow=true;me.position.set((n%20)*2,-400,Math.floor(n/20)*2);g.add(me);n++;}}
- scene.add(g);try{if(renderer.compileAsync)await Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,8000))]);else renderer.compile(scene,camera);}catch(e){}scene.remove(g);geo.dispose();
+ const n=await warmMats();
  window.__PREWARM={materials:n,programs:(renderer.info.programs||[]).length,ms:Math.round(performance.now()-t0)};})();return PRE;}
 window.MP_PREWARM=prewarm;
 {const st=document.getElementById('kp-start');if(st&&!st.hidden&&!window.__llEarly){const go=()=>{if(!document.body.classList.contains('ty-on'))prewarm();};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,400);}}
@@ -846,22 +880,22 @@ window.MP_PREWARM=prewarm;
 const __T={};let __t0=performance.now();const mark=n=>{const t=performance.now();__T[n]=Math.round(t-__t0);__t0=t;};window.__T=__T;
 async function build(){
  prog(.04,'Loading fonts…');try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,400))]);}catch(e){}
- mark('fonts');prog(.06,'Generating materials…');if(PRE){try{await PRE;}catch(e){}}if(!WS.matsReady){makeTextures();SPRITE=tex(TX.sprite,1,false);makeMaterials();makeProducts();WS.matsReady=true;}try{POL=initPolish({THREE,scene,camera,renderer,controls,M,G,PG,mk,B,C,CX,CZ,FLAT,grp,dyn,DG,tex,signCanvas,WS,SIM,D,sun,hemi,sky,xform,part,vcol,mergeGeometries,worker,kpRnd,kpHash,STX,ShaderPass,getMode:()=>mode,setMode:m=>setMode(m),getDay:()=>dayAmt,hourNow:()=>hourNow(),rawHour:()=>rawHour()});window.__POL=POL;}catch(e){console.warn('polish init failed',e);POL=null;}await nextFrame();
- mark('materials');WS.lampPos=[];prog(.12,'Laying out the campus…');site2();try{kpPark();}catch(e){console.warn('park',e);}await nextFrame();
+ mark('fonts');prog(.06,'Generating materials…');if(!WS.matsReady){makeTextures();SPRITE=tex(TX.sprite,1,false);makeMaterials();makeProducts();WS.matsReady=true;}try{POL=initPolish({THREE,scene,camera,renderer,controls,M,G,PG,mk,B,C,CX,CZ,FLAT,grp,dyn,DG,tex,signCanvas,WS,SIM,D,sun,hemi,sky,xform,part,vcol,mergeGeometries,worker,kpRnd,kpHash,STX,ShaderPass,getMode:()=>mode,setMode:m=>setMode(m),getDay:()=>dayAmt,hourNow:()=>hourNow(),rawHour:()=>rawHour()});window.__POL=POL;}catch(e){console.warn('polish init failed',e);POL=null;}await nextFrame();
+ try{warmMats();}catch(e){}/* the graphics card compiles while the plants are being built */mark('materials');WS.lampPos=[];prog(.12,'Laying out the campus…');site2();try{kpPark();}catch(e){console.warn('park',e);}await nextFrame();
  mark('site');let i=0,sl=performance.now();WS.later=[];const STREAM=SIM.streamPark!==false&&!(window.KPC&&KPC.sel&&(KPC.mode==='campus'||KPC.mode==='llp'||KPC.mode==='campaign'));
  for(const p of D.PLANTS){const later=STREAM&&p.park;if(later)WS.later.push(p);if(later||(window.KPC&&KPC.sel&&(KPC.mode==='campus'||KPC.mode==='llp')&&!KPC.sel.has(p.id))){i++;{const [sx,sz]=p.pos,[sl,sw]=p.size||[10,10];WS.plants[p.id]={g:new THREE.Group(),cx:sx,cz:sz,y:p.y||0,L:sl,Wd:sw,lb:new THREE.Object3D(),el:document.createElement('div'),lab:!!p.lab,big:false,hidden:true,stub:true};}continue;}hall(p);placeStations(p);if(p.up)try{grimePlant(p);}catch(e){console.warn('grime',p.id,e);}if(POL)try{POL.plant(p);}catch(e){console.warn('polish plant',p.id,e);}i++;if(performance.now()-sl>45){prog(.18+i/D.PLANTS.length*.5,`Building ${p.name}… (${i} of ${D.PLANTS.length})`);await nextFrame();sl=performance.now();}}
  if(window.KPC&&KPC.sel&&KPC.mode==='campus')try{neighbours();}catch(e){console.warn('neighbours',e);}mark('plants');prog(.7,'Building the industrial museum…');museum();mark('museum');await nextFrame();prog(.72,'Vehicles, people and lighting…');movers2();makeRing();
  const lim=new THREE.InstancedMesh(G.cyl(.32,.4,.3,12),M.lamp,WS.lampPos.length);const m4=new THREE.Matrix4();WS.lampPos.forEach((p,i)=>{m4.makeTranslation(p[0],p[1],p[2]);lim.setMatrixAt(i,m4);});lim.userData.keep=true;scene.add(lim);
  if(WS.vw){vwTex=tex(vwc,1);vwTex.wrapS=vwTex.wrapT=THREE.ClampToEdgeWrapping;vwTex.repeat.set(1,1);const vwm=new THREE.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:vwTex,emissiveIntensity:.9});(WS.vws||[WS.vw]).forEach(v=>{v.material=vwm;v.userData.keep=true;});drawVW();}
- await nextFrame();prog(.85,'Optimizing geometry…');mark('movers');window.KPC&&KPC.hide&&KPC.hide(WS);try{kpSigns();}catch(e){console.warn('signs failed',e);}mark('kpSigns');mark('kpPolish');mark('polishWorld');prog(.88,'Merging geometry…');const r=bake();mark('bake');console.info('baked',r);await nextFrame();
- prog(.95,'Compiling shaders…');setQuality(SIM.quality);updateSky();shadowFollow(true);mark('setQuality');
- try{if(renderer.compileAsync)await Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,2500))]);else renderer.compile(scene,camera);}catch(e){}mark('compile');
+ await nextFrame();prog(.85,'Optimizing geometry…');mark('movers');window.KPC&&KPC.hide&&KPC.hide(WS);try{kpSigns();}catch(e){console.warn('signs failed',e);}mark('kpSigns');prog(.88,'Merging geometry…');const r=bake();mark('bake');console.info('baked',r);await nextFrame();
+ prog(.92,'Placing vehicles and people…');updateSky();shadowFollow(true);
  SIM.view={focusStation,focusPlant,focusNamed,setMode,mode:()=>mode,walkPlant,setQuality,setCutaway:c=>{if(POL)POL.cutaway(c);else{WS.roofs.forEach(r=>r.visible=!c);WS.fronts.forEach(f=>f.visible=!c);}(WS.fl||[]).forEach(f=>f.visible=!c);},minimap};
  if(WS.post)WS.post();mark('post');
- setTimeout(()=>{try{kpPolish();}catch(e){console.warn('polish failed',e);}},30);
- if(POL)setTimeout(()=>{try{POL.world();}catch(e){console.warn('polish world',e);}try{POL.ready();}catch(e){console.warn('polish ready',e);}},60);
+ await nextFrame();try{kpPolish();}catch(e){console.warn('polish failed',e);}mark('kpPolish');
+ if(POL){try{POL.world();}catch(e){console.warn('polish world',e);}try{POL.ready();}catch(e){console.warn('polish ready',e);}}mark('polishWorld');
+ prog(.97,'Compiling shaders…');await nextFrame();lightTick(1);try{await Promise.race([compileFor(),new Promise(r=>setTimeout(r,6000))]);}catch(e){}mark('compile');
  window.__CAM=(px,py,pz,tx,ty,tz)=>{tw=null;if(mode!=='orbit')setMode('orbit',true);camera.position.set(px,py,pz);controls.target.set(tx,ty,tz);controls.update();shadowFollow(true);};
- WS.built=true;if(WS.later&&WS.later.length){setTimeout(()=>{SIM.toast&&SIM.toast('Campus ready — the Industrial Park ('+WS.later.length+' plants) is being built around you');streamLater();},1500);}mark('polishReady');prog(1,'Ready');$('#loader').classList.add('done');frame();
+ scene.updateMatrixWorld(true);scene.matrixAutoUpdate=false;WS.built=true;if(WS.later&&WS.later.length){setTimeout(()=>{SIM.toast&&SIM.toast('Campus ready — the Industrial Park ('+WS.later.length+' plants) is being built around you');streamLater();},1500);}mark('polishReady');prog(1,'Ready');$('#loader').classList.add('done');frame();
  setTimeout(()=>{if(!SIM.tour)SIM.toast('Welcome — click any machine, or press Tour for a guided walkthrough','ok');},1200);}
 
 
@@ -956,7 +990,7 @@ function kpSign1(p){const P=WS.plants[p.id];if(!P||!P.g||P.stub)return;try{const
 function kpSigns(){D.PLANTS.forEach(kpSign1);}
 KPSIGN.tick=day=>{const v=day>.6?.05:.05+(1-day/.6)*1.1;KPSIGN.mats.forEach(m=>m.emissiveIntensity=v);};
 const BLD={};
-function labelFor(p,cx,cz,y,h){const el=document.createElement('div');el.className='lbl';el.style.setProperty('--c',p.color);el.innerHTML=`<span class="dot"></span><b>${p.code}</b>${p.short}<small></small>`;el.addEventListener('click',e=>{e.stopPropagation();SIM.selectPlant(p.id);});const lb=new CSS2DObject(el);lb.position.set(cx,y+h,cz);scene.add(lb);lb.visible=false;return {lb,el};}
+function labelFor(p,cx,cz,y,h){const el=document.createElement('div');el.className='lbl';el.style.setProperty('--c',p.color);el.innerHTML=`<span class="dot"></span><b>${p.code}</b>${p.short}<small></small>`;el.addEventListener('click',e=>{e.stopPropagation();SIM.selectPlant(p.id);});const lb=mkLabel(el);lb.position.set(cx,y+h,cz);scene.add(lb);lb.visible=false;return {lb,el};}
 function signPlate(g,t1,t2,x,y,z,w,ry,bg,fg){const m=mk(G.plane(w,w*.16),new THREE.MeshStandardMaterial({map:tex(signCanvas(t1,t2||'',bg||'#11181e',fg||'#ffcf1f',1280,205)),roughness:.6}),g,x,y,z,0,ry||0,0);m.castShadow=false;return m;}
 function reg(p,g,cx,cz,y,L,Wd,h){const {lb,el}=labelFor(p,cx,cz,y,h);WS.plants[p.id]={g,cx,cz,y,L,Wd,lb,el,lab:false,big:L>100||Wd>50};}
 // ---------- warehouse ----------
@@ -966,7 +1000,7 @@ BLD.warehouse=p=>{const [cx,cz]=p.pos,[L,Wd]=p.size,y=p.y||0;const Hh=13;const g
  for(let i=0;i<nd-1;i++)mk(G.plane(8.8,Hh-4.6),M.cladDark,front,-L/2+12+i*12,4.6+(Hh-4.6)/2,0);mk(G.plane(L,4.6),M.clad,front,0,Hh-2.3,-.01);WS.fronts.push(front);
  const roof=dyn(B(g,L+.6,.5,Wd+.6,M.roof,0,Hh,0));roof.visible=!SIM.cutaway;WS.roofs.push(roof);for(let i=0;i<4;i++)C(g,.7,1,M.greyD,-L/2+10+i*20,Hh+.5,-4);
  signPlate(g,p.code+'  '+p.name.toUpperCase(),'',0,Hh-2.6,Wd/2+.08,Math.min(30,L*.5));
- for(let i=0;i<10;i++)for(const z of [-8,8])WS.lampPos.push([cx-L/2+5+i*L/10,y+Hh-1.2,cz+z]);const hl=new THREE.PointLight(0xfff0d8,0,80,1.1);hl.position.set(cx,y+Hh-2,cz);scene.add(hl);WS.lights.hall.push(hl);
+ for(let i=0;i<10;i++)for(const z of [-8,8])WS.lampPos.push([cx-L/2+5+i*L/10,y+Hh-1.2,cz+z]);const hl=vLight(0xfff0d8,0,80,1.1);hl.position.set(cx,y+Hh-2,cz);scene.add(hl);WS.lights.hall.push(hl);
  reg(p,g,cx,cz,y,L,Wd,17);WS.aabb.push([cx-L/2,cz-Wd/2-.4,cx+L/2,cz-Wd/2+.4]);for(const s of [-1,1]){const x=cx+s*L/2;WS.aabb.push([x-.4,cz-Wd/2,x+.4,cz-3],[x-.4,cz+3,x+.4,cz+Wd/2]);}return g;};
 // ---------- office (multi-storey) ----------
 BLD.office=p=>{const [cx,cz]=p.pos,[L,Wd]=p.size,y=p.y||0;const fl=3,fh=4.2,Hh=fl*fh;const g=grp(scene,cx,y,cz);FLAT(g,L+16,Wd+16,M.concrete,0,.035,0,8);FLAT(g,L,Wd,M.epoxy,0,.06,0,6);
@@ -974,14 +1008,14 @@ BLD.office=p=>{const [cx,cz]=p.pos,[L,Wd]=p.size,y=p.y||0;const fl=3,fh=4.2,Hh=f
  for(let i=0;i<=Math.floor(L/3);i++)for(const s of [-1,1])B(curt,.12,Hh,.14,M.alu,-L/2+i*3,0,s*Wd/2);for(let f=0;f<=fl;f++)for(const s of [-1,1])B(curt,L,.18,.2,M.alu,0,f*fh,s*Wd/2);WS.fronts.push(curt);
  const roof=dyn(B(g,L+.8,.6,Wd+.8,M.wallConc,0,Hh,0));roof.visible=!SIM.cutaway;WS.roofs.push(roof);B(g,L*.3,2.4,Wd*.3,M.greyD,L*.2,Hh+.6,0);B(g,10,.25,4,M.alu,0,3.6,Wd/2+2);for(const x of [-4.6,4.6])C(g,.12,3.6,M.alu,x,0,Wd/2+3.6);
  signPlate(g,p.name.toUpperCase(),'',0,Hh+1.6,Wd/2+.4,Math.min(26,L*.6),0,'#0f1a24','#ffffff');
- for(let i=0;i<6;i++)for(let f=0;f<fl;f++)WS.lampPos.push([cx-L/2+4+i*(L-8)/5,y+f*fh+3.7,cz]);const hl=new THREE.PointLight(0xfff6e8,0,60,1.1);hl.position.set(cx,y+5,cz);scene.add(hl);WS.lights.hall.push(hl);
+ for(let i=0;i<6;i++)for(let f=0;f<fl;f++)WS.lampPos.push([cx-L/2+4+i*(L-8)/5,y+f*fh+3.7,cz]);const hl=vLight(0xfff6e8,0,60,1.1);hl.position.set(cx,y+5,cz);scene.add(hl);WS.lights.hall.push(hl);
  reg(p,g,cx,cz,y,L,Wd,Hh+6);WS.aabb.push([cx-L/2,cz-Wd/2-.3,cx+L/2,cz-Wd/2+.3],[cx-L/2-.3,cz-Wd/2,cx-L/2+.3,cz+Wd/2],[cx+L/2-.3,cz-Wd/2,cx+L/2+.3,cz+Wd/2],[cx-L/2,cz+Wd/2-.3,cx-3,cz+Wd/2+.3],[cx+3,cz+Wd/2-.3,cx+L/2,cz+Wd/2+.3]);return g;};
 // ---------- data center ----------
 BLD.datacenter=p=>{const [cx,cz]=p.pos,[L,Wd]=p.size,y=p.y||0;const g=grp(scene,cx,y,cz);FLAT(g,L+12,Wd+12,M.concrete,0,.035,0,8);FLAT(g,L,Wd,M.epoxy,0,.06,0,6);const Hh=9;
  const shell=grp(g,-10,0,-8);mk(G.plane(70,Hh,1),M.wallConc,shell,0,Hh/2,-14);for(const s of [-1,1])mk(G.plane(28,Hh,1),M.wallConc,shell,s*35,Hh/2,0,0,s*PI/2,0);const fr=dyn(grp(shell,0,0,14));mk(G.plane(70,Hh,1),M.wallConc,fr,0,Hh/2,0);mk(G.plane(8,3),M.glass,fr,20,1.6,.03);WS.fronts.push(fr);
  const roof=dyn(B(shell,70.4,.5,28.4,M.wallConc,0,Hh,0));roof.visible=!SIM.cutaway;WS.roofs.push(roof);signPlate(g,'MANUFACTURING DATA CENTER · NOC · SOC','',-10,Hh+.8,6.3,24);
  const fence=(a,b,c,d)=>{const Lf=Math.hypot(c-a,d-b);mk(G.plane(Lf,2.6,.6),M.fence,g,(a+c)/2,1.3,(b+d)/2,0,-Math.atan2(d-b,c-a),0).castShadow=false;};fence(-L/2,-Wd/2,L/2,-Wd/2);fence(L/2,-Wd/2,L/2,Wd/2);fence(-L/2,-Wd/2,-L/2,Wd/2);fence(-L/2,Wd/2,-6,Wd/2);fence(6,Wd/2,L/2,Wd/2);
- const hl=new THREE.PointLight(0xdfe8ff,0,50,1.1);hl.position.set(cx-10,y+6,cz-8);scene.add(hl);WS.lights.hall.push(hl);for(let i=0;i<8;i++)WS.lampPos.push([cx-40+i*8.5,y+Hh-1,cz-8]);
+ const hl=vLight(0xdfe8ff,0,50,1.1);hl.position.set(cx-10,y+6,cz-8);scene.add(hl);WS.lights.hall.push(hl);for(let i=0;i<8;i++)WS.lampPos.push([cx-40+i*8.5,y+Hh-1,cz-8]);
  reg(p,g,cx,cz,y,L,Wd,14);return g;};
 // ---------- outdoor compound (energy, utilities, cement, concrete, terminal) ----------
 BLD.outdoor=p=>{const [cx,cz]=p.pos,[L,Wd]=p.size,y=p.y||0;const g=grp(scene,cx,y,cz);FLAT(g,L,Wd,M.gravel,0,.045,0,Math.max(6,L/12));
@@ -1337,15 +1371,14 @@ function logTick(dt){const S=SIM;
  LOG.huBox.count=nb;LOG.huPipe.count=np;[LOG.huBox,LOG.huPipe].forEach(im=>{im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;});}
  if(WS.pyCranes)WS.pyCranes.forEach(c=>{const at=performance.now()/1000;c.c.position.x=c.c.position.x*.99+(Math.sin(at*.05+c.ph)*(c.L/4-8)+(c.ph?c.L/4:-c.L/4))*.01;c.tro.position.z=Math.sin(at*.09+c.ph*2)*(c.Wd/2-6);const hy=-2-Math.abs(Math.sin(at*.13+c.ph))*5;c.hk.position.y=hy+1;c.cab.scale.y=Math.abs(hy)+.2;c.cab.position.y=-(Math.abs(hy)+.2)/2;});}
 // ---------- light pool ----------
-const LP={virt:[],pool:[],acc:0};
-function lightPool(){const all=WS.lights.hall.concat(WS.lights.proc);all.forEach(l=>{l.updateMatrixWorld(true);const p=new THREE.Vector3();l.getWorldPosition(p);LP.virt.push({src:l,p});if(l.parent)l.parent.remove(l);});for(let i=0;i<10;i++){const l=new THREE.PointLight(0xffffff,0,20,1.4);l.userData.keep=true;scene.add(l);LP.pool.push(l);}}
-function lightTick(dt){LP.acc+=dt;if(LP.acc<.15)return;LP.acc=0;const cp=camera.position;const act=LP.virt.filter(v=>v.src.intensity>0.02&&v.src.visible!==false).map(v=>({v,d:v.p.distanceToSquared(cp)})).sort((a,b)=>a.d-b.d).slice(0,LP.pool.length);LP.pool.forEach((l,i)=>{const a=act[i];if(!a){l.intensity=0;return;}const s=a.v.src;l.position.copy(a.v.p);l.color.copy(s.color);l.intensity=s.intensity;l.distance=s.distance;l.decay=s.decay;});}
+function lightPool(){for(const [k,key] of [['hall','nh'],['proc','np']]){const L=WS.lights[k];for(;LP[key]<L.length;LP[key]++){const l=L[LP[key]];l.updateWorldMatrix(true,false);const p=new THREE.Vector3().setFromMatrixPosition(l.matrixWorld);LP.virt.push({src:l,p,hall:k==='hall'});if(l.parent)l.parent.remove(l);}}}
+function lightTick(dt){LP.acc+=dt;if(LP.acc<.15)return;LP.acc=0;if(LP.nh<WS.lights.hall.length||LP.np<WS.lights.proc.length){const n=lastNight;for(let i=LP.nh;i<WS.lights.hall.length;i++)WS.lights.hall[i].intensity=n?55:0;lightPool();}if(!LP.pool[0].visible)return;const cp=camera.position;const act=LP.virt.filter(v=>v.src.intensity>0.02&&v.src.visible!==false).map(v=>({v,d:v.p.distanceToSquared(cp)})).sort((a,b)=>a.d-b.d).slice(0,LP.pool.length);LP.pool.forEach((l,i)=>{const a=act[i];if(!a){l.intensity=0;return;}const s=a.v.src;l.position.copy(a.v.p);l.color.copy(s.color);l.intensity=s.intensity;l.distance=s.distance;l.decay=s.decay;});}
 // ---------- render quality (7 levels) ----------
 let aoPass=null;
 function setQuality2(q){const map={potato:.5,vlow:.75,low:1,high:Math.min(devicePixelRatio,1.5),ultra:Math.min(devicePixelRatio,2),extreme:Math.min(devicePixelRatio*1.25,2.5),max:Math.min(devicePixelRatio*1.5,3)};const pr=map[q]||1;renderer.setPixelRatio(pr);SIM.quality=q;
  const shadows=!['potato','vlow','low'].includes(q);if(renderer.shadowMap.enabled!==shadows){renderer.shadowMap.enabled=shadows;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);}});}
  const maxTex=renderer.capabilities.maxTextureSize||4096;const sm=q==='max'?Math.min(8192,maxTex):q==='extreme'||q==='ultra'?4096:2048;sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
- LP.pool.forEach((l,i)=>l.visible=!['potato','vlow'].includes(q)&&(q!=='low'||i<4));scene.fog.near=q==='potato'?200:q==='vlow'?300:420;scene.fog.far=q==='potato'?900:q==='vlow'?1400:2400;
+ lightVis(q);scene.fog.near=q==='potato'?200:q==='vlow'?300:420;scene.fog.far=q==='potato'?900:q==='vlow'?1400:2400;
  camera.far=scene.fog.far+350;camera.updateProjectionMatrix();sky.scale.setScalar(Math.min(3000,camera.far*1.1));FR&&(FR.t=0);renderer._mpBase=pr;if(composer){composer.dispose();composer=null;}aoPass=null;
  if(shadows){try{const rt=new THREE.WebGLRenderTarget(W*pr,H*pr,{type:THREE.HalfFloatType,samples:q==='high'?4:8});composer=new EffectComposer(renderer,rt);composer.setPixelRatio(pr);composer.setSize(W,H);composer.addPass(new RenderPass(scene,camera));
   if(q==='extreme'||q==='max'){import('three/addons/postprocessing/GTAOPass.js').then(m=>{if(!composer||SIM.quality!==q)return;aoPass=new m.GTAOPass(scene,camera,W,H);aoPass.updateGtaoMaterial({radius:q==='max'?2.4:1.6,distanceExponent:1,thickness:1,scale:1});composer.insertPass(aoPass,1);}).catch(e=>console.warn('AO unavailable',e));}
@@ -1629,9 +1662,9 @@ function museum(){const MU=WS.museum,{cx,cz,L,Wd}=MU;const y=0;const g=grp(scene
  kinds.forEach((k,i)=>{const c=i%cols,r=Math.floor(i/cols);const x=-L/2+8+dx*(c+.5),z=-Wd/2+7+dz*(r+.5);const ids=seen.get(k);const st=SIM.st[ids[0]];
   const pl=grp(g,x,0,z);B(pl,dx*.86,.35,dz*.8,M.white,0,0,0);FLAT(pl,dx*.8,.5,M.lineY,0,.37,dz*.4-.3,1);const big=(st.def.fw||0)>20||/tower|wind|fcc|preheater|column|flare|hrsg|lng|silo|rotkiln|shovel|pelletizer|gt|steamturbine|eaf/.test(k);const sc=big?.16:.42;const ex=grp(pl,0,.35,.8*sc*3,0);ex.scale.set(sc,sc,sc);
   try{const b=(K[k]||K.cnc)(ex,st);}catch(e){console.warn('museum',k,e);}
-  const el=document.createElement('div');el.className='lbl st';el.innerHTML=`🏛 <b>${k}</b> · ${SIM.esc(st.def.n.split(/[(—,]/)[0])}`;el.addEventListener('click',ev=>{ev.stopPropagation();SIM.museumInfo&&SIM.museumInfo(k);});const lb=new CSS2DObject(el);lb.position.set(0,3.2,0);pl.add(lb);lb.visible=false;
+  const el=document.createElement('div');el.className='lbl st';el.innerHTML=`🏛 <b>${k}</b> · ${SIM.esc(st.def.n.split(/[(—,]/)[0])}`;el.addEventListener('click',ev=>{ev.stopPropagation();SIM.museumInfo&&SIM.museumInfo(k);});const lb=mkLabel(el);lb.position.set(0,3.2,0);pl.add(lb);lb.visible=false;
   const hb=mk(G.box(dx*.86,3,dz*.8),M.hit,pl,0,1.5,0);hb.castShadow=false;hb.userData.keep=true;hb.userData.museum=k;WS.hit.push(hb);MU.ex.push({k,ids,lb,x:cx+x,z:cz+z});WS.aabb.push([cx+x-dx*.43,cz+z-dz*.4,cx+x+dx*.43,cz+z+dz*.4]);});
- for(let i=0;i<10;i++)for(const z of [-30,0,30])WS.lampPos.push([cx-L/2+10+i*20,y+Hh-1,cz+z]);const hl=new THREE.PointLight(0xfff6e8,0,90,1.1);hl.position.set(cx,y+Hh-2,cz);scene.add(hl);WS.lights.hall.push(hl);
+ for(let i=0;i<10;i++)for(const z of [-30,0,30])WS.lampPos.push([cx-L/2+10+i*20,y+Hh-1,cz+z]);const hl=vLight(0xfff6e8,0,90,1.1);hl.position.set(cx,y+Hh-2,cz);scene.add(hl);WS.lights.hall.push(hl);
  WS.aabb.push([cx-L/2,cz-Wd/2-.4,cx+L/2,cz-Wd/2+.4],[cx-L/2-.4,cz-Wd/2,cx-L/2+.4,cz+Wd/2],[cx+L/2-.4,cz-Wd/2,cx+L/2+.4,cz+Wd/2],[cx-L/2,cz+Wd/2-.3,cx-6,cz+Wd/2+.3],[cx+6,cz+Wd/2-.3,cx+L/2,cz+Wd/2+.3]);
  const {lb,el}=labelFor({color:'#ffcf1f',code:'MUS',short:'Industrial museum',id:'museum'},cx,cz,0,18);el.onclick=e=>{e.stopPropagation();museumWalk();};MU.lb=lb;}
 function museumWalk(){const MU=WS.museum;camera.position.set(MU.cx,1.7,MU.cz+MU.Wd/2+4);setMode('walk');yaw=0;pitch=-.05;SIM.toast('Welcome to the Manufacturing Industrial Museum — walk up to any exhibit (or click its label) to learn about it','ok');}

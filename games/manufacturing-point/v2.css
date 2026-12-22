@@ -18,3 +18,12 @@
 #tabs .tabgrp:not(.on){display:none}#tabs .tabgrp>em{display:none!important}
 /* left menu: view settings fold away */
 #v2-view{border-bottom:1px solid #26303a;margin:0 0 8px;padding-bottom:6px}#v2-view>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;list-style-position:inside}#v2-view>summary:before{content:'▸';margin-right:8px;color:#ffcf1f}#v2-view[open]>summary:before{content:'▾'}#v2-view>summary::-webkit-details-marker{display:none}
+/* sound, narration and layout controls in one row */
+#mp-uictl #mp-snd,#mp-uictl #kpn-btn{position:static;min-height:32px;width:auto;height:auto;padding:4px 10px;border-radius:8px;border:1px solid #2b3744;background:#0f1418e6;color:#e7ecef;font:600 12px Barlow,system-ui,sans-serif;z-index:auto}#mp-uictl #kpn-btn:after{content:'Narration: off';margin-left:5px}#mp-uictl #kpn-btn.on:after{content:'Narration: on'}#mp-uictl #kpn-btn.on{border-color:#ffcf1f}
+#mp-uictl{opacity:.8!important}#walkHint{bottom:calc(var(--ab) + 58px)!important;max-width:min(560px,calc(100vw - var(--nav,218px) - var(--pw,400px) - 40px))}#caption{bottom:calc(var(--ab) + 58px)!important}
+@media(pointer:coarse){#mp-uictl #mp-snd,#mp-uictl #kpn-btn{min-height:44px}}
+@media(max-width:860px){#mp-uictl [data-u=arr],#mp-uictl [data-u=reset]{display:none}#caption{bottom:calc(52vh + var(--ab) + 10px)!important}body.panelOff #caption{bottom:calc(var(--ab) + 62px)!important}#walkHint{max-width:calc(100vw - 24px)}}
+/* course catalogue */
+.qu-bar{height:4px;background:#26313a}.qu-bar i{display:block;height:100%;background:#43d186}.qu-nx{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 18px;background:#16222d;border-bottom:1px solid #26303a}.qu-nx small{display:block;color:#ffcf1f;font-size:13px}.qu-nx b{display:block;font:700 22px/1.15 'Barlow Condensed',sans-serif}.qu-nx span{color:#a7b3bb;font-size:14px}.qu-nx button{min-height:46px;padding:0 22px!important;font-size:16px!important;flex:none}
+.qu-tr select{min-height:38px;background:#141b22;color:#e7ecef;border:1px solid #2b3744;border-radius:8px;padding:0 10px;font:600 14px Barlow,sans-serif}.qu-tr select.on{border-color:#ffcf1f;color:#ffcf1f}
+body.ty-on #mp-snd,body.ty-on #kpn-btn{display:none!important}

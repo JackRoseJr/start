@@ -142,7 +142,10 @@ function procTick(dt){ // dt = sim seconds
  S.permits.forEach(pm=>{if(pm.active&&tSec>pm.exp){pm.active=false;S.log1('Permit',`${pm.id} expired at end of shift`);}});
 }
 let lastDay=1;
+/* nothing to simulate while the start screen or the loading bar covers the plant */
+let _held=true;const held=()=>{if(!_held)return false;const st=$('#kp-start'),l=$('#loader');_held=(st&&!st.hidden)||(l&&!l.classList.contains('done')&&$('#nogl').hidden);return _held;};
 S.step=(realDt)=>{
+ if(held())return;
  if(S.vstep)S.vstep(realDt*(S.speed?Math.min(S.speed,3):0));
  if(!S.speed)return;const dt=Math.min(realDt,0.25)*60*S.speed;S.t+=dt;
  if(S.t>=86400){S.t-=86400;S.day++;S.safety.ltiFree++;S.cal.forEach(c=>c.dueIn--);Object.values(PL).forEach(p=>{p.dGood=0;p.dBad=0;});S.log1('Shift','New production day '+S.day);}
@@ -630,7 +633,7 @@ const S=window.SIM,D=window.SIMDATA,ST=S.st,PL=S.plants,fx=S.fx,esc=S.esc;
 const now=()=>S.day*86400+S.t;const R=S.seeded('kestrel-v3');const rint=(a,b)=>a+Math.floor(R()*(b-a+1));
 const def=pid=>PL[pid]&&PL[pid].def;const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 Object.assign(S.UNITKG,{pmill:1100,evc:1,eva:2600,eng:900,veh:5000,svc:1,lum:1040,pvc:18,hw:5,prs:0.8,drl:0.3,wwk:25,gls:0.25});
-S.divOf=pid=>{const d=D.COMPANY.divs.find(d=>d[3].includes(pid));return d?d[0]:'corp';};
+{const dc={};S.divOf=pid=>dc[pid]||(dc[pid]=(D.COMPANY.divs.find(d=>d[3].includes(pid))||['corp'])[0]);}
 // ---------------- economics for new plants ----------------
 const COGS={up:0.45,mid:0.7,ref:0.88,gu:0.62,wt:0.55,ww:0.6,pg:0.72,td:0.5,lum:0.78,cem:0.68,con:0.82,pvc:0.74,hw:0.7,prs:0.72,drl:0.6,wwk:0.76,gls:0.74};
 const hrs=p=>/3x8|24|2x12/.test(p.shifts||'')?24:/2x10/.test(p.shifts||'')?20:p.shifts==='Days'?9:16;
@@ -642,7 +645,7 @@ S.exec.push({title:'Chief Information Officer',abbr:'CIO',name:S.nameOf(9100)});
 S.divHeads=D.COMPANY.divs.map((d,i)=>({div:d[0],title:d[2],name:S.nameOf(9200+i),on:true}));
 const si=()=>{const h=S.clock().hh;return h>=6&&h<14?0:h>=14&&h<22?1:2;};
 S.onShift=pid=>{const H=S.staff[pid];if(!H)return 0;const h=S.clock().hh;return H[si()]+(h>=8&&h<17?H[3]:0);};
-S.staffFactor=pid=>{const H=S.staff[pid],P=D.HEAD[pid];if(!H||!P)return 1;const i=si();const plan=P[i]||P[3],have=P[i]?H[i]:H[3];if(!plan)return 1;let f=Math.min(1.1,have/plan);if(!S.mgr[pid])f*=0.9;const dv=S.divHeads.find(d=>d.div===S.divOf(pid));if(dv&&!dv.on)f*=0.95;if(!S.execOn[0])f*=0.97;return Math.max(0,f);};
+S.staffFactor=pid=>{const H=S.staff[pid],P=D.HEAD[pid];if(!H||!P)return 1;const i=si();const plan=P[i]||P[3],have=P[i]?H[i]:H[3];if(!plan)return 1;let f=Math.min(1.1,have/plan);if(!S.mgr[pid])f*=0.9;const dv=S._allHeads?0:S.divHeads.find(d=>d.div===S.divOf(pid));if(dv&&!dv.on)f*=0.95;if(!S.execOn[0])f*=0.97;return Math.max(0,f);};
 S.headNow=()=>Object.values(S.staff).reduce((a,h)=>a+h.reduce((x,y)=>x+y,0),0)+Object.values(S.mgr).filter(Boolean).length+S.execOn.filter(Boolean).length+S.divHeads.filter(d=>d.on).length;
 S.headPlan=()=>Object.values(D.HEAD).reduce((a,h)=>a+h.reduce((x,y)=>x+y,0),0)+D.PLANTS.length+S.exec.length+S.divHeads.length;
 S.fireAll=()=>{Object.keys(S.staff).forEach(k=>S.staff[k]=[0,0,0,0]);Object.keys(S.mgr).forEach(k=>S.mgr[k]=0);S.execOn=S.execOn.map(()=>false);S.divHeads.forEach(d=>d.on=false);S.log1('HR','Entire workforce terminated from the pause menu. All plants, utilities and offices are unstaffed.');S.toast('Everyone has been let go — every site is now idle','bad');S.dirtyPanel=true;};

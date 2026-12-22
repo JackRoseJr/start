@@ -377,7 +377,7 @@ A.inspGo=()=>{const sku=(S.catalog[S.makePid]||[]).find(x=>x.sku===S.makeSel);if
 A.partView=v=>{S.modal('3D part inspection',`<canvas id="pv" width="640" height="420" style="width:100%;background:#151b20;border-radius:8px"></canvas><div id="pvInfo"></div>`,true);if(S.view&&S.view.partViewer)S.view.partViewer(v,$('#pv'),$('#pvInfo'));else $('#pvInfo').textContent='3D viewer needs WebGL.';};
 // ---------- Courses ----------
 P.qu=()=>window.QU_TAB?QU_TAB():'<p class="muted">Quality University is loading…</p>';
-P.learn=()=>`<div class="sec" style="border-left:4px solid #ffcf1f;padding-left:10px"><b>🎓 Quality University</b> — 39 narrated quality courses taught at real campus locations, with assessments and certificates. <button class="btn pri" data-act="quOpen">Open</button></div><div class="row"><button class="btn pri" data-act="museum">🏛 Walk the industrial museum (every machine on campus)</button></div><h2>Process courses</h2><p class="muted">Every process on campus as a slideshow: one slide per step, safety and quality slides, three knowledge checks (answers shown, passing not required), then a 3D fly-through of the process.</p>${S.courseList().map(g=>sec(esc(g.div),g.items.map(i=>`<button class="btn${i.done?' ok':''}" data-act="course" data-v="${i.pid}" style="margin:2px">${i.done?'✓ ':''}${i.code} ${esc(def(i.pid).short)}</button>`).join(''))).join('')}`;
+P.learn=()=>`<div class="sec" style="border-left:4px solid #ffcf1f;padding-left:10px"><b>🎓 Quality University</b> — 103 narrated quality courses taught at real campus locations, with assessments and certificates. <button class="btn pri" data-act="quOpen">Open</button></div><div class="row"><button class="btn pri" data-act="museum">🏛 Walk the industrial museum (every machine on campus)</button></div><h2>Process courses</h2><p class="muted">Every process on campus as a slideshow: one slide per step, safety and quality slides, three knowledge checks (answers shown, passing not required), then a 3D fly-through of the process.</p>${S.courseList().map(g=>sec(esc(g.div),g.items.map(i=>`<button class="btn${i.done?' ok':''}" data-act="course" data-v="${i.pid}" style="margin:2px">${i.done?'✓ ':''}${i.code} ${esc(def(i.pid).short)}</button>`).join(''))).join('')}`;
 S.cr=null;
 A.course=v=>{S.cr={c:S.course(v),i:0,ans:[],checked:false};drawCourse();};
 function drawCourse(){const r=S.cr;if(!r)return;const c=r.c;const n=c.slides.length;let body;
@@ -478,7 +478,7 @@ if(S.installPPE)S.installPPE();
 // boot extras
 {const qs=$('#qSel');if(qs){qs.value=S.quality;qs.addEventListener('change',()=>A.quality(qs.value));}$$('[data-act="quality"]').forEach(b=>b.classList.toggle('on',b.dataset.v===S.quality));}
 S.autoRes=(()=>{try{return localStorage.getItem('mp.autores')!=='0';}catch(e){return true;}})();
-const ab0=S.renderPanel;setTimeout(()=>{S.renderTabs2();S.renderNav2();},50);setTimeout(()=>{if(S.loadLib)S.loadLib().then(()=>S.log1('Catalog','3D part library merged into the product catalogs')).catch(()=>{});},4000);
+const ab0=S.renderPanel;setTimeout(()=>{S.renderTabs2();S.renderNav2();},50);setTimeout(()=>{if(window.SBOSS&&SBOSS.on)return;if(S.loadLib)S.loadLib().then(()=>S.log1('Catalog','3D part library merged into the product catalogs')).catch(()=>{});},4000);
 })();
 
 /* ===== Manufacturing Point — generated Safety, Quality and Operations manuals ===== */

@@ -327,7 +327,7 @@ POL.ready=()=>{
     const mat=new THREE.ShaderMaterial({uniforms:{map:{value:ctex(c)},scale:{value:innerHeight}},vertexShader:'attribute float s;attribute float a;attribute vec3 color;varying float va;varying vec3 vc;uniform float scale;void main(){va=a;vc=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=s*scale/max(.1,-mv.z);gl_Position=projectionMatrix*mv;}',
       fragmentShader:'uniform sampler2D map;varying float va;varying vec3 vc;void main(){vec4 t=texture2D(map,gl_PointCoord);gl_FragColor=vec4(vc,t.a*va);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',transparent:true,depthWrite:false,blending:THREE.NormalBlending});
     const pts=new THREE.Points(g,mat);pts.frustumCulled=false;pts.userData.keep=true;scene.add(pts);P.pts=pts;P.mat=mat;pool=P;
-    for(let i=0;i<2;i++){const l=new THREE.PointLight(0xff8a3a,0,26,1.6);l.userData.keep=true;scene.add(l);hlight.push(l);}});
+    hlight=WS.hlight;});
   safe('outline',()=>{ // 56: outline on the hovered and the selected machine
     const eg=new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1));outline=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0xffcf1f,transparent:true,opacity:.95,depthTest:false,fog:false}));outline.renderOrder=20;outline.visible=false;outline.userData.keep=true;scene.add(outline);
     hoverBox=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.7,depthTest:false,fog:false}));hoverBox.renderOrder=19;hoverBox.visible=false;hoverBox.userData.keep=true;scene.add(hoverBox);});
@@ -373,7 +373,7 @@ POL.bob=moving=>{if(!moving)return 0;const t=performance.now()*.011;return Math.
 const cut={k:SIM.cutaway?1:0,t:SIM.cutaway?1:0};
 POL.cutaway=c=>{cut.t=c?1:0;const v=cut.k!==cut.t||cut.k<1;WS.roofs.forEach(r=>r.visible=v);WS.fronts.forEach(f=>f.visible=v);};
 POL.cutSnap=c=>{cut.t=c?1:0;cut.k=c?.999:.001;cutTick(1);};
-function cutTick(dt){if(cut.k===cut.t)return;cut.k+=Math.sign(cut.t-cut.k)*Math.min(Math.abs(cut.t-cut.k),dt*1.6);const e=cut.k*cut.k*(3-2*cut.k);
+function cutTick(dt){if(cut.k===cut.t)return;WS.wakeT=performance.now()+400;cut.k+=Math.sign(cut.t-cut.k)*Math.min(Math.abs(cut.t-cut.k),dt*1.6);const e=cut.k*cut.k*(3-2*cut.k);
   WS.roofs.forEach((r,i)=>{if(r.userData.y0==null)r.userData.y0=r.position.y;r.position.y=r.userData.y0+e*18;r.rotation.z=e*.05*((i%2)?1:-1);r.visible=cut.k<1;});
   WS.fronts.forEach(f=>{if(f.userData.y0==null)f.userData.y0=f.position.y;f.position.y=f.userData.y0-e*12;f.visible=cut.k<1;});}
 /* 56 */

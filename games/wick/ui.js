@@ -1,0 +1,155 @@
+/* Time, input, dialogue, menus and the timed-press meters. */
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* Everything timed runs off the game clock, so pausing the tab pauses the game. */
+const runs = new Set();
+function tween(dur, fn) {
+  return new Promise(done => { let t = 0; const f = dt => { t += dt; const p = Math.min(1, t / dur); fn && fn(p); if (p >= 1) { runs.delete(f); done(); } }; runs.add(f); });
+}
+const wait = s => tween(s);
+
+const held = new Set(), H = []; // held directions, and a stack of input handlers
+function press(a) { if (H.length) H[H.length - 1](a); else fieldPress(a); }
+const pop = f => { const i = H.lastIndexOf(f); if (i >= 0) H.splice(i, 1); };
+const KEY = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', Enter: 'ok', KeyE: 'ok', KeyZ: 'ok', KeyJ: 'ok', Escape: 'back', KeyX: 'back', Backspace: 'back', KeyM: 'menu' };
+addEventListener('keydown', e => {
+  const a = KEY[e.code]; if (!a || e.metaKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault(); if (['up', 'down', 'left', 'right'].includes(a)) held.add(a); if (!e.repeat || a === 'up' || a === 'down') press(a);
+});
+addEventListener('keyup', e => { const a = KEY[e.code]; if (a) held.delete(a); });
+addEventListener('blur', () => held.clear());
+
+/* Game controllers, polled every step. Standard layout: bottom button jumps and confirms,
+   left or right button acts, stick or d-pad moves, Start opens the menu. */
+const Pad = {
+  on: false, was: [], x: 0, y: 0, rep: 0, dir: '', gp: null,
+  use(v) { if (this.on === v) return; this.on = v; document.body.classList.toggle('padded', v); if (v) toast('Controller ready'); },
+  poll(dt) {
+    let list = []; try { list = navigator.getGamepads ? [...navigator.getGamepads()] : []; } catch (e) { return; } // blocked by the host page
+    const g = list.find(p => p && p.connected); this.gp = g || null; if (!g) { this.x = this.y = 0; this.use(false); return; }
+    const down = i => !!(g.buttons[i] && (g.buttons[i].pressed || g.buttons[i].value > .5)), dead = v => Math.abs(v || 0) < .22 ? 0 : v;
+    this.x = clamp(dead(g.axes[0]) + (down(15) ? 1 : 0) - (down(14) ? 1 : 0), -1, 1); this.y = clamp(dead(g.axes[1]) + (down(13) ? 1 : 0) - (down(12) ? 1 : 0), -1, 1);
+    const now = g.buttons.map((b, i) => down(i)); if (this.x || this.y || now.some(Boolean)) this.use(true);
+    const menu = H.length > 0, act = { 0: 'jump', 1: menu ? 'back' : 'ok', 2: 'ok', 3: menu ? '' : 'menu', 9: menu ? 'ok' : 'menu', 8: menu ? 'back' : 'menu' };
+    now.forEach((d, i) => { if (d && !this.was[i] && act[i]) press(act[i]); }); this.was = now;
+    const dir = Math.abs(this.x) > .55 || Math.abs(this.y) > .55 ? (Math.abs(this.x) > Math.abs(this.y) ? (this.x > 0 ? 'right' : 'left') : (this.y > 0 ? 'down' : 'up')) : '';
+    this.rep -= dt; if (dir && menu && (dir !== this.dir || this.rep <= 0)) { this.rep = dir !== this.dir ? .38 : .14; press(dir); } this.dir = dir;
+  },
+  rumble(s, ms) { try { const v = this.on && !calm && this.gp && this.gp.vibrationActuator; if (v && v.playEffect) v.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s * .6 }).catch(() => { }); } catch (e) { } }
+};
+for (const n of ['keydown', 'pointerdown']) addEventListener(n, () => { Pad.use(false); if (Snd.ctx) Snd.init(); }, true);
+
+const WHO = {
+  wick: ['Wick'], oona: ['Oona'], tolliver: ['Tolliver'], pim: ['Harbourmaster Pim'], dot: ['Dot'], tam: ['Tam'], fennel: ['Mrs. Fennel'], zip: ['Zip'], clam: ['Clement'],
+  shears: ['Old Shears', 'shears'], snuffer: ['The Snuffer'], goose: ['Baron Honkington'], gerald: ['Gerald'], pickle: ['Pickle']
+};
+const faces = {};
+
+/* Dialogue. Lines are plain strings; press once to finish a line, again to go on. */
+async function say(who, ...lines) {
+  const box = $('talk'), [name] = WHO[who] || [who];
+  box.hidden = false; $('who').textContent = name;
+  const f = faces[who]; $('face').hidden = !f; if (f) $('face').src = f;
+  for (const line of lines) {
+    const el = $('line'); let n = calm ? line.length : 0, done; $('live').textContent = name + ': ' + line;
+    const p = new Promise(r => done = r);
+    const f = dt => { if (n < line.length) { const a = Math.floor(n); n = Math.min(line.length, n + dt * 55); if (Math.floor(n / 4) !== Math.floor(a / 4)) Snd.fx('talk'); } el.textContent = line.slice(0, Math.floor(n)); $('more').style.visibility = n >= line.length ? 'visible' : 'hidden'; };
+    const h = a => { if (a !== 'ok' && a !== 'jump' && a !== 'back') return; if (n < line.length) n = line.length; else done(); };
+    runs.add(f); H.push(h); f(0); await p; runs.delete(f); pop(h);
+  }
+  box.hidden = true;
+}
+$('talk').addEventListener('click', () => press('ok'));
+
+/* A list of buttons that works by keyboard, mouse and touch. Resolves to an index, or -1. */
+function choose(o) {
+  return new Promise(done => {
+    const box = $('choice'); let i = clamp(o.at || 0, 0, o.items.length - 1);
+    box.className = o.place || 'mid'; box.hidden = false; box.textContent = '';
+    if (o.title) { const h = document.createElement('h2'); h.textContent = o.title; box.append(h); }
+    if (o.text) for (const l of [].concat(o.text)) { const p = document.createElement('p'); p.textContent = l; box.append(p); }
+    const list = document.createElement('div'); list.className = 'list'; box.append(list);
+    const btn = o.items.map((it, n) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-disabled', !!it.off);
+      const l = document.createElement('span'); l.textContent = it.label; b.append(l);
+      if (it.note) { const s = document.createElement('small'); s.textContent = it.note; b.append(s); }
+      b.onclick = () => { i = n; mark(); end(); }; b.onpointerenter = e => { if (e.pointerType === 'mouse' && i !== n) { i = n; mark(); } }; list.append(b); return b;
+    });
+    const tip = document.createElement('p'); tip.className = 'tip'; if (o.items.some(x => x.tip)) box.append(tip);
+    if (o.cancel) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cancel'; b.textContent = o.cancel === true ? 'Back' : o.cancel; b.onclick = () => close(-1); box.append(b); }
+    const mark = () => { btn.forEach((b, n) => b.classList.toggle('on', n === i)); btn[i].scrollIntoView({ block: 'nearest' }); tip.textContent = o.items[i].tip || ''; $('live').textContent = o.items[i].label + '. ' + (o.items[i].tip || o.items[i].note || ''); o.focus && o.focus(i); };
+    const close = v => { pop(h); box.hidden = true; Snd.fx(v < 0 ? 'back' : 'ok'); done(v); };
+    const end = () => { if (o.items[i].off) { Snd.fx('back'); tip.textContent = o.items[i].off === true ? 'Not right now.' : o.items[i].off; if (!tip.isConnected) box.append(tip); } else close(i); };
+    const h = a => {
+      const d = { up: -1, left: -1, down: 1, right: 1 }[a];
+      if (d) { i = (i + d + btn.length) % btn.length; Snd.fx('move'); mark(); } else if (a === 'ok' || a === 'jump') end(); else if (a === 'back' && o.cancel) close(-1);
+    };
+    H.push(h); mark();
+  });
+}
+
+let toastT = 0;
+function toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; $('live').textContent = t; toastT = 3.2; }
+runs.add(dt => { if (toastT > 0 && (toastT -= dt) <= 0) $('toast').hidden = true; });
+
+/* World position to screen pixels, for the camera in use. */
+const _v = new THREE.Vector3();
+function project(p) { _v.copy(p).project(view.cam); return [(_v.x * .5 + .5) * innerWidth, (-_v.y * .5 + .5) * innerHeight]; }
+function pin(el, p) { const [x, y] = project(p); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
+function popText(p, text, cls = '') {
+  const e = document.createElement('b'); e.className = 'pop ' + cls; e.textContent = text; $('fx').append(e); pin(e, p);
+  const q = p.clone(), x = (Math.random() - .5) * .3; tween(.95, k => { q.set(p.x + x, p.y + Math.sin(Math.min(1, k * 1.6) * Math.PI / 2) * .8, p.z); pin(e, q); e.style.opacity = k > .75 ? (1 - k) * 4 : 1; }).then(() => e.remove());
+}
+function bubble(getP, text, s = 2.4) {
+  const e = document.createElement('div'); e.className = 'bubble'; const i = document.createElement('span'); i.textContent = text; e.append(i); $('fx').append(e); pin(e, getP());
+  return tween(s, () => pin(e, getP())).then(() => e.remove());
+}
+
+/* Timed presses. Each resolves to 0 (missed), 1 (good) or 2 (perfect). */
+const win = () => (S.opts.easy ? 1.7 : 1) * (1 + .15 * (S.bag.button || 0));
+const taps = $('stage'); taps.addEventListener('pointerdown', () => { if (H.length && H[H.length - 1].tap) press('ok'); });
+let ringNo = 0; // only the latest ring may hide the meter
+function timeRing(getP, dur, stall = 0) {
+  ringNo++;
+  return new Promise(done => {
+    const box = $('ring'), out = $('ringOut'); box.hidden = false; box.className = ''; let t = 0, hit = -1, late = .15 * win(), hold = stall ? dur * .45 : 9;
+    const len = dur + stall;
+    const f = dt => {
+      t += dt; const u = t < hold ? t : Math.max(hold, t - stall), p = u / dur; pin(box, getP());
+      out.style.transform = `scale(${Math.max(.8, 1 + (1 - p) * 2.4)})`;
+      if (hit < 0 && t > len + late) hit = 0;
+      if (hit >= 0 && t >= len) { runs.delete(f); pop(h); const me = ringNo; wait(.09).then(() => { if (me === ringNo) box.hidden = true; }); done(hit); }
+    };
+    const h = a => { if (hit >= 0 || !['ok', 'jump'].includes(a) || t < .12) return; const e = Math.abs(t - len); hit = e < .062 * win() ? 2 : e < late ? 1 : 0; box.className = ['miss', 'good', 'great'][hit]; S.stats[hit === 2 ? 'perfect' : hit ? 'good' : 'miss']++; if (hit) Snd.fx(hit === 2 ? 'perfect' : 'good'); };
+    h.tap = 1; H.push(h); runs.add(f); f(0);
+  });
+}
+function timeNeedle(label) {
+  return new Promise(done => {
+    const box = $('meter'), n = $('needle'); box.hidden = false; box.className = 'swing'; $('meterLabel').textContent = label || 'Stop it in the middle'; let t = 0, hit = -1, x = 0, after = 0;
+    const z = .09 * win(), g = .24 * win(); $('zone').style.width = g * 100 + '%'; $('bull').style.width = z * 100 + '%';
+    const f = dt => {
+      if (hit < 0) { t += dt; x = -Math.cos(t * 3.4); n.style.left = 50 + x * 48 + '%'; if (t > 5) hit = 0; }
+      else if ((after += dt) > .3) { runs.delete(f); pop(h); box.hidden = true; done(hit); }
+    };
+    const h = a => { if (hit >= 0 || t < .15 || !['ok', 'jump'].includes(a)) return; const e = Math.abs(x); hit = e < z ? 2 : e < g ? 1 : 0; S.stats[hit === 2 ? 'perfect' : hit ? 'good' : 'miss']++; Snd.fx(hit === 2 ? 'perfect' : hit ? 'good' : 'back'); };
+    h.tap = 1; H.push(h); runs.add(f); f(0);
+  });
+}
+function timeMash(label) {
+  return new Promise(done => {
+    const box = $('meter'), n = $('fill'), need = S.opts.easy ? 8 : 13; box.hidden = false; box.className = 'mash'; $('meterLabel').textContent = label; let t = 0, c = 0;
+    const f = dt => { t += dt; n.style.width = Math.min(1, c / need) * 100 + '%'; if (t > 2.4) { runs.delete(f); pop(h); box.hidden = true; done(c >= need ? 2 : c >= need / 2 ? 1 : 0); } };
+    const h = a => { if (a === 'ok' || a === 'jump') { c++; Snd.fx('move'); } };
+    h.tap = 1; H.push(h); runs.add(f); f(0);
+  });
+}
+
+/* Iris wipe between scenes. */
+async function iris(open, dur = .5) {
+  const e = $('iris'); e.hidden = false;
+  await tween(calm ? .05 : dur, p => { const q = open ? p : 1 - p; e.style.setProperty('--r', (q * q * 80).toFixed(2) + 'vmax'); });
+  if (open) e.hidden = true;
+}

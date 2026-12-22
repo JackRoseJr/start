@@ -1,0 +1,33 @@
+// Cutscenes: who stands where, what they say, and how the camera frames them.
+import { V, G, Input, damp } from './core.js';
+import { GAME } from './game.js';
+
+export class Cut {
+  constructor(actors = {}) { this.a = actors; this.done = false; this.cp = G.gfx.cam.position.clone(); this.cl = V(); this.snap = true; }
+  /** Actor: {g, h(eye height), talk(sec), face(yaw)} */
+  pos(n) { const a = this.a[n]; return V(a.g.position.x, a.g.position.y + (a.h ?? 1.2), a.g.position.z); }
+  play(lines) { this.L = lines; this.i = -1; G.mode = 'cut'; G.cut = this; G.ui.cut(true); Input.clear(); return new Promise(r => { this.res = r; this.next(); }); }
+  next() {
+    if (this.done) return; const prev = this.L[this.i]; prev?.out?.(this); this.i++; const l = this.L[this.i]; if (!l) return this.finish(); l.do?.(this); this.n = 0; this.hold = l.t ? 0 : l.wait ?? 1; this.shot(l); G.ui.say(l.who, '');
+  }
+  shot(l) { const cur = l.cam ?? (l.who && this.a[l.who] ? 'auto' : null); if (!cur) return; this.auto = cur === 'auto' ? l : null; if (cur === 'auto') { const p = this.pos(l.who), a = this.a[l.who], y = a.g.rotation.y, d = a.d ?? 2.9, s = l.side ?? .45; this.tp = V(p.x + Math.sin(y + s) * d, p.y + .15, p.z + Math.cos(y + s) * d); this.tl = V(p.x, p.y - .12, p.z); } else { this.tp = V(...cur[0]); this.tl = V(...cur[1]); } this.drift = l.drift; if (!l.ease) { this.cp.copy(this.tp); this.cl.copy(this.tl); } }
+  update(dt) {
+    const l = this.L[this.i]; if (!l || this.done) return; const go = Input.take('jump') || Input.take('use') || Input.take('spin') || this.tap; this.tap = false; if (Input.take('pause')) return this.finish(true); this.t = (this.t ?? 0) + dt;
+    if (l.t) { if (this.n < l.t.length) { const was = Math.floor(this.n); this.n = go ? l.t.length : Math.min(l.t.length, this.n + dt * 42); const k = Math.floor(this.n); if (k !== was) { G.ui.say(l.who, l.t.slice(0, k)); if (k % 3 === 0 && /[a-z]/i.test(l.t[k - 1] ?? '')) G.audio.fx('say', GAME.voices[l.who]); this.a[l.who]?.talk?.(.16); } } else if (go) this.next(); } else { this.hold -= dt; if (this.hold <= 0 || go) this.next(); }
+    if (this.done) return; if (this.auto) { const c = this.cp.clone(), q = this.cl.clone(), m = this.tp.clone(); this.shot({ ...this.auto, cam: 'auto', ease: 1 }); if (m.distanceTo(this.tp) < 1.5) { this.cp.copy(c); this.cl.copy(q); } else { this.cp.copy(this.tp); this.cl.copy(this.tl); } } if (this.drift) this.tp.addScaledVector(V(...this.drift), dt); for (const c of ['x', 'y', 'z']) { this.cp[c] = damp(this.cp[c], this.tp[c], 2.4, dt); this.cl[c] = damp(this.cl[c], this.tl[c], 2.8, dt); }
+  }
+  finish(skip) { if (this.done) return; if (skip) for (let j = this.i; j < this.L.length; j++) { if (j > this.i) this.L[j].do?.(this); this.L[j].out?.(this); } this.done = true; G.cut = null; G.ui.cut(false); Input.clear(); this.res(); }
+}
+export const hero = () => { const p = G.player; return { g: p.g, h: 1.22, d: 2.7, talk: s => { p.m.talk = s; } }; };
+export const buddy = () => { const w = G.player.w; return { g: w.g, h: .02, d: 2.1, talk: s => { w.talk = s; } }; };
+export const place = (x, y, z, yaw) => { const p = G.player; p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.face = yaw; p.g.position.copy(p.pos); p.g.rotation.y = yaw; };
+export const buddyAt = (x, y, z, f = 0) => { const p = G.player; p.wickTo = V(x, y, z); p.wickFace = f; };
+export const release = () => { const p = G.player; p.anim = null; p.face = null; p.wickTo = null; p.wickFace = null; };
+/** Put a flying or floating character on set. Move it by setting .to. */
+export const actor = (m, x, y, z, ry, o = {}) => { m.g.position.set(x, y, z); m.g.rotation.y = ry; G.scene.add(m.g); const h = { g: m.g, h: 1.55, d: 3.7, talk: s => { m.talk = s; }, m, to: null, ...o }; const e = G.addEnt({ update(dt) { m.anim(dt, 0); if (h.to) { for (const c of ['x', 'y', 'z']) m.g.position[c] = damp(m.g.position[c], h.to[c], 2.2, dt); m.g.position.y += Math.sin(G.time * 2) * .003; } }, reset() { } }); h.kill = () => { e.rm = true; G.scene.remove(m.g); }; return h; };
+/** Boss scenes: lines may use who: 'boss'. frame = {h, d} for close-ups. */
+export async function bossScene(boss, key, frame, lines) {
+  const p = G.player; place(0, .02, 4.2, Math.PI); buddyAt(1.2, 1.9, 4.2, Math.PI); p.wp.set(1.2, 1.9, 4.2);
+  await new Cut({ hero: hero(), buddy: buddy(), [key]: { g: boss.g, ...frame, talk: s => { boss.m.talk = s; } } }).play([{ cam: [[7, 5, 12], [0, 2, -4]], wait: 1.4, drift: [-1.4, 0, -.5] }, ...lines.map(l => l.who === 'boss' ? { ...l, who: key } : l)]); release();
+}
+export async function winScene(lines) { const p = G.player; place(0, .02, 2, 0); buddyAt(1.1, 1.8, 2.1, 0); p.wp.set(1.1, 1.8, 2.1); await new Cut({ hero: hero(), buddy: buddy() }).play([{ cam: [[2.8, 2, 7], [.4, 1.2, 2]], wait: 1.6, do: () => { p.anim = 'dance'; } }, ...lines]); release(); }
