@@ -313,6 +313,62 @@
         ["Menu", "Start", "Menu button"]
       ],
       "credits": "3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
+    },
+    {
+      "id": "ledgerwell",
+      "title": "Ledgerwell",
+      "path": "games/ledgerwell/index.html?library",
+      "page": "full",
+      "action": "Open",
+      "tagline": "Books for a small business: bills, invoices, stock, customers, suppliers and quality.",
+      "genres": [
+        "Business",
+        "App"
+      ],
+      "version": "2.2",
+      "added": "2026-12-21",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/ledgerwell/art/cover.jpg",
+      "hero": "games/ledgerwell/art/hero.jpg",
+      "shots": [
+        [
+          "games/ledgerwell/art/shot1.jpg",
+          "Today: what is late and what is due"
+        ],
+        [
+          "games/ledgerwell/art/shot2.jpg",
+          "Customers, with what each one owes"
+        ],
+        [
+          "games/ledgerwell/art/shot3.jpg",
+          "Supplier agreements and renewals"
+        ],
+        [
+          "games/ledgerwell/art/shot4.jpg",
+          "Everything due, on one calendar"
+        ],
+        [
+          "games/ledgerwell/art/shot5.jpg",
+          "Quality control for ISO 9001"
+        ]
+      ],
+      "about": [
+        "Record what you owe and what you are owed, track stock and orders, manage customers and suppliers, and see where your cash is heading.",
+        "Your records stay in this browser on this device and work offline. Download a backup often. Start with the sample bakery to try it."
+      ],
+      "features": [
+        "Bills and invoices",
+        "Inventory and shipping",
+        "Customers and suppliers",
+        "Cash projections",
+        "ISO 9001 quality tools",
+        "CSV import and export"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr."
     }
   ]
 }

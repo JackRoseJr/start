@@ -14,6 +14,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Blackdamp** Survival in the West Virginia mountains, above a gas that rises every night | `games/blackdamp/` |
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
+| **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
 
 ## Run it
 
@@ -49,6 +50,7 @@ That is enough. A game with no artwork gets a plain cover. Optional fields:
 | `credits` | Credits and licenses |
 | `exit` | `"own"` when the game has its own way back, so the library's Back button stays out of the way |
 | `page` | `"full"` opens the game on a page of its own instead of inside the library, for games that cannot run in a frame |
+| `action` | Button word for something that is not a game, such as `"Open"`; play time is then not shown |
 | `claude` | Link to the game's page on claude.ai, used when the library itself runs there |
 
 ### Going back to the library
@@ -67,6 +69,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 
 ## Credits
 
+- Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.

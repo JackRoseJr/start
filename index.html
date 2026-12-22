@@ -115,8 +115,8 @@ const sorted = () => { const f = { recent: (a, b) => (rec(b.id).last - rec(a.id)
 function rail() {
   $('home').textContent = state.name; $('list').innerHTML = sorted().map(g => `<li><button data-open="${esc(g.id)}" class="${g.id === state.cur ? 'on' : ''}">${g.cover ? `<img class="ic" style="object-fit:cover" src="${esc(g.cover)}" alt="">` : `<div class="ic" style="background:${tone(g.id)}"></div>`}<span>${esc(g.title)}</span>${rec(g.id).fav ? '<b aria-label="Favorite">★</b>' : ''}</button></li>`).join('') || '<li class="small" style="padding:8px">No games match.</li>';
 }
-const playBtn = g => HOSTED && g.claude ? `<a class="play" data-ext="${esc(g.id)}" href="${esc(g.claude)}" target="_blank" rel="noopener">${ICON}Play</a>` : HOSTED ? '<p class="small">This game runs from the repository copy of the library.</p>' : `<button class="play" data-play="${esc(g.id)}">${ICON}Play</button>`;
-const stats = g => { const r = rec(g.id); return `${HOSTED ? '' : `<div class="stat"><b>${played(r.secs, r.runs)}</b><span>Play time</span></div>`}<div class="stat"><b>${when(r.last)}</b><span>Last played</span></div>`; };
+const playBtn = g => HOSTED && g.claude ? `<a class="play" data-ext="${esc(g.id)}" href="${esc(g.claude)}" target="_blank" rel="noopener">${ICON}${esc(g.action || 'Play')}</a>` : HOSTED ? '<p class="small">This game runs from the repository copy of the library.</p>' : `<button class="play" data-play="${esc(g.id)}">${ICON}${esc(g.action || 'Play')}</button>`;
+const stats = g => { const r = rec(g.id); return `${HOSTED || g.action ? '' : `<div class="stat"><b>${played(r.secs, r.runs)}</b><span>Play time</span></div>`}<div class="stat"><b>${when(r.last)}</b><span>${g.action ? 'Last opened' : 'Last played'}</span></div>`; };
 
 function shelf() {
   const l = sorted(); return `<ul class="shelf">${l.map(g => `<li><button class="cover" data-open="${esc(g.id)}"><div class="art">${art(g, 'cover')}</div><b>${esc(g.title)}</b><small>${esc((g.genres || []).join(', '))}</small></button></li>`).join('')}<li><button class="slot" data-add><i>+</i><b>Add a game</b><span class="small">One folder and one entry</span></button></li></ul>`;
