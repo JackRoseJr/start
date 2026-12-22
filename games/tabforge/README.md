@@ -12,9 +12,7 @@ This copy is part of the game library: open it from there, or go straight to `ga
 | `ScaleApp.html` | ManicRulesGuitar 3.0, opened from the ScaleApp menu |
 | `TimGM6mb.sf2.js` | Bundled SoundFont, loaded after start-up. Without it the built-in synthesizer is used |
 | `SOUNDFONT-LICENSE.txt` | GPL-2 licence and credits for the SoundFont |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 | `tests/` | Automated smoke test (not needed to run the app) |
-| `.github/workflows/test.yml` | Runs the smoke test on every push |
 
 ## Play along
 
@@ -51,7 +49,6 @@ npm test
 
 `tests/playalong.mjs` (`node playalong.mjs`) checks loop timing, the practice speed ramp, share links and microphone scoring with a simulated player.
 
-`.github/workflows/test.yml` runs the smoke test on every push. The workflow file itself has not been run on GitHub yet.
 
 
 ## Neural amps
