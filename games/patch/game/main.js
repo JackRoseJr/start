@@ -14,26 +14,28 @@ import './props2.js';
 import './skins2.js';
 import './themes2.js';
 import { Horse } from './cast2.js';
+import { UI } from './ui.js';
 import { intro, bossIntro, bossOutro, ending, actTwo, trueEnding } from './story.js';
 
 defineGame({
-  font: 'Chicle',
+  font: 'Ranchers', ui: UI,
   save: 'patch-save-1', songs: SONGS, themes: TH, props: PROPS, mats: MATS2, foes: FOES, skins: SKINS, jarColor: POT, levels: LV, order: ORDER, worlds: WORLDS, buildBoss, buildHub,
   hero: () => new Patch(), buddy: () => new Percy(), mount: th => th?.mount === 'horse' ? new Horse() : new Cat(), flyer: broom, adds: { walker: 'bonehead', slider: 'mummy', flyer: 'bat' },
   scenes: { intro, bossIntro, bossOutro, ending: trueEnding, finale: { b3: ending }, act: { 2: actTwo } },
   actOf: id => { const w = ORDER.findIndex(r => r.includes(id)); return w < 0 ? undefined : w > 2 ? 2 : 1; },
   puff: 6, puffColor: 0x3a2060, break: [0x6a5f8c, 0x4c4468, 0xffffff], gold: 0xffc870, fill: 0xbcd0ff, flyerColor: [0x9a6ad8, 0xffc23a], ribbon: [[.35, 1, .25], [1, .6, .1]],
-  title: { pos: [2, .05, 6.4], cam: [[3.2, 1.7, 12.2], [-.6, 3.5, -1]] },
+  // The menu covers the left of a wide screen and the bottom of a tall one, so Patch stands clear of it.
+  title: { pos: [2, .05, 6.4], get cam() { return innerWidth > innerHeight * 1.05 ? [[2.2, 1.7, 12.2], [-3.4, 3.1, -1]] : [[2.6, 1.6, 12.6], [1.2, -2.2, -1]]; } },
   // Doors swallow you: run up, shrink, vanish.
   warp(p, d, k, dt) { p.anim = 'run'; p.face = Math.PI; p.vel.z = -.01; p.pos.set(damp(p.pos.x, d.p.x, 12, dt), damp(p.pos.y, d.p.y + .35, 8, dt), damp(p.pos.z, d.p.z - .1, 5, dt)); p.m.sq = 1; const s = Math.max(.02, 1 - Math.max(0, k - .25) * 1.7); p.g.parent && p.m.tilt.scale.setScalar(s); },
-  textures: ['grass', 'rock', 'soft', 'brick', 'tile', 'plate', 'plank', 'ice'], mapColors: ['#c4571c', '#3f7f4a', '#7a3f8f', '#1f7a86', '#b02a5a', '#6a55b0'],
+  textures: ['grass', 'rock', 'soft', 'brick', 'tile', 'plate', 'plank', 'ice'], mapColors: ['#a8430f', '#2f6b3e', '#6e3a86', '#17666f', '#9c2450', '#54439a'],
   names: { hero: 'Patch', buddy: 'Percy', molar: 'Dr. Grimsby Molar', bucket: 'Lord Bucket', granny: 'Granny Ladle', cat: 'Soot', ink: 'Admiral Inkwell', jumbles: 'Jolly Jumbles', king: 'King Nibbleton XIII', mouse: 'Moon mouse' },
   voices: { hero: { f: 420, w: 0 }, buddy: { f: 640, w: 1 }, molar: { f: 170, w: 2 }, bucket: { f: 85, w: 3 }, granny: { f: 330, w: 3 }, cat: { f: 520, w: 1 }, ink: { f: 120, w: 3 }, jumbles: { f: 560, w: 2 }, king: { f: 480, w: 2 }, mouse: { f: 880, w: 1 } },
   text: {
     start: 'Trick or treat', hub: 'Doorstep Hill', hubs: { 1: 'Doorstep Hill', 2: 'The Thirteenth Hour' }, act: { 1: ['Doorstep Hill', 'Everything is the right way round again'], 2: ['The Thirteenth Hour', 'Barnacle Bay is to the west'] }, news: { b3: ['A door has opened in the clock tower', 'It was not there before'] }, enter: 'Knock', bossLocked: 'Find all 6 moon drops first', worldLocked: 'Beat the last boss first', bossOpen: 'The boss door is open', nextWorld: 'Follow the bridges east',
     firstHub: ['Hollow Acres is to the west', 'Walk up to a door and twirl to knock'], checkpoint: ['Checkpoint', 'Somebody left the light on'], blaze: ['Percy is furious', 'Nothing can touch you'], pity: ['Percy is worried about you', 'Have a free shield'], lure: ['The bait is ready', 'Twirl into it to switch it on'],
     allJars: ['Every cauldron smashed', 'A full-size bar is waiting by the moon drop'], prize: ['FULL SIZE!', 'Finish the level to keep it'], rings: ['Every ring!', 'Flawless flying'],
-    won: 'Moon drop found', wonAgain: 'Seconds, please', shards: 'moon drops', jars: 'cauldrons', stamp: 'fang', fastest: 'Nobody has ever run from anything faster.', load: ['Carving pumpkins', 'Lighting Patch', 'Raising Doorstep Hill'],
+    prizes: 'full-size bars', sparks: 'sweets', won: 'Moon drop found', wonAgain: 'Seconds, please', shards: 'moon drops', jars: 'cauldrons', stamp: 'fang', fastest: 'Nobody has ever run from anything faster.', load: ['Carving pumpkins', 'Lighting Patch', 'Raising Doorstep Hill'],
   },
   icons: {
     spark: '<svg viewBox="0 0 24 24"><path d="M1 7l6 5-6 5zM23 7l-6 5 6 5z" fill="#fff1d8"/><circle cx="12" cy="12" r="6.4" fill="#ff8420"/><path d="M9 6.4c5 2 6 7 4 11.8M14 6c4 3 4.500 7 3 10" stroke="#fff" stroke-width="1.900" fill="none"/></svg>',

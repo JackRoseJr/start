@@ -1,5 +1,6 @@
 // Cutscenes: who stands where, what they say, and how the camera frames them.
-import { V, G, Input, damp } from './core.js';
+import { V, G, Input, Save, damp } from './core.js';
+const TALK = { slow: 26, normal: 42, fast: 90, instant: 1e6 };
 import { GAME } from './game.js';
 
 export class Cut {
@@ -8,12 +9,12 @@ export class Cut {
   pos(n) { const a = this.a[n]; return V(a.g.position.x, a.g.position.y + (a.h ?? 1.2), a.g.position.z); }
   play(lines) { this.L = lines; this.i = -1; G.mode = 'cut'; G.cut = this; G.ui.cut(true); Input.clear(); return new Promise(r => { this.res = r; this.next(); }); }
   next() {
-    if (this.done) return; const prev = this.L[this.i]; prev?.out?.(this); this.i++; const l = this.L[this.i]; if (!l) return this.finish(); l.do?.(this); this.n = 0; this.hold = l.t ? 0 : l.wait ?? 1; this.shot(l); G.ui.say(l.who, '');
+    if (this.done) return; const prev = this.L[this.i]; prev?.out?.(this); this.i++; const l = this.L[this.i]; if (!l) return this.finish(); l.do?.(this); this.n = 0; this.rest = 0; this.hold = l.t ? 0 : l.wait ?? 1; this.shot(l); G.ui.say(l.who, '');
   }
   shot(l) { const cur = l.cam ?? (l.who && this.a[l.who] ? 'auto' : null); if (!cur) return; this.auto = cur === 'auto' ? l : null; if (cur === 'auto') { const p = this.pos(l.who), a = this.a[l.who], y = a.g.rotation.y, d = a.d ?? 2.9, s = l.side ?? .45; this.tp = V(p.x + Math.sin(y + s) * d, p.y + .15, p.z + Math.cos(y + s) * d); this.tl = V(p.x, p.y - .12, p.z); } else { this.tp = V(...cur[0]); this.tl = V(...cur[1]); } this.drift = l.drift; if (!l.ease) { this.cp.copy(this.tp); this.cl.copy(this.tl); } }
   update(dt) {
     const l = this.L[this.i]; if (!l || this.done) return; const go = Input.take('jump') || Input.take('use') || Input.take('spin') || this.tap; this.tap = false; if (Input.take('pause')) return this.finish(true); this.t = (this.t ?? 0) + dt;
-    if (l.t) { if (this.n < l.t.length) { const was = Math.floor(this.n); this.n = go ? l.t.length : Math.min(l.t.length, this.n + dt * 42); const k = Math.floor(this.n); if (k !== was) { G.ui.say(l.who, l.t.slice(0, k)); if (k % 3 === 0 && /[a-z]/i.test(l.t[k - 1] ?? '')) G.audio.fx('say', GAME.voices[l.who]); this.a[l.who]?.talk?.(.16); } } else if (go) this.next(); } else { this.hold -= dt; if (this.hold <= 0 || go) this.next(); }
+    if (l.t) { if (this.n < l.t.length) { const was = Math.floor(this.n); this.n = go ? l.t.length : Math.min(l.t.length, this.n + dt * TALK[Save.o.talk]); const k = Math.floor(this.n); if (k !== was) { G.ui.say(l.who, l.t.slice(0, k)); if (k % 3 === 0 && /[a-z]/i.test(l.t[k - 1] ?? '')) G.audio.fx('say', GAME.voices[l.who]); this.a[l.who]?.talk?.(.16); } } else if (go) this.next(); else if (Save.o.auto && (this.rest = (this.rest ?? 0) + dt) > 1.5 + l.t.length * .035) this.next(); } else { this.hold -= dt; if (this.hold <= 0 || go) this.next(); }
     if (this.done) return; if (this.auto) { const c = this.cp.clone(), q = this.cl.clone(), m = this.tp.clone(); this.shot({ ...this.auto, cam: 'auto', ease: 1 }); if (m.distanceTo(this.tp) < 1.5) { this.cp.copy(c); this.cl.copy(q); } else { this.cp.copy(this.tp); this.cl.copy(this.tl); } } if (this.drift) this.tp.addScaledVector(V(...this.drift), dt); for (const c of ['x', 'y', 'z']) { this.cp[c] = damp(this.cp[c], this.tp[c], 2.4, dt); this.cl[c] = damp(this.cl[c], this.tl[c], 2.8, dt); }
   }
   finish(skip) { if (this.done) return; if (skip) for (let j = this.i; j < this.L.length; j++) { if (j > this.i) this.L[j].do?.(this); this.L[j].out?.(this); } this.done = true; G.cut = null; G.ui.cut(false); Input.clear(); this.res(); }

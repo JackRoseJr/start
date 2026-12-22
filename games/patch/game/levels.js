@@ -95,12 +95,12 @@ export const LV = {
       for (let s = 0; s < LEN + 60; s += 9) for (const sd of [-1, 1]) { const p = f.at(s + b.R() * 6, sd * b.r(46, 17)); b.inst(b.R() < .62 ? 'manor' : 'spire', p.x, b.r(-12, -24), p.z, b.r(1.7, 1), 0); }
       G.addEnt(new Shard(f.at(LEN - 14, 0, 0), { free: 1 })); }); G.level.flyBox = { x: 8, y0: -3.4, y1: 6 }; G.ride = 'plane'; b.killY = -99; G.rings = 15; b.finish(); G.addEnt(new Sparks(k.sp)); return 0;
   } },
-  b1: { name: 'Lord Bucket the Bottomless', kind: 'Boss', world: 0, boss: 1, th: 'blaze', tip: 'He is very full and very heavy. Wait until his eyes roll.' },
-  b2: { name: 'Granny Ladle', kind: 'Boss', world: 1, boss: 2, th: 'brew', tip: 'If the soup glows, send it back to the kitchen.' },
-  b3: { name: 'Dr. Grimsby Molar', kind: 'Boss', world: 2, boss: 3, th: 'clinic', tip: 'Everyone has a sweet tooth. Even him.' },
-  b4: { name: 'Admiral Inkwell', kind: 'Boss', world: 3, boss: 4, th: 'bay', tip: 'Eight arms, one eye, and he keeps throwing the same cannonball.' },
-  b5: { name: 'Jolly Jumbles', kind: 'Boss', world: 4, boss: 5, th: 'fair', tip: 'Somebody wound him up. Wait until he winds down.' },
-  b6: { name: 'King Nibbleton XIII', kind: 'Final boss', world: 5, boss: 6, th: 'palace', tip: 'He will drop everything for a real cheese.' },
+  b1: { name: 'Lord Bucket the Bottomless', kind: 'Boss', world: 0, boss: 1, th: 'blaze', tip: 'He is very full and very heavy. Wait until his eyes roll.', help: 'Stay clear while he hops. When his eyes roll, twirl into him.' },
+  b2: { name: 'Granny Ladle', kind: 'Boss', world: 1, boss: 2, th: 'brew', tip: 'If the soup glows, send it back to the kitchen.', help: 'When a glowing ball of soup reaches you, twirl to knock it back at her.' },
+  b3: { name: 'Dr. Grimsby Molar', kind: 'Boss', world: 2, boss: 3, th: 'clinic', tip: 'Everyone has a sweet tooth. Even him.', help: 'Wait for the bait to light up, twirl into it, then hit him when he comes for it.' },
+  b4: { name: 'Admiral Inkwell', kind: 'Boss', world: 3, boss: 4, th: 'bay', tip: 'Eight arms, one eye, and he keeps throwing the same cannonball.', help: 'When the glowing cannonball reaches you, twirl to knock it back at him.' },
+  b5: { name: 'Jolly Jumbles', kind: 'Boss', world: 4, boss: 5, th: 'fair', tip: 'Somebody wound him up. Wait until he winds down.', help: 'Stay clear while he bounces. When he winds down, twirl into him.' },
+  b6: { name: 'King Nibbleton XIII', kind: 'Final boss', world: 5, boss: 6, th: 'palace', tip: 'He will drop everything for a real cheese.', help: 'Wait for the cheese to light up, twirl into it, then hit him when he comes for it.' },
   // doorways between the two halves of the story
   act1: { name: 'Doorstep Hill', kind: 'Back through the clock', act: 1 }, act2: { name: 'The Thirteenth Hour', kind: 'A door in the clock', act: 2, needs: 'b3', locked: 'Beat Dr. Molar first' },
 };

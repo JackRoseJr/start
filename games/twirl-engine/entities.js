@@ -1,7 +1,7 @@
 // Things you break, collect, ride, dodge and bonk.
 import * as THREE from 'three';
 import { M } from './gfx.js';
-import { V, G, clamp, lerp, damp, smooth, TAU, Input } from './core.js';
+import { V, G, clamp, lerp, damp, smooth, TAU, Input, Save } from './core.js';
 import { once, tint, mesh, grp, at } from './rig.js';
 import { slab } from './world.js';
 import { GAME } from './game.js';
@@ -149,7 +149,7 @@ export class Hazard {
     this.g = g; if (k !== 'swing') g.position.copy(p); this.w = g; G.scene.add(g);
   }
   update(dt) {
-    const pl = P(), o = this.o, T = o.T ?? 3; if (!show(this, 60)) { if (this.sol) this.sol.off = true; return; } this.t += dt; const u = (this.t / T) % 1, k = this.k;
+    const pl = P(), o = this.o, T = o.T ?? 3; if (!show(this, 60)) { if (this.sol) this.sol.off = true; return; } dt *= Save.o.traps / 100; this.t += dt; const u = (this.t / T) % 1, k = this.k;
     if (k === 'swing') { const a = Math.sin(this.t / T * TAU) * (o.amp ?? .95); this.arm.rotation.z = a; const x = Math.sin(a) * this.L, y = this.L + (o.lift ?? .95) - Math.cos(a) * this.L, c = V(this.p.x + this.dir.x * x, this.p.y + y, this.p.z + Math.abs(this.dir.z) * -x); if (this.dir.x === 0) c.z = this.p.z - x; if (Math.abs(a) < .1 && !this.wh) { this.wh = 1; if (flat(this.p, pl.pos) < 14) G.audio.fx('slide'); } if (Math.abs(a) > .4) this.wh = 0; if (Math.hypot(c.x - pl.pos.x, c.z - pl.pos.z) < 1.0 + pl.hw * .5 && pl.pos.y < c.y + .7 && pl.pos.y + pl.h > c.y - .7) pl.hurt('squash', c); }
     else if (k === 'spikes') { const up = o.on ? 1 : u < .5 ? smooth(.0, .05, u) : 1 - smooth(.5, .6, u); const warn = !o.on && u > .88 ? .14 : 0; this.s.position.y = lerp(-1.02, .02, Math.max(up, warn)); if (up > .5 && u < .1 && !this.sn) { this.sn = 1; if (flat(this.p, pl.pos) < 12) G.audio.fx('bonk'); } if (up < .3) this.sn = 0; if (up > .6 && Math.abs(pl.pos.x - this.p.x) < .95 && Math.abs(pl.pos.z - this.p.z) < .95 && pl.pos.y < this.p.y + .8 && pl.pos.y > this.p.y - .5) pl.hurt('spike', this.p); }
     else if (k === 'press') { const hi = o.hi ?? 3.6; let y; if (u < .45) y = hi + (u > .33 ? Math.sin(this.t * 60) * .04 : 0); else if (u < .53) y = hi * (1 - ((u - .45) / .08) ** 2); else if (u < .7) y = 0; else y = hi * smooth(.7, 1, u); if (u >= .53 && !this.hitd) { this.hitd = 1; const d = flat(this.p, pl.pos); if (d < 16) { G.audio.fx('crush'); G.shake = Math.max(G.shake, .22 * (1 - d / 16)); G.fx.emit({ p: this.p, n: 14, sp: 5, flat: 1, c: 0xcfc0d8, life: .6, size: .5, end: 1, kind: 2, box: 2, a: .5 }); } } if (u < .4) this.hitd = 0; const s = this.sol; s.off = false; s.dy = 0; s.y0 = this.p.y + y; s.y1 = s.y0 + this.H + 8; this.b.position.y = y; const w2 = (o.w ?? 2.4) / 2; if (u > .44 && u < .56 && Math.abs(pl.pos.x - this.p.x) < w2 + .1 && Math.abs(pl.pos.z - this.p.z) < 1.3 && pl.pos.y + pl.h > s.y0 && pl.pos.y < s.y0 + 1) pl.die('squash'); }
@@ -165,18 +165,21 @@ export class Hazard {
 export class Chaser {
   constructor(b, o = {}) { this.b = b; this.o = o; const r = this.r = o.r ?? 2.7; this.m = SK().chaser(r, o); this.g = grp(this.m); G.scene.add(this.g); this.p = V(); this.s0 = o.s ?? -9; this.reset(); }
   update(dt) {
-    const pl = P(), b = this.b; if (!this.go) { if (pl.s > (this.o.trig ?? 4)) { this.go = true; G.audio.fx('boom'); G.shake = .6; } } else if (!pl.dead && this.s < b.length - (this.o.stop ?? 12)) { const d = pl.s - this.s; this.v = damp(this.v, clamp(6.4 + (d - 8) * .46, 4, 11.5), 2.5, dt); this.s += this.v * dt; } else { this.v = damp(this.v, 0, 3, dt); if (!pl.dead && !this.done && this.s >= b.length - (this.o.stop ?? 12)) { this.done = true; boom(this.p.clone(), 0xffffff, 1.6); this.g.visible = false; } }
+    const pl = P(), b = this.b; if (!this.go) { if (pl.s > (this.o.trig ?? 4)) { this.go = true; G.audio.fx('boom'); G.shake = .6; } } else if (!pl.dead && this.s < b.length - (this.o.stop ?? 12)) { const d = pl.s - this.s; this.v = damp(this.v, clamp(6.4 + (d - 8) * .46, 4, 11.5) * Save.o.chase / 100, 2.5, dt); this.s += this.v * dt; } else { this.v = damp(this.v, 0, 3, dt); if (!pl.dead && !this.done && this.s >= b.length - (this.o.stop ?? 12)) { this.done = true; boom(this.p.clone(), 0xffffff, 1.6); this.g.visible = false; } }
     const s = Math.max(0, this.s), q = b.point(s), g = b.seg(s); this.p.set(q.x, q.y + this.r + Math.abs(Math.sin(this.s * .7)) * .25, q.z); if (this.s < 0) this.p.addScaledVector(g.dir, this.s); this.g.position.copy(this.p); this.m.rotateOnWorldAxis(V(g.dir.z, 0, -g.dir.x), this.v * dt / this.r); if (this.done) { G.audio.rumble(0); return; }
     const d = this.p.distanceTo(pl.pos); G.audio.rumble(this.go ? clamp(1 - d / 26) * clamp(this.v / 6) : 0); if (this.go && this.v > 1) { G.shake = Math.max(G.shake, clamp(1 - d / 22) * .16); G.fx.emit({ p: V(this.p.x, this.p.y - this.r, this.p.z), n: 2, sp: 4, flat: 1, c: this.o.dust ?? 0xd8c39a, life: .8, size: .7, end: 1.6, kind: 2, box: 4, a: .6 }); }
     if (!pl.dead && this.go && Math.hypot(this.p.x - pl.pos.x, this.p.z - pl.pos.z) < this.r * .82 + .2 && pl.pos.y < this.p.y + this.r) pl.die('squash');
   }
+  rescued(s) { if (this.go && !this.done) { this.s = Math.min(this.s, s - 14); this.v = 0; } }
   reset() { this.s = P()?.cp ? P().cp.s - 14 : this.s0; this.go = !!P()?.cp; this.v = 0; this.done = false; this.g.visible = true; }
 }
 
 // ---------- mailbox checkpoint ----------
 export class Mailbox {
   constructor(p, s) { this.p = p.clone(); this.s = s; this.m = SK().checkpoint(); this.g = this.m.g; this.g.position.copy(p); G.scene.add(this.g); this.on = false; this.sol = G.world.add({ x0: p.x - .5, x1: p.x + .5, z0: p.z - .42, z1: p.z + .42, y0: p.y, y1: p.y + 2.1 }); }
-  update(dt) { if (!near(this.p)) return; this.m.update(dt, this.on); this.g.scale.y = damp(this.g.scale.y, 1, 10, dt); if (!this.on && !P().dead && Math.abs(P().s - this.s) < 2.4 && P().pos.distanceTo(this.p) < 6) { this.on = true; this.g.scale.y = 1.35; P().cp = { p: this.spawn ?? P().pos.clone(), s: this.s }; G.game.checkpoint(); G.audio.fx('check'); G.fx.emit({ p: V(this.p.x, this.p.y + 1.8, this.p.z), n: 12, sp: 6, c: GAME.puffColor ?? 0xfff6e0, life: 1.3, size: .27, end: .2, g: 5, kind: GAME.puff, v: V(0, 5, 0) }); G.ui.toast(...GAME.text.checkpoint); } }
+  update(dt) { if (!near(this.p)) return; this.m.update(dt, this.on); this.g.scale.y = damp(this.g.scale.y, 1, 10, dt); if (!this.on && !P().dead && Math.abs(P().s - this.s) < 2.4 && P().pos.distanceTo(this.p) < 6) { this.on = true; this.g.scale.y = 1.35; P().cp = { p: this.spawn ?? P().pos.clone(), s: this.s }; P().used = false; G.audio.fx('check'); G.fx.emit({ p: V(this.p.x, this.p.y + 1.8, this.p.z), n: 12, sp: 6, c: GAME.puffColor ?? 0xfff6e0, life: 1.3, size: .27, end: .2, g: 5, kind: GAME.puff, v: V(0, 5, 0) }); G.game.checkpoint(this); } }
+  /** Already lit: used when a level is picked up again part-way. */
+  light() { this.on = true; }
   reset() { }
 }
 

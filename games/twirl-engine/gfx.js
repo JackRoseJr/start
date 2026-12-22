@@ -4,7 +4,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { V, clamp, lerp, G, TAU, damp } from './core.js';
+import { V, clamp, lerp, G, Save, TAU, damp } from './core.js';
 import { GAME } from './game.js';
 
 // uniforms every material shares
@@ -286,7 +286,7 @@ export class Gfx {
     if (this.lampPos.length) { const L = this.lampPos.map(p => [p.distanceToSquared(focus), p]).sort((a, b) => a[0] - b[0]); this.lamps.forEach((l, i) => { const q = L[i]; if (q) { l.position.copy(q[1]); l.intensity = (this.t.lampI ?? 30) * clamp(1.4 - Math.sqrt(q[0]) / 30); } }); }
     const sp = V().copy(c.position).addScaledVector(U.uSun.value, 100).project(c), on = this.pre.rays && sp.z < 1 ? clamp(1.6 - Math.max(Math.abs(sp.x), Math.abs(sp.y))) : 0;
     this.fin.uniforms.uSP.value.set(sp.x * .5 + .5, sp.y * .5 + .5, on); this.fin.uniforms.uRays.value = on > 0 ? (this.t.rays ?? 1) : 0;
-    this.fin.uniforms.uFlash.value = G.flash; G.flash = damp(G.flash, 0, 5, dt); if (this.bloom) this.bloom.strength = this.t.bloom ?? .35;
+    const o = Save.o; this.fin.uniforms.uExp.value = (this.t.exp ?? 1) * o.bright / 100; this.fin.uniforms.uFlash.value = G.flash * (o.soft ? .2 : 1); G.flash = damp(G.flash, 0, 5, dt); if (this.bloom) this.bloom.strength = (this.t.bloom ?? .35) * o.glow / 100;
     const ph = this.res[1] / (2 * Math.tan(c.fov * Math.PI / 360)) * 2; G.fx.mat.uniforms.uH.value = ph; if (this.motes) this.motes.material.uniforms.uH.value = ph;
     this.r.info.reset(); this.comp.render(dt);
   }

@@ -117,9 +117,9 @@ const LV = {
       for (let s = 0; s < LEN + 60; s += 9) for (const sd of [-1, 1]) { const kd = b.R() < .6 ? 'house' : 'houseB', p = f.at(s + b.R() * 6, sd * b.r(46, 17)), y = b.r(-12, -24), sc = b.r(1.7, 1); b.inst(kd, p.x, y, p.z, sc, 0); b.inst(kd === 'house' ? 'windows' : 'windowsB', p.x, y, p.z, sc, 0); }
       G.addEnt(new Shard(f.at(LEN - 14, 0, 0), { free: 1 })); }); G.level.flyBox = { x: 8, y0: -3.4, y1: 6 }; G.ride = 'plane'; b.killY = -99; G.rings = 15; k.b.finish(); G.addEnt(new Sparks(k.sp)); return 0;
   } },
-  b1: { name: 'King Gulpington', kind: 'Boss', world: 0, boss: 1, th: 'dusk', tip: 'He can jump. He cannot land. Wait until he sees stars.' },
-  b2: { name: 'Donna Tuskana', kind: 'Boss', world: 1, boss: 2, th: 'storm', tip: 'Every critic knows: return what you are served.' },
-  b3: { name: 'Baron Mothsworth III', kind: 'Final boss', world: 2, boss: 3, th: 'factory', tip: 'Moths cannot resist a bright light. Neither can he.' },
+  b1: { name: 'King Gulpington', kind: 'Boss', world: 0, boss: 1, th: 'dusk', tip: 'He can jump. He cannot land. Wait until he sees stars.', help: 'Stay clear while he hops. When he sees stars, twirl into him.' },
+  b2: { name: 'Donna Tuskana', kind: 'Boss', world: 1, boss: 2, th: 'storm', tip: 'Every critic knows: return what you are served.', help: 'When a glowing plate reaches you, twirl to send it back.' },
+  b3: { name: 'Baron Mothsworth III', kind: 'Final boss', world: 2, boss: 3, th: 'factory', tip: 'Moths cannot resist a bright light. Neither can he.', help: 'Wait for a lamp to charge, twirl into it, then hit him when he flies to it.' },
 };
 export const ORDER = [['j1', 'j2', 'j3', 'b1'], ['s1', 's2', 's3', 'b2'], ['w1', 'w2', 'w3', 'b3']];
 export const WORLDS = ['Wobble Jungle', 'Snowglobe Peaks', 'Moonwick Works'];

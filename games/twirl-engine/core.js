@@ -47,20 +47,27 @@ export const G = {
 };
 
 // ---------- input ----------
-const KEYS = {
-  KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
-  Space: 'jump', KeyZ: 'jump', KeyJ: 'spin', KeyX: 'spin', ShiftLeft: 'spin', ShiftRight: 'spin', KeyF: 'spin',
-  KeyK: 'duck', KeyC: 'duck', ControlLeft: 'duck', KeyE: 'use', Enter: 'use', Escape: 'pause', KeyP: 'pause',
+/** Keyboard layouts. Escape always pauses, whatever else is changed. */
+export const LAYOUTS = {
+  standard: { up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], jump: ['Space', 'KeyZ'], spin: ['KeyJ', 'KeyX', 'ShiftLeft', 'ShiftRight', 'KeyF'], duck: ['KeyK', 'KeyC', 'ControlLeft'], use: ['KeyE', 'Enter'], pause: ['KeyP'], map: ['KeyM'], retry: ['KeyR'] },
+  left: { up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['KeyD'], jump: ['Space'], spin: ['KeyQ', 'ShiftLeft'], duck: ['KeyC', 'KeyX'], use: ['KeyE'], pause: ['Digit1'], map: ['Tab'], retry: ['KeyR'] },
+  right: { up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'], jump: ['ShiftRight', 'Numpad0'], spin: ['Slash', 'Enter'], duck: ['Period', 'ControlRight'], use: ['Quote', 'NumpadEnter'], pause: ['KeyP'], map: ['KeyM'], retry: ['Backspace'] },
 };
 export const Input = {
-  held: {}, hit: {}, x: 0, y: 0, touch: { x: 0, y: 0 }, pad: { x: 0, y: 0 }, last: 'key', bot: null,
+  held: {}, hit: {}, x: 0, y: 0, touch: { x: 0, y: 0 }, pad: { x: 0, y: 0 }, last: 'key', bot: null, codes: {},
+  /** Current keys for each action: the chosen layout with the player's own changes on top. */
+  keys() { const o = Save.o; return { ...LAYOUTS[o.layout] ?? LAYOUTS.standard, ...o.keys }; },
+  remap() { this.codes = { Escape: 'pause' }; const k = this.keys(); for (const a in k) for (const c of k[a]) if (c !== 'Escape') this.codes[c] = a; this.held = {}; },
   init() {
+    this.remap();
     addEventListener('keydown', e => {
-      const a = KEYS[e.code]; if (!a || (a !== 'pause' && e.target.matches?.('input,select'))) return;
+      if (e.defaultPrevented || e.ctrlKey && e.code !== 'ControlLeft' && e.code !== 'ControlRight' && G.mode !== 'play' || e.metaKey) return;
+      const a = this.codes[e.code]; if (!a || (a !== 'pause' && e.target.matches?.('input,select,textarea'))) return;
       if (e.target.closest?.('button') && (a === 'use' || a === 'jump') && G.mode !== 'play') return;
+      if (e.code === 'Tab' && G.mode !== 'play') return;
       e.preventDefault(); this.last = 'key'; if (!e.repeat) this.press(a);
     });
-    addEventListener('keyup', e => { const a = KEYS[e.code]; if (a) this.held[a] = false; });
+    addEventListener('keyup', e => { const a = this.codes[e.code]; if (a) this.held[a] = false; });
     addEventListener('blur', () => { this.held = {}; });
   },
   press(a) { this.held[a] = true; this.hit[a] = true; },
@@ -77,12 +84,41 @@ export const Input = {
   },
 };
 
-// ---------- save ----------
-const fresh = () => ({ started: false, done: {}, prism: {}, stamp: {}, best: {}, lives: 5, sparks: 0, seen: {}, opt: { q: 'auto', music: .6, sfx: .8, shake: true, rumble: true } });
+// ---------- settings and saves ----------
+const calm = () => { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch { return false; } };
+/** Every setting and its normal value. Settings are shared by all save slots. */
+export const defaults = () => ({
+  q: 'auto', music: .6, sfx: .8, master: 1, voice: 1, mute: false, shake: true, rumble: true, vib: 1,
+  diff: 'standard', lives: false, shield: false, safe: false, speed: 100, chase: 100, traps: 100, rescue: 'off', ring: true, hold: false, run: false, pity: true, keep: false,
+  timer: false, bar: true, size: 'm', hud: true, fps: false, split: true, trail: true,
+  layout: 'standard', keys: {}, pad: {}, mouse: false, dead: 20, inv: false, fly: 100, lefty: false, tsize: 100, float: false,
+  bright: 100, dist: 100, calm: calm(), soft: false, limit: 0, glow: 100, danger: false,
+  text: 'm', talk: 'normal', auto: false, plain: false, contrast: false, captions: false, skip: false, saw: {},
+});
+const fresh = () => ({ started: false, done: {}, prism: {}, stamp: {}, best: {}, split: {}, skip: {}, lives: 5, sparks: 0, seen: {}, resume: null, last: null, stat: { time: 0, falls: 0, foes: 0, jars: 0, jumps: 0, sweets: 0 }, opt: defaults() });
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); return true; } catch { return false; } };
 export const Save = {
-  d: fresh(),
-  load() { try { const s = JSON.parse(localStorage.getItem(GAME.save)); if (s) this.d = { ...fresh(), ...s, opt: { ...fresh().opt, ...s.opt } }; } catch { /* storage blocked */ } },
-  store() { try { localStorage.setItem(GAME.save, JSON.stringify(this.d)); } catch { /* storage blocked */ } },
+  d: null, slot: 1,
+  get o() { return this.d.opt; },
+  key(n = this.slot) { return GAME.save + (n > 1 ? '-slot' + n : ''); },
+  peek(n) { const s = n === this.slot ? this.d : read(this.key(n)); return s && { ...fresh(), ...s, stat: { ...fresh().stat, ...s.stat } }; },
+  load(n) {
+    this.slot = n ?? (+read(GAME.save + '-slot') || 1); if (n) write(GAME.save + '-slot', String(n));
+    const s = read(this.key()), o = read(GAME.save + '-settings') ?? s?.opt; this.d = { ...fresh(), ...s, stat: { ...fresh().stat, ...s?.stat }, opt: { ...defaults(), ...o } };
+    if (this.d.opt.rumble === false && o?.vib === undefined) this.d.opt.vib = 0;
+  },
+  store() { write(this.key(), this.d); write(GAME.save + '-settings', this.d.opt); },
   wipe() { const o = this.d.opt; this.d = fresh(); this.d.opt = o; this.store(); },
+  /** Text holding this slot's progress, and the reverse. Anything that is not a save for this game is refused. */
+  out() { const { opt, ...d } = this.d; void opt; return JSON.stringify({ game: GAME.save, version: 1, progress: d }); },
+  in(text) {
+    let j; try { j = JSON.parse(text); } catch { return false; } const p = j?.progress; if (j?.game !== GAME.save || !p || typeof p !== 'object') return false;
+    const f = fresh(), num = (v, d, hi) => Number.isFinite(v) ? Math.min(hi, Math.max(0, v)) : d, ids = new Set(GAME.order.flat()), map = (m, ok) => Object.fromEntries(Object.entries(m && typeof m === 'object' ? m : {}).filter(([k, v]) => ids.has(k) && ok(v))), n = v => Number.isFinite(v) && v >= 0;
+    const d = { ...f, started: true, done: map(p.done, n), prism: map(p.prism, n), stamp: map(p.stamp, v => [1, 2, 3].includes(v)), best: map(p.best, n), split: map(p.split, v => Array.isArray(v) && v.every(n)), skip: map(p.skip, n), lives: num(p.lives, 5, 99), sparks: num(p.sparks, 0, 99), act: p.act === 2 ? 2 : 1, seen: Object.fromEntries(Object.keys(p.seen ?? {}).slice(0, 60).map(k => [k, 1])) };
+    for (const k in f.stat) d.stat[k] = num(p.stat?.[k], 0, 1e9); d.opt = this.d.opt; this.d = d; this.store(); return true;
+  },
   has(id) { return !!this.d.done[id]; },
+  /** Finished, or skipped: enough to open what comes next. */
+  past(id) { return !!(this.d.done[id] || this.d.skip[id]); },
 };

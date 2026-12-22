@@ -24,7 +24,7 @@ defineGame({
     start: 'Start delivery', hub: 'Lantern Point', enter: 'Enter tube', bossLocked: 'Find all 3 sunshards first', worldLocked: 'Beat the last boss first', bossOpen: 'The boss tube is open', nextWorld: 'Follow the bridges east',
     firstHub: ['Wobble Jungle is to the west', 'Walk up to a glass tube and twirl'], checkpoint: ['Checkpoint', 'Next of kin updated'], blaze: ['Wick is blazing', 'Nothing can touch you'], pity: ['Wick is worried about you', 'Have a free shield'], lure: ['A lamp is charged', 'Twirl into it to switch it on'],
     allJars: ['Every jar broken', 'A prism is waiting by the sunshard'], prize: ['Prism collected', 'Finish the level to keep it'], rings: ['Every ring!', 'Flawless flying'],
-    won: 'Sunshard delivered', wonAgain: 'Delivered again', shards: 'sunshards', jars: 'jars', stamp: 'stamp', fastest: 'That is as fast as mail gets.', load: ['Painting grass, rock and brick', 'Waking up Frizz', 'Building Lantern Point'],
+    prizes: 'prisms', sparks: 'sparks', won: 'Sunshard delivered', wonAgain: 'Delivered again', shards: 'sunshards', jars: 'jars', stamp: 'stamp', fastest: 'That is as fast as mail gets.', load: ['Painting grass, rock and brick', 'Waking up Frizz', 'Building Lantern Point'],
   },
   icons: {
   spark: '<svg viewBox="0 0 24 24"><path d="M12 1l5 11-5 11-5-11z" fill="#ffc23d"/><path d="M12 1l5 11H7z" fill="#ffe59a"/></svg>', life: '<svg viewBox="0 0 24 24"><path d="M4 13c0-6 3-9 8-9s8 3 8 9z" fill="#4a37a8"/><path d="M3 12h18v3H3z" fill="#ffb52e"/><path d="M2 16c5 4 15 4 20 0l-1-2H3z" fill="#241a5c"/></svg>',

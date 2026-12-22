@@ -1,5 +1,5 @@
 // Everything you hear is synthesised live: a small sequencer for music and a set of one-shot effects.
-import { Save, clamp } from './core.js';
+import { G, Save, clamp } from './core.js';
 import { GAME } from './game.js';
 
 const f = n => 440 * Math.pow(2, (n - 69) / 12);
@@ -14,7 +14,7 @@ export class Audio {
     try {
       const c = this.c = new (window.AudioContext || window.webkitAudioContext)(); this.on = true;
       const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.connect(c.destination);
-      this.mus = c.createGain(); this.sfx = c.createGain(); this.mus.connect(comp); this.sfx.connect(comp);
+      this.mus = c.createGain(); this.voc = c.createGain(); this.voc.connect(comp); this.sfx = c.createGain(); this.mus.connect(comp); this.sfx.connect(comp);
       const len = c.sampleRate * 1.8, b = c.createBuffer(2, len, c.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
       this.rev = c.createConvolver(); this.rev.buffer = b; const rg = c.createGain(); rg.gain.value = .32; this.rev.connect(rg); rg.connect(comp);
       this.ms = c.createGain(); this.ms.gain.value = .4; this.mus.connect(this.ms); this.ms.connect(this.rev); this.ss = c.createGain(); this.ss.gain.value = .25; this.sfx.connect(this.ss); this.ss.connect(this.rev);
@@ -22,7 +22,7 @@ export class Audio {
       this.vol(); if (this.want) { const w = this.want; this.want = null; this.play(w); } setInterval(() => this.tick(), 40);
     } catch { this.on = false; }
   }
-  vol() { if (!this.on) return; this.mus.gain.value = Save.d.opt.music * .5 * this.duck; this.sfx.gain.value = Save.d.opt.sfx * .8; }
+  vol() { if (!this.on) return; const o = Save.o, m = o.mute ? 0 : o.master; this.mus.gain.value = o.music * .5 * this.duck * m; this.sfx.gain.value = o.sfx * .8 * m; this.voc.gain.value = o.voice * .8 * m; }
   play(name) { if (this.want === name || (this.on && this.song === GAME.songs[name])) return; this.want = name; if (!this.on) return; this.song = GAME.songs[name]; this.step = 0; this.next = this.c.currentTime + .08; }
   stop() { this.song = null; this.want = null; }
   tick() {
@@ -66,7 +66,7 @@ export class Audio {
   }
   /** One-shot effects. p is an optional pitch or strength. */
   fx(k, p = 0) {
-    if (!this.on || this.c.state !== 'running') return; const t = this.c.currentTime, o = this.sfx, O = (ty, a, b, d, v, at = 0) => this.osc(ty, a, t + at, .004, d, v, o, b), N = (d, v, ty, a, b, q = 1, at = 0) => this.noise(t + at, d, v, ty, a, q, o, b);
+    G.ui?.caption?.(k, p); if (!this.on || this.c.state !== 'running') return; const t = this.c.currentTime, o = k === 'say' ? this.voc : this.sfx, O = (ty, a, b, d, v, at = 0) => this.osc(ty, a, t + at, .004, d, v, o, b), N = (d, v, ty, a, b, q = 1, at = 0) => this.noise(t + at, d, v, ty, a, q, o, b);
     switch (k) {
       case 'jump': O('triangle', 300, 640, .14, .22); break;
       case 'jump2': O('triangle', 460, 980, .16, .2); O('sine', 900, 1500, .1, .08); break;
@@ -104,7 +104,7 @@ export class Audio {
     }
   }
   rumble(v) {
-    if (!this.on) return; if (!this.rb) { const c = this.c, n = c.createBufferSource(), b = c.createBiquadFilter(), g = this.rb = c.createGain(); n.buffer = this.nb; n.loop = true; b.type = 'lowpass'; b.frequency.value = 130; g.gain.value = 0; n.connect(b); b.connect(g); g.connect(this.sfx); n.start(); }
+    if (v > .45) G.ui?.caption?.('rumble'); if (!this.on) return; if (!this.rb) { const c = this.c, n = c.createBufferSource(), b = c.createBiquadFilter(), g = this.rb = c.createGain(); n.buffer = this.nb; n.loop = true; b.type = 'lowpass'; b.frequency.value = 130; g.gain.value = 0; n.connect(b); b.connect(g); g.connect(this.sfx); n.start(); }
     this.rb.gain.setTargetAtTime(clamp(v) * 1.6, this.c.currentTime, .08);
   }
 }

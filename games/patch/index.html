@@ -8,13 +8,12 @@
 </head><body>
 <canvas id="c" aria-label="Game view"></canvas>
 
-<div id="load"><h1 class="logo"><span>Patch</span><em>and the Broken Moon</em></h1><div class="bar"><i></i></div><p>Lighting the candles</p></div>
+<div id="load"><h1 class="logo"><span>Patch<svg class="bits" viewBox="0 0 120 120" aria-hidden="true"><path d="M62 6C30 8 6 32 5 62l33-9 1-13 14-6-3-12z"/><path d="M4 71c2 14 9 26 19 34l17-20-9-10 7-13z"/><path d="M33 111c27 13 60 3 75-22-22 9-44 5-58-9l-10 14 6 9z"/><path d="M71 2l-10 21 3 9 21-24z" transform="translate(9 -1) rotate(9 75 16)"/></svg></span><em>and the Broken Moon</em></h1><div class="bar"><i></i></div><p>Lighting the candles</p></div>
 
 <main id="title" hidden>
-  <h1 class="logo"><span>Patch</span><em>and the Broken Moon</em></h1>
+  <h1 class="logo"><span>Patch<svg class="bits" viewBox="0 0 120 120" aria-hidden="true"><path d="M62 6C30 8 6 32 5 62l33-9 1-13 14-6-3-12z"/><path d="M4 71c2 14 9 26 19 34l17-20-9-10 7-13z"/><path d="M33 111c27 13 60 3 75-22-22 9-44 5-58-9l-10 14 6 9z"/><path d="M71 2l-10 21 3 9 21-24z" transform="translate(9 -1) rotate(9 75 16)"/></svg></span><em>and the Broken Moon</em></h1>
   <nav><button id="t-go" class="go">Trick or treat</button><button id="t-new">New game</button><button id="t-ctl">Controls</button><button id="t-opt">Settings</button><button id="t-exit" hidden>Exit to library</button></nav>
-  <dl class="keys"><div><dt>Move</dt><dd>WASD or arrows</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Leaf twirl</dt><dd>J, X or Shift</dd></div><div><dt>Slide, flop in air</dt><dd>K, C or Ctrl</dd></div><div><dt>Pause</dt><dd>Esc or P</dd></div></dl>
-  <p class="hint"><kbd data-g="ok"></kbd>Select</p>
+  <dl class="keys"><div><dt>Move</dt><dd>WASD or arrows</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Twirl</dt><dd>J, X or Shift</dd></div><div><dt>Slide</dt><dd>K, C or Ctrl</dd></div><div><dt>Pause</dt><dd>Esc or P</dd></div></dl>
   <p class="made">Made with the Twirl engine</p>
 </main>
 
@@ -24,20 +23,17 @@
 </div>
 <div id="boss" hidden><b></b><div></div></div>
 <div id="toast" role="status" hidden><b></b><span></span></div>
-<div id="near" hidden><small></small><h3></h3><div class="aw"></div><button class="go"></button></div>
-<div id="card" hidden><small></small><h2></h2><p></p></div>
+<div id="near" hidden><div><h3></h3><small></small></div><div class="aw"></div><button class="go"></button></div>
+<div id="card" hidden><div class="at"></div><div><h2></h2><small></small><p></p></div></div>
 <div id="dlg" hidden><b></b><p></p><i aria-hidden="true"></i><kbd data-g="ok" aria-hidden="true"></kbd></div>
 <button id="skip" hidden><kbd data-g="pause"></kbd>Skip scene</button>
 
-<div id="res" class="sheet" hidden><article><small></small><h2></h2><div class="aw"></div><p></p><nav><button id="r-go" class="go">Back to Doorstep Hill</button><button id="r-re">Run it again</button></nav></article></div>
-<div id="over" class="sheet" hidden><article><small>Lights out</small><h2>Squashed</h2><p>Patch is out of spare heads. Percy has found five more in the vegetable drawer.</p><nav><button id="v-re" class="go">Try again</button><button id="v-hub">Doorstep Hill</button></nav></article></div>
-<div id="pause" class="sheet" hidden><article><small>Paused</small><h2 id="p-t"></h2><nav><button id="p-go" class="go">Resume</button><button id="p-re">Restart level</button><button id="p-map">Door map</button><button id="p-hub">Doorstep Hill</button><div class="two"><button id="p-ctl">Controls</button><button id="p-opt">Settings</button></div><button id="p-exit" hidden>Exit to library</button></nav><p class="hint"><kbd data-g="ok"></kbd>Select<kbd data-g="back"></kbd>Resume</p></article></div>
-<div id="map" class="sheet" hidden><article class="wide"><small>Door map</small><h2>Pick a door</h2><div class="grid"></div><nav><button id="m-x">Close</button></nav><p class="hint"><kbd data-g="ok"></kbd>Select<kbd data-g="back"></kbd>Back</p></article></div>
-<div id="opts" class="sheet" hidden><article><small>Settings</small><h2>Trim the wick</h2>
-  <label for="o-q">Picture quality<select id="o-q"><option value="auto">Automatic</option><option value="low">Low, 720p</option><option value="medium">Medium, 1080p</option><option value="high">High, 1440p</option><option value="ultra">Ultra, 4K</option></select></label>
-  <label for="o-m">Music<input id="o-m" type="range" min="0" max="100"></label><label for="o-s">Sound effects<input id="o-s" type="range" min="0" max="100"></label><label for="o-k">Camera shake<input id="o-k" type="checkbox"></label><label for="o-v">Controller vibration<input id="o-v" type="checkbox"></label><div class="row">Controller<span id="o-c"></span></div>
-  <nav class="two"><button id="o-x" class="go">Done</button><button id="fs">Fullscreen</button></nav><p class="hint"><kbd data-g="ok"></kbd>Select<kbd data-g="back"></kbd>Back</p></article></div>
-<div id="ctl" class="sheet" hidden><article class="mid"><small>Controls</small><h2>How to be Patch</h2>
+<div id="res" class="sheet" hidden><article><h2></h2><small></small><div class="aw"></div><p></p><nav><button id="r-go" class="go">Back to Doorstep Hill</button><button id="r-re">Run it again</button></nav></article></div>
+<div id="over" class="sheet" hidden><article><h2>Squashed</h2><p>Patch is out of spare heads. Percy has found five more in the vegetable drawer.</p><nav><button id="v-re" class="go">Try again</button><button id="v-hub">Go back to Doorstep Hill</button></nav></article></div>
+<div id="pause" class="sheet" hidden><article><h2 id="p-t"></h2><nav><button id="p-go" class="go">Resume</button><button id="p-re">Restart level</button><button id="p-map">Door map</button><button id="p-hub">Doorstep Hill</button><button id="p-ctl">Controls</button><button id="p-opt">Settings</button><button id="p-exit" hidden>Exit to library</button></nav></article></div>
+<div id="map" class="sheet" hidden><article><header><h2>Pick a door</h2><nav><button id="m-x">Close map</button></nav></header><div class="grid"></div><div id="m-info" role="status"></div></article></div>
+<div id="opts" class="sheet" hidden><article><h2>Settings</h2></article></div>
+<div id="ctl" class="sheet" hidden><article><h2>How to be Patch</h2>
   <table><thead><tr><th>Move</th><th>Controller</th><th>Keyboard</th></tr></thead><tbody>
   <tr><td>Run, steer</td><td>Left stick or d-pad</td><td>WASD, arrows</td></tr>
   <tr><td>Jump, hold to glide</td><td><kbd data-g="jump"></kbd></td><td>Space</td></tr>
@@ -45,9 +41,9 @@
   <tr><td>Slide, flop in the air</td><td><kbd data-g="duck"></kbd> or left shoulder</td><td>K, C, Ctrl</td></tr>
   <tr><td>Knock on a door</td><td><kbd data-g="use"></kbd> or twirl</td><td>E, Enter</td></tr>
   <tr><td>Pause, skip a scene</td><td><kbd data-g="pause"></kbd></td><td>Esc, P</td></tr>
-  <tr><td>Door map</td><td><kbd data-g="map"></kbd></td><td>From pause</td></tr></tbody></table>
+  <tr><td>Door map</td><td><kbd data-g="map"></kbd></td><td>M</td></tr></tbody></table>
   <nav><button id="k-x" class="go">Got it</button></nav></article></div>
-<div id="cred" class="sheet" hidden><article><small>The end</small><h2>Happy Halloween</h2><p>The moon is whole again, the mice have real cheese, and the doctor has never flossed so many royals. Full-size bars and gold fangs are still out there.</p><nav><button id="c-go" class="go">Keep playing</button></nav></article></div>
+<div id="cred" class="sheet" hidden><article><h2>Happy Halloween</h2><p>The moon is whole again, the mice have real cheese, and the doctor has never flossed so many royals. Full-size bars and gold fangs are still out there.</p><nav><button id="c-go" class="go">Keep playing</button></nav></article></div>
 
 <div id="pad" aria-hidden="true"><div id="stick"><i></i></div><div id="tb"><button data-a="duck">Slide</button><button data-a="spin">Twirl</button><button data-a="jump">Jump</button></div></div>
 <script>

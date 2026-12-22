@@ -29,6 +29,8 @@ Two games use it: **Frizz and the Nine Sunshards** (the demo) and **Patch and th
 | `bosses.js`, `hub.js`, `cut.js` | Boss brains, level doorways, cutscenes |
 | `sdf.js`, `rig.js` | Organic modeller, eyes, feet, small helpers |
 | `gfx.js`, `audio.js`, `pad.js`, `core.js` | Renderer, sound, controllers, input and saves |
+| `menus.js`, `menus.css` | Settings, extras, save slots, photo mode, counters, and their plain styles |
+| `improvements.js` | The 100 quality-of-life improvements, as listed in the game under Extras |
 
 ## Making a new game
 
@@ -44,6 +46,7 @@ Copy `games/frizz/` or `games/patch/` to a new folder in `games/`, add it to `ga
 | `levels`, `order`, `worlds` | Level scripts and how they are grouped |
 | `buildBoss`, `buildHub`, `scenes` | Arenas, hub world, story |
 | `songs`, `voices`, `names`, `text`, `icons` | Music, speech blips and every word on screen |
+| `ui` | Optional. Your own drawings for the map, level card and results: `map(model)`, `card(id)`, `results({ t, st, par })`. With it the engine leaves out `menus.css`, so your `style.css` must style every menu. Patch does this in `patch/game/ui.js` |
 
 ## Writing a level
 
