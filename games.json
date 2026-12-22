@@ -206,15 +206,18 @@
       "title": "Rally!!",
       "path": "games/rally/index.html",
       "claude": "https://claude.ai/artifact/6oGVCV73bc7fMFe7eg6f5f",
-      "tagline": "156 real West Virginia roads, 12 vehicles, one co-driver who never stops talking.",
+      "tagline": "224 real roads from West Virginia to Antarctica, 12 vehicles, one co-driver who never stops talking.",
       "genres": ["Racing", "Rally"],
-      "version": "1.5",
+      "version": "1.6",
       "added": "2026-12-21",
       "input": ["Controller", "Wheel", "Keyboard", "Touch"],
       "cover": "games/rally/art/cover.jpg",
       "hero": "games/rally/art/hero.jpg",
       "shots": [
         ["games/rally/art/shot1.jpg", "Over the Elk River in Clendenin"],
+        ["games/rally/art/shot6.jpg", "The Hāna Highway, Maui"],
+        ["games/rally/art/shot7.jpg", "Northern lights near Kellyville, Greenland"],
+        ["games/rally/art/shot8.jpg", "The Mirny to Vostok traverse, Antarctica"],
         ["games/rally/art/shot2.jpg", "Canyon Rim Road in the snow, Tucker County"],
         ["games/rally/art/shot5.jpg", "Flat out across the Soda Plains"],
         ["games/rally/art/shot4.jpg", "Col de Brume, the Alpine pass"],
@@ -222,10 +225,11 @@
       ],
       "about": [
         "Drive real roads in all 55 West Virginia counties, from downtown Clendenin to Cottonhill Mountain, plus five invented world stages. Your co-driver reads every corner before you see it.",
+        "New: 68 more real roads. Follow the Hāna Highway, slide through red dirt on Kauaʻi, cross Delaware’s farm country, drive under the northern lights in Greenland and haul coal past the penguins in Antarctica.",
         "Take a rally car, a pickup, an eleven-tonne coal truck or the family minivan. Every vehicle has its own weight, power and grip, and gravel, mud, snow and pavement all drive differently.",
         "Run a time trial against your own ghost or string five courses into a rally, where damage carries over."
       ],
-      "features": ["156 West Virginia courses", "12 vehicles", "17 camera views", "14 rallies", "Ghosts and replays", "Snow, fog, night and storms"],
+      "features": ["224 real-road courses", "12 vehicles", "17 camera views", "18 rallies", "Ghosts and replays", "Snow, fog, night and storms"],
       "controls": [
         ["Steer", "Left stick", "A / D"],
         ["Throttle", "RT", "W"],

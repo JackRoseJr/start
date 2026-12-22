@@ -145,7 +145,7 @@ class Car {
       const lon = vx * fx + vy * fy + vz * fz, lt = vx * sx + vy * sy + vz * szz;
 
       // Tyre. Load sensitivity keeps the car honest when weight shifts.
-      const type = surf === SURF.tarmac ? 1 : surf === SURF.snow || surf === SURF.ice || surf === SURF.deep ? 2 : 0;
+      const type = surf === SURF.tarmac ? 1 : surf === SURF.snow || surf === SURF.ice || surf === SURF.deep || surf === SURF.neve ? 2 : 0;
       const mu = surf.mu * C.grip[type] * (C.offroad && surf === st.offSurf ? C.offroad : 1) * (1.06 - 0.046 * N / C.static), D = Math.max(mu, 0.2) * N;
       const share = (wh.front ? C.fd : 1 - C.fd) / 2;
       const bs = (wh.front ? 0.6 : 0.4) / 2;
@@ -317,7 +317,7 @@ class Driver {
     const err = Math.atan2(lx, lz) - c.beta * 0.75, lock = lerp(0.62, 0.17, smooth(3, 46, spd));
     o.steer = clamp(-(err * 1.5 - c.w[1] * 0.06) / lock, -1, 1);
     const want = Math.min(this.v[Math.min(st.n - 1, c.proj.i + 2)], this.v[Math.min(st.n - 1, c.proj.i + 2 + (spd * 0.12 | 0))]);
-    const d = want - spd;
+    const wide = clamp((Math.abs(c.proj.lat) - st.hw) / 5, 0, 0.6), d = want * (1 - wide) - spd; // lift when running wide
     o.throttle = clamp(d * 0.5 + 0.25, 0, 1) * (Math.abs(c.beta) > 0.45 ? 0.4 : 1); o.brake = clamp(-d * 0.35 - 0.1, 0, 1);
     if (s > st.finishS + 20) { o.throttle = 0; o.brake = 0.7; }
     return o;

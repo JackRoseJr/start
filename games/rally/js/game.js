@@ -17,14 +17,15 @@ const CAMS = [
 ];
 
 const game = window.game = {
-  state: 'boot', mode: 'demo', time: 0, pen: 0, acc: 0, camI: 0, lastStage: 0, wv: [], scale: 1, slow: 0, previews: [],
+  state: 'boot', mode: 'demo', time: 0, pen: 0, acc: 0, camI: 0, lastStage: 0, wv: [], packs: [], scale: 1, slow: 0, previews: [],
   set: { fps: 0, vehicle: 'rally', paint: 0, sky: 'default', livery: 0, level: 'club', gears: 'auto', steerHelp: 1, stab: 1, voice: 1, lead: 1, vol: 0.8, quality: 'med', units: 'kmh', ghost: 1, dead: 0.08, curve: 1.35, rumble: 1 },
   data: { best: {}, rally: null },
   spec() { return VEHICLES.find(v => v.id === this.set.vehicle) || VEHICLES[0]; },
   def(i) { return i < 5 ? STAGES[i] : countyDef(this.wv[i - 5], i - 5, this.mode === 'rally' || !this.set.sky ? 'default' : this.set.sky); },
   key(def, spec) { const base = def.county ? baseSky(def.real) : ''; return def.id + (def.county && def.cond !== base ? ':' + def.cond : '') + (spec.id === 'rally' ? '' : '|' + spec.id); },
   driven(id) { return Object.keys(this.data.best).some(k => k.split(/[:|]/)[0] === id); },
-  countyDriven(name) { return this.wv.some(c => c.county === name && this.driven(c.id)); },
+  countyDriven(name, pack = 'wv') { return this.wv.some(c => c.county === name && (c.pack || 'wv') === pack && this.driven(c.id)); },
+  packList(p) { return this.wv.filter(c => (c.pack || 'wv') === p); },
   driving() { return this.state === 'count' || this.state === 'run'; },
 
   async boot() {
@@ -46,7 +47,7 @@ const game = window.game = {
   },
   /* The county roads load in the background once the first stage is up. */
   async counties() {
-    try { const r = await fetch('wv.json'); if (!r.ok) throw new Error(r.status); const main = await r.json(); let more = []; try { const q = await fetch('more.json'); if (q.ok) more = await q.json(); } catch (e) { /* the 55 main courses still work */ } this.wv = main.concat(more); this.wv.forEach((c, i) => { this.previews[5 + i] = pathOf(c); }); this.wvState = 'ready'; } catch (e) { this.wvState = 'failed'; }
+    try { const r = await fetch('wv.json'); if (!r.ok) throw new Error(r.status); const main = await r.json(); let more = []; try { const q = await fetch('more.json'); if (q.ok) more = await q.json(); } catch (e) { /* the 55 main courses still work */ } let far = { packs: [], courses: [] }; try { const q = await fetch('places.json'); if (q.ok) far = await q.json(); } catch (e) { /* West Virginia still works */ } this.packs = far.packs; this.wv = main.concat(more, far.courses); this.wv.forEach((c, i) => { this.previews[5 + i] = pathOf(c); }); this.wvState = 'ready'; } catch (e) { this.wvState = 'failed'; }
     if (UI.screen === 'counties' || UI.screen === 'home' || UI.screen === 'rallies') UI.show(UI.screen, UI.arg);
   },
   save() { try { localStorage.setItem('foc', JSON.stringify({ v2: 1, set: this.set, data: this.data, binds: Input.binds, cam: this.camI })); } catch (e) { /* storage unavailable */ } },
@@ -82,7 +83,7 @@ const game = window.game = {
   /* Change vehicle while the menu demo is running */
   swapCar() { const o = this.car, s = o.proj.s, v = o.speed; this.car = new Car(this.stage, this.spec()); this.car.colliders = o.colliders; this.car.reset(s, 0); const c = this.car, k = Math.min(v, c.C.top[c.C.top.length - 1] * 0.7); c.v = [c.R[2] * k, 0, c.R[8] * k]; c.gear = Math.max(1, c.C.top.findIndex(t => t > k) + 1); this.fitCar(); this.driver = new Driver(c, 0.86); this.parts.clear(); this.skids.clear(); },
   fitCar() {
-    if (this.model) this.model.dispose(); const w = this.world, o = { dirt: { snow: '#e4ebf2', tarmac: '#77716a', mud: '#4a3827', dirt: '#9c5530' }[this.stage.def.surface] || '#8f7454', night: w.env.night, envI: w.env.night ? 0.6 : 0.95 };
+    if (this.model) this.model.dispose(); const w = this.world, o = { dirt: { snow: '#e4ebf2', tarmac: '#77716a', mud: '#4a3827', dirt: w.env.dirt ? w.env.dirt[0] : '#9c5530' }[this.stage.def.surface] || '#8f7454', night: w.env.night, envI: w.env.night ? 0.6 : 0.95 };
     const sp = this.spec(); this.model = makeModel(sp, sp.style ? this.set.paint : this.set.livery, w.envMap, o); Sound.vehicle(sp); this.scene.add(this.model.root); if (w.env.night) this.model.lampMat.emissiveIntensity = 3;
   },
 
@@ -164,7 +165,7 @@ const game = window.game = {
     // Big jumps along the road mean a corner was skipped.
     const adv = s - this.lastS, ok = Math.abs(c.proj.lat) < st.hw + 7; if (adv > c.speed * dt * 2.5 + 0.6) this.cut += adv; else this.cut = Math.max(0, this.cut - dt * 6); this.lastS = ok || adv < 0 ? s : this.lastS;
     const far = Math.abs(c.proj.lat) > st.hw + 32, wet = st.def.water !== undefined && c.p[1] < st.def.water + 0.1; this.offT = far ? (this.offT || 0) + dt : 0;
-    if (wet) this.recover('Out of the lake'); else if (st.bridges && st.bridges.length && c.p[1] < st.Y[c.hint] - 4 && Math.abs(c.proj.lat) < 60 && c.air < 0.05 && st.bridges.some(b => c.hint > b.a - 14 && c.hint < b.b + 14)) this.recover('Out of the river'); else if (c.flip > 1.8) this.recover('Back on four wheels'); else if (this.cut > 46) this.recover('You cut the corner'); else if (this.offT > 1.2) this.recover('Too far off the road');
+    if (wet) this.recover('Out of the water'); else if (st.bridges && st.bridges.length && c.p[1] < st.Y[c.hint] - 4 && Math.abs(c.proj.lat) < 60 && c.air < 0.05 && st.bridges.some(b => c.hint > b.a - 14 && c.hint < b.b + 14)) this.recover('Out of the river'); else if (c.flip > 1.8) this.recover('Back on four wheels'); else if (this.cut > 46) this.recover('You cut the corner'); else if (this.offT > 1.2) this.recover('Too far off the road');
     const k = this.splitI; if (k < 2 && s > st.splits[k]) { const t = this.time + this.pen, b = this.data.best[this.key(st.def, this.spec())], ref = b && b.splits && b.splits[k] ? b.splits[k] : null, target = ref ?? this.ref.splits[k] * LEVEL[this.mode === 'rally' ? this.data.rally.level : this.set.level], d = t - target; this.splitT.push(t); this.splitI++; const e = $('delta'); e.textContent = `${gap(d)} ${ref ? 'to your best' : 'to P1'}`; e.className = d <= 0 ? 'good' : 'bad'; UI.msg(gap(d), `Split ${k + 1}, ${fmt(t)}`, 2.2); Sound.beep(d <= 0 ? 990 : 440, 0.12); }
     this.recT -= dt; if (this.recT <= 0) { this.recT += 0.05; this.rec.push({ t: this.time, p: [...c.p], q: [...c.q], steer: c.steer, comp: c.wheels.map(w => w.c), v: c.speed, brake: c.input.brake > 0.1, slide: c.slide, air: c.air > 0.02, rpm: c.rpm, thr: c.input.throttle, gear: c.gear, w: c.wheels.map(w => [w.x, w.y, w.z, w.on ? w.slip : -1]) }); }
     if (s >= st.finishS) this.finish();

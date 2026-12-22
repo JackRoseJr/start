@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rally!!</title>
-<meta name="claude:search" content="Rally!! is a 3D rally driving game in the browser, in the style of WRC rally racing games, with 156 courses on real West Virginia roads covering all 55 counties, including the town of Clendenin, plus five invented world stages. Drive a rally car, pickup, coal truck, delivery truck, 4x4, sedan, wagon, SUV, minivan or muscle coupe with spoken pace notes. Works with a gamepad, wheel, keyboard or touch, and has a county map, regional rallies, ghosts, replays, seasons, damage and 17 camera views.">
+<meta name="claude:search" content="Rally!! is a 3D rally driving game in the browser, in the style of WRC rally racing games, with 156 courses on real West Virginia roads covering all 55 counties, plus 68 more in every county of Hawaii and Delaware and across Greenland and Antarctica, and five invented world stages. Drive a rally car, pickup, coal truck, delivery truck, 4x4, sedan, wagon, SUV, minivan or muscle coupe with spoken pace notes. Works with a gamepad, wheel, keyboard or touch, and has a county map, regional rallies, ghosts, replays, seasons, damage and 17 camera views.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Saira:wght@400;500;600&display=swap">
 <style>
@@ -61,9 +61,11 @@ claude-share{--claude-background:rgba(16,21,30,.74);--claude-color:#fff;--claude
 
 .body h3{font:700 19px var(--cond);margin:16px 12px 2px;color:var(--blue)}
 .sheet.map{width:min(900px,calc(100vw - 32px))}.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;padding:12px 16px}
-#wv{outline:0;padding:6px;align-self:center}#wv svg{display:block;width:100%;height:auto;max-height:min(66vh,600px)}#wv path{fill:#d3e0cb;stroke:var(--paper);stroke-width:3;stroke-linejoin:round;cursor:pointer}#wv path:hover{fill:#b7cdaa}#wv path.dn{fill:#4f9a63}#wv #cur{fill:var(--blue);stroke:var(--ink);stroke-width:5;pointer-events:none}#wv:focus-visible{background:#ebe9df}#wv:focus-visible #cur{stroke:var(--yel);stroke-width:8}
+#wv{outline:0;padding:6px;align-self:center}#wv svg{display:block;width:100%;height:auto;max-height:min(66vh,600px)}#wv path{fill:#d3e0cb;stroke:var(--paper);stroke-width:3;stroke-linejoin:round;cursor:pointer}#wv path:hover{fill:#b7cdaa}#wv path.dn{fill:#4f9a63}#wv .land{fill:#dbe4ea;stroke:#dbe4ea;pointer-events:none}#wv circle{fill:#fff;stroke:var(--ink);stroke-width:2;cursor:pointer}#wv circle.dn{fill:#4f9a63}#wv circle.on{fill:var(--yel);stroke-width:4}
+#wv #cur{fill:var(--blue);stroke:var(--ink);stroke-width:5;pointer-events:none}#wv:focus-visible{background:#ebe9df}#wv:focus-visible #cur{stroke:var(--yel);stroke-width:8}
 .body .info h3{font:800 34px/1 var(--cond);margin:6px 0 4px;color:var(--ink)}.info p{margin:0 0 8px;font-size:15px}#cinfo svg{width:100%;height:92px;color:var(--red)}.pick{display:block;font-size:14px;color:var(--mute);margin-top:6px}.pick select{display:block;width:100%;height:40px;border:1px solid #b9b6a9;background:#fff;color:var(--ink);font-size:16px;padding:0 8px;border-radius:0}.pick select:focus{outline:2px solid var(--ink)}.info{display:flex;flex-direction:column}.info .btns{order:1;padding:4px 0 6px}.info .pick{order:2}.foot a{color:inherit}
-@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr);padding:8px 14px}#wv svg{max-height:27vh}#cinfo svg{display:none}.info{display:flex;flex-direction:column}.info .btns{order:1;padding:2px 0 6px}.info .pick{order:2}.sheet.map .foot{display:flex;font-size:13px;padding:6px 14px}}
+@media (max-height:480px) and (min-width:641px){#wv{align-self:start;position:sticky;top:0}#cinfo svg{display:none}.info{display:flex;flex-direction:column}.info .btns{order:-1;padding:2px 0 8px}}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr);padding:8px 14px}#wv svg{max-height:27vh}#cinfo svg{display:none}.info{display:flex;flex-direction:column}.info .btns{order:-1;padding:2px 0 8px}.info .pick{order:2}.sheet.map .foot{display:flex;font-size:13px;padding:6px 14px}}
 /* In-stage display */
 #hud{position:fixed;inset:0;z-index:3;pointer-events:none;color:#fff;font-family:var(--cond);font-variant-numeric:tabular-nums}
 #hud>*{position:absolute}

@@ -50,6 +50,7 @@ const SURF = {
   ice:    { mu: 0.46, B: 10,  drag: 0.010, rough: 0.004, name: 'Ice' },
   grass:  { mu: 0.62, B: 8,   drag: 0.075, rough: 0.045, name: 'Grass' },
   bush:   { mu: 0.64, B: 8,   drag: 0.065, rough: 0.050, name: 'Scrub' },
+  neve:   { mu: 0.52, B: 8,   drag: 0.085, rough: 0.035, name: 'Soft snow' },
   deep:   { mu: 0.42, B: 7,   drag: 0.190, rough: 0.040, name: 'Deep snow' },
 };
 
@@ -516,15 +517,15 @@ class Stage {
   /* Fastest sensible speed at each sample for a given commitment. */
   speedProfile(commit, spec) {
     const grip = f => { if (!spec) return 1; return spec.grip[f === SURF.tarmac ? 1 : f === SURF.snow || f === SURF.ice ? 2 : 0]; }, vmax = spec ? Math.min(56, spec.top[spec.top.length - 1]) : 56, stop = spec ? Math.min(1, spec.brake / 11) : 1;
-    const { n } = this, v = new Float32Array(n), g = 9.81;
+    const { n } = this, v = new Float32Array(n), g = 9.81, long = spec && spec.wb > 3.8; // big trucks need more room in tight or steep corners
     for (let i = 0; i < n; i++) {
       const mu = this.isIce[i] ? SURF.ice.mu * 1.25 * grip(SURF.ice) : this.surf.mu * grip(this.surf);
-      v[i] = Math.min(vmax, Math.sqrt(mu * g * commit / Math.max(Math.abs(this.lineK[i]), 1e-4)));
+      const k = Math.abs(this.lineK[i]), room = long ? lerp(1, 0.55, smooth(0.02, 0.06, k)) : 1; v[i] = Math.min(vmax, Math.sqrt(mu * g * room * commit / Math.max(k, 1e-4)));
     }
     for (const c of this.crests) if (c.jump) for (let i = (c.s - 16) / DS | 0; i < c.s / DS; i++) v[i] = Math.min(v[i], 37);
     for (let i = n - 2; i >= 0; i--) {
       const mu = this.isIce[i] ? SURF.ice.mu * grip(SURF.ice) : this.surf.mu * grip(this.surf);
-      v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * Math.min(mu * g * 0.62, stop * g * 0.9) * commit * DS));
+      v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * Math.max(1, Math.min(mu * g * 0.62, stop * g * 0.9) + (long ? 1.3 * g * Math.min(0, (this.Y[i + 1] - this.Y[i]) / DS) : 0)) * commit * DS));
     }
     return v;
   }
@@ -573,15 +574,24 @@ class Stage {
 }
 
 /* ---------- West Virginia: one real road per county ---------- */
-const CONDITIONS = { summer: 'Summer', autumn: 'Autumn', fog: 'Morning fog', winter: 'Snow', night: 'Night', storm: 'Night storm' };
+const CONDITIONS = { summer: 'Summer', autumn: 'Autumn', fog: 'Morning fog', winter: 'Snow', night: 'Night', storm: 'Night storm', day: 'Daylight' };
 const COUNTY_SKY = {};
 for (const [k, l] of Object.entries({ winter: 'tucker randolph webster preston', night: 'mason mercer logan taylor kanawha wetzel', storm: 'mcdowell braxton', fog: 'fayette monongalia cabell gilmer barbour clay marshall', autumn: 'pocahontas greenbrier pendleton hardy grant hampshire nicholas monroe morgan berkeley mineral raleigh upshur wyoming calhoun jefferson harrison boone' })) for (const c of l.split(' ')) COUNTY_SKY[c] = k;
 const REGIONS = ['Northern Panhandle', 'Mountaineer Country', 'Eastern Panhandle', 'Potomac Highlands', 'Mid-Ohio Valley', 'Heart of the state', 'Little Kanawha', 'Metro Valley', 'Mountain Lakes and Greenbrier', 'Hatfield and McCoy coalfields', 'New River and Greenbrier Valley'];
 const baseSky = r => r.sky || COUNTY_SKY[r.id] || 'summer';
 function countyDef(r, i, cond) {
+  if (r.pack) return placeDef(r, i, cond);
   const c = cond && cond !== 'default' ? cond : baseSky(r), snow = c === 'winter', wet = c === 'storm', tar = r.surf === 'p'; let seed = 7; for (const ch of r.id) seed = (seed * 31 + ch.charCodeAt(0)) & 0xffff;
   return { id: r.id, name: r.road, county: r.county, region: r.county + ' County', regionI: i / 5 | 0, surface: snow ? 'snow' : tar ? 'tarmac' : wet || (c === 'fog' && seed % 2) ? 'mud' : seed % 3 ? 'gravel' : 'dirt', off: snow ? 'deep' : 'grass', seed, real: r, cond: c,
     length: r.p.length * 4, hw: snow ? 4.1 : r.cls === 'secondary' ? 4.4 : tar ? 3.9 : 3.8, mix: {}, straights: [], crests: Math.round((tar ? 4 : 6) * r.p.length / 1050), jumps: tar ? 0 : Math.round(2 * r.p.length / 1050), hill: 0, hillF: 1, blend: 15, env: 'wv_' + c, banks: snow, walls: tar && !snow };
+}
+/* Courses outside West Virginia carry their own look and light. */
+const PLACE_NAMES = { hi: 'Hawaii', de: 'Delaware', gl: 'Greenland', aq: 'Antarctica' };
+const placeSkies = r => r.pack === 'hi' || r.pack === 'de' ? ['day', 'night', 'storm'] : ['day', 'night'];
+function placeDef(r, i, cond) {
+  const c = placeSkies(r).includes(cond) ? cond : baseSky(r), ice = r.surf === 'i', tar = r.surf === 'p'; let seed = 7; for (const ch of r.id) seed = (seed * 31 + ch.charCodeAt(0)) & 0xffff; const L = r.p.length / 1050;
+  return { id: r.id, name: r.road, county: r.county, region: r.county + ', ' + PLACE_NAMES[r.pack], pack: r.pack, surface: ice ? 'snow' : tar ? 'tarmac' : c === 'storm' ? 'mud' : r.pack === 'hi' ? 'dirt' : 'gravel', off: ice ? 'neve' : r.pack === 'aq' || r.env === 'lava' ? 'bush' : 'grass', seed, real: r, cond: c, look: r.env,
+    length: r.p.length * 4, hw: ice ? 5.2 : 3.9, mix: {}, straights: [], crests: Math.round((ice ? 7 : tar ? 4 : 6) * L), jumps: Math.round((tar ? 0 : ice ? 3 : 2) * L), hill: 0, hillF: 1, blend: 15, env: r.env + (c === 'day' ? '' : '_' + c), walls: tar, flags: ice, lines: r.pack !== 'gl', water: typeof r.sea === 'number' || (r.g[5] < -1 && r.env !== 'ice') ? -0.25 : undefined };
 }
 /* Path only, for maps. */
 function pathOf(r) { let e = 0, n = 0; const X = [], Z = []; for (let i = 0; i < r.p.length; i += 2) { e += r.p[i]; n += r.p[i + 1]; X.push(-e / 10); Z.push(n / 10); } return { X, Z, n: X.length, finishS: (X.length - 1) * 8 - 215, north: true }; }

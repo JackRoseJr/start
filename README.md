@@ -6,7 +6,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 
 | Game | Folder |
 | --- | --- |
-| **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
+| **Rally!!** Rally driving on 224 real roads in West Virginia, Hawaii, Delaware, Greenland and Antarctica | `games/rally/` |
 | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
 | **Time Served** Life inside the US justice system, as a prisoner or as an officer | `games/time-served/` |
 | **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | `games/fretlab/` |
@@ -88,7 +88,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Fretly by Jack Orville Rose Jr. Its songs are public domain or written for it. The Barlow typeface keeps its own license, in `games/fretly/fonts/OFL.txt`.
 - TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
-- Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
+- Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json`, `games/rally/more.json` and `games/rally/places.json` are derived from it.
 - Wild uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/wild/index.html` is derived from it. Hill heights are estimates.
 - Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It needs an internet connection the first time.
 - Time Served is produced by Jack Orville Rose Jr. Its copy of three.js and its license are in `games/time-served/vendor/`. Its characters are fictional, and its state rules and facility details are approximations.
