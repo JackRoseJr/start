@@ -80,7 +80,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ## Credits
 
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
-- DoingTime is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/doing-time); the files added for 3.0 are in `games/doing-time/src/`. It carries its own copy of three.js (MIT) and the Barlow Semi Condensed and Saira Stencil One typefaces (SIL Open Font License 1.1), with licenses in `games/doing-time/licenses/`.
+- DoingTime is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/doing-time); the files added or changed since 3.0 are in `games/doing-time/src/`. It carries its own copy of three.js (MIT) and the Barlow Semi Condensed and Saira Stencil One typefaces (SIL Open Font License 1.1), with licenses in `games/doing-time/licenses/`.
 - Pocket Ref is produced by Jack Orville Rose Jr. Its source is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/pocket-ref). It uses the Overpass typeface (SIL Open Font License 1.1).
 - Hollow Woods is produced by Jack Orville Rose Jr. Its lettering is IM Fell English, under the SIL Open Font License, in `games/hollow-woods/fonts/`.
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.

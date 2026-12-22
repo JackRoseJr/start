@@ -1003,7 +1003,7 @@
       "path": "games/doing-time/index.html",
       "tagline": "One year, five jails, a hundred neighbours. Then break out with a bar of soap.",
       "genres": ["Life sim", "Stealth", "Fighting"],
-      "version": "3.1",
+      "version": "4.0",
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/doing-time/art/cover.webp",
@@ -1018,7 +1018,7 @@
       "about": [
         "A judge gives you a year. You serve it across five jails with ninety-nine other people who all have names, tempers and opinions about soup. Work a job, take classes, trade ramen, play War, write home, go before the parole board, and be in your cell when the doors roll.",
         "Or do not wait. In The Big Night you break out in person: down the tier, through the dayroom for the keys, across the gym for the bolt cutters and over the yard under two searchlights. Hide behind tables, climb into laundry carts and throw soap to send the officers somewhere else. Each of the five jails is harder than the last.",
-        "Version 3.0 rebuilds the whole place in 3D, with five storeys of galleries around the dayroom, real light and shadow, a yard outside, a camera at your shoulder in fights and a new screen you can see past."
+        "Version 4.0 draws everything at the full sharpness of your screen. Everyone has a new sculpted body, face, hair and creased uniform, polished floors reflect the room, and Settings has a Picture choice from Low to Ultra."
       ],
       "features": ["A full year with parole and visits", "Five jails, 100 inmates", "The Big Night: five escapes", "A yard with pull-ups and laps", "Up-close fights", "1,000 pieces of contraband", "22 cameras", "Saves every morning"],
       "controls": [
