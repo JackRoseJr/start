@@ -46,7 +46,7 @@ function drawWard(){const n=memCount();g.save();g.textAlign='center';g.font=FNT(
 function drawTitle(){backdrop(0,t*.22,0,t);const X=W*.7,Y=H*.79,yy=x=>Y+Math.pow((x-X)/W,2)*330+Math.sin(x*.011)*7;g.fillStyle='#07090a';g.beginPath();g.moveTo(0,H);for(let x=0;x<W+14;x+=14)g.lineTo(x,yy(x));g.lineTo(W+14,H);g.fill();g.beginPath();for(let x=0;x<W;x+=4){const h=7+Math.abs(Math.sin(x*12.9))*15,b=Math.sin(t*.028+x*.02)*3.4;const y=yy(x)+2;g.moveTo(x-1.4,y);g.quadraticCurveTo(x+b*.2,y-h*.6,x+b,y-h);g.lineTo(x+1.4,y)}g.fill();
  if(!MN||MN.home)csBoy(X-14,Y+1,2.7,'sit',t,1);const a=t*.02,fx=X+66+Math.cos(a)*26,fy=Y-86+Math.sin(a*1.7)*16;glow(fx,fy,130,FLYC(),.42);glow(fx,fy,24,FLYC(),1);g.fillStyle='#fff';g.beginPath();g.arc(fx,fy,2.4,0,7);g.fill();
  for(let k=0;k<16;k++){const s=Math.abs(Math.sin(k*77.7)),x=(k*173+t*(.1+s*.2)+Math.sin(t*.01+k)*40)%W,y=H*.42+s*H*.4+Math.sin(t*.013+k*2)*24;glow(x,y,9+s*8,[214,255,160],Math.max(0,Math.sin(t*.03+k*3))*.7)}
- {const q=g.createLinearGradient(0,0,W*.62,0);q.addColorStop(0,'rgba(5,7,8,.88)');q.addColorStop(.55,'rgba(5,7,8,.6)');q.addColorStop(1,'rgba(5,7,8,0)');g.fillStyle=q;g.fillRect(0,0,W,H)}vignette();
+ {const q=g.createLinearGradient(0,0,Math.max(W*.62,640),0);q.addColorStop(0,'rgba(5,7,8,.88)');q.addColorStop(.55,'rgba(5,7,8,.6)');q.addColorStop(1,'rgba(5,7,8,0)');g.fillStyle=q;g.fillRect(0,0,W,H)}vignette();
  if(MN&&MN.home){g.textAlign='left';g.fillStyle='#fff';g.font=FNT(Math.min(92,W*.088),0);g.fillText('Hollow Woods',W*.08,H*.29);g.font=FNT(22);g.fillStyle='rgba(255,255,255,.72)';g.fillText('A boy, a firefly, and the long way through the dark.',W*.083,H*.355)}}
 
 /* ---------- map ---------- */
