@@ -18,6 +18,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
 | **PlaySomething!** 263 card, puzzle, casino, word and arcade games | `games/play-something/` |
+| **Hollow Woods II** A puzzle platformer where every level tears open into a second world | `games/hollow-woods-2/` |
 
 ## Run it
 
@@ -83,3 +84,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; FreePlay runs entirely from the copy in its own; Blackdamp loads its copy first and only falls back to the CDN.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.
+- Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.

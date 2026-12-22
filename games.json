@@ -483,6 +483,115 @@
         ["Search all games", "", "/"]
       ],
       "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One, under the SIL Open Font License."
+    },
+    {
+      "id": "hollow-woods-2",
+      "title": "Hollow Woods II",
+      "path": "games/hollow-woods-2/index.html",
+      "tagline": "Fifty levels, each torn in two, with another world on the far side.",
+      "genres": [
+        "Platformer",
+        "Puzzle"
+      ],
+      "version": "3.0",
+      "added": "2026-12-21",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/hollow-woods-2/art/cover.jpg",
+      "hero": "games/hollow-woods-2/art/hero.jpg",
+      "shots": [
+        [
+          "games/hollow-woods-2/art/shot1.jpg",
+          "The Ruins, and the Clockwork Sky behind them"
+        ],
+        [
+          "games/hollow-woods-2/art/shot2.jpg",
+          "The Frozen Peaks tear open onto the Glass Dream"
+        ],
+        [
+          "games/hollow-woods-2/art/shot4.jpg",
+          "The Caves give way to the Paper Deep"
+        ],
+        [
+          "games/hollow-woods-2/art/shot3.jpg",
+          "The map, with fireflies and medals"
+        ],
+        [
+          "games/hollow-woods-2/art/shot5.jpg",
+          "Out of the dark, with all three medals"
+        ],
+        [
+          "games/hollow-woods-2/art/shot6.jpg",
+          "The fireflies you find gather at the campfire"
+        ]
+      ],
+      "about": [
+        "A boy with a scarf walks through five dark overworlds. Halfway through every level the world tears open, and the rest of it happens somewhere else: an orchard growing out of the sky, a sea of static, a country made of paper.",
+        "Push crates, pull levers, ride lifts, swing on vines and creep past things that are asleep. Saws, crushers, spikes and monsters are outlined in white, and a lantern lights at every checkpoint.",
+        "Go back for the rest. There are 200 fireflies to find, three medals on every level, six scarves to earn and the ghost of your best run to race."
+      ],
+      "features": [
+        "50 levels in ten worlds",
+        "200 fireflies",
+        "150 medals",
+        "Ghost of your best run",
+        "Endless Runner with 25 maps",
+        "Six story scenes",
+        "Three save slots",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Run",
+          "Stick all the way, or B",
+          "X, or double tap"
+        ],
+        [
+          "Grab, pull, use a lever",
+          "X",
+          "E or Shift"
+        ],
+        [
+          "Climb",
+          "Stick up, down",
+          "W / S"
+        ],
+        [
+          "Crouch, slide",
+          "Stick down",
+          "S"
+        ],
+        [
+          "Zoom",
+          "",
+          "Z"
+        ],
+        [
+          "Mute",
+          "",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Lettering: IM FELL Double Pica by Igino Marini, under the SIL Open Font License.",
+      "exit": "own"
     }
   ]
 }
