@@ -2,6 +2,626 @@
   "library": "Game library",
   "games": [
     {
+      "id": "layershift",
+      "title": "Layer Shift",
+      "path": "games/3d-sims/layershift/index.html",
+      "tagline": "Run a 3D print shop in first person, with 155 machines and more than 285 materials.",
+      "genres": [
+        "Simulation",
+        "3D printing"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/layershift/art/cover.jpg",
+      "hero": "games/3d-sims/layershift/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/layershift/art/shot1.jpg",
+          "Your machine, and the panel that runs it"
+        ],
+        [
+          "games/3d-sims/layershift/art/shot2.jpg",
+          "Slice a model at the shop computer"
+        ],
+        [
+          "games/3d-sims/layershift/art/shot3.jpg",
+          "Pick the one machine your shop will run"
+        ],
+        [
+          "games/3d-sims/layershift/art/shot4.jpg",
+          "Or take on a whole farm"
+        ]
+      ],
+      "about": [
+        "Pick a machine, build it piece by piece, then level it, slice a model and print it. Take jobs from the board to earn money, or choose Just print and skip the setup.",
+        "Machines run from desktop printers to resin, powder and metal printers, CNC routers and cutters. Specs and prices are approximate.",
+        "Shape models download the first time you open them, so that part needs an internet connection."
+      ],
+      "features": [
+        "155 machines",
+        "285+ materials",
+        "Piece-by-piece build",
+        "Slicer and G-code",
+        "Four farm layouts",
+        "Job board"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "printlab",
+      "title": "PrintLab",
+      "path": "games/3d-sims/printlab/index.html",
+      "tagline": "Build a 3D printer step by step, then slice and print your own models on it.",
+      "genres": [
+        "Simulation",
+        "3D printing"
+      ],
+      "version": "1.4",
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/printlab/art/cover.jpg",
+      "hero": "games/3d-sims/printlab/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/printlab/art/shot1.jpg",
+          "The workshop, ready for a build"
+        ],
+        [
+          "games/3d-sims/printlab/art/shot2.jpg",
+          "Put the printer together, one part at a time"
+        ],
+        [
+          "games/3d-sims/printlab/art/shot3.jpg",
+          "Print Studio: move, turn, scale and slice"
+        ]
+      ],
+      "about": [
+        "Assemble an Ender-style printer in eight steps, choose a model and watch it print. Print Studio lets you edit models, slice them and send them to the printer.",
+        "Bring in your own STL or G-code files, and save the G-code you make. Your models stay on your device."
+      ],
+      "features": [
+        "Guided assembly",
+        "Print Studio editor and slicer",
+        "STL and G-code import",
+        "650 filament types",
+        "Model export",
+        "Farm view"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "printfarm",
+      "title": "PrintFarm",
+      "path": "games/3d-sims/printfarm/index.html",
+      "tagline": "Zoom out from one printer to a farm of 64, and keep them all running.",
+      "genres": [
+        "Simulation",
+        "3D printing"
+      ],
+      "version": "1.4",
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/printfarm/art/cover.jpg",
+      "hero": "games/3d-sims/printfarm/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/printfarm/art/shot1.jpg",
+          "Mega Farm: 64 machines down one aisle"
+        ],
+        [
+          "games/3d-sims/printfarm/art/shot2.jpg",
+          "Showcase Shelf: nine machines on display"
+        ],
+        [
+          "games/3d-sims/printfarm/art/shot3.jpg",
+          "Four farms to choose from"
+        ]
+      ],
+      "about": [
+        "Press Farm View, pick a layout, then start, collect and service the machines. Double-click one to work at it yourself.",
+        "It shares its workshop, Print Studio and assembly with PrintLab."
+      ],
+      "features": [
+        "Four farm layouts",
+        "Up to 64 machines",
+        "Several cameras",
+        "Walk-up service",
+        "Print Studio editor and slicer"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "homefix3d",
+      "title": "HomeFix 3D",
+      "path": "games/3d-sims/homefix3d/index.html",
+      "tagline": "Find out what broke and fix it: plumbing, electrical, cars and building work.",
+      "genres": [
+        "Simulation",
+        "First person"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/homefix3d/art/cover.jpg",
+      "hero": "games/3d-sims/homefix3d/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/homefix3d/art/shot1.jpg",
+          "In the shop, with the job list up"
+        ],
+        [
+          "games/3d-sims/homefix3d/art/shot2.jpg",
+          "Pick a job"
+        ]
+      ],
+      "about": [
+        "Walk up to the job, choose the right tool and do the work by hand. Pick the socket, set the torque and turn the wrench the right way. Guided mode explains each step, Pro gives no hints, and Sandbox lets you break things.",
+        "This is for learning only. Real electrical, gas and structural work can injure or kill, so use a licensed professional."
+      ],
+      "features": [
+        "3D jobs and procedure drills",
+        "Guided, Pro and Sandbox modes",
+        "Working torque wrench",
+        "Service manual",
+        "Safety gear"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Use, pick up",
+          "A",
+          "E"
+        ],
+        [
+          "Turn a fastener",
+          "RT / LT",
+          "Hold the mouse button and drag"
+        ],
+        [
+          "Tools",
+          "Y",
+          "Q"
+        ],
+        [
+          "Explain",
+          "X",
+          "X"
+        ],
+        [
+          "Socket size",
+          "LB / RB",
+          ", and ."
+        ],
+        [
+          "Torque setting",
+          "D-pad up / down",
+          "[ and ]"
+        ],
+        [
+          "Wrench direction",
+          "D-pad left / right",
+          "R"
+        ],
+        [
+          "Menu",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "offcut-workshop",
+      "title": "Offcut Workshop",
+      "path": "games/3d-sims/offcut-workshop/index.html",
+      "tagline": "A woodshop you can walk around, with 525 plans to mark, saw, sand and finish.",
+      "genres": [
+        "Simulation",
+        "Woodworking"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/3d-sims/offcut-workshop/art/cover.jpg",
+      "hero": "games/3d-sims/offcut-workshop/art/hero.jpg",
+      "shots": [
+        [
+          "games/3d-sims/offcut-workshop/art/shot1.jpg",
+          "The tool wall and the bench"
+        ],
+        [
+          "games/3d-sims/offcut-workshop/art/shot2.jpg",
+          "Plans, sorted by what you want to make"
+        ],
+        [
+          "games/3d-sims/offcut-workshop/art/shot3.jpg",
+          "At the bench, saw in hand"
+        ]
+      ],
+      "about": [
+        "Choose a plan and work through it at the bench: mark the line, make the cut, drill, plane, join, sand and finish.",
+        "Walk the shop to find your tools, or switch to the bench view and work from there."
+      ],
+      "features": [
+        "525 plans",
+        "Hand tools you can pick up",
+        "Bench and walking views",
+        "Undo"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "",
+          "W A S D or arrows"
+        ],
+        [
+          "Hurry",
+          "",
+          "Shift"
+        ],
+        [
+          "Look",
+          "",
+          "Click the view, then the mouse"
+        ],
+        [
+          "Grab",
+          "",
+          "Click"
+        ],
+        [
+          "Set down",
+          "",
+          "G"
+        ],
+        [
+          "Work at the bench",
+          "",
+          "B"
+        ],
+        [
+          "Tools",
+          "",
+          "1 to 0"
+        ],
+        [
+          "Free the mouse",
+          "",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT)."
+    },
+    {
+      "id": "hollowbrook-library",
+      "title": "Library",
+      "path": "games/hollowbrook-library/index.html",
+      "tagline": "Wander a nine-floor library, then visit 40 more from around the world.",
+      "genres": [
+        "Exploration",
+        "First person"
+      ],
+      "version": "1",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/hollowbrook-library/art/cover.jpg",
+      "hero": "games/hollowbrook-library/art/hero.jpg",
+      "shots": [
+        [
+          "games/hollowbrook-library/art/shot1.jpg",
+          "The ground floor"
+        ],
+        [
+          "games/hollowbrook-library/art/shot2.jpg",
+          "Fast travel to any floor"
+        ]
+      ],
+      "about": [
+        "Read at the desks, ride the elevator, talk to people and hunt for glowing brass bookmarks. Small goals change as you explore.",
+        "The Hollowbrook building includes a planetarium, a computer lab and a wing of digital textbooks. The world tour takes in 40 real libraries, drawn as simplified versions."
+      ],
+      "features": [
+        "Nine floors",
+        "40 world libraries",
+        "Books to read",
+        "Hidden bookmarks",
+        "Fast travel"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Use, talk, sit",
+          "A",
+          "E"
+        ],
+        [
+          "Read",
+          "X",
+          "R"
+        ],
+        [
+          "Put a book back",
+          "",
+          "G"
+        ],
+        [
+          "Map",
+          "RB",
+          "M"
+        ],
+        [
+          "Travel",
+          "D-pad up",
+          "T"
+        ],
+        [
+          "Flashlight",
+          "",
+          "F"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Lora and Outfit, under the SIL Open Font License."
+    },
+    {
+      "id": "labsim",
+      "title": "LabSim",
+      "path": "games/biosim-3d/index.html",
+      "action": "Open",
+      "tagline": "Five 3D science labs with 576 topics you can turn, change and be quizzed on.",
+      "genres": [
+        "Science",
+        "Learning"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/biosim-3d/art/cover.jpg",
+      "hero": "games/biosim-3d/art/hero.jpg",
+      "shots": [
+        [
+          "games/biosim-3d/art/shot1.jpg",
+          "BioSim: inside an animal cell"
+        ],
+        [
+          "games/biosim-3d/art/shot2.jpg",
+          "GeoSim: what a mineral is"
+        ],
+        [
+          "games/biosim-3d/art/shot3.jpg",
+          "PhysSim: units and scale"
+        ],
+        [
+          "games/biosim-3d/art/shot4.jpg",
+          "ChemSim: models of the atom"
+        ]
+      ],
+      "about": [
+        "Pick a topic in biology, chemistry, physics, electricity or Earth science. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a three-question quiz.",
+        "Search covers all five labs. The BioSim film streams from the internet; everything else is in the library."
+      ],
+      "features": [
+        "576 topics",
+        "Live 3D models",
+        "Concept animations",
+        "Quizzes",
+        "Read aloud"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Archivo and DM Mono, under the SIL Open Font License."
+    },
+    {
+      "id": "calculator-museum",
+      "title": "Calculator Museum",
+      "path": "games/calculator-museum/index.html",
+      "tagline": "Walk a hall of 51 calculators inspired by TI, HP and Casio, and use every one.",
+      "genres": [
+        "Museum",
+        "Calculators"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/calculator-museum/art/cover.jpg",
+      "hero": "games/calculator-museum/art/hero.jpg",
+      "shots": [
+        [
+          "games/calculator-museum/art/shot1.jpg",
+          "The hall, with every exhibit on its own desk"
+        ],
+        [
+          "games/calculator-museum/art/shot2.jpg",
+          "The same calculators, one at a time"
+        ]
+      ],
+      "about": [
+        "Pick up a calculator and press its keys. They run from four-function models to graphing calculators and ones that solve algebra.",
+        "Each is an original design with firmware written for this project, not the makers’ software. Leave the hall to use them on a flat page with a choice of styles. The Python app and some algebra need an internet connection."
+      ],
+      "features": [
+        "51 working calculators",
+        "Walkable 3D hall",
+        "Flat view",
+        "Graphing and algebra",
+        "Python app"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Pick up",
+          "A",
+          "E"
+        ],
+        [
+          "Press a key",
+          "D-pad and A",
+          "Click or type"
+        ],
+        [
+          "Zoom",
+          "LT / RT",
+          "Wheel"
+        ],
+        [
+          "Put down",
+          "B",
+          "Tab"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Style palettes adapted from Lemo-Opuscar by Lemomo."
+    },
+    {
+      "id": "polyglot",
+      "title": "Polyglot",
+      "path": "games/polyglot/index.html",
+      "action": "Open",
+      "tagline": "Learn Spanish, French, Italian, German, Portuguese and Dutch side by side.",
+      "genres": [
+        "Languages",
+        "Learning"
+      ],
+      "version": "2.3",
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/polyglot/art/cover.jpg",
+      "hero": "games/polyglot/art/hero.jpg",
+      "shots": [
+        [
+          "games/polyglot/art/shot1.jpg",
+          "Today: a word in every language"
+        ],
+        [
+          "games/polyglot/art/shot2.jpg",
+          "A lesson, chapter by chapter"
+        ],
+        [
+          "games/polyglot/art/shot3.jpg",
+          "Quick Choice"
+        ],
+        [
+          "games/polyglot/art/shot4.jpg",
+          "20 games"
+        ]
+      ],
+      "about": [
+        "50 lessons take you from A1 to B1 with flashcards, spelling, word order, listening and a final challenge. Compare all the languages as you go, or practise one with 20 games.",
+        "Progress is saved in this browser, and you can export a backup. This is a beta: the vocabulary has not been reviewed by native speakers."
+      ],
+      "features": [
+        "Six languages",
+        "50 lessons",
+        "20 games",
+        "Dictionary and grammar",
+        "Conjugation tables",
+        "Backup file"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. © 2026, all rights reserved."
+    },
+    {
+      "id": "bible-verses",
+      "title": "Bible Verses",
+      "path": "games/bible-verses/index.html",
+      "action": "Open",
+      "tagline": "A quiet King James Bible to read, search and mark, with devotionals and prayers.",
+      "genres": [
+        "Reading",
+        "Devotional"
+      ],
+      "added": "2026-12-22",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/bible-verses/art/cover.jpg",
+      "hero": "games/bible-verses/art/hero.jpg",
+      "shots": [
+        [
+          "games/bible-verses/art/shot1.jpg",
+          "Psalm 23"
+        ],
+        [
+          "games/bible-verses/art/shot2.jpg",
+          "A devotional from 25 passages"
+        ]
+      ],
+      "about": [
+        "Read all 66 books, with the words of Jesus in red. Browse by topic, save verses and notes, or take a short survey that picks verses for the moment.",
+        "Notes and highlights stay in this browser, and you can back them up to a file. It works offline after the first visit."
+      ],
+      "features": [
+        "All 66 books",
+        "Notes and highlights",
+        "Topics",
+        "Devotionals and prayers",
+        "Downloads",
+        "Works offline"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The King James Version is in the public domain in most countries. Lettering is Crimson Pro and DM Sans, under the SIL Open Font License."
+    },
+    {
       "id": "acceptable-losses",
       "title": "Acceptable Losses",
       "path": "games/acceptable-losses/index.html",

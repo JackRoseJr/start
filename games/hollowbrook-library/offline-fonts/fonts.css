@@ -1,0 +1,7 @@
+/* Offline fonts: bundled so nothing loads from the internet. Families marked "stand-in" use a close open-licence match. */
+/* Figtree: stand-in Outfit */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:100 550;font-display:swap;src:url(outfit-400.woff) format('woff')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:551 1000;font-display:swap;src:url(outfit-700.woff) format('woff')}
+/* Spectral: stand-in Lora */
+@font-face{font-family:'Spectral';font-style:normal;font-weight:400 700;font-display:swap;src:url(lora-var.woff) format('woff')}
+@font-face{font-family:'Spectral';font-style:italic;font-weight:400 700;font-display:swap;src:url(lora-var-italic.woff) format('woff')}

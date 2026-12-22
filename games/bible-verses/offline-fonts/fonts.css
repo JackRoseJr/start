@@ -1,0 +1,11 @@
+/* Offline fonts: bundled so nothing loads from the internet. Families marked "stand-in" use a close open-licence match. */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(dmsans-var.woff) format('woff')}
+@font-face{font-family:'DM Sans';font-style:italic;font-weight:100 1000;font-display:swap;src:url(dmsans-var-italic.woff) format('woff')}
+/* EB Garamond: stand-in Crimson Pro */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:100 550;font-display:swap;src:url(crimsonpro-400.woff) format('woff')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:551 1000;font-display:swap;src:url(crimsonpro-700.woff) format('woff')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:100 1000;font-display:swap;src:url(crimsonpro-400-italic.woff) format('woff')}
+/* IM Fell English: stand-in Crimson Pro */
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:100 550;font-display:swap;src:url(crimsonpro-400.woff) format('woff')}
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:551 1000;font-display:swap;src:url(crimsonpro-700.woff) format('woff')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:100 1000;font-display:swap;src:url(crimsonpro-400-italic.woff) format('woff')}
