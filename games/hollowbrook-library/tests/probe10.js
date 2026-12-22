@@ -1,0 +1,1 @@
+(async()=>{const T=window.__T,o={};for(const id of [1,-1,2,3,4,5,6,7,-2]){const px=T.PROXS[id]||[],c={};px.forEach(p=>{const t=p.userData.type;(c[t]=c[t]||[]).push([Math.round(p.position.x*10)/10,Math.round(p.position.z*10)/10])});for(const k in c)if(c[k].length>3)c[k]=c[k].length+' items e.g. '+JSON.stringify(c[k][0]);o[id]=c}return o})()

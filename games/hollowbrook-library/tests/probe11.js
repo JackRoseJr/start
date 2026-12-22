@@ -1,0 +1,1 @@
+(async()=>{__T.visitLib(-1);await new Promise(r=>setTimeout(r,700));const e=[];try{__T.openPauseMenu()}catch(x){e.push(x.message)}const b=document.querySelector('#pmlib');if(b)b.click();return [e,!!b,getComputedStyle(document.querySelector('#sel')||document.body).display]})()

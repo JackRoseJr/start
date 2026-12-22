@@ -1,0 +1,4 @@
+(async()=>{const T=__T,w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('#spl')&&document.querySelector('#spl').click();document.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyA'}));T.visitLib(-1);await w(3000);
+const r={started:T.started(),title:document.title,cmp:document.querySelector('#cmpi').innerHTML.length,hs1:document.querySelector('#hs1').textContent,hs2:document.querySelector('#hs2').textContent};
+T.openOpts();r.opts=document.querySelectorAll('#pbody input,#pbody select').length;T.openAch();r.ach=document.querySelector('#pbody').innerText.slice(0,60);document.querySelector('#tl4')&&document.querySelector('#tl4').click();T.closePanel(false);
+for(const c of ['KeyI','KeyY','KeyY','KeyU'])document.dispatchEvent(new KeyboardEvent('keydown',{code:c}));await w(300);r.toast=document.querySelector('#toast').textContent;return r})()
