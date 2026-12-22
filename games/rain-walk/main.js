@@ -179,7 +179,8 @@ function tick(dt){U.uTime.value=(U.uTime.value+dt)%3600;move(dt);weather(dt);if(
   U.uCam.value.copy(camera.position);camera.getWorldDirection(U.uFwd.value);
   if(!world.step(me.t)&&Math.abs(me.t-(world.at??-99))>1){world.at=me.t;world.thin(me.t)}
   const sp=place.sound,num=v=>typeof v=='function'?v(me.t):v||0;let water=num(sp.water);if(place==River||place==Gorge)water*=clamp(1.15-(place.shore(me.t)-(me.x-place.x(me.t)))/11,.25,1);
-  snd.update({rain:place.snow?0:set.rain*(place.indoor?.45:1),water,rapid:place.rapid?place.rapid(me.t):.5,side:Math.cos(me.yaw),roof:num(sp.roof),wind:(sp.wind||0)*(place.snow?.6+.8*set.rain:1),birds:(sp.birds||0)*(set.light=='night'?0:set.light=='dusk'?.35:1)*(1-.8*set.rain),crickets:(sp.crickets||(set.light=='night'&&!sp.hard&&!place.snow?.5:0))*(1-.8*set.rain),city:sp.city||0,fire:sp.fire?Math.exp(-((place.fireNear?place.fireNear.bind(place):(()=>1))(me.t)**2)/60):0,umb:set.umb!='off',hush:sp.hush||0,surf:sp.surf||0,drip:sp.drip||0,hard:sp.hard,paused:paused||!started,onThunder:()=>rumble(.35,.15,1400)});
+  const trees=/woods/.test(place.is||'')||(sp.foot=='leaves'&&place!=PLACES.cliffs)||['river','steps','jungle','bamboo','cherry','bayou','mangrove'].includes(set.place);
+  snd.update({key:set.place,still:!!place.still,snow:!!place.snow,indoor:!!place.indoor,trees,rain:place.snow?0:set.rain*(place.indoor?.45:1),water,rapid:place.rapid?place.rapid(me.t):.5,side:Math.cos(me.yaw),roof:num(sp.roof),wind:(sp.wind||0)*(place.snow?.6+.8*set.rain:1),birds:(sp.birds||0)*(set.light=='night'?0:set.light=='dusk'?.35:1)*(1-.8*set.rain),crickets:(sp.crickets||(set.light=='night'&&!sp.hard&&!place.snow?.5:0))*(1-.8*set.rain),city:sp.city||0,fire:sp.fire?Math.exp(-((place.fireNear?place.fireNear.bind(place):(()=>1))(me.t)**2)/60):0,umb:set.umb!='off',hush:sp.hush||0,surf:sp.surf||0,drip:sp.drip||0,hard:sp.hard,paused:paused||!started,onThunder:()=>rumble(.35,.15,1400)});
   if(started)$('dist').textContent=me.dist<1000?Math.floor(me.dist)+' m':(me.dist/1000).toFixed(2)+' km'}
 function loop(ms){requestAnimationFrame(loop);readPad((ms-last)/1000);if(document.hidden||held){last=ms;return}
   const raw=ms-last;last=ms;const dt=Math.min(.05,Math.max(.001,raw/1000));tick(dt);draw(dt);
@@ -316,7 +317,7 @@ function padHelp(){$('keys').textContent='Controller ready. Left stick steers, r
 addEventListener('gamepadconnected',padHelp);
 
 // ---------- start ----------
-addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(snd.c)paused?snd.c.suspend():started&&snd.c.resume()});
+addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(snd.c)paused?snd.hold(true):started&&snd.hold(false)});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('The graphics card stopped','Your settings are saved. Load the page again, and if it keeps happening set Picture to Low.')});
 (async()=>{const bar=p=>$('go').style.setProperty('--p',p),rest=()=>new Promise(r=>setTimeout(r,16));await rest();
   const T2=big?2:1;U.uNoise.value=bake(GLSL.bakeNoise,512*T2);bar(.04);await rest();U.uNrm.value=bake(GLSL.bakeNormal,1024*T2);
