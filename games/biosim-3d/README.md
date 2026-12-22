@@ -1,6 +1,6 @@
-# LabSim: twenty-five interactive labs in the browser
+# LabSim: thirty-five interactive labs in the browser
 
-A single-page 3D simulator with 696 topics across twenty-five labs:
+A single-page 3D simulator with 756 topics across thirty-five labs:
 
 | Lab | Topics |
 |---|---|
@@ -29,6 +29,16 @@ A single-page 3D simulator with 696 topics across twenty-five labs:
 | **MindSim**: the mind | 6 topics: forgetting, chunking, conditioning, the Ames room, reaction time, the wisdom of crowds |
 | **EvoSim**: evolution | 6 topics: genetic drift, new species, the family tree of life, body size, mimicry, showy tails |
 | **HomeSim**: things at home | 6 topics: the door lock, the fridge, the microwave, the toilet, the zip, the smoke alarm |
+| **MedSim**: medical technology | 6 topics: CT, MRI, ultrasound, the pulse oximeter, stents, dialysis |
+| **SeaSim**: ships and the sea | 6 topics: submarines, decompression, sonar maps, canal locks, the lighthouse lens, wakes |
+| **CookSim**: cooking science | 6 topics: heat in a steak, boiling an egg, the pressure cooker, popcorn, kneading, tempering chocolate |
+| **FarmSim**: farming | 6 topics: crop rotation, irrigation, erosion, the combine harvester, the greenhouse, breeding maize |
+| **TransportSim**: transport | 6 topics: train wheels, block signals, maglev, phantom traffic jams, the green wave, lifts |
+| **AncientSim**: ancient engineering | 6 topics: the trebuchet, moving pyramid stones, Archimedes' screw, aqueducts, sundials, measuring the Earth |
+| **GameSim**: games and strategy | 6 topics: Nim, thinking ahead, the cube, shuffling, roulette, the Game of Life |
+| **CodesSim**: ciphers and secrets | 6 topics: Caesar's cipher, Enigma, secret sharing, hashes, passwords, hidden pictures |
+| **AnimalSim**: animal behaviour | 6 topics: the bee dance, ant trails, flocks, gecko feet, spider webs, cuttlefish skin |
+| **ArtSim**: art and design | 6 topics: perspective, mirror anamorphosis, tilings, throwing a pot, mobiles, the Miura fold |
 
 Each topic includes:
 - a live 3D simulation with controls
@@ -41,13 +51,13 @@ Each topic includes:
 
 ## How it is laid out
 
-LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. On a phone the plate stays in view while the page scrolls.
+LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the thirty-five labs grouped by family. On a phone the plate stays in view while the page scrolls.
 
 SoundSim has a Listen box on each topic that plays what the model shows. It is off until you tick it.
 
 Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
-Search covers all twenty-five labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
+Search covers all thirty-five labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
 ## Run it
 
@@ -55,7 +65,7 @@ Open `index.html` in a modern browser. No build step or server is needed.
 
 ## Files
 
-- `index.html`: the whole app. In the twenty labs from AstroSim to HomeSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
+- `index.html`: the whole app. In the thirty labs from AstroSim to ArtSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
 - `demo.mp4` (on the `app-data` branch), `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
