@@ -2,6 +2,206 @@
   "library": "Game library",
   "games": [
     {
+      "id": "patch",
+      "title": "Patch and the Broken Moon",
+      "path": "games/patch/index.html",
+      "claude": "https://claude.ai/artifact/4BBe8BzibHKarUoU5tCr7f",
+      "tagline": "A pumpkin kid and a nervous ghost go door to door to win back a moon made of candy.",
+      "genres": [
+        "Platformer",
+        "3D",
+        "Adventure"
+      ],
+      "version": "1.0",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/patch/art/cover.jpg",
+      "hero": "games/patch/art/hero.jpg",
+      "shots": [
+        [
+          "games/patch/art/shot1.jpg",
+          "The pumpkin patch at Hollow Acres"
+        ],
+        [
+          "games/patch/art/shot2.jpg",
+          "Glowing slime in Witchwater Bog"
+        ],
+        [
+          "games/patch/art/shot3.jpg",
+          "Swinging axes above Toothache Heights"
+        ],
+        [
+          "games/patch/art/shot4.jpg",
+          "Dr. Grimsby Molar will see you now"
+        ],
+        [
+          "games/patch/art/shot5.jpg",
+          "Broom flight past the broken moon"
+        ],
+        [
+          "games/patch/art/shot6.jpg",
+          "Grave Mistake: tombstones that fall over on purpose"
+        ],
+        [
+          "games/patch/art/shot7.jpg",
+          "Granny Ladle serves the soup"
+        ]
+      ],
+      "about": [
+        "Every Halloween, Doorstep Hill hoists the Harvest Moon, which is made entirely of candy. Dr. Grimsby Molar, a skeleton dentist, has smashed it and filed the nine pieces away. Patch, a white pumpkin who carved himself without a mirror, sets out to knock on every door in the county with Percy, a ghost who is scared of most things.",
+        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, cross graves that fall over on purpose, and fly a broom past the broken moon. Each of the three worlds ends with a boss: Lord Bucket, Granny Ladle and the doctor himself.",
+        "Smash every cauldron in a level to win a full-size bar, then come back for a gold fang on the clock."
+      ],
+      "features": [
+        "9 levels in 3 worlds",
+        "3 boss fights",
+        "Full story",
+        "Runs, chases, rides and a broom flight",
+        "Time trials",
+        "Up to 4K"
+      ],
+      "controls": [
+        [
+          "Run, steer",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump, hold to glide",
+          "A",
+          "Space"
+        ],
+        [
+          "Leaf twirl, throw sweets",
+          "X, RB or RT",
+          "J, X or Shift"
+        ],
+        [
+          "Slide, flop in the air",
+          "B, LB or LT",
+          "K, C or Ctrl"
+        ],
+        [
+          "Knock on a door",
+          "Y",
+          "E or Enter"
+        ],
+        [
+          "Pause, skip a scene",
+          "Start",
+          "Esc or P"
+        ],
+        [
+          "Door map",
+          "Select",
+          "From the pause menu"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Twirl engine in games/twirl-engine/. 3D graphics by three.js (MIT). Lettering is Chicle and Figtree (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
+    },
+    {
+      "id": "frizz",
+      "title": "Frizz and the Nine Sunshards",
+      "path": "games/frizz/index.html",
+      "claude": "https://claude.ai/artifact/ARkcupkwACydnVuD5HEGdn",
+      "tagline": "The worst mail carrier on Wobble Atoll has to deliver the light back to a lighthouse.",
+      "genres": [
+        "Platformer",
+        "3D",
+        "Adventure"
+      ],
+      "version": "1.0",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/frizz/art/cover.jpg",
+      "hero": "games/frizz/art/hero.jpg",
+      "shots": [
+        [
+          "games/frizz/art/shot1.jpg",
+          "Wobble Jungle, on the way to the first sunshard"
+        ],
+        [
+          "games/frizz/art/shot2.jpg",
+          "Riding Bean the capybara through Snowglobe Peaks"
+        ],
+        [
+          "games/frizz/art/shot3.jpg",
+          "Swinging gongs over the rooftops of Moonwick Works"
+        ],
+        [
+          "games/frizz/art/shot4.jpg",
+          "King Gulpington can jump. He cannot land"
+        ],
+        [
+          "games/frizz/art/shot5.jpg",
+          "Flying the last delivery through rings of light"
+        ],
+        [
+          "games/frizz/art/shot6.jpg",
+          "Cold Call: slippery ice and floating floes"
+        ]
+      ],
+      "about": [
+        "The Great Lantern had not gone out in nine hundred years. Then Baron Mothsworth III, a moth with expensive taste, came to take it home and broke it into nine pieces. Frizz, a frilled lizard who once delivered a birthday cake to the sea, turns up with a parcel at exactly the wrong moment.",
+        "Take the mail tubes to a jungle, a snowbound mountain and a city of gears. Run, slide, glide and twirl, outrun a giant mothball, ride Bean the capybara, and fly the last delivery yourself. King Gulpington, Donna Tuskana and the Baron are waiting.",
+        "Break every glow jar in a level to earn its prism, then beat the clock for a gold stamp. Frizz is also the demo game for the Twirl engine, which is included."
+      ],
+      "features": [
+        "9 levels in 3 worlds",
+        "3 boss fights",
+        "Full story",
+        "Runs, chases, rides and a flight",
+        "Time trials",
+        "Up to 4K"
+      ],
+      "controls": [
+        [
+          "Run, steer",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump, hold to glide",
+          "A",
+          "Space"
+        ],
+        [
+          "Frill twirl, fire letters",
+          "X, RB or RT",
+          "J, X or Shift"
+        ],
+        [
+          "Slide, flop in the air",
+          "B, LB or LT",
+          "K, C or Ctrl"
+        ],
+        [
+          "Enter a mail tube",
+          "Y",
+          "E or Enter"
+        ],
+        [
+          "Pause, skip a scene",
+          "Start",
+          "Esc or P"
+        ],
+        [
+          "Mail map",
+          "Select",
+          "From the pause menu"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Twirl engine in games/twirl-engine/. 3D graphics by three.js (MIT). Lettering is Bagel Fat One and Figtree (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
+    },
+    {
       "id": "street-illegal-rally",
       "title": "Street Illegal Rally",
       "path": "games/street-illegal-rally/index.html",

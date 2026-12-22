@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Frizz and the Nine Sunshards</title>
+<meta name="claude:search" content="A 3D platform game played in the browser. Frizz, a frilled-lizard mail carrier, runs, twirls and glides through nine levels and three boss fights to win back a stolen lighthouse lamp. Jungle runs, chases toward the camera, side-scrollers, a capybara ride and a paper-plane flight, reached from an island warp hub, with story scenes. Plays with a controller, keyboard or touch. Mascot platformer in the style of 1990s console classics.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../twirl-engine/vendor/three.module.min.js","three/addons/":"../twirl-engine/vendor/addons/"}}</script>
+</head><body>
+<canvas id="c" aria-label="Game view"></canvas>
+
+<div id="load"><h1 class="logo"><span>Frizz</span><em>and the Nine Sunshards</em></h1><div class="bar"><i></i></div><p>Sorting the mail</p></div>
+
+<main id="title" hidden>
+  <h1 class="logo"><span>Frizz</span><em>and the Nine Sunshards</em></h1>
+  <nav><button id="t-go" class="go">Start delivery</button><button id="t-new">New game</button><button id="t-ctl">Controls</button><button id="t-opt">Settings</button><button id="t-exit" hidden>Exit to library</button></nav>
+  <dl class="keys"><div><dt>Move</dt><dd>WASD or arrows</dd></div><div><dt>Jump</dt><dd>Space</dd></div><div><dt>Frill twirl</dt><dd>J, X or Shift</dd></div><div><dt>Slide, flop in air</dt><dd>K, C or Ctrl</dd></div><div><dt>Pause</dt><dd>Esc or P</dd></div></dl>
+  <p class="hint"><kbd data-g="ok"></kbd>Select</p>
+  <p class="made">Demo game for the Twirl engine</p>
+</main>
+
+<div id="hud" hidden>
+  <div class="l"><span id="h-spark" class="chip"><b id="h-sp">0</b></span><span id="h-jar" class="chip"><b id="h-jr">0/0</b></span><span id="h-ring" class="chip" hidden><b id="h-rg">0/0</b></span></div>
+  <div class="r"><span id="h-life" class="chip"><b id="h-lv">5</b></span><button id="pz" aria-label="Pause"><i></i><i></i></button></div>
+</div>
+<div id="boss" hidden><b></b><div></div></div>
+<div id="toast" role="status" hidden><b></b><span></span></div>
+<div id="near" hidden><small></small><h3></h3><div class="aw"></div><button class="go"></button></div>
+<div id="card" hidden><small></small><h2></h2><p></p></div>
+<div id="dlg" hidden><b></b><p></p><i aria-hidden="true"></i><kbd data-g="ok" aria-hidden="true"></kbd></div>
+<button id="skip" hidden><kbd data-g="pause"></kbd>Skip scene</button>
+
+<div id="res" class="sheet" hidden><article><small></small><h2></h2><div class="aw"></div><p></p><nav><button id="r-go" class="go">Back to Lantern Point</button><button id="r-re">Run it again</button></nav></article></div>
+<div id="over" class="sheet" hidden><article><small>Return to sender</small><h2>Undeliverable</h2><p>Frizz is out of caps. He has found five more in a drawer.</p><nav><button id="v-re" class="go">Try again</button><button id="v-hub">Lantern Point</button></nav></article></div>
+<div id="pause" class="sheet" hidden><article><small>Paused</small><h2 id="p-t"></h2><nav><button id="p-go" class="go">Resume</button><button id="p-re">Restart level</button><button id="p-map">Mail map</button><button id="p-hub">Lantern Point</button><div class="two"><button id="p-ctl">Controls</button><button id="p-opt">Settings</button></div><button id="p-exit" hidden>Exit to library</button></nav><p class="hint"><kbd data-g="ok"></kbd>Select<kbd data-g="back"></kbd>Resume</p></article></div>
+<div id="map" class="sheet" hidden><article class="wide"><small>Mail map</small><h2>Pick a delivery</h2><div class="grid"></div><nav><button id="m-x">Close</button></nav><p class="hint"><kbd data-g="ok"></kbd>Select<kbd data-g="back"></kbd>Back</p></article></div>
+<div id="opts" class="sheet" hidden><article><small>Settings</small><h2>Tune the machine</h2>
+  <label for="o-q">Picture quality<select id="o-q"><option value="auto">Automatic</option><option value="low">Low, 720p</option><option value="medium">Medium, 1080p</option><option value="high">High, 1440p</option><option value="ultra">Ultra, 4K</option></select></label>
+  <label for="o-m">Music<input id="o-m" type="range" min="0" max="100"></label><label for="o-s">Sound effects<input id="o-s" type="range" min="0" max="100"></label><label for="o-k">Camera shake<input id="o-k" type="checkbox"></label><label for="o-v">Controller vibration<input id="o-v" type="checkbox"></label><div class="row">Controller<span id="o-c"></span></div>
+  <nav class="two"><button id="o-x" class="go">Done</button><button id="fs">Fullscreen</button></nav><p class="hint"><kbd data-g="ok"></kbd>Select<kbd data-g="back"></kbd>Back</p></article></div>
+<div id="ctl" class="sheet" hidden><article class="mid"><small>Controls</small><h2>How to be Frizz</h2>
+  <table><thead><tr><th>Move</th><th>Controller</th><th>Keyboard</th></tr></thead><tbody>
+  <tr><td>Run, steer</td><td>Left stick or d-pad</td><td>WASD, arrows</td></tr>
+  <tr><td>Jump, hold to glide</td><td><kbd data-g="jump"></kbd></td><td>Space</td></tr>
+  <tr><td>Frill twirl, fire letters</td><td><kbd data-g="spin"></kbd> or right shoulder</td><td>J, X, Shift</td></tr>
+  <tr><td>Slide, flop in the air</td><td><kbd data-g="duck"></kbd> or left shoulder</td><td>K, C, Ctrl</td></tr>
+  <tr><td>Enter a mail tube</td><td><kbd data-g="use"></kbd> or twirl</td><td>E, Enter</td></tr>
+  <tr><td>Pause, skip a scene</td><td><kbd data-g="pause"></kbd></td><td>Esc, P</td></tr>
+  <tr><td>Mail map</td><td><kbd data-g="map"></kbd></td><td>From pause</td></tr></tbody></table>
+  <nav><button id="k-x" class="go">Got it</button></nav></article></div>
+<div id="cred" class="sheet" hidden><article><small>The end</small><h2>All mail delivered</h2><p>The Great Lantern is lit, the Baron has a visitor’s pass, and Frizz has been promoted to second-worst mail carrier. Prisms and gold stamps are still out there.</p><nav><button id="c-go" class="go">Keep playing</button></nav></article></div>
+
+<div id="pad" aria-hidden="true"><div id="stick"><i></i></div><div id="tb"><button data-a="duck">Slide</button><button data-a="spin">Twirl</button><button data-a="jump">Jump</button></div></div>
+<script type="module" src="game/main.js"></script>
+</body></html>

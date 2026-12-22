@@ -1,0 +1,78 @@
+// Controllers: reading the pad, driving menus with it, on-screen button prompts and vibration.
+import { G, Input, Save, clamp } from './core.js';
+
+const $ = s => document.querySelector(s);
+// Standard-mapping button numbers for each action in play.
+const BIND = { jump: [0], duck: [1, 4, 6], spin: [2, 5, 7], use: [3], pause: [9], map: [8] };
+const LABEL = {
+  xbox: { jump: 'A', duck: 'B', spin: 'X', use: 'Y', pause: '☰', map: '⧉', ok: 'A', back: 'B' },
+  ps: { jump: '✕', duck: '○', spin: '□', use: '△', pause: '☰', map: '◧', ok: '✕', back: '○' },
+  nin: { jump: 'B', duck: 'A', spin: 'Y', use: 'X', pause: '+', map: '−', ok: 'B', back: 'A' },
+};
+// Open menus, topmost first, with what the Back button does in each.
+const LAYERS = [['#opts', '#o-x'], ['#ctl', '#k-x'], ['#map', '#m-x'], ['#pause', '#p-go'], ['#res', null], ['#over', null], ['#cred', null], ['#title', null]];
+const DEAD = .2;
+const stick = (x = 0, y = 0) => { const l = Math.hypot(x, y); if (l < DEAD) return [0, 0]; const k = Math.min(1, (l - DEAD) / (.92 - DEAD)) / l; return [x * k, y * k]; };
+
+export const Pad = {
+  gp: null, id: null, kind: 'xbox', was: {}, held: {}, rep: null, repT: 0, buzz: 0, buzzT: 0,
+  init(onLost) {
+    this.onLost = onLost;
+    addEventListener('gamepadconnected', e => { this.kind = this.family(e.gamepad.id); this.prompts(); G.ui.toast('Controller connected', this.name(e.gamepad.id)); this.status(); });
+    addEventListener('gamepaddisconnected', e => { if (this.id !== e.gamepad.index) return; this.id = null; this.letGo(); this.use(false); this.status(); G.ui.toast('Controller disconnected', 'Reconnect it, or use the keyboard'); this.onLost(); });
+    addEventListener('keydown', () => this.use(false)); addEventListener('pointerdown', () => this.use(false)); this.prompts(); this.status();
+  },
+  family(id) { return /054c|dual ?(sense|shock)|playstation|^wireless controller/i.test(id) ? 'ps' : /057e|switch|joy-?con|pro controller/i.test(id) ? 'nin' : 'xbox'; },
+  name(id) { return { ps: 'PlayStation buttons', nin: 'Nintendo buttons' }[this.family(id)] ?? 'Xbox-style buttons'; },
+  status() { const e = $('#o-c'); if (e) e.textContent = this.gp || this.id != null ? 'Connected' : 'Press any button on it'; },
+  /** Swap between controller and keyboard prompts. */
+  use(on) { if (this.on === on) return; this.on = on; Input.last = on ? 'pad' : 'key'; document.body.classList.toggle('gp', on); if (!on) this.letGo(); },
+  prompts() { const L = LABEL[this.kind]; document.body.dataset.pad = this.kind; document.querySelectorAll('[data-g]').forEach(e => { e.textContent = L[e.dataset.g]; }); },
+  letGo() { for (const a in this.held) if (this.held[a]) Input.release(a); this.held = {}; Input.pad.x = Input.pad.y = 0; },
+
+  poll(now) {
+    let all; try { all = [...(navigator.getGamepads?.() ?? [])].filter(p => p?.connected); } catch { return; } // blocked by the host page
+    if (!all.length) { this.gp = null; return; }
+    // Follow whichever controller was touched last.
+    const busy = p => p.buttons.some(b => b.pressed) || Math.hypot(p.axes[0] || 0, p.axes[1] || 0) > .5;
+    const g = this.gp = all.find(busy) ?? all.find(p => p.index === this.id) ?? all[0];
+    if (g.index !== this.id) { this.id = g.index; this.kind = this.family(g.id); this.prompts(); this.status(); }
+    if (busy(g)) this.use(true);
+    const b = i => { const q = g.buttons[i]; return !!q && (q.pressed || q.value > .4); };
+    let [x, y] = stick(g.axes[0], g.axes[1]); y = -y;
+    if (b(14)) x = -1; if (b(15)) x = 1; if (b(12)) y = 1; if (b(13)) y = -1;
+    if (g.mapping !== 'standard' && g.axes.length > 9 && Math.abs(g.axes[9]) <= 1.01) { const a = Math.round((g.axes[9] + 1) * 3.5) * Math.PI / 4; x = Math.sin(a); y = Math.cos(a); } // hat-switch d-pads
+    const act = {}, hit = {}; for (const a in BIND) { act[a] = BIND[a].some(b); hit[a] = act[a] && !this.was[a]; } this.was = act;
+    if (Object.values(hit).some(Boolean)) { G.audio.start(); if (G.audio.c?.state === 'suspended' && !this.told) { this.told = true; setTimeout(() => { if (G.audio.c.state !== 'running') G.ui.toast('Sound is off', 'Click the game once to turn it on'); }, 600); } }
+    const layer = LAYERS.find(([s]) => !$(s).hidden);
+    if (layer) { this.letGo(); this.menu(layer, x, y, hit, now); return; }
+    this.rep = null; Input.pad.x = x; Input.pad.y = y;
+    for (const a in act) { if (hit[a]) { Input.press(a); this.held[a] = true; } else if (!act[a] && this.held[a]) { Input.release(a); this.held[a] = false; } }
+  },
+
+  menu([sel, back], x, y, hit, now) {
+    const root = $(sel), items = [...root.querySelectorAll('button,select,input')].filter(e => !e.disabled && e.offsetParent !== null); if (!items.length) return;
+    let f = items.includes(document.activeElement) ? document.activeElement : null; const go = e => { e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest' }); };
+    if (!f && this.on) { f = root.querySelector('.go:not(:disabled)') ?? items[0]; if (f.offsetParent === null) f = items[0]; go(f); }
+    const d = Math.abs(x) > .55 && Math.abs(x) > Math.abs(y) ? (x > 0 ? 'r' : 'l') : Math.abs(y) > .55 ? (y > 0 ? 'u' : 'd') : null;
+    if (d !== this.rep) { this.rep = d; this.repT = now + 380; this.repN = 0; if (d) this.move(f, d, items, go); } else if (d && ++this.repN > 5 && now > this.repT) { this.repT = now + 120; this.move(f, d, items, go); }
+    if (hit.jump || hit.use) { if (f?.tagName === 'SELECT') this.move(f, 'r', items, go); else f?.click(); }
+    else if (hit.duck && back) { $(back).click(); }
+    else if (hit.pause) { if (sel === '#pause') $('#p-go').click(); else if (sel === '#title') $('#t-go').click(); }
+  },
+  move(f, d, items, go) {
+    if (!f) return; const s = d === 'r' ? 1 : -1, side = d === 'l' || d === 'r';
+    if (side && f.tagName === 'SELECT') { const n = clamp(f.selectedIndex + s, 0, f.options.length - 1); if (n !== f.selectedIndex) { f.selectedIndex = n; f.dispatchEvent(new Event('change', { bubbles: true })); G.audio.fx('ui'); } return; }
+    if (side && f.type === 'range') { f.value = +f.value + s * 5; f.dispatchEvent(new Event('input', { bubbles: true })); G.audio.fx('ui'); return; }
+    // Nearest control in that direction.
+    const a = f.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, bs = 1e9;
+    for (const e of items) { if (e === f) continue; const r = e.getBoundingClientRect(), dx = r.left + r.width / 2 - ax, dy = r.top + r.height / 2 - ay, al = { l: -dx, r: dx, u: -dy, d: dy }[d]; if (al < 6) continue; const gap = side ? Math.max(0, r.top - a.bottom, a.top - r.bottom) : Math.max(0, r.left - a.right, a.left - r.right), q = al + gap * 3 + (side ? Math.abs(dy) : Math.abs(dx)) * .2; if (side && gap > 0) continue; if (q < bs) { bs = q; best = e; } }
+    if (best) { go(best); G.audio.fx('tick', 0); }
+  },
+
+  /** Every hit, slam and boom already shakes the camera, so vibration follows the shake. */
+  rumble(now) {
+    const m = G.mode === 'play' || G.mode === 'cut' || G.mode === 'win' ? G.shake : 0; this.buzz = Math.max(this.buzz, m, G.buzz ?? 0); G.buzz = 0; if (now < this.buzzT) return; const v = this.buzz; this.buzz = 0; this.buzzT = now + 90;
+    if (v < .04 || !this.on || !Save.d.opt.rumble) return; const s = clamp(v * 1.3); try { this.gp?.vibrationActuator?.playEffect?.('dual-rumble', { duration: 130, strongMagnitude: s, weakMagnitude: Math.min(1, s * .7 + .1) })?.catch?.(() => {}); } catch { /* no motors */ }
+  },
+};

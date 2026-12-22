@@ -45,10 +45,14 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Polyglot** Six languages side by side, with 50 lessons and 20 games | `games/polyglot/` |
 | **Bible Verses** A King James Bible reader with notes, devotionals and prayers | `games/bible-verses/` |
 | **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | `games/dead-mile/` |
+| **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy | `games/patch/` |
+| **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | `games/frizz/` |
 | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
 | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
+
+Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
 
 Layer Shift, PrintLab, PrintFarm, HomeFix 3D and Offcut Workshop share the `shared/`, `shapes-pack-1/` and `offline-fonts/` folders in `games/3d-sims/`, so keep that folder together.
 
@@ -130,3 +134,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Dead Mile is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/dead-mile/vendor/`) and the Overpass typeface (SIL Open Font License 1.1, `games/dead-mile/fonts/`). Its characters, places, music and sounds are made in code.
 - Iron Perimeter is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/iron-perimeter/vendor/`) and the Big Shoulders Display and Saira Semi Condensed typefaces (SIL Open Font License 1.1, `games/iron-perimeter/fonts/`). Its machines, worlds, music and sounds are made in code.
 - Acceptable Losses is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/acceptable-losses/vendor/`) and the Saira Stencil One, Barlow and Barlow Condensed typefaces (SIL Open Font License 1.1, `games/acceptable-losses/fonts/`). Its characters, places, music and sounds are made in code.
+- Patch and the Broken Moon, Frizz and the Nine Sunshards, and the Twirl engine are produced by Jack Orville Rose Jr. The engine carries its own copy of three.js (MIT, `games/twirl-engine/vendor/`). Their lettering is Chicle, Bagel Fat One and Figtree, under the SIL Open Font License 1.1, in each game's `fonts/` folder. Their characters, places, music and sounds are made in code.
