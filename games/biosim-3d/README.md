@@ -1,6 +1,6 @@
-# LabSim: fifty-two interactive labs in the browser
+# LabSim: sixty-four interactive labs in the browser
 
-A single-page 3D simulator with 858 topics across fifty-two labs:
+A single-page 3D simulator with 930 topics across sixty-four labs:
 
 | Lab | Topics |
 |---|---|
@@ -56,6 +56,18 @@ A single-page 3D simulator with 858 topics across fifty-two labs:
 | **LogiSim**: logistics | 6 topics: boarding a plane, queues, the bullwhip effect, the shortest tour, packing, containers |
 | **GadgetSim**: gadgets | 6 topics: touchscreens, tilt sensors, fingerprints, QR codes, contactless cards, e-paper |
 | **SpaceSim**: space travel | 6 topics: re-entry, landing, spin gravity, rendezvous, solar sails, the slingshot |
+| **BodySim**: human body | 6 topics: wound healing, bone repair, tooth decay, walking, sneezes, curly hair |
+| **SkySim**: light in the sky | 6 topics: blue sky and red sunset, rainbows, halos, mirages, twinkling stars, meteors |
+| **BirdSim**: birds | 6 topics: feathers, V formation, hovering, silent flight, rolling eggs, pecking |
+| **InsectSim**: insects | 6 topics: compound eyes, metamorphosis, walking on water, the flea’s catapult, synchronised fireflies, termite mounds |
+| **ReefSim**: life in the sea | 6 topics: coral bleaching, the pistol shrimp, jellyfish swimming, echolocation, the swim bladder, sensing electricity |
+| **PetSim**: pets and animals | 6 topics: the falling cat, eyes in the dark, lapping, tracking by scent, shaking dry, horse gaits |
+| **ForestSim**: forest | 6 topics: the tallest trees, forest fires, autumn colours, winged seeds, trees in storms, shade and evaporation |
+| **WaterSim**: water supply | 6 topics: water towers, water hammer, the limit of suction, the U-bend, sewage treatment, finding leaks |
+| **EnergySim**: energy | 6 topics: heat pumps, solar towers, grid frequency, tidal power, geothermal heat, cooling towers |
+| **RecycleSim**: recycling | 6 topics: sorting machines, paper fibres, compost, refillable bottles, landfill, old phones |
+| **CarSim**: cars | 6 topics: anti-lock brakes, gears, recovering braking energy, aquaplaning, steering geometry, stopping distance |
+| **BikeSim**: bicycles | 6 topics: balance, gears, spokes, braking, tyre pressure, where the power goes |
 
 Each topic includes:
 - a live 3D simulation with controls
@@ -68,13 +80,13 @@ Each topic includes:
 
 ## How it is laid out
 
-LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the fifty-two labs grouped by family. On a phone the plate stays in view while the page scrolls.
+LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the sixty-four labs grouped by family. On a phone the plate stays in view while the page scrolls.
 
 SoundSim has a Listen box on each topic that plays what the model shows. It is off until you tick it.
 
 Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
-Search covers all fifty-two labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
+Search covers all sixty-four labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
 ## Run it
 
@@ -82,7 +94,7 @@ Open `index.html` in a modern browser. No build step or server is needed.
 
 ## Files
 
-- `index.html`: the whole app. In the forty-seven labs from AstroSim to SpaceSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
+- `index.html`: the whole app. In the labs from AstroSim to BikeSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
 - `demo.mp4` (on the `app-data` branch), `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
