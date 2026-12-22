@@ -53,7 +53,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
 | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | `games/wick/` |
 | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | `games/tansy-hollow/` |
-| **Rain Walk** A quiet first-person walk through 116 places in up to 4K, from a rainy jungle river to a lava field, an old library and Mars | `games/rain-walk/` |
+| **Rain Walk** A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars | `games/rain-walk/` |
 | **The Listening Dark** A bat finds its lost colony by echo, in caves where every sound is heard | `games/listening-dark/` |
 | **Lanternwake** Row through a drowned city at night, lighting lamps and carrying lost voices home | `games/lanternwake/` |
 | **A Walk in the Woods** A stroll through 500 places in 355 painted styles, with a camera and field notes | `games/walk-in-the-woods/` |

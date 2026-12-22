@@ -481,9 +481,11 @@ GLSL.domeF=GLSL.common+`uniform float uCloud,uLine,uStars;varying vec3 vD;void m
     c+=au*uAurora*.62;}
   if(uStars>.01&&(e>-.05||uFarK<.0001)){ // Milky Way, stars and the odd meteor
     vec3 bn=normalize(vec3(.62,.30,-.18));float bd=dot(V,bn);float band=exp(-bd*bd*14.);
-    vec2 g=vec2(atan(V.z,V.x),V.y*1.4);float d1=texture2D(uNoise,g*vec2(.35,.6)+.1).r,d2=texture2D(uNoise,g*vec2(1.3,1.7)).g,d3=texture2D(uNoise,g*vec2(3.7,4.1)).b;
-    float cloud=band*smoothstep(.30,.85,d1*.6+d2*.35+d3*.18)*(.35+.9*d3);
-    vec3 neb=mix(vec3(.030,.085,.24),vec3(.10,.13,.40),d2)*cloud*2.6+vec3(.30,.34,.55)*pow(cloud,3.)*1.1;
+    vec3 bt=normalize(cross(bn,vec3(0.,1.,0.))),bu=cross(bn,bt);float ta=dot(V,bt),ua=dot(V,bu),w=smoothstep(.35,.65,ta*ta);vec2 g=vec2(ta,bd),k=vec2(ua+.31,bd);
+    #define MW(S,O,C) mix(texture2D(uNoise,g*S+O).C,texture2D(uNoise,k*S+O).C,w)
+    float n1=MW(vec2(.42,.6),.1,r),n2=MW(vec2(1.2,1.7),.4,g),n3=MW(vec2(3.3,4.2),.0,b),n4=MW(vec2(9.,11.),.2,r);
+    float wide=exp(-bd*bd*20.),core=exp(-bd*bd*85.),lane=smoothstep(.42,.66,n2*.55+n3*.45)*exp(-(bd+.035)*(bd+.035)*70.);
+    vec3 neb=(vec3(.055,.090,.200)*wide*(.45+1.1*n1)+vec3(.40,.34,.36)*core*(.35+1.1*n2)*(.6+.8*n3))*(1.-.80*lane)*(.72+.56*n4)*1.5;
     float up=smoothstep(.0,.30,e);neb+=vec3(.010,.050,.090)*smoothstep(.55,.02,e);
     vec3 st=vec3(0.);for(int i=0;i<3;i++){float S=i==0?46.:i==1?90.:170.;vec3 q=V*S;vec3 cl=floor(q);vec2 id=vec2(cl.x+cl.z*57.,cl.y+cl.z*13.);float h=hash1(id);
       if(h>(i==0?.94:i==1?.90:.80-.25*band)){vec3 o=vec3(hash1(id+3.),hash1(id+7.),hash1(id+11.))*.6+.2;float dd=length(q-cl-o);float tw=.7+.3*sin(uTime*(1.5+h*3.)+h*90.);
