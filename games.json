@@ -2839,7 +2839,7 @@
         "Survival",
         "First person"
       ],
-      "version": "3.3.0",
+      "version": "3.4.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2850,11 +2850,11 @@
       "cover": "games/wild/art/cover.jpg",
       "hero": "games/wild/art/hero.jpg",
       "shots": [
+        ["games/wild/art/shot23.jpg", "Dusk at the coke ovens. The rod shows how far the air has to rise"],
         ["games/wild/art/shot16.jpg", "Walking with the paper map open, New River Gorge"],
         ["games/wild/art/shot17.jpg", "Sitting down to warm cold hands"],
-        ["games/wild/art/shot18.jpg", "Under the New River"],
-        ["games/wild/art/shot22.jpg", "The pack, with what each kind weighs and how long your food will last"],
-        ["games/wild/art/shot21.jpg", "The map, with your markers and every place listed beside it"],
+        ["games/wild/art/shot24.jpg", "The pack, with what each kind weighs and how long your food will last"],
+        ["games/wild/art/shot25.jpg", "The map, with your markers and every place listed beside it"],
         ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
         ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
         ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
@@ -2866,6 +2866,7 @@
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
         "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
+        "The screens are drawn like a survey map sheet. A leveling rod at the edge of the view shows your height, tonight’s line, and the air as it climbs.",
         "Patch 1.2 adds 100 more: take everything in reach at once, make a thing and its parts in one press, move buildings, tidy and light a whole camp, find anything from one box, metric units, dark pages, new controller buttons and a pause key.",
         "Patch 1.1 adds 100 quality of life changes: search, sort and star your pack, make things in batches, use what is in baskets close by, put markers on the map, change any key, and saves you can go back to or move to another device.",
         "Patch 1.0 adds 100 changes to how it feels in first person: your own body when you look down, weight and breath in every step, climbing, sliding, dodging, diving, charged swings, timed blocks and attacks you can read and step away from. The full list is on the title screen.",
@@ -2873,6 +2874,7 @@
         "The rivers, trails, roads, lakes, coasts, cliffs and place names come from OpenStreetMap. Hill heights are estimated, and the settlements, people and supplies are invented."
       ],
       "features": [
+        "A leveling rod that shows your height against the rising air",
         "Move buildings and run a camp in a few presses",
         "Search, sort and craft in batches",
         "Map markers, any key you like, and earlier saves",
