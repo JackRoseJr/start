@@ -2,6 +2,119 @@
   "library": "Game library",
   "games": [
     {
+      "id": "wild-and-wonderful",
+      "title": "Wild & Wonderful!",
+      "path": "games/wild-and-wonderful/index.html",
+      "tagline": "Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt.",
+      "genres": [
+        "Racing",
+        "Rally"
+      ],
+      "version": "3.0",
+      "added": "2026-12-21",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/wild-and-wonderful/art/cover.jpg",
+      "hero": "games/wild-and-wonderful/art/hero.jpg",
+      "shots": [
+        [
+          "games/wild-and-wonderful/art/shot1.jpg",
+          "Morris Creek Drive near Clendenin, in the fall"
+        ],
+        [
+          "games/wild-and-wonderful/art/shot2.jpg",
+          "The county quilt, two patches from finished"
+        ],
+        [
+          "games/wild-and-wonderful/art/shot4.jpg",
+          "A postcard from Fayette Station Road"
+        ],
+        [
+          "games/wild-and-wonderful/art/shot3.jpg",
+          "Trough Road in Hardy County at golden hour"
+        ],
+        [
+          "games/wild-and-wonderful/art/shot5.jpg",
+          "Snow on Laneville Road, Tucker County"
+        ],
+        [
+          "games/wild-and-wonderful/art/shot6.jpg",
+          "Fireflies along Seneca Trail South"
+        ]
+      ],
+      "about": [
+        "Every road is real, taken from the map, with at least three in each of West Virginia's 55 counties and twenty stretches of interstate. Finish one and that county's patch is sewn into your quilt.",
+        "A new road of the day comes up at midnight: the same road, direction and vehicle for everyone. Drive it each day to keep a run going.",
+        "Take any road in any season. Leaves blow up behind you in the fall, mist lies in the hollows at dawn, fireflies come out on summer nights, and winter lays snow.",
+        "Race eleven rivals, chase your own ghost, or run a championship across the state in golf carts, mowers, karts, side-by-sides, tractors and more. Times are marked the way golfers mark a card."
+      ],
+      "features": [
+        "196 real roads, all 55 counties",
+        "County quilt",
+        "Road of the day",
+        "Any road in any season",
+        "Postcard maker",
+        "Ghosts, replays and championship",
+        "String band that plays live"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Gas",
+          "RT",
+          "W"
+        ],
+        [
+          "Brake, reverse",
+          "LT",
+          "S"
+        ],
+        [
+          "Handbrake",
+          "B",
+          "Space"
+        ],
+        [
+          "Next view",
+          "Y",
+          "C"
+        ],
+        [
+          "Recover to road",
+          "D-pad down",
+          "R"
+        ],
+        [
+          "Horn",
+          "Click left stick",
+          "H"
+        ],
+        [
+          "Lights",
+          "RB",
+          "L"
+        ],
+        [
+          "Fit the spare",
+          "D-pad up",
+          "J"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Roads, rivers and buildings © OpenStreetMap contributors, under the Open Database License. County outlines from the US Census Bureau by way of us-atlas. 3D graphics by three.js (MIT). Lettering is Archivo, under the SIL Open Font License."
+    },
+    {
       "id": "pocket-ref",
       "title": "Pocket Ref",
       "path": "games/pocket-ref/index.html?library",
