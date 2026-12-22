@@ -3425,6 +3425,110 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics use three.js (MIT)."
+    },
+    {
+      "id": "rain-walk",
+      "title": "Rain Walk",
+      "path": "games/rain-walk/index.html",
+      "tagline": "A quiet walk in the rain, beside a jungle river or up a mountain village lane.",
+      "genres": [
+        "Simulation",
+        "Exploration",
+        "First person"
+      ],
+      "version": "1.0",
+      "added": "2026-12-22",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/rain-walk/art/cover.jpg",
+      "hero": "games/rain-walk/art/hero.jpg",
+      "shots": [
+        [
+          "games/rain-walk/art/shot1.jpg",
+          "The river trail, with clay, ferns and mossy stones"
+        ],
+        [
+          "games/rain-walk/art/shot2.jpg",
+          "The village lane, with rain coming off the roofs"
+        ],
+        [
+          "games/rain-walk/art/shot3.jpg",
+          "Lit windows after dark"
+        ],
+        [
+          "games/rain-walk/art/shot4.jpg",
+          "The trail by headlamp"
+        ]
+      ],
+      "about": [
+        "Pick a place and walk. The river trail is wet red clay above fast water, under trees hung with vines and moss. The village lane climbs past tiled roofs, painted walls and garden fences, with rain pouring off the eaves. Both go on for as long as you do.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain from dry to downpour, bring the mist in, and choose misty morning, day, dusk or night. There is nothing to win."
+      ],
+      "features": [
+        "Two endless places",
+        "Rain, mist and four kinds of light",
+        "Puddles, ripples and roof runoff",
+        "Headlamp and lit windows at night",
+        "Rain, river and footsteps made in code",
+        "Walks by itself or by hand"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Drag the mouse"
+        ],
+        [
+          "Stop or go",
+          "A",
+          "Space"
+        ],
+        [
+          "Hurry",
+          "RT",
+          "Shift"
+        ],
+        [
+          "Less or more rain",
+          "LB / RB",
+          "Weather panel"
+        ],
+        [
+          "Less or more mist",
+          "D-pad down / up",
+          "Weather panel"
+        ],
+        [
+          "Change the light",
+          "Y",
+          "Weather panel"
+        ],
+        [
+          "Sound on or off",
+          "X",
+          "M"
+        ],
+        [
+          "Look straight ahead",
+          "R3",
+          ""
+        ],
+        [
+          "Weather and settings",
+          "Start",
+          "Weather button"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
+      "exit": "own"
     }
   ]
 }

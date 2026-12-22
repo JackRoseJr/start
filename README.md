@@ -51,6 +51,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
 | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |
 | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
+| **Rain Walk** A quiet walk in the rain, beside a jungle river or up a mountain village lane | `games/rain-walk/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
@@ -139,3 +140,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Patch and the Broken Moon, Frizz and the Nine Sunshards, and the Twirl engine are produced by Jack Orville Rose Jr. The engine carries its own copy of three.js (MIT, `games/twirl-engine/vendor/`). Their lettering is Chicle, Bagel Fat One and Figtree, under the SIL Open Font License 1.1, in each game's `fonts/` folder. Their characters, places, music and sounds are made in code.
 - LockDown is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/lockdown); its full source, with the 3.0 changes, is in `games/lockdown/src/`. Everything in it is drawn and sounded in code. Its lettering is Sofia Sans and Vollkorn, under the SIL Open Font License 1.1, with licenses in `games/lockdown/fonts/`.
 - Night and Day is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/night-and-day). `games/night-and-day/engine.bin` is the engine, compressed. Its lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License, in `games/night-and-day/fonts/`.
+- Rain Walk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/rain-walk/vendor/`) and the National Park typeface (SIL Open Font License 1.1, `games/rain-walk/fonts/`). Its places, weather and sounds are made in code.
