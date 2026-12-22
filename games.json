@@ -1005,26 +1005,26 @@
       "cover": "games/biosim-3d/art/cover.jpg",
       "hero": "games/biosim-3d/art/hero.jpg",
       "shots": [
-        ["games/biosim-3d/art/shot1.jpg", "BioSim: inside an animal cell"],
+        ["games/biosim-3d/art/shot1.jpg", "Every part is numbered, with a key under the plate"],
         ["games/biosim-3d/art/shot2.jpg", "Field test: point at the right part"],
         ["games/biosim-3d/art/shot3.jpg", "Then answer against the clock"],
-        ["games/biosim-3d/art/shot5.jpg", "EcoSim: fishing without emptying the sea"],
+        ["games/biosim-3d/art/shot4.jpg", "ChemSim: 200 topics on one index"], ["games/biosim-3d/art/shot5.jpg", "EcoSim: fishing without emptying the sea"],
         ["games/biosim-3d/art/shot6.jpg", "MechSim: planetary gears"],
         ["games/biosim-3d/art/shot7.jpg", "AISim: a robot learning by reward"]
       ],
       "about": [
         "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering or ecology. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
-        "Field test gives you ten specimens against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all fifteen.",
-        "Version 2.1 adds ten labs with 60 topics, from the phases of the Moon to a neural network that trains as you watch. The BioSim film is included."
+        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all fifteen.",
+        "Version 3.0 is laid out like a pocket field guide. Numbers on the model match a printed key, thumb tabs down the edge open each lab, and one index lists every topic. On a phone the model stays in view while you move its controls."
       ],
       "features": ["636 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Archivo and DM Mono, under the SIL Open Font License.",
-      "version": "2.1",
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Alegreya Sans, under the SIL Open Font License.",
+      "version": "3.0",
       "controls": [
-        ["Turn the specimen", "Right stick", "Drag"],
+        ["Turn the model", "Right stick", "Drag"],
         ["Zoom", "LT, RT", "Wheel or pinch"],
         ["Point and press", "Left stick, A", "Mouse"],
-        ["Next or last topic", "LB, RB", "The list on the left"],
+        ["Next or last topic", "LB, RB", "The arrows beside Index"],
         ["Pause", "X", "Space"],
         ["Labels", "Y", "L"],
         ["Wide view", "R3", "W"],

@@ -22,12 +22,18 @@ A single-page 3D simulator with 636 topics across fifteen labs:
 
 Each topic includes:
 - a live 3D simulation with controls
-- a TL;DR summary
+- a plain summary under the title
 - the key ideas, real-world uses, common mistakes and key numbers
 - scenarios to try
 - a 3-question quiz
 - a step-by-step concept animation
 - read-aloud on every section
+
+## How it is laid out
+
+LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. On a phone the plate stays in view while the page scrolls.
+
+Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
 Search covers all fifteen labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
@@ -38,6 +44,8 @@ Open `index.html` in a modern browser. No build step or server is needed.
 ## Files
 
 - `index.html`: the whole app. In the ten newer labs each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
-- `demo.mp4`, `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the header's demo button
+- `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
+- `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
+- `demo.mp4`, `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
 
 Produced by Jack Orville Rose Jr.
