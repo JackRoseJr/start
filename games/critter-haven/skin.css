@@ -1,0 +1,34 @@
+/* Critter Haven: garden-gate skin. Produced by Jack Orville Rose Jr. */
+:root{--bg:rgba(252,246,232,.94);--bg2:#fdf8ec;--bg3:#f4ead3;--line:#e4d6b8;--line2:#d3c19b;--text:#2d3b2a;--muted:#6d7059;--dim:#8b8a70;--accent:#e2703a;--accent-ink:#fff8ea;--teal:#4f8a5b;--bad:#c8402e;--warn:#d8952a;--good:#4f8a5b;--blue:#4a7fae;--font:Nunito,system-ui,sans-serif;--mono:Nunito,system-ui,sans-serif;--hdr:58px;--dock:88px}
+h1,h2,h3,#top .brand,.dialog .story,#storyPanel .ch{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.01em!important}
+button,input,select,.badge,.ing,.note,.card,.detail,.panel,.win,.toast,.nametag,.log,.track,.fill{border-radius:12px}
+button{text-transform:none!important;letter-spacing:0!important;font-weight:700;font-size:13.5px}
+button:hover{background:#f3e6c8;border-color:#c9b283}button:active{background:#ead9b2}
+button.primary{color:#fff8ea}button.primary:hover{background:#cc5e2a}button.primary small{color:#ffe6d2!important}button.green{color:#f6fff2}
+button.sel{background:#fbe3cf;box-shadow:none}input,select{background-color:#fffdf6}
+::-webkit-scrollbar-thumb{background:#d3c19b;border-radius:6px}
+.panel{box-shadow:0 10px 30px rgba(60,48,20,.2);backdrop-filter:none;-webkit-backdrop-filter:none}
+#top{top:10px;left:10px;right:10px;border:1px solid var(--line);border-radius:18px;padding-left:20px}#top .brand{text-transform:none;font-size:20px;font-weight:700}#top .brand::before{display:none}#top .coins{border:0;background:#fbe3cf;border-radius:20px;padding:7px 14px;font-size:14px}
+#top .btns button{border:0;height:42px;border-radius:12px;padding:0 13px}#top .mid{font-family:var(--font);font-size:13.5px}
+#petPanel{left:10px;top:78px;border:1px solid var(--line);border-radius:18px;width:292px;max-height:calc(100vh - 190px)}#petList{right:10px;top:78px;border:1px solid var(--line);border-radius:18px;max-height:calc(100vh - 340px)}#storyPanel{right:10px;top:78px;border:1px solid var(--line);border-radius:18px}
+#storyPanel h3,#petList h4,h4.sec{text-transform:none;letter-spacing:0;font-size:13px;font-family:var(--font)!important;font-weight:800;color:var(--muted)}
+.bar{font-size:13.5px}.bar .track{height:8px;background:#ecdfc2;border-radius:8px}.bar .val{font-size:12.5px}
+.badge{text-transform:none;letter-spacing:0;font-size:12px;background:#f0e5cb;padding:4px 10px}.badge.bad{color:#9c2c1c;background:#fbdcd3}.badge.good{color:#2d6338;background:#dcecd2}
+#petPanel .sub button{font-size:12px;padding:5px 9px}#petPanel h2 button{font-size:12px}
+#actions{left:50%;right:auto;transform:translateX(-50%);bottom:10px;height:74px;border:1px solid var(--line);border-radius:20px;padding:5px;max-width:calc(100vw - 20px);overflow-x:auto;justify-content:flex-start;box-shadow:0 10px 30px rgba(60,48,20,.22)}
+#actions button{border:0!important;font-size:12px;min-width:68px;border-radius:14px;flex:0 0 auto}#actions button .ic{font-size:24px}#actions button:hover{background:#fbe3cf}
+#menu{background:linear-gradient(90deg,rgba(252,246,232,.97) 0,rgba(252,246,232,.93) 36%,rgba(252,246,232,0) 62%)}#menu .box{width:min(560px,100vw);padding:30px 44px}#menu h1{text-transform:none;font-size:clamp(46px,6.6vw,84px);line-height:.95;font-weight:700}#menu h1 span{color:var(--accent)}#menu .tag{font-size:16px;color:#55604a;margin:12px 0 20px}
+#menu .grid{background:none;border:0;gap:10px}#menu .grid button{background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:800}#menu .grid button:hover{background:#fbe9d3}#menu .grid button small{font-size:13px;font-weight:500}#menu .foot{font-size:13.5px}
+#modal{background:rgba(58,50,28,.42)}#modal .win{border-radius:22px}#modal.drawer .win{height:calc(100vh - 88px);margin:78px 10px 10px 0;border:1px solid var(--line)}#modal .head{box-shadow:none;background:#f6ecd4}#modal .head h2{font-size:24px}
+.tabs{border-bottom:0;gap:6px}.tabs button{border:1px solid var(--line);font-size:13px;border-radius:20px;padding:8px 13px}.tabs button.sel{background:var(--accent);color:#fff8ea;border-color:var(--accent)}
+.cards,.presets,.tools{gap:10px;background:none;border:0}.card{background:#fffdf6;border:1px solid var(--line)}.card:hover{background:#fdf1dc}.card .t{font-size:15.5px}.card .d{font-size:13px}.presets button,.tools button{background:#fffdf6;border:1px solid var(--line);font-size:12.5px}.presets button.sel{background:#fbe3cf}
+.steps{color:var(--text)}.note{color:#7a5418;background:#fbeecb;border-left:0}.ing{background:#f4ead3}.ing.miss{color:#9c2c1c}.log{background:#f7eed8}.li.on{background:#fbe3cf}.li:hover{background:#f7ecd3}#petList .chip{border-left:0;border-radius:12px}#petList .chip.on{background:#fbe3cf}#petList .chip:hover{background:#f7ecd3}
+.dialog .story{color:var(--text);font-size:18px}.toast{border-left-width:1px;font-size:14px;font-weight:600}.nametag{background:rgba(253,248,236,.95);border:0;border-radius:14px;font-size:13px;color:var(--text)}
+#ihud{border-top:1px solid var(--line);border-radius:20px;bottom:100px}#ihud .ihint,.ihint,#paradeHint{color:#6d5a2c}.ibar{height:9px;background:#ecdfc2;border-radius:9px}@keyframes nudge{50%{color:#c8502a}}
+#zoomCtl{right:10px;bottom:100px;border:1px solid var(--line);border-radius:16px;overflow:hidden}#zoomCtl button{border-radius:0}#picker{border-radius:18px;overflow:hidden;bottom:100px}
+#vetPanel{right:10px;top:78px;bottom:10px;border:1px solid var(--line);border-radius:18px}#paradeBar{border-radius:18px 18px 0 0}.cookStage{background:radial-gradient(circle at 50% 70%,#f8e6bd,#e8cf9a);border-radius:16px}.fl{text-shadow:0 0 4px #fff,0 0 8px #fff}
+.swatches .sw{border-radius:10px}#fps{display:none!important}.bestFps{display:none}
+#splash.haven{background:#f8efd9;color:#2d3b2a;align-items:center;text-align:center;padding:0 24px;cursor:default}#splash.haven h1{font-size:clamp(46px,8vw,96px);text-transform:none;line-height:1;font-weight:700;color:#2d3b2a}#splash.haven .load{height:8px;background:#e8dabb;border-radius:8px;width:min(300px,70vw)}#splash.haven .load i{border-radius:8px}#splash.haven .sub{color:#6d7059;font-size:17px}
+.leaveBtn{margin-left:auto}
+body.mobile #top{left:0;right:0;top:0;border-radius:0 0 16px 16px}body.mobile #petPanel{left:6px;right:6px;width:auto}body.mobile #menu{background:rgba(252,246,232,.93)}body.mobile #menu .box{padding:24px 18px;width:100%}body.mobile #menu .tag{font-size:14.5px}body.mobile #actions{border-radius:16px}
+@media(max-height:760px) and (min-width:821px){#menu .box{padding:18px 40px}#menu h1{font-size:64px}#menu .grid button{padding:11px 14px}}
