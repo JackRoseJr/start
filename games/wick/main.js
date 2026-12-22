@@ -1,7 +1,7 @@
 /* State, field movement, story, side missions, the world map and the main loop. */
 const fresh = () => ({ v: 1, area: 'town', pos: [10.5, 18.8, .78], team: ['wick'], hp: { wick: 42 }, lvl: 1, xp: 0, coins: 20, glow: 20, maxGlow: 20, boost: { hp: 0, atk: 0, def: 0 }, bag: { honey: 3, oil: 1, kindling: 1 }, flags: {}, opened: [], pickles: [], lamp: { area: 'town', x: 11.4, z: 12.6, f: .7 }, open: ['town'], best: 0, bests: {}, heard: {}, time: 0, socks: [], charms: [], worn: {}, pantry: {}, seen: {}, fish: {}, badges: [], chats: [], signs: [], gauge: 0, ng: 0, bells: 0, bounty: null, slot: 0, tickets: 0, hats: [], hat: {}, dyes: ['coral'], dye: 'coral', whack: 0, encore: 0, fairWins: {},
   stats: { perfect: 0, good: 0, miss: 0, battles: 0, streak: 0, teams: 0, fled: 0, dazzling: 0, clean: 0, golden: 0, coins: 0, spent: 0, lost: 0, crates: 0, fish: 0, cooked: 0, bounties: 0 },
-  opts: { diff: 1, time: 0, hold: false, speed: 0, mv: 4, sv: 4, text: 1, big: false, cam: 1, ring: false, shake: true, rumble: true, ab: false, map: !matchMedia('(max-width: 560px)').matches, guide: true, chat: true, weather: true, q: 0, clay: false, hop: true, fps: false } });
+  opts: { diff: 1, time: 0, hold: false, speed: 0, mv: 4, sv: 4, text: 1, big: false, cam: 1, ring: false, shake: true, rumble: true, ab: false, map: !matchMedia('(max-width: 560px)').matches, guide: true, chat: true, weather: true, edge: true, q: 0, clay: false, hop: true, fps: false } });
 /* Loads any save, including ones made before this patch. */
 function revive(d) { const s = Object.assign(fresh(), d), f = fresh(); s.stats = { ...f.stats, ...d.stats }; s.opts = { ...f.opts, ...d.opts }; if (d.opts && d.opts.easy) s.opts.time = 1; delete s.opts.easy; s.boost = { ...f.boost, ...d.boost }; if (s.flags.fin && !s.open.includes('fair')) s.open = [...s.open, 'fair']; if (!AREAS[s.area]) { s.area = 'town'; s.pos = f.pos; } return s; }
 /* Inside the game library the game opens with ?library in the address and can send the player back. */
@@ -32,7 +32,7 @@ function bitsTick(dt) { const m = PM[view.scene.uuid]; bits.forEach((b, i) => { 
 
 /* ---- player ---- */
 const P = { x: 0, y: 0, z: 0, vy: 0, f: 0, ground: true, on: null, safe: [0, 0, 0], moving: false }, trail = []; let team3 = {}, target = null, race = null;
-const joy = { x: 0, y: 0 };
+const joy = { x: 0, y: 0 }; let joyDrop = () => { };
 const tileH = (x, z) => { const A = L.A; x = Math.floor(x); z = Math.floor(z); return x < 0 || z < 0 || x >= A.W || z >= A.H ? 0 : L.H.h[z * A.W + x]; };
 function surface(x, z, feet, step, r = .2) { // highest standable height under a square footprint, or null if blocked
   let best = 0, low = 9e9, raft = null;
@@ -69,7 +69,7 @@ const jumpHeld = () => held.has('jump') || Pad.jump || touchJump; let touchJump 
 function leap() { P.vy = 7.8; P.ground = false; P.on = null; P.late = 0; P.want = 0; P.hop = true; P.sq = -1; Snd.fx('jump'); }
 /* Characters are posed on this clock; with Claymation on it ticks twelve times a second. */
 const pose = () => S.opts.clay ? Math.floor(clock * 12) / 12 : clock;
-async function run(fn) { busy++; skipScene = false; try { await fn(); } finally { busy--; skipScene = false; hud(); } }
+async function run(fn) { letGo(); busy++; skipScene = false; try { await fn(); } finally { busy--; skipScene = false; hud(); } }
 function bonk() { const w = team3.wick; if (w.swing > .3) return; w.swing = 1; Snd.fx('swing'); const x = P.x + Math.sin(P.f) * .75, z = P.z + Math.cos(P.f) * .75; if (whack) return whackBonk(x, z); for (const c of L.crates) if (Math.hypot(c.x - x, c.z - z) < .95 && Math.abs(c.y - P.y) < 1) return void wait(.12).then(() => smash(c)); for (const f of L.foes) if (Math.hypot(f.m.position.x - x, f.m.position.z - z) < 1 && Math.abs(f.m.position.y - P.y) < 1.2) { f.m.flash = 1; burst(f.m.position.clone().add(new V3(0, .7, 0)), '#ffe08a', 16, 4); return fight(f, true); } }
 async function fight(f, first) { if (busy) return; const r = await battle(f.t, { first, gold: f.gold }); if (r === 'win') { L.group.remove(f.m); L.foes.splice(L.foes.indexOf(f), 1); } else if (r === 'ran') f.calm = 4; }
 
@@ -93,12 +93,14 @@ function field(dt) {
   const free = mode === 'field' && !busy && !H.length; let mx = 0, my = 0;
   if (free) { mx = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0) + joy.x + Pad.x; my = (held.has('down') ? 1 : 0) - (held.has('up') ? 1 : 0) + joy.y + Pad.y; }
   const ml = Math.hypot(mx, my); P.moving = ml > .15;
+  /* Walking stops at the water's edge. Jumping, rafts and updrafts still carry you over it. */
+  const dry = (x, z) => { if (!P.ground || !S.opts.edge) return true; const s = surface(x, z, P.y, .55); return !s || s.y > .05 || L.drafts.some(q => Math.hypot(x - q.x, z - q.z) < q.r + .5); };
   if (P.moving) {
     const k = Math.min(1, ml) / ml * 4.3 * dt, dx = (mx + my) * .7071 * k, dz = (my - mx) * .7071 * k; P.f = turn(P.f, Math.atan2(dx, dz), dt * 14); const step = P.ground ? .55 : .14;
-    for (const [a, b] of [[dx, 0], [0, dz]]) { let X = P.x + a, Z = P.z + b, ok = true; for (const s of L.solids) { const d = Math.hypot(X - s[0], Z - s[1]), m = s[2] + .2; if (d < m && d > .001 && P.y < tileH(s[0], s[1]) + 1.2 && P.y > tileH(s[0], s[1]) - 1) { X = s[0] + (X - s[0]) / d * m; Z = s[1] + (Z - s[1]) / d * m; } } if (surface(X, Z, P.y, step)) { P.x = X; P.z = Z; } }
+    for (const [a, b] of [[dx, 0], [0, dz]]) { let X = P.x + a, Z = P.z + b, ok = true; for (const s of L.solids) { const d = Math.hypot(X - s[0], Z - s[1]), m = s[2] + .2; if (d < m && d > .001 && P.y < tileH(s[0], s[1]) + 1.2 && P.y > tileH(s[0], s[1]) - 1) { X = s[0] + (X - s[0]) / d * m; Z = s[1] + (Z - s[1]) / d * m; } } if (surface(X, Z, P.y, step) && dry(X, Z)) { P.x = X; P.z = Z; } }
   }
   if (free && P.ground && !P.on) {
-    for (const q of L.belts) if (P.x > q.x0 && P.x < q.x1 && P.z > q.z0 && P.z < q.z1 && Math.abs(P.y - q.y) < .2 && surface(P.x + q.vx * dt, P.z + q.vz * dt, P.y, .55)) { P.x += q.vx * dt; P.z += q.vz * dt; }
+    for (const q of L.belts) if (P.x > q.x0 && P.x < q.x1 && P.z > q.z0 && P.z < q.z1 && Math.abs(P.y - q.y) < .2 && surface(P.x + q.vx * dt, P.z + q.vz * dt, P.y, .55) && dry(P.x + q.vx * dt, P.z + q.vz * dt)) { P.x += q.vx * dt; P.z += q.vz * dt; }
     for (const q of L.pads) if (Math.hypot(P.x - q.x, P.z - q.z) < .62 && Math.abs(P.y - q.y) < .3) { P.vy = q.v; P.ground = false; q.s = 1; Snd.fx('boing'); burst(new V3(q.x, q.y + .3, q.z), '#fff6e6', 14, 3); }
   }
   if (P.ground) { P.late = .1; if (P.want > 0 && free) leap(); } else { P.late -= dt; P.want -= dt; if (P.hop && S.opts.hop && P.vy > 3.4 && P.vy < 6.6 && !jumpHeld()) { P.vy = 3.4; P.hop = false; } }
@@ -110,7 +112,7 @@ function field(dt) {
     if (P.ground) { if (g.y > P.y - .3 && g.y > .05) { P.y = lerp(P.y, g.y, Math.min(1, dt * 22)); if (Math.abs(P.y - g.y) < .02) P.y = g.y; P.on = g.raft; if (!g.raft && g.flat) P.safe = [P.x, g.y, P.z]; } else { P.ground = false; P.vy = 0; P.on = null; } }
     if (!P.ground) { P.vy -= 22 * dt; P.y += P.vy * dt; if (P.vy <= 0 && g.y > .05 && P.y <= g.y) { P.y = g.y; P.ground = true; P.vy = 0; P.hop = false; P.sq = 1; P.on = g.raft; burst(new V3(P.x, P.y + .05, P.z), '#fff6e6', 4, 1.2); } }
   } else P.y += .02;
-  if (P.y < -.05 && !busy) { Snd.fx('splash'); burst(new V3(P.x, .2, P.z), '#dff7f2', 24, 4); Pad.rumble(.5, 200); run(async () => { P.vy = 0; P.ground = true; await iris(false, .25); place(P.safe[0], P.safe[2], P.f); toast(pick(L.A.sky ? ['The clouds put you back. They seemed annoyed.', 'You fell off the sky.', 'Lamps: famously not kites.'] : L.A.dream ? ['You had the falling dream. Classic.', 'You woke up. Then you did not.'] : ['Lanterns: famously not submarines.', 'Glug.', 'The fish were not impressed.', 'You put the "wet" in "wet lantern".'])); await iris(true, .25); }); }
+  if (P.y < -.05 && !busy) { letGo(); Snd.fx('splash'); burst(new V3(P.x, .2, P.z), '#dff7f2', 24, 4); Pad.rumble(.5, 200); run(async () => { P.vy = 0; P.ground = true; await iris(false, .25); place(P.safe[0], P.safe[2], P.f); toast(pick(L.A.sky ? ['The clouds put you back. They seemed annoyed.', 'You fell off the sky.', 'Lamps: famously not kites.'] : L.A.dream ? ['You had the falling dream. Classic.', 'You woke up. Then you did not.'] : ['Lanterns: famously not submarines.', 'Glug.', 'The fish were not impressed.', 'You put the "wet" in "wet lantern".'])); await iris(true, .25); }); }
   // party follows in your footsteps
   const last = trail[0]; if (!last || Math.hypot(last[0] - P.x, last[2] - P.z) > .08 || Math.abs(last[1] - P.y) > .12) trail.unshift([P.x, P.y, P.z, P.f]); if (trail.length > 60) trail.length = 60;
   S.team.slice(0, 3).forEach((id, i) => { const m = team3[id]; if (!m) return; const q = i ? trail[Math.min(trail.length - 1, i * 11)] || [P.x, P.y, P.z, P.f] : [P.x, P.y, P.z, P.f]; const mv = i ? Math.hypot(m.position.x - q[0], m.position.z - q[2]) > .02 : P.moving; if (i) m.position.lerp(_v.set(q[0], q[1], q[2]), Math.min(1, dt * 14)); else m.position.set(q[0], q[1], q[2]); m.rotation.y = q[3]; m.tick(pose(), dt, !i && !P.ground ? 'air' : mv ? 'walk' : 'idle'); });
@@ -321,7 +323,8 @@ async function title(d) {
 /* touch controls */
 {
   const pad = $('pad'), nub = $('nub'); let id = null; const mv = e => { const r = pad.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.max(1, Math.hypot(x, y)); joy.x = x / l; joy.y = y / l; nub.style.transform = `translate(${joy.x * 34}px,${joy.y * 34}px)`; };
-  pad.addEventListener('pointerdown', e => { id = e.pointerId; pad.setPointerCapture(id); mv(e); }); pad.addEventListener('pointermove', e => { if (e.pointerId === id) mv(e); }); for (const n of ['pointerup', 'pointercancel']) pad.addEventListener(n, () => { id = null; joy.x = joy.y = 0; nub.style.transform = ''; });
+  joyDrop = () => { id = null; joy.x = joy.y = 0; nub.style.transform = ''; };
+  pad.addEventListener('pointerdown', e => { id = e.pointerId; pad.setPointerCapture(id); mv(e); }); pad.addEventListener('pointermove', e => { if (e.pointerId === id) mv(e); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(n, joyDrop); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (e.pointerId === id) joyDrop(); }); addEventListener('touchend', e => { if (!e.touches.length) joyDrop(); });
   for (const [b, a] of [['btnA', 'ok'], ['btnB', 'jump'], ['btnM', 'menu']]) $(b).addEventListener('pointerdown', e => { e.preventDefault(); press(a); if (a === 'jump') touchJump = true; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) $('btnB').addEventListener(n, () => touchJump = false); for (const b of ['btnA', 'btnB', 'btnM']) $(b).addEventListener('contextmenu', e => e.preventDefault());
 }
 setQuality(small ? 1 : 0); portraits(); $('loading').remove();

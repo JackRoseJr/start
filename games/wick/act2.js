@@ -95,7 +95,7 @@ Object.assign(AREAS, {
     foes: [{ x: 10, z: 8.4, t: ['pickaxel', 'pickaxel'] }, { x: 28.5, z: 11, t: ['rubblette', 'pickaxel'] }, { x: 33.6, z: 12.6, t: ['pickaxel', 'rubblette', 'pickaxel'] }],
     boss: { id: 'fork', x: 31, z: 2.6, r: 2.3 }, crates: [[2.6, 14.4], [12.4, 6.6], [29.6, 15.4], [35.4, 9], [27.6, 5]],
     belts: [[10, 12, 16, 13, 1.7, 0], [30, 9, 30, 15, 0, 1.5]], pads: [[36.3, 10.6, 10.4]],
-    rafts: [[18.55, 12.8], [20.95, 12.8], [23.35, 12.8]].map(([x, z]) => ({ w: 2.1, d: 2, crumb: 1, at: () => [x, 1, z] })),
+    rafts: [[18.5, 12.8], [21, 12.8], [23.5, 12.8]].map(([x, z]) => ({ w: 2.35, d: 2, crumb: 1, at: () => [x, 1, z] })),
     socks: [[11.5, 3.6], [13.6, 18.4], [39, 9.6]], spots: [{ id: 'sign_q', x: 2.7, z: 11.6, label: 'Read', sign: 1 }, { id: 'peb1', x: 6.6, z: 6.8, label: 'Listen', model: 'pebble' }, { id: 'peb2', x: 34.8, z: 5.4, label: 'Listen', model: 'pebble' }, { id: 'peb3', x: 27, z: 18.8, label: 'Listen', model: 'pebble' }],
     glims: [[4, 13], [8.6, 12], [12, 11.5], [15.6, 14.2], [11, 9], [8, 8], [9.5, 5], [12, 4], [7.4, 5.4], [3, 12.6]], enter: [2.9, 12.8, 1.57], exits: [{ r: [-1, 10, 1.7, 16] }]
   },
