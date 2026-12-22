@@ -1,6 +1,6 @@
-# LabSim: fifteen interactive labs in the browser
+# LabSim: twenty-five interactive labs in the browser
 
-A single-page 3D simulator with 636 topics across fifteen labs:
+A single-page 3D simulator with 696 topics across twenty-five labs:
 
 | Lab | Topics |
 |---|---|
@@ -19,6 +19,16 @@ A single-page 3D simulator with 636 topics across fifteen labs:
 | **AeroSim**: flight and space | 6 topics: aircraft controls, the stall, turbofans, helicopters, rocket staging, changing orbit |
 | **CivilSim**: civil engineering | 6 topics: suspension bridges, reinforced concrete, skyscraper dampers, foundations, dams, tunnels |
 | **EcoSim**: ecology | 6 topics: predators and prey, population growth, succession, keystone species, islands, fishing |
+| **SoundSim**: sound and music | 6 topics: building a sound from sine waves, intervals, rhythm, loudspeakers, digital recording, noise cancelling |
+| **PhotoSim**: photography | 6 topics: aperture, shutter speed, how a sensor sees colour, mixing colours, zoom and distance, JPEG |
+| **NetSim**: the internet | 6 topics: packets, routing, error correction, shared keys, Wi-Fi, looking up names |
+| **EconSim**: economics | 6 topics: supply and demand, compound interest, the prisoner's dilemma, auctions, trade, inflation |
+| **MapSim**: maps and navigation | 6 topics: latitude and longitude, map projections, great circles, GPS, contour lines, time zones |
+| **SportSim**: sport | 6 topics: the curving free kick, the basketball shot, drafting, sailing upwind, balancing a bike, the pole vault |
+| **MakeSim**: making things | 6 topics: 3D printing, injection moulding, sand casting, the lathe, weaving, the sewing machine |
+| **MindSim**: the mind | 6 topics: forgetting, chunking, conditioning, the Ames room, reaction time, the wisdom of crowds |
+| **EvoSim**: evolution | 6 topics: genetic drift, new species, the family tree of life, body size, mimicry, showy tails |
+| **HomeSim**: things at home | 6 topics: the door lock, the fridge, the microwave, the toilet, the zip, the smoke alarm |
 
 Each topic includes:
 - a live 3D simulation with controls
@@ -33,9 +43,11 @@ Each topic includes:
 
 LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. On a phone the plate stays in view while the page scrolls.
 
+SoundSim has a Listen box on each topic that plays what the model shows. It is off until you tick it.
+
 Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
-Search covers all fifteen labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
+Search covers all twenty-five labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
 ## Run it
 
@@ -43,7 +55,7 @@ Open `index.html` in a modern browser. No build step or server is needed.
 
 ## Files
 
-- `index.html`: the whole app. In the ten newer labs each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
+- `index.html`: the whole app. In the twenty labs from AstroSim to HomeSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
 - `demo.mp4`, `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu

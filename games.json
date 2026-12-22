@@ -1016,7 +1016,7 @@
       "title": "LabSim",
       "path": "games/biosim-3d/index.html",
       "action": "Open",
-      "tagline": "Fifteen 3D labs with 636 topics, and a field test that asks you to point.",
+      "tagline": "Twenty-five 3D labs with 696 topics, and a field test that asks you to point.",
       "genres": ["Science", "Learning"],
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
@@ -1026,18 +1026,19 @@
         ["games/biosim-3d/art/shot1.jpg", "Every part is numbered, with a key under the plate"],
         ["games/biosim-3d/art/shot2.jpg", "Field test: point at the right part"],
         ["games/biosim-3d/art/shot3.jpg", "Then answer against the clock"],
-        ["games/biosim-3d/art/shot4.jpg", "ChemSim: 200 topics on one index"], ["games/biosim-3d/art/shot5.jpg", "EcoSim: fishing without emptying the sea"],
-        ["games/biosim-3d/art/shot6.jpg", "MechSim: planetary gears"],
-        ["games/biosim-3d/art/shot7.jpg", "AISim: a robot learning by reward"]
+        ["games/biosim-3d/art/shot4.jpg", "ChemSim: 200 topics on one index"], ["games/biosim-3d/art/shot5.jpg", "MapSim: why flights curve over Greenland"],
+        ["games/biosim-3d/art/shot6.jpg", "HomeSim: how a door lock knows its key"],
+        ["games/biosim-3d/art/shot7.jpg", "SportSim: bending a free kick"]
       ],
       "about": [
-        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering or ecology. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
-        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all fifteen.",
-        "Version 3.0 is laid out like a pocket field guide. Numbers on the model match a printed key, thumb tabs down the edge open each lab, and one index lists every topic. On a phone the model stays in view while you move its controls."
+        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering, ecology, sound, photography, the internet, economics, maps, sport, making things, the mind, evolution or the home. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
+        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all twenty-five.",
+        "Version 3.1 adds ten labs with 60 topics. Listen to waves as you build them, time your own reactions, or push a key into a lock and see the pins line up.",
+        "It is laid out like a pocket field guide. Numbers on the model match a printed key, thumb tabs down the edge open each lab, and one index lists every topic. On a phone the model stays in view while you move its controls."
       ],
-      "features": ["636 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
+      "features": ["696 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Alegreya Sans, under the SIL Open Font License.",
-      "version": "3.0",
+      "version": "3.1",
       "controls": [
         ["Turn the model", "Right stick", "Drag"],
         ["Zoom", "LT, RT", "Wheel or pinch"],
