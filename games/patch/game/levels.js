@@ -1,10 +1,12 @@
-// Patch's nine levels, written with the engine's level kit.
+// The first half of each of Patch's worlds, and the bosses, written with the engine's level kit.
 // s = metres along the path, u = metres to the side, h = height.
 import { G } from '../../twirl-engine/core.js';
 import { rig } from '../../twirl-engine/kit.js';
+import { LV2 } from './levels2.js';
 import { Sparks, Chaser, Shard, Ring, Air } from '../../twirl-engine/entities.js';
 
 export const LV = {
+  ...LV2,
   // ---------- WORLD 1: HOLLOW ACRES ----------
   j1: { name: 'Trick or Retreat', kind: 'Pumpkin patch run', world: 0, th: 'acres', par: 80, tip: 'Smash every cauldron in a level and a full-size bar appears by the moon drop.', build() {
     const { b, k, g, x } = rig('acres', 131); b.p.set(0, 0, 4);
@@ -82,7 +84,7 @@ export const LV = {
     g(20, N, f => { k.check(f, 2.5, -1.4); b.block(f, 8, 0, 2.6, 3.2, 0, 1.6); k.jar(f, 8, 0, 'spark', 1.6); b.block(f, 12, 0, 2.6, 3.2, 0, 3); k.jar(f, 12, 0, 'life', 3); }); x(9, { rise: 2 }, f => k.plat(f, 4.5, 0, { w: 3, d: 2.4, h: 1.2, kind: 'move', mv: [0, 0, 2], T: 3.6 })); g(18, N, f => { k.haz(f, 'swing', 6, 0, { T: 2.6 }); k.foe(f, 'molar', 11, 0, { ds: 2.4, sp: 2.8 }); k.stack(f, 15, 0, ['spark', 'spark', 'mystery']); });
     x(12.4, { rise: -1 }, f => { k.sparks(f, 1.5, 0, 7, 1.5, 2.2); k.foe(f, 'bat', 6, 0, { h: 3, r: 2 }); }); g(16, N, f => { k.foe(f, 'hatling', 5, 0, { ds: 2 }); k.haz(f, 'press', 11, 0, { w: 3, T: 2.3 }); k.jar(f, 14); }); b.turn('N'); b.cam = 'into'; g(20, { w: 8 }, f => { k.row(f, 4, [-2.4, 2.4], 'mystery'); k.end(f, 11); }); return k.done();
   } },
-  w3: { name: 'Broom Service', kind: 'Broom flight', world: 2, th: 'sky', par: 48, tip: 'Fly through rings for a burst of speed. Twirl or jump to throw sweets.', build() {
+  w3: { name: 'Broom Service', kind: 'Broom flight', fly: 1, world: 2, th: 'sky', par: 48, tip: 'The last delivery before the clinic. Percy would like it noted that he hates heights.', build() {
     const { b, k } = rig('sky', 997); b.cam = 'fly'; b.p.set(0, 0, 0); const LEN = 800; b.gap(LEN, { bare: 1 }, f => {
       const A = (t, s, u, h, o) => G.addEnt(new Air(t, f.at(s, u, h), o)), R = (s, u, h) => G.addEnt(new Ring(f.at(s, u, h)));
       [[42, 0, 1], [74, 4, 2], [106, -3, 0], [150, 0, 3], [190, -5, 1], [270, 4, -1], [312, 0, 3], [350, -4, 1], [430, 0, 0], [468, 5, 2], [505, 0, 4], [600, -4, 0], [640, 0, 2], [690, 4, 1], [740, 0, 1]].forEach(r => { R(...r); k.ring(f, r[0], r[1], 6, 1.1, r[2] - .75); });
@@ -96,5 +98,7 @@ export const LV = {
   b2: { name: 'Granny Ladle', kind: 'Boss', world: 1, boss: 2, th: 'brew', tip: 'If the soup glows, send it back to the kitchen.' },
   b3: { name: 'Dr. Grimsby Molar', kind: 'Final boss', world: 2, boss: 3, th: 'clinic', tip: 'Everyone has a sweet tooth. Even him.' },
 };
-export const ORDER = [['j1', 'j2', 'j3', 'b1'], ['s1', 's2', 's3', 'b2'], ['w1', 'w2', 'w3', 'b3']];
+export const ORDER = [['j1', 'j2', 'j4', 'j3', 'j5', 'j6', 'b1'], ['s1', 's2', 's4', 's3', 's5', 's6', 'b2'], ['w1', 'w2', 'w4', 'w5', 'w3', 'w6', 'b3']];
+/** How many moon drops there are to find. */
+export const DROPS = ORDER.flat().filter(k => !LV[k].boss).length;
 export const WORLDS = ['Hollow Acres', 'Witchwater Bog', 'Toothache Heights'];

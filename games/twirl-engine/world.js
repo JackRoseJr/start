@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { M, makeWater } from './gfx.js';
 import { V, G, clamp, lerp, smooth, noise, fbm, rng, TAU } from './core.js';
-import { once, tint, mesh, colr } from './rig.js';
+import { once, tint, mesh, colr, sound } from './rig.js';
 import { GAME } from './game.js';
 
 // ---------- collision ----------
@@ -127,7 +127,7 @@ export class Builder {
   spots(f, w, list, dens = 1) { for (const [k, n, e0, e1, s0, s1] of list) { const N = n * f.len * dens; for (let i = 0; i < N; i++) { if (i + 1 > N && this.R() > N - i) break; const sd = this.R() < .5 ? -1 : 1, u = sd * (w / 2 - this.r(e1, e0)), p = f.at(this.R() * f.len, u); this.inst(k, p.x, p.y - .02, p.z, this.r(s1, s0)); } } }
   finish() {
     for (const k in this.buck) { const b = this.buck[k], g = mergeGeometries(b.g.map(attrs)); g.deleteAttribute('uv'); const m = mesh(g, b.mat); this.root.add(m); b.g = null; }
-    for (const k in this.ins) { const { k: n, m } = this.ins[k], [mt, fn, o] = GAME.props[n], I = new THREE.InstancedMesh(once('prop' + n, fn), mat(mt), m.length); m.forEach((x, i) => I.setMatrixAt(i, x)); I.castShadow = !o?.nosh; I.receiveShadow = true; I.computeBoundingSphere(); this.root.add(I); }
+    for (const k in this.ins) { const { k: n, m } = this.ins[k], [mt, fn, o] = GAME.props[n], I = new THREE.InstancedMesh(sound(once('prop' + n, fn)), mat(mt), m.length); m.forEach((x, i) => I.setMatrixAt(i, x)); I.castShadow = !o?.nosh; I.receiveShadow = true; I.computeBoundingSphere(); this.root.add(I); }
     this.buck = {}; this.ins = {}; this.length = this.s;
   }
   /** Nearest rail distance for a point; hint keeps it local. */

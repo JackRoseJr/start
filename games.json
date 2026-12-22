@@ -240,7 +240,7 @@
         "3D",
         "Adventure"
       ],
-      "version": "1.0",
+      "version": "2.0",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -256,39 +256,47 @@
         ],
         [
           "games/patch/art/shot2.jpg",
-          "Glowing slime in Witchwater Bog"
+          "Plaque Attack: a gobstopper with eleven layers and no manners"
         ],
         [
           "games/patch/art/shot3.jpg",
-          "Swinging axes above Toothache Heights"
+          "Crop Duster, over floating pumpkin islands"
         ],
         [
           "games/patch/art/shot4.jpg",
-          "Dr. Grimsby Molar will see you now"
+          "Leap of Broth: pumpkins float, for a while"
         ],
         [
           "games/patch/art/shot5.jpg",
-          "Broom flight past the broken moon"
+          "The big wheel at Stalk Market"
         ],
         [
           "games/patch/art/shot6.jpg",
-          "Grave Mistake: tombstones that fall over on purpose"
+          "Soot the cat on the midnight rooftops"
         ],
         [
           "games/patch/art/shot7.jpg",
-          "Granny Ladle serves the soup"
+          "Riding the cold green breath of the crypt"
+        ],
+        [
+          "games/patch/art/shot8.jpg",
+          "The potion works in Double Double Trouble"
+        ],
+        [
+          "games/patch/art/shot9.jpg",
+          "Dr. Grimsby Molar will see you now"
         ]
       ],
       "about": [
-        "Every Halloween, Doorstep Hill hoists the Harvest Moon, which is made entirely of candy. Dr. Grimsby Molar, a skeleton dentist, has smashed it and filed the nine pieces away. Patch, a white pumpkin who carved himself without a mirror, sets out to knock on every door in the county with Percy, a ghost who is scared of most things.",
-        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, cross graves that fall over on purpose, and fly a broom past the broken moon. Each of the three worlds ends with a boss: Lord Bucket, Granny Ladle and the doctor himself.",
+        "Every Halloween, Doorstep Hill hoists the Harvest Moon, which is made entirely of candy. Dr. Grimsby Molar, a skeleton dentist, has smashed it and filed the eighteen pieces away. Patch, a white pumpkin who carved himself without a mirror, sets out to knock on every door in the county with Percy, a ghost who is scared of most things.",
+        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, cross graves that fall over on purpose, step onto a haunted big wheel, and fly a broom over floating pumpkin islands. Each of the three worlds has six levels and ends with a boss: Lord Bucket, Granny Ladle and the doctor himself.",
         "Smash every cauldron in a level to win a full-size bar, then come back for a gold fang on the clock."
       ],
       "features": [
-        "9 levels in 3 worlds",
+        "18 levels in 3 worlds",
         "3 boss fights",
         "Full story",
-        "Runs, chases, rides and a broom flight",
+        "Runs, chases, cat rides and broom flights",
         "Time trials",
         "Up to 4K"
       ],
@@ -342,7 +350,7 @@
         "3D",
         "Adventure"
       ],
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "input": [
         "Controller",

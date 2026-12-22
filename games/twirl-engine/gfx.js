@@ -13,9 +13,11 @@ export const U = {
   uFogD: { value: .008 }, uFogY: { value: -4 }, uFogH: { value: 5 }, uFogLow: { value: .6 }, uP: { value: V() }, uRim: { value: new THREE.Color() },
 };
 const HEAD = `uniform float uTime;uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uFogCol;uniform vec3 uFogSun;uniform float uFogD;uniform float uFogY;uniform float uFogH;uniform float uFogLow;uniform vec3 uP;uniform vec3 uRim;varying vec3 vWPos;`;
+// One bad pixel would be smeared over the whole screen by the glow, so none may leave a material.
+const SAFE = 'if(!(gl_FragColor.r+gl_FragColor.g+gl_FragColor.b<1e6))gl_FragColor.rgb=uFogCol;gl_FragColor.rgb=clamp(gl_FragColor.rgb,vec3(0.),vec3(60.));';
 const FOG = `{vec3 fv=vWPos-cameraPosition;float fd=length(fv);vec3 fdir=fv/fd;float f=1.-exp(-pow(fd*uFogD,1.6));
   float lo=smoothstep(uFogY+uFogH,uFogY-uFogH,vWPos.y)*uFogLow*(1.-exp(-fd*.05));f=max(f,lo);
-  vec3 fc=mix(uFogCol,uFogSun,pow(max(dot(fdir,uSun),0.),5.)*.85);gl_FragColor.rgb=mix(gl_FragColor.rgb,fc,clamp(f,0.,1.));}`;
+  vec3 fc=mix(uFogCol,uFogSun,pow(max(dot(fdir,uSun),0.),5.)*.85);gl_FragColor.rgb=mix(gl_FragColor.rgb,fc,clamp(f,0.,1.));${SAFE}}`;
 
 /** Adds fog, rim light, wind, leaf glow and textured surfaces to a stock material. */
 export function patch(m, o = {}) {
@@ -24,7 +26,7 @@ export function patch(m, o = {}) {
     Object.assign(s.uniforms, U, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${HEAD}\n${o.tri ? 'varying vec3 vTP;varying vec3 vTN;' : ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        ${o.tri ? 'vTP=position;vTN=normal;' : ''}
+        ${o.tri ? 'vTP=position;vTN=dot(normal,normal)<1e-6?vec3(0.,1.,0.):normal;' : ''}
         ${o.wind ? `{float sw=uv.y;vec3 ip=vec3(0.);
           #ifdef USE_INSTANCING
           ip=instanceMatrix[3].xyz;
@@ -32,6 +34,7 @@ export function patch(m, o = {}) {
           float ph=ip.x*.35+ip.z*.27;float g=sin(uTime*1.3+ph)+.5*sin(uTime*3.1+ph*2.7+position.x*2.);
           transformed.x+=g*sw*${(o.wind * .09).toFixed(3)};transformed.z+=cos(uTime*1.7+ph)*sw*${(o.wind * .06).toFixed(3)};
           ${o.push ? 'float pd=distance(ip.xz,uP.xz);float pu=(1.-smoothstep(.2,1.2,pd))*step(abs(ip.y-uP.y),1.);transformed.y*=1.-.65*pu;' : ''}}` : ''}`)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nif(dot(objectNormal,objectNormal)<1e-6)objectNormal=vec3(0.,1.,0.);')
       .replace('#include <fog_vertex>', 'vWPos=transpose(mat3(viewMatrix))*mvPosition.xyz+cameraPosition;');
     let f = s.fragmentShader.replace('#include <common>', `#include <common>\n${HEAD}\n${o.tri ? 'varying vec3 vTP;varying vec3 vTN;uniform sampler2D tTop;uniform sampler2D tSide;uniform vec2 uTS;uniform float uBump;uniform mat3 normalMatrix;vec3 triN;' : ''}`);
     if (o.tri) {
@@ -131,10 +134,10 @@ void main(){vec3 d=normalize(vD);float y=d.y;vec3 c=mix(uLow,uMid,smoothstep(-.0
  if(uMoon>0.){float m=smoothstep(uMs,uMs+.0004,sd);if(uBite>0.){vec3 mr=normalize(cross(vec3(0.,1.,0.),uSun)),mu=cross(uSun,mr);float R=sqrt(2.*(1.-uMs));vec2 q=vec2(dot(d,mr),dot(d,mu))/R;for(int i=0;i<5;i++){float a=.35+float(i)*.36;m*=smoothstep(.0,.03,length(q-vec2(cos(a),sin(a))*(1.32-.42*uBite))-.36);}}vec3 mc=vec3(1.,.95,.8)*(.9+.25*fb(d.xy*60.));c+=uSunCol*(pow(sd,60.)*.22+pow(sd,500.)*.35)*(1.-m);c=mix(c,mc*mix(1.05,.72,smoothstep(.12,.4,fb(d.xy*22.))),m*uMoon);}
  else{c+=uSunCol*(pow(sd,900.)*7.+pow(sd,90.)*.5+pow(sd,8.)*.16);}
  if(uCloud>0.&&y>0.){vec2 p=d.xz/(y+.12)*1.1+uTime*.006;float n=fb(p*1.3+fb(p*2.)*.6);float k=smoothstep(.62-.3*uCloud,.95,n+.12);float lit=clamp(.55+(n-fb(p*1.3+uSun.xz*.22+fb(p*2.)*.6))*2.4,0.,1.);vec3 cc=mix(uMid*.72,uMoon>0.?uMid*1.1+uLow*.35:vec3(1.)*.55+uSunCol*.5,lit);c=mix(c,cc,k*smoothstep(.0,.16,y)*.92);}
- float az=atan(d.x,-d.z);
+ float az=atan(d.x+1e-5,-d.z);
  for(int i=0;i<3;i++){float fi=float(i);float r=.17-fi*.05+(.15-fi*.03)*(fb(vec2(az*(3.+fi*2.2)+fi*9.,fi*4.))-.5)*1.7;float m=smoothstep(r+.004,r-.004,y)*uRid;vec3 rc=mix(mix(uFogCol,uFogSun,pow(sd,4.)*.7),uRidge,.22+.24*fi);rc=mix(uFogCol,rc,smoothstep(-.08,.14,y)*.7+.3);c=mix(c,rc,m);}
  c=mix(c,mix(uFogCol,uFogSun,pow(sd,4.)*.6),smoothstep(.02,-.14,y));
- gl_FragColor=vec4(c,1.);}`;
+ gl_FragColor=vec4(clamp(c,vec3(0.),vec3(60.)),1.);}`;
 export function makeSky(t) {
   const C = c => new THREE.Color(c), u = { ...U, uTop: { value: C(t.top) }, uMid: { value: C(t.mid) }, uLow: { value: C(t.low) }, uRidge: { value: C(t.ridge) }, uCloud: { value: t.cloud ?? .5 }, uStars: { value: t.stars ?? 0 }, uAur: { value: t.aurora ?? 0 }, uMoon: { value: t.moon ?? 0 }, uRid: { value: t.rid ?? 1 }, uMs: { value: t.moonSize ?? .9972 }, uBite: { value: typeof t.bite === 'function' ? t.bite() : t.bite ?? 0 } };
   const m = new THREE.Mesh(new THREE.SphereGeometry(600, 48, 32), new THREE.ShaderMaterial({ uniforms: u, side: THREE.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}', fragmentShader: SKYF }));
@@ -220,7 +223,7 @@ const PRE = {
 };
 export class Gfx {
   constructor(canvas) {
-    const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    const r = this.r = this.open(canvas);
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = false;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(52, 1, .15, 900); this.scale = 1; this.ft = 16; this.ftT = 0;
     this.pm = new THREE.PMREMGenerator(r);
@@ -241,15 +244,24 @@ export class Gfx {
         gl_FragColor=vec4(c,1.);}` };
     addEventListener('resize', () => this.size());
   }
+  /** Ask for the fast graphics card first, then settle for whatever the browser will give. */
+  open(canvas) {
+    let err; for (const o of [{ powerPreference: 'high-performance' }, {}, { precision: 'mediump' }]) try { return new THREE.WebGLRenderer({ canvas, antialias: false, stencil: false, ...o }); } catch (e) { err = e; const c = canvas.cloneNode(); canvas.replaceWith(c); canvas = c; }
+    throw Object.assign(err, { webgl: true });
+  }
+  /** Is the picture blank? Reads a few pixels straight after a frame. */
+  blank() { const g = this.r.getContext(), [w, h] = this.res, b = new Uint8Array(4); let m = 0; for (let i = 1; i < 6; i++) for (let j = 1; j < 5; j++) { g.readPixels(Math.floor(w * i / 6), Math.floor(h * j / 5), 1, 1, g.RGBA, g.UNSIGNED_BYTE, b); m = Math.max(m, b[0], b[1], b[2]); } return m < 6; }
+  /** Drop the effects a graphics card is most likely to refuse. Returns false when there is nothing left to drop. */
+  simplify() { this.plain = (this.plain ?? 0) + 1; if (this.plain > 2) return false; this.setQuality(this.q); return true; }
   setQuality(q) {
     this.q = q; const mob = this.coarse; this.pre = { ...PRE[q === 'auto' ? (mob ? 'medium' : 'high') : q] }; if (q === 'auto') { this.pre.h = Math.min(mob ? 900 : 1440, Math.round(innerHeight * (devicePixelRatio || 1))); if (mob) { this.pre.fol = .45; this.pre.aa = 2; this.pre.sh = 1024; } }
-    this.scale = 1; const sh = this.sun.shadow; sh.mapSize.set(this.pre.sh, this.pre.sh); sh.map?.dispose(); sh.map = null;
+    if (this.plain) { this.pre.aa = 0; this.pre.bloom = false; this.pre.rays = 0; } this.scale = 1; const sh = this.sun.shadow; sh.mapSize.set(this.pre.sh, this.pre.sh); sh.map?.dispose(); sh.map = null;
     const c = sh.camera, d = this.pre.sd; c.left = c.bottom = -d; c.right = c.top = d; c.near = 1; c.far = 140; c.updateProjectionMatrix(); this.build();
   }
   dims() { const a = innerWidth / Math.max(1, innerHeight); let h = this.pre.h * this.scale; let w = h * a; const cap = this.pre.h * 16 / 9 * 1.35; if (w > cap) { w = cap; h = w / a; } return [Math.max(2, Math.round(w)), Math.max(2, Math.round(h))]; }
   build() {
     this.comp?.dispose(); const [w, h] = this.dims();
-    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: this.pre.aa });
+    const rt = new THREE.WebGLRenderTarget(w, h, { type: this.plain > 1 ? THREE.UnsignedByteType : THREE.HalfFloatType, samples: this.pre.aa });
     const c = this.comp = new EffectComposer(this.r, rt); c.setPixelRatio(1); c.addPass(new RenderPass(this.scene, this.cam));
     if (this.pre.bloom) { const b = this.bloom = new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), .35, .6, 1); c.addPass(b); } else this.bloom = null;
     this.fin = new ShaderPass(this.post); this.fin.uniforms.uTime = U.uTime; for (const k in this.keep || {}) this.fin.uniforms[k].value = this.keep[k]; c.addPass(this.fin); this.size();

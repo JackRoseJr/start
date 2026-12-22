@@ -9,9 +9,10 @@ Two games use it: **Frizz and the Nine Sunshards** (the demo) and **Patch and th
 
 - Hero movement: run, variable jump, double jump, glide, twirl, slide, long jump, belly flop, ice, conveyors, checkpoints, lives, shields
 - Level types: into the screen, side-on, chase towards the camera, auto-running mount, flight, boss arena, free-roaming hub
-- Things to place: breakables (9 kinds), pickups, moving / crumbling / sinking / turning platforms, 7 enemy behaviours, 8 traps, a giant chaser, flight rings and targets
+- Things to place: breakables (9 kinds), pickups, moving / crumbling / sinking / turning platforms, big wheels to ride, rising air, 7 enemy behaviours, 8 traps, a giant chaser, flight rings and targets
 - Three boss brains: `HopBoss`, `ServeBoss`, `LureBoss`
 - Cutscenes, live-synthesised music and effects, controller / keyboard / touch input, saves, time trials
+- Start-up safety: missing files are fetched again, blank pictures drop to simpler graphics, and anything else shows a plain message (the small script at the end of `index.html` plus `fail()` in `main.js`)
 - Rendering: triplanar surfaces, wind, water or cloud sea, procedural sky, bloom, light shafts, up to 4K
 
 ## Files
@@ -56,6 +57,9 @@ g(28, { w: 7 }, f => {                             // 28 m of ground, 7 m wide
 x(8.8, {}, f => k.plat(f, 4.4, 0, { w: 3, d: 3 })); // a gap with a platform
 b.turn('E'); b.cam = 'side';                       // turn, and go side-on
 ```
+
+Also: `k.wheel(f, s, u, { R, n, T, h })` a turning ring of platforms, `k.gust(f, s, u, { y, h, r })` rising air, `k.fly(f, length, rings)` a flight level (mark it `fly: 1`). `bank: 1` or `2` leaves out the hillside where a side-on camera has to stand. They need `skins.wheel` and `skins.gust`; see Patch.
+A world is a row in `order`: any number of levels, with its boss last.
 
 `s` is metres along the piece, `u` is metres sideways, `h` is height.
 Safe gaps from flat ground: 4.2 m with one jump, 7.5 m with a double jump, 12.5 m with a glide.

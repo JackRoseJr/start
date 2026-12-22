@@ -46,7 +46,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Polyglot** Six languages side by side, with 50 lessons and 20 games | `games/polyglot/` |
 | **Bible Verses** A King James Bible reader with notes, devotionals and prayers | `games/bible-verses/` |
 | **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | `games/dead-mile/` |
-| **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy | `games/patch/` |
+| **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy, in 18 levels | `games/patch/` |
 | **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | `games/frizz/` |
 | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
 | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |

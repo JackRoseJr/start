@@ -5,7 +5,9 @@ import { M, patch } from './gfx.js';
 import { clamp, lerp, TAU, smooth } from './core.js';
 
 const memo = {}; export const once = (k, f) => memo[k] ??= f();
-const mesh = (g, m, cast = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
+/** Points where faces cancel out get a zero normal, which some graphics cards turn into broken pixels. Give them a real one. */
+export const sound = g => { const n = g.attributes?.normal, p = g.attributes?.position; if (!n || g.userData.sound) return g; g.userData.sound = true; for (let i = 0; i < n.count; i++) if (!(n.getX(i) ** 2 + n.getY(i) ** 2 + n.getZ(i) ** 2 > 1e-6)) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), l = Math.hypot(x, y, z); if (l > 1e-4) n.setXYZ(i, x / l, y / l, z / l); else n.setXYZ(i, 0, 1, 0); n.needsUpdate = true; } return g; };
+const mesh = (g, m, cast = true) => { sound(g); const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
 const grp = (...c) => { const g = new THREE.Group(); for (const o of c) if (o) g.add(o); return g; };
 const at = (o, x, y, z, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); return o; };
 const colr = c => new THREE.Color(c);

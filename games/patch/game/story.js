@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { V, G, Save } from '../../twirl-engine/core.js';
 import { Cut, hero, buddy, place, buddyAt, release, actor, bossScene, winScene } from '../../twirl-engine/cut.js';
 import { Molar, Cat } from './cast.js';
+import { ORDER, LV, DROPS } from './levels.js';
 
 export async function intro() {
-  const p = G.player, B = actor(new Molar(), 4, 28, -4, 0, { h: 1.62, d: 3.9 }); place(-22, .3, -1.5, Math.PI / 2); p.wp.set(.6, 2.4, 1.8); buddyAt(.6, 2.4, 1.8, .1); const moon = G.lantern; moon.show(9); const beam = new THREE.PointLight(0xffc070, 260, 60, 1.6); beam.position.set(0, 14, 0); G.scene.add(beam);
+  const p = G.player, B = actor(new Molar(), 4, 28, -4, 0, { h: 1.62, d: 3.9 }); place(-22, .3, -1.5, Math.PI / 2); p.wp.set(.6, 2.4, 1.8); buddyAt(.6, 2.4, 1.8, .1); const moon = G.lantern; moon.show(DROPS); const beam = new THREE.PointLight(0xffc070, 260, 60, 1.6); beam.position.set(0, 14, 0); G.scene.add(beam);
   await new Cut({ buddy: buddy(), hero: hero(), molar: B }).play([
     { cam: [[17, 4, 24], [0, 8.5, -7]], drift: [-1.4, .4, -.6], who: 'buddy', t: 'This is Doorstep Hill. Every Halloween we hoist the Harvest Moon up the clock tower. It is made entirely of candy.' },
     { who: 'buddy', side: .3, t: 'I’m Percy. I’m a ghost. Sorry if I scared you. I scared me a little.' },
@@ -13,8 +14,8 @@ export async function intro() {
     { who: 'molar', side: -.3, do: () => { B.g.position.set(3.4, .95, 1.2); }, t: 'Good evening. Dr. Grimsby Molar. Dentistry, extractions, and disappointment.' },
     { who: 'buddy', side: .4, t: 'We’re about to start Halloween, doctor. Would you like a toffee?' },
     { who: 'molar', side: .35, t: 'A TOFFEE. Do you know what I see when I look at that moon? Two hundred thousand cavities. Open wide!' },
-    { cam: [[9, 6, 14], [0, 13, -7]], wait: 2.8, drift: [-.5, .5, 0], do: () => { G.flash = 1; G.shake = 1.4; G.audio.fx('boom'); G.audio.fx('break'); moon.show(0); beam.intensity = 0; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; G.fx.emit({ p: V(0, 16, -7.4), n: 14, sp: 1.5, c: 0xffb84a, b: 3, life: 2.2, size: .9, drag: .3, v: V(Math.sin(a) * 14, 6 + (i % 3) * 3, Math.cos(a) * 8), kind: i % 2 }); } G.audio.play('story'); } },
-    { who: 'molar', side: .25, t: 'Nine pieces, filed under “never”. No moon, no Halloween. Brush twice daily!', out: () => { B.to = V(18, 34, -30); G.audio.fx('warp'); } },
+    { cam: [[9, 6, 14], [0, 13, -7]], wait: 2.8, drift: [-.5, .5, 0], do: () => { G.flash = 1; G.shake = 1.4; G.audio.fx('boom'); G.audio.fx('break'); moon.show(0); beam.intensity = 0; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.28; G.fx.emit({ p: V(0, 16, -7.4), n: 14, sp: 1.5, c: 0xffb84a, b: 3, life: 2.2, size: .9, drag: .3, v: V(Math.sin(a) * 14, 6 + (i % 3) * 3, Math.cos(a) * 8), kind: i % 2 }); } G.audio.play('story'); } },
+    { who: 'molar', side: .25, t: 'Eighteen pieces, filed under “never”. No moon, no Halloween. Brush twice daily!', out: () => { B.to = V(18, 34, -30); G.audio.fx('warp'); } },
     { cam: [[-6, 2, 8], [-9, 1, 0]], wait: 1.7, do: () => { p.walkTo = V(-1.4, 0, 2.2); } },
     { who: 'hero', side: -.4, do: () => { p.walkTo = null; place(-1.4, 0, 2.2, .5); p.anim = 'wave'; }, t: 'Trick or treat! Am I early? It’s very dark. I like it. I also hate it.' },
     { who: 'buddy', side: -.3, do: () => { buddyAt(.3, 1.8, 2.3, -.7); p.wp.set(.3, 1.8, 2.3); }, t: 'A skeleton broke the moon! Halloween’s cancelled! Wait. Who carved you?' },
@@ -37,11 +38,11 @@ const bossOut = {
 };
 export const bossOutro = id => winScene(bossOut[id]);
 export async function ending() {
-  const p = G.player, B = actor(new Molar(), 3.2, .6, .2, -.5, { h: 1.62, d: 3.9 }); B.m.mad = -.35; place(-1.1, .02, 2.4, .6); buddyAt(.5, 2.0, 1.6, .1); p.wp.set(.5, 2, 1.6); const moon = G.lantern; moon.show(8); const all = ['j1', 'j2', 'j3', 's1', 's2', 's3', 'w1', 'w2'].every(k => Save.d.prism[k]), c = new Cat(); c.g.position.set(-4, 0, 1.6); c.g.rotation.y = .7; G.scene.add(c.g); G.addEnt({ update(dt) { c.anim(dt * .25, 0); }, reset() { } });
+  const p = G.player, B = actor(new Molar(), 3.2, .6, .2, -.5, { h: 1.62, d: 3.9 }); B.m.mad = -.35; place(-1.1, .02, 2.4, .6); buddyAt(.5, 2.0, 1.6, .1); p.wp.set(.5, 2, 1.6); const moon = G.lantern; moon.show(DROPS - 1); const all = ORDER.flat().every(k => LV[k].boss || LV[k].fly || Save.d.prism[k]), c = new Cat(); c.g.position.set(-4, 0, 1.6); c.g.rotation.y = .7; G.scene.add(c.g); G.addEnt({ update(dt) { c.anim(dt * .25, 0); }, reset() { } });
   const beam = new THREE.PointLight(0xffc070, 0, 70, 1.5); beam.position.set(0, 13, 1); G.scene.add(beam);
   await new Cut({ hero: hero(), buddy: buddy(), molar: B, cat: { g: c.g, h: 1.25, d: 3.4 } }).play([
     { cam: [[9, 3, 13], [0, 4, -2]], drift: [-.8, .2, 0], who: 'buddy', t: 'Last piece. Careful. Don’t lick it.' }, { who: 'hero', side: .3, t: 'I already licked it.' },
-    { cam: [[7, 5, 15], [0, 12.5, -7]], wait: 3, drift: [0, .7, .4], do: () => { G.flash = 1; G.shake = .8; G.audio.fx('shard'); G.audio.fx('prism'); moon.show(9); beam.intensity = 420; G.audio.play('hub'); G.fx.emit({ p: V(0, 16, -7.4), n: 120, sp: 16, c: [0xffb84a, 0xfff0c0], b: 3, life: 2.4, size: .8, kind: 1 }); } },
+    { cam: [[7, 5, 15], [0, 12.5, -7]], wait: 3, drift: [0, .7, .4], do: () => { G.flash = 1; G.shake = .8; G.audio.fx('shard'); G.audio.fx('prism'); moon.show(DROPS); beam.intensity = 420; G.audio.play('hub'); G.fx.emit({ p: V(0, 16, -7.4), n: 120, sp: 16, c: [0xffb84a, 0xfff0c0], b: 3, life: 2.4, size: .8, kind: 1 }); } },
     { who: 'molar', side: .3, t: 'It’s ruined, you know. One night of joy, thirty-two fillings. I stand by my work.' }, { who: 'hero', side: .4, do: () => { p.anim = 'hold'; }, t: 'We saved you one.' }, { who: 'molar', side: -.2, t: '...Is that... the FULL-SIZE bar?' }, { who: 'buddy', side: .2, t: 'You could have just knocked. That’s the whole holiday.' }, { who: 'molar', side: .2, t: '(crunch) ...Oh. Oh no. It’s wonderful. I have to sit down. I am sitting down.' }, { who: 'cat', side: .5, t: 'Mrrp.' },
     ...(all ? [{ who: 'buddy', side: .3, t: 'And you found every full-size bar in the county! Nobody has EVER done that.' }, { who: 'hero', side: .1, do: () => { p.anim = 'dance'; }, t: 'Next year somebody’s going to pick the white pumpkin.' }] : []),
     { cam: [[3, 2.4, 9], [0, 1.6, 1]], wait: 3.4, drift: [0, 1, 1.6], do: () => { p.anim = 'dance'; for (let i = 0; i < 5; i++) setTimeout(() => G.fx.emit({ p: V((Math.random() - .5) * 12, 7 + Math.random() * 3, -2), n: 34, sp: 7, c: [0xff8420, 0xc77bff, 0x8dff5a], b: 1.6, life: 1.8, size: .4, g: 4, kind: i % 2 ? 5 : 1 }), i * 450); } },

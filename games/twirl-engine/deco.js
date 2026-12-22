@@ -14,7 +14,7 @@ export const nature = P => (b, f, o) => {
     const out = RIGHT[f.d] === o.corner ? -1 : 1; if (f.d === 'N' || f.d === 'S') { const hf = b.bank(f, out, w); b.plant(f, hf, P.bank); } const far = frameAt(f.at(f.len, -w / 2), RIGHT[f.d], w); if (f.d !== 'S') { const hg = b.bank(far, -1, 0); b.plant(far, hg, P.bank); b.plant(far, hg, P.back); }
     b.spots(f, w, P.floor); return;
   }
-  if (side) { const n = north(f), hf = b.bank(f, n, w + (o.pit ? .1 : 1.2), { h: 4.2, W: 20 }); b.plant(f, hf, P.sideBank ?? P.bank); b.plant(f, hf, P.back, 1.3); if (!o.pit) b.spots(f, w, P.floor); return; }
+  if (side) { const n = north(f), hf = b.bank(f, n, w + (o.pit ? .1 : 1.2), { h: o.bankH ?? 4.2, W: 20 }); b.plant(f, hf, P.sideBank ?? P.bank); b.plant(f, hf, P.back, 1.3); if (!o.pit) b.spots(f, w, P.floor); return; }
   const m = o.bank ?? 3; for (const [bit, sd] of [[1, -1], [2, 1]]) if (m & bit) { const hf = b.bank(f, sd, w); b.plant(f, hf, P.bank); b.plant(f, hf, P.back); if (o.arches) { for (let s = 2; s < f.len; s += o.arches) { const p = hf(s, .9); b.inst(P.post, p.x, p.y - .3, p.z, .9 + b.R() * .2); } } }
   if (!o.pit) b.spots(f, w, P.floor);
 };

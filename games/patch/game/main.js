@@ -25,7 +25,7 @@ defineGame({
   names: { hero: 'Patch', buddy: 'Percy', molar: 'Dr. Grimsby Molar', bucket: 'Lord Bucket', granny: 'Granny Ladle', cat: 'Soot' },
   voices: { hero: { f: 420, w: 0 }, buddy: { f: 640, w: 1 }, molar: { f: 170, w: 2 }, bucket: { f: 85, w: 3 }, granny: { f: 330, w: 3 }, cat: { f: 520, w: 1 } },
   text: {
-    start: 'Trick or treat', hub: 'Doorstep Hill', enter: 'Knock', bossLocked: 'Find all 3 moon drops first', worldLocked: 'Beat the last boss first', bossOpen: 'The boss door is open', nextWorld: 'Follow the bridges east',
+    start: 'Trick or treat', hub: 'Doorstep Hill', enter: 'Knock', bossLocked: 'Find all 6 moon drops first', worldLocked: 'Beat the last boss first', bossOpen: 'The boss door is open', nextWorld: 'Follow the bridges east',
     firstHub: ['Hollow Acres is to the west', 'Walk up to a door and twirl to knock'], checkpoint: ['Checkpoint', 'Somebody left the light on'], blaze: ['Percy is furious', 'Nothing can touch you'], pity: ['Percy is worried about you', 'Have a free shield'], lure: ['A lollipop is ready', 'Twirl into it to switch it on'],
     allJars: ['Every cauldron smashed', 'A full-size bar is waiting by the moon drop'], prize: ['FULL SIZE!', 'Finish the level to keep it'], rings: ['Every ring!', 'Flawless flying'],
     won: 'Moon drop found', wonAgain: 'Seconds, please', shards: 'moon drops', jars: 'cauldrons', stamp: 'fang', fastest: 'Nobody has ever run from anything faster.', load: ['Carving pumpkins', 'Lighting Patch', 'Raising Doorstep Hill'],

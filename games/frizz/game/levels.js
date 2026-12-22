@@ -107,7 +107,7 @@ const LV = {
     g(26, { ...M, conv: 4.5 }, f => { k.haz(f, 'press', 7, 0, { w: 3, T: 2.4 }); k.haz(f, 'press', 12, 0, { w: 3, T: 2.4, ph: .35 }); k.haz(f, 'press', 17, 0, { w: 3, T: 2.4, ph: .7 }); k.jar(f, 9.5); k.jar(f, 14.5); k.jar(f, 21, 0, 'boom'); k.jar(f, 22); }); x(12.5, { rise: -1 }, f => { k.sparks(f, 1.5, 0, 7, 1.5, 2.2); k.foe(f, 'mothling', 6, 0, { h: 3, r: 2 }); }); g(12, M, f => { k.foe(f, 'lampbot', 4, 0, { ds: 2 }); k.foe(f, 'prickle', 9, 0, { ds: 2 }); });
     b.turn('N'); b.cam = 'into'; g(20, { w: 8 }, f => { k.row(f, 4, [-2.4, 2.4], 'mystery'); k.end(f, 11); }); return k.done();
   } },
-  w3: { name: 'Air Mail', kind: 'Flight', world: 2, th: 'sky', par: 45, tip: 'Fly through rings for a boost. Twirl or jump to fire letters.', build() {
+  w3: { name: 'Air Mail', kind: 'Flight', fly: 1, world: 2, th: 'sky', par: 45, tip: 'Fly through rings for a boost. Twirl or jump to fire letters.', build() {
     const { b, k } = rig('sky', 97); b.cam = 'fly'; b.p.set(0, 0, 0); const LEN = 760; b.gap(LEN, { bare: 1 }, f => {
       const A = (t, s, u, h, o) => G.addEnt(new Air(t, f.at(s, u, h), o)), R = (s, u, h) => G.addEnt(new Ring(f.at(s, u, h)));
       [[40, 0, 1], [70, -4, 2], [100, 3, 0], [150, 0, 3], [185, 5, 1], [262, -4, -1], [300, 0, 2], [340, 4, 3], [420, 0, 0], [455, -5, 2], [490, 0, 4], [575, 4, 0], [610, 0, 2], [655, -4, 1], [700, 0, 1]].forEach(r => { R(...r); k.ring(f, r[0], r[1], 6, 1.1, r[2] - .75); });

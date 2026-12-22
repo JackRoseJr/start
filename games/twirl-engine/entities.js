@@ -68,12 +68,29 @@ export class Plat {
   }
   sync(z) { const s = this.sol, p = this.p; if (!z) { s.dx = p.x - (s.x0 + this.hw); s.dy = p.y - s.y1; s.dz = p.z - (s.z0 + this.hd); } s.x0 = p.x - this.hw; s.x1 = p.x + this.hw; s.z0 = p.z - this.hd; s.z1 = p.z + this.hd; s.y1 = p.y; s.y0 = p.y - this.h; this.g.position.copy(p); }
   update(dt) {
-    const o = this.o, on = P().ground === this.sol; this.t += dt; if (o.kind === 'move' || (o.kind === 'gear' && o.to)) { const k = .5 - .5 * Math.cos(this.t / (o.T ?? 4) * TAU); this.p.copy(this.home).addScaledVector(o.to, k); }
+    const o = this.o, on = P().ground === this.sol; this.t += dt; if (o.kind === 'wheel') { const a = this.t / o.T * TAU; this.p.copy(this.home).addScaledVector(o.axis, Math.cos(a) * o.R); this.p.y += Math.sin(a) * o.R; } if (o.kind === 'move' || (o.kind === 'gear' && o.to)) { const k = .5 - .5 * Math.cos(this.t / (o.T ?? 4) * TAU); this.p.copy(this.home).addScaledVector(o.to, k); }
     if (o.kind === 'gear') this.g.rotation.y += dt * .8; if (o.kind === 'lily') { this.sink = damp(this.sink ?? 0, on ? .5 : 0, on ? 1.6 : 4, dt); this.p.y = this.home.y - this.sink + Math.sin(G.time * 1.5 + this.home.z) * .05; if (on && !this.was) { G.audio.fx('splash'); G.fx.emit({ p: this.p, n: 10, sp: 3, c: 0xd8fbff, life: .6, size: .2, g: 8, v: V(0, 3, 0), box: 2 }); } }
     if (o.kind === 'crumble') { if (this.st === 2) { this.vy -= 26 * dt; this.p.y += this.vy * dt; this.rt -= dt; this.g.rotation.z += dt * .6; if (this.rt < 0 && !on) { this.st = 0; this.p.copy(this.home); this.g.rotation.set(0, 0, 0); this.sol.off = false; } } else if (this.st === 1) { this.rt -= dt; this.g.rotation.z = Math.sin(G.time * 60) * .03; if (this.rt < 0) { this.st = 2; this.vy = 0; this.rt = 3.2; this.sol.off = true; G.audio.fx('crush'); } } else if (on) { this.st = 1; this.rt = o.hold ?? .55; G.fx.emit({ p: this.p, n: 8, sp: 2, c: 0xcbb68a, life: .6, size: .3, kind: 2, g: 5, box: 2 }); G.audio.fx('bonk'); } }
     this.was = on; this.sync(); this.g.visible = near(this.p, 66);
   }
   reset() { this.st = 0; this.sol.off = false; this.p.copy(this.home); this.g.rotation.set(0, 0, 0); this.sync(true); this.sol.dx = this.sol.dy = this.sol.dz = 0; }
+}
+
+/** The hub and spokes behind a ring of 'wheel' platforms. */
+export class Spokes {
+  constructor(p, o) { this.o = o; this.p = p; this.g = SK().wheel(o.R, o.n); this.g.position.copy(p); this.g.rotation.y = Math.atan2(-o.axis.z, o.axis.x); G.scene.add(this.g); this.t = 0; }
+  update(dt) { this.t += dt; this.g.children[0].rotation.z = this.t / this.o.T * TAU; this.g.visible = near(this.p, 66); }
+  reset() { }
+}
+/** A column of rising air. Stay in it to be carried up; it never hurts. o: h height, r radius, v lift speed */
+export class Gust {
+  constructor(p, o = {}) { this.p = p.clone(); this.h = o.h ?? 6; this.r = o.r ?? 1.5; this.v = o.v ?? 9; this.c = o.c ?? 0x9affe0; this.m = SK().gust?.(this.r); if (this.m) { this.m.position.copy(p); G.scene.add(this.m); } this.e = 0; }
+  update(dt) {
+    if (!near(this.p, 50)) return; if (this.m) { this.m.visible = true; this.m.rotation.y += dt * 1.4; } this.e -= dt; if (this.e < 0) { this.e = .06; const a = Math.random() * TAU, q = this.r * Math.sqrt(Math.random()); G.fx.emit({ p: V(this.p.x + Math.cos(a) * q, this.p.y + Math.random() * this.h * .5, this.p.z + Math.sin(a) * q), n: 1, sp: .4, c: this.c, b: 1.7, life: 1.1, size: .34, end: .1, drag: .2, v: V(0, this.h * .8, 0), box: 0, kind: 0 }); }
+    const p = P(), y = p.pos.y - this.p.y; if (p.dead || p.grounded || p.slam || p.ride || flat(this.p, p.pos) > this.r + .25 || y < -1 || y > this.h) { this.in = false; return; }
+    if (!this.in) { this.in = true; G.audio.fx('glide'); } const top = clamp((this.h - y) / 1.6); p.vel.y = damp(p.vel.y, this.v * top + .5, 9, dt); p.jumps = Math.min(p.jumps, 1); p.airT = Math.min(p.airT, .4);
+  }
+  reset() { this.in = false; }
 }
 
 // ---------- enemies ----------
