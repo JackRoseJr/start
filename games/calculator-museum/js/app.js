@@ -14,7 +14,7 @@
   const BRANDS = [['all', 'All makers'], ['TI', 'TI'], ['HP', 'HP'], ['Casio', 'Casio'], ['play', 'Playable now']];
 
   const hot = window.claude?.hot;
-  let S = { exhibit: 'ti-15', theme: store.get('theme', 'museum'), match: store.get('match', false), cat: 'all', brand: 'all' };
+  let S = { descOpen: innerWidth > 900, exhibit: 'ti-15', theme: store.get('theme', 'museum'), match: store.get('match', false), cat: 'all', brand: 'all' };
 
   /* ---------------- themes ---------------- */
   function applyTheme() {
@@ -24,10 +24,6 @@
     const r = document.documentElement.style;
     for (const k in v) r.setProperty('--' + k, v[k]);
     r.setProperty('--font', t.font); r.setProperty('--size', t.size || '16px');
-    let link = document.getElementById('themefont');
-    const href = 'https://fonts.googleapis.com/css2?family=' + t.fontUrl + '&display=swap';
-    if (!link) { link = document.createElement('link'); link.id = 'themefont'; link.rel = 'stylesheet'; document.head.appendChild(link); }
-    if (link.href !== href) link.href = href;
     $('#match').hidden = !t.dev;
     renderDevice();
   }
@@ -88,7 +84,7 @@
     }
     const pump = () => { if (!calc.tick) { u.ticking = false; return; } const more = calc.tick(); u.draw(); if (more) requestAnimationFrame(pump); else u.ticking = false; };
     u.press = (cmd) => {
-      calc.press(cmd); u.draw();
+      calc.press(cmd); u.draw(); if (window.Museum && window.Museum.onPress) window.Museum.onPress(u, cmd);
       if (calc.running && !u.ticking) { u.ticking = true; requestAnimationFrame(pump); }
       if (calc.persist) { clearTimeout(u.saveT); u.saveT = setTimeout(() => calc.persist(), 700); }
     };
@@ -360,7 +356,7 @@
     const gp = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean)[0] : null;
     if (!gp) { if (pad.on) { pad.on = false; padFocus(null); $('#padHint').hidden = true; } return; }
     const btns = gp.buttons.map((x) => x.pressed), down = (i) => btns[i] && !pad.prev[i];
-    if (window.Museum.hallOpen) { pad.prev = btns; return; }
+    if (window.Museum.hallOpen || (window.SimDeck && window.SimDeck.isOpen) || document.querySelector('#sb.on')) { pad.prev = btns; return; }
     const ax = gp.axes.map((v) => (Math.abs(v) < 0.2 ? 0 : v));
     const any = btns.some(Boolean) || ax.some((v) => Math.abs(v) > 0.5);
     if (!pad.on && !any) { pad.prev = btns; return; }
@@ -379,8 +375,7 @@
     if (down(3)) padPress(padFind(['g']));
     if (down(4)) step(-1);
     if (down(5)) step(1);
-    if (down(8)) { const d = $('#plaque .desc'); if (d) d.open = !d.open; }
-    if (down(9)) enterHall(false);
+    if (down(8)) enterHall(false);
     if (ax[3]) scrollBy(0, ax[3] * 900 * dt);
     pad.prev = btns;
   }

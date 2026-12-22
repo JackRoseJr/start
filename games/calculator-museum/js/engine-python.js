@@ -366,7 +366,7 @@ def _run(code, answers, seed, lists, regeq, shell, fname):
       let py = null, last = null;
       if (Ti84.pyLoader) py = await Ti84.pyLoader({ indexURL: Ti84.pyBase });
       else {
-        const bases = [new URL('vendor/pyodide/', root.document.baseURI).href, Ti84.pyBase];   // the copy inside the museum first, then the CDN
+        const bases = [new URL('vendor/pyodide/', root.document.baseURI).href];   // the copy inside the museum
         for (const base of bases) {
           try {
             if (!root.loadPyodide) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = base + 'pyodide.js'; s.onload = res; s.onerror = () => rej(new Error('could not download Python')); document.head.appendChild(s); });

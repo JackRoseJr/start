@@ -188,12 +188,13 @@ function bannerCanvas(title, sub) {
 async function build() {
   const canvas = $('#hallCanvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(M.hallRatio || Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#d9d2c4'); scene.fog = new THREE.Fog('#d9d2c4', 18, 42);
+  scene.background = new THREE.Color('#2b3a3e'); scene.fog = new THREE.Fog('#4a5552', 16, 46);
+  if (window.SimDeck) window.SimDeck.reflections(THREE, renderer, scene, { power: .7, wall: '#6d6a5c', floor: '#5a3d26', sky: '#ffe9c8', lamp: '#fff0d2' });
   const camera = new THREE.PerspectiveCamera(62, 1, 0.02, 80); camera.rotation.order = 'YXZ';
   H = { renderer, scene, camera, units: [], pickables: [], desks: [], keys: new Set(), mode: 'walk', held: null, anim: null, zoom: 1, tilt: [0, 0], pad: { prev: [], navT: 0 }, touch: { stick: null, look: null }, last: performance.now(), raf: 0 };
 
@@ -215,26 +216,28 @@ async function build() {
   H.bounds = { x0: -width / 2 + 0.4, x1: width / 2 - 0.4, z0: -depth + 0.4, z1: 5.6 };
 
   // room
-  const floorTex = texFrom(woodCanvas('#a87a4f', 'rgba(70,40,15,.55)'), [width / 2, (depth + 6) / 2]);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(width, depth + 6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.75 }));
+  const floorTex = texFrom(woodCanvas('#8a5c38', 'rgba(50,26,10,.6)'), [width / 2, (depth + 6) / 2]);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(width, depth + 6), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.52, envMapIntensity: .5 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, (6 - depth) / 2); floor.receiveShadow = true; scene.add(floor);
-  const wallMat = new THREE.MeshStandardMaterial({ color: '#ece6da', roughness: 0.95 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#d9cfb6', roughness: 0.95, envMapIntensity: .35 });
   const wallH = 4.2, cz = (6 - depth) / 2, L = depth + 6;
   const wall = (w, x, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, wallH), wallMat); m.position.set(x, wallH / 2, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); };
   wall(width, 0, cz - L / 2, 0); wall(width, 0, cz + L / 2, Math.PI); wall(L, -width / 2, cz, Math.PI / 2); wall(L, width / 2, cz, -Math.PI / 2);
-  const skirting = new THREE.MeshStandardMaterial({ color: '#3a3f4a' });
+  const skirting = new THREE.MeshStandardMaterial({ color: '#1d2a2d' }), dado = new THREE.MeshStandardMaterial({ color: '#23484d', roughness: .55, envMapIntensity: .5 }), rail = new THREE.MeshStandardMaterial({ color: '#c08a3a', roughness: .35, metalness: .6 });
+  for (const [w, x, z, ry] of [[width, 0, cz - L / 2 + 0.006, 0], [width, 0, cz + L / 2 - 0.006, Math.PI], [L, -width / 2 + 0.006, cz, Math.PI / 2], [L, width / 2 - 0.006, cz, -Math.PI / 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.5), dado); m.position.set(x, .75, z); m.rotation.y = ry; m.receiveShadow = true; const r2 = new THREE.Mesh(new THREE.PlaneGeometry(w, .05), rail); r2.position.set(x, 1.52, z); r2.rotation.y = ry; r2.translateZ(.004); scene.add(m, r2); }
   for (const [w, x, z, ry] of [[width, 0, cz - L / 2 + 0.01, 0], [L, -width / 2 + 0.01, cz, Math.PI / 2], [L, width / 2 - 0.01, cz, -Math.PI / 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.14), skirting); m.position.set(x, 0.07, z); m.rotation.y = ry; scene.add(m); }
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(width, L), new THREE.MeshBasicMaterial({ color: '#e6e0d4' }));
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(width, L), new THREE.MeshBasicMaterial({ color: '#3b4644' }));
   ceil.rotation.x = Math.PI / 2; ceil.position.set(0, wallH, cz); scene.add(ceil);
   const panelMat = new THREE.MeshBasicMaterial({ color: '#fffaf0' });
-  for (let z = 4; z > -depth; z -= 3.2) for (const x of [-width / 4, width / 4]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.5), panelMat); p.rotation.x = Math.PI / 2; p.position.set(x, wallH - 0.01, z); scene.add(p); }
+  for (let z = 4; z > -depth; z -= 3.2) for (const x of [-width / 4, width / 4]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.34), panelMat); p.rotation.x = Math.PI / 2; p.position.set(x, wallH - 0.01, z); scene.add(p); }
   // title on the entrance wall facing in
   const title = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.3), new THREE.MeshBasicMaterial({ map: texFrom(bannerCanvas('Calculator museum', 'Walk up to a desk, pick up a calculator and use it')) }));
   title.position.set(0, 2.9, cz - L / 2 + 0.02); scene.add(title);
 
   // lights
-  scene.add(new THREE.HemisphereLight('#fffaf0', '#8c7a62', 1.25));
-  const sun = new THREE.DirectionalLight('#fff3df', 1.6);
+  scene.add(new THREE.HemisphereLight('#fff3dd', '#5c4630', .62));
+  for (const z of [2, -depth * .3, -depth * .62, -depth * .9]) { const l = new THREE.PointLight('#ffd9a0', 26, 15, 1.7); l.position.set(0, 3.6, z); scene.add(l); }
+  const sun = new THREE.DirectionalLight('#ffe8c4', 1.75);
   sun.position.set(4, 9, 3); sun.target.position.set(0, 0, cz);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -width / 2 - 2, right: width / 2 + 2, top: L / 2 + 2, bottom: -L / 2 - 2, near: 0.5, far: 40 });
@@ -262,7 +265,7 @@ async function build() {
     if (Dk.plate === 'lectern') { const l = lectern(plateMat); l.position.set(0, 0, Dk.hz + 0.2); desk.add(l); Dk.hz += 0.22; }
     else {
       const plate = new THREE.Mesh(plateGeo, plateMat); plate.position.set(0, Dk.top + 0.035, Dk.front - 0.06); plate.rotation.x = -Math.PI / 3.2; desk.add(plate);
-      const pb = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.07, 0.03), legMat); pb.position.set(0, Dk.top + 0.025, Dk.front - 0.045); pb.rotation.x = -Math.PI / 3.2 + Math.PI / 2; desk.add(pb);
+      const pb = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.012, 0.03), legMat); pb.position.set(0, Dk.top + 0.006, Dk.front - 0.03); pb.rotation.x = -Math.PI / 3.2 + Math.PI / 2; desk.add(pb);
     }
     desk.traverse((o) => { if (o.isMesh && o.material && !o.material.transparent && o.geometry.type !== 'PlaneGeometry') { o.castShadow = true; o.receiveShadow = true; } });
     scene.add(desk); desk.updateMatrixWorld(true);
@@ -307,6 +310,7 @@ async function build() {
     done++;
     if (done % 4 === 0) { $('#hallLoading').textContent = `Setting up the hall… ${done} of ${total} calculators`; await new Promise((r) => setTimeout(r, 0)); }
   }
+  H.rooms = {}; places.forEach((p) => { if (p.banner) H.rooms[p.banner] = p.z; });
   H.start = { x: 0, z: 4.2 };
   H.pos = new THREE.Vector3(H.start.x, EYE, H.start.z); H.yaw = 0; H.pitch = -0.12;
   M.onTheme = () => { if (!H) return; for (const u of H.units) { u.restyle(); u.group.children[0].material.color.set(bodyColor(u.el)); u.dirty = true; } };
@@ -404,7 +408,7 @@ function heldPose() {
   const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
   const dist = Math.max((h / 0.8) / (2 * tan), (w / 0.8) / (2 * tan * cam.aspect)) / H.zoom;
   const pos = new THREE.Vector3(0, dist * tan * 0.04, -dist).applyQuaternion(cam.quaternion).add(cam.position);
-  const q = cam.quaternion.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(H.tilt[0], H.tilt[1], 0)));
+  const q = cam.quaternion.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(H.tilt[0], H.tilt[1], H.flip || 0)));
   return { pos, quat: q };
 }
 function pickUp(u) {
@@ -456,7 +460,8 @@ function pollPad(dt) {
   const any = now.some(Boolean) || gp.axes.some((a) => Math.abs(a) > 0.3);
   if (any && !H.usingPad) { H.usingPad = true; H.usingTouch = false; updateHud(); }
   const ax = gp.axes.map(dz);
-  if (down(9) || down(8)) { closeHall(); return { mx: 0, my: 0 }; }
+  if (window.SimDeck && window.SimDeck.isOpen || document.querySelector('#sb.on')) return { mx: 0, my: 0 };
+  if (down(8)) { closeHall(); return { mx: 0, my: 0 }; }
   if (H.mode === 'held' && H.held && !H.anim) {
     const u = H.held;
     if (down(1)) { putDown(); return { mx: 0, my: 0 }; }
@@ -510,6 +515,9 @@ function frame(now) {
     H.pos.x += (mx * cos + my * sin) * speed; H.pos.z += (-mx * sin + my * cos) * speed;
     collide(H.pos);
   }
+  if (H.flipT > 0) { H.flipT -= dt; const k = Math.min(1, (4 - H.flipT) / .7, Math.max(0, H.flipT / .6)); H.flip = Math.PI * k * k * (3 - 2 * k); } else H.flip = 0;
+  document.body.classList.toggle('held', H.mode === 'held');
+  if (window.SimDeck && window.SimDeck.isOpen) H.keys.clear();
   const cam = H.camera;
   cam.position.copy(H.pos); cam.rotation.set(H.pitch, H.yaw, 0);
   cam.updateMatrixWorld();
@@ -558,7 +566,7 @@ function updateHud() {
   if (held) t = H.usingPad ? `${H.held.ex.model}: D-pad or left stick choose a key · A press · X 2nd/SHIFT/f · Y ALPHA/g · LT/RT zoom · right stick tilt · B put down`
     : H.usingTouch ? `${H.held.ex.model}: tap the keys · Put down when done`
       : `${H.held.ex.model}: click its keys or type on your keyboard · wheel zooms · Tab puts it down`;
-  else t = H.usingPad ? 'Left stick walk · right stick look · L3 or LB run · aim at a calculator: A picks it up, RT presses the key under the dot · Start exits'
+  else t = H.usingPad ? 'Left stick walk · right stick look · L3 or LB run · aim at a calculator: A picks it up, RT presses the key under the dot · Select leaves · Start for the menu'
     : H.usingTouch ? 'Drag the lower left to walk · drag elsewhere to look · tap a calculator to pick it up'
       : H.locked ? 'WASD or arrows walk · Shift runs · aim at a calculator: E picks it up, click presses the key under the dot · Esc frees the mouse'
         : 'Click the view to look around with the mouse · WASD or arrows walk · a gamepad works too';
@@ -592,4 +600,10 @@ function closeHall() {
   H.keys.clear();
   for (const u of H.units) if (u.calc.persist) u.calc.persist();
 }
+/* what the stamp book and the menu use */
+M.hall = {
+  mode: () => (H ? H.mode : ''), ratio: (r) => { if (H) { H.renderer.setPixelRatio(r); resize(); } }, shot: () => { H.renderer.render(H.scene, H.camera); return H.renderer.domElement; }, flip: () => { H.flipT = 4; H.zoom = 1; },
+  goRoom(k) { if (!H) return; if (H.mode === 'held') putDown(); H.pos.set(0, EYE, k === 'door' ? H.start.z : (H.rooms[k] ?? 0) + 1.9); H.yaw = 0; H.pitch = -.1; collide(H.pos); },
+  goTo(id) { const d = H && H.desks.find((x) => x.id === id); if (!d) return; if (H.mode === 'held') putDown(); H.pos.set(d.x, EYE, d.z + d.hz + .5); collide(H.pos); const u = H.units.find((x) => x.ex.id === id), t = u ? u.home.pos : { x: d.x, y: .8, z: d.z }; H.yaw = Math.atan2(H.pos.x - t.x, H.pos.z - t.z); H.pitch = Math.atan2(t.y - EYE, Math.hypot(H.pos.x - t.x, H.pos.z - t.z)); updateHud(); },
+};
 export const _debug = () => H;

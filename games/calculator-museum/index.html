@@ -2,22 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* library: hide its Back button while the mouse is captured */addEventListener('pointerlockchange',()=>{if(parent!==window)parent.postMessage({type:'library:back',show:!document.pointerLockElement},location.origin)},true)</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculator museum</title>
+<title>Calculator Museum 2.0</title>
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="claude:search" content="An in-browser museum of TI, HP and Casio calculators. Visitors browse a catalog of every model with its display, firmware and operating system, and play working calculator simulators with original designs, pressing keys on screen or with the keyboard. The look can be switched between several styles, such as blueprint, amber terminal, Bauhaus and risograph.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
-<script>
-  // three.js for the 3D hall: use the copy in vendor/ when it is there (GitHub copy), otherwise the CDN.
-  (function () {
-    var local = false;
-    try { var x = new XMLHttpRequest(); x.open('HEAD', 'vendor/three/three.module.js', false); x.send(); local = x.status >= 200 && x.status < 300; } catch (e) { local = false; }
-    var m = document.createElement('script'); m.type = 'importmap';
-    m.textContent = JSON.stringify({ imports: local ? { three: './vendor/three/three.module.js', 'three/addons/': './vendor/three/addons/' } : { three: 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/' } });
-    document.currentScript.after(m);
-  })();
-</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <link rel="stylesheet" href="css/museum.css">
 <link rel="stylesheet" href="css/hall.css">
 <link rel="stylesheet" href="css/devices.css">
@@ -51,7 +42,7 @@
 
 <footer><div class="wrap">
   Every simulator here is an original design running original firmware written for this museum. None of it is TI, HP or Casio software, and the museum isn’t affiliated with them; model names belong to their owners. Alternate styles adapt palettes from <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> by Lemomo (LemoLab), whose docs are licensed CC BY-NC 4.0.
-</div></footer>
+ Produced by Jack Orville Rose Jr.</div></footer>
 
 <div id="hall" hidden>
   <canvas id="hallCanvas" aria-label="3D calculator hall"></canvas>
@@ -63,11 +54,12 @@
     <div class="hud-held" id="hallHeldBar" hidden><button type="button" id="hallDrop">Put down (Tab)</button></div>
     <div class="stick" id="hallStick" hidden><i></i></div>
     <button type="button" class="tbtn" id="hallTouchPick" hidden>Pick up</button>
-    <div class="loading" id="hallLoading">Setting up the hall…</div>
+    <div class="loading" id="hallLoading">Opening the hall</div>
   </div>
 </div>
-<div id="padHint" class="padhint" hidden role="status">Controller: D-pad or left stick picks a key · A presses · B clears · X 2nd/SHIFT · Y ALPHA · LB/RB change calculator · right stick scrolls · Select shows the description · Start opens the 3D hall</div>
+<div id="padHint" class="padhint" hidden role="status">Controller: D-pad or left stick picks a key · A presses · B clears · X 2nd/SHIFT · Y ALPHA · LB/RB change calculator · right stick scrolls · Select opens the 3D hall · Start opens the menu</div>
 <div id="hallStage" aria-hidden="true"></div>
+<script src="../3d-sims/shared/deck.js"></script>
 <script src="js/fraction.js"></script>
 <script src="js/lcd.js"></script>
 <script src="js/engine-basic.js"></script>
@@ -100,5 +92,6 @@
 <script src="js/themes.js"></script>
 <script src="js/devices.js"></script>
 <script src="js/app.js"></script>
+<script src="js/stamps.js"></script>
 </body>
 </html>
