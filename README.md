@@ -7,6 +7,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | Game | Folder |
 | --- | --- |
 | **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
+| **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
 | **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
 | **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
@@ -76,6 +77,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
 - Blackdamp uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/blackdamp/index.html` is derived from it. Hill heights are estimates.
+- Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It needs an internet connection the first time.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. Rally!! and Olly Olly Oxen Free keep a copy in their `vendor/` folders as backup; FreePlay runs entirely from the copy in its own; Blackdamp needs an internet connection the first time.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`.

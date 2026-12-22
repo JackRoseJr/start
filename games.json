@@ -2,6 +2,46 @@
   "library": "Game library",
   "games": [
     {
+      "id": "apex-rally",
+      "title": "Apex Rally",
+      "path": "games/apex-rally/index.html",
+      "tagline": "Win a championship against eleven rivals, on gravel, snow and tarmac around the world.",
+      "genres": ["Racing", "Rally"],
+      "version": "3.0",
+      "added": "2026-12-21",
+      "input": ["Controller", "Keyboard", "Touch"],
+      "cover": "games/apex-rally/art/cover.jpg",
+      "hero": "games/apex-rally/art/hero.jpg",
+      "shots": [
+        ["games/apex-rally/art/shot1.jpg", "Flat out through the hills of Greece"],
+        ["games/apex-rally/art/shot2.jpg", "Sweden, on snow"],
+        ["games/apex-rally/art/shot3.jpg", "From the driver's seat, with a working dash"],
+        ["games/apex-rally/art/shot4.jpg", "Counting down to a night stage in Japan"],
+        ["games/apex-rally/art/shot5.jpg", "Pace notes, splits and your place in the field"]
+      ],
+      "about": [
+        "Drive special stages in ten rallies, from Monte Carlo's mountain tarmac to Kenya's red gravel, plus real roads from eleven maps. A co-driver reads the road ahead.",
+        "Eleven rivals set times on every stage. Run a season of four or eight rallies, scored on points, and pick it up again whenever you like.",
+        "Choose from 135 vehicles, from top rally cars to vans and tractors. The physics cover tyres, suspension, turbo lag and damage, through snow, storms, fog and every season."
+      ],
+      "features": ["Championship and rivals", "135 vehicles", "25 rallies and road maps", "325 camera views", "Ghosts, replays and photo mode", "Snow, storms, fog and night"],
+      "controls": [
+        ["Steer", "Left stick", "A / D"],
+        ["Throttle", "RT", "W"],
+        ["Brake, reverse", "LT", "S"],
+        ["Handbrake", "B", "Space"],
+        ["Next, previous view", "D-pad up, down", "V, Shift+V"],
+        ["Default view", "D-pad left", "0"],
+        ["Look back", "Click right stick", "B"],
+        ["Reset to road", "Click left stick", "R"],
+        ["Shift up, down", "A, X", "E, Q"],
+        ["Headlights", "RB", "L"],
+        ["2D or 3D", "D-pad right", "T"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Real roads © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js (MIT). Some vehicles by Kenney, KayKit, Quaternius, Cesium and others, listed in games/apex-rally/models/CREDITS.txt. Film looks from Lemo-Opuscar by Lemomo."
+    },
+    {
       "id": "rally",
       "title": "Rally!!",
       "path": "games/rally/index.html",

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Apex Rally</title>
+<meta name="claude:search" content="A 3D browser rally racing game in the style of modern world rally championship games. Drive physically simulated rally cars flat out through procedurally generated special stages on gravel, snow, tarmac and sand, with co-driver pace notes, ghost cars, replays and day-to-night lighting. 135 vehicles across twenty-six categories, from Rally1 cars to trophy trucks, kei cars, electric rockets, go-karts, tractors, fire trucks and single seaters, and ten rallies with endless seeded stages. Full controller support in the menus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apex.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="boot"><div><h1>Apex Rally</h1><p id="bootTxt">Starting the engine…</p><div class="bar"><s id="bootBar"></s></div></div></div>
+
+<div id="menu" hidden>
+  <header><h1>Apex Rally</h1><p>Generated stages in ten rallies, real roads from eleven maps plus Charleston and Clendenin, 135 cars.</p><p id="padHint" class="padhint" hidden>Controller: D-pad or stick to move · A select · B back · LB / RB tabs · Y random stage · Start to drive</p></header>
+  <nav id="tabs"><button data-tab="stage" class="on">Stage</button><button data-tab="champ">Season</button><button data-tab="car">Car</button><button data-tab="opts">Settings</button></nav>
+  <section class="pane" id="tab-stage">
+    <div class="lbl">Mode</div><div class="chips modes" id="modeRow"></div>
+    <div class="lbl">Rally</div><div class="locs" id="locList"></div>
+    <div id="wvBox" hidden>
+      <div class="lbl">County</div>
+      <input id="countyFind" class="find" placeholder="Find a county" aria-label="Find a county" autocomplete="off">
+      <div class="chips counties" id="countyList"></div>
+    </div>
+    <div class="lbl">Special stage</div><div class="stages" id="stageList"></div>
+    <p class="credit" id="wvCredit" hidden>Real roads from OpenStreetMap. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Hills, scenery and traffic are generated.</p>
+    <div class="seed" id="seedRow"><input id="seed" inputmode="numeric" placeholder="Stage code, e.g. 48213" maxlength="9" aria-label="Stage code"><button class="chip" id="randBtn">Random stage</button></div>
+    <div class="lbl">Rivals</div><div class="chips" id="lvlRow"></div>
+    <div class="lbl">Time of day</div><div class="chips" id="todRow"></div>
+  </section>
+  <section class="pane" id="tab-champ" hidden><div id="champBody"></div></section>
+  <section class="pane" id="tab-car" hidden>
+    <div class="lbl">Class</div><div class="chips" id="clsRow"></div>
+    <div class="lbl">Light vehicles</div><div class="chips"><button class="chip" id="liteCars">Light versions: Off</button></div>
+    <p style="color:var(--dim);font-size:13px;margin:6px 0 0">Every car and vehicle in a stripped-down version that loads and draws much faster: the body is one piece per paint and material, bolts, badges and other tiny parts are left out, and the wheels still turn and steer. Best for slower computers. <span id="liteInfo"></span></p>
+    <div class="lbl">Car</div><div class="cars" id="carList"></div>
+    <div class="stats" id="carStats"></div>
+    <p class="credit">Street, Sports, Open-wheel, Kart, Motorbike, Service, Stadium Truck, Farm and Sci-fi cars are free 3D models: Kenney (kenney.nl, CC0 and MIT), Kay Lousberg (KayKit, CC0), Quaternius (CC0), Cesium Milk Truck by Cesium (CC BY 4.0), Car Concept by Eric Chadwick / Darmstadt Graphics Group (CC BY 4.0), Toy Car by Guido Odendahl and Eric Chadwick (CC0), Truck Town meshes by Godot Engine contributors (MIT). <a href="models/CREDITS.txt" target="_blank" rel="noopener">Credits and licences</a>.</p>
+  </section>
+  <section class="pane" id="tab-opts" hidden>
+    <div class="lbl">Mode</div><div class="chips modes" id="modeRow2"></div>
+    <div class="lbl">Time of day</div><div class="chips" id="todRow2"></div>
+    <div class="lbl">Graphics</div><div class="chips" id="qRow"></div>
+    <p style="color:var(--dim);font-size:13px;margin:8px 0 0">Auto picks a tier for your device and keeps the frame rate high by adjusting resolution as you drive. Changing it during a stage rebuilds the scenery and puts you back on the road where you were. High and Ultra add ambient occlusion.</p>
+    <div class="chips" style="margin-top:8px"><button class="chip" id="optBlur">Speed blur</button></div>
+    <div class="lbl">Renderer</div>
+    <div class="chips" id="rendRow"></div>
+    <p id="rendInfo" style="color:var(--dim);font-size:13px;margin:6px 0 0"></p>
+    <p style="color:var(--dim);font-size:13px;margin:4px 0 0">Changing the renderer reloads the page and ends the stage you are driving. Press F while driving to see the frame rate.</p>
+    <div class="lbl">Film look</div>
+    <div class="looks"><button class="chip" id="lookPrev" aria-label="Previous look">◀</button><select id="lookSel" aria-label="Film look"></select><button class="chip" id="lookNext" aria-label="Next look">▶</button></div>
+    <p style="color:var(--dim);font-size:13px;margin:6px 0 0">99 film styles from <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener" style="color:var(--ink)">Lemo-Opuscar</a> by Lemomo (LemoLab), adapted as a live filter (style docs CC BY-NC 4.0, code MIT). Off by default; ◀ ▶ step through them.</p>
+    <div class="lbl">Camera</div>
+    <p style="color:var(--dim);font-size:13px;margin:0 0 8px">Now: <b id="camNow" style="color:var(--ink)"></b>. In a stage, D-pad up and down on a controller (or Y), or V and Shift+V, step through all of them. D-pad left, 0 or Home, holding Y, or holding the CAM button goes straight back to the first view.</p>
+    <div class="chips"><button class="chip" id="firstView">Back to the first view</button></div>
+    <div class="chips" id="camGroups"></div>
+    <div class="chips counties" id="camList" style="margin-top:8px"></div>
+    <div class="lbl">Stage generation</div>
+    <p id="gpuInfo" style="color:var(--dim);font-size:13px;margin:0">Checking for WebGPU…</p>
+    <div class="lbl">Loading and offline</div>
+    <div id="offBox"><p id="offInfo" style="color:var(--dim);font-size:13px;margin:0 0 8px">Checking…</p>
+    <progress id="offBar" hidden style="width:100%;max-width:520px;accent-color:var(--acc)"></progress>
+    <div class="chips"><button class="chip" id="offGet">Download all game data</button><button class="chip" id="offDel" hidden>Remove downloaded data</button></div></div>
+    <div class="lbl">Sound</div>
+    <div class="chips"><button class="chip" id="optSound">Sound on</button><button class="chip" id="optVoice">Co-driver voice</button><button class="chip" id="sndComp">Even out loud and quiet</button><button class="chip" id="sndHidden">Silent when the game is hidden</button><button class="chip" id="optUnits">km/h</button></div>
+    <div class="snd" id="sndMix"></div>
+    <div class="lbl" style="font-size:12px">Engine heard from</div><div class="chips" id="sndCabin"></div>
+    <div class="lbl" style="font-size:12px">Co-driver</div>
+    <div class="chips" id="sndRate"></div>
+    <div class="chips" id="sndNotes" style="margin-top:6px"></div>
+    <div class="looks" style="margin-top:6px"><select id="sndVoiceSel" aria-label="Co-driver voice"></select><button class="chip" id="sndTest">Test sound</button><button class="chip" id="sndReset">Defaults</button></div>
+    <div class="lbl">Driving model</div>
+    <p id="modelInfo" style="color:var(--dim);font-size:13px;margin:0"></p>
+    <p style="color:var(--dim);font-size:13px;margin:8px 0 0">Sound: every category has its own engine, built cylinder by cylinder in its real firing order (inline 3, 4, 5 and 6, flat-4, V6, cross-plane V8, V10, diesels and electric), ringing through its own exhaust. Tyres, stones, snow and wind are all made the same way, live, from what the car is doing.</p>
+    <div class="lbl">Reset</div>
+    <div class="chips"><button class="chip" id="resetAll">Reset all to default</button></div>
+    <p style="color:var(--dim);font-size:13px;margin:6px 0 0">Puts every setting back as it was the first time you opened the game: rally, car, camera, graphics, sound, film look and controls. Best times, ghosts and downloaded stages are kept.</p>
+    <div class="lbl">Controls</div>
+    <div class="keys">
+      <kbd>W / ↑</kbd><span>Throttle</span><kbd>S / ↓</kbd><span>Brake, hold to reverse</span><kbd>A D / ← →</kbd><span>Steer</span>
+      <kbd>Space</kbd><span>Handbrake</span><kbd>V or C / Shift</kbd><span>Next / previous camera (325 views in 3D, including the TV drone; 2D has the same 325 plus 6 flat ones</span><kbd>0 / Home</kbd><span>Back to the first view)</span><kbd>[ ]</kbd><span>Previous / next film style</span><kbd>T</kbd><span>Switch between 3D and 2D</span><kbd>R</kbd><span>Reset to road (+5 s)</span>
+      <kbd>Esc / P</kbd><span>Pause</span><kbd>H</kbd><span>Hide the HUD</span><kbd>F</kbd><span>Show the frame rate</span><kbd>E / Q</kbd><span>Shift up / down (manual gears)</span><kbd>L</kbd><span>Headlights</span><kbd>I</kbd><span>Wipers</span><kbd>J</kbd><span>Change a punctured tyre (stopped)</span><kbd>B (hold)</kbd><span>Look back</span><kbd>K</kbd><span>Cutaway: see the cockpit, boot and engine bay</span><kbd>Controller</kbd><span>Left stick steer · RT accelerate · LT brake / reverse · B handbrake · A / X shift up / down · D-pad up / down next / previous view · D-pad left back to the default view · Y change view, or fit the spare when stopped with a puncture · right stick move camera · click right stick look back · click left stick reset to the road · RB headlights · LB wipers · Menu pause · View hide HUD · D-pad right 2D / 3D</span><kbd>Replays</kbd><span>A pause · LT / RT rewind / forward · D-pad left / right slower / faster · B exit</span><kbd>Photo mode</kbd><span>Left stick move · right stick look · LT / RT down / up · LB / RB roll · X camera mode · Y reset camera · D-pad down cutaway · View show or hide help · B exit</span><kbd>Gamepad menus</kbd><span>D-pad/stick move, A select, B back, LB/RB tabs, Start drive</span>
+    </div>
+  </section>
+  <footer><div id="selInfo"></div><button class="go" id="goBtn">Start stage</button></footer>
+</div>
+
+<div id="gen" hidden><b id="genTxt">Building stage</b><div class="bar"><s id="genBar"></s></div></div>
+
+<div id="hud" hidden>
+  <div id="hTop" class="hbox"><div id="hStage"></div><div id="hTime">0:00.00</div><div id="hDelta"></div></div>
+  <div id="hPos" class="hbox" hidden></div>
+  <div id="hProg"><i id="hBar"></i><b id="hGhost"></b></div>
+  <div id="hNotes"></div>
+  <svg id="hMini" class="hbox" viewBox="0 0 100 100"><path id="hMiniPath"/><circle id="hMiniG" r="2.6"/><circle id="hMiniC" r="3.4"/></svg>
+  <div id="hSpeedo"><div id="hShift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg id="hRpm" viewBox="0 0 120 120"><path d="M24 96 A48 48 0 1 1 96 96" stroke="rgba(255,255,255,.16)"/><path id="hRpmArc" d="M24 96 A48 48 0 1 1 96 96" stroke="#fff" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+    <div id="hSpd">0</div><div id="hUnit">KM/H</div><div id="hGear">1</div>
+  </div>
+  <div id="hCar" class="hbox"><svg viewBox="0 0 40 64" aria-hidden="true"><rect x="9" y="6" width="22" height="52" rx="7" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><rect id="hT0" x="2" y="10" width="6" height="12" rx="2"/><rect id="hT1" x="32" y="10" width="6" height="12" rx="2"/><rect id="hT2" x="2" y="42" width="6" height="12" rx="2"/><rect id="hT3" x="32" y="42" width="6" height="12" rx="2"/></svg><div><b>TYRES</b><span id="hBrk">Brakes OK</span><span id="hDmg">No damage</span></div></div>
+  <div id="hMsg"></div>
+  <div id="hFps" class="hbox" hidden style="position:absolute;right:16px;top:172px;padding:4px 8px;font:600 12px Barlow,sans-serif"></div>
+  <div id="hHint" class="hbox"></div>
+  <div id="hBtns"><button id="hCam" aria-label="Change camera">CAM</button><button id="hPause" aria-label="Pause">II</button></div>
+</div>
+
+<div id="touch" hidden><button id="tL" data-k="left">◀</button><button id="tR" data-k="right">▶</button><button id="tB" data-k="brake">BRAKE</button><button id="tG" data-k="gas">GAS</button><button id="tH" data-k="hb">HAND</button></div>
+
+<div id="pause" class="modal" hidden><div class="card" id="pMain">
+  <h2>Paused</h2><p class="sub" id="pauseSub"></p>
+  <div class="btns"><button class="go" id="pResume">Resume</button><button class="ghostbtn" id="pRestart">Restart stage</button><button class="ghostbtn" id="pSettings">Settings</button><button class="ghostbtn" id="pPhoto">Photo mode</button><button class="ghostbtn" id="pMenu">Main menu</button></div>
+  <div class="chips modes" id="pMode" style="margin-top:14px"></div>
+  <div class="chips" style="margin-top:8px"><button class="chip" id="pVoice">Co-driver voice</button><button class="chip" id="pSound">Sound</button></div>
+</div>
+<div id="pSet" hidden><header><h2>Settings</h2><button class="ghostbtn" id="pSetBack">Back to pause</button></header><div id="pSetBody"></div></div></div>
+<div id="results" class="modal" hidden><div class="card">
+  <h2 id="resTitle">Stage complete</h2><p class="sub" id="resStage"></p>
+  <div class="res-time" id="resTime"></div><div class="res-d" id="resDelta"></div>
+  <div class="chips" id="resTabs"></div><div id="resBoard"></div>
+  <div class="rows" id="resRows"></div>
+  <div class="btns two"><button class="go" id="rRetry">Retry</button><button class="ghostbtn" id="rNext">Next stage</button><button class="ghostbtn" id="rReplay">Watch replay</button><button class="ghostbtn" id="rMenu">Menu</button></div>
+</div></div>
+<div id="pin" class="modal" style="display:none"><div class="card" id="pinCard">
+  <h2>APEX <span>RALLY</span></h2><p class="sub">Enter the PIN to play</p>
+  <div id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div id="pinPad"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button class="k" data-k="clear">Clear</button><button>0</button><button class="k" data-k="back">Delete</button></div>
+  <p id="pinMsg" role="alert"></p>
+</div></div>
+<div id="photoHint" class="hbox" hidden>Photo mode · drag to orbit · scroll or pinch to zoom · Esc to return</div>
+<div id="replayBar" class="hbox" hidden><b>REPLAY</b><span id="replayCam" style="color:var(--dim);font-size:14px">Trackside</span><button class="chip" id="replayExit">Done</button></div>
+
+<script src="src/looks.js"></script>
+<script src="src/extras.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/drone.js"></script>
+<script src="src/rallylife.js"></script>
+<script type="module" src="src/main.js"></script>
+<script>
+// opened from the game library: its floating Back button stays out of the way while driving and returns in the menus
+if (parent !== window && location.search.includes('library')) {
+  const say = () => parent.postMessage({ type: 'library:back', show: document.getElementById('hud').hidden || !document.getElementById('pause').hidden || !document.getElementById('results').hidden }, location.origin);
+  const o = new MutationObserver(say); for (const id of ['hud', 'pause', 'results']) o.observe(document.getElementById(id), { attributes: true, attributeFilter: ['hidden'] }); say();
+}
+</script>
+</body>
+</html>
