@@ -3,7 +3,7 @@ const TAU=Math.PI*2;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>v<a?a:v>b?b:v,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 function rng(s){s=(s*2654435761)>>>0;return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
-// ---------- leaf atlas, 2048 by 4096 ----------
+// ---------- leaf atlas, laid out on 2048 by 4096 and painted at K times that ----------
 const ATW=2048,ATH=4096;
 const CELL={fern:[0,0,512,1024],palm:[512,0,512,1024],vine:[1024,0,512,1024],beard:[1536,0,512,512],bluebell:[1536,512,512,512],
   bush:[0,1024,512,512],broad:[512,1024,512,512],sprig:[1024,1024,512,512],banana:[1536,1024,512,512],
@@ -13,9 +13,9 @@ const CELL={fern:[0,0,512,1024],palm:[512,0,512,1024],vine:[1024,0,512,1024],bea
   reeds:[0,3584,512,512],heather:[512,3584,512,512],rice:[1024,3584,512,512],acacia:[1536,3584,512,512]};
 const UV=(n,m=6)=>{const[x,y,w,h]=CELL[n];return[(x+m)/ATW,(y+m)/ATH,(x+w-m)/ATW,(y+h-m)/ATH]};
 
-function paintAtlas(){
-  const c=document.createElement('canvas');c.width=ATW;c.height=ATH;
-  const g=c.getContext('2d',{willReadFrequently:true}),R=rng(7),r=(a,b)=>a+(b-a)*R();
+function paintAtlas(K=1){
+  const c=document.createElement('canvas');c.width=ATW*K;c.height=ATH*K;
+  const g=c.getContext('2d',{willReadFrequently:true});g.scale(K,K);const R=rng(7),r=(a,b)=>a+(b-a)*R();
   const col=(h,s,l)=>`hsl(${h} ${s}% ${l}%)`;
   function leaf(x,y,L,W,a,h,s,l,rib=1){
     g.save();g.translate(x,y);g.rotate(a);
@@ -105,13 +105,13 @@ function paintAtlas(){
   cell('acacia',(w,h)=>{for(let i=0;i<620;i++){const k=i/620,a=r(0,TAU),d=Math.sqrt(R())*225*(1-k*.15)*(.78+.22*Math.sin(a*4+1)),X=w/2+Math.cos(a)*d,Y=h/2+Math.sin(a)*d;leaf(X,Y,r(16,27),r(3.5,6),r(0,TAU),r(62,86),r(28,42),lerp(13,36,k)+r(-4,5),0)}});
 
   // unpremultiplied upload, with leaf colour bled into the clear texels so edges stay green
-  const d=g.getImageData(0,0,ATW,ATH).data,out=new Uint8Array(d.buffer.slice(0));
-  for(const n in CELL){const[x0,y0,w,h]=CELL[n];let a=0,b=0,e=0,k=0;
-    for(let y=y0;y<y0+h;y+=3)for(let x=x0;x<x0+w;x+=3){const i=(y*2048+x)*4;if(d[i+3]>200){a+=d[i];b+=d[i+1];e+=d[i+2];k++}}
+  const d=g.getImageData(0,0,ATW*K,ATH*K).data,out=new Uint8Array(d.buffer.slice(0));
+  for(const n in CELL){const[x0,y0,w,h]=CELL[n].map(v=>v*K),TW=ATW*K;let a=0,b=0,e=0,k=0;
+    for(let y=y0;y<y0+h;y+=3*K)for(let x=x0;x<x0+w;x+=3*K){const i=(y*TW+x)*4;if(d[i+3]>200){a+=d[i];b+=d[i+1];e+=d[i+2];k++}}
     a=a/k*.8|0;b=b/k*.8|0;e=e/k*.8|0;
-    for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const i=(y*2048+x)*4;if(d[i+3]<40){out[i]=a;out[i+1]=b;out[i+2]=e}}}
-  const t=new THREE.DataTexture(out,ATW,ATH,THREE.RGBAFormat);t.colorSpace=THREE.SRGBColorSpace;
-  t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=4;t.needsUpdate=true;return t}
+    for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const i=(y*TW+x)*4;if(d[i+3]<40){out[i]=a;out[i+1]=b;out[i+2]=e}}}
+  const t=new THREE.DataTexture(out,ATW*K,ATH*K,THREE.RGBAFormat);t.colorSpace=THREE.SRGBColorSpace;
+  t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=16;t.needsUpdate=true;return t}
 
 // ---------- mesh builder ----------
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);

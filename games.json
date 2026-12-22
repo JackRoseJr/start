@@ -3360,13 +3360,13 @@
       "id": "rain-walk",
       "title": "Rain Walk",
       "path": "games/rain-walk/index.html",
-      "tagline": "A quiet walk through 58 places, from a rainy jungle river to the sea floor and the Moon.",
+      "tagline": "A quiet walk through 116 places, from a rainy jungle river to a lava field, an old library and Mars.",
       "genres": [
         "Simulation",
         "Exploration",
         "First person"
       ],
-      "version": "3.0",
+      "version": "4.0",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3379,6 +3379,46 @@
         [
           "games/rain-walk/art/shot1.jpg",
           "The river trail, with clay, ferns and mossy stones"
+        ],
+        [
+          "games/rain-walk/art/lavanight.jpg",
+          "Lava field at night"
+        ],
+        [
+          "games/rain-walk/art/marble.jpg",
+          "Marble ruins, with real sun shadows"
+        ],
+        [
+          "games/rain-walk/art/library.jpg",
+          "Old library, rain on the skylight"
+        ],
+        [
+          "games/rain-walk/art/castle.jpg",
+          "Castle ward by torchlight"
+        ],
+        [
+          "games/rain-walk/art/wisteria.jpg",
+          "Wisteria tunnel"
+        ],
+        [
+          "games/rain-walk/art/lagoon.jpg",
+          "Lagoon pier"
+        ],
+        [
+          "games/rain-walk/art/funfair.jpg",
+          "Wet funfair"
+        ],
+        [
+          "games/rain-walk/art/maples.jpg",
+          "Red maples"
+        ],
+        [
+          "games/rain-walk/art/painted.jpg",
+          "Painted street"
+        ],
+        [
+          "games/rain-walk/art/himalaya.jpg",
+          "Prayer flag pass"
         ],
         [
           "games/rain-walk/art/glow.jpg",
@@ -3430,12 +3470,13 @@
         ]
       ],
       "about": [
-        "Pick a place from the wall of pictures and walk. There are 58, and each goes on for as long as you do: jungle and birch wood, beaches and fjords, canyon, glacier and salt flats, lavender, tulips and tea, rainy streets, canals and a harbour, a campfire under the Milky Way, the northern lights, the sea floor and the Moon.",
+        "Pick a place from the wall of pictures, or type a word like snow or river to find one. There are 116, and each goes on for as long as you do: jungle and tree-top bridge, black sand and icebergs, canyons, caves and a lava field, poppies and corn, a castle, a library, a subway platform, a funfair, the sea floor, a shipwreck, the Moon and Mars.",
         "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
       ],
       "features": [
-        "58 endless places",
-        "Rain, snow, mist and four kinds of light",
+        "116 endless places",
+        "Draws in up to 4K, with shadows from the sun",
+        "Rain, snow, mist, storms and four kinds of light",
         "Black or yellow umbrella",
         "Mirror reflections in ponds and wet streets",
         "Campfires, aurora, fireflies, waterfalls and surf",
@@ -3506,7 +3547,7 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
       "exit": "own",
-      "readme": "A quiet first-person walk through 58 places, from a rainy jungle river to the sea floor and the Moon"
+      "readme": "A quiet first-person walk through 116 places in up to 4K, from a rainy jungle river to a lava field, an old library and Mars"
     }
   ]
 }

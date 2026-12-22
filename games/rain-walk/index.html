@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rain walk</title>
-<meta name="claude:search" content="A first-person 3D walking simulator with 58 endless places: woods, rivers, beaches, canyons, glaciers, flower fields, rainy city streets, canal and harbour towns, a night campfire, northern lights, the sea floor and the Moon. Pick one from a wall of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella. A relaxing POV nature and city walk with ambient sound.">
+<meta name="claude:search" content="A first-person 3D walking simulator with 116 endless places: woods, rivers, beaches, canyons, glaciers, caves, flower fields, rainy city streets, ruins, an old library, a funfair, a night campfire, northern lights, a shipwreck, the Moon and Mars. Search or pick from a wall of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella. A relaxing POV nature and city walk with ambient sound.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'National Park';font-weight:400;font-display:swap;src:url(fonts/national-park-latin-400-normal.woff2) format('woff2')}
@@ -27,6 +27,8 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 #start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;align-items:flex-start;overflow-y:auto;padding:clamp(16px,4.5vw,56px);background:linear-gradient(to top,rgb(12 16 12/.90),rgb(12 16 12/.50) 55%,rgb(12 16 12/.34));transition:opacity .9s;pointer-events:none}
 #start>*{pointer-events:auto;flex:none}
 #sift{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}#sift button{padding:0 14px;background:rgb(18 24 18/.72);font-size:15px}#sift [aria-pressed=true]{background:var(--leaf);color:#16200a;font-weight:700}
+#seek{height:44px;width:180px;max-width:100%;padding:0 14px;border:0;border-radius:6px;background:rgb(18 24 18/.72);color:var(--ink);font-size:16px;user-select:text;-webkit-user-select:text}#seek::placeholder{color:var(--dim)}
+#resline{margin:-4px 0 10px;font-size:13px;color:var(--dim)}#none{color:var(--ink)}
 #acts{display:flex;flex-wrap:wrap;gap:10px}#lucky{background:rgb(18 24 18/.72);padding:0 20px;font-size:17px;font-weight:500}#go:disabled+#lucky{visibility:hidden}
 #picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:min(1080px,100%);margin:0 0 14px;padding:4px;max-height:46vh;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--leaf) transparent}
 #picks button{position:relative;display:block;padding:0;min-height:0;overflow:hidden;background:#26352f;text-align:left}
@@ -47,8 +49,9 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <canvas id="view" tabindex="0" aria-label="First-person view of a rainy jungle trail beside a river"></canvas>
 <div id="start">
   <h1>Rain walk</h1>
-  <div id="sift" role="group" aria-label="Kind of place"><button data-k="all" aria-pressed="true">All</button><button data-k="woods">Woods</button><button data-k="water">Water</button><button data-k="open">Wild and far</button><button data-k="fields">Fields</button><button data-k="towns">Towns</button></div>
+  <div id="sift" role="group" aria-label="Kind of place"><button data-k="all" aria-pressed="true">All</button><button data-k="woods">Woods</button><button data-k="water">Water</button><button data-k="open">Wild and far</button><button data-k="fields">Fields</button><button data-k="towns">Towns</button><input id="seek" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off"></div>
   <div id="picks" role="group" aria-label="Where to walk"></div>
+  <p id="none" hidden>No place by that name. Try a word like snow, river or night.</p>
   <p id="blurb">A red clay trail above a jungle river, in steady rain.</p>
   <div id="acts"><button id="go" disabled><span id="goText">Growing the forest</span><i></i></button><button id="lucky">Surprise me</button></div>
   <p id="keys"></p>
@@ -91,7 +94,8 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
   <label for="pace"><span>Pace</span><input id="pace" type="range" min="0.6" max="2.6" step="0.05"></label>
   <label for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="1" step="0.01"></label>
   <div class="row"><span>Detail</span><div class="seg" id="quality" role="group" aria-label="Detail">
-    <button data-v="auto">Auto</button><button data-v="low">Low</button><button data-v="high">High</button></div></div>
+    <button data-v="auto">Auto</button><button data-v="low">Low</button><button data-v="high">High</button><button data-v="4k">4K</button></div></div>
+  <p id="resline">Drawing <span id="res"></span> pixels</p>
   <label class="chk" for="lens"><span>Raindrops on the lens</span><input id="lens" type="checkbox"></label>
   <label class="chk" for="bob"><span>Footstep sway</span><input id="bob" type="checkbox"></label>
   <button id="full" class="line">Full screen</button>
@@ -108,6 +112,8 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <script src="streets.js"></script>
 <script src="worlds.js"></script>
 <script src="places3.js"></script>
+<script src="places4.js"></script>
+<script src="places5.js"></script>
 <script src="sound.js"></script>
 <script src="main.js"></script>
 </body>
