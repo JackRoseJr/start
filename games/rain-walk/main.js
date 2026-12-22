@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),cv=$('view'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const fail=m=>{$('note').hidden=false;$('note').textContent=m;$('start').hidden=true;$('hud').hidden=true};
+const fail=(m,fix)=>{const n=$('note'),d=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p'),b=document.createElement('button');h.textContent=m;p.textContent=fix;b.className='arm';b.textContent='Load it again';b.onclick=()=>location.reload();d.append(h,p,b);n.replaceChildren(d);n.hidden=false;$('start').hidden=true;$('hud').hidden=true;b.focus()};
 
 // ---------- settings ----------
 const DEF={place:'river',light:'day',rain:.72,mist:.5,umb:'off',pace:1.25,vol:.7,quality:'auto',lens:true,bob:!calm,muted:false,mem:{}};
@@ -20,7 +20,7 @@ const LIGHT={
 
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',stencil:false,depth:false})}catch(e){}
-if(!renderer||!renderer.capabilities.isWebGL2){fail('This walk needs WebGL 2, and this browser has it turned off. Try a current version of Chrome, Edge, Firefox or Safari.')}else{
+if(!renderer||!renderer.capabilities.isWebGL2){fail('This browser cannot draw the walk','It needs WebGL 2, which is switched off or missing here. Turn on hardware acceleration in the browser settings, or open the page in a current Chrome, Edge, Firefox or Safari.')}else{
 renderer.autoClear=false;renderer.info.autoReset=false;
 
 const U={uTime:{value:0},uRain:{value:.7},uFog:{value:.03},uTorch:{value:0},uWet:{value:1},uGlow:{value:0},uOpen:{value:0},uCam:{value:V3()},uFwd:{value:V3(0,0,-1)},uSky:{value:V3()},uFogLo:{value:V3()},uFogHi:{value:V3()},uGnd:{value:V3()},uDeep:{value:V3()},uVel:{value:V3()},uAspect:{value:1},uNoise:{value:null},uNrm:{value:null},uAtlas:{value:null},uClay:{value:null},uFloor:{value:null},uClayN:{value:null},uFloorN:{value:null},
@@ -69,10 +69,14 @@ function targets(){if(RT){RT.s.depthTexture.dispose();for(const k in RT)RT[k].di
   const s=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:hq?(W*H>6.5e6?2:4):0});s.depthTexture=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);
   RT={s,a:new THREE.WebGLRenderTarget(Math.max(2,W>>1),Math.max(2,H>>1),{depthBuffer:false}),b:new THREE.WebGLRenderTarget(...q,o),c:new THREE.WebGLRenderTarget(...q,o),r:new THREE.WebGLRenderTarget(...q,o),m:new THREE.WebGLRenderTarget(Math.max(2,W>>1),Math.max(2,H>>1),{type:THREE.HalfFloatType})};PU.tR.value=RT.r.texture;U.uRefl.value=RT.m.texture;
   PU.tA.value=s.texture;PU.tDepth.value=s.depthTexture;PU.tAO.value=RT.a.texture;PU.tB.value=RT.b.texture;PU.uRes.value.set(W,H);aoM.uniforms.uRes.value.set(W>>1,H>>1);brM.uniforms.uRes.value.set(W,H)}
-function resize(){const w=Math.max(1,cv.clientWidth),h=Math.max(1,cv.clientHeight),dpr=devicePixelRatio||1,cap=n=>Math.sqrt(n/(w*h));
+// while the board is up, the path is centred in the part of the window it leaves clear
+const phone=matchMedia('(max-width:860px) and (orientation:portrait),(max-width:600px)'),small=()=>phone.matches,slide={x:0,y:0};let boardL=null;
+function lean(dt){const gone=$('start').classList.contains('gone');if(!gone&&!small()&&boardL==null)boardL=$('post').offsetWidth/innerWidth;const[a,b]=gone?[0,0]:!small()?[.5-boardL/2,0]:[0,.26],k=calm||dt>1?1:1-Math.exp(-dt*7);if(Math.abs(a-slide.x)+Math.abs(b-slide.y)<.0004&&k<1)return;slide.x+=(a-slide.x)*k;slide.y+=(b-slide.y)*k;aim()}
+function aim(){const w=cv.clientWidth,h=cv.clientHeight;if(Math.abs(slide.x)+Math.abs(slide.y)<.001)camera.clearViewOffset();else camera.setViewOffset(w,h,slide.x*w,slide.y*h,w,h)}
+function resize(){boardL=null;const w=Math.max(1,cv.clientWidth),h=Math.max(1,cv.clientHeight),dpr=devicePixelRatio||1,cap=n=>Math.sqrt(n/(w*h));
   // 4K draws 3840 by 2160 worth of pixels whatever the screen; High and Auto start at the screen's own resolution, and Auto climbs from there
   let k=ultra?Math.min(4,cap(UHD)):!hq?Math.min(dpr,2,cap(1.1e6))*scale:Math.min(Math.min(Math.max(dpr,touch?1:1.25),cap(touch?1.9e6:3.7e6))*scale,cap(UHD),Math.max(dpr,2));
-  const nw=Math.max(2,Math.round(w*k)),nh=Math.max(2,Math.round(h*k));camera.aspect=w/h;camera.fov=w>h?70:lerp(70,88,clamp((1-w/h)/.5,0,1));camera.updateProjectionMatrix();U.uAspect.value=w/h;aoM.uniforms.uScale.value=.5/Math.tan(camera.fov*Math.PI/360);
+  const nw=Math.max(2,Math.round(w*k)),nh=Math.max(2,Math.round(h*k));camera.aspect=w/h;camera.fov=w>h?70:lerp(70,88,clamp((1-w/h)/.5,0,1));aim();camera.updateProjectionMatrix();U.uAspect.value=w/h;aoM.uniforms.uScale.value=.5/Math.tan(camera.fov*Math.PI/360);
   if(nw==W&&nh==H&&RT)return;W=nw;H=nh;$('res').textContent=W+' × '+H;renderer.setPixelRatio(1);renderer.setSize(W,H,false);targets()}
 function quality(q){const was=hq;hq=q!='low';if(q!='low')weak=false;ultra=q=='4k';ceil=9;scale=q=='low'?.85:1;PU.uSharp.value=hq?.55:0;M.leaf.alphaToCoverage=hq;if(hq)M.leaf.defines.A2C=1;else delete M.leaf.defines.A2C;M.leaf.needsUpdate=true;PU.uAO.value=hq?1:0;if(was!=hq&&RT){targets()}resize()}
 // a second, upside-down look at the world for ponds and wet streets lying at height zero
@@ -99,7 +103,7 @@ function castShadows(){const sun=U.uSunC.value.x>.02,P=U.uShP.value,on=hq&&!plac
   const c=SH.cam;c.left=c.bottom=-E;c.right=c.top=E;c.updateProjectionMatrix();c.position.copy(shC).addScaledVector(D,130);c.up.copy(shU);c.lookAt(shC);c.updateMatrixWorld();c.matrixWorldInverse.copy(c.matrixWorld).invert();U.uShM.value.copy(bias).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);P.z=1/n;P.w=sun?lerp(3.4,1.7,smooth(.2,.7,y)):1;
   const list=[];if(horizon)horizon.visible=false;scene.traverse(o=>{const s=o.isMesh&&SH.swap.get(o.material);if(s){list.push(o,o.material);o.material=s;o.layers.enable(2)}});
   renderer.setRenderTarget(SH.rt);renderer.clear();renderer.render(scene,c);for(let i=0;i<list.length;i+=2)list[i].material=list[i+1];if(horizon)horizon.visible=true}
-function draw(){castShadows();renderer.info.reset();U.uReflOn.value=0;if(place.reflect&&hq)reflect_();
+function draw(dt=9){lean(dt);castShadows();renderer.info.reset();U.uReflOn.value=0;if(place.reflect&&hq)reflect_();
   renderer.setRenderTarget(RT.s);renderer.clear();renderer.render(scene,camera);
   if(hq)pass(aoM,RT.a);
   PU.uRay.value=0;if(U.uSunC.value.x>.01&&place.rays&&!calm){sunP.copy(U.uSunD.value).multiplyScalar(100).add(camera.position).project(camera);const f=camera.getWorldDirection(look3).dot(U.uSunD.value);if(f>.05){raM.uniforms.uSun.value.set(clamp(sunP.x*.5+.5,-.6,1.6),clamp(sunP.y*.5+.5,-.6,1.8));pass(raM,RT.r);for(const k of[1.6,.9]){blM.uniforms.tA.value=RT.r.texture;blM.uniforms.uDir.value.set(k/(W>>2),0);pass(blM,RT.c);blM.uniforms.tA.value=RT.c.texture;blM.uniforms.uDir.value.set(0,k/(H>>2));pass(blM,RT.r)}PU.uRay.value=.85*place.rays*smooth(.05,.5,f)}}
@@ -178,7 +182,7 @@ function tick(dt){U.uTime.value=(U.uTime.value+dt)%3600;move(dt);weather(dt);if(
   snd.update({rain:place.snow?0:set.rain*(place.indoor?.45:1),water,rapid:place.rapid?place.rapid(me.t):.5,side:Math.cos(me.yaw),roof:num(sp.roof),wind:(sp.wind||0)*(place.snow?.6+.8*set.rain:1),birds:(sp.birds||0)*(set.light=='night'?0:set.light=='dusk'?.35:1)*(1-.8*set.rain),crickets:(sp.crickets||(set.light=='night'&&!sp.hard&&!place.snow?.5:0))*(1-.8*set.rain),city:sp.city||0,fire:sp.fire?Math.exp(-((place.fireNear?place.fireNear.bind(place):(()=>1))(me.t)**2)/60):0,umb:set.umb!='off',hush:sp.hush||0,surf:sp.surf||0,drip:sp.drip||0,hard:sp.hard,paused:paused||!started,onThunder:()=>rumble(.35,.15,1400)});
   if(started)$('dist').textContent=me.dist<1000?Math.floor(me.dist)+' m':(me.dist/1000).toFixed(2)+' km'}
 function loop(ms){requestAnimationFrame(loop);readPad((ms-last)/1000);if(document.hidden||held){last=ms;return}
-  const raw=ms-last;last=ms;const dt=Math.min(.05,Math.max(.001,raw/1000));tick(dt);draw();
+  const raw=ms-last;last=ms;const dt=Math.min(.05,Math.max(.001,raw/1000));tick(dt);draw(dt);
   tune(raw)}
 // Auto: hold a smooth frame rate, and spend whatever is spare on more pixels, up to 4K
 let rest=0,stall=0,weak=false;
@@ -205,32 +209,54 @@ function enter(name,keep){if(set.quality=='auto'){ceil=9;if(!hq&&!weak)quality('
   const u={...U0,...place.u};U.uPathC.value.set(...u.path);U.uFloorC.value.set(...u.floor);U.uRockC.value.set(...u.rock);U.uLeafy.value=u.leafy;U.uGrass.value=u.grass;U.uMurk.value=u.murk;U.uMud.value.set(...u.mud);U.uOpen.value=u.open;U.uAir.value=u.open>.2?0:1;U.uRidge.value=u.ridge;U.uCloud.value=u.cloud;U.uLine.value=u.line;U.uStars.value=u.stars;U.uDap.value=u.dap;U.uFarK.value=u.farK;U.uCaus.value=u.caus;U.uLava.value=u.lava;U.uStrata.value=u.strata;U.uLow.value=u.low;U.uGlowSea.value=u.glowSea;U.uPaveC.value.set(...u.paveC);U.uSand.value=u.sand;U.uSea.value=u.sea;U.uAurora.value=u.aurora;U.uFlakeC.value.set(...u.flake);U.uPave.value=u.pave;U.uSunD.value.set(...u.sun).normalize();U.uSnow.value=place.snow?1:0;U.uStill.value=place.still?1:0;
   if(!keep){me.t=place.start||8;me.dist=0}for(const m of cars)m.userData.p+=me.t;me.x=place.x(me.t);me.y=place.floor?place.floor(me.x,me.t):place.height(me.x,me.t);me.yaw=yawTo=-heading(me.t)+(place.gaze||0);me.pitch=pitchTo=place.pitch??(place.gaze!=null?-.08:-.13);me.v=0;me.dx=me.dt=0;setAuto(place.def.auto!==false);for(const k in now)delete now[k]}
 async function grow(name,bar){enter(name);const n=9*7;let i=0;while(world.step(me.t)){i++;if(i%3==0){bar&&bar(Math.min(1,i/n));await new Promise(r=>setTimeout(r))}}world.thin(me.t)}
-async function go(name){if(held)return;if(name==set.place)return;save();const n=$('note');n.hidden=false;n.textContent=PLACES[name].arriving;held=true;await new Promise(r=>setTimeout(r,60));await grow(name);tick(.016);held=false;n.hidden=true;ui();save()}
+// the big arm shows the way there filling up; the last view stays put until the new place has grown
+async function go(name){if(held||name==set.place)return;save();held=true;const g=$('go'),was=document.activeElement;g.disabled=true;g.style.setProperty('--p',0);mark(name);$('goName').textContent=PLACES[name].name;$('goText').textContent=PLACES[name].arriving;await new Promise(r=>setTimeout(r,60));
+  try{await grow(name,p=>g.style.setProperty('--p',p))}finally{held=false;g.disabled=false}
+  $('goText').textContent=goWord();tick(.016);ui();save();if(was==g)g.focus()}
+const goWord=()=>started?'Walk on from here':'Start walking';
+const pics=()=>[...$('picks').querySelectorAll('button')],mark=k=>{for(const b of pics())b.setAttribute('aria-pressed',b.dataset.v==k)};
 
 // ---------- controls ----------
-function setAuto(v){me.auto=v;$('walk').setAttribute('aria-pressed',v);$('walkText').textContent=v?'Walking':'On foot'}
-function ui(){for(const k of['rain','mist','pace','vol'])$(k).value=set[k];$('lens').checked=set.lens;$('bob').checked=set.bob;
+function setAuto(v){me.auto=v;$('walkText').textContent=v?'Stop':'Walk on'}
+// what a dial reads, in the words a walker would use
+const WORDS={rain:[[.02,'Dry'],[.2,'Drizzle'],[.45,'Light rain'],[.68,'Steady rain'],[.88,'Heavy rain'],[9,'Downpour']],snow:[[.02,'None falling'],[.2,'A few flakes'],[.45,'Light snow'],[.68,'Steady snow'],[.88,'Heavy snow'],[9,'Blizzard']],
+  mist:[[.08,'Clear'],[.3,'Haze'],[.55,'Misty'],[.82,'Thick mist'],[9,'Fog']],pace:[[.85,'Dawdle'],[1.15,'Amble'],[1.55,'Walk'],[2.05,'Brisk'],[9,'March']],vol:[[.01,'Silent'],[.35,'Quiet'],[.75,'Middling'],[9,'Loud']]};
+const SUNX={morning:[46,64],day:[139,24],dusk:[232,62],night:[326,30]};
+{let h='';for(let i=0;i<44;i++){const x=(i*83)%372,y=(i*47)%112;h+=`<path data-i="${i}" d="M${x} ${y}l-3 11"/>`}$('wet').innerHTML=h}
+function ui(){const p=PLACES[set.place],dry=!!p.dry;
+  for(const k of['rain','mist','pace','vol']){const e=$(k),v=set[k],w=WORDS[k=='rain'&&p.snow?'snow':k].find(a=>v<a[0])[1];e.value=v;e.closest('.dial').style.setProperty('--v',(v-e.min)/(e.max-e.min));$(k+'Say').textContent=w;e.setAttribute('aria-valuetext',w)}
+  $('lens').checked=set.lens;$('bob').checked=set.bob;
   for(const id of['light','quality','umb'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==set[id]);
-  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.v==set.place);$('rainName').textContent=PLACES[set.place].snow?'Snow':'Rain';$('rain').closest('label').hidden=$('umb').parentNode.hidden=!!PLACES[set.place].dry;$('here').textContent=PLACES[set.place].name;
-  $('mute').textContent=set.muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',set.muted);snd.muted=set.muted;snd.vol=set.vol;
-  const p=PLACES[set.place];if($('blurb'))$('blurb').textContent=p.blurb||''}
+  $('sky').className='sky-'+set.light;$('sun').style.transform=`translate(${SUNX[set.light][0]}px,${SUNX[set.light][1]}px)`;for(const v of document.querySelectorAll('.veil'))v.setAttribute('opacity',(set.mist*.62).toFixed(2));
+  const wet=dry?0:Math.round(set.rain*44);for(const e of $('wet').children)e.setAttribute('opacity',+e.dataset.i<wet?(p.snow?.95:.75):0);$('wet').setAttribute('stroke-width',p.snow?3.4:1.5);$('wet').setAttribute('stroke-dasharray',p.snow?'.1 30':'none');
+  mark(set.place);$('rainName').textContent=p.snow?'Snow':'Rain';const g=$('rain').closest('label');g.classList.toggle('snow',!!p.snow);g.hidden=$('umb').parentNode.hidden=dry;
+  $('here').textContent=$('where').textContent=$('goName').textContent=p.name;$('blurb').textContent=p.blurb||'';
+  $('mute').textContent=set.muted?'Unmute':'Mute';snd.muted=set.muted;snd.vol=set.vol}
 for(const k of['rain','mist','pace','vol'])$(k).oninput=e=>{set[k]=+e.target.value;ui();save()};
 for(const k of['lens','bob'])$(k).onchange=e=>{set[k]=e.target.checked;save()};
-$('light').onclick=e=>{if(e.target.dataset.v){set.light=e.target.dataset.v;ui();save()}};
-$('quality').onclick=e=>{if(e.target.dataset.v){set.quality=e.target.dataset.v;quality(set.quality);ui();save()}};
-$('umb').onclick=e=>{if(e.target.dataset.v){set.umb=e.target.dataset.v;ui();save()}};
+$('light').onclick=e=>{const b=e.target.closest('button');if(b){set.light=b.dataset.v;ui();save()}};
+$('quality').onclick=e=>{const b=e.target.closest('button');if(b){set.quality=b.dataset.v;quality(set.quality);ui();save()}};
+$('umb').onclick=e=>{const b=e.target.closest('button');if(b){set.umb=b.dataset.v;ui();save()}};
 const KIND={woods:'river wood snow board steps jungle camp bamboo redwood birches bluebells fireflies gates railway',water:'park beach cliffs cherry bayou salt fjord mangrove oasis glow canalcity harbour island seafloor',open:'gorge canyon dunes alps lava glacier savanna moor saguaro clouds cave aurora moon road',fields:'lavender rice wheat tulips sunflowers vineyard tea',towns:'village oldtown york sing alley canalcity harbour terrace island medina neon winter'};
 for(const k in PLACES)if(PLACES[k].is)for(const g of PLACES[k].is.split(' '))KIND[g]+=' '+k;
+const GROUPS=[['all','Every place'],['woods','Woods'],['water','Water'],['open','Wild and far'],['fields','Fields'],['towns','Towns']],inKind={};
+for(const[k]of GROUPS)inKind[k]=new Set(k=='all'?Object.keys(PLACES):KIND[k].split(' '));
+$('sift').innerHTML=GROUPS.map(([k,n])=>`<button class="arm" data-k="${k}" aria-pressed="${k=='all'}"><span>${n}</span><b>${inKind[k].size}</b></button>`).join('');
+{const home=k=>PLACES[k].is?PLACES[k].is.split(' ')[0]:GROUPS.slice(1).find(([g])=>inKind[g].has(k))[0];$('picks').innerHTML=GROUPS.slice(1).map(([g,n])=>{const L=Object.keys(PLACES).filter(k=>home(k)==g);return`<section data-g="${g}"><h2>${n}</h2><div class="sheet">${L.map(k=>`<button data-v="${k}"><img src="thumbs/${k}.jpg" alt="" width="528" height="352" loading="lazy" decoding="async"><span>${PLACES[k].name}</span></button>`).join('')}</div></section>`}).join('')}
 let kindNow='all';
-const narrow=v=>{kindNow=v;const s=v=='all'?null:new Set(KIND[v].split(' ')),q=$('seek').value.trim().toLowerCase();let n=0;for(const b of $('picks').children){const p=PLACES[b.dataset.v];b.hidden=!!s&&!s.has(b.dataset.v)||!!q&&!(p.name+' '+p.blurb).toLowerCase().includes(q);n+=!b.hidden}$('none').hidden=n>0;for(const b of $('sift').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==v);$('picks').scrollTop=0};
-$('sift').onclick=e=>{const v=e.target.dataset.k;if(v)narrow(v)};
+const narrow=v=>{kindNow=v;const S=inKind[v],raw=$('seek').value.trim(),q=raw.toLowerCase();let n=0;for(const b of pics()){const p=PLACES[b.dataset.v];b.hidden=!S.has(b.dataset.v)||!!q&&!(p.name+' '+p.blurb).toLowerCase().includes(q);n+=!b.hidden}
+  const secs=GROUPS.slice(1).map(([g])=>$('picks').querySelector(`[data-g=${g}]`));if(v!='all'||secs[0]!=$('picks').firstChild){secs.sort((a,b)=>(b.dataset.g==v)-(a.dataset.g==v));$('picks').append(...secs)}
+  $('picks').classList.toggle('one',v!='all'||!!q);$('none').hidden=n>0;$('lost').textContent='\u201c'+raw+'\u201d';$('tally').textContent=q?n+(n==1?' place':' places'):'';
+  for(const b of $('sift').children)b.setAttribute('aria-pressed',b.dataset.k==v);$('picks').scrollTop=0;const s=$('start');if(small()&&s.scrollTop>$('find').offsetTop-52)s.scrollTop=$('find').offsetTop-52};
+
+$('sift').onclick=e=>{const b=e.target.closest('button');if(b){$('seek').value='';narrow(b.dataset.k);if(small())b.scrollIntoView({inline:'center',block:'nearest'})}};
 $('seek').oninput=()=>narrow($('seek').value.trim()?'all':kindNow);
-$('lucky').onclick=async()=>{const a=[...$('picks').children].filter(b=>!b.hidden&&b.dataset.v!=set.place);if(!a.length)return;await go(a[Math.random()*a.length|0].dataset.v);begin()};
-$('picks').innerHTML=Object.keys(PLACES).map(k=>`<button data-v="${k}"><img src="thumbs/${k}.jpg" alt="" width="264" height="176" loading="lazy"><span>${PLACES[k].name}</span></button>`).join('');
-$('picks').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const again=b.dataset.v==set.place;await go(b.dataset.v);if(started&&!again||again&&started)begin()};
+$('all').onclick=()=>{$('seek').value='';narrow('all');$('seek').focus()};
+$('lucky').onclick=async()=>{const a=pics().filter(b=>!b.hidden&&b.dataset.v!=set.place);if(!a.length||held)return;await go(a[Math.random()*a.length|0].dataset.v);begin()};
+$('picks').onclick=async e=>{const b=e.target.closest('button');if(!b||held)return;const again=b.dataset.v==set.place;await go(b.dataset.v);if(started&&!again||again&&started)begin()};
 // the picture wall doubles as the start screen and the "somewhere else" screen
-const wall=()=>{panel(false);$('goText').textContent='Keep walking';$('start').classList.remove('gone');$('hud').classList.add('off');$('stick').hidden=true;($('picks').querySelector('[aria-pressed=true]')||$('go')).focus()};
-const wallOpen=()=>!$('start').classList.contains('gone');$('other').onclick=wall;
+const wall=()=>{panel(false);$('goText').textContent=goWord();$('start').classList.remove('gone');$('hud').classList.add('off');$('stick').hidden=true;($('picks').querySelector('[aria-pressed=true]')||$('go')).focus()};
+const wallOpen=()=>!$('start').classList.contains('gone');$('other').onclick=$('places').onclick=wall;
 $('walk').onclick=()=>setAuto(!me.auto);
 const toggleMute=()=>{set.muted=!set.muted;ui();save()};$('mute').onclick=toggleMute;
 // inside Jack's game library the page is framed and opened with ?library
@@ -238,15 +264,19 @@ const inLib=/[?&]library/.test(location.search)&&parent!==self,tell=m=>{if(inLib
 if(inLib){$('leave').hidden=false;$('leave').onclick=()=>tell({type:'library:exit'})}
 const panel=v=>{$('panel').hidden=!v;tell({type:'library:back',show:v});$('set').setAttribute('aria-expanded',v);if(v&&document.pointerLockElement)document.exitPointerLock()};
 $('set').onclick=()=>panel($('panel').hidden);
-$('full').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{$('full').textContent='Full screen is blocked here'})}catch(e){$('full').textContent='Full screen is blocked here'}};
+$('full').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{$('full').textContent='Filling the screen is blocked here'})}catch(e){$('full').textContent='Filling the screen is blocked here'}};
 function begin(){if($('go').disabled||held||started&&!wallOpen())return;started=true;tell({type:'library:back',show:false});snd.start();$('start').classList.add('gone');$('hud').classList.remove('off');$('stick').hidden=!touch;cv.focus({preventScroll:true})}
 $('go').onclick=begin;
 
-$('keys').textContent=touch?'You walk on your own. Drag to look around, or use the round pad to steer.':'You walk on your own. Drag to look around. WASD or arrows to steer, Shift to hurry, Space to stop or go, U for an umbrella, P for places. A game controller works too.';
+$('keys').textContent=touch?'You walk on your own. Drag to look round, or steer with the round pad.':'You walk on your own. Drag to look round, W A S D to steer, P to come back to this board.';
+$('every').tBodies[0].innerHTML=[['Steer','W A S D or arrows','Left stick'],['Look round','Drag the mouse','Right stick'],['Hurry','Shift','Right trigger'],['Stop, walk on','Space','A'],['Places','P','View'],['Weather','','Menu'],['Time of day','','Y'],['Rain','','Bumpers'],['Mist','','D-pad up, down'],['Umbrella','U','X'],['Look ahead','','Right stick, press'],['Mute','M',''],['Hide these signs','H','']].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]||'On this board'}</td><td>${r[2]||'On this board'}</td></tr>`).join('').replace('<td>On this board</td></tr>','<td></td></tr>');
+// the signs step back when nothing has been touched for a while, and return at the first move
+let stir=0;const awake=()=>{stir=performance.now();$('hud').classList.remove('idle')};for(const n of['pointermove','pointerdown','keydown'])addEventListener(n,awake,{passive:true});
+setInterval(()=>{if(started&&!wallOpen()&&$('panel').hidden&&performance.now()-stir>7000)$('hud').classList.add('idle')},1000);
 cv.onpointerdown=e=>{if(!$('panel').hidden){panel(false)}drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
 cv.onpointermove=e=>{if(!drag||drag.id!=e.pointerId)return;const k=(e.pointerType=='touch'?.0052:.0038);look(-(e.clientX-drag.x)*k,-(e.clientY-drag.y)*k);drag.x=e.clientX;drag.y=e.clientY};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase(),inUi=e.target.closest&&e.target.closest('#panel,button,input');
+addEventListener('keydown',e=>{const k=e.key.toLowerCase(),inUi=e.target.closest&&e.target.closest('#panel,button,input,summary');
   if(k=='escape'){if(started&&wallOpen())begin();return panel(false)}if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(wallOpen()){if(e.target.id=='seek')return;if(k=='enter'&&!inUi)begin();if(started&&k=='p')begin();return}
   if(k=='p')return wall();if(k=='u'){const o=['off','black','yellow'];set.umb=o[(o.indexOf(set.umb)+1)%3];ui();save();return}
@@ -261,15 +291,16 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('b
 let padWas=[],padSeen=false,padLive=null,repeat=0;
 const dead=v=>{const a=Math.abs(v);return a<.14?0:Math.sign(v)*Math.pow((a-.14)/.86,1.5)};
 function rumble(strong,weak,ms){try{const a=padLive&&padLive.vibrationActuator;if(a&&!calm)a.playEffect('dual-rumble',{duration:ms,strongMagnitude:strong,weakMagnitude:weak}).catch(()=>{})}catch(e){}}
-const fields=()=>[...$('panel').querySelectorAll('button:not(:disabled),input')].filter(e=>e.offsetParent);
+const fields=()=>[...$('panel').querySelectorAll('button:not(:disabled),input,summary')].filter(e=>e.offsetParent);
 function readPad(dt){let g=null;try{for(const p of navigator.getGamepads?navigator.getGamepads():[])if(p&&p.connected&&(p.mapping=='standard'||p.axes.length>=4)){g=p;if(p.buttons.some(b=>b.pressed))break}}catch(e){}
   padLive=g;if(!g){if(padSeen){pad.mx=pad.my=pad.lx=pad.ly=pad.run=0;padSeen=false}return}
-  if(!padSeen){padSeen=true;padHelp()}
+  if(!padSeen){padSeen=true;padHelp()}if(g.buttons.some(b=>b.pressed)||g.axes.some(a=>Math.abs(a)>.3))awake();
   dt=Math.min(dt,.05);const ax=g.axes,B=g.buttons.map(b=>b.pressed),hit=i=>B[i]&&!padWas[i],open=!$('panel').hidden;
   pad.mx=dead(ax[0]||0);pad.my=dead(ax[1]||0);look(dead(ax[2]||0)*2.5*dt,dead(ax[3]||0)*1.7*dt);pad.run=g.buttons[7]?g.buttons[7].value:0;
   if(wallOpen()){if(hit(4)||hit(5)){const F=[...$('sift').querySelectorAll('button')],q=F.findIndex(b=>b.getAttribute('aria-pressed')=='true');F[(q+(hit(5)?1:-1)+F.length)%F.length].click()}if(hit(3))$('lucky').click();
-    const P=[...$('picks').children].filter(b=>!b.hidden),i=P.indexOf(document.activeElement),cols=Math.max(1,Math.round($('picks').clientWidth/P[0].offsetWidth));if(hit(0)||hit(9)){if(i>=0&&P[i].dataset.v!=set.place&&hit(0))P[i].click();else begin()}else if(hit(1)&&started)begin();
-    const st=(hit(15)?1:0)-(hit(14)?1:0)+((hit(13)?1:0)-(hit(12)?1:0))*cols;if(st){const q=P[i<0?Math.max(0,P.findIndex(b=>b.dataset.v==set.place)):clamp(i+st,0,P.length-1)];q.focus();q.scrollIntoView({block:'nearest'})}}
+    const P=pics().filter(b=>!b.hidden),i=P.indexOf(document.activeElement);if(hit(0)||hit(9)){if(i>=0&&P[i].dataset.v!=set.place&&hit(0))P[i].click();else begin()}else if(hit(1)&&started)begin();
+    const h=(hit(15)?1:0)-(hit(14)?1:0),v=(hit(13)?1:0)-(hit(12)?1:0);if((h||v)&&P.length){let q;if(i<0)q=P.find(b=>b.dataset.v==set.place)||P[0];else if(h)q=P[clamp(i+h,0,P.length-1)];
+      else{const a=P[i].getBoundingClientRect(),y=a.top;let best=1e9;q=P[i];for(const b of P){const c=b.getBoundingClientRect(),d=(c.top-y)*v;if(d<8)continue;const w=d*4+Math.abs(c.left-a.left);if(w<best){best=w;q=b}}}q.focus();q.scrollIntoView({block:'nearest'})}}
   else{
     if(hit(8)&&!B[9]&&!open){wall()}
     else if(hit(9)&&!B[8]){panel(!open);if(!open)fields()[0]?.focus()}
@@ -281,20 +312,20 @@ function readPad(dt){let g=null;try{for(const p of navigator.getGamepads?navigat
       if(hit(11)||hit(10)&&0){yawTo=-heading(me.t);pitchTo=-.13}
       const r=(B[5]||B[15]?1:0)-(B[4]||B[14]?1:0),m=(B[12]?1:0)-(B[13]?1:0);if(r||m){set.rain=clamp(set.rain+r*dt*.5,0,1);set.mist=clamp(set.mist+m*dt*.5,0,1);ui();save()}}}
   padWas=B}
-function padHelp(){$('keys').textContent='Controller ready. Left stick to walk, right stick to look, A to stop or go, right trigger to hurry, bumpers for rain, Y for the light, X for the umbrella, View to go somewhere else, Menu for the rest.'}
+function padHelp(){$('keys').textContent='Controller ready. Left stick steers, right stick looks, A stops or goes, and View brings you back to this board.'}
 addEventListener('gamepadconnected',padHelp);
 
 // ---------- start ----------
 addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(snd.c)paused?snd.c.suspend():started&&snd.c.resume()});
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('The graphics driver stopped. Reload the page to walk on.')});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('The graphics card stopped','Your settings are saved. Load the page again, and if it keeps happening set Picture to Low.')});
 (async()=>{const bar=p=>$('go').style.setProperty('--p',p),rest=()=>new Promise(r=>setTimeout(r,16));await rest();
   const T2=big?2:1;U.uNoise.value=bake(GLSL.bakeNoise,512*T2);bar(.04);await rest();U.uNrm.value=bake(GLSL.bakeNormal,1024*T2);
   for(const[k,m]of[['uClay',0],['uFloor',1],['uClayN',2],['uFloorN',3]]){U[k].value=bake(GLSL.bakeGround,1024*T2,{uMode:{value:m}});await rest()}bar(.14);
   U.uAtlas.value=paintAtlas(T2);bar(.28);await rest();
   bar(.4);await rest();quality(set.quality);
-  $('goText').textContent=PLACES[set.place].arriving;await grow(set.place,p=>bar(.4+.55*p));ui();weather(9);tick(.016);renderer.compile(scene,camera);
-  $('goText').textContent='Start walking';$('go').disabled=false;bar(1);
+  mark(set.place);$('goName').textContent=PLACES[set.place].name;$('blurb').textContent=PLACES[set.place].blurb;$('goText').textContent=PLACES[set.place].arriving;await grow(set.place,p=>bar(.4+.55*p));ui();weather(9);tick(.016);renderer.compile(scene,camera);
+  $('goText').textContent='Start walking';$('go').disabled=false;bar(1);{const b=pics().find(b=>b.dataset.v==set.place);if(b&&!small())$('picks').scrollTop=Math.max(0,b.getBoundingClientRect().top-$('picks').getBoundingClientRect().top-innerHeight*.3)}
   if(!window.__still)requestAnimationFrame(m=>{last=m;loop(m)})
-})().catch(e=>{console.error(e);fail('The forest failed to grow: '+e.message)});
+})().catch(e=>{console.error(e);fail('The forest did not grow','Something went wrong while building this place ('+e.message+'). Loading it again usually fixes it.')});
 window.rainwalk={me,pad:readPad,set,U,PU,tick,draw,begin,go,enter,weather,look,get world(){return world},renderer,scene,camera,frame:tune,hi:()=>[W,H,hq,ultra,scale,SH.n,big],size:(w,h,l)=>{hq=l!==0;W=0;scale=1;resize()},jump(t,yaw,pitch){me.t=t;me.x=place.x(t);me.y=place.height(me.x,t);if(place.floor)me.y=place.floor(me.x,t);yawTo=me.yaw=-heading(t)+(yaw||0);pitchTo=me.pitch=pitch??-.13;while(world.step(t));world.thin(t)}};
 }}

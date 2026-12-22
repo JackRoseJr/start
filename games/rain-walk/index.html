@@ -3,106 +3,263 @@
 <head>
 <meta charset="utf-8">
 <title>Rain walk</title>
-<meta name="claude:search" content="A first-person 3D walking simulator with 116 endless places: woods, rivers, beaches, canyons, glaciers, caves, flower fields, rainy city streets, ruins, an old library, a funfair, a night campfire, northern lights, a shipwreck, the Moon and Mars. Search or pick from a wall of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella. A relaxing POV nature and city walk with ambient sound.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="A first-person 3D walking simulator with 116 endless places: woods, rivers, beaches, canyons, glaciers, caves, flower fields, rainy city streets, ruins, an old library, a funfair, a night campfire, northern lights, a shipwreck, the Moon and Mars. Search or pick from a board of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella. A relaxing POV nature and city walk with ambient sound.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:'National Park';font-weight:400;font-display:swap;src:url(fonts/national-park-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'National Park';font-weight:500;font-display:swap;src:url(fonts/national-park-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'National Park';font-weight:700;font-display:swap;src:url(fonts/national-park-latin-700-normal.woff2) format('woff2')}
-:root{color-scheme:dark;--ink:#f1f5ea;--dim:#c3cfbd;--leaf:#b4e04c;--soil:#1a1410;--wet:rgb(18 24 18/.82)}
+/* The interface is a footpath signpost. Yellow arms take you somewhere, white enamel tells you something,
+   and the steel post holds them. Everything else stays out of the way of the walk. */
+:root{color-scheme:light;
+  --sign:#F6C40E;    /* arms: what you have chosen, and where it leads */
+  --ink:#18211D;     /* lettering */
+  --enamel:#ECEFEB;  /* boards and plates */
+  --quiet:#4B5852;   /* second-rank lettering on enamel */
+  --line:#BAC3BD;    /* rules on enamel */
+  --steel:#87938F;   /* the post */
+  --water:#2B6A8E;   /* how wet it is, and keyboard focus */
+  --t1:14px;--t2:16px;--t3:20px;--t4:30px;--t5:44px;
+  --s1:4px;--s2:8px;--s3:14px;--s4:24px;--s5:44px;
+  --tip:20px;--tap:44px;--post:36px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:#3d5450;color:var(--ink);font:16px/1.5 "National Park","Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none}
+body{background:#5E6E69;color:var(--ink);font:400 var(--t2)/1.4 "National Park","Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+button{cursor:pointer;min-height:var(--tap);border:0;border-radius:0;background:none;padding:0;text-align:left}
+h1,h2,p,dl,dd,dt{margin:0;font-weight:inherit;font-size:inherit}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px;box-shadow:0 0 0 3px var(--enamel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}#view:focus-visible{outline:none;box-shadow:none}
+
+/* ---- arms: a plate cut to a point ---- */
+.arm{position:relative;display:flex;align-items:center;padding:0 calc(var(--tip) + 12px) 0 calc(var(--post) + 14px);filter:drop-shadow(0 2px 0 rgb(24 33 29/.42))}
+.arm::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--enamel);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%)}
+.arm{isolation:isolate}
+
+/* ---- the junction: post on the left, the board of pictures on the right ---- */
+#start{position:fixed;inset:0;display:grid;grid-template-columns:clamp(336px,36vw,640px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);pointer-events:none;transition:visibility 0s}
+#start.gone{visibility:hidden;transition:visibility 0s .5s}
+#post,#board{pointer-events:auto}
+#post{position:relative;height:100%;overflow:hidden auto;scrollbar-width:none;padding:var(--s5) var(--s4) var(--s4) 0;display:flex;flex-direction:column;align-items:flex-start;transition:transform .5s cubic-bezier(.3,0,.2,1)}
+#post::before{content:"";position:absolute;left:28px;top:18px;bottom:0;min-height:100%;width:14px;background:linear-gradient(90deg,#66716D 0 3px,var(--steel) 3px 10px,#A9B3AF 10px)}
+#post>*{position:relative;flex:none;margin-left:16px}
+#start.gone #post{transform:translateX(-100%)}#start.gone #board{transform:translateX(100%)}
+h1{background:var(--enamel);padding:8px 22px 9px calc(var(--post) + 14px);font-size:var(--t5);line-height:1;font-weight:700;letter-spacing:-.01em;box-shadow:0 2px 0 rgb(24 33 29/.42)}
+#sift{order:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:var(--s3);width:calc(100% - 16px)}
+#sift button{width:min(244px,78%);font-size:var(--t2);font-weight:500;justify-content:space-between;gap:10px;transition:width .18s}
+#sift button b{font-weight:400;font-variant-numeric:tabular-nums}
+#sift [aria-pressed=true]{width:min(300px,96%);font-weight:700}#sift [aria-pressed=true]::before{background:var(--sign)}
+@media(hover:hover){#sift button:hover{width:min(262px,84%)}#sift [aria-pressed=true]:hover{width:min(300px,96%)}}
+
+/* where the chosen path goes: the biggest arm, and the one thing to press */
+#acts{display:contents}#acts>*{flex:none;margin-left:16px}
+#say{order:2}#lucky{order:3}
+#go{--tip:38px;order:1;margin-top:auto;width:calc(100% - 16px);min-height:92px;padding-top:10px;padding-bottom:12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+#go::before{background:var(--sign)}
+#goName{font-size:var(--t4);line-height:1.06;font-weight:700;overflow-wrap:anywhere}
+#goText{font-size:var(--t2);font-weight:500}
+#go i{position:absolute;inset:0;z-index:-1;background:var(--sign);clip-path:polygon(0 0,calc(100% - 38px) 0,100% 50%,calc(100% - 38px) 100%,0 100%);opacity:0}
+#go:disabled{cursor:progress}#go:disabled::before{background:var(--enamel)}
+#go:disabled i{opacity:1;clip-path:polygon(0 0,min(calc(100% - 38px),calc(var(--p,0)*100%)) 0,calc(var(--p,0)*100%) 50%,min(calc(100% - 38px),calc(var(--p,0)*100%)) 100%,0 100%)}
+#go:not(:disabled):active{transform:translateX(3px)}
+#lucky{margin-top:14px;font-weight:500}#go:disabled+#lucky{visibility:hidden}
+#say{margin:0 0 0 var(--post);padding:9px 14px 10px;background:var(--enamel);max-width:40ch;box-shadow:0 2px 0 rgb(24 33 29/.42)}
+#keys{color:var(--quiet);font-size:var(--t1);margin-top:4px}
+
+#board{height:100%;background:var(--enamel);display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.3,0,.2,1)}
+#find{flex:none;display:flex;align-items:baseline;gap:var(--s4);padding:var(--s4) var(--s5) 0 var(--s4)}
+#seek{flex:0 1 340px;height:52px;padding:0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;font-size:var(--t3);font-weight:500;user-select:text;-webkit-user-select:text;-webkit-appearance:none;appearance:none}
+#seek::placeholder{color:var(--quiet);opacity:1;font-weight:400}#seek:focus-visible{outline:none;box-shadow:0 3px 0 var(--water);border-color:var(--water)}
+#tally{color:var(--quiet)}
+#picks{flex:1;overflow-y:auto;padding:0 var(--s5) var(--s5) var(--s4);margin-top:var(--s2);scroll-padding:64px 0 24px;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
+#picks h2{position:sticky;top:0;z-index:1;background:var(--enamel);padding:18px 0 8px;font-size:var(--t3);font-weight:700;line-height:1.2}
+.sheet,#picks.one{--n:repeat(auto-fill,minmax(168px,1fr))}
+.sheet,#picks.one{grid-auto-rows:max-content}
+.sheet{display:grid;grid-template-columns:var(--n);gap:18px 12px;align-items:start;margin-bottom:var(--s4)}
+#picks.one{display:grid;grid-template-columns:var(--n);gap:18px 12px;align-content:start;align-items:start;padding-top:18px}
+#picks.one section,#picks.one .sheet{display:contents}#picks.one h2{display:none}
+#picks button{display:block;width:100%;min-height:0}
+#picks img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
+#picks span{display:block;padding:5px 0 3px;line-height:1.25}
+@media(hover:hover){#picks button:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
+#picks [aria-pressed=true] span{padding:5px 26px 6px 8px;font-weight:700;background:var(--sign);clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+#none{padding:var(--s4) var(--s5) var(--s5) var(--s4);max-width:46ch;font-size:var(--t3)}
+#none button{margin-top:var(--s2);font-size:var(--t2);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* ---- while walking ---- */
+#hud{position:fixed;inset:auto 0 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 18px max(18px,env(safe-area-inset-bottom)) 0;pointer-events:none;transition:opacity .5s}
+#hud>*{pointer-events:auto}
+#hud.off{visibility:hidden}#hud.idle:not(:focus-within){opacity:0}
+#walk{min-height:62px;gap:14px;padding-left:20px}#walk::before{background:var(--sign)}
+#walk .to{display:flex;flex-direction:column;line-height:1.15}
+#dist{font-size:26px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.4ch}
+#where{font-size:var(--t1);font-weight:500;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#walkText{border-left:2px solid var(--ink);padding-left:14px;font-weight:700;min-width:5.6ch}
+.tools{display:flex;background:var(--enamel);box-shadow:0 2px 0 rgb(24 33 29/.42)}
+.tools button{padding:0 16px;min-height:48px;font-weight:500}.tools button+button{box-shadow:inset 1px 0 0 var(--line)}
+.tools [aria-expanded=true]{background:var(--ink);color:var(--enamel)}
+#mute{min-width:6.4em;text-align:center}
+
+/* ---- the weather board ---- */
+#panel{position:fixed;z-index:5;right:18px;bottom:78px;width:372px;max-width:calc(100vw - 36px);max-height:calc(100dvh - 96px);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--steel) transparent;background:var(--enamel);box-shadow:0 2px 0 rgb(24 33 29/.42);padding:0 18px 12px}
+#other{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;padding:13px 0 11px;font-size:var(--t3)}
+#other b{font-weight:700;overflow-wrap:anywhere}#other u{flex:none;font-size:var(--t2);text-underline-offset:4px}
+#sky{position:relative;margin:0 -18px}
+#sky svg{display:block;width:100%;height:128px}
+#light{position:absolute;inset:0;display:flex}
+#light button{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-size:15px;font-weight:500}
+#light button::after{content:attr(data-n);padding:3px 9px 4px;background:var(--enamel)}
+#light [aria-pressed=true]::after{background:var(--sign);font-weight:700}
+#light button:focus-visible{outline-offset:-5px;box-shadow:inset 0 0 0 2px var(--enamel)}
+#sun{transition:transform .5s cubic-bezier(.3,0,.2,1)}
+.sky-morning{--air:#C6D0CB;--far:#97A7A1;--mid:#6D8079;--near:#40534B;--orb:#F2D98A}
+.sky-day{--air:#9DBFD0;--far:#8AA39F;--mid:#5E7C6C;--near:#34523F;--orb:#F6C40E}
+.sky-dusk{--air:#D59A72;--far:#96707A;--mid:#654F62;--near:#362F40;--orb:#C9421E}
+.sky-night{--air:#1E2D3B;--far:#2C3D4A;--mid:#20303A;--near:#121C22;--orb:#E4E9E6}
+.dial{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:var(--s3)}
+.dial .say{color:var(--quiet)}
+.dial .face{position:relative;grid-column:1/-1;height:var(--tap)}
+.dial .face::before{content:"";position:absolute;left:12px;right:12px;top:9px;height:26px;background-size:100% 100%;background-repeat:no-repeat}
+.dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:pan-y}
+.dial input::-webkit-slider-runnable-track{height:44px;background:none}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:44px;background:linear-gradient(var(--ink),var(--ink)) center/5px 36px no-repeat}
+.dial input::-moz-range-track{height:44px;background:none}
+.dial input::-moz-range-thumb{width:24px;height:44px;border:0;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) center/5px 36px no-repeat}
+.dial input:focus-visible{outline-offset:-2px}
+/* a rain gauge on its side, with its graduations */
+.gauge .face::before{top:12px;height:20px;border:2px solid var(--ink);border-left:0;border-radius:0 10px 10px 0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),rgb(24 33 29/.55) calc(10% - 1.5px) 10%) 0 0/100% 7px no-repeat,linear-gradient(90deg,var(--water) calc(var(--v)*100%),transparent 0)}
+.gauge.snow .face::before{background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),rgb(24 33 29/.55) calc(10% - 1.5px) 10%) 0 0/100% 7px no-repeat,linear-gradient(90deg,#fff calc(var(--v)*100%),transparent 0)}
+.fog .face::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26' preserveAspectRatio='none'%3E%3Cpath fill='%2318211D' fill-opacity='1.00' d='M5 25L12 2L19 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.92' d='M25 25L32 7L39 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.83' d='M45 25L52 5L59 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.74' d='M65 25L72 3L79 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.66' d='M85 25L92 8L99 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.57' d='M105 25L112 6L119 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.49' d='M125 25L132 4L139 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.40' d='M145 25L152 2L159 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.32' d='M165 25L172 7L179 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.23' d='M185 25L192 5L199 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.15' d='M205 25L212 3L219 25z'/%3E%3Cpath fill='%2318211D' fill-opacity='0.10' d='M225 25L232 8L239 25z'/%3E%3C/svg%3E")}
+.steps .face::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 312 26' preserveAspectRatio='none'%3E%3Cpath fill='%2318211D' d='M11 16c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM8 16.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M24 4c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM21 4.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M39 16c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM36 16.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M56 4c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM53 4.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M76 16c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM73 16.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M100 4c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM97 4.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M126 16c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM123 16.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M157 4c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM154 4.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M193 16c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM190 16.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M234 4c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM231 4.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3Cpath fill='%2318211D' d='M281 16c4-1.200 9-.6 9 2.600s-5 3.800-9 2.800c-1.500-.4-1.500-5 0-5.400zM278 16.6v4.600c-4 .8-6-.4-6-2.300s2-3.100 6-2.300z'/%3E%3C/svg%3E")}
+.loud .face::before{clip-path:polygon(0 100%,100% 0,100% 100%);background:linear-gradient(90deg,var(--ink) calc(var(--v)*100%),var(--line) 0)}
+#panel h2{margin-top:var(--s4);padding-top:var(--s3);border-top:2px solid var(--ink);font-size:var(--t3);font-weight:700;line-height:1.2}
+.pick{margin-top:var(--s3)}
+#umb{display:flex;gap:var(--s1);margin-top:2px}
+#umb button{flex:1;display:grid;justify-items:center;gap:0;padding:7px 0 5px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
+#umb svg{display:block;width:50px;height:32px}
+#umb [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);font-weight:700}
+#quality{display:flex;gap:var(--s4)}
+#quality button{min-width:var(--tap);font-weight:500}
+#quality [aria-pressed=true]{font-weight:700;box-shadow:inset 0 -4px 0 var(--sign)}
+#resline{color:var(--quiet);font-size:var(--t1);font-variant-numeric:tabular-nums;padding-top:5px}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--tap);cursor:pointer}
+.chk input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--ink);background:none;cursor:pointer}
+.chk input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 11.5l5 5L18 6' fill='none' stroke='%23F6C40E' stroke-width='3.4'/%3E%3C/svg%3E") center/100%}
+.line{width:100%;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--steel)}
+summary{display:flex;align-items:center;min-height:var(--tap);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--steel);list-style:none}
+summary::-webkit-details-marker{display:none}
+#every{width:100%;border-collapse:collapse;font-size:var(--t1);margin-bottom:var(--s2)}
+#every th,#every td{padding:6px 8px 6px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line);font-weight:400}#every th{font-weight:700}#every thead th{border:0;color:var(--quiet);font-weight:400}
+
+#stick{position:fixed;left:24px;bottom:104px;width:116px;height:116px;border-radius:50%;border:4px solid var(--enamel);background:rgb(24 33 29/.22);touch-action:none;transition:opacity .5s}
+#hud.idle~#stick{opacity:.4}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--enamel)}
+#note{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:start;gap:var(--s2);padding:30px;background:#5E6E69}
+#note>div{background:var(--enamel);padding:22px 26px 18px;max-width:46ch}#note h2{font-size:var(--t4);line-height:1.1;font-weight:700;margin-bottom:var(--s2)}
+#note button{margin-top:var(--s2);padding:0 34px 0 18px;font-weight:700}#note button::before{background:var(--sign)}
+
+/* ---- short windows ---- */
+@media(min-width:601px) and (orientation:landscape) and (max-height:760px){:root{--t4:26px;--t5:36px}#post{padding:var(--s4) var(--s4) var(--s3) 0}#sift{gap:3px}#go{min-height:78px}@media(pointer:fine){#sift button{min-height:36px}}}
+@media(min-width:601px) and (orientation:landscape) and (max-height:640px){#sift{display:grid;grid-template-columns:1fr 1fr;gap:4px 2px}#sift .arm,#sift [aria-pressed=true]{--tip:12px;width:100%;padding:0 18px 0 11px;font-size:15px;gap:5px;white-space:nowrap}#keys{display:none}#lucky{margin-top:8px}}
+@media(min-width:601px) and (orientation:landscape) and (max-height:480px){#post{padding:12px 16px 10px 0}#say{display:none}#find{padding-top:6px}#seek{height:44px}#picks h2{padding-top:8px}}
+/* ---- phones: the view on top, the board below, the way on always under your thumb ---- */
+@media (max-width:860px) and (orientation:portrait),(max-width:600px){
+  :root{--t4:24px;--t5:34px}
+  #start{display:flex;flex-direction:column;overflow:hidden auto;pointer-events:auto;scrollbar-width:none;background:none;transition:transform .5s cubic-bezier(.3,0,.2,1),visibility 0s}
+  #start.gone{transform:translateY(100%);transition:transform .5s cubic-bezier(.3,0,.2,1),visibility 0s .5s}
+  #start.gone #post,#start.gone #board{transform:none}
+  #post,#board{display:contents}
+  #start::before{content:"";flex:none;height:46svh;background:linear-gradient(90deg,#66716D 0 3px,var(--steel) 3px 9px,#A9B3AF 9px 12px) 26px 0/12px 100% no-repeat}
+  #post::before{display:none}
+  h1{position:absolute!important;top:max(20px,env(safe-area-inset-top));left:0;z-index:1}
+  #say{position:absolute!important;top:calc(46svh - 12px);left:0;right:14px;transform:translateY(-100%);margin:0 0 0 14px!important;z-index:1;width:fit-content}
+  #sift{order:3;position:sticky;top:0;z-index:3;flex-direction:row;flex:none;width:100%;margin:0!important;gap:0;padding:0 16px;overflow-x:auto;scrollbar-width:none;background:var(--enamel);box-shadow:inset 0 -1px 0 var(--line)}
+  #sift button,#sift [aria-pressed=true]{flex:none;width:auto;min-height:52px;padding:0 14px 0 0;filter:none;gap:6px}
+  #sift button::before{background:none}#sift [aria-pressed=true]{padding:0 26px 0 12px;margin-right:10px}#sift [aria-pressed=true]::before{inset:7px 0}
+  #find{order:4;background:var(--enamel);padding:8px 16px 0;justify-content:space-between}#seek{flex:1}
+  #picks,#none{order:5;background:var(--enamel);flex:1 0 auto;overflow:visible;margin:0;padding:0 16px 110px}#none{max-width:none}#none:not([hidden])+#picks{display:none}
+  #picks.one{padding-top:16px}
+  .sheet,#picks.one{--n:repeat(2,minmax(0,1fr))}
+  #picks h2{top:52px}#picks button{scroll-margin:110px 0}
+  #acts{order:6;position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0!important;width:auto;display:flex;align-items:stretch;padding:8px 0 max(10px,env(safe-area-inset-bottom));background:var(--enamel);box-shadow:0 -1px 0 var(--line)}
+  #acts .arm{filter:none}#lucky::before{box-shadow:inset 0 0 0 1px var(--line)}
+  #acts>*{order:0}#acts #go{--tip:26px;flex:1;margin:0;width:auto;min-height:68px;padding:7px 34px 8px 18px}#go i{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+  #goName{font-size:22px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  #lucky{margin:0 12px 0 8px;padding:0 14px;text-align:center;line-height:1.15;width:92px;justify-content:center}#lucky::before{clip-path:none}
+  #hud{padding-right:12px;gap:8px}.tools button{padding:0 12px}#walk{gap:10px;padding-left:14px;padding-right:28px;min-height:56px}#walkText{padding-left:10px;min-width:0}#where{display:none}#dist{font-size:22px}
+  #panel{left:0;right:0;bottom:0;width:auto;max-width:none;max-height:72dvh;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){.tools button{padding:0 10px;font-size:15px}#mute{min-width:0}}
 </style>
 </head>
 <body>
-<style>
-#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#view:active{cursor:grabbing}
-#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;align-items:flex-start;overflow-y:auto;padding:clamp(16px,4.5vw,56px);background:linear-gradient(to top,rgb(12 16 12/.90),rgb(12 16 12/.50) 55%,rgb(12 16 12/.34));transition:opacity .9s;pointer-events:none}
-#start>*{pointer-events:auto;flex:none}
-#sift{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}#sift button{padding:0 14px;background:rgb(18 24 18/.72);font-size:15px}#sift [aria-pressed=true]{background:var(--leaf);color:#16200a;font-weight:700}
-#seek{height:44px;width:180px;max-width:100%;padding:0 14px;border:0;border-radius:6px;background:rgb(18 24 18/.72);color:var(--ink);font-size:16px;user-select:text;-webkit-user-select:text}#seek::placeholder{color:var(--dim)}
-#resline{margin:-4px 0 10px;font-size:13px;color:var(--dim)}#none{color:var(--ink)}
-#acts{display:flex;flex-wrap:wrap;gap:10px}#lucky{background:rgb(18 24 18/.72);padding:0 20px;font-size:17px;font-weight:500}#go:disabled+#lucky{visibility:hidden}
-#picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:min(1080px,100%);margin:0 0 14px;padding:4px;max-height:46vh;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--leaf) transparent}
-#picks button{position:relative;display:block;padding:0;min-height:0;overflow:hidden;background:#26352f;text-align:left}
-#picks img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-#picks span{position:absolute;inset:auto 0 0 0;padding:16px 8px 5px;font-size:14px;line-height:1.15;font-weight:500;background:linear-gradient(transparent,rgb(8 12 8/.88))}
-#picks [aria-pressed=true]{outline:3px solid var(--leaf);outline-offset:0}
-#picks :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-@media(max-width:1000px){#picks{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:640px){#picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:44vh}#sift button{padding:0 11px;font-size:14px}#picks span{font-size:13px;padding:14px 6px 4px}}
-#start.gone{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
-#start h1{font-size:clamp(40px,9vw,52px);line-height:1.05;font-weight:700;margin:0 0 10px}
-#start p{margin:0 0 20px;max-width:40ch;font-size:17px}
-#go{background:var(--leaf);color:#16200a;font-weight:700;font-size:18px;padding:12px 26px;position:relative;overflow:hidden}
-#go:disabled{background:rgb(180 224 76/.28);color:var(--ink);cursor:progress}
-#go i{position:absolute;inset:auto 0 0 0;height:4px;background:var(--leaf);transform-origin:left;transform:scaleX(var(--p,0))}
-#go:not(:disabled) i{display:none}
-#keys{margin:18px 0 0!important;font-size:15px!important;color:var(--dim);max-width:56ch!important}
-</style>
-<canvas id="view" tabindex="0" aria-label="First-person view of a rainy jungle trail beside a river"></canvas>
+<canvas id="view" tabindex="0" aria-label="The walk, seen through your own eyes"></canvas>
+
 <div id="start">
-  <h1>Rain walk</h1>
-  <div id="sift" role="group" aria-label="Kind of place"><button data-k="all" aria-pressed="true">All</button><button data-k="woods">Woods</button><button data-k="water">Water</button><button data-k="open">Wild and far</button><button data-k="fields">Fields</button><button data-k="towns">Towns</button><input id="seek" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off"></div>
-  <div id="picks" role="group" aria-label="Where to walk"></div>
-  <p id="none" hidden>No place by that name. Try a word like snow, river or night.</p>
-  <p id="blurb">A red clay trail above a jungle river, in steady rain.</p>
-  <div id="acts"><button id="go" disabled><span id="goText">Growing the forest</span><i></i></button><button id="lucky">Surprise me</button></div>
-  <p id="keys"></p>
-</div>
-<style>
-#hud{position:fixed;inset:auto 0 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));pointer-events:none;transition:opacity .4s}
-#hud>*{pointer-events:auto}
-#hud.off{opacity:0}#hud.off>*{pointer-events:none}
-#walk,.tool{background:var(--wet);padding:8px 16px;font-weight:500}
-#walk b{color:var(--leaf);font-weight:700;margin-left:8px;font-variant-numeric:tabular-nums}
-.tools{display:flex;gap:8px}
-#panel{position:fixed;z-index:5;right:14px;bottom:72px;width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow:auto;background:rgb(18 24 18/.92);border-radius:10px;padding:16px 18px 10px}
-#panel label,#panel .row{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px;min-height:44px}
-#panel input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--leaf);background:none}
-.seg{display:flex;background:rgb(255 255 255/.09);border-radius:6px}
-.seg button{flex:1;padding:0 4px;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--leaf);color:#16200a;font-weight:700}
-#panel label.chk{grid-template-columns:minmax(0,1fr) auto;cursor:pointer}
-#panel input[type=checkbox]{width:22px;height:22px;accent-color:var(--leaf);margin:0}
-#panel .line{width:100%;text-align:left;padding:0}#other{display:flex;justify-content:space-between;align-items:center;gap:10px}#other u{color:var(--leaf)}
-#stick{position:fixed;left:26px;bottom:88px;width:116px;height:116px;border-radius:50%;background:rgb(18 24 18/.35);border:2px solid rgb(241 245 234/.35);touch-action:none}
-#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgb(241 245 234/.7)}
-#note{position:fixed;inset:0;display:grid;place-content:center;padding:30px;background:#26352f;text-align:center;font-size:18px}
-</style>
-<div id="hud" class="off">
-  <button id="walk" aria-pressed="true"><span id="walkText">Walking</span><b id="dist">0 m</b></button>
-  <div class="tools">
-    <button class="tool" id="mute" aria-pressed="false">Sound on</button>
-    <button class="tool" id="set" aria-expanded="false" aria-controls="panel">Weather</button>
+  <div id="post">
+    <h1>Rain walk</h1>
+    <div id="sift" role="group" aria-label="Kind of place"></div>
+    <div id="acts">
+      <button id="go" class="arm" disabled><i></i><span id="goName">Rain walk</span><span id="goText">Growing the forest</span></button>
+      <button id="lucky" class="arm">Surprise me</button>
+    </div>
+    <div id="say"><p id="blurb"></p><p id="keys"></p></div>
+  </div>
+  <div id="board">
+    <div id="find"><input id="seek" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off" spellcheck="false" enterkeyhint="search"><span id="tally" role="status"></span></div>
+    <div id="none" hidden><p>No path goes to <b id="lost"></b>. Try a plain word: snow, river, night, castle.</p><button id="all">Show every place</button></div>
+    <div id="picks" role="group" aria-label="Where to walk"></div>
   </div>
 </div>
+
+<div id="hud" class="off">
+  <button id="walk" class="arm"><span class="to"><b id="dist">0 m</b><span id="where"></span></span><span id="walkText">Stop</span></button>
+  <div class="tools">
+    <button id="places">Places</button>
+    <button id="mute">Mute</button>
+    <button id="set" aria-expanded="false" aria-controls="panel">Weather</button>
+  </div>
+</div>
+
 <div id="panel" hidden>
-  <button id="other" class="line"><b id="here">River trail</b> <u>Somewhere else</u></button>
-  <div class="row"><span>Light</span><div class="seg" id="light" role="group" aria-label="Light">
-    <button data-v="morning">Mist</button><button data-v="day">Day</button><button data-v="dusk">Dusk</button><button data-v="night">Night</button></div></div>
-  <label for="rain"><span id="rainName">Rain</span><input id="rain" type="range" min="0" max="1" step="0.01"></label>
-  <label for="mist"><span>Mist</span><input id="mist" type="range" min="0" max="1" step="0.01"></label>
-  <div class="row"><span>Umbrella</span><div class="seg" id="umb" role="group" aria-label="Umbrella">
-    <button data-v="off">None</button><button data-v="black">Black</button><button data-v="yellow">Yellow</button></div></div>
-  <label for="pace"><span>Pace</span><input id="pace" type="range" min="0.6" max="2.6" step="0.05"></label>
-  <label for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="1" step="0.01"></label>
-  <div class="row"><span>Detail</span><div class="seg" id="quality" role="group" aria-label="Detail">
-    <button data-v="auto">Auto</button><button data-v="low">Low</button><button data-v="high">High</button><button data-v="4k">4K</button></div></div>
-  <p id="resline">Drawing <span id="res"></span> pixels</p>
+  <button id="other"><b id="here"></b> <u>Go somewhere else</u></button>
+  <div id="sky">
+    <svg viewBox="0 0 372 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="372" height="128" fill="var(--air)"/>
+      <path d="M-20 118C70-20 230-20 330 118" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 6"/>
+      <g id="sun"><circle r="15" fill="var(--orb)"/></g>
+      <path d="M0 78l34-22 28 14 40-30 36 27 30-13 42 24 38-34 44 30 34-16 46 20v50H0z" fill="var(--far)"/><rect class="veil" y="40" width="372" height="88" fill="var(--air)"/>
+      <path d="M0 96l46-20 50 16 52-22 58 24 60-20 48 16 58-12v50H0z" fill="var(--mid)"/><rect class="veil" y="60" width="372" height="68" fill="var(--air)"/>
+      <path d="M0 108c60-14 120 4 190-4s120-12 182 2v22H0z" fill="var(--near)"/>
+      <g id="wet" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></g>
+    </svg>
+    <div id="light" role="group" aria-label="Time of day"><button data-v="morning" data-n="Morning" aria-label="Morning"></button><button data-v="day" data-n="Day" aria-label="Day"></button><button data-v="dusk" data-n="Dusk" aria-label="Dusk"></button><button data-v="night" data-n="Night" aria-label="Night"></button></div>
+  </div>
+  <label class="dial gauge" for="rain"><span id="rainName">Rain</span><span class="say" id="rainSay"></span><span class="face"><input id="rain" type="range" min="0" max="1" step="0.01"></span></label>
+  <label class="dial fog" for="mist"><span>Mist</span><span class="say" id="mistSay"></span><span class="face"><input id="mist" type="range" min="0" max="1" step="0.01"></span></label>
+  <div class="pick"><span>Umbrella</span><div id="umb" role="group" aria-label="Umbrella">
+    <button data-v="off"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M27 4v20c0 4-6 4-6 0" fill="none" stroke="#87938F" stroke-width="2.4"/><path d="M27 4c3 5 3 10 1.500 15h-3C24 14 24 9 27 4z" fill="#87938F"/></svg>Folded</button>
+    <button data-v="black"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M25 3C14 3 6 10 5 20c4-3 7-3 10 0 3-3 7-3 10 0 3-3 7-3 10 0 3-3 6-3 10 0C44 10 36 3 25 3z" fill="#26302C" stroke="#18211D" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 19v8.5c0 3-4.500 3-4.500 0" fill="none" stroke="#18211D" stroke-width="2"/></svg>Black</button><button data-v="yellow"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M25 3C14 3 6 10 5 20c4-3 7-3 10 0 3-3 7-3 10 0 3-3 7-3 10 0 3-3 6-3 10 0C44 10 36 3 25 3z" fill="#F6C40E" stroke="#18211D" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 19v8.5c0 3-4.500 3-4.500 0" fill="none" stroke="#18211D" stroke-width="2"/></svg>Yellow</button></div></div>
+
+  <h2>Walking</h2>
+  <label class="dial steps" for="pace"><span>Pace</span><span class="say" id="paceSay"></span><span class="face"><input id="pace" type="range" min="0.6" max="2.6" step="0.05"></span></label>
+  <label class="chk" for="bob"><span>Sway with each step</span><input id="bob" type="checkbox"></label>
+  <label class="dial loud" for="vol" style="margin-top:0"><span>Volume</span><span class="say" id="volSay"></span><span class="face"><input id="vol" type="range" min="0" max="1" step="0.01"></span></label>
+
+  <h2>Picture</h2>
+  <div class="pick" style="margin-top:4px"><div id="quality" role="group" aria-label="Sharpness"><button data-v="auto">Auto</button><button data-v="low">Low</button><button data-v="high">High</button><button data-v="4k">4K</button></div>
+  <p id="resline">Drawing <span id="res"></span> pixels</p></div>
   <label class="chk" for="lens"><span>Raindrops on the lens</span><input id="lens" type="checkbox"></label>
-  <label class="chk" for="bob"><span>Footstep sway</span><input id="bob" type="checkbox"></label>
-  <button id="full" class="line">Full screen</button>
+  <button id="full" class="line">Fill the screen</button>
+  <details id="help"><summary>Every key and button</summary><table id="every"><thead><tr><th></th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead><tbody></tbody></table></details>
   <button id="leave" class="line" hidden>Back to the library</button>
 </div>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
-<div id="note" hidden></div>
+<div id="note" role="alert" hidden></div>
 <script src="vendor/three.min.js"></script>
 <script src="shaders.js"></script>
 <script src="assets.js"></script>

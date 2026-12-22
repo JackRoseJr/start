@@ -3368,7 +3368,7 @@
         "Exploration",
         "First person"
       ],
-      "version": "4.0",
+      "version": "4.1",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3472,7 +3472,7 @@
         ]
       ],
       "about": [
-        "Pick a place from the wall of pictures, or type a word like snow or river to find one. There are 116, and each goes on for as long as you do: jungle and tree-top bridge, black sand and icebergs, canyons, caves and a lava field, poppies and corn, a castle, a library, a subway platform, a funfair, the sea floor, a shipwreck, the Moon and Mars.",
+        "Pick a place from the signpost and its board of pictures, or type a word like snow or river to find one. There are 116, and each goes on for as long as you do: jungle and tree-top bridge, black sand and icebergs, canyons, caves and a lava field, poppies and corn, a castle, a library, a subway platform, a funfair, the sea floor, a shipwreck, the Moon and Mars.",
         "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
       ],
       "features": [
