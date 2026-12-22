@@ -41,7 +41,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **HomeFix 3D** Five house calls a day, or 400 jobs at your own pace | `games/3d-sims/homefix3d/` |
 | **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | `games/3d-sims/offcut-workshop/` |
 | **Hollowbrook Library** A nine-floor library by day, lost pages by flashlight at night | `games/hollowbrook-library/` |
-| **LabSim** Thirty-five 3D labs, 756 topics and a timed field test | `games/biosim-3d/` |
+| **LabSim** Fifty-two 3D labs, 858 topics and a timed field test | `games/biosim-3d/` |
 | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | `games/calculator-museum/` |
 | **Polyglot** Six languages side by side, with 50 lessons and 20 games | `games/polyglot/` |
 | **Bible Verses** A King James Bible reader with notes, devotionals and prayers | `games/bible-verses/` |

@@ -1,6 +1,6 @@
-# LabSim: thirty-five interactive labs in the browser
+# LabSim: fifty-two interactive labs in the browser
 
-A single-page 3D simulator with 756 topics across thirty-five labs:
+A single-page 3D simulator with 858 topics across fifty-two labs:
 
 | Lab | Topics |
 |---|---|
@@ -39,6 +39,23 @@ A single-page 3D simulator with 756 topics across thirty-five labs:
 | **CodesSim**: ciphers and secrets | 6 topics: Caesar's cipher, Enigma, secret sharing, hashes, passwords, hidden pictures |
 | **AnimalSim**: animal behaviour | 6 topics: the bee dance, ant trails, flocks, gecko feet, spider webs, cuttlefish skin |
 | **ArtSim**: art and design | 6 topics: perspective, mirror anamorphosis, tilings, throwing a pot, mobiles, the Miura fold |
+| **MusicSim**: musical instruments | 6 topics: piano action, bowed strings, frets, trumpet valves, organ pipes, drum modes |
+| **ToySim**: toys | 6 topics: spinning tops, yo-yos, boomerangs, kites, the falling Slinky, kaleidoscopes |
+| **FilmSim**: film and animation | 6 topics: apparent motion, easing, the 180 degree rule, green screens, Pepper’s ghost, 3D glasses |
+| **GraphicsSim**: computer graphics | 6 topics: meshes, textures, shading, ray tracing, the depth buffer, anti-aliasing |
+| **TimeSim**: clocks and calendars | 6 topics: hourglasses, water clocks, the balance wheel, quartz, atomic clocks, leap years |
+| **ToolSim**: hand tools | 6 topics: screws, wall plugs, torque wrenches, ratchets, saws, spirit levels |
+| **SafetySim**: safety | 6 topics: seat belts, airbags, helmets, sprinklers, fire extinguishers, defibrillators |
+| **IceSim**: snow and ice | 6 topics: snowflakes, avalanches, freezing lakes, slippery ice, igloos, icebreakers |
+| **PlantSim**: plants | 6 topics: germination, phototropism, sunflower spirals, the flytrap, grafting, mycorrhiza |
+| **SenseSim**: the senses | 6 topics: taste, touch, locating sound, balance, the blind spot, after-images |
+| **DinoSim**: dinosaurs | 6 topics: speed from tracks, balance, giant pterosaurs, bite force, fossil colour, the impact |
+| **MicroSim**: microscopes | 6 topics: the light microscope, resolution, fluorescence, the scanning electron microscope, atomic force, scale |
+| **LanguageSim**: language | 6 topics: vowels, tones, ambiguous sentences, word frequency, Braille, language families |
+| **FairSim**: fair decisions | 6 topics: cutting a cake, stable matching, voting rules, sharing out seats, district borders, polls |
+| **LogiSim**: logistics | 6 topics: boarding a plane, queues, the bullwhip effect, the shortest tour, packing, containers |
+| **GadgetSim**: gadgets | 6 topics: touchscreens, tilt sensors, fingerprints, QR codes, contactless cards, e-paper |
+| **SpaceSim**: space travel | 6 topics: re-entry, landing, spin gravity, rendezvous, solar sails, the slingshot |
 
 Each topic includes:
 - a live 3D simulation with controls
@@ -51,13 +68,13 @@ Each topic includes:
 
 ## How it is laid out
 
-LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the thirty-five labs grouped by family. On a phone the plate stays in view while the page scrolls.
+LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the fifty-two labs grouped by family. On a phone the plate stays in view while the page scrolls.
 
 SoundSim has a Listen box on each topic that plays what the model shows. It is off until you tick it.
 
 Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
-Search covers all thirty-five labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
+Search covers all fifty-two labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
 ## Run it
 
@@ -65,7 +82,7 @@ Open `index.html` in a modern browser. No build step or server is needed.
 
 ## Files
 
-- `index.html`: the whole app. In the thirty labs from AstroSim to ArtSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
+- `index.html`: the whole app. In the forty-seven labs from AstroSim to SpaceSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
 - `demo.mp4` (on the `app-data` branch), `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
