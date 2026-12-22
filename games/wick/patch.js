@@ -16,3 +16,11 @@ const PATCH11 = [
   ['How it runs', ['Picture quality settings, with an automatic mode that adjusts itself', 'Lighter models: up to a sixth fewer polygons for the same look', 'A frame counter you can switch on']],
   ['Handy things', ['Lost a fight? Try it again straight away', 'Save codes, to move a game between copies', 'Four new badges', 'Three new conversations by lamplight']]
 ];
+const PATCH20 = [
+  ['The rest of the story', ['Act Three, in which the sun has overslept', 'Reggie, a nervous rooster, joins as the fifth hero', 'A real ending, with a real sunrise', 'Daylight: the whole bay brightens once morning comes', 'Sleep in your own bed to choose day or night']],
+  ['Eight new places', ['Tickwood, a forest that keeps time', 'The Cold Larder, a giant\'s fridge', 'The Great Clock, where it is always three in the morning', 'Wick\'s House, yours to furnish', 'Breadcrumb Bay, open once the marsh gate is', 'Lost Property, open after the lighthouse', 'Static Shoals, open after the big sleep', 'The Paper Kingdom, open after the sunrise']],
+  ['Twice as much to fight', ['Fourteen new regular foes, for 28 in all', 'Grandfather Tock', 'The Abominable Snowmanager', 'Three A.M., the last boss', 'Sir Popsalot', 'The Lost Sole', 'The Rerun', 'Queen Crease', 'The Gull. Yes, that gull']],
+  ['Twice as much to do', ['Twelve new side missions, for 24 in all', 'The Long Stair: an endless climb with treats on every second floor', 'Eighteen new Arts, for 36 in all', 'Fourteen new charms, for 28 in all', 'Eight new hats, for 16 in all', 'Six new dishes, for twelve in all', 'Twenty-four new badges, for 48 in all', 'Seventeen new lamplight conversations', 'Annie\'s forge: five upgrades for every hero\'s tool', 'Eight pieces of furniture, a trophy shelf and a music box', 'Nine new tunes']],
+  ['New things underfoot', ['Blocks to push and plates to press', 'Gates and levers', 'Ice, which has opinions about where you are going', 'Turning platforms', 'Running: hold Shift or a right-hand shoulder button']],
+  ['Easier to live with', ['Choose your own keys', 'Completion shown on every save', 'Keys and sticks that get stuck now let go by themselves', 'Walking stops at the water\'s edge']]
+];

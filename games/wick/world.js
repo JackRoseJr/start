@@ -96,7 +96,7 @@ fragmentShader: `varying vec2 p;uniform float t,dim;uniform sampler2D m;uniform 
 
 function buildArea(id, S) {
   const A = AREAS[id], H = heights(A), g = new THREE.Group(), k = new Kit(), lit = new Kit(), R = rng(id.length * 7919 + 13);
-  const L = { id, A, H, group: g, solids: [], crates: [], spots: [], socks: [], sheep: [], pads: [], drafts: [], belts: [], tickers: [], lamps: [], chests: [], npcs: [], foes: [], rafts: [], t: 0 };
+  const L = { id, A, H, group: g, solids: [], crates: [], spots: [], socks: [], sheep: [], pads: [], drafts: [], belts: [], tickers: [], blocks: [], plates: [], gates: [], lamps: [], chests: [], npcs: [], foes: [], rafts: [], t: 0 };
   const top = (x, z) => H.h[Math.floor(z) * A.W + Math.floor(x)] || 0;
   // Ground tiles
   const cells = []; for (let z = 0; z < A.H; z++) for (let x = 0; x < A.W; x++) if (H.h[z * A.W + x] && H.ty[z * A.W + x] !== 'T') cells.push([x, z, H.h[z * A.W + x], TILE[H.ty[z * A.W + x]], H.ty[z * A.W + x]]);
@@ -156,7 +156,7 @@ function buildArea(id, S) {
     for (const z of [10.1, 12.9]) for (const x of [44, 45.7, 47.4]) k.add(G.cyl(.07, .07, .9, 7), '#7d5650', x, 1.2, z);
   }
   if (id === 'light') for (const [x, z, s] of [[2.5, 16, 1.6], [20.4, 21.6, 1.7], [20.5, 14, 1.4], [13, 21.8, 1.3], [5, 22.6, 1.2], [1, 19, 2], [22, 9, 2.2], [18.4, 24, 1.6]]) { PROPS.rock(k, x, top(x, z) || -.05, z, s); if (top(x, z)) solid(x, z, .32 * s); }
-  if (DRESS[id]) DRESS[id](k, solid, top, R);
+  if (DRESS[id]) DRESS[id](k, solid, top, R); const lives = []; mapDetails(id, k, lit, solid, top, R, lives);
   for (const d of A.spots || []) if (d.sign) { PROPS.signpost(k, d.x, top(d.x, d.z), d.z); solid(d.x, d.z, .2); }
   // Conveyor belts, bouncy pillows and updrafts
   for (const [x0, z0, x1, z1, vx, vz] of A.belts || []) {
@@ -204,6 +204,8 @@ function buildArea(id, S) {
     if (d.cloud) PROPS.puff(q, 0, -.62, 0, 1.5);
     else if (d.crumb) { q.add(G.rbox(d.w, .34, d.d, .16), id === 'nap' ? '#fff1c9' : '#c98f66', 0, -.17, 0).box(d.w * .5, .02, .06, '#7d5650', .1, .005, .1, { r: [0, .6, 0] }).box(d.w * .3, .02, .06, '#7d5650', -.3, .005, -.2, { r: [0, -.7, 0] }); }
     else if (id === 'marsh') { for (let i = 0; i < 5; i++) q.add(G.cyl(.2, .2, 2, 9), i % 2 ? '#b3764a' : '#c48a5c', -.8 + i * .4, -.2, 0, { r: [Math.PI / 2, 0, 0] }); q.box(2, .05, .14, '#fdf1da', 0, 0, .6).box(2, .05, .14, '#fdf1da', 0, 0, -.6); }
+    else if (d.cog) { q.add(G.cyl(d.w * .52, d.w * .52, .3, 24), '#c58b3c', 0, -.15, 0).add(G.cyl(d.w * .2, d.w * .2, .34, 16), '#8e5f3f', 0, -.15, 0); for (let i = 0; i < 10; i++) q.box(.24, .26, .2, '#c58b3c', Math.cos(i / 10 * TAU) * d.w * .54, -.15, Math.sin(i / 10 * TAU) * d.w * .54, { r: [0, -i / 10 * TAU, 0] }); }
+    else if (id === 'crumb') q.box(d.w, .22, d.d, '#e8b878', 0, -.11, 0).box(d.w - .4, .02, d.d - .4, '#d39652', 0, .005, 0);
     else if (id === 'nap') q.ball(.62 * d.w, '#a9c8ea', 0, -.27, 0, { s: [1, .42, 1] });
     else q.add(G.rbox(d.w, .3, d.d, .1), '#c58b3c', 0, -.15, 0).box(d.w - .3, .02, d.d - .3, '#f0c264', 0, .01, 0).add(G.cyl(.05, .05, 9, 6), '#5a5670', d.w / 2 - .1, 4, -d.d / 2 - .06).add(G.cyl(.05, .05, 9, 6), '#5a5670', -d.w / 2 + .1, 4, -d.d / 2 - .06);
     const m = new THREE.Mesh(q.bake(), worldMat); m.castShadow = m.receiveShadow = true; g.add(m); const p = d.at(0); L.rafts.push({ ...d, m, p, q: p });
@@ -222,7 +224,7 @@ function buildArea(id, S) {
   for (const [x, z] of A.crates || []) { const y = top(x, z), q = new Kit(); PROPS.crate(q, 0, 0, 0, .62); const m = new THREE.Mesh(q.bake(), worldMat); m.castShadow = true; m.position.set(x, y, z); g.add(m); const sol = [x, z, .36]; L.solids.push(sol); L.crates.push({ x, z, y, m, sol }); }
   (A.socks || []).forEach(([x, z], i) => { const sid = id + i; if (S.socks.includes(sid)) return; const m = MODELS.sock(['#ef6a5b', '#4fb0a5', '#8d6cc4', '#e8b23f', '#6fa8dc', '#df7f9c'][(i + id.length) % 6]); m.position.set(x, top(x, z), z); g.add(m); L.socks.push({ id: sid, x, z, y: top(x, z), m }); });
   (A.sheep || []).forEach(([x, z]) => { const m = MODELS.sheepless(), done = S.flags.sheepDone; m.scale.setScalar(.75); if (done) { x = A.pen[0] + (R() - .5) * 1.6; z = A.pen[1] + (R() - .5) * 1.6; } m.position.set(x, top(x, z), z); m.rotation.y = R() * 6; g.add(m); L.sheep.push({ m, hx: x, hz: z, home: !!done }); });
-  for (const d of A.spots || []) if (!S.flags[d.id]) { const e = { ...d }; if (d.model) { const m = MODELS[d.model](); m.position.set(d.x, top(d.x, d.z), d.z); m.rotation.y = .7; g.add(m); e.m = m; e.sol = [d.x, d.z, d.model === 'pebble' || d.model === 'rod' ? .15 : .35]; L.solids.push(e.sol); } L.spots.push(e); }
+  for (const d of A.spots || []) if ((!S.flags[d.id] || d.keep) && (!d.when || d.when(S))) { const e = { ...d }; if (d.model) { const m = MODELS[d.model](d.arg); m.position.set(d.x, top(d.x, d.z), d.z); m.rotation.y = .7; g.add(m); e.m = m; e.sol = [d.x, d.z, ['pebble', 'rod', 'bun', 'lostthing', 'crayon'].includes(d.model) ? .15 : .35]; L.solids.push(e.sol); } L.spots.push(e); }
   // Runaway pickles and one missing rock
   L.pickles = [];
   (A.pickles || []).forEach(([x, z], i) => { const pid = id + i; if (S.pickles.includes(pid)) return; const m = MODELS.pickle(); m.position.set(x, top(x, z), z); g.add(m); L.pickles.push({ id: pid, m, x, z, a: 0, w: 0, hx: x, hz: z }); });
@@ -231,6 +233,6 @@ function buildArea(id, S) {
   const n = 60, fp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { fp[i * 3] = R() * A.W; fp[i * 3 + 1] = 1 + R() * 3.5 + (id === 'light' ? R() * 9 : 0); fp[i * 3 + 2] = R() * A.H; }
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
   L.flies = new THREE.Points(fg, new THREE.PointsMaterial({ color: '#ffe9a0', size: 5, sizeAttenuation: false, transparent: true, opacity: .75, depthWrite: false })); g.add(L.flies);
-  makeWeather(L, R); if (LIVE[id]) LIVE[id](L, g);
+  makeWeather(L, R); buildMech(L, g); if (LIVE[id]) LIVE[id](L, g); for (const f of lives) f(L, g);
   return L;
 }

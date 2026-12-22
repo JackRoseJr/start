@@ -58,13 +58,13 @@
       "title": "Wick and the Long Dusk",
       "path": "games/wick/index.html",
       "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
-      "tagline": "Someone turned off the lighthouse. You are the nearest lamp. Now in clay.",
+      "tagline": "First you put the bay to bed. Then you find out who took the morning.",
       "genres": [
         "RPG",
         "Adventure",
         "Comedy"
       ],
-      "version": "1.1.1",
+      "version": "2.0",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -101,7 +101,7 @@
         ],
         [
           "games/wick/art/shot7.jpg",
-          "Seven places on the bay map"
+          "Fifteen places on the bay map, and a house of your own"
         ],
         [
           "games/wick/art/shot8.jpg",
@@ -118,23 +118,56 @@
         [
           "games/wick/art/shot11.jpg",
           "Duchess Blancmange expects a standing ovation"
+        ],
+        [
+          "games/wick/art/shot12.jpg",
+          "Turning platforms in Tickwood, a forest that keeps time"
+        ],
+        [
+          "games/wick/art/shot13.jpg",
+          "Sliding ice blocks onto plates in the Cold Larder"
+        ],
+        [
+          "games/wick/art/shot14.jpg",
+          "Three A.M., the last thing between the bay and breakfast"
+        ],
+        [
+          "games/wick/art/shot15.jpg",
+          "The Paper Kingdom, where the paths are folded"
+        ],
+        [
+          "games/wick/art/shot16.jpg",
+          "Static Shoals, home of the longest rerun on record"
+        ],
+        [
+          "games/wick/art/shot17.jpg",
+          "Wickhaven, once the sun remembers to come up"
+        ],
+        [
+          "games/wick/art/shot18.jpg",
+          "Wick's house, with a shelf for tiny clay rivals"
         ]
       ],
       "about": [
         "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
-        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending. Patch 1.1 adds the Midnight Carnival, which opens once everyone is asleep.",
-        "Walk, jump, bounce and ride through eight places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
-        "Between lamps there are twelve side missions, carnival stalls, cooking, fishing, bounties, 21 odd socks, eight hats, a foe journal and 24 badges. The patch notes are in the game's menu."
+        "That is Act One. In Act Two something enormous under the bay needs tucking in. In Act Three, new in Patch 2.0, everyone is finally asleep and the sun has not come up. A nervous rooster called Reggie joins to find out why, and the trail leads to a clock where it is always three in the morning.",
+        "Walk, run, jump, bounce, push blocks and slide on ice through sixteen places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
+        "Between lamps there are 24 side missions, carnival stalls, a forge, an endless staircase, a house to furnish, cooking, fishing, bounties, 21 odd socks, sixteen hats, a foe journal and 48 badges. The full patch notes are in the game's menu."
       ],
       "features": [
-        "8 places and a full story",
-        "4 heroes with 18 Arts",
+        "16 places and a full story in three acts",
+        "5 heroes with 36 Arts",
         "Team-Up moves",
-        "8 boss fights and a boss rush",
-        "12 side missions",
-        "Carnival games, hats and dyes",
-        "Charms, cooking and fishing",
+        "16 boss fights and a boss rush",
+        "24 side missions",
+        "Block, lever and ice puzzles",
+        "An endless staircase of fights",
+        "A house to furnish",
+        "Carnival games, 16 hats and dyes",
+        "Charms, a forge, cooking and fishing",
+        "Daylight, once you earn it",
         "3 difficulty levels",
+        "Choose your own keys",
         "Save codes",
         "New Game Plus",
         "Works offline"
@@ -149,6 +182,11 @@
           "Jump",
           "A",
           "Space"
+        ],
+        [
+          "Run",
+          "RB or RT",
+          "Hold Shift"
         ],
         [
           "Talk, open, light, bonk",
