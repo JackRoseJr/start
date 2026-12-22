@@ -8,7 +8,7 @@
       "claude": "https://claude.ai/artifact/6oGVCV73bc7fMFe7eg6f5f",
       "tagline": "156 real West Virginia roads, 12 vehicles, one co-driver who never stops talking.",
       "genres": ["Racing", "Rally"],
-      "version": "1.4",
+      "version": "1.5",
       "added": "2026-12-21",
       "input": ["Controller", "Wheel", "Keyboard", "Touch"],
       "cover": "games/rally/art/cover.jpg",

@@ -29,10 +29,12 @@ const game = window.game = {
 
   async boot() {
     try { const s = JSON.parse(localStorage.getItem('foc') || '{}'); Object.assign(this.set, s.set); Object.assign(this.data, s.data); Input.binds = s.binds || {}; this.scale = clamp(parseFloat(localStorage.getItem('foc-scale')) || 1, 0.5, 1); this.camI = s.v2 ? s.cam || 0 : 0; if (!s.v2 && /^en-US/i.test(navigator.language || '')) this.set.units = 'mph'; if (!s.v2) for (const m of Object.values(Input.binds)) { const was = (a, i) => m[a] && m[a].k === 'b' && m[a].i === i; if (was('hand', 0) && was('back', 1)) { m.hand = B(1); m.back = B(0); } if (was('cam', 3)) m.cam = B(8); } } catch (e) { /* storage unavailable */ }
-    if (!window.THREE) { $('loadStep').textContent = 'The 3D library could not load. Check your connection and reload the page.'; return; }
-    try { this.renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('loadStep').textContent = 'This browser cannot run 3D graphics (WebGL is off or not supported).'; return; }
+    if (!window.THREE) return this.fail('The 3D library could not load. Check your connection.');
+    // Ask for the good settings first, then for anything the browser will give.
+    for (const o of [{ antialias: true, powerPreference: 'high-performance' }, { antialias: false }, { antialias: false, precision: 'mediump', failIfMajorPerformanceCaveat: false }]) { try { this.renderer = new THREE.WebGLRenderer(Object.assign({ canvas: $('view') }, o)); break; } catch (e) { /* try the next */ } }
+    if (!this.renderer) return this.fail('3D graphics did not start. Close other tabs with games or 3D in them, or turn on graphics acceleration in your browser settings.');
     const r = this.renderer; r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.debug.checkShaderErrors = false;
-    $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; this.toast('The graphics card reset. One moment.'); }); $('view').addEventListener('webglcontextrestored', () => { this.lost = false; const run = this.mode !== 'demo'; this.load(this.stageI, !run); });
+    $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; this.resets = (this.resets || 0) + 1; this.loadId = (this.loadId || 0) + 1; this.toast('The graphics card reset. One moment.'); setTimeout(() => { if (this.lost) this.fail('The graphics card stopped and did not come back.'); }, 9000); }); $('view').addEventListener('webglcontextrestored', () => { this.lost = false; if (this.resets > 3) return this.fail('The graphics card keeps resetting.'); this.gentle = true; this.go(this.stageI, this.mode === 'demo'); });
     this.cam = new THREE.PerspectiveCamera(62, 1, 0.12, 2400); this.camPos = new V3(); this.camLook = new V3(); this.applySettings(); addEventListener('resize', () => this.resize()); this.resize();
     Input.init(); Input.onDevice = () => { if (UI.screen && !Input.capture && UI.screen !== 'result') { const a = document.activeElement, i = [...$('menu').querySelectorAll('button,select,input')].indexOf(a); UI.show(UI.screen, UI.arg); const e = $('menu').querySelectorAll('button,select,input')[i]; if (e && Input.device !== 'touch') e.focus(); } $('touch').hidden = !(this.driving() && Input.device === 'touch'); };
     this.touchInit(); CoDriver.init(); for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => Sound.start(), { passive: true });
@@ -40,7 +42,7 @@ const game = window.game = {
     addEventListener('visibilitychange', () => { if (document.hidden && this.driving()) this.pause(); });
     if (document.fonts) await Promise.race([Promise.all(['italic 900 40px "Saira Condensed"', '700 40px "Saira Condensed"', '800 40px "Saira Condensed"'].map(f => document.fonts.load(f))), new Promise(k => setTimeout(k, 2500))]).catch(() => {});
     this.previews = STAGES.map(d => { const o = Object.create(Stage.prototype); o.def = d; for (let a = 0; a < 400; a++) if (o.layPath(d.seed + a * 7919)) break; return o; });
-    await this.load(0, true); this.counties(); this.last = performance.now(); requestAnimationFrame(t => this.frame(t));
+    this.last = performance.now(); requestAnimationFrame(t => this.frame(t)); await this.go(0, true); this.counties();
   },
   /* The county roads load in the background once the first stage is up. */
   async counties() {
@@ -48,7 +50,7 @@ const game = window.game = {
     if (UI.screen === 'counties' || UI.screen === 'home' || UI.screen === 'rallies') UI.show(UI.screen, UI.arg);
   },
   save() { try { localStorage.setItem('foc', JSON.stringify({ v2: 1, set: this.set, data: this.data, binds: Input.binds, cam: this.camI })); } catch (e) { /* storage unavailable */ } },
-  setting(k, v) { if (k === 'quality') { this.scale = 1; try { localStorage.removeItem('foc-scale'); } catch (e) { /* none */ } } const num = ['fps', 'paint', 'livery', 'steerHelp', 'stab', 'voice', 'lead', 'vol', 'ghost', 'dead', 'curve', 'rumble']; this.set[k] = num.includes(k) ? +v : v; this.applySettings(); this.save(); if ((k === 'livery' || k === 'paint') && this.world) this.fitCar(); if (k === 'vehicle' && this.world) this.swapCar(); if (k === 'vol') Sound.setVol(+v); },
+  setting(k, v) { if (k === 'quality') { this.gentle = false; this.scale = 1; try { localStorage.removeItem('foc-scale'); } catch (e) { /* none */ } } const num = ['fps', 'paint', 'livery', 'steerHelp', 'stab', 'voice', 'lead', 'vol', 'ghost', 'dead', 'curve', 'rumble']; this.set[k] = num.includes(k) ? +v : v; this.applySettings(); this.save(); if ((k === 'livery' || k === 'paint') && this.world) this.fitCar(); if (k === 'vehicle' && this.world) this.swapCar(); if (k === 'vol') Sound.setVol(+v); },
   applySettings() { const s = this.set; Input.dead = s.dead; Input.curve = s.curve; Input.rumbleGain = s.rumble; CoDriver.on = !!s.voice; CoDriver.lead = s.lead; CoDriver.vol = Math.min(1, s.vol * 1.25); Sound.vol = s.vol; if (this.car && this.mode !== 'demo') this.assist(); if (this.renderer) this.resize(); },
   assist() { const c = this.car, s = this.set; c.auto = s.gears === 'auto'; c.assist.steer = s.steerHelp; c.assist.stability = s.stab; },
   resize() { const w = innerWidth, h = innerHeight; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, QUALITY[this.set.quality].pr) * this.scale); this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); },
@@ -56,19 +58,25 @@ const game = window.game = {
   toast(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(this.tt); this.tt = setTimeout(() => e.hidden = true, 2600); },
 
   /* ---------- loading ---------- */
+  /* Loads a stage. If that fails, tries once more with light graphics before asking the player. */
+  async go(i, demo) {
+    $('retry').hidden = $('quitLoad').hidden = true;
+    try { await this.load(i, demo); } catch (e) { console.error(e); if (this.lost) return; if (!this.gentle) { this.gentle = true; $('loadStep').textContent = 'That did not work. Trying again with lighter graphics'; await new Promise(r => setTimeout(r, 400)); return this.go(i, demo); } this.again = () => this.go(i, demo); this.fail('This stage could not load: ' + e.message); }
+  },
+  fail(text) { this.busy = false; this.state = 'load'; $('load').hidden = false; $('loadStep').textContent = text; $('retry').hidden = false; $('quitLoad').hidden = typeof IN_LIBRARY === 'undefined' || !IN_LIBRARY; $('retry').onclick = () => { if (this.again && !this.lost) { const f = this.again; this.again = null; f(); } else location.reload(); }; $('quitLoad').onclick = () => parent.postMessage({ type: 'library:exit' }, location.origin); $('retry').focus(); },
   async load(i, demo) {
-    const def = this.def(i), tick = () => new Promise(r => setTimeout(r, 16)), bar = f => $('loadBar').style.transform = `scaleX(${f})`; this.state = 'load'; UI.show(''); $('hud').hidden = true; $('touch').hidden = true;
+    const def = this.def(i), tick = () => new Promise(r => setTimeout(r, 16)), bar = f => $('loadBar').style.transform = `scaleX(${f})`; const id = this.loadId = (this.loadId || 0) + 1, alive = () => id === this.loadId; this.busy = true; this.state = 'load'; UI.show(''); $('hud').hidden = true; $('touch').hidden = true;
     $('load').hidden = false; $('loadName').textContent = demo ? 'Rally!!' : def.name; const m = stageMap(this.previews[i], '#ffffff', 1.6); $('loadMap').setAttribute('viewBox', m.box); $('loadMap').innerHTML = m.svg; $('loadStep').textContent = demo ? 'Unloading the car' : def.blurb; bar(0.05); CoDriver.stop(); await tick();
-    if (this.ghostM) { this.ghostM.dispose(); this.ghostM = null; } if (this.world) { this.model.dispose(); this.model = null; this.world.dispose(); this.renderer.renderLists.dispose(); }
+    if (this.ghostM) { this.ghostM.dispose(); this.ghostM = null; } if (this.world) { if (this.model) this.model.dispose(); this.model = null; this.world.dispose(); this.renderer.renderLists.dispose(); }
     const st = this.stage = new Stage(def); this.stageI = i; bar(0.25); await tick();
-    const w = this.world = new World(st, this.renderer, QUALITY[this.set.quality]); this.scene = w.scene; let k = 0; for (const step of w.build()) { $('loadStep').textContent = step; bar(0.3 + ++k * 0.09); await tick(); }
+    const w = this.world = new World(st, this.renderer, QUALITY[this.gentle ? 'low' : this.set.quality]); this.scene = w.scene; let k = 0; for (const step of w.build()) { $('loadStep').textContent = step; bar(0.3 + ++k * 0.055); await tick(); if (!alive()) return; }
     this.renderer.toneMappingExposure = w.env.expo; const env = w.env; this.dustCol = new Col(env.dust); this.parts = new Particles(this.scene, 520, env.fog, env.night); this.skids = new Skids(this.scene, { gravel: '#4c3c2a', dirt: '#5e2c16', mud: '#1d140c', tarmac: '#0b0b0c', snow: '#7f91a6' }[def.surface], { tarmac: 0.75, snow: 0.6 }[def.surface] || 0.55);
     this.weather = env.rain ? new Weather(this.scene, 'rain', 2600) : env.flakes ? new Weather(this.scene, 'snow', 900) : null;
     this.lights = []; if (env.night) for (const [ang, int, dist, pen, y] of [[0.78, 900, 110, 0.85, -0.10], [0.32, 5200, 260, 0.8, -0.025]]) { const l = new THREE.SpotLight('#fff2d8', int, dist, ang, pen, 1.35); if (ang < 0.5 && this.world.q.shadow) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.camera.near = 1.5; l.shadow.camera.far = 120; l.shadow.bias = -0.002; } l.userData.y = y; this.scene.add(l, l.target); this.lights.push(l); }
-    this.car = new Car(st, this.spec()); this.car.colliders = w.colliders; this.fitCar(); if (!demo) { $('loadStep').textContent = 'Timing the course car'; await tick(); this.ref = benchmark(st, this.spec()); } $('loadStep').textContent = 'Warming the tyres'; bar(0.95); await tick();
+    this.car = new Car(st, this.spec()); this.car.colliders = w.colliders; this.fitCar(); if (!demo) { $('loadStep').textContent = 'Timing the course car'; await tick(); this.ref = benchmark(st, this.spec()); } $('loadStep').textContent = 'Warming the tires'; bar(0.82); await tick();
     this.camPos.set(0, 0, 0); this.trackI = -1;
     if (demo) this.startDemo(); else this.arm();
-    this.placeCamera(0.016, true); w.update(0.016, this.cam.position, this.camLook); w.warm(this.renderer, this.cam); if (this.lights.length || w.sun.castShadow) w.warm(this.renderer, this.cam); this.renderer.render(this.scene, this.cam); this.avg = 0.016; this.slow = -2; bar(1); await tick(); $('load').hidden = true; this.last = performance.now();
+    this.placeCamera(0.016, true); w.update(0.016, this.cam.position, this.camLook); await w.warm(this.renderer, this.cam, f => { bar(0.84 + 0.15 * Math.min(1, f)); return tick(); }, alive); if (!alive()) return; this.renderer.render(this.scene, this.cam); this.avg = 0.016; this.slow = -2; bar(1); await tick(); $('load').hidden = true; this.busy = false; this.last = performance.now();
     if (demo) { UI.stack = []; UI.show('home'); }
   },
   /* Change vehicle while the menu demo is running */
@@ -80,7 +88,7 @@ const game = window.game = {
 
   /* ---------- modes ---------- */
   startDemo() { this.mode = 'demo'; this.state = 'demo'; this.car.reset(120, 0); this.driver = new Driver(this.car, 0.86); this.model.view(''); this.model.root.visible = true; },
-  play(i, mode) { this.mode = mode; this.lastStage = i; UI.stack = []; return this.load(i, false); },
+  play(i, mode) { this.mode = mode; this.lastStage = i; UI.stack = []; return this.go(i, false); },
   startRally(list = [0, 1, 2, 3, 4], name = 'World rally') { this.data.rally = { list, name, refs: [], vehicle: this.set.vehicle, done: [], pens: 0, dmg: 0, seed: Math.random() * 1e6 | 0, level: this.set.level }; this.save(); this.playRally(); },
   playRally() { const r = this.data.rally; if (!r) return this.startRally(); if (!r.list) Object.assign(r, { list: [0, 1, 2, 3, 4], name: 'World rally', refs: REF.slice(0, r.done.length), vehicle: 'rally' }); if (r.vehicle !== this.set.vehicle) { this.set.vehicle = r.vehicle; this.save(); } this.play(r.list[r.done.length], 'rally'); },
   arm() {
@@ -113,7 +121,7 @@ const game = window.game = {
   keepGhost(k, txt) { const L = this.data.ghosts = (this.data.ghosts || []).filter(x => x !== k); L.push(k); while (L.length > 24) localStorage.removeItem('foc-ghost-' + L.shift()); for (;;) { try { localStorage.setItem('foc-ghost-' + k, txt); return; } catch (e) { if (L.length < 2) return; localStorage.removeItem('foc-ghost-' + L.shift()); } } },
 
   /* ---------- main loop ---------- */
-  frame(now) { requestAnimationFrame(t => this.frame(t)); const dt = Math.min(0.1, (now - this.last) / 1000); if (this.state !== 'load' && this.last) this.clockFps((now - this.last) / 1000); this.last = now; if (this.state === 'load' || this.lost || dt <= 0) return;
+  frame(now) { requestAnimationFrame(t => this.frame(t)); const dt = Math.min(0.1, (now - this.last) / 1000); if (this.state !== 'load' && this.last) this.clockFps((now - this.last) / 1000); this.last = now; if (this.state === 'load' || this.busy || this.lost || dt <= 0) return;
     // One bad frame must never lock the picture: note it, put the car back, carry on.
     try { this.tick(dt); this.render(dt); this.tune(dt); } catch (e) { this.trouble(e); }
   },

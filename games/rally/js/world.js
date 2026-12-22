@@ -692,11 +692,19 @@ class World {
     this.clearTrees(spots.map(([x, z]) => ({ x, z }))); const mat = this.masked(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); use.forEach((v, k) => { if (sets[k].length) this.scatter(parkedGeo(v), mat, sets[k].map(t => ({ x: t.x, y: t.y, z: t.z, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(t.pitch, t.h, t.roll, 'YXZ')), s: 1, c: t.c })), 200, { receive: false }); });
   }
 
-  /* Draw everything once in a tiny corner, so every shape, texture and shader is on the graphics card before the start. */
-  warm(renderer, cam, extras) {
-    const saved = []; this.scene.traverse(o => { saved.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
-    const s = renderer.getSize(new THREE.Vector2()), c = this.sun.shadow.camera; renderer.setViewport(0, 0, 4, 4); renderer.setScissor(0, 0, 4, 4); renderer.setScissorTest(true); void c; void extras;
-    try { renderer.render(this.scene, cam); } finally { renderer.setScissorTest(false); renderer.setViewport(0, 0, s.x, s.y); for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } }
+  /* Draw everything once in a tiny corner, so every shape, texture and shader is on the graphics card before the start.
+     Done in small batches with pauses: one huge burst can make a graphics driver give up. */
+  async warm(renderer, cam, pause, alive) {
+    if (renderer.compileAsync) await Promise.race([renderer.compileAsync(this.scene, cam).catch(() => {}), new Promise(r => setTimeout(r, 12000))]);
+    if (!alive()) return; const all = [], hid = []; this.scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) all.push([o, o.visible, o.frustumCulled]); else if (!o.visible) hid.push(o); });
+    for (const [o] of all) o.visible = false; for (const o of hid) o.visible = true; const s = renderer.getSize(new THREE.Vector2());
+    try {
+      for (let i = 0, n = 70; i < all.length;) {
+        const part = all.slice(i, i + n), t = performance.now(); for (const [o] of part) { o.visible = true; o.frustumCulled = false; }
+        renderer.setViewport(0, 0, 4, 4); renderer.setScissor(0, 0, 4, 4); renderer.setScissorTest(true); renderer.render(this.scene, cam); renderer.setScissorTest(false); renderer.setViewport(0, 0, s.x, s.y);
+        for (const [o] of part) o.visible = false; i += part.length; await pause(i / all.length); if (!alive()) return; n = clamp(Math.round(n * (performance.now() - t > 60 ? 0.6 : 1.3)), 20, 160);
+      }
+    } finally { renderer.setScissorTest(false); renderer.setViewport(0, 0, s.x, s.y); for (const [o, v, f] of all) { o.visible = v; o.frustumCulled = f; } for (const o of hid) o.visible = false; }
   }
 
   /* ---------- per frame ---------- */

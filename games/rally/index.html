@@ -126,14 +126,15 @@ body[data-device=touch] #dial{bottom:176px;transform:scale(.72);transform-origin
   <h2 id="loadName">Rally!!</h2>
   <p id="loadStep">Unloading the car</p>
   <div class="bar"><i id="loadBar"></i></div>
+  <div class="btns" style="padding:18px 0 0"><button class="btn" id="retry" hidden>Try again</button><button class="btn alt" id="quitLoad" hidden>Exit to library</button></div>
 </div>
 
 <script>
-/* three.js comes from a CDN, with a second one as backup. */
+/* three.js comes from a CDN, with the copy in vendor/ as backup. */
 window.addEventListener('error', e => { const p = document.getElementById('loadStep'); if (p && !document.getElementById('load').hidden && e.message) p.textContent = 'Something went wrong: ' + e.message; });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-<script>window.THREE || document.write('<script src="https://unpkg.com/three@0.160.1/build/three.min.js"><\/script>')</script>
+<script>window.THREE || document.write('<script src="vendor/three.min.js"><\/script>')</script>
 <script src="js/stage.js"></script>
 <script src="js/vehicles.js"></script>
 <script src="js/physics.js"></script>
