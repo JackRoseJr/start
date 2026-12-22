@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rain walk</title>
-<meta name="claude:search" content="A first-person 3D rain walk simulator. There are two endless places: a rocky clay trail above a jungle river, with ferns, vine-covered trees and mossy boulders, and a lane through a misty mountain village, with tiled roofs, fences and rain pouring off the eaves. It walks by itself or with the keyboard, mouse, touch or a game controller, and has controls for rain, mist, time of day, pace and sound. A relaxing POV nature walk, ambient walking simulator.">
+<meta name="claude:search" content="A first-person 3D walking simulator with 29 endless places: jungle river, mountain village, old town, country road, autumn park, gorge, woods, snow, boardwalk, rainforest, New York, Singapore, night camp, canyon, dunes, beach, sea cliffs, alps, lavender, bamboo, cherry canal, rice terraces, wheat, bayou, lava plain, cave, lantern alley and northern lights. Walks by itself or with keyboard, mouse, touch or controller; set rain, mist, light and umbrella. A relaxing POV walk.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'National Park';font-weight:400;font-display:swap;src:url(fonts/national-park-latin-400-normal.woff2) format('woff2')}
@@ -24,9 +24,15 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <style>
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #view:active{cursor:grabbing}
-#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,6vw,72px);background:linear-gradient(to top,rgb(12 16 12/.86),rgb(12 16 12/.35) 45%,transparent 75%);transition:opacity .9s;pointer-events:none}
-#start>*{pointer-events:auto}
-#place0{background:rgb(18 24 18/.72);margin:4px 0 14px}#place0 button{flex:none;padding:0 18px;font-size:17px;white-space:nowrap}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;align-items:flex-start;overflow-y:auto;padding:clamp(16px,4.5vw,56px);background:linear-gradient(to top,rgb(12 16 12/.90),rgb(12 16 12/.50) 55%,rgb(12 16 12/.34));transition:opacity .9s;pointer-events:none}
+#start>*{pointer-events:auto;flex:none}
+#picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:min(1080px,100%);margin:0 0 14px;padding:4px;max-height:52vh;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--leaf) transparent}
+#picks button{position:relative;display:block;padding:0;min-height:0;overflow:hidden;background:#26352f;text-align:left}
+#picks img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+#picks span{position:absolute;inset:auto 0 0 0;padding:16px 8px 5px;font-size:14px;line-height:1.15;font-weight:500;background:linear-gradient(transparent,rgb(8 12 8/.88))}
+#picks [aria-pressed=true]{outline:3px solid var(--leaf);outline-offset:0}
+#picks :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:1000px){#picks{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:640px){#picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:56vh}#picks span{font-size:13px;padding:14px 6px 4px}}
 #start.gone{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
 #start h1{font-size:clamp(40px,9vw,52px);line-height:1.05;font-weight:700;margin:0 0 10px}
 #start p{margin:0 0 20px;max-width:40ch;font-size:17px}
@@ -39,7 +45,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <canvas id="view" tabindex="0" aria-label="First-person view of a rainy jungle trail beside a river"></canvas>
 <div id="start">
   <h1>Rain walk</h1>
-  <div class="seg" id="place0" role="group" aria-label="Where to walk"><button data-v="river">River trail</button><button data-v="village">Mountain village</button></div>
+  <div id="picks" role="group" aria-label="Where to walk"></div>
   <p id="blurb">A red clay trail above a jungle river, in steady rain.</p>
   <button id="go" disabled><span id="goText">Growing the forest</span><i></i></button>
   <p id="keys"></p>
@@ -59,7 +65,7 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 .seg button[aria-pressed=true]{background:var(--leaf);color:#16200a;font-weight:700}
 #panel label.chk{grid-template-columns:minmax(0,1fr) auto;cursor:pointer}
 #panel input[type=checkbox]{width:22px;height:22px;accent-color:var(--leaf);margin:0}
-#panel .line{width:100%;text-align:left;padding:0}
+#panel .line{width:100%;text-align:left;padding:0}#other{display:flex;justify-content:space-between;align-items:center;gap:10px}#other u{color:var(--leaf)}
 #stick{position:fixed;left:26px;bottom:88px;width:116px;height:116px;border-radius:50%;background:rgb(18 24 18/.35);border:2px solid rgb(241 245 234/.35);touch-action:none}
 #stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgb(241 245 234/.7)}
 #note{position:fixed;inset:0;display:grid;place-content:center;padding:30px;background:#26352f;text-align:center;font-size:18px}
@@ -72,12 +78,13 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
   </div>
 </div>
 <div id="panel" hidden>
-  <div class="row"><span>Place</span><div class="seg" id="place" role="group" aria-label="Place">
-    <button data-v="river">River</button><button data-v="village">Village</button></div></div>
+  <button id="other" class="line"><b id="here">River trail</b> <u>Somewhere else</u></button>
   <div class="row"><span>Light</span><div class="seg" id="light" role="group" aria-label="Light">
     <button data-v="morning">Mist</button><button data-v="day">Day</button><button data-v="dusk">Dusk</button><button data-v="night">Night</button></div></div>
-  <label for="rain"><span>Rain</span><input id="rain" type="range" min="0" max="1" step="0.01"></label>
+  <label for="rain"><span id="rainName">Rain</span><input id="rain" type="range" min="0" max="1" step="0.01"></label>
   <label for="mist"><span>Mist</span><input id="mist" type="range" min="0" max="1" step="0.01"></label>
+  <div class="row"><span>Umbrella</span><div class="seg" id="umb" role="group" aria-label="Umbrella">
+    <button data-v="off">None</button><button data-v="black">Black</button><button data-v="yellow">Yellow</button></div></div>
   <label for="pace"><span>Pace</span><input id="pace" type="range" min="0.6" max="2.6" step="0.05"></label>
   <label for="vol"><span>Volume</span><input id="vol" type="range" min="0" max="1" step="0.01"></label>
   <div class="row"><span>Detail</span><div class="seg" id="quality" role="group" aria-label="Detail">
@@ -94,6 +101,9 @@ button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none
 <script src="assets.js"></script>
 <script src="world.js"></script>
 <script src="village.js"></script>
+<script src="nature.js"></script>
+<script src="streets.js"></script>
+<script src="worlds.js"></script>
 <script src="sound.js"></script>
 <script src="main.js"></script>
 </body>

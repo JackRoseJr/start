@@ -32,7 +32,7 @@ class World{
     const id=[];for(let j=0;j<TROWS;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+nx;id.push(a,a+1,b+1,a,b+1,b)}g.setIndex(id);c.land=new THREE.Mesh(g,this.m[this.place.land]);G.add(c.land);
     if(this.place.river){const rn=(RC+1)*(RR+1),w=new THREE.BufferGeometry;w.setAttribute('position',new THREE.BufferAttribute(new Float32Array(rn*3),3));w.setAttribute('aR',new THREE.BufferAttribute(new Float32Array(rn*4),4));
     const wi=[];for(let j=0;j<RR;j++)for(let i=0;i<RC;i++){const a=j*(RC+1)+i,b=a+RC+1;wi.push(a,a+1,b+1,a,b+1,b)}w.setIndex(wi);c.river=new THREE.Mesh(w,this.m.river);c.river.renderOrder=2;G.add(c.river)}
-    for(const k in this.g){const{geo,mat,max}=this.g[k];const m=new THREE.InstancedMesh(geo,mat,max);m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(max*3),3);m.count=0;c.inst[k]=m;G.add(m)}
+    for(const k in this.g){const{geo,mat,max}=this.g[k];const m=new THREE.InstancedMesh(geo,mat,max);m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(max*3),3);m.count=0;if(!/^(rock|peb|lit|creep|tuft|sprig|fern|roots|broad)/.test(k))m.layers.enable(1);c.inst[k]=m;G.add(m)}
     this.scene.add(G);return c}
   put(c,k,x,y,z,yaw,sx,sy,sz,r,g,b,tx=0,tz=0){const m=c.inst[k];if(m.count>=this.g[k].max)return;this.M.compose(this.P.set(x,y,z),this.Q.setFromEuler(this.E.set(tx,yaw,tz,'YXZ')),this.Sc.set(sx,sy,sz));m.setMatrixAt(m.count,this.M);m.instanceColor.setXYZ(m.count,r,g,b);m.count++}
   *fill(c,idx){yield*this.place.fill(this,c,idx)}

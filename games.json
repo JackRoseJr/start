@@ -2,6 +2,183 @@
   "library": "Game library",
   "games": [
     {
+      "id": "tansy-hollow",
+      "title": "Tansy Hollow",
+      "path": "games/tansy-hollow/index.html",
+      "claude": "https://claude.ai/artifact/2bjiDZVy1CgkhB52WMGPHv",
+      "tagline": "Grow a farm, make a home, and light the twelve lanterns of a giant oak.",
+      "genres": ["Farming", "Life sim"],
+      "version": "2.1",
+      "added": "2026-12-21",
+      "input": ["Controller", "Keyboard and mouse", "Touch"],
+      "cover": "games/tansy-hollow/art/cover.jpg",
+      "hero": "games/tansy-hollow/art/hero.jpg",
+      "shots": [
+        ["games/tansy-hollow/art/shot1.jpg", "A summer field, ready to pick"],
+        ["games/tansy-hollow/art/shot8.jpg", "An evening at home"],
+        ["games/tansy-hollow/art/shot2.jpg", "Lantern Night at the oak"],
+        ["games/tansy-hollow/art/shot10.jpg", "Fourteen levels down in the old mine"],
+        ["games/tansy-hollow/art/shot9.jpg", "Odessa opens the good drawer"],
+        ["games/tansy-hollow/art/shot4.jpg", "Morning in the pasture"],
+        ["games/tansy-hollow/art/shot3.jpg", "The winter festival in the square"],
+        ["games/tansy-hollow/art/shot5.jpg", "Pumpkins at the end of autumn"],
+        ["games/tansy-hollow/art/shot6.jpg", "Fishing off the dock with Elias"]
+      ],
+      "about": [
+        "You answered a notice for a free farm. The only condition: help the hollow light its oak again. Twelve lanterns hang there, and one comes back each time you do something worth remembering.",
+        "Grow twenty-three crops across four seasons, raise animals, fish, cook, and dig through thirty levels of mine. Walk into every building, furnish your house, and keep a greenhouse going through the snow.",
+        "Nine neighbours keep their own hours, and each has a story that unfolds as they come to trust you. Fall in love, get married and raise a child if you like. Every season ends with a festival of its own, a second year brings a new neighbour and an old orchard, and the last lantern brings the ending."
+      ],
+      "features": [
+        "23 crops in 4 seasons",
+        "27 story scenes",
+        "12 interiors and a home to furnish",
+        "A 30-level mine",
+        "4 seasonal festivals",
+        "Courtship, marriage and family",
+        "Changeable controls and larger text",
+        "3 save slots",
+        "Works offline"
+      ],
+      "controls": [
+        ["Move", "Left stick", "WASD or arrows"],
+        ["Run", "B", "Shift"],
+        ["Use what you hold", "X or RT", "Space or click"],
+        ["Talk, open, pick up", "A", "E or right-click"],
+        ["Change item", "LB / RB", "1 to 0, or Q / R"],
+        ["Turn the camera", "Right stick", "Right-drag, or Z / X"],
+        ["Zoom", "", "Mouse wheel"],
+        ["Bag, journal, map", "Y, D-pad up, Select", "I, J, M"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/tansy-hollow/vendor/. Lettering is Sansita and Cabin (SIL Open Font License 1.1). The characters, places, music and sounds are original and made in code by the game."
+    },
+    {
+      "id": "wick",
+      "title": "Wick and the Long Dusk",
+      "path": "games/wick/index.html",
+      "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
+      "tagline": "Someone turned off the lighthouse. You are the nearest lamp. Now in clay.",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Comedy"
+      ],
+      "version": "1.1.1",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Mouse",
+        "Touch"
+      ],
+      "cover": "games/wick/art/cover.jpg",
+      "hero": "games/wick/art/hero.jpg",
+      "shots": [
+        [
+          "games/wick/art/shot1.jpg",
+          "Bad news at the harbour in Wickhaven"
+        ],
+        [
+          "games/wick/art/shot2.jpg",
+          "Stepping stones and lamps in Saltreed Marsh"
+        ],
+        [
+          "games/wick/art/shot3.jpg",
+          "Press as the ring closes to hit harder, or to block"
+        ],
+        [
+          "games/wick/art/shot4.jpg",
+          "Conveyor belts and falling cutlery in Spoonfall Quarry"
+        ],
+        [
+          "games/wick/art/shot5.jpg",
+          "Forkenstein, who would like his spoon back"
+        ],
+        [
+          "games/wick/art/shot6.jpg",
+          "Riding the updraft on Cloudberry Heights"
+        ],
+        [
+          "games/wick/art/shot7.jpg",
+          "Seven places on the bay map"
+        ],
+        [
+          "games/wick/art/shot8.jpg",
+          "Herding sheep inside a giant's dream"
+        ],
+        [
+          "games/wick/art/shot9.jpg",
+          "The Big Yawn, up well past its bedtime"
+        ],
+        [
+          "games/wick/art/shot10.jpg",
+          "The Midnight Carnival, open after the ending"
+        ],
+        [
+          "games/wick/art/shot11.jpg",
+          "Duchess Blancmange expects a standing ovation"
+        ]
+      ],
+      "about": [
+        "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
+        "Patch 1.0 finishes the story. The light has woken something enormous under the bay, and it needs a warm drink, the softest pillow in the world and someone to tuck it in. Three new places, a fourth hero, and a proper ending. Patch 1.1 adds the Midnight Carnival, which opens once everyone is asleep.",
+        "Walk, jump, bounce and ride through eight places sculpted in clay. Fights take turns: press as the ring closes to hit harder and to block, fill the Team-Up gauge, then spend it on a conga line.",
+        "Between lamps there are twelve side missions, carnival stalls, cooking, fishing, bounties, 21 odd socks, eight hats, a foe journal and 24 badges. The patch notes are in the game's menu."
+      ],
+      "features": [
+        "8 places and a full story",
+        "4 heroes with 18 Arts",
+        "Team-Up moves",
+        "8 boss fights and a boss rush",
+        "12 side missions",
+        "Carnival games, hats and dyes",
+        "Charms, cooking and fishing",
+        "3 difficulty levels",
+        "Save codes",
+        "New Game Plus",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Talk, open, light, bonk",
+          "X or B",
+          "Enter or E"
+        ],
+        [
+          "Timed press in battle",
+          "A or X",
+          "Space or Enter"
+        ],
+        [
+          "Choose, go back",
+          "A, B",
+          "Enter, Esc"
+        ],
+        [
+          "Skip a scene",
+          "B",
+          "Esc"
+        ],
+        [
+          "Menu, map and quest log",
+          "Start or Y",
+          "M or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Londrina Solid and Nunito (SIL Open Font License 1.1). The characters, places, story, music and sounds are original and made in code by the game."
+    },
+    {
       "id": "night-and-day",
       "title": "Night and Day",
       "path": "games/night-and-day/index.html",
@@ -2842,12 +3019,12 @@
       "title": "Wild",
       "path": "games/wild/index.html",
       "claude": "https://claude.ai/artifact/Xcms6Whw2mAoNJNqC6xa7g",
-      "tagline": "Survive the Appalachians above a gas that rises every night. Follow the story, or see how long you last.",
+      "tagline": "Survive above a gas that rises every night. Follow the story in West Virginia, or pick from 1,566 real places on 16 maps.",
       "genres": [
         "Survival",
         "First person"
       ],
-      "version": "2.0.1",
+      "version": "3.0.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2858,157 +3035,60 @@
       "cover": "games/wild/art/cover.jpg",
       "hero": "games/wild/art/hero.jpg",
       "shots": [
-        [
-          "games/wild/art/shot8.jpg",
-          "A camp at Coketon: lodge, hearth, garden and palisade"
-        ],
-        [
-          "games/wild/art/shot10.jpg",
-          "36 kinds of tree above the New River Gorge"
-        ],
-        [
-          "games/wild/art/shot9.jpg",
-          "Torch posts lit for a Survival night"
-        ],
-        [
-          "games/wild/art/shot1.jpg",
-          "The miners' stairs out of Kaymoor Bottom"
-        ],
-        [
-          "games/wild/art/shot7.jpg",
-          "Blue at the Mine 29 fan house, Coketon"
-        ],
-        [
-          "games/wild/art/shot3.jpg",
-          "The overlook on Seneca Rocks"
-        ],
-        [
-          "games/wild/art/shot4.jpg",
-          "Turn your arm over and dress the cut"
-        ],
-        [
-          "games/wild/art/shot5.jpg",
-          "A black bear at Kaymoor No. 1"
-        ],
-        [
-          "games/wild/art/shot6.jpg",
-          "The stone tower on Spruce Knob"
-        ]
+        ["games/wild/art/shot11.jpg", "Rainforest at Hanakapiʻai Falls, Hawaii"],
+        ["games/wild/art/shot12.jpg", "Chopping at Cranberry Glades, West Virginia"],
+        ["games/wild/art/shot13.jpg", "Penguins at Cape Barne, Antarctica"],
+        ["games/wild/art/shot14.jpg", "Stragglers at dusk in Mississippi"],
+        ["games/wild/art/shot15.jpg", "A fishing pole at Portland Head Light, Maine"],
+        ["games/wild/art/shot8.jpg", "A camp at Coketon: lodge, hearth, garden and palisade"],
+        ["games/wild/art/shot10.jpg", "36 kinds of tree above the New River Gorge"],
+        ["games/wild/art/shot1.jpg", "The miners' stairs out of Kaymoor Bottom"],
+        ["games/wild/art/shot7.jpg", "Blue at the Mine 29 fan house, Coketon"],
+        ["games/wild/art/shot4.jpg", "Turn your arm over and dress the cut"]
       ],
       "about": [
         "Three years ago the old coal mines opened and blackdamp came up out of the ground. It is heavier than air. It fills the hollows at dusk, drains at dawn, and climbs a little higher every night.",
         "You wash ashore in the New River Gorge with one day to get above it. Forage, craft, hunt, build and look after your own body on the way from Kaymoor to Coketon, Seneca Rocks and Spruce Knob, following notes your sister left behind. A bluetick hound named Blue will come along if you feed him.",
-        "Survival mode drops the story. Pick one of the four places, a starting kit and any mix of 16 extra rules. Something attacks after dark, every fifth night brings something bigger, and each morning you keep one lesson. One life, with your best runs saved.",
-        "The rivers, trails, roads, cliffs and place names come from OpenStreetMap. Hill heights are estimated from them, and the mine buildings and supplies are invented."
+        "Survival mode drops the story. Pick one of 1,566 real places in West Virginia, Arkansas, Washington DC, Delaware, Hawaii, Maine, Mississippi, Montana, Nebraska, New Hampshire, Puerto Rico, South Dakota, Vermont, Wyoming, Greenland or Antarctica, then a starting kit and any mix of 16 extra rules. Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food. Or choose to just explore, with no attacks.",
+        "Every place has about a hundred buildings near the start and around 65 things to do: repairs, errands, buried boxes, foot races, target ranges, sketching wildlife, people to help and trading posts to spend what you earn.",
+        "The rivers, trails, roads, lakes, coasts, cliffs and place names come from OpenStreetMap. Hill heights are estimated, and the settlements, people and supplies are invented."
       ],
       "features": [
         "Story in 4 West Virginia places",
-        "Endless Survival mode",
-        "36 kinds of tree",
-        "12 skills and 57 feats",
-        "54 things to build, and upgrades for them",
-        "Over 60 dishes to cook",
+        "1,566 more real places on 16 maps",
+        "About 65 things to do at each one",
+        "Two-handed chopping, blocking and spear fishing",
+        "Pole fishing with a fight on the line",
+        "68 kinds of tree, palms to cypress",
+        "A hundred buildings around every start",
+        "Trading posts, races and buried boxes",
         "Blue, a coonhound you can train",
         "Wounds you inspect and treat"
       ],
       "controls": [
-        [
-          "Move",
-          "Left stick",
-          "WASD"
-        ],
-        [
-          "Look",
-          "Right stick",
-          "Mouse"
-        ],
-        [
-          "Use or gather",
-          "A",
-          "E"
-        ],
-        [
-          "Swing, stab, loose",
-          "RT",
-          "Left click"
-        ],
-        [
-          "Aim, throw",
-          "LT",
-          "Right click"
-        ],
-        [
-          "Run",
-          "Left stick click",
-          "Shift"
-        ],
-        [
-          "Jump",
-          "X",
-          "Space"
-        ],
-        [
-          "Crouch",
-          "B",
-          "C"
-        ],
-        [
-          "Light a torch or lamp",
-          "Y",
-          "F"
-        ],
-        [
-          "Swap tool",
-          "LB, RB",
-          "1 to 4"
-        ],
-        [
-          "Send Blue looking",
-          "Right stick click",
-          "G"
-        ],
-        [
-          "Next arrow or seed",
-          "From the pack",
-          "R"
-        ],
-        [
-          "Pack and crafting",
-          "Start",
-          "Tab"
-        ],
-        [
-          "Upgrade, Skills",
-          "Tabs in the pack",
-          "U, K"
-        ],
-        [
-          "Build",
-          "D-pad up",
-          "B"
-        ],
-        [
-          "Check your body",
-          "D-pad left",
-          "H"
-        ],
-        [
-          "Map",
-          "D-pad right",
-          "M"
-        ],
-        [
-          "Notes",
-          "D-pad down",
-          "N"
-        ],
-        [
-          "Settings",
-          "Select",
-          "Esc"
-        ]
+        ["Move", "Left stick", "WASD"],
+        ["Look", "Right stick", "Mouse"],
+        ["Use or gather", "A", "E"],
+        ["Swing, stab, loose", "RT", "Left click"],
+        ["Aim and throw, or block", "LT", "Right click"],
+        ["Run", "Left stick click", "Shift"],
+        ["Jump", "X", "Space"],
+        ["Crouch", "B", "C"],
+        ["Light a torch or lamp", "Y", "F"],
+        ["Swap tool", "LB, RB", "1 to 4"],
+        ["Send Blue looking", "Right stick click", "G"],
+        ["Next arrow or seed", "From the pack", "R"],
+        ["Pack and crafting", "Start", "Tab"],
+        ["Upgrade, Skills", "Tabs in the pack", "U, K"],
+        ["Build", "D-pad up", "B"],
+        ["Check your body", "D-pad left", "H"],
+        ["Things to do", "Tab in the pack", "J"],
+        ["Map", "D-pad right", "M"],
+        ["Look at your watch", "Not on a controller", "T"],
+        ["Notes", "D-pad down", "N"],
+        ["Settings", "Select", "Esc"]
       ],
-      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
+      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
     },
     {
       "id": "oxen-free",
@@ -3430,13 +3510,13 @@
       "id": "rain-walk",
       "title": "Rain Walk",
       "path": "games/rain-walk/index.html",
-      "tagline": "A quiet walk in the rain, beside a jungle river or up a mountain village lane.",
+      "tagline": "A quiet walk through 29 places, from a rainy jungle river to a campfire under the stars.",
       "genres": [
         "Simulation",
         "Exploration",
         "First person"
       ],
-      "version": "1.0",
+      "version": "2.0",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3451,28 +3531,49 @@
           "The river trail, with clay, ferns and mossy stones"
         ],
         [
-          "games/rain-walk/art/shot2.jpg",
-          "The village lane, with rain coming off the roofs"
+          "games/rain-walk/art/camp.jpg",
+          "Night camp, with a fire you can hear"
         ],
         [
-          "games/rain-walk/art/shot3.jpg",
-          "Lit windows after dark"
+          "games/rain-walk/art/aurora.jpg",
+          "Northern lights over a frozen lake"
         ],
         [
-          "games/rain-walk/art/shot4.jpg",
-          "The trail by headlamp"
+          "games/rain-walk/art/park.jpg",
+          "Autumn park, mirrored in the pond"
+        ],
+        [
+          "games/rain-walk/art/sing.jpg",
+          "Singapore under a yellow umbrella"
+        ],
+        [
+          "games/rain-walk/art/canyon.jpg",
+          "Red canyon"
+        ],
+        [
+          "games/rain-walk/art/alley.jpg",
+          "Lantern alley after rain"
+        ],
+        [
+          "games/rain-walk/art/lavender.jpg",
+          "Lavender rows in late sun"
+        ],
+        [
+          "games/rain-walk/art/bayou.jpg",
+          "Cypress bayou"
         ]
       ],
       "about": [
-        "Pick a place and walk. The river trail is wet red clay above fast water, under trees hung with vines and moss. The village lane climbs past tiled roofs, painted walls and garden fences, with rain pouring off the eaves. Both go on for as long as you do.",
-        "You walk on your own and look where you like, or take over and steer. Set the rain from dry to downpour, bring the mist in, and choose misty morning, day, dusk or night. There is nothing to win."
+        "Pick a place and walk. There are 29, and each goes on for as long as you do: jungle river, mountain village, old town, country road, autumn park, gorge, woods, snow, boardwalk, rainforest, New York and Singapore in the rain, a night camp, canyon, dunes, beach, sea cliffs, alps, lavender, bamboo, cherry blossom, rice terraces, wheat, bayou, lava, a cave, a lantern alley and the northern lights.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it. There is nothing to win."
       ],
       "features": [
-        "Two endless places",
-        "Rain, mist and four kinds of light",
-        "Puddles, ripples and roof runoff",
-        "Headlamp and lit windows at night",
-        "Rain, river and footsteps made in code",
+        "29 endless places",
+        "Rain, snow, mist and four kinds of light",
+        "Black or yellow umbrella",
+        "Mirror reflections in ponds and wet streets",
+        "Campfires, aurora, waterfalls and surf",
+        "Every sound made in code",
         "Walks by itself or by hand"
       ],
       "controls": [
@@ -3497,6 +3598,16 @@
           "Shift"
         ],
         [
+          "Go somewhere else",
+          "View",
+          "P"
+        ],
+        [
+          "Umbrella",
+          "X",
+          "U"
+        ],
+        [
           "Less or more rain",
           "LB / RB",
           "Weather panel"
@@ -3512,14 +3623,14 @@
           "Weather panel"
         ],
         [
-          "Sound on or off",
-          "X",
-          "M"
-        ],
-        [
           "Look straight ahead",
           "R3",
           ""
+        ],
+        [
+          "Sound on or off",
+          "Weather panel",
+          "M"
         ],
         [
           "Weather and settings",
@@ -3528,7 +3639,8 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
-      "exit": "own"
+      "exit": "own",
+      "readme": "A quiet first-person walk through 29 places, from a rainy jungle river to a campfire under the Milky Way"
     }
   ]
 }

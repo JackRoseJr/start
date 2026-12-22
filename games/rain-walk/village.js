@@ -6,7 +6,7 @@ class Solid{
   frame(x,y,z,h,s){this.O=[x,y,z];this.F=[Math.sin(h),-Math.cos(h)];this.R=[Math.cos(h)*s,Math.sin(h)*s];this.s=s}
   at(a,y,o){return[this.O[0]+this.F[0]*a+this.R[0]*o,this.O[1]+y,this.O[2]+this.F[1]*a+this.R[1]*o]}
   dir(a,y,o){return[this.F[0]*a+this.R[0]*o,y,this.F[1]*a+this.R[1]*o]}
-  quad(P,N,uv,c,kind,seed,ao=1){const b=this.p.length/3,n=this.dir(...N);for(let i=0;i<4;i++){this.p.push(...this.at(...P[i]));this.n.push(...n);this.t.push(uv[i][0],uv[i][1],kind,seed);this.k.push(c[0],c[1],c[2],Array.isArray(ao)?ao[i]:ao)}this.i.push(b,b+1,b+2,b,b+2,b+3)}
+  quad(P,N,uv,c,kind,seed,ao=1){const b=this.p.length/3,each=Array.isArray(N[0]),n=each?0:this.dir(...N);for(let i=0;i<4;i++){this.p.push(...this.at(...P[i]));this.n.push(...(each?this.dir(...N[i]):n));this.t.push(uv[i][0],uv[i][1],kind,seed);this.k.push(c[0],c[1],c[2],Array.isArray(ao)?ao[i]:ao)}this.i.push(b,b+1,b+2,b,b+2,b+3)}
   box(a0,a1,y0,y1,o0,o1,c,kind=1,seed=0,ao=1,top=true){const w=a1-a0,h=y1-y0,d=o1-o0,v0=Math.max(0,y0),A=[ao*.8,ao*.8,ao,ao];
     this.quad([[a0,y0,o0],[a1,y0,o0],[a1,y1,o0],[a0,y1,o0]],[0,0,-1],[[a0,v0],[a1,v0],[a1,v0+h],[a0,v0+h]],c,kind,seed,A);
     this.quad([[a0,y0,o1],[a1,y0,o1],[a1,y1,o1],[a0,y1,o1]],[0,0,1],[[a0,v0],[a1,v0],[a1,v0+h],[a0,v0+h]],c,kind,seed,A);

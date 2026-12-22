@@ -3,9 +3,9 @@ const $=i=>document.getElementById(i),cv=$('view'),calm=matchMedia('(prefers-red
 const fail=m=>{$('note').hidden=false;$('note').textContent=m;$('start').hidden=true;$('hud').hidden=true};
 
 // ---------- settings ----------
-const DEF={place:'river',light:'day',rain:.72,mist:.5,pace:1.25,vol:.7,quality:'auto',lens:true,bob:!calm,muted:false};
+const DEF={place:'river',light:'day',rain:.72,mist:.5,umb:'off',pace:1.25,vol:.7,quality:'auto',lens:true,bob:!calm,muted:false,mem:{}};
 let set={...DEF};try{Object.assign(set,JSON.parse(localStorage.getItem('rainwalk')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('rainwalk',JSON.stringify(set))}catch(e){}};
+const save=()=>{set.mem[set.place]={light:set.light,rain:set.rain,mist:set.mist,umb:set.umb};try{localStorage.setItem('rainwalk',JSON.stringify(set))}catch(e){}};
 
 // ---------- light, in linear colour ----------
 const LIGHT={
@@ -24,7 +24,8 @@ if(!renderer||!renderer.capabilities.isWebGL2){fail('This walk needs WebGL 2, an
 renderer.autoClear=false;renderer.info.autoReset=false;
 
 const U={uTime:{value:0},uRain:{value:.7},uFog:{value:.03},uTorch:{value:0},uWet:{value:1},uGlow:{value:0},uOpen:{value:0},uCam:{value:V3()},uFwd:{value:V3(0,0,-1)},uSky:{value:V3()},uFogLo:{value:V3()},uFogHi:{value:V3()},uGnd:{value:V3()},uDeep:{value:V3()},uVel:{value:V3()},uAspect:{value:1},uNoise:{value:null},uNrm:{value:null},uAtlas:{value:null},uClay:{value:null},uFloor:{value:null},uClayN:{value:null},uFloorN:{value:null},
-  uLamp:{value:[0,1,2].map(()=>new THREE.Vector4(0,-99,0,0))}};
+  uLamp:{value:Array.from({length:6},()=>new THREE.Vector4(0,-99,0,0))},uLampC:{value:Array.from({length:6},()=>V3(1,.66,.34))},
+  uSnow:{value:0},uFarK:{value:.13},uSand:{value:0},uSea:{value:0},uAurora:{value:0},uFlakeC:{value:new THREE.Vector4(0,0,0,0)},uDap:{value:0},uRidge:{value:0},uReflOn:{value:0},uUmb:{value:0},uAir:{value:1},uSunD:{value:V3(0,1,0)},uSunC:{value:V3()},uReflM:{value:new THREE.Matrix4},uRefl:{value:null},uPathC:{value:new THREE.Vector4(1,1,1,1)},uFloorC:{value:new THREE.Vector4(1,1,1,1)},uRockC:{value:new THREE.Vector4(0,0,0,0)},uLeafy:{value:0},uGrass:{value:0},uStill:{value:0},uMurk:{value:1},uMud:{value:V3(.205,.150,.098)},uCloud:{value:0},uLine:{value:0},uStars:{value:0},uBlue:{value:V3()},uPave:{value:1},uFlake:{value:0},uUmbC:{value:V3(.02,.02,.025)}};
 
 // ---------- screen passes ----------
 const quadS=new THREE.Scene,quadC=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),null);quad.frustumCulled=false;quadS.add(quad);
@@ -34,41 +35,64 @@ function bake(f,size,u={}){const t=new THREE.WebGLRenderTarget(size,size,{depthB
 
 // ---------- scene ----------
 const scene=new THREE.Scene;scene.matrixWorldAutoUpdate=true;
-const camera=new THREE.PerspectiveCamera(72,1,.07,170);camera.rotation.order='YXZ';
+const camera=new THREE.PerspectiveCamera(72,1,.07,640);camera.rotation.order='YXZ';
 const mat=(v,f,o={})=>new THREE.ShaderMaterial({vertexShader:v.replaceAll(',rough*5.)',')'),fragmentShader:f,uniforms:U,...o});
-const M={ground:mat(GLSL.groundV,GLSL.groundF),rock:mat(GLSL.rockV,GLSL.rockF),leaf:mat(GLSL.leafV,GLSL.leafF,{side:THREE.DoubleSide,alphaToCoverage:true,defines:{A2C:1}}),river:mat(GLSL.riverV,GLSL.riverF,{transparent:true,depthWrite:false})};
+const M={ground:mat(GLSL.groundV,GLSL.groundF),rock:mat(GLSL.rockV,GLSL.rockF),leaf:mat(GLSL.leafV,GLSL.leafF,{side:THREE.DoubleSide,alphaToCoverage:true,defines:{A2C:1}}),river:mat(GLSL.riverV,GLSL.riverF,{transparent:true,depthWrite:false,side:THREE.DoubleSide})};
 if(GLSL.streetF){M.street=mat(GLSL.streetV,GLSL.streetF);M.solid=mat(GLSL.solidV,GLSL.solidF,{side:THREE.DoubleSide});M.runoff=mat(GLSL.runoffV,GLSL.runoffF,{transparent:true,depthWrite:false,side:THREE.DoubleSide})}
-const dome=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),mat(GLSL.domeV,GLSL.domeF,{side:THREE.BackSide,depthWrite:false}));dome.frustumCulled=false;dome.renderOrder=1;scene.add(dome);
+M.pave=mat(GLSL.streetV,GLSL.paveF);M.fall=mat(GLSL.runoffV,GLSL.fallF,{transparent:true,depthWrite:false,side:THREE.DoubleSide});
+M.fire=mat(GLSL.fireV,GLSL.fireF,{transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+const dome=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),mat(GLSL.domeV,GLSL.domeF,{side:THREE.BackSide,depthWrite:false}));dome.frustumCulled=false;dome.renderOrder=1;dome.layers.enable(1);scene.add(dome);
 
 const RAIN=9000,SPL=520;
 function streaks(){const g=new THREE.InstancedBufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute([-1,0,0,1,0,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);const a=new Float32Array(RAIN*4);for(let i=0;i<a.length;i++)a[i]=Math.random();g.setAttribute('aS',new THREE.InstancedBufferAttribute(a,4));return g}
 const rainG=streaks(),rain=new THREE.Mesh(rainG,mat(GLSL.rainV,GLSL.rainF,{transparent:true,depthWrite:false,side:THREE.DoubleSide}));rain.frustumCulled=false;rain.renderOrder=5;scene.add(rain);
+const FLAKES=3800,flakeG=(()=>{const g=new THREE.InstancedBufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);const a=new Float32Array(FLAKES*4);for(let i=0;i<a.length;i++)a[i]=Math.random();g.setAttribute('aS',new THREE.InstancedBufferAttribute(a,4));return g})();
+const flakes=new THREE.Mesh(flakeG,mat(GLSL.flakeV,GLSL.flakeF,{transparent:true,depthWrite:false,side:THREE.DoubleSide}));flakes.frustumCulled=false;flakes.renderOrder=5;scene.add(flakes);
+// umbrella held just overhead, seen from below; drops string off its rim
+const brolly=new THREE.Group;brolly.visible=false;scene.add(brolly);
+{const p=[],n=[],u=[],id=[],rim=[],N=8,A=7,B=8,at=(k,a,v)=>{const w=a/A,an=(k+w)/N*TAU,sag=Math.sin(w*Math.PI),r=.70*Math.sin(v*1.18)/Math.sin(1.18)*(1-.055*sag*v),y=.30*(Math.cos(v*1.18)-Math.cos(1.18))/(1-Math.cos(1.18))+.018*sag*v*v;return[Math.cos(an)*r,y,Math.sin(an)*r]};
+ for(let k=0;k<N;k++)for(let j=0;j<B;j++)for(let a=0;a<A;a++){const q=[[a,j],[a+1,j],[a+1,j+1],[a,j+1]].map(([x,y])=>[at(k,x,y/B),x/A,y/B]),b=p.length/3;for(const[P,U1,V1]of q){p.push(...P);n.push(-P[0],-.6,-P[2]);u.push(U1,V1)}id.push(b,b+1,b+2,b,b+2,b+3);if(j==B-1)rim.push([q[3][0],q[2][0],(k*A+a)*.14])}
+ const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(id);const m=new THREE.Mesh(g,mat(GLSL.umbV,GLSL.umbF,{side:THREE.DoubleSide}));m.frustumCulled=false;brolly.add(m);
+ const q=[],t=[],i2=[];for(const[a,b,s]of rim){const k=q.length/3;q.push(a[0],a[1],a[2],b[0],b[1],b[2],b[0]*1.03,b[1]-1.5,b[2]*1.03,a[0]*1.03,a[1]-1.5,a[2]*1.03);t.push(s,0,1.5,.4,s+.14,0,1.5,.4,s+.14,1.5,1.5,.4,s,1.5,1.5,.4);i2.push(k,k+1,k+2,k,k+2,k+3)}
+ const w=new THREE.BufferGeometry;w.setAttribute('position',new THREE.Float32BufferAttribute(q,3));w.setAttribute('aT',new THREE.Float32BufferAttribute(t,4));w.setIndex(i2);const d=new THREE.Mesh(w,M.runoff);d.frustumCulled=false;d.renderOrder=6;brolly.add(d)}
 const spG=new THREE.InstancedBufferGeometry;spG.setAttribute('position',new THREE.Float32BufferAttribute([-1.3,-.25,0,1.3,-.25,0,1.3,1.3,0,-1.3,1.3,0],3));spG.setIndex([0,1,2,0,2,3]);const spA=new THREE.InstancedBufferAttribute(new Float32Array(SPL*4).fill(-99),4);spA.setUsage(THREE.DynamicDrawUsage);spG.setAttribute('aP',spA);
 spG.instanceCount=SPL;const splash=new THREE.Mesh(spG,mat(GLSL.splashV,GLSL.splashF,{transparent:true,depthWrite:false,side:THREE.DoubleSide}));splash.frustumCulled=false;splash.renderOrder=4;scene.add(splash);
 
 // ---------- render targets ----------
 let RT=null,scale=1,W=1,H=1,hq=true;
-const PU={tA:{value:null},tAO:{value:null},tB:{value:null},tDepth:{value:null},uPI:{value:camera.projectionMatrixInverse},uRes:{value:new THREE.Vector2},uTime:U.uTime,uLens:{value:0},uAO:{value:1},uExp:{value:1},uSpeed:{value:0},uTorch:U.uTorch,uSat:{value:1}};
-const finalM=screenMat(GLSL.finalF,PU),aoM=screenMat(GLSL.aoF,{tDepth:PU.tDepth,uPI:PU.uPI,uRes:{value:new THREE.Vector2},uScale:{value:1}}),brM=screenMat(GLSL.brightF,{tA:PU.tA,uRes:{value:new THREE.Vector2}}),blM=screenMat(GLSL.blurF,{tA:{value:null},uDir:{value:new THREE.Vector2}});
+const PU={tA:{value:null},tAO:{value:null},tB:{value:null},tDepth:{value:null},uPI:{value:camera.projectionMatrixInverse},uRes:{value:new THREE.Vector2},uTime:U.uTime,uLens:{value:0},uAO:{value:1},uExp:{value:1},uSpeed:{value:0},uTorch:U.uTorch,uSat:{value:1},tR:{value:null},uRay:{value:0}};
+const finalM=screenMat(GLSL.finalF,PU),aoM=screenMat(GLSL.aoF,{tDepth:PU.tDepth,uPI:PU.uPI,uRes:{value:new THREE.Vector2},uScale:{value:1}}),brM=screenMat(GLSL.brightF,{tA:PU.tA,uRes:{value:new THREE.Vector2}}),raM=screenMat(GLSL.raysF,{tA:PU.tA,uSun:{value:new THREE.Vector2}}),blM=screenMat(GLSL.blurF,{tA:{value:null},uDir:{value:new THREE.Vector2}});
 function targets(){if(RT){RT.s.depthTexture.dispose();for(const k in RT)RT[k].dispose()}
   const o={type:THREE.HalfFloatType,depthBuffer:false},q=[Math.max(2,W>>2),Math.max(2,H>>2)];
   const s=new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType,samples:hq?4:0});s.depthTexture=new THREE.DepthTexture(W,H,THREE.UnsignedIntType);
-  RT={s,a:new THREE.WebGLRenderTarget(Math.max(2,W>>1),Math.max(2,H>>1),{depthBuffer:false}),b:new THREE.WebGLRenderTarget(...q,o),c:new THREE.WebGLRenderTarget(...q,o)};
+  RT={s,a:new THREE.WebGLRenderTarget(Math.max(2,W>>1),Math.max(2,H>>1),{depthBuffer:false}),b:new THREE.WebGLRenderTarget(...q,o),c:new THREE.WebGLRenderTarget(...q,o),r:new THREE.WebGLRenderTarget(...q,o),m:new THREE.WebGLRenderTarget(Math.max(2,W>>1),Math.max(2,H>>1),{type:THREE.HalfFloatType})};PU.tR.value=RT.r.texture;U.uRefl.value=RT.m.texture;
   PU.tA.value=s.texture;PU.tDepth.value=s.depthTexture;PU.tAO.value=RT.a.texture;PU.tB.value=RT.b.texture;PU.uRes.value.set(W,H);aoM.uniforms.uRes.value.set(W>>1,H>>1);brM.uniforms.uRes.value.set(W,H)}
 function resize(){const w=Math.max(1,cv.clientWidth),h=Math.max(1,cv.clientHeight),dpr=Math.min(devicePixelRatio||1,2);let k=Math.min(dpr,Math.sqrt((hq?2.6e6:1.1e6)/(w*h)))*scale;
   const nw=Math.max(2,Math.round(w*k)),nh=Math.max(2,Math.round(h*k));camera.aspect=w/h;camera.fov=w>h?70:lerp(70,88,clamp((1-w/h)/.5,0,1));camera.updateProjectionMatrix();U.uAspect.value=w/h;aoM.uniforms.uScale.value=.5/Math.tan(camera.fov*Math.PI/360);
   if(nw==W&&nh==H&&RT)return;W=nw;H=nh;renderer.setPixelRatio(1);renderer.setSize(W,H,false);targets()}
 function quality(q){const was=hq;hq=q!='low';scale=q=='low'?.85:1;M.leaf.alphaToCoverage=hq;if(hq)M.leaf.defines.A2C=1;else delete M.leaf.defines.A2C;M.leaf.needsUpdate=true;PU.uAO.value=hq?1:0;if(was!=hq&&RT){targets()}resize()}
-function draw(){renderer.info.reset();
+// a second, upside-down look at the world for ponds and wet streets lying at height zero
+const mirCam=new THREE.PerspectiveCamera;mirCam.layers.set(1);const mirP=new THREE.Plane,mirV=new THREE.Vector4,mirQ=new THREE.Vector4,look3=V3(),bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
+function reflect_(){const p=camera.position;camera.getWorldDirection(look3);mirCam.position.set(p.x,-p.y,p.z);mirCam.up.set(0,1,0).applyQuaternion(camera.quaternion);mirCam.up.y*=-1;mirCam.up.negate();mirCam.lookAt(p.x+look3.x,-(p.y+look3.y),p.z+look3.z);
+  mirCam.projectionMatrix.copy(camera.projectionMatrix);mirCam.updateMatrixWorld();mirCam.matrixWorldInverse.copy(mirCam.matrixWorld).invert();
+  U.uReflM.value.copy(bias).multiply(camera.projectionMatrix).multiply(mirCam.matrixWorldInverse);
+  mirP.set(V3(0,1,0),-.03).applyMatrix4(mirCam.matrixWorldInverse);const e=mirCam.projectionMatrix.elements;mirV.set(mirP.normal.x,mirP.normal.y,mirP.normal.z,mirP.constant);mirQ.set((Math.sign(mirV.x)+e[8])/e[0],(Math.sign(mirV.y)+e[9])/e[5],-1,(1+e[10])/e[14]);mirV.multiplyScalar(2/mirV.dot(mirQ));e[2]=mirV.x;e[6]=mirV.y;e[10]=mirV.z+1;e[14]=mirV.w;
+  U.uReflOn.value=0;U.uCam.value.copy(mirCam.position);renderer.setRenderTarget(RT.m);renderer.clear();renderer.render(scene,mirCam);U.uCam.value.copy(p);U.uReflOn.value=1}
+const sunP=V3();
+function draw(){renderer.info.reset();U.uReflOn.value=0;if(place.reflect&&hq)reflect_();
   renderer.setRenderTarget(RT.s);renderer.clear();renderer.render(scene,camera);
   if(hq)pass(aoM,RT.a);
+  PU.uRay.value=0;if(U.uSunC.value.x>.01&&place.rays&&!calm){sunP.copy(U.uSunD.value).multiplyScalar(100).add(camera.position).project(camera);const f=camera.getWorldDirection(look3).dot(U.uSunD.value);if(f>.05){raM.uniforms.uSun.value.set(clamp(sunP.x*.5+.5,-.6,1.6),clamp(sunP.y*.5+.5,-.6,1.8));pass(raM,RT.r);for(const k of[1.6,.9]){blM.uniforms.tA.value=RT.r.texture;blM.uniforms.uDir.value.set(k/(W>>2),0);pass(blM,RT.c);blM.uniforms.tA.value=RT.c.texture;blM.uniforms.uDir.value.set(0,k/(H>>2));pass(blM,RT.r)}PU.uRay.value=.85*place.rays*smooth(.05,.5,f)}}
   pass(brM,RT.b);for(let i=1;i<3;i++){blM.uniforms.tA.value=RT.b.texture;blM.uniforms.uDir.value.set(i*1.3/(W>>2),0);pass(blM,RT.c);blM.uniforms.tA.value=RT.c.texture;blM.uniforms.uDir.value.set(0,i*1.3/(H>>2));pass(blM,RT.b)}
   pass(finalM,null)}
 
 // ---------- the walker ----------
 const me={x:0,t:8,eye:1.62,y:0,yaw:0,pitch:-.13,v:0,phase:0,dist:0,foot:1,auto:true,bobA:0,lookYaw:0};
 let place=null,world=null,worlds={},started=false,paused=false,plants=null;
-const PLACES={river:River};if(typeof Village!='undefined')PLACES.village=Village;
+const PLACES={river:River,village:Village,oldtown:Old,road:Road,park:Park,gorge:Gorge,wood:Wood,snow:Snow,board:Board,steps:Steps,jungle:Jungle,york:York,sing:Sing,camp:Camp,...WORLDS};
+Object.assign(River,{name:'River trail',def:{rain:.72,mist:.5,light:'day',umb:'off'},damp:.5,edge:.75,sound:{water:1,foot:'mud'},u:{}});
+Object.assign(Village,{name:'Mountain village',def:{rain:.72,mist:.5,light:'day',umb:'off'},damp:.5,sound:{roof:.85,hard:1},u:{open:.42,ridge:1}});
+for(const k in PLACES){const p=PLACES[k];p.key=k;p.light=p.light||LIGHT[k]}
 if(!PLACES[set.place])set.place='river';
 const snd=new Sound;
 const heading=t=>Math.atan2(place.x(t+1.2)-place.x(t-1.2),2.4);       // + is a bend to the right
@@ -91,13 +115,13 @@ function move(dt){
   const ox=me.x,ot=me.t;me.x+=dx;me.t+=dt_;
   for(const[a,b,R]of world.blockers(me.t)){const u=me.x-a,v=me.t-b,D=Math.hypot(u,v),m=R*.85+.24;if(D<m&&D>.001){const k=m/D;const nx=a+u*k,nt=b+v*k;
       if(me.auto){me.x=nx;me.t+=Math.max(0,.15*dt)}else{me.x=nx;me.t=nt}}}
-  const c=place.x(me.t),hi=place.maxD??(place.shore(me.t)+.75);me.x=clamp(me.x,c+place.minD,c+hi);
+  const c=place.x(me.t),hi=place.maxD??(place.shore(me.t)+(place.edge??-.35));me.x=clamp(me.x,c+place.minD,c+hi);
   const go=Math.hypot(me.x-ox,me.t-ot);me.dist+=go;
-  const gy=place.height(me.x,me.t)*.4+place.height(me.x+.25,me.t+.2)*.2+place.height(me.x-.25,me.t+.2)*.2+place.height(me.x,me.t-.3)*.2;
+  const gy=place.floor?place.floor(me.x,me.t):place.height(me.x,me.t)*.4+place.height(me.x+.25,me.t+.2)*.2+place.height(me.x-.25,me.t+.2)*.2+place.height(me.x,me.t-.3)*.2;
   me.y+=(gy-me.y)*(1-Math.exp(-dt*(started?9:30)));
   const stride=.70+.10*Math.max(0,me.v-1);me.phase+=go/stride*Math.PI;
   me.bobA+=((set.bob?Math.min(1,me.v/1.1):0)-me.bobA)*(1-Math.exp(-dt*5));
-  const n=Math.floor(me.phase/Math.PI+.5);if(n!=me.n){if(me.n!=null&&started&&go>0){me.foot=-me.foot;const d=me.x-c;const dep=place.river?clamp((.10-me.y)*5,0,1):0;snd.step(Math.max(dep,.18+.35*set.rain*(place.river?n2(me.x*.9,me.t*.9):.8)),!place.river,me.foot);if(dep>.2)for(let i=0;i<8;i++)hitAt(me.x+(Math.random()-.5)*.5,me.t+.3*Math.random())}me.n=n}
+  const n=Math.floor(me.phase/Math.PI+.5);if(n!=me.n){if(me.n!=null&&started&&go>0){me.foot=-me.foot;const d=me.x-c;const sp=place.sound,dep=place.river&&!place.still?clamp((.10-me.y)*5,0,1):place==Jungle&&Math.abs(me.t-Jungle.fallAt(me.t))<1.5?.8:0,rn=place.snow?0:set.rain;snd.step(Math.max(dep,(place.damp?.18:0)+.40*rn*(sp.hard?.8:n2(me.x*.9,me.t*.9))),sp.foot||(sp.hard?'hard':'mud'),me.foot);if(dep>.2)for(let i=0;i<8;i++)hitAt(me.x+(Math.random()-.5)*.5,me.t+.3*Math.random())}me.n=n}
   const b=me.bobA,p=me.phase,T=U.uTime.value,hand=set.bob?1:0;
   camera.position.set(me.x+Math.sin(p)*.020*b*Math.cos(me.yaw),me.y+me.eye-Math.abs(Math.cos(p))*.042*b+.02*b+Math.sin(T*.9)*.006*hand,-me.t);
   camera.rotation.set(me.pitch+Math.sin(p*2+.6)*.0045*b+Math.sin(T*.61)*.004*hand,me.yaw+Math.sin(p+.4)*.006*b+Math.sin(T*.43)*.005*hand,Math.sin(p)*.0055*b+Math.sin(T*.37)*.003*hand);
@@ -106,50 +130,70 @@ function move(dt){
 
 // ---------- splashes ----------
 let spI=0,spDebt=0;
-function hitAt(x,t){const y=place.surface?place.surface(x,t):Math.max(place.height(x,t),0);spA.setXYZW(spI,x,y+.012,-t,U.uTime.value-Math.random()*.05);spI=(spI+1)%SPL}
+function hitAt(x,t){const y=place.floor&&Math.abs(x-place.x(t))<.62?place.floor(x,t):place.river?Math.max(place.height(x,t),0):place.height(x,t);spA.setXYZW(spI,x,y+.012,-t,U.uTime.value-Math.random()*.05);spI=(spI+1)%SPL}
 function splashes(dt){spDebt+=dt*set.rain*set.rain*1900;let n=Math.min(spDebt|0,120);spDebt-=spDebt|0;const h=me.yaw;for(;n-->0;){const r=.6+Math.pow(Math.random(),.7)*7.5,a=-h+(Math.random()-.5)*2;if(Math.random()<.4&&!place.river){const c=world.chunks.get(Math.floor(me.t/CL)+(Math.random()*2|0)),d=c&&c.drips&&c.drips[Math.random()*c.drips.length|0];if(d){const u=Math.random();hitAt(lerp(d[0],d[2],u),lerp(d[1],d[3],u));continue}}hitAt(me.x+Math.sin(a)*r,me.t+Math.cos(a)*r)}spA.needsUpdate=true}
 
 // ---------- weather ----------
-const now={};function weather(dt){const L=LIGHT[set.place][set.light],k=dt>1?1:1-Math.exp(-dt*1.6);
-  for(const n of['sky','lo','hi','gnd','deep']){now[n]=now[n]||[...L[n]];for(let i=0;i<3;i++)now[n][i]+=(L[n][i]-now[n][i])*k}
-  for(const[n,v]of Object.entries({exp:L.exp,torch:L.torch,sat:L.sat,glow:L.glow||0,fog:L.fog*lerp(.35,2.0,set.mist)*(1+.3*set.rain),rain:set.rain,wet:.55+.45*smooth(0,.35,set.rain)}))now[n]=now[n]==null?v:now[n]+(v-now[n])*k;
+const OFF=[0,0,0];const now={};function weather(dt){const L=place.light[set.light],k=dt>1?1:1-Math.exp(-dt*1.6);
+  for(const n of['sky','lo','hi','gnd','deep','sun','blue']){const v=L[n]||OFF;now[n]=now[n]||[...v];for(let i=0;i<3;i++)now[n][i]+=(v[i]-now[n][i])*k}
+  const wetR=place.snow?0:set.rain;
+  for(const[n,v]of Object.entries({exp:L.exp,torch:L.torch,sat:L.sat,glow:L.glow||0,fog:L.fog*lerp(.35,2.0,set.mist)*(1+.3*wetR),rain:wetR,wet:lerp(place.damp??(place.snow?.25:.14),1,smooth(0,.35,wetR))}))now[n]=now[n]==null?v:now[n]+(v-now[n])*k;
   U.uSky.value.set(...now.sky);U.uFogLo.value.set(...now.lo);U.uFogHi.value.set(...now.hi);U.uGnd.value.set(...now.gnd);U.uDeep.value.set(...now.deep);
-  U.uTorch.value=now.torch;U.uGlow.value=now.glow;U.uFog.value=(place.river?.021:.0135)*now.fog;U.uRain.value=now.rain;U.uWet.value=now.wet;U.uOpen.value=place.river?0:.42;
-  PU.uExp.value=now.exp;PU.uSat.value=now.sat;PU.uLens.value+=((set.lens?set.rain*(.25+.75*smooth(-.35,.5,me.pitch)):0)-PU.uLens.value)*k;
-  rainG.instanceCount=Math.round(RAIN*(set.rain<.01?0:.06+.94*Math.pow(set.rain,1.3))*(hq?1:.6));
-  const lamps=place.lamps?place.lamps(me.t):[];for(let i=0;i<3;i++){const l=lamps[i];U.uLamp.value[i].set(l?l[0]:0,l?l[1]:-99,l?l[2]:0,l?now.glow*l[3]:0)}}
+  U.uTorch.value=now.torch;U.uGlow.value=now.glow;U.uFog.value=(place==Village||place.paved?.0135:.021)*now.fog;U.uRain.value=now.rain;U.uWet.value=now.wet;U.uSunC.value.set(...now.sun).multiplyScalar(1-.75*smooth(.1,.6,wetR));U.uBlue.value.set(...now.blue).multiplyScalar(1-smooth(.1,.5,wetR));
+  PU.uExp.value=now.exp;PU.uSat.value=now.sat;PU.uLens.value+=((set.lens&&set.umb=='off'?wetR*(.25+.75*smooth(-.35,.5,me.pitch)):0)-PU.uLens.value)*k;
+  rainG.instanceCount=Math.round(RAIN*(wetR<.01?0:.06+.94*Math.pow(wetR,1.3))*(hq?1:.6));rain.visible=wetR>.01;
+  flakes.visible=!!(place.snow||place.flake);flakeG.instanceCount=place.snow?Math.round(FLAKES*Math.pow(set.rain,1.2)):place.flakes||46;U.uFlake.value=place.flake?1:0;
+  const um=set.umb!='off';brolly.visible=um;U.uUmb.value=um?1:0;if(set.umb=='yellow')U.uUmbC.value.set(.86,.56,.012);else U.uUmbC.value.set(.016,.018,.026);
+  // the six lights that matter most from here, fading at the edge of the list
+  let ls=[];if(place.lamps)ls=place.lamps(me.t).map(l=>[l[0],l[1],l[2],l[3],[1,.66,.34]]);else if(world&&now.glow>.01){const z=-me.t,fx=U.uFwd.value.x,fz=U.uFwd.value.z;for(const[ci,c]of world.chunks)if(c.lights)for(const l of c.lights){const wz=l[2]-ci*CL,dx=l[0]-me.x,dz=wz-z,D=Math.hypot(dx,dz),ah=(dx*fx+dz*fz)/Math.max(D,.1);if(D<70)ls.push([l[0],l[1],wz,l[3]*(l[5]?.80+.12*Math.sin(U.uTime.value*7.3+Math.sin(U.uTime.value*3.1)*2)+.10*Math.sin(U.uTime.value*17.7+1):1),l[4],D*(ah<-.3?2.2:1)/(l[3]+.35)])}
+    ls.sort((a,b)=>a[5]-b[5]);const cut=ls[6]?ls[6][5]:1e9;ls=ls.slice(0,6);for(const l of ls)l[3]*=clamp((cut-l[5])/(cut*.12+.01),0,1)}
+  for(let i=0;i<6;i++){const l=ls[i],u=U.uLamp.value[i];if(l){u.set(l[0],l[1],l[2],now.glow*l[3]);U.uLampC.value[i].set(...l[4])}else u.set(0,-99,0,0)}}
 
 // ---------- frame ----------
 let last=0,slow=0,avg=16,cool=0;
-function tick(dt){U.uTime.value=(U.uTime.value+dt)%3600;move(dt);weather(dt);if(set.rain>.01)splashes(dt);
+function tick(dt){U.uTime.value=(U.uTime.value+dt)%3600;move(dt);weather(dt);if(set.rain>.01&&!place.snow)splashes(dt);far(dt);
   U.uCam.value.copy(camera.position);camera.getWorldDirection(U.uFwd.value);
   if(!world.step(me.t)&&Math.abs(me.t-(world.at??-99))>1){world.at=me.t;world.thin(me.t)}
-  const side=Math.cos(me.yaw);snd.update({rain:set.rain,village:!place.river,river:place.river?place.shore(me.t)-(me.x-place.x(me.t)):0,rapid:place.river?place.rapid(me.t):0,side,roof:place.roof?place.roof(me.t):0,paused:paused||!started,onThunder:()=>rumble(.35,.15,1400)});
+  const sp=place.sound,num=v=>typeof v=='function'?v(me.t):v||0;let water=num(sp.water);if(place==River||place==Gorge)water*=clamp(1.15-(place.shore(me.t)-(me.x-place.x(me.t)))/11,.25,1);
+  snd.update({rain:place.snow?0:set.rain,water,rapid:place.rapid?place.rapid(me.t):.5,side:Math.cos(me.yaw),roof:num(sp.roof),wind:(sp.wind||0)*(place.snow?.6+.8*set.rain:1),birds:(sp.birds||0)*(set.light=='night'?0:set.light=='dusk'?.35:1)*(1-.8*set.rain),crickets:(sp.crickets||(set.light=='night'&&!sp.hard&&!place.snow?.5:0))*(1-.8*set.rain),city:sp.city||0,fire:sp.fire?Math.exp(-(place.fireNear(me.t)**2)/60):0,umb:set.umb!='off',hush:sp.hush||0,surf:sp.surf||0,drip:sp.drip||0,hard:sp.hard,paused:paused||!started,onThunder:()=>rumble(.35,.15,1400)});
   if(started)$('dist').textContent=me.dist<1000?Math.floor(me.dist)+' m':(me.dist/1000).toFixed(2)+' km'}
 function loop(ms){requestAnimationFrame(loop);readPad((ms-last)/1000);if(document.hidden||held){last=ms;return}
   const raw=ms-last;last=ms;const dt=Math.min(.05,Math.max(.001,raw/1000));tick(dt);draw();
   if(set.quality=='auto'&&started&&raw<3000){avg=avg*.95+Math.min(raw,250)*.05;if(--cool<0){if(avg>25){if(scale>.5){scale=Math.max(.45,scale*.85);resize()}else if(hq){quality('low');scale=.7;resize()}cool=70}else if(avg<13.5&&scale<1&&hq){scale=Math.min(1,scale*1.08);resize();cool=160}}}}
-let held=false;
+let held=false,horizon=null,cars=[];
+function far(dt){if(horizon)horizon.position.z=-me.t;for(const m of cars){const u=m.userData;u.p+=u.v*dt;let q=u.p-me.t;if(q>125)u.p-=165;if(q<-40)u.p+=165;m.position.set(u.d,-.14,-u.p)}
+  if(brolly.visible){const c=camera.position,y=me.yaw,sw=Math.sin(me.phase)*.010*me.bobA;brolly.position.set(c.x+Math.cos(y)*(.10+sw)-Math.sin(y)*.10,c.y+.235+Math.abs(sw),c.z-Math.sin(y)*.10-Math.cos(y)*.10);brolly.rotation.set(-.05+me.pitch*.30,y+.22,.05+sw,'YXZ')}}
 
 // ---------- places ----------
-function enter(name,keep){place=PLACES[name];set.place=name;if(world)for(const c of world.chunks.values())c.group.visible=false;
-  if(!worlds[name]){plants=plants||buildPlants(M);worlds[name]=new World(scene,M,name=='river'?plants:place.plants(plants,M),place)}
-  world=worlds[name];for(const c of world.chunks.values())c.group.visible=true;
-  if(!keep){me.t=place.start??8;me.dist=0}me.x=place.x(me.t);me.y=place.height(me.x,me.t);me.yaw=yawTo=-heading(me.t)+(place.gaze||0);me.pitch=pitchTo=place.gaze?-.08:-.13;me.v=0;now.sky=null;for(const k in now)delete now[k]}
-async function grow(name,bar){enter(name);const n=9*7;let i=0;while(world.step(me.t)){i++;if(i%3==0){bar&&bar(Math.min(1,i/n));await new Promise(r=>setTimeout(r))}}}
-async function go(name){if(name==set.place||held)return;const n=$('note');n.hidden=false;n.textContent=PLACES[name].arriving;held=true;await new Promise(r=>setTimeout(r,60));await grow(name);held=false;n.hidden=true;ui();save()}
+const U0={path:[1,1,1,1],floor:[1,1,1,1],rock:[0,0,0,0],leafy:0,grass:0,murk:1,mud:[.205,.150,.098],open:0,ridge:0,cloud:0,line:0,stars:0,dap:0,farK:.06,sand:0,sea:0,aurora:0,flake:[0,0,0,0],pave:1,sun:[0,1,0]};
+function enter(name,keep){place=PLACES[name];set.place=name;const mm=set.mem[name]||place.def;for(const k of['light','rain','mist','umb'])set[k]=mm[k]??place.def[k];
+  // let go of the last place's memory; plant shapes stay for a return visit
+  if(world&&world.place!=place){for(const c of[...world.chunks.values(),...world.free]){c.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();else if(o.geometry)o.geometry.dispose()});scene.remove(c.group)}world=null}
+  if(!world)world=new World(scene,M,name=='river'?(plants=plants||buildPlants(M)):place.plants(name=='village'?(plants=plants||buildPlants(M)):null,M),place);
+  if(horizon){scene.remove(horizon);horizon.traverse(o=>o.geometry&&o.geometry.dispose());horizon=null}for(const m of cars){scene.remove(m);m.geometry.dispose()}cars=[];
+  if(place.horizon){horizon=place.horizon(M);horizon.traverse(o=>o.layers.enable(1));scene.add(horizon)}if(place.traffic){cars=place.traffic(M);for(const m of cars)scene.add(m)}
+  const u={...U0,...place.u};U.uPathC.value.set(...u.path);U.uFloorC.value.set(...u.floor);U.uRockC.value.set(...u.rock);U.uLeafy.value=u.leafy;U.uGrass.value=u.grass;U.uMurk.value=u.murk;U.uMud.value.set(...u.mud);U.uOpen.value=u.open;U.uAir.value=u.open>.2?0:1;U.uRidge.value=u.ridge;U.uCloud.value=u.cloud;U.uLine.value=u.line;U.uStars.value=u.stars;U.uDap.value=u.dap;U.uFarK.value=u.farK;U.uSand.value=u.sand;U.uSea.value=u.sea;U.uAurora.value=u.aurora;U.uFlakeC.value.set(...u.flake);U.uPave.value=u.pave;U.uSunD.value.set(...u.sun).normalize();U.uSnow.value=place.snow?1:0;U.uStill.value=place.still?1:0;
+  if(!keep){me.t=place.start||8;me.dist=0}for(const m of cars)m.userData.p+=me.t;me.x=place.x(me.t);me.y=place.floor?place.floor(me.x,me.t):place.height(me.x,me.t);me.yaw=yawTo=-heading(me.t)+(place.gaze||0);me.pitch=pitchTo=place.pitch??(place.gaze!=null?-.08:-.13);me.v=0;me.dx=me.dt=0;setAuto(place.def.auto!==false);for(const k in now)delete now[k]}
+async function grow(name,bar){enter(name);const n=9*7;let i=0;while(world.step(me.t)){i++;if(i%3==0){bar&&bar(Math.min(1,i/n));await new Promise(r=>setTimeout(r))}}world.thin(me.t)}
+async function go(name){if(held)return;if(name==set.place)return;save();const n=$('note');n.hidden=false;n.textContent=PLACES[name].arriving;held=true;await new Promise(r=>setTimeout(r,60));await grow(name);tick(.016);held=false;n.hidden=true;ui();save()}
 
 // ---------- controls ----------
 function setAuto(v){me.auto=v;$('walk').setAttribute('aria-pressed',v);$('walkText').textContent=v?'Walking':'On foot'}
 function ui(){for(const k of['rain','mist','pace','vol'])$(k).value=set[k];$('lens').checked=set.lens;$('bob').checked=set.bob;
-  for(const id of['light','quality','place','place0'])if($(id))for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==set[id.replace('0','')]);
+  for(const id of['light','quality','umb'])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v==set[id]);
+  for(const b of $('picks').children)b.setAttribute('aria-pressed',b.dataset.v==set.place);$('rainName').textContent=PLACES[set.place].snow?'Snow':'Rain';$('here').textContent=PLACES[set.place].name;
   $('mute').textContent=set.muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',set.muted);snd.muted=set.muted;snd.vol=set.vol;
   const p=PLACES[set.place];if($('blurb'))$('blurb').textContent=p.blurb||''}
 for(const k of['rain','mist','pace','vol'])$(k).oninput=e=>{set[k]=+e.target.value;ui();save()};
 for(const k of['lens','bob'])$(k).onchange=e=>{set[k]=e.target.checked;save()};
 $('light').onclick=e=>{if(e.target.dataset.v){set.light=e.target.dataset.v;ui();save()}};
 $('quality').onclick=e=>{if(e.target.dataset.v){set.quality=e.target.dataset.v;quality(set.quality);ui();save()}};
-for(const id of['place','place0'])if($(id))$(id).onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
+$('umb').onclick=e=>{if(e.target.dataset.v){set.umb=e.target.dataset.v;ui();save()}};
+$('picks').innerHTML=Object.keys(PLACES).map(k=>`<button data-v="${k}"><img src="thumbs/${k}.jpg" alt="" width="264" height="176"><span>${PLACES[k].name}</span></button>`).join('');
+$('picks').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const again=b.dataset.v==set.place;await go(b.dataset.v);if(started&&!again||again&&started)begin()};
+// the picture wall doubles as the start screen and the "somewhere else" screen
+const wall=()=>{panel(false);$('goText').textContent='Keep walking';$('start').classList.remove('gone');$('hud').classList.add('off');$('stick').hidden=true;($('picks').querySelector('[aria-pressed=true]')||$('go')).focus()};
+const wallOpen=()=>!$('start').classList.contains('gone');$('other').onclick=wall;
 $('walk').onclick=()=>setAuto(!me.auto);
 const toggleMute=()=>{set.muted=!set.muted;ui();save()};$('mute').onclick=toggleMute;
 // inside Jack's game library the page is framed and opened with ?library
@@ -158,16 +202,17 @@ if(inLib){$('leave').hidden=false;$('leave').onclick=()=>tell({type:'library:exi
 const panel=v=>{$('panel').hidden=!v;tell({type:'library:back',show:v});$('set').setAttribute('aria-expanded',v);if(v&&document.pointerLockElement)document.exitPointerLock()};
 $('set').onclick=()=>panel($('panel').hidden);
 $('full').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{$('full').textContent='Full screen is blocked here'})}catch(e){$('full').textContent='Full screen is blocked here'}};
-function begin(){if(started||$('go').disabled)return;started=true;tell({type:'library:back',show:false});snd.start();$('start').classList.add('gone');$('hud').classList.remove('off');$('stick').hidden=!touch;cv.focus({preventScroll:true})}
+function begin(){if($('go').disabled||held||started&&!wallOpen())return;started=true;tell({type:'library:back',show:false});snd.start();$('start').classList.add('gone');$('hud').classList.remove('off');$('stick').hidden=!touch;cv.focus({preventScroll:true})}
 $('go').onclick=begin;
 const touch=matchMedia('(pointer:coarse)').matches;
-$('keys').textContent=touch?'You walk on your own. Drag to look around, or use the round pad to steer.':'You walk on your own. Drag to look around. WASD or arrows to steer, Shift to hurry, Space to stop or go. A game controller works too.';
+$('keys').textContent=touch?'You walk on your own. Drag to look around, or use the round pad to steer.':'You walk on your own. Drag to look around. WASD or arrows to steer, Shift to hurry, Space to stop or go, U for an umbrella, P for places. A game controller works too.';
 cv.onpointerdown=e=>{if(!$('panel').hidden){panel(false)}drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
 cv.onpointermove=e=>{if(!drag||drag.id!=e.pointerId)return;const k=(e.pointerType=='touch'?.0052:.0038);look(-(e.clientX-drag.x)*k,-(e.clientY-drag.y)*k);drag.x=e.clientX;drag.y=e.clientY};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
 addEventListener('keydown',e=>{const k=e.key.toLowerCase(),inUi=e.target.closest&&e.target.closest('#panel,button,input');
-  if(k=='escape')return panel(false);if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(!started){if(k=='enter'&&!inUi)begin();return}
+  if(k=='escape'){if(started&&wallOpen())begin();return panel(false)}if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(wallOpen()){if(k=='enter'&&!inUi)begin();if(started&&k=='p')begin();return}
+  if(k=='p')return wall();if(k=='u'){const o=['off','black','yellow'];set.umb=o[(o.indexOf(set.umb)+1)%3];ui();save();return}
   if(inUi&&(k==' '||k=='enter'||k.startsWith('arrow')))return;
   if(k==' '){e.preventDefault();if(me.auto){me.v=0;me.dx=me.dt=0}setAuto(!me.auto);return}
   if(k=='m')toggleMute();if(k=='h')$('hud').classList.toggle('off');if(k.startsWith('arrow'))e.preventDefault();keys[k]=true});
@@ -185,18 +230,20 @@ function readPad(dt){let g=null;try{for(const p of navigator.getGamepads?navigat
   if(!padSeen){padSeen=true;padHelp()}
   dt=Math.min(dt,.05);const ax=g.axes,B=g.buttons.map(b=>b.pressed),hit=i=>B[i]&&!padWas[i],open=!$('panel').hidden;
   pad.mx=dead(ax[0]||0);pad.my=dead(ax[1]||0);look(dead(ax[2]||0)*2.5*dt,dead(ax[3]||0)*1.7*dt);pad.run=g.buttons[7]?g.buttons[7].value:0;
-  if(!started){if(hit(0)||hit(9))begin();if((hit(14)||hit(15))&&PLACES.village)go(set.place=='river'?'village':'river')}
+  if(wallOpen()){const P=[...$('picks').children],i=P.indexOf(document.activeElement),cols=Math.max(1,Math.round($('picks').clientWidth/P[0].offsetWidth));if(hit(0)||hit(9)){if(i>=0&&P[i].dataset.v!=set.place&&hit(0))P[i].click();else begin()}else if(hit(1)&&started)begin();
+    const st=(hit(15)?1:0)-(hit(14)?1:0)+((hit(13)?1:0)-(hit(12)?1:0))*cols;if(st){const q=P[i<0?P.findIndex(b=>b.dataset.v==set.place):clamp(i+st,0,P.length-1)];q.focus();q.scrollIntoView({block:'nearest'})}}
   else{
-    if(hit(9)&&!B[8]){panel(!open);if(!open)fields()[0]?.focus()}
+    if(hit(8)&&!B[9]&&!open){wall()}
+    else if(hit(9)&&!B[8]){panel(!open);if(!open)fields()[0]?.focus()}
     else if(open){const f=fields(),i=f.indexOf(document.activeElement);if(hit(1))panel(false);if(hit(0)&&i>=0&&f[i].type!='range')f[i].click();
       if(hit(12)||hit(13)){const e=f[(Math.max(i,0)+(hit(13)?1:-1)+f.length)%f.length];e.focus();e.scrollIntoView({block:'nearest'})}
       repeat-=dt;const lr=(B[15]?1:0)-(B[14]?1:0);if(lr&&i>=0&&(hit(14)||hit(15)||repeat<0)){repeat=hit(14)||hit(15)?.35:.06;const e=f[i];if(e.type=='range'){e.value=+e.value+lr*(e.max-e.min)/25;e.dispatchEvent(new Event('input'))}else if((hit(14)||hit(15))&&f[i+lr])f[i+lr].focus()}}
     else{if(hit(0)){if(me.auto){me.v=0;me.dx=me.dt=0}setAuto(!me.auto)}
-      if(hit(2))toggleMute();if(hit(3)){const l=['morning','day','dusk','night'];set.light=l[(l.indexOf(set.light)+1)%4];ui();save()}
-      if(hit(11)){yawTo=-heading(me.t);pitchTo=-.13}
+      if(hit(2)){const o=['off','black','yellow'];set.umb=o[(o.indexOf(set.umb)+1)%3];ui();save()}if(hit(3)){const l=['morning','day','dusk','night'];set.light=l[(l.indexOf(set.light)+1)%4];ui();save()}
+      if(hit(11)||hit(10)&&0){yawTo=-heading(me.t);pitchTo=-.13}
       const r=(B[5]||B[15]?1:0)-(B[4]||B[14]?1:0),m=(B[12]?1:0)-(B[13]?1:0);if(r||m){set.rain=clamp(set.rain+r*dt*.5,0,1);set.mist=clamp(set.mist+m*dt*.5,0,1);ui();save()}}}
   padWas=B}
-function padHelp(){$('keys').textContent='Controller ready. Left stick to walk, right stick to look, A to stop or go, right trigger to hurry, bumpers for rain, Y for the light, Menu for everything else.'}
+function padHelp(){$('keys').textContent='Controller ready. Left stick to walk, right stick to look, A to stop or go, right trigger to hurry, bumpers for rain, Y for the light, X for the umbrella, View to go somewhere else, Menu for the rest.'}
 addEventListener('gamepadconnected',padHelp);
 
 // ---------- start ----------
@@ -206,10 +253,10 @@ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('The graphics
   U.uNoise.value=bake(GLSL.bakeNoise,512);bar(.04);await rest();U.uNrm.value=bake(GLSL.bakeNormal,1024);
   for(const[k,m]of[['uClay',0],['uFloor',1],['uClayN',2],['uFloorN',3]]){U[k].value=bake(GLSL.bakeGround,1024,{uMode:{value:m}});await rest()}bar(.14);
   U.uAtlas.value=paintAtlas();bar(.28);await rest();
-  plants=buildPlants(M);bar(.4);await rest();quality(set.quality);
-  await grow(set.place,p=>bar(.4+.55*p));ui();weather(9);tick(.016);renderer.compile(scene,camera);
+  bar(.4);await rest();quality(set.quality);
+  $('goText').textContent=PLACES[set.place].arriving;await grow(set.place,p=>bar(.4+.55*p));ui();weather(9);tick(.016);renderer.compile(scene,camera);
   $('goText').textContent='Start walking';$('go').disabled=false;bar(1);
   if(!window.__still)requestAnimationFrame(m=>{last=m;loop(m)})
 })().catch(e=>{console.error(e);fail('The forest failed to grow: '+e.message)});
-window.rainwalk={me,pad:readPad,set,U,PU,tick,draw,begin,go,enter,weather,look,get world(){return world},renderer,scene,camera,size:(w,h,l)=>{hq=l!==0;W=0;scale=1;resize()},jump(t,yaw,pitch){me.t=t;me.x=place.x(t);me.y=place.height(me.x,t);yawTo=me.yaw=-heading(t)+(yaw||0);pitchTo=me.pitch=pitch??-.13;while(world.step(t));world.thin(t)}};
+window.rainwalk={me,pad:readPad,set,U,PU,tick,draw,begin,go,enter,weather,look,get world(){return world},renderer,scene,camera,size:(w,h,l)=>{hq=l!==0;W=0;scale=1;resize()},jump(t,yaw,pitch){me.t=t;me.x=place.x(t);me.y=place.height(me.x,t);if(place.floor)me.y=place.floor(me.x,t);yawTo=me.yaw=-heading(t)+(yaw||0);pitchTo=me.pitch=pitch??-.13;while(world.step(t));world.thin(t)}};
 }}
