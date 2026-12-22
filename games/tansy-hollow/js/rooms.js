@@ -5,6 +5,7 @@ import {ROOM} from './world.js';
 import {FIT} from './furniture.js';
 import {FU} from './models.js';
 import {FURN,ITEMS} from './data.js';
+import * as Bay from './bay.js';
 const PI=Math.PI,Z=1000;
 export const PANE=new T.MeshStandardMaterial({color:'#8fb0c8',roughness:.3,emissive:'#bfe0ff',emissiveIntensity:1});
 export const FIRE=new T.MeshStandardMaterial({color:'#ffd9a0',emissive:'#ff8a2a',emissiveIntensity:4,roughness:.6});
@@ -21,15 +22,17 @@ const R={
  obs:{w:6.6,d:5.6,wall:['#46577c','#3b4a6c'],trim:'#d9a94a',boards:'#6e4a34',things:()=>[['scope',.1,-1.5,PI-.5,{},.6,.6],['map',-1.8,-2.72,0,{y:1.6}],['map',1.9,-2.72,0,{y:1.7}],['books',-2.7,-1.3,PI/2,{},.25,.55],['desk',2.4,-1.9,0,{},.55,.32],['bed',2.55,.9,0,{c:'#36507e'},.62,1.1],['rug2',-1.2,1,0,{}],['lampf',-2.7,.6,0,{},.2,.2]],lamps:()=>[[-2.7,1.4,.6,10],[1.5,2.3,-.8,12]],win:[],side:1,spots:{bed:[-1.3,-1,.5]}},
  barn:{w:9.6,d:7.4,wall:['#a5744a','#96673f'],trim:'#fffaf0',boards:'#b8945f',high:3,things:()=>[['stall',-3.4,-2.1,0,{},0,0],['stall',-1.1,-2.1,0,{},0,0],['stall',1.2,-2.1,0,{},0,0],['stall',3.5,-2.1,0,{},0,0],['hay',3.9,1.5,-.2,{},.8,.5],['hay',-4,1.7,.3,{},.8,.5],['barrel',-4.2,.2,0,{},.3,.3]],lamps:()=>[[-2.2,2.5,-.6,15],[2.2,2.5,-.6,15]],win:[[-2.3,2],[2.3,2]],pen:[[-3.4,-1.7],[-1.1,-1.7],[1.2,-1.7],[3.5,-1.7],[-1.8,.9],[1.6,1]],spots:{}},
  coop:{w:6,d:4.8,wall:['#e0ad58','#d29d48'],trim:'#fffaf0',boards:'#c9a468',things:()=>[['nest',-.2,-2,0,{},1.4,.35],['hay',2.2,-1.5,.1,{},.75,.5],['barrel',-2.5,-1.7,0,{},.3,.3]],lamps:()=>[[0,2.1,-.2,15]],win:[],side:1,pen:[[-1.7,-.6],[0,-.7],[1.3,.1],[-1.3,.9],[.4,1.1],[1.9,.9]],spots:{}},
+ hall:{w:11,d:7.4,high:3.4,wall:['#e6dcc4','#d8ccb0'],trim:'#5a7a6a',boards:'#8a5a3c',things:()=>[['counter',3.9,1.2,-PI/2,{w:1.8,c:'#5a7a6a'},.38,.95],['bench2',-1.2,1.6,0,{},.8,.25],['bench2',1.2,1.6,0,{},.8,.25],['rug4',0,1.9,0,{}],['plant',-4.9,3,0,{},.26,.26]],lamps:()=>[[-3,2.9,-.8,15],[0,2.9,-.8,15],[3,2.9,-.8,15]],win:[],side:1,spots:{work:[3.2,.3,-.5],bed:[2.2,-.4,.3]}},
+ bay:{w:70,d:44,things:()=>[],lamps:()=>[],spots:{},wall:['#fff','#fff'],build:Bay.make},
  green:{w:9.4,d:7.2,wall:['#b9d8d0','#a8cbc2'],trim:'#e9efe6',boards:'#a89c86',glass:1,things:()=>[['plants',-3.3,-3,0,{},1,.28],['plants',3.3,-3,0,{},1,.28],['barrel',-4.2,2.6,0,{},.3,.3],['crate',4.1,2.6,.2,{f:'eggplant'},.32,.32]],lamps:()=>[[-2.4,2.3,-1,12],[2.4,2.3,-1,12]],win:[],spots:{}},
 };
-let i=0;for(const k in R){R[k].x=1000+i++*50;R[k].k=k}
+let i=0;for(const k in R){R[k].x=1000+i++*50;R[k].k=k}R.bay.x=Bay.BAYX;
 export const ROOMS=R,MINEX=1000+i*50;
 const shade=(c,k)=>new T.Color(c).multiplyScalar(k).getHex();
 export class Rooms{
   constructor(scene){this.root=new T.Group();scene.add(this.root);this.g=null}
   // build the room from scratch each time you walk in, so it always shows how things are now
-  make(k,S){this.clear();const r=R[k],w=k==='home'&&S.build.kitchen?r.w+r.wide:r.w,x0=-r.w/2,x1=x0+w,d=r.d,H=r.high||2.7,g=new Geo(),gl=new Geo(),pn=new Geo(),ri=rng(k.length*7);g.lamp=gl;
+  make(k,S){this.clear();if(R[k].build)return R[k].build(this,S);const r=R[k],w=k==='home'&&S.build.kitchen?r.w+r.wide:r.w,x0=-r.w/2,x1=x0+w,d=r.d,H=r.high||2.7,g=new Geo(),gl=new Geo(),pn=new Geo(),ri=rng(k.length*7);g.lamp=gl;
     const wall=k==='home'?FURN[S.paper][2].c:r.wall,trim=r.trim||'#fffaf0',bc=k==='home'?FURN[S.boards][2].c:r.boards,cx=(x0+x1)/2;
     // floor boards, walls with panelling, skirting and a rail
     for(let z=-d/2;z<d/2-.01;z+=.3){let x=x0-(ri()*1.2);while(x<x1){const l=1.3+ri()*1.1,a=Math.max(x,x0),b=Math.min(x+l,x1);if(b-a>.05)g.a(box(1,1,1),bc,[(a+b)/2,-.05,z+.15],null,[b-a-.012,.1,.288],{v:.1});x+=l}}
@@ -46,9 +49,9 @@ export class Rooms{
     for(const t of r.things(S))at(...t);
     if(k==='green'){for(const s of[-1,1])g.a(rbox(.14,.2,4.3,.03),'#8a5c38',[s*4.12,.06,.1]);for(const s of[-1,1])g.a(rbox(8.3,.2,.14,.03),'#8a5c38',[0,.06,.1+s*2.12]);g.a(box(8.2,.06,4.2),'#4a3222',[0,.0,.1])}
     const grp=new T.Group();grp.position.set(r.x,0,Z);for(const[b,m]of[[g,M.item],[pn,PANE],[gl,FIRE]])if(!b.empty){const q=new T.Mesh(b.build(),m);q.castShadow=m===M.item;q.receiveShadow=true;grp.add(q)}
-    this.root.add(grp);this.g=grp;this.k=k;ROOM.on=k;this.w=w;this.d=d;this.cx=cx;this.H=H;this.lamps=r.lamps(S).map(l=>({x:r.x+l[0],y:l[1],z:Z+l[2],i:l[3],c:l[4]}));this.furnG=new T.Group();grp.add(this.furnG);if(k==='home')this.furnish(S);
+    this.root.add(grp);this.g=grp;this.k=k;ROOM.on=k;this.w=w;this.d=d;this.cx=cx;this.H=H;this.lamps=r.lamps(S).map(l=>({x:r.x+l[0],y:l[1],z:Z+l[2],i:l[3],c:l[4]}));this.furnG=new T.Group();grp.add(this.furnG);if(k==='home')this.furnish(S);if(k==='hall')this.show?.(S);
     this.door=[r.x+(k==='wagon'?.8:0),Z+d/2-.35];return r}
   furnish(S){for(const m of[...this.furnG.children]){this.furnG.remove(m);m.geometry.dispose()}ROOM.solids=ROOM.solids.filter(s=>!s.f);this.lamps=this.lamps.filter(l=>!l.f);const lim=this.cx+this.w/2;S.furn.forEach((f,i)=>{const F=FURN[f.id][2];if(f.x>lim)return;const g=new Geo();FU[f.id](g);const m=new T.Mesh(g.build(),M.item);m.castShadow=F.k!=='rug';m.receiveShadow=true;F.k==='wall'?m.position.set(f.x,1.75,-this.d/2+.06):m.position.set(f.x,0,f.z);m.rotation.y=f.r;this.furnG.add(m);if(F.k==='floor')ROOM.solids.push({x:R.home.x+f.x,z:Z+f.z,r:F.r,f:1});if(F.lamp)this.lamps.push({x:R.home.x+f.x,y:f.id==='f_lamp'?1.5:.6,z:Z+f.z,i:9,f:1})})}
-  clear(){if(this.g){this.root.remove(this.g);this.g.traverse(m=>m.geometry&&m.geometry.dispose())}this.g=null;ROOM.on=null;ROOM.solids=[]}
+  clear(){ROOM.h=ROOM.sea=null;Bay.gone();if(this.g){this.root.remove(this.g);this.g.traverse(m=>m.geometry&&m.geometry.dispose())}this.g=null;ROOM.on=null;ROOM.solids=[]}
   world(x,z){return[R[this.k].x+x,Z+z]}
 }

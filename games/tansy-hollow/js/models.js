@@ -1,6 +1,8 @@
 // Every solid thing in the game that is not a person or an animal: produce, crops, tools, buildings, furniture of the village.
 import {T,Geo,box,sph,cyl,cone,cap,tor,ico,lathe,rbox,tube,leaf,rng,lerp,mat,clamp} from './util.js';
 import {ITEMS,CROPS} from './data.js';
+import {install,dish2} from './models2.js';
+import {SEEDC} from './extra.js';
 const PI=Math.PI,LG='#5f9e36',DG='#3c7a34',SOIL='#5b3c28',WOOD='#9a6b42',DW='#6e4a30',IRON='#8b949b',TIERC=['#8b949b','#cf7f45','#dfe7ee','#8fd6ff'];
 const rosette=(g,n,len,wid,bend,c,c2,y=0,tilt=.5,sc=1)=>{for(let i=0;i<n;i++){const a=i/n*PI*2+i*.13;g.a(leaf(len,wid,bend,.16),c,[Math.sin(a)*.02*sc,y,Math.cos(a)*.02*sc],[-tilt,a,0].map((v,k)=>k===0?v:v),sc*(.85+(i%3)*.12),{top:c2,v:.08})}};
 // leaves need yaw applied after the tilt, so build that matrix directly
@@ -70,14 +72,14 @@ const F={
 };
 export function rock(g,r,c,seed=1,p=[0,0,0],s=1){const R=rng(seed*97+13),b=new T.IcosahedronGeometry(r,2),P=b.attributes.position,v=new T.Vector3(),pl=[];for(let i=0;i<9;i++)pl.push([new T.Vector3(R()-.5,R()-.35,R()-.5).normalize(),r*(.68+R()*.22)]);
   for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);for(const[n,d]of pl){const k=v.dot(n)-d;if(k>0)v.addScaledVector(n,-k*.93)}v.y*=.86;P.setXYZ(i,v.x,v.y,v.z)}b.computeVertexNormals();g.a(b,c,p,[0,R()*6,0],s,{top:new T.Color(c).offsetHSL(0,0,.07).getHex()});return g}
-function fishGeo(g,f){const[a,b,L]=[f[7],f[8],f[9]*.42],eel=f[0]==='Dusk eel',pr=eel?[[0,0],[.03,.02],[.04,.2],[.035,.5],[.02,.8],[0,1]]:[[0,0],[.06,.05],[.13,.22],[.155,.42],[.11,.68],[.045,.87],[.03,1]];
-  const body=new T.LatheGeometry(pr.map(p=>new T.Vector2(p[0],p[1])),14),P=body.attributes.position;g.a(body,a,[-L*.5,.12,0],[0,0,-PI/2],[L*1.15,L,L*.62]);
+function fishGeo(g,f){const[a,b,L]=[f[7],f[8],f[9]*.42],eel=['Dusk eel','Storm eel'].includes(f[0]),[hh,ww]=({'Dusk ray':[.42,2.6],'Spotted plaice':[.5,2],'Little sunfish':[1.75,.9],'Moonfin':[1.4,.85],'Golden orfe':[1.25,1],'Grey sturgeon':[.8,1.05],'Sand gudgeon':[.85,1.1],'Stone loach':[.7,1.05],'Green tench':[1.2,1.15],'Winter cod':[1.1,1.15],'Queen of the Pool':[1.3,1],'Red-fin rudd':[1.25,.95],'Old Saltbeard':[1.1,1.25]})[f[0]]||[1,1],pr=eel?[[0,0],[.03,.02],[.04,.2],[.035,.5],[.02,.8],[0,1]]:[[0,0],[.06,.05],[.13,.22],[.155,.42],[.11,.68],[.045,.87],[.03,1]];
+  const body=new T.LatheGeometry(pr.map(p=>new T.Vector2(p[0],p[1])),14),P=body.attributes.position;g.a(body,a,[-L*.5,.12,0],[0,0,-PI/2],[L*1.15,L*hh,L*.62*ww]);
   // pale belly
-  g.a(sph(1,14,10),b,[-L*.08,.105,0],null,[L*.36,L*.105,L*.085]);
+  g.a(sph(1,14,10),b,[-L*.08,.105,0],null,[L*.36,L*.105*hh,L*.085*ww]);
   const fin=(l,w,p,r)=>g.a(leaf(l,w,.05,.05),a,p,r,1,{top:b});fin(L*.3,L*.2,[L*.45,.12,0],[-.7,PI/2,0]);fin(L*.3,L*.2,[L*.45,.12,0],[.7,PI/2,0]);if(!eel){fin(L*.3,L*.3,[-L*.12,.12+L*.12,0],[-.7,PI/2,0]);for(const s of[-1,1])fin(L*.2,L*.1,[-L*.2,.1,s*L*.09],[.5,PI/2+s*.7,0])}
   for(const s of[-1,1]){g.a(sph(L*.035,8,6),'#fff',[-L*.36,.12+L*.04,s*L*.058]);g.a(sph(L*.022,8,6),'#14181c',[-L*.37,.12+L*.043,s*L*.078])}
-  if(f[0]==='Whisker cat'||f[0]==='The Old Mayor')for(const s of[-1,1])g.a(tube([[-L*.46,.1,s*L*.03,.006],[-L*.56,.07,s*L*.14,.005],[-L*.52,.03,s*L*.22,.003]],5),b);
-  if(['Speckled trout','River pike','Rosefin salmon'].includes(f[0])){const r=rng(6);for(let i=0;i<22;i++)for(const s of[-1,1])g.a(sph(.008,5,4),'#4a3a2a',[-L*.25+r()*L*.55,.13+r()*L*.09,s*L*(.082-Math.abs(i/22-.4)*.02)],null,[1,1,.5])}}
+  if(['Striped mackerel','Sunny perch','Rainbow trout','Little sunfish','Storm eel'].includes(f[0]))for(let i=0;i<7;i++)g.a(tor(L*.1*(1-Math.abs(i-2)*.09),L*.011,10,PI),new T.Color(a).multiplyScalar(.6).getHex(),[-L*.22+i*L*.085,.12,0],[0,PI/2,0],[ww*.72,hh*1.12,1]);if(f[0]==='Dusk ray')for(const s of[-1,1])g.a(leaf(L*.42,L*.42,.1,.05),a,[-L*.1,.115,0],[-.05,s*PI/2,0],1,{top:b});if(f[0]==='Queen of the Pool')for(let i=0;i<5;i++)g.a(cone(L*.018,L*.08,5),'#ffcf5a',[-L*.3+Math.cos(i*1.26)*L*.04,.12+L*.2,Math.sin(i*1.26)*L*.04]);if(['Whisker cat','The Old Mayor','Grey sturgeon','Winter cod','Old Saltbeard','Stone loach'].includes(f[0]))for(const s of[-1,1])g.a(tube([[-L*.46,.1,s*L*.03,.006],[-L*.56,.07,s*L*.14,.005],[-L*.52,.03,s*L*.22,.003]],5),b);
+  if(['Speckled trout','River pike','Rosefin salmon','Spotted plaice','Snow char','Silver grayling'].includes(f[0])){const r=rng(6);for(let i=0;i<22;i++)for(const s of[-1,1])g.a(sph(.008,5,4),'#4a3a2a',[-L*.25+r()*L*.55,.13+r()*L*.09,s*L*(.082-Math.abs(i/22-.4)*.02)],null,[1,1,.5])}}
 function dish(g,k){const bowl=(c,c2)=>{g.a(lathe([[0,0],[.09,0],[.1,.02],[.19,.1],[.2,.14],[.185,.14],[.17,.1],[0,.09]],20),c);g.a(cyl(.176,.17,.012,20),c2,[0,.115,0])},plate=()=>g.a(lathe([[0,0],[.12,0],[.22,.035],[.22,.045],[.12,.018],[0,.018]],22),'#fbf4e6'),r=rng(k.length*7);
   const bits=(n,cs,y,s=.03)=>{for(let i=0;i<n;i++){const a=i*2.4,d=.036*Math.sqrt(i);g.a(rbox(s*1.3,s,s,.008),cs[i%cs.length],[Math.cos(a)*d,y,Math.sin(a)*d],[r(),r()*3,r()])}};
   if(k==='leeksoup'){bowl('#7a9a6a','#eef0cc');bits(12,['#8fc266','#cfe39a','#fbf7e0'],.123,.022)}else if(k==='crumble'){bowl('#b5654a','#d9a45a');bits(20,['#eebb5a','#c98a42','#f2d08a'],.128,.024)}else if(k==='saffronbun'){plate();g.a(sph(.13,18,12),'#e8a02e',[0,.06,0],null,[1,.75,1],{top:'#ffcf5a'});g.a(tor(.06,.018,14),'#d98a22',[0,.145,0],[PI/2,0,0]);bits(5,['#c23a1e'],.165,.01)}else if(k==='stew'){bowl('#c9512f','#a8582c');bits(12,['#e2703a','#cfe39a','#d8365a','#8a5a36'],.125)}else if(k==='chowder'){bowl('#4f86b0','#f7e6ae');bits(14,['#ffd23c','#fff3c8','#8fc266'],.123,.022)}else if(k==='soup'){bowl('#3f7a5a','#f0912e');g.a(tor(.07,.012,18),'#fff1d0',[0,.122,0],[PI/2,0,0]);bits(5,['#7a9a3a'],.125,.02)}
@@ -88,7 +90,7 @@ function dish(g,k){const bowl=(c,c2)=>{g.a(lathe([[0,0],[.09,0],[.1,.02],[.19,.1
   else if(k==='jam'||k==='frostjam'){g.a(lathe([[0,0],[.1,0],[.11,.02],[.11,.2],[.09,.23],[0,.23]]),k==='jam'?'#c22a4a':'#8fc8e4');g.a(sph(.115,14,8),'#fbf4e6',[0,.23,0],null,[1,.4,1]);g.a(tor(.1,.012,16),'#d8452e',[0,.225,0],[PI/2,0,0]);g.a(rbox(.12,.08,.02,.006),'#fff8e6',[0,.11,.105])}
   else{plate();g.a(cyl(.14,.145,.09,20),'#d9983e',[0,.06,0]);g.a(cyl(.145,.14,.03,20),'#ffd27a',[0,.115,0]);for(let i=0;i<7;i++){const a=i*.9;g.a(sph(.02,8,6),'#ffd27a',[Math.cos(a)*.142,.085-(i%3)*.012,Math.sin(a)*.142],null,[1,1.7,1])}g.a(sph(.03,8,6),'#e23536',[0,.145,0])}}
 const fishGeo2=g=>{const t=new Geo();fishGeo(t,['x',0,0,0,0,0,0,'#c98a4a','#f0cda0',.72]);g.add(t,[0,-.045,0])};
-function packet(g,k){const c={radish:'#d8365a',pea:'#6fb53a',strawberry:'#e23536',cabbage:'#7fb45a',tulip:'#e84a78',tomato:'#e2402c',corn:'#e8b21f',melon:'#58a04a',blueberry:'#4a5fb0',sunflower:'#f0a81f',pumpkin:'#e87a22',yam:'#b5533c',eggplant:'#5d3a80',wheat:'#d0a040',cranberry:'#a81f2e',kale:'#4f8f86',moonbell:'#5a78c8',leek:'#6aa65a',frostberry:'#7fbcd8',rhubarb:'#c23a56',okra:'#7fae48',saffron:'#8a5ac0',glasspear:'#6cc0b8'}[k];
+function packet(g,k){const c={radish:'#d8365a',pea:'#6fb53a',strawberry:'#e23536',cabbage:'#7fb45a',tulip:'#e84a78',tomato:'#e2402c',corn:'#e8b21f',melon:'#58a04a',blueberry:'#4a5fb0',sunflower:'#f0a81f',pumpkin:'#e87a22',yam:'#b5533c',eggplant:'#5d3a80',wheat:'#d0a040',cranberry:'#a81f2e',kale:'#4f8f86',moonbell:'#5a78c8',leek:'#6aa65a',frostberry:'#7fbcd8',rhubarb:'#c23a56',okra:'#7fae48',saffron:'#8a5ac0',glasspear:'#6cc0b8',...SEEDC}[k];
   g.a(rbox(.3,.4,.05,.018),'#fff8e8',[0,.2,0]);g.a(rbox(.302,.1,.054,.018),c,[0,.355,0]);g.a(rbox(.302,.035,.054,.01),c,[0,.018,0]);const t=new Geo();F[k](t);g.add(t,[0,.06,.045],[.25,0,0],[.56,.56,.3])}
 // ---- hand tools. The handle runs along +y, the hand holds near y=0.25
 export function toolGeo(g,k,tier=0){const c=TIERC[tier],h=(l,r=.022)=>g.a(cyl(r*.85,r,l,8),'#b07f4c',[0,l/2,0],null,1,{top:'#c99a64'});
@@ -97,12 +99,13 @@ export function toolGeo(g,k,tier=0){const c=TIERC[tier],h=(l,r=.022)=>g.a(cyl(r*
   else if(k==='pick'){h(.86,.025);g.a(tube([[0,.7,-.34,.012],[0,.79,-.17,.032],[0,.82,0,.045],[0,.79,.17,.032],[0,.7,.34,.012]],8),c)}
   else if(k==='scythe'){g.a(tube([[0,0,0,.022],[.02,.5,.03,.022],[0,1.12,0,.02]],8),'#b07f4c');g.a(cyl(.015,.015,.14,6),'#8a5c38',[.05,.55,.04],[0,0,1.4]);g.a(leaf(.72,.15,-.35,0,8),c,[0,1.1,0],[.12,.0,0],1,{top:'#f4f7f8'});g.a(leaf(.72,.15,-.35,0,8),c,[.008,1.1,0],[.12,0,.05])}
   else if(k==='rod'){g.a(tube([[0,0,0,.022],[0,.5,.0,.014],[0,1.1,.03,.009],[0,1.7,.14,.005]],7),'#9a5f36',null,null,1,{top:'#e0b884'});g.a(cyl(.026,.026,.2,8),'#d8b98a',[0,.12,0]);g.a(cyl(.05,.05,.04,12),c,[0,.28,.05],[0,0,PI/2]);g.a(cyl(.007,.007,.07,5),'#333',[.05,.28,.05],[0,0,PI/2])}
+  else if(k==='net'){h(1.05,.016);g.a(tor(.2,.014,22),'#c9983e',[0,1.22,0]);for(let i=0;i<4;i++)for(let j=0;j<14;j++){const a=j/14*PI*2,R=.195*(1-i*.23);g.a(cyl(.004,.004,.1,3),'#f4f0e0',[Math.cos(a)*R,1.22+Math.sin(a)*R,-.04-i*.085],[PI/2,0,0])}for(let i=1;i<4;i++)g.a(tor(.2*(1-i*.23),.004,16),'#f4f0e0',[0,1.22,-i*.085])}
   else if(k==='can'){g.a(lathe([[0,0],[.13,0],[.14,.02],[.125,.22],[.09,.24],[0,.235]],16),tier?c:'#5b98a8',null,null,1,{top:tier?c:'#7fbccb'});g.a(tube([[.1,.06,0,.028],[.24,.17,0,.022],[.31,.27,0,.018]],8),tier?c:'#5b98a8');g.a(cyl(.055,.02,.05,12),tier?c:'#7fbccb',[.33,.3,0],[0,0,-.75]);g.a(tor(.12,.013,14,PI),tier?c:'#4a8494',[-.02,.22,0]);g.a(tor(.08,.013,12,PI),tier?c:'#4a8494',[-.12,.12,0],[0,0,PI/2])}
   return g}
 export const FU={};const swatch=(g,f)=>{const c=Array.isArray(f.c)?f.c[0]:f.c;g.a(cyl(.09,.09,.42,16),c,[0,.1,0],[0,0,PI/2]);g.a(rbox(.42,.012,.3,.004),Array.isArray(f.c)?f.c[1]:c,[0,.012,.16])};
 const geoCache=new Map();
 export function itemGeo(id,tier=0){const key=id+tier;let g=geoCache.get(key);if(g)return g;const b=new Geo(),it=ITEMS[id];
-  if(it.t==='tool')toolGeo(b,id,tier);else if(it.t==='seed')packet(b,it.crop);else if(it.t==='fish')fishGeo(b,it.fish);else if(it.t==='dish')dish(b,id);else if(it.t==='furn')FU[id]?FU[id](b):swatch(b,it.f);else F[id](b);
+  if(it.t==='tool')toolGeo(b,id,tier);else if(it.t==='seed')packet(b,it.crop);else if(it.t==='fish')fishGeo(b,it.fish);else if(it.t==='dish')it.look?dish2(b,it.look):dish(b,id);else if(it.t==='furn')FU[id]?FU[id](b):swatch(b,it.f);else F[id](b);
   g=b.build();geoCache.set(key,g);return g}
 
 // ---- crops in the ground. stage 0..4, 4 is ripe. Ripe but resting (regrowing) plants use stage 3
@@ -114,6 +117,7 @@ export function cropGeo(k,st){const g=new Geo(),r=rng(k.length*31+st+7),R=(a,b)=
     for(let i=0;i<n*s;i++){const y=R(.12,1),a=i*2.4,q=rad*(1-Math.abs(y-.45)*.75)*R(.5,1);lf(g,ls,lw,.2,i%2?c:c2,[Math.cos(a)*q*s,y*h*s,Math.sin(a)*q*s],PI/2-a+R(-.5,.5),R(-.1,.6),.65+s*.4)}};
   const cane=(h)=>{for(const[x,z]of[[-.2,-.1],[.2,-.1],[0,.2]])g.a(cyl(.012,.014,h,5),'#c9a060',[x*.55,h/2,z*.55],[z*.5,0,-x*.5]);g.a(tor(.05,.01,8),'#d8452e',[0,h*.9,0],[PI/2,0,0])};
   const berries=(id,n,h,rad,sz,cs)=>{for(let i=0;i<n;i++){const a=i*2.4,y=R(.3,.95),q=rad*(1.08-Math.abs(y-.45)*.75);for(let j=0;j<3;j++)g.a(sph(sz,8,6),cs[j%cs.length],[Math.cos(a)*q+R(-.03,.03),y*h-j*.03,Math.sin(a)*q+R(-.03,.03)])}};
+  if(GROW[k]){GROW[k]({g,s,st,ripe,r,R,spot,bush,cane,berries,fruit,lf,flower});return g.ground(0,.35,.62).build()}
   switch(k){
   case'radish':spot(4,(x,z)=>{for(let i=0;i<5;i++)lf(g,.26*s+.04,.11,.35,i%2?LG:'#77b84a',[x,.03,z],i*1.26+x,.95,.9);if(st>2)g.a(sph(.07,12,8),'#d8365a',[x,.02,z],null,[1,.8,1],{top:'#f06a8c'})});break;
   case'yam':for(let i=0;i<24*s;i++){const a=i*2.4,q=R(.05,.42)*s;lf(g,.17,.15,.15,i%3?'#5a9440':'#8a4a62',[Math.cos(a)*q,.05+R(0,.1),Math.sin(a)*q],r()*6,.35)}if(ripe)for(const[x,z]of[[.1,.12],[-.14,-.08]])g.a(sph(.08,10,8),'#b5533c',[x,.03,z],null,[1.4,.8,.9]);break;
@@ -254,3 +258,4 @@ export function oakTrunk(){const g=new Geo(),r=rng(12),c='#6b4c36',tips=[];g.a(t
   for(let i=0;i<12;i++){const a=i/12*PI*2+r()*.25,L=5.4+r()*1.8,y=4.4+(i%3)*1,p=[];for(let k=0;k<=6;k++){const t=k/6;p.push([Math.cos(a+Math.sin(t*3+i)*.14)*L*t,y+Math.sin(t*2.1)*1.5+t*.6,Math.sin(a+Math.sin(t*3+i)*.14)*L*t,lerp(.62,.1,Math.pow(t,.7))])}g.a(tube(p,8),c);const q=p[4];tips.push([q[0],q[1]-.12,q[2]]);for(let j=2;j<6;j++){const s=p[j],e=a+(j%2?.9:-.9);g.a(tube([[s[0],s[1],s[2],s[3]*.55],[s[0]+Math.cos(e)*1.5,s[1]+.8,s[2]+Math.sin(e)*1.5,.04]],6),c)}}
   return[g.ground(-.5,2,.6).build(),tips]}
 export {F as FOOD,lf,flower,rosette,barrel,crate,pot};
+const GROW=install({F,FU,B,lf,ring,flower,rock,pot,barrel,lantern,gable,shingles,fence});

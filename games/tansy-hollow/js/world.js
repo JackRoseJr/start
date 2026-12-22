@@ -11,27 +11,27 @@ export {BR,DOCK,OAK,LAKE};
 // indoors the same functions answer for the room you are in. Rooms are built far to the east of the hollow
 export const ROOM={on:null,solids:[],b:[0,0,1,1]};export const ORCH=[68,47],MINE=[62,-52.6];
 // ---- paths double as the walking routes of the townsfolk
-export const N={home:[-38.3,-3.4],mail:[-31,-2.5],gate:[-17,-2.5],coop:[-11,-4],barn:[-2.5,-3.2],cross:[9,-2.2],bw:[15.4,-2],be:[30.8,-2],plazaW:[43,-2],plaza:[50,-1.2],plazaN:[50,-6],shop:[42,-7.4],forge:[58,-7.6],square:[53.5,2.6],plazaE:[59,-1],wagon:[66,.8],
+export const N={home:[-38.3,-3.4],mail:[-31,-2.5],gate:[-17,-2.5],coop:[-11,-4],barn:[-2.5,-3.2],cross:[9,-2.2],bw:[15.4,-2],be:[30.8,-2],plazaW:[43,-2],plaza:[50,-1.2],plazaN:[50,-6],shop:[42,-7.4],forge:[58,-7.6],square:[53.5,2.6],plazaE:[59,-1],wagon:[66,.8],hall:[49.9,-8.6],stable:[-46,-5],milestone:[73.2,-26.6],
   bakeE:[51,8],bake:[45.6,19.2],road:[52,20.5],ranch:[62,18.4],ranchE:[69,19],n1:[66,-12],n2:[68,-26],quarry:[62,-41],o1:[8,-16],o2:[4.5,-30],o3:[-1,-40],oak:[-2.5,-44.4],s1:[9.5,16],s2:[6,34],dock:[8,54.5],shack:[1.8,48.6],w1:[-17.5,21],w2:[-25,31],hut:[-39,39.4],woods:[-54,30],hutS:[-32,44],or1:[70,29],orch:[68,37.6],obs:[68,45.4]};
-export const EDGES=[['home','mail'],['mail','gate'],['gate','coop'],['coop','barn'],['barn','cross'],['cross','bw'],['bw','be'],['be','plazaW'],['plazaW','plaza'],['plazaW','shop'],['shop','plazaN'],['plazaN','plaza'],['plazaN','forge'],['plaza','plazaE'],['plaza','square'],['square','plazaE'],['plazaE','forge'],['plazaE','wagon'],['square','bakeE'],['bakeE','road'],['bake','road'],['road','ranch'],['ranch','ranchE'],['forge','n1'],['n1','n2'],['n2','quarry'],['cross','o1'],['o1','o2'],['o2','o3'],['o3','oak'],['cross','s1'],['s1','s2'],['s2','dock'],['s2','shack'],['shack','dock'],['gate','w1'],['w1','w2'],['w2','hut'],['hut','woods'],['hut','hutS'],['ranchE','or1'],['or1','orch'],['orch','obs']];
+export const EDGES=[['home','mail'],['mail','gate'],['gate','coop'],['coop','barn'],['barn','cross'],['cross','bw'],['bw','be'],['be','plazaW'],['plazaW','plaza'],['plazaW','shop'],['shop','plazaN'],['plazaN','hall'],['home','stable'],['n2','milestone'],['plazaN','plaza'],['plazaN','forge'],['plaza','plazaE'],['plaza','square'],['square','plazaE'],['plazaE','forge'],['plazaE','wagon'],['square','bakeE'],['bakeE','road'],['bake','road'],['road','ranch'],['ranch','ranchE'],['forge','n1'],['n1','n2'],['n2','quarry'],['cross','o1'],['o1','o2'],['o2','o3'],['o3','oak'],['cross','s1'],['s1','s2'],['s2','dock'],['s2','shack'],['shack','dock'],['gate','w1'],['w1','w2'],['w2','hut'],['hut','woods'],['hut','hutS'],['ranchE','or1'],['or1','orch'],['orch','obs']];
 export function route(a,b){const D={[a]:0},P={},Q=new Set(Object.keys(N));while(Q.size){let u=null;for(const k of Q)if(D[k]!==undefined&&(u===null||D[k]<D[u]))u=k;if(u===null||u===b)break;Q.delete(u);for(const[p,q]of EDGES)for(const[s,t]of[[p,q],[q,p]])if(s===u){const d=D[u]+Math.hypot(N[s][0]-N[t][0],N[s][1]-N[t][1]);if(D[t]===undefined||d<D[t]){D[t]=d;P[t]=u}}}const o=[b];while(o[0]!==a&&P[o[0]])o.unshift(P[o[0]]);return o}
 export const nearNode=(x,z)=>Object.keys(N).reduce((b,k)=>Math.hypot(N[k][0]-x,N[k][1]-z)<Math.hypot(N[b][0]-x,N[b][1]-z)?k:b,'plaza');
 
 // ---- shape of the land
 const rectD=(x,z,a,b,c,d)=>Math.hypot(Math.max(a-x,0,x-c),Math.max(b-z,0,z-d));
 const lakeD=(x,z)=>{const a=Math.atan2(z-LAKE[1],x-LAKE[0]),w=1+.1*Math.sin(a*3+1)+.05*Math.sin(a*5);return(Math.hypot((x-LAKE[0])/LAKE[2],(z-LAKE[1])/LAKE[3])/w-1)*LAKE[3]};
-const flat=(x,z)=>Math.min(rectD(x,z,-49,-14,5,20),rectD(x,z,36,-18,72,26),Math.max(0,Math.hypot(x+41,z-35)-8),Math.max(0,Math.hypot(x-1,z-46)-6),Math.max(0,Math.hypot(x-62,z+44)-9),Math.max(0,Math.hypot(x-ORCH[0],z-ORCH[1])-12.5));
+const flat=(x,z)=>Math.min(rectD(x,z,-49,-14,5,20),rectD(x,z,36,-18,72,26),Math.max(0,Math.hypot(x+41,z-35)-8),Math.max(0,Math.hypot(x-1,z-46)-6),Math.max(0,Math.hypot(x-62,z+44)-9),Math.max(0,Math.hypot(x-ORCH[0],z-ORCH[1])-12.5),Math.max(0,Math.hypot(x+60,z-20)-5),Math.max(0,Math.hypot(x-73,z+27)-3));
 function landH(x,z){let h=(fbm(x*.045+3,z*.045+8,3)-.45)*2.6*smooth(0,14,flat(x,z));
   const od=Math.hypot(x-OAK[0],(z-OAK[1])*1.1);h+=5.2*smooth(20,4.5,od);
   const e=rectD(x,z,BOUND.x0+2,BOUND.z0+2,BOUND.x1-2,BOUND.z1-2);h+=smooth(0,34,e)*(8+fbm(x*.04,z*.04,4)*17)+smooth(0,7,e)*1.8;
   h+=smooth(12,0,rectD(x,z,48,-66,78,-54))*5*(.6+noise(x*.3,z*.3)*.8);
   const rd=Math.abs(x-riverX(z))-3.5,ld=lakeD(x,z),wd=Math.min(rd,ld);h=lerp(-2.1-.5*noise(x*.2,z*.2),h,smooth(-2.2,3.4,wd));if(wd<3.4&&wd>-1)h=Math.min(h,Math.max(h*.6,-.2));return wd>3.4?Math.max(h,-.4):h}
 const HG=new Float32Array((GW+1)*(GD+1));for(let j=0;j<=GD;j++)for(let i=0;i<=GW;i++)HG[j*(GW+1)+i]=landH(X0+i,Z0+j);
-export function height(x,z){if(x>500)return 0;const u=clamp(x-X0,0,GW-.001),v=clamp(z-Z0,0,GD-.001),i=u|0,j=v|0,a=u-i,b=v-j,w=GW+1,q=j*w+i;return a+b<1?HG[q]+(HG[q+1]-HG[q])*a+(HG[q+w]-HG[q])*b:HG[q+w+1]+(HG[q+w]-HG[q+w+1])*(1-a)+(HG[q+1]-HG[q+w+1])*(1-b)}
+export function height(x,z){if(x>500)return ROOM.h?ROOM.h(x,z):0;const u=clamp(x-X0,0,GW-.001),v=clamp(z-Z0,0,GD-.001),i=u|0,j=v|0,a=u-i,b=v-j,w=GW+1,q=j*w+i;return a+b<1?HG[q]+(HG[q+1]-HG[q])*a+(HG[q+w]-HG[q])*b:HG[q+w+1]+(HG[q+w]-HG[q+w+1])*(1-a)+(HG[q+1]-HG[q+w+1])*(1-b)}
 export const bridgeAt=(x,z)=>onBridge(x,z);const onBridge=(x,z)=>x>BR.x0&&x<BR.x1&&Math.abs(z-BR.z)<BR.w/2-.12,onDock=(x,z)=>x>DOCK.x-.3&&x<DOCK.x+DOCK.len-.1&&Math.abs(z-DOCK.z)<DOCK.w/2-.08;
 export function ground(x,z){const h=height(x,z);if(onBridge(x,z))return Math.max(h,Math.sin((x-BR.x0)/(BR.x1-BR.x0)*PI)*BR.arch+.03);if(onDock(x,z))return Math.max(h,DOCK.y+.05);return h}
 export const wet=(x,z)=>height(x,z)<WATER+.1&&!onBridge(x,z)&&!onDock(x,z);
-export const waterKind=(x,z)=>height(x,z)<WATER-.1?(lakeD(x,z)<1?'l':'r'):null;
+export const waterKind=(x,z)=>x>500?(ROOM.sea&&ROOM.sea(x,z)?'s':null):height(x,z)<WATER-.1?(lakeD(x,z)<1?'l':'r'):null;
 export const inField=(x,z)=>x>=FIELD.x&&x<FIELD.x+FIELD.w&&z>=FIELD.z&&z<FIELD.z+FIELD.h;
 const pathD=(x,z)=>{let d=1e9;for(const[a,b]of EDGES){if(a==='bw'&&b==='be')continue;const A=N[a],B=N[b];if(Math.min(A[0],B[0])-6>x||Math.max(A[0],B[0])+6<x||Math.min(A[1],B[1])-6>z||Math.max(A[1],B[1])+6<z)continue;d=Math.min(d,segDist(x,z,A[0],A[1],B[0],B[1]))}return d};
 
@@ -43,12 +43,13 @@ export function collide(p,r=.3){const L=p.x>500?ROOM.solids:solids,B=ROOM.b; // 
   if(p.x>500){p.x=clamp(p.x,B[0]+r,B[2]-r);p.z=clamp(p.z,B[1]+r,B[3]-.05)}else{p.x=clamp(p.x,BOUND.x0,BOUND.x1);p.z=clamp(p.z,BOUND.z0,BOUND.z1)}}
 
 // ---- places things stand. name:[model,x,z,yaw, half width, half depth]
-export const PLACES={house:['house',-38,-9,0,3.2,2.5],shop:['shop',42,-11.6,0,3.5,2.6],forge:['forge',57.2,-12,0,2.8,2.6],bakery:['bakery',44,15,0,3.3,2.5],ranch:['ranch',62.4,13.6,0,3.5,2.6],cottage:['cottage',.8,44.6,0,2.4,2.1],hut:['hut',-39,35,0,2.2,2],wagon:['wagon',66.5,-2.4,0,2.1,1.2],coop:['coop',-11,-8,0,1.9,1.5],barn:['barn',-2.4,-9.4,0,3.5,3],green:['green',-23.4,-9.8,0,3.1,2.4],obs:['obs',68,51,0,2.4,2.4]};
-export const DOORS={house:[-38.3,-5.0],shop:[42,-8.4],forge:[55.8,-8.9],bakery:[45.6,18],ranch:[62.2,16.8],cottage:[1.7,47.5],hut:[-39,37.8],wagon:[67.35,-.6],coop:[-11.7,-5.5],barn:[-2.4,-5.7],green:[-23.4,-6.7],obs:[68,54.2],mine:[62,-50.9]};
+export const PLACES={house:['house',-38,-9,0,3.2,2.5],shop:['shop',42,-11.6,0,3.5,2.6],forge:['forge',57.2,-12,0,2.8,2.6],bakery:['bakery',44,15,0,3.3,2.5],ranch:['ranch',62.4,13.6,0,3.5,2.6],cottage:['cottage',.8,44.6,0,2.4,2.1],hut:['hut',-39,35,0,2.2,2],wagon:['wagon',66.5,-2.4,0,2.1,1.2],coop:['coop',-11,-8,0,1.9,1.5],barn:['barn',-2.4,-9.4,0,3.5,3],green:['green',-23.4,-9.8,0,3.1,2.4],obs:['obs',68,51,0,2.4,2.4],hall:['hall',49.9,-13.4,0,2.8,2.4],stable:['stable',-46.4,-8.8,0,2,1.8]};
+export const DOORS={house:[-38.3,-5.0],shop:[42,-8.4],forge:[55.8,-8.9],bakery:[45.6,18],ranch:[62.2,16.8],cottage:[1.7,47.5],hut:[-39,37.8],wagon:[67.35,-.6],coop:[-11.7,-5.5],barn:[-2.4,-5.7],green:[-23.4,-6.7],obs:[68,54.2],mine:[62,-50.9],hall:[49.9,-10],stable:[-45.9,-6.4]};
 export const PASTURE={x0:-14.5,z0:1,x1:4.5,z1:13.5};
 export const SPOTS={mail:[-34.4,-4.3],ship:[-32.2,-6.2],board:[55.4,-5.6],well:[50,-1.2],coopSite:[-11,-6],barnSite:[-2.4,-5.4]};
 
 const GLASS=new T.MeshStandardMaterial({color:'#dff4ee',transparent:true,opacity:.24,roughness:.1,side:T.DoubleSide,depthWrite:false});
+export const MILE=[73.6,-27.2];
 export class World{
   constructor(top){this.scene=new T.Group();top.add(this.scene);this.lamps=[];this.trees=[];this.benches=[];this.moving=[]}
   async build(step){const s=this.scene;await step('Shaping the hills');this.mask();this.land();this.water();
@@ -59,7 +60,7 @@ export class World{
       p=Math.max(p,smooth(8.4,7,Math.hypot(x-50,(z+1.2)*1.08)+n));p=Math.max(p,smooth(1,0,rectD(x,z,-41,-6,-31,-3.4)+n-.4)*.9,smooth(3,1,Math.hypot(x-62,z+45)*.35+n)*.9,smooth(2.2,.6,Math.hypot(x+2.5,z+44.5)*.6+n*.6));
       d[q]=p*255;const f=rectD(x,z,FIELD.x,FIELD.z,FIELD.x+FIELD.w,FIELD.z+FIELD.h);d[q+1]=smooth(.9,.0,f+n*.8-.25)*255;
       const wd=Math.min(Math.abs(x-riverX(z))-3.5,lakeD(x,z));d[q+2]=smooth(2.6,.6,wd+n*1.3)*255;
-      let bl=0;for(const k in PLACES){const b=PLACES[k];if(k==='coop'||k==='barn'||k==='green')continue;bl=Math.max(bl,smooth(.7,0,rectD(x,z,b[1]-b[4],b[2]-b[5],b[1]+b[4],b[2]+b[5])))}d[q+3]=bl*255}
+      let bl=0;for(const k in PLACES){const b=PLACES[k];if(k==='coop'||k==='barn'||k==='green'||k==='stable')continue;bl=Math.max(bl,smooth(.7,0,rectD(x,z,b[1]-b[4],b[2]-b[5],b[1]+b[4],b[2]+b[5])))}d[q+3]=bl*255}
     const t=new T.DataTexture(d,w,h);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;U.uMask.value=t;
     const fd=new Uint8Array(FIELD.w*FIELD.h*4);this.fd=fd;const ft=new T.DataTexture(fd,FIELD.w,FIELD.h);ft.needsUpdate=true;U.uField.value=ft}
   maskAt(x,z,c){const i=(x-X0)*this.ms|0,j=(z-Z0)*this.ms|0;return i<0||j<0||i>=this.mw||j>=this.mh?0:this.md[(j*this.mw+i)*4+c]/255}
@@ -101,7 +102,7 @@ export class World{
   place(name,opt){const[b,x,z,yaw,hw,hd]=PLACES[name];const grp=this.emit((g,gw)=>{Mo.B[b](g,gw,opt);g.ground(0,.9,.68)});grp.position.set(x,height(x,z),z);grp.rotation.y=yaw;this.scene.add(grp);return grp}
   lamp(x,y,z,i,c){const l={x,y,z,i,c};this.lamps.push(l);return l}
   village(){const S=this.scene;this.b={};
-    for(const k of['house','shop','forge','bakery','ranch','cottage','hut','wagon','obs']){this.b[k]=this.place(k);const p=PLACES[k];rect(p[1]-p[4],p[2]-p[5],p[1]+p[4],p[2]+p[5])}
+    for(const k of['house','shop','forge','bakery','ranch','cottage','hut','wagon','obs','hall']){this.b[k]=this.place(k);const p=PLACES[k];rect(p[1]-p[4],p[2]-p[5],p[1]+p[4],p[2]+p[5])}
     rect(60.2,-14.2,63.3,-9.7);rect(66,12,68.4,15.6);
     const L=(x,z,y=2,i=12,c)=>this.lamp(x,height(x,z)+y,z,i,c);L(-37.5,-5.4,1.9,12);L(43,-8.3,2.1,16);L(56.7,-8.8,2,12);L(46.7,18,2,14);L(63.2,16.8,2);L(2.3,47,1.9);L(-38.4,37.6,1.9);L(68,-1,2.1,12);L(61.7,-12.2,1.4,15,'#ff7a35');
     const kit=this.emit((g,gw)=>{const at=(f,x,z,yaw=0,s=1)=>{const m=mat([x,height(x,z),z],[0,yaw,0],s);g.base=m;gw.base=m;gw.lamp.base=m;f(g,gw);g.base=gw.base=gw.lamp.base=null};
@@ -116,7 +117,7 @@ export class World{
       f(57,24.5,71,24.5);f(71,10,71,24.5);
       // trough
       g.base=mat([-11.5,height(-11.5,3),3]);g.a(rbox(2.2,.12,.7,.03),'#9a6b42',[0,.15,0]);for(const s of[-1,1]){g.a(rbox(2.2,.42,.08,.02),'#b07f4c',[0,.35,s*.33],[s*.15,0,0]);g.a(rbox(.08,.42,.66,.02),'#b07f4c',[s*1.08,.35,0])}g.a(box(2.05,.04,.55),'#3f86a0',[0,.45,0]);g.base=null;circ(-11.5,3,.8);
-      at(Mo.B.mine,MINE[0],MINE[1]);rect(MINE[0]-2.4,MINE[1]-2.5,MINE[0]-1,MINE[1]+.7);rect(MINE[0]+1,MINE[1]-2.5,MINE[0]+2.4,MINE[1]+.7);rect(MINE[0]-1,MINE[1]-2.5,MINE[0]+1,MINE[1]-.4);
+      at(q=>{q.a(rbox(.62,1.15,.3,.12),'#a8a298',[0,.52,0]);for(const y of[.75,.6])q.a(rbox(.36,.05,.02,.005),'#5a5448',[0,y,.16])},MILE[0],MILE[1]-.5,-.4);circ(MILE[0],MILE[1]-.5,.4);at(Mo.B.signpost,MILE[0]-1.7,MILE[1]-.7,-.3);circ(MILE[0]-1.7,MILE[1]-.7,.15);at(Mo.B.mine,MINE[0],MINE[1]);rect(MINE[0]-2.4,MINE[1]-2.5,MINE[0]-1,MINE[1]+.7);rect(MINE[0]+1,MINE[1]-2.5,MINE[0]+2.4,MINE[1]+.7);rect(MINE[0]-1,MINE[1]-2.5,MINE[0]+1,MINE[1]-.4);
       at(Mo.B.scope,73.4,44.6,2.6,1.15);circ(73.4,44.6,.7);at(Mo.B.bench,63,45,1.2);circ(63,45,.62);this.benches.push([63,45,1.2]);at(Mo.B.post,64.4,38.6);circ(64.4,38.6,.18);L(64.78,38.6,2.15,15);at(Mo.B.post,71.6,53.4,PI);circ(71.6,53.4,.18);L(71.2,53.4,2.15,15);at(Mo.B.post,-26.6,-6.4);circ(-26.6,-6.4,.18);L(-26.2,-6.4,2.15,13);
       // stepping stones up the oak hill, mossy boulders, reeds and lily pads
       const r=rng(21);for(let i=0;i<70;i++){const a=r()*6.283,k=r()<.45;let x,z;if(k){z=-60+r()*118;x=riverX(z)+(r()>.5?1:-1)*(3.6+r()*2)}else{x=LAKE[0]+Math.cos(a)*(LAKE[2]+1);z=LAKE[1]+Math.sin(a)*(LAKE[3]+1)}if(Math.abs(z-BR.z)<4||(x<22&&z>50&&z<60))continue;const h=height(x,z);if(h>.6)continue;if(r()<.4){Mo.rock(g,.3+r()*.5,r()>.5?'#8d918c':'#7f8580',i+3,[x,h+.1,z]);circ(x,z,.5)}else for(let j=0;j<9;j++){const px=x+(r()-.5)*1.1,pz=z+(r()-.5)*1.1,ph=Math.max(height(px,pz),-1.1),H=1.2+r()*.9;g.a(cyl(.012,.02,H,4),'#6f9a48',[px,ph+H/2,pz],[(r()-.5)*.25,0,(r()-.5)*.25]);if(j%2)g.a(cyl(.045,.045,.26,7),'#6e4528',[px,ph+H-.05,pz]);Mo.lf(g,H*.9,.06,.4,'#7fae52',[px,ph,pz],r()*6,1.1)}}
@@ -134,6 +135,8 @@ export class World{
   setBuilt(S){ // coop, barn, kitchen appear when bought
     for(const k of['coop','barn'])if(S.build[k]&&!this.b[k]){this.b[k]=this.place(k);const p=PLACES[k];rect(p[1]-p[4],p[2]-p[5],p[1]+p[4],p[2]+p[5]);if(k==='barn')this.lamp(p[1]+2.2,3,p[2]+3.4,12)}
     if(S.build.green&&!this.b.green){this.b.green=this.place('green');const p=PLACES.green;rect(p[1]-p[4],p[2]-p[5],p[1]+p[4],p[2]+p[5])}
+    if(S.build.stable&&!this.b.stable){this.b.stable=this.place('stable');const p=PLACES.stable;rect(p[1]-p[4],p[2]-p[5],p[1]+p[4],p[2]+p[5]);this.lamp(-46.9,2,-6.6,10)}
+    if(S.build.well&&!this.b.fwell){const g=this.emit((g,gw)=>Mo.B.fwell(g,gw));g.position.set(-28.3,height(-28.3,-5.5),-5.5);this.scene.add(g);this.b.fwell=g;circ(-28.3,-5.5,.75)}
     this.gate.visible=S.year<2;this.gateSol.off=S.year>1;
     if(S.build.kitchen&&!this.kitchen){this.kitchen=1;this.scene.remove(this.b.house);this.b.house=this.place('house',{kitchen:1});rect(-34.8,-10.6,-31.6,-6.9)}
     this.sites||=(()=>{const o={};for(const[k,x,z,w,d]of[['coop',-11,-8,3.8,3],['barn',-2.4,-9.4,7,6]]){const g=this.emit(q=>{const r=rng(x|0);for(const a of[-1,1])for(const b of[-1,1]){q.a(rbox(.1,.7,.1,.02),'#c08e5c',[a*w/2,.35,b*d/2])}for(const b of[-1,1])q.a(cyl(.012,.012,w,4),'#f0e6cc',[0,.55,b*d/2],[0,0,PI/2]);for(const a of[-1,1])q.a(cyl(.012,.012,d,4),'#f0e6cc',[a*w/2,.55,0],[PI/2,0,0]);for(let i=0;i<5;i++)q.a(rbox(1.6,.08,.24,.01),'#c99a64',[(r()-.5)*.2,.1+(i>2?.09:0),(i%3-1)*.27],[0,(r()-.5)*.1,0])},{mat:M.prop});g.position.set(x,height(x,z),z);this.scene.add(g);o[k]=g}return o})();for(const k in this.sites)this.sites[k].visible=!S.build[k]}
