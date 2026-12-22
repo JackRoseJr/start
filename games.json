@@ -2,6 +2,101 @@
   "library": "Game library",
   "games": [
     {
+      "id": "wick",
+      "title": "Wick and the Long Dusk",
+      "path": "games/wick/index.html",
+      "claude": "https://claude.ai/artifact/UgX8VfUweTFWWk8DTT5kvK",
+      "tagline": "Someone turned off the lighthouse. You are the nearest lamp.",
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Comedy"
+      ],
+      "version": "1.0",
+      "added": "2026-12-22",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Mouse",
+        "Touch"
+      ],
+      "cover": "games/wick/art/cover.jpg",
+      "hero": "games/wick/art/hero.jpg",
+      "shots": [
+        [
+          "games/wick/art/shot1.jpg",
+          "Bad news at the harbour in Wickhaven"
+        ],
+        [
+          "games/wick/art/shot2.jpg",
+          "Stepping stones and lamps in Saltreed Marsh"
+        ],
+        [
+          "games/wick/art/shot3.jpg",
+          "Press as the ring closes to hit harder, or to block"
+        ],
+        [
+          "games/wick/art/shot4.jpg",
+          "Travel between places on the bay map"
+        ],
+        [
+          "games/wick/art/shot5.jpg",
+          "Baron Honkington, who has somebody else's trousers"
+        ],
+        [
+          "games/wick/art/shot6.jpg",
+          "The Snuffer would like everyone to go to bed"
+        ]
+      ],
+      "about": [
+        "The Snuffer has put out the lighthouse because it was keeping him awake, and it has been bedtime for three days. Wick, a lamplighter whose head is a lantern, sets out to light it again with Oona, a moth scholar, and Tolliver, a buoy who has been stuck in some reeds for eleven years.",
+        "Walk, jump and ride rafts through four places on the bay. Bonk a foe before it reaches you for a head start, then fight in turns: press as the ring closes to hit harder when you attack, and to block when they do.",
+        "Between lamps there are four side missions: a lost rock called Gerald, five runaway pickles, a dash against the clock, and a goose."
+      ],
+      "features": [
+        "Turn-based battles with timed presses",
+        "3 heroes with 8 Arts",
+        "3 boss fights",
+        "4 side missions",
+        "World map",
+        "Relaxed timing option",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Talk, open, light, bonk",
+          "X or B",
+          "Enter or E"
+        ],
+        [
+          "Timed press in battle",
+          "A or X",
+          "Space or Enter"
+        ],
+        [
+          "Choose, go back",
+          "A, B",
+          "Enter, Esc"
+        ],
+        [
+          "Menu and quest log",
+          "Start or Y",
+          "M or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Londrina Solid and Nunito (SIL Open Font License 1.1). The characters, places, story, music and sounds are original and made in code by the game."
+    },
+    {
       "id": "night-and-day",
       "title": "Night and Day",
       "path": "games/night-and-day/index.html",
