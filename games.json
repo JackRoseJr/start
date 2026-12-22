@@ -464,7 +464,7 @@
         "3D",
         "Adventure"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": [
         "Controller",
@@ -480,47 +480,52 @@
         ],
         [
           "games/patch/art/shot2.jpg",
-          "Plaque Attack: a gobstopper with eleven layers and no manners"
+          "Merry-Go-Wrong: riding a skeleton carousel horse"
         ],
         [
           "games/patch/art/shot3.jpg",
-          "Crop Duster, over floating pumpkin islands"
+          "Huff and Puffer, through the glowing reef"
         ],
         [
           "games/patch/art/shot4.jpg",
-          "Leap of Broth: pumpkins float, for a while"
+          "One Small Step: light gravity on the far side of the moon"
         ],
         [
           "games/patch/art/shot5.jpg",
-          "The big wheel at Stalk Market"
+          "Plaque Attack: a gobstopper with eleven layers and no manners"
         ],
         [
           "games/patch/art/shot6.jpg",
-          "Soot the cat on the midnight rooftops"
+          "Admiral Inkwell, eight arms and one eye"
         ],
         [
           "games/patch/art/shot7.jpg",
-          "Riding the cold green breath of the crypt"
+          "Crop Duster, over floating pumpkin islands"
         ],
         [
           "games/patch/art/shot8.jpg",
-          "The potion works in Double Double Trouble"
+          "The Hall of Terrors"
         ],
         [
           "games/patch/art/shot9.jpg",
+          "King Nibbleton XIII, who ate the moon"
+        ],
+        [
+          "games/patch/art/shot10.jpg",
           "Dr. Grimsby Molar will see you now"
         ]
       ],
       "about": [
         "Every Halloween, Doorstep Hill hoists the Harvest Moon, which is made entirely of candy. Dr. Grimsby Molar, a skeleton dentist, has smashed it and filed the eighteen pieces away. Patch, a white pumpkin who carved himself without a mirror, sets out to knock on every door in the county with Percy, a ghost who is scared of most things.",
-        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, cross graves that fall over on purpose, step onto a haunted big wheel, and fly a broom over floating pumpkin islands. Each of the three worlds has six levels and ends with a boss: Lord Bucket, Granny Ladle and the doctor himself.",
+        "Run into the screen, side on, or towards the camera with a two-tonne prize pumpkin behind you. Ride Soot the cat, step onto a haunted big wheel, climb into cannons, and fly a broom over floating pumpkin islands.",
+        "Then the clock strikes thirteen. A door opens to a second hill with three more worlds: a ghost harbour, a midnight carnival and the far side of the moon, where everything falls slowly and the mice have eaten half of what you saved. Each of the six worlds has six levels and a boss.",
         "Smash every cauldron in a level to win a full-size bar, then come back for a gold fang on the clock."
       ],
       "features": [
-        "18 levels in 3 worlds",
-        "3 boss fights",
-        "Full story",
-        "Runs, chases, cat rides and broom flights",
+        "36 levels in 6 worlds",
+        "6 boss fights",
+        "Full story in two acts",
+        "Runs, chases, rides, cannons and broom flights",
         "Time trials",
         "Up to 4K"
       ],

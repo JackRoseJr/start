@@ -51,7 +51,7 @@ export class Sparks {
   constructor(list) { this.l = list.map(p => ({ p, on: true })); this.m = new THREE.InstancedMesh(...SK().spark(), Math.max(1, list.length)); this.m.frustumCulled = false; this.m.count = 0; this.m.castShadow = true; G.scene.add(this.m); this.o = new THREE.Object3D(); this.combo = 0; this.ct = 0; }
   update(dt) {
     const p = P(), c = V(p.pos.x, p.pos.y + .75, p.pos.z), o = this.o, reach = p.ride === 'plane' ? 2 : 1.15; let n = 0; this.ct -= dt; if (this.ct < 0) this.combo = 0;
-    for (const s of this.l) { if (!s.on) continue; const d = s.p.distanceTo(c); if (d > 70) continue; if (!p.dead && d < reach) { s.on = false; G.audio.fx('spark', this.combo = Math.min(7, this.combo + 1)); this.ct = 1; G.game.spark(1, s.p, true); continue; } o.position.copy(s.p); o.position.y += Math.sin(G.time * 2.6 + s.p.x + s.p.z) * .07; o.rotation.y = G.time * 2.8 + s.p.z; o.updateMatrix(); this.m.setMatrixAt(n++, o.matrix); }
+    for (const s of this.l) { if (!s.on) continue; const d = s.p.distanceTo(c); if (d > 70) continue; if (p.can.magnet && !p.dead && !p.ride && d < 5) s.p.lerp(c, Math.min(1, dt * (9 - d))); if (!p.dead && d < reach) { s.on = false; G.audio.fx('spark', this.combo = Math.min(7, this.combo + 1)); this.ct = 1; G.game.spark(1, s.p, true); continue; } o.position.copy(s.p); o.position.y += Math.sin(G.time * 2.6 + s.p.x + s.p.z) * .07; o.rotation.y = G.time * 2.8 + s.p.z; o.updateMatrix(); this.m.setMatrixAt(n++, o.matrix); }
     this.m.count = n; this.m.instanceMatrix.needsUpdate = true;
   }
   reset() { }
@@ -68,7 +68,7 @@ export class Plat {
   }
   sync(z) { const s = this.sol, p = this.p; if (!z) { s.dx = p.x - (s.x0 + this.hw); s.dy = p.y - s.y1; s.dz = p.z - (s.z0 + this.hd); } s.x0 = p.x - this.hw; s.x1 = p.x + this.hw; s.z0 = p.z - this.hd; s.z1 = p.z + this.hd; s.y1 = p.y; s.y0 = p.y - this.h; this.g.position.copy(p); }
   update(dt) {
-    const o = this.o, on = P().ground === this.sol; this.t += dt; if (o.kind === 'wheel') { const a = this.t / o.T * TAU; this.p.copy(this.home).addScaledVector(o.axis, Math.cos(a) * o.R); this.p.y += Math.sin(a) * o.R; } if (o.kind === 'move' || (o.kind === 'gear' && o.to)) { const k = .5 - .5 * Math.cos(this.t / (o.T ?? 4) * TAU); this.p.copy(this.home).addScaledVector(o.to, k); }
+    const o = this.o, on = P().ground === this.sol; this.t += dt; if (o.kind === 'wheel') { const a = this.t / o.T * TAU; this.p.copy(this.home).addScaledVector(o.axis, Math.cos(a) * o.R); this.p.y += Math.sin(a) * o.R; } if (o.kind === 'carousel') { const a = this.t / o.T * TAU; this.p.copy(this.home).addScaledVector(o.axis, Math.cos(a) * o.R).addScaledVector(o.side, Math.sin(a) * o.R); } if (o.kind === 'move' || (o.kind === 'gear' && o.to)) { const k = .5 - .5 * Math.cos(this.t / (o.T ?? 4) * TAU); this.p.copy(this.home).addScaledVector(o.to, k); }
     if (o.kind === 'gear') this.g.rotation.y += dt * .8; if (o.kind === 'lily') { this.sink = damp(this.sink ?? 0, on ? .5 : 0, on ? 1.6 : 4, dt); this.p.y = this.home.y - this.sink + Math.sin(G.time * 1.5 + this.home.z) * .05; if (on && !this.was) { G.audio.fx('splash'); G.fx.emit({ p: this.p, n: 10, sp: 3, c: 0xd8fbff, life: .6, size: .2, g: 8, v: V(0, 3, 0), box: 2 }); } }
     if (o.kind === 'crumble') { if (this.st === 2) { this.vy -= 26 * dt; this.p.y += this.vy * dt; this.rt -= dt; this.g.rotation.z += dt * .6; if (this.rt < 0 && !on) { this.st = 0; this.p.copy(this.home); this.g.rotation.set(0, 0, 0); this.sol.off = false; } } else if (this.st === 1) { this.rt -= dt; this.g.rotation.z = Math.sin(G.time * 60) * .03; if (this.rt < 0) { this.st = 2; this.vy = 0; this.rt = 3.2; this.sol.off = true; G.audio.fx('crush'); } } else if (on) { this.st = 1; this.rt = o.hold ?? .55; G.fx.emit({ p: this.p, n: 8, sp: 2, c: 0xcbb68a, life: .6, size: .3, kind: 2, g: 5, box: 2 }); G.audio.fx('bonk'); } }
     this.was = on; this.sync(); this.g.visible = near(this.p, 66);
@@ -81,6 +81,24 @@ export class Spokes {
   constructor(p, o) { this.o = o; this.p = p; this.g = SK().wheel(o.R, o.n); this.g.position.copy(p); this.g.rotation.y = Math.atan2(-o.axis.z, o.axis.x); G.scene.add(this.g); this.t = 0; }
   update(dt) { this.t += dt; this.g.children[0].rotation.z = this.t / this.o.T * TAU; this.g.visible = near(this.p, 66); }
   reset() { }
+}
+/** The pole and canopy in the middle of a ring of 'carousel' platforms. */
+export class Pole { constructor(p, o) { this.o = o; this.p = p; this.t = 0; this.g = SK().carousel(o.R, o.n); this.g.position.copy(p); G.scene.add(this.g); } update(dt) { this.t += dt; this.g.rotation.y = -this.t / this.o.T * TAU; this.g.visible = near(this.p, 66); } reset() { } }
+/** Climb in and it fires you to a landing spot. to: where you come down, hi: extra height of the arc. */
+export class Cannon {
+  constructor(p, to, o = {}) { this.p = p.clone(); this.to = to.clone(); this.hi = o.hi ?? 7; this.m = SK().cannon(); this.g = this.m.g; this.g.position.copy(p); this.g.rotation.y = Math.atan2(to.x - p.x, to.z - p.z); G.scene.add(this.g); this.T = o.T ?? Math.max(1, p.distanceTo(to) / 19); this.k = 0; }
+  update(dt) {
+    if (!near(this.p, 80)) { this.g.visible = false; return; } this.g.visible = true; const p = P(); this.m.aim(this.k = damp(this.k, this.on ? 1 : 0, 8, dt), G.time); this.cd = (this.cd ?? 0) - dt;
+    if (this.on || p.dead || p.carry || this.cd > 0 || flat(this.p, p.pos) > .95 || p.pos.y < this.p.y - .6 || p.pos.y > this.p.y + 3) return;
+    this.on = true; let t = 0; const a = V(this.p.x, this.p.y + 1.1, this.p.z), b = this.to, T = this.T; G.audio.fx('tick', 1); p.slideT = 0; p.slam = 0;
+    p.carry = d => {
+      t += d; if (t < .6) { p.pos.lerp(V(a.x, a.y - .5, a.z), .3); p.vel.set(0, 0, 0); p.m.tilt.scale.setScalar(.75); return; }
+      if (!this.shot) { this.shot = true; p.m.tilt.scale.setScalar(1); G.audio.fx('boom'); G.shake = .8; G.fx.emit({ p: a, n: 30, sp: 9, c: [0xffd06a, 0xff8420, 0xffffff], b: 2, life: .7, size: .7, end: 1.4, kind: 2, a: .8 }); }
+      const k = clamp((t - .6) / T); p.flipT = .42 * (1 - (k * 4) % 1); p.vel.set((b.x - a.x) / T, 1, (b.z - a.z) / T); p.pos.lerpVectors(a, b, k); p.pos.y += Math.sin(k * Math.PI) * this.hi; if (Math.random() < .7) G.fx.emit({ p: p.pos, n: 1, sp: .6, c: 0xffd06a, b: 2, life: .6, size: .4 });
+      if (k >= 1) { p.carry = null; p.flipT = 0; p.jumps = 1; p.vel.multiplyScalar(.35); p.vel.y = -2; this.on = this.shot = false; this.cd = 1.5; }
+    };
+  }
+  reset() { this.on = this.shot = false; this.cd = 0; P()?.m.tilt.scale.setScalar(1); }
 }
 /** A column of rising air. Stay in it to be carried up; it never hurts. o: h height, r radius, v lift speed */
 export class Gust {
@@ -176,7 +194,7 @@ export class Ring { constructor(p) { this.p = p.clone(); this.m = SK().ring(); t
 export class Letter { constructor(p, v, o = {}) { this.p = p.clone(); this.v = v.clone(); this.t = o.life ?? 1.3; this.g = SK().shot(); G.scene.add(this.g); this.temp = true; } update(dt) { this.t -= dt; this.p.addScaledVector(this.v, dt); this.g.position.copy(this.p); this.g.rotation.y += dt * 18; if (Math.random() < .5) G.fx.emit({ p: this.p, sp: .3, c: 0xffe9a0, b: 1.5, life: .3, size: .2 }); for (const e of G.ents) { if (e.dead || e.gone || !e.shot) continue; if (e.shotAt().distanceTo(this.p) < e.shotR) { e.shot(this); this.t = 0; } } if (this.t <= 0) this.rm = true; } }
 /** Flying target or obstacle for the air level. kinds: moth, balloon, rock, gate */
 export class Air {
-  constructor(k, p, o = {}) { this.k = k; this.o = o; this.p = p.clone(); this.home = p.clone(); this.t = Math.random() * 9; if (k === 'moth') { this.f = GAME.foes[GAME.adds.flyer](); this.f.g.scale.setScalar(1.7); this.g = grp(this.f.g); this.f.g.position.y = -1; this.shotR = 1.5; } else if (k === 'balloon') { this.g = SK().air.bomb(); this.shotR = 1.7; } else if (k === 'rock') { const s = o.s ?? 2.4; this.g = SK().air.rock(s); this.r = s * .75; } else { this.g = SK().air.gate(); } this.g.position.copy(p); G.scene.add(this.g); if (this.shotR) this.shot = () => this.burst(); }
+  constructor(k, p, o = {}) { this.k = k; this.o = o; this.p = p.clone(); this.home = p.clone(); this.t = Math.random() * 9; if (k === 'moth') { this.f = GAME.foes[(G.level.th.adds ?? GAME.adds).flyer](); this.f.g.scale.setScalar(1.7); this.g = grp(this.f.g); this.f.g.position.y = -1; this.shotR = 1.5; } else if (k === 'balloon') { this.g = SK().air.bomb(); this.shotR = 1.7; } else if (k === 'rock') { const s = o.s ?? 2.4; this.g = SK().air.rock(s); this.r = s * .75; } else { this.g = SK().air.gate(); } this.g.position.copy(p); G.scene.add(this.g); if (this.shotR) this.shot = () => this.burst(); }
   shotAt() { return this.p; }
   burst() { this.gone = true; this.g.visible = false; if (this.k === 'balloon') { boom(this.p); for (const e of G.ents) if (e !== this && e.k === 'moth' && !e.gone && e.p.distanceTo(this.p) < 6) e.burst(); } else { G.audio.fx('kill'); G.fx.emit({ p: this.p, n: 18, sp: 7, c: GAME.flyerColor ?? [0xc9a2e0, 0xffe9a0], b: 1.5, life: .6, size: .6, kind: 1 }); } G.game.spark(3, this.p); }
   update(dt) { if (this.gone) return; const z = this.p.z - P().pos.z; this.g.visible = z < 12 && z > -120; if (!this.g.visible) return; this.t += dt; const p = P(), c = V(p.pos.x, p.pos.y + .6, p.pos.z), o = this.o; if (this.k === 'moth') { this.p.x = this.home.x + Math.sin(this.t * 1.5) * (o.r ?? 2); this.p.y = this.home.y + Math.cos(this.t * 1.1) * 1; this.f.anim(this.t); } else if (this.k === 'balloon') this.p.y = this.home.y + Math.sin(this.t) * .8; else if (this.k === 'rock') { this.g.rotation.y += dt * .2; } else this.g.rotation.z += dt * (o.sp ?? .7); this.g.position.copy(this.p); if (p.dead) return; if (this.k === 'gate') { if (Math.abs(z) < 1) { const dx = c.x - this.p.x, dy = c.y - this.p.y, a = -this.g.rotation.z, x = dx * Math.cos(a) - dy * Math.sin(a), y = dx * Math.sin(a) + dy * Math.cos(a), r = Math.hypot(dx, dy); if (Math.min(Math.abs(x), Math.abs(y)) < 1.05 || r > 8) p.hurt('boom', this.p); } } else if (this.p.distanceTo(c) < (this.r ?? (this.k === 'moth' ? 1.1 : 1.5)) + .5) { if (this.shotR && p.spinT > 0) return this.burst(); p.hurt('boom', this.p); if (this.shotR) this.burst(); } }

@@ -5,7 +5,7 @@ import { rig } from '../../twirl-engine/kit.js';
 import { Sparks, Chaser, Ring, Air } from '../../twirl-engine/entities.js';
 
 /** Lay out a broom flight from lists of rings, bats, balloons, rocks and gates. */
-function flight(b, k, len, { rings, bats = [], bombs = [], rocks = [], gates = [], scene }) {
+export function flight(b, k, len, { rings, bats = [], bombs = [], rocks = [], gates = [], scene }) {
   b.cam = 'fly'; b.p.set(0, 0, 0); b.gap(len, { bare: 1 }, f => {
     const A = (t, s, u, h, o) => G.addEnt(new Air(t, f.at(s, u, h), o));
     for (const [s, u, h] of rings) { G.addEnt(new Ring(f.at(s, u, h))); k.ring(f, s, u, 6, 1.1, h - .75); }
