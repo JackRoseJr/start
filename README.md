@@ -19,7 +19,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
 | **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | `games/living-rough/` |
 | **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
-| **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades | `games/wild/` |
+| **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1 adds 100 quality of life changes | `games/wild/` |
 | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
 | **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
 | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
