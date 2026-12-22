@@ -51,7 +51,7 @@ if(!W.__sfx&&!isA&&!isB&&(kit||casino)){
 var mo=$('modal');
 if(mo){var on=false;new MutationObserver(function(){var o=mo.classList.contains('on');if(o===on)return;on=o;run0=0;if(!o)return;var hd=mo.querySelector('h2'),tx=mo.textContent||'',t=hd?hd.textContent:tx;
  var lose=/lose|lost|game over|bust|you.?re out|defeat|no moves|stuck|out of|computer wins|cpu wins/i.test(t+' '+(hd?'':tx)),win=/win|won|complete|congrat|cleared|solved|victory|you beat|well done|perfect|great|done!/i.test(tx)&&!lose;
- if(win){cannon();var p=mo.querySelector('.mb p');if(p&&!mo.querySelector('.psxp')){var x=D.createElement('div');x.className='psxp';x.textContent='20 points towards your level';p.parentNode.insertBefore(x,p.nextSibling)}}}).observe(mo,{attributes:true,attributeFilter:['class']})}
+ if(win){if(!W.__cascading&&!(H.classList.contains('pc-sol')&&!calm()))cannon();var p=mo.querySelector('.mb p');if(p&&!mo.querySelector('.psxp')){var x=D.createElement('div');x.className='psxp';x.textContent='20 points towards your level';p.parentNode.insertBefore(x,p.nextSibling)}}}).observe(mo,{attributes:true,attributeFilter:['class']})}
 /* ---- dice ---- */
 if(typeof W.die==='function'&&typeof W.K_run==='function'){
  var die0=W.die,rolling=0,landing=0,li=0;
@@ -87,7 +87,7 @@ if(cur==='roulette'&&typeof W.render==='function'&&typeof W.spin==='function'){(
 if(W.__AUTOPLAY&&!isA)setTimeout(function(){if(!W.__AUTOPLAY)return;W.__AUTOPLAY=false;var m=$('menu'),s=$('mStart');if(!m||!m.classList.contains('on')||!s)return;if(W.__RANDMODE&&W.__rnd)W.__rnd();s=$('mStart');s&&s.click()},30);
 /* ---- larger screens: grow small layouts to a comfortable size ---- */
 var Z=1,NOZ={aim:1,dodge:1,stack:1,react:1,tycoon:1,tapspd:1,stopline:1,wrain:1,rhythm:1};
-function grow(reset){var t=$('table');if(!t||isA||isB||!kit||NOZ[cur]||t.querySelector('canvas:not(#fxc)'))return;
+function grow(reset){var t=$('table');if(!t||isA||isB||!kit||W.__cfit||NOZ[cur]||t.querySelector('canvas:not(#fxc)'))return;
  if(innerWidth<760||innerHeight<560){if(Z!==1){Z=1;t.style.zoom=''}return}
  if($('menu')&&$('menu').classList.contains('on')&&!reset)return;
  if(reset){Z=1;t.style.zoom=''}

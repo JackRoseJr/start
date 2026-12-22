@@ -18,6 +18,8 @@ Everything shared by the games and the home screen lives in `src/`:
 | `covers.js` | Cover art for every game, drawn in code. Add one line to `C` for a new game |
 | `fx.js`, `fx.css` | In-game effects: particles, streaks, dice, roulette wheel, desktop sizing, number keys |
 | `boards.js` | Board games in wood, stone, glass, chalk and paper, with moving pieces |
+| `deck.js`, `glyphs.json` | The house deck: faces, court portraits, card backs, robot opponents, all drawn as vectors |
+| `cards.js`, `cards.css` | Solitaire, card and casino-card tables, gliding cards, the Cards and table chooser |
 | `slab.woff2` | Display font, a subset of Alfa Slab One (SIL Open Font License 1.1), renamed PS Slab |
 
  After editing, run `python3 src/build.py` to write them into `index.html`, then bump the version in `sw.js`.

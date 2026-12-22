@@ -7,6 +7,8 @@ Run:  python3 src/build.py      then bump the cache version in sw.js.
   covers.js home.js home.css slab.woff2       home screen and cover art
   fx.js fx.css                                in-game effects, desktop sizing, dice, wheels
   boards.js                                   board games in wood, stone, glass, chalk and paper
+  deck.js glyphs.json                         the illustrated deck, card backs and robot opponents
+  cards.js cards.css                          solitaire, card and casino-card tables
 """
 import base64
 import datetime
@@ -36,7 +38,9 @@ blocks = {  # id: (tag, type, body)
     'gd__qae': ('script', 'text/plain', read('early.js')),
     'gd__qa': ('script', 'text/plain', read('game.js').replace('__QACSS__', as_js('game.css'))
                + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))
-                + '\n' + read('boards.js')),
+                + '\n' + read('boards.js')
+                + '\n' + read('deck.js').replace('__GLYPHS__', read('glyphs.json').strip())
+                + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))),
     'psslab': ('style', None, slab),
     'pshome': ('style', None, read('home.css')),
     'qahub': ('script', None, read('hub.js')),
@@ -99,6 +103,15 @@ for old, new in (
     swap = 't=t.replace("%s","%s");' % (old.replace('"', '\\"'), new.replace('"', '\\"'))
     if swap not in html:
         html = html.replace(hook, swap + hook, 1)
+
+# card sizes: the old upper limits left tiny cards on big screens
+card = (r"""if(t.indexOf("className='card")>=0){t=t.replace(/,(104|96)\);/,',window.__cwx?__cwx($1):$1);')"""
+        r""".replace(/cw=Math\.min\((\d+),/,'cw=Math.min(window.__cwx?__cwx($1):$1,')"""
+        r""".split('mv(e,8,').join('mv(e,(window.__px?__px():8),').split("l.style.left='8px'").join("l.style.left=(window.__px?__px():8)+'px'")"""
+        r""".replace('pad=6,gap=5;','pad=6,gap=innerWidth>=900?14:5;').replace('gap=cols>10?3:5','gap=innerWidth>=900?(cols>10?5:cols>8?9:14):cols>10?3:5').replace('Math.floor((W-8)/(cw*.9))','Math.floor((W-8)/(cw*(innerWidth>=760?.55:.9)))').replace('mv(e,d.W-cw-10,','mv(e,(d.W>700?d.W/2+cw*1.6:d.W-cw-10),')}""")
+html = re.sub(r'if\(t\.indexOf\("className=\'card"\)>=0\)\{.*?\}(?=var qe=)', '', html, flags=re.S)
+if card not in html:
+    html = html.replace(hook, card + hook, 1)
 
 today = datetime.datetime.now().strftime('%Y-%m-%d')
 html = re.sub(r'Last updated: \d{4}-\d\d-\d\d[^<]*', 'Last updated: ' + today, html, count=1)

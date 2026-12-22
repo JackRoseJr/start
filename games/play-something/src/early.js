@@ -5,6 +5,8 @@ if(window.__qaEarly)return;window.__qaEarly=1;
 var C=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
 if(C){var arc=C.arc;C.arc=function(x,y,r,a,b,c){return arc.call(this,x,y,r<0?0:r,a,b,c)};
  var rg=C.createRadialGradient;C.createRadialGradient=function(x0,y0,r0,x1,y1,r1){return rg.call(this,x0,y0,r0<0?0:r0,x1,y1,r1<0?0:r1)}}
+/* biggest card a table may use: grows with the screen, never below the old size */
+window.__cwx=function(n){if(innerWidth<760)return n;var h=innerHeight,c=window.__cur;if(h<480&&n<90)return Math.round(n*.72);return Math.max(n,Math.round(c==='war'?h*.165:c==='acesup'?h*.15:c==='gin'||c==='oldmaid'||c==='gofish'?h*.138:n===96?h*.17:h*.21))};
 /* audio: remember contexts so they can sleep with the tab and wake on touch */
 var list=window.__qaAudio=[];
 ['AudioContext','webkitAudioContext'].forEach(function(n){var A=window[n];if(!A||!window.Reflect)return;
