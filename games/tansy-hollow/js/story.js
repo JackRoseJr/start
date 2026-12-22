@@ -27,7 +27,7 @@ export async function play(sc,o={}){const S=X.S,keep={t:S.time,w:S.weather,room:
   const wide=cut=>{const d=inR?5.2:Math.max(5.6,3.4+all.length*.75);dir.to(V(mid.x+(inR?.9:1.6),mid.y+(inR?2.5:2.3),mid.z+d),V(mid.x,mid.y+.75,mid.z),cut)};
   // look for an angle, near the way the speaker faces, where nobody else stands in the way
   const on=(p,cut)=>{const h=p.k.tall||1,hx=p.pos.x,hz=p.pos.z,L=2.75;let best=null;for(const da of[0,.45,-.45,.85,-.85,1.25,-1.25]){let a=p.yaw+da;if(inR&&Math.cos(a)<.25)continue;const cx=hx+Math.sin(a)*L,cz=hz+Math.cos(a)*L;let clear=9;for(const q of all){if(q===p)continue;const dx=q.pos.x-hx,dz=q.pos.z-hz,t=clamp((dx*Math.sin(a)+dz*Math.cos(a))/L,0,1.25);clear=Math.min(clear,Math.hypot(dx-Math.sin(a)*L*t,dz-Math.cos(a)*L*t))}const sc1=Math.min(clear,1)*3-Math.abs(da)*.5+Math.cos(a)*.35;if(!best||sc1>best[0])best=[sc1,cx,cz]}
-    if(!best){wide(cut);return}dir.to(V(best[1],p.pos.y+1.36*h+.14,best[2]),V(lerp(hx,mid.x,.18),p.pos.y+1.07*h,lerp(hz,mid.z,.18)),cut)};
+    if(!best){wide(cut);return}dir.to(V(best[1],p.pos.y+1.46*h+.12,best[2]),V(lerp(hx,mid.x,.18),p.pos.y+1.17*h,lerp(hz,mid.z,.18)),cut)};
   wide(true);X.setCine({t:0,f:dir.f});snd.setMood({key:o.song||(sc.lv===5?'tender':'inside'),quiet:0});await sleepMs(120);await fade(false,700);if(sc.n)big(sc.n,sc.w?`${first(sc.w)}’s story`:'',2600);await sleepMs(sc.n?1500:400);
   const L=[...sc.l];let pts=0,last=null;
   while(L.length){const l=L.shift(),i=l.indexOf('|'),w=l.slice(0,i),tx=l.slice(i+1);
