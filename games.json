@@ -40,6 +40,45 @@
         ["Pause", "Start", "Esc"]
       ],
       "credits": "Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
+    },
+    {
+      "id": "tabforge",
+      "title": "TabForge X",
+      "path": "games/tabforge/index.html",
+      "claude": "https://claude.ai/artifact/XxfWGVHdYwLE37gbGmsq87",
+      "tagline": "Write guitar tab, hear it played, then play along with it full screen.",
+      "genres": ["Music", "Guitar"],
+      "version": "X",
+      "added": "2026-12-21",
+      "input": ["Keyboard", "Mouse", "Touch", "Microphone"],
+      "cover": "games/tabforge/art/cover.jpg",
+      "hero": "games/tabforge/art/hero.jpg",
+      "shots": [
+        ["games/tabforge/art/shot1.jpg", "Stage: your part as a highway of notes"],
+        ["games/tabforge/art/shot2.jpg", "Stage as flat tab, running past the tape head"],
+        ["games/tabforge/art/shot3.jpg", "The editor, with fretboard, keyboard and tracks"],
+        ["games/tabforge/art/shot4.jpg", "The tuner and the practice coach, on night paper"],
+        ["games/tabforge/art/shot5.jpg", "Find reaches any command or song"]
+      ],
+      "about": [
+        "A guitar tab editor and player. It opens Guitar Pro, MIDI, MusicXML and text tab, and comes with a library of 7,721 songs.",
+        "Stage turns any part into notes on tape, moving toward a tape head. Turn on the microphone and it marks each note you hit or miss, then names the bars to practise.",
+        "Practice loops the bars you choose and speeds up step by step. There are also 500 lessons per instrument, chord and scale charts, and a tuner."
+      ],
+      "features": ["7,721 songs", "Play-along Stage", "Microphone scoring", "Practice coach", "Tuner", "Lessons for 26 instruments and tunings"],
+      "controls": [
+        ["Play, pause", "", "Space"],
+        ["Stage", "", "G"],
+        ["Practice", "", "J"],
+        ["Tuner", "", "U"],
+        ["Find anything", "", "F"],
+        ["Highway or tape, in Stage", "", "V"],
+        ["Listen, in Stage", "", "K"],
+        ["Mute my part, in Stage", "", "M"],
+        ["Loop section, in Stage", "", "L"],
+        ["All shortcuts", "", "F1"]
+      ],
+      "credits": "By Jack Orville Rose Jr. TimGM6mb SoundFont by Tim Brechbill, GPL-2. Neural Amp Modeler by Steven Atkinson and TONE3000, MIT. ManicRulesGuitar 3.0 opens from the ScaleApp menu."
     }
   ]
 }

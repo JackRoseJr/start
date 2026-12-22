@@ -7,6 +7,7 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | Game | Folder |
 | --- | --- |
 | **Rally!!** Rally driving on 156 real West Virginia roads | `games/rally/` |
+| **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
 
 ## Run it
 
@@ -52,5 +53,6 @@ parent.postMessage({ type: 'library:exit' }, location.origin);
 
 ## Credits
 
+- TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json` and `games/rally/more.json` are derived from it.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN, so Rally!! needs an internet connection the first time.

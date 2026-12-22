@@ -1,0 +1,11 @@
+// compare playback note onsets: TabForge buildEvents vs alphaTab MidiFileGenerator
+import * as at from '@coderline/alphatab'; import { chromium } from 'playwright'; import fs from 'fs'; import path from 'path';
+const b = await chromium.launch(), p = await b.newPage(); await p.goto('file:///home/claude/gp/dist/index.html'); await p.waitForTimeout(600);
+for (const f of process.argv.slice(2)) { let score; try { score = at.importer.ScoreLoader.loadScoreFromBytes(new Uint8Array(fs.readFileSync(f))); } catch (e) { console.log(path.basename(f).slice(0, 40).padEnd(41), 'alphaTab cannot read'); continue; }
+  const ons = []; let end = 0; const h = { addTimeSignature() { }, addRest() { }, addNote(track, start, length, key) { ons.push(track + ':' + start + ':' + key); }, addControlChange() { }, addProgramChange() { }, addTempo() { }, addBend() { }, addNoteBend() { }, finishTrack(t, tick) { end = Math.max(end, tick); }, addTickShift() { }, addMetronome() { } }; const hp = new Proxy(h, { get: (t, k) => k in t ? t[k] : () => { } });
+  try { new at.midi.MidiFileGenerator(score, null, hp).generate(); } catch (e) { console.log(path.basename(f).slice(0, 40).padEnd(41), 'alphaTab gen failed', e.message.slice(0, 60)); continue; }
+  const mine = await p.evaluate(async (b64) => { const u = Uint8Array.from(atob(b64), c => c.charCodeAt(0)), s = (u[0] === 66 || u[0] === 80) ? await GP7.parse(u) : GPCore.parse(u), E = GPCore.buildEvents(s), order = GPCore.playOrder(s); let len = 0; order.forEach(i => len += GPCore.measureTicks(s.headers[i])); return { ev: E.events.filter(e => !e.tie).map(e => e.track + ':' + e.tick + ':' + e.midi), len, bars: order.length }; }, fs.readFileSync(f).toString('base64'));
+  const A = new Map(); ons.forEach(k => A.set(k, (A.get(k) || 0) + 1)); let hit = 0; mine.ev.forEach(k => { const c = A.get(k) || 0; if (c) { hit++; A.set(k, c - 1); } });
+  const miss = mine.ev.filter(k => !ons.includes(k)).slice(0, 3), extra = [...A.entries()].filter(e => e[1] > 0).map(e => e[0]).slice(0, 3);
+  console.log(path.basename(f).slice(0, 40).padEnd(41), `mine ${mine.ev.length} at ${ons.length} match ${hit} (${(hit / Math.max(1, Math.max(mine.ev.length, ons.length)) * 100).toFixed(1)}%) len ${mine.len}/${end}` + (hit < Math.max(mine.ev.length, ons.length) ? ` | only mine: ${miss.join(' ')} | only at: ${extra.join(' ')}` : '')); }
+await b.close();

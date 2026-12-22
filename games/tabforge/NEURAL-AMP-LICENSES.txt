@@ -1,0 +1,62 @@
+TabForge neural amps (TabForgeNAM.js)
+
+TabForgeNAM.js contains:
+  - The Neural Amp Modeler engine (NeuralAmpModelerCore) compiled to WebAssembly,
+    and its AudioWorklet, from neural-amp-modeler-wasm 4.0.0 by TONE3000.
+  - Seven amp captures from the neural-amp-modeler-wasm library:
+    Roland JC-120, Ampeg V-2, Fender Deluxe Reverb, Vox AC10,
+    Dumble Overdrive Special, Marshall JCM800, EVH 5153 (5153 by @pippress).
+  - Four cabinet impulse responses from the same library:
+    Celestion G12 Vintage, Mesa 4x12 OS, Eminence Governor, Ampeg 8x10.
+  Source: https://github.com/tone-3000/neural-amp-modeler-wasm
+          https://github.com/sdatkinson/NeuralAmpModelerCore
+  The amp and cabinet names identify the gear that was captured; TabForge is
+  not connected with or endorsed by those makers.
+
+----------------------------------------------------------------------------
+neural-amp-modeler-wasm
+MIT License
+
+Copyright (c) 2026 TONE3000
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+NeuralAmpModelerCore
+MIT License
+
+Copyright (c) 2023 Steven Atkinson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

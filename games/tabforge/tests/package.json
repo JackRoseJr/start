@@ -1,0 +1,7 @@
+{
+  "name": "tabforge-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node smoke.mjs" },
+  "dependencies": { "@coderline/alphatab": "*", "playwright": "*" }
+}
