@@ -35,14 +35,14 @@ A launcher for browser games. Open `index.html`, pick a game, press Play. It tra
 | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | `games/doing-time/` |
 | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | `games/wild-and-wonderful/` |
 | **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | `games/manufacturing-point/` |
-| **Layer Shift** A first-person 3D print shop with 155 machines | `games/3d-sims/layershift/` |
-| **PrintLab** Build a 3D printer step by step, then slice and print on it | `games/3d-sims/printlab/` |
-| **PrintFarm** Run a farm of up to 64 3D printers | `games/3d-sims/printfarm/` |
-| **HomeFix 3D** Diagnose and fix plumbing, electrical, car and building jobs | `games/3d-sims/homefix3d/` |
-| **Offcut Workshop** A walkable woodshop with 525 plans | `games/3d-sims/offcut-workshop/` |
-| **Library** A nine-floor library and 40 more from around the world | `games/hollowbrook-library/` |
-| **LabSim** Five 3D science labs with 576 topics | `games/biosim-3d/` |
-| **Calculator Museum** A 3D hall of 51 working calculators | `games/calculator-museum/` |
+| **Layer Shift** A 3D print shop with 155 machines and five-minute Rush Hour shifts | `games/3d-sims/layershift/` |
+| **PrintLab** Build a 3D printer, take orders for it and film the prints | `games/3d-sims/printlab/` |
+| **PrintFarm** Grow a print farm from nine printers to 64 | `games/3d-sims/printfarm/` |
+| **HomeFix 3D** Five house calls a day, or 400 jobs at your own pace | `games/3d-sims/homefix3d/` |
+| **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | `games/3d-sims/offcut-workshop/` |
+| **Hollowbrook Library** A nine-floor library by day, lost pages by flashlight at night | `games/hollowbrook-library/` |
+| **LabSim** Five 3D science labs, 576 topics and a timed field test | `games/biosim-3d/` |
+| **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | `games/calculator-museum/` |
 | **Polyglot** Six languages side by side, with 50 lessons and 20 games | `games/polyglot/` |
 | **Bible Verses** A King James Bible reader with notes, devotionals and prayers | `games/bible-verses/` |
 | **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | `games/dead-mile/` |
@@ -58,7 +58,7 @@ The six play-along apps share `games/practice-deck/` (loops, slow-down, listenin
 
 Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
 
-Layer Shift, PrintLab, PrintFarm, HomeFix 3D and Offcut Workshop share the `shared/`, `shapes-pack-1/` and `offline-fonts/` folders in `games/3d-sims/`, so keep that folder together.
+Layer Shift, PrintLab, PrintFarm, HomeFix 3D and Offcut Workshop share the `shared/`, `shapes-pack-1/` and `offline-fonts/` folders in `games/3d-sims/`, so keep that folder together. Hollowbrook Library, LabSim and Calculator Museum also use `games/3d-sims/shared/deck.js` for their menu and controller support. PrintFarm needs `printlab/` next to it. After editing `games/hollowbrook-library/source/p6a.js` or `games/biosim-3d/src/fieldtest.js`, run the build script beside it.
 
 ## Run it
 
@@ -113,7 +113,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 
 ## Credits
 
-- Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository, and LabSim its film from `app-data`.
+- Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository. Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
 - DoingTime is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/doing-time); the files added or changed since 3.0 are in `games/doing-time/src/`. It carries its own copy of three.js (MIT) and the Barlow Semi Condensed and Saira Stencil One typefaces (SIL Open Font License 1.1), with licenses in `games/doing-time/licenses/`.
