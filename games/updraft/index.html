@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Updraft</title>
+<meta name="description" content="Two-on-two arcade basketball on dark city rooftops, where floor vents launch you at the rim and rival crews learn how you play.">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body data-scr="load">
+<canvas id="gl" tabindex="-1" aria-label="Updraft game view"></canvas>
+<div id="load"><h1>Updraft</h1><div class="sock"><i id="bar"></i></div><p id="lt">Loading</p></div>
+
+<section class="scr" id="title" hidden><h1 aria-label="Updraft"><span>U</span><span>P</span><span>D</span><span>R</span><span>A</span><span>F</span><span>T</span></h1><p>Two-on-two rooftop basketball where the floor throws you at the rim.</p><nav><button class="go" id="go" data-act="play" data-focus>Play</button><button data-act="how">How to play</button><button data-act="library" id="lib" hidden>Back to the library</button></nav></section>
+
+<section class="scr" id="setup" hidden>
+ <header><button data-act="home">Back</button><div class="seg" role="group" aria-label="Mode"><button data-set="mode:quick">Quick match</button><button data-set="mode:ladder">Ladder</button><button data-set="mode:two">Two players</button></div></header>
+ <div class="crews"><article id="ca"><small></small><div class="nm"><button class="ar" data-step="crew:-1" aria-label="Previous crew">&#8249;</button><h2></h2><button class="ar" data-step="crew:1" aria-label="Next crew">&#8250;</button></div><em class="sty"></em><p></p><div class="st"></div></article>
+ <article id="cb"><small></small><div class="nm"><button class="ar" data-step="foe:-1" aria-label="Previous opponent">&#8249;</button><h2></h2><button class="ar" data-step="foe:1" aria-label="Next opponent">&#8250;</button></div><em class="sty"></em><p></p><div class="st"></div></article></div>
+ <footer><div class="seg" id="ocourt" role="group" aria-label="Court"><button data-set="court:0">Storm Roof</button><button data-set="court:1">Harbor Dusk</button><button data-set="court:2">Night Stack</button></div><div class="seg" id="odiff" role="group" aria-label="Difficulty"><button data-set="diff:0">Easy</button><button data-set="diff:1">Medium</button><button data-set="diff:2">Hard</button><button data-set="diff:3">Legend</button></div><div class="seg" role="group" aria-label="Quarter length"><button data-set="len:60">1 min</button><button data-set="len:90">1:30</button><button data-set="len:150">2:30</button></div><button class="go" data-act="start" data-focus>Tip off</button></footer>
+</section>
+
+<section class="scr card" id="how" hidden><div><h2>How to play</h2>
+ <div class="cols"><table><tr><th>Action</th><th>Keys</th><th>Gamepad</th></tr><tr><td>Move</td><td>WASD or arrows</td><td>Left stick</td></tr><tr><td>Shoot, or jump on defense</td><td>K or Space</td><td>A or X</td></tr><tr><td>Pass, or steal on defense</td><td>J</td><td>B or Y</td></tr><tr><td>Turbo</td><td>Hold Shift or L</td><td>Right trigger</td></tr><tr><td>Spin or fake with the ball, switch defender without it</td><td>Q or I</td><td>Left bumper</td></tr><tr><td>Camera, pause</td><td>C, P</td><td>Start</td></tr></table>
+ <ul><li><b>Shoot:</b> hold, then let go at the top of your jump. The white mark on the meter is perfect.</li><li><b>Dunk:</b> turbo and shoot near the hoop.</li><li><b>Vents:</b> when one blows, turbo and shoot while standing on it. Sky dunks are worth 3.</li><li><b>Lob:</b> turbo and pass when your own name tag turns orange and reads &ldquo;Lob open&rdquo;.</li><li><b>Spin and fake:</b> press Q while moving to spin past a defender, or standing still to fake a shot and make them jump.</li><li><b>Rivals adapt:</b> lean on one kind of basket and good opponents will move to stop it. Mix it up.</li><li><b>Check:</b> turbo and steal knocks a rival down.</li><li><b>Tailwind:</b> big plays fill your windsock. Full means 12 seconds of endless turbo, hotter shooting and every vent open for you.</li><li><b>Two players:</b> player 1 uses WASD, F, G, left Shift, R. Player 2 uses arrows, K, L, right Shift, O.</li></ul></div>
+ <button class="go" data-act="back" data-focus>Got it</button></div></section>
+
+<section class="scr card" id="pause" hidden><div class="nar"><h2>Paused</h2><button class="go" data-act="resume" data-focus>Resume</button><button data-act="restart">Restart match</button><button id="ocam" data-act="cam"></button><button id="omus" data-act="music"></button><button id="osfx" data-act="sfx"></button><button id="oslow" data-act="slow"></button><button id="oq" data-act="q"></button><button data-act="how">How to play</button><button data-act="home">Leave match</button></div></section>
+
+<section class="scr card" id="result" hidden><div><h2 id="rt"></h2><div id="rs"></div><div class="scroll"><table id="rb"></table></div><nav><button class="go" id="rn" data-act="next" data-focus>Rematch</button><button data-act="play">Change crews</button><button data-act="home">Title</button></nav></div></section>
+
+<div id="hud" hidden>
+ <div id="top"><div class="tm" id="t0"><span id="n0"></span><b id="s0">0</b><div class="sock"><i id="l0"></i></div></div><div id="mid"><b id="ck"></b><span id="rd"></span><em id="sc"></em></div><div class="tm r" id="t1"><b id="s1">0</b><span id="n1"></span><div class="sock"><i id="l1"></i></div></div></div>
+ <button id="pz" data-act="pause" aria-label="Pause"><i></i><i></i></button>
+ <div class="tag" id="g0" hidden><span></span><u>Lob open</u></div><div class="tag" id="g1" hidden><span></span><u>Lob open</u></div>
+ <div id="mt" hidden><div><i id="mf"></i></div><span id="mw"></span></div>
+ <div id="call" aria-live="polite"></div><div id="hint"></div>
+ <div id="pads"><div id="joy"><i id="nub"></i></div><div id="btn"><button data-t="q" id="bq">Switch</button><button data-t="t">Turbo</button><button data-t="p" id="bp">Pass</button><button data-t="s" id="bs">Shoot</button></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body></html>

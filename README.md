@@ -93,6 +93,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
 |  | **Time Served** Life inside the US justice system, as a prisoner or as an officer | Life sims | `games/time-served/` |
 | **U** | **The Unrung Bell** A cozy 16-bit adventure across a valley and its silent twin, with 14 levels and four art styles | Adventure | `games/unrung-bell/` |
+|  | **Updraft** Two-on-two rooftop basketball, where floor vents throw you at the rim and rivals learn how you play | Arcade and collections | `games/updraft/` |
 | **W** | **A Walk in the Woods** A stroll through 500 places in living light or 355 painted styles, with furnished houses, a camera and field notes | Walking and exploring | `games/walk-in-the-woods/` |
 |  | **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | Adventure | `games/river-turns/` |
 |  | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | Adventure | `games/wick/` |
@@ -203,3 +204,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Racing World - The Big One is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/racing-world/vendor/`) and the Saira and Saira Extra Condensed typefaces (SIL Open Font License 1.1, `games/racing-world/fonts/`). Its drivers, sponsors, tracks and sounds are made up and made in code, and it is not connected with any racing series.
 - The Unrung Bell is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/unrung-bell/src/`. Its lettering is Jersey 15, under the SIL Open Font License 1.1, in `games/unrung-bell/FONT_LICENSE.txt`.
 - Zuzu and the Wind-Up Isles is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/zuzu/src/`. It carries its own copy of three.js (MIT) and the Galindo and Grandstander typefaces (SIL Open Font License 1.1), listed in `games/zuzu/LICENSES.txt`.
+- Updraft is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/updraft/vendor/`) and the Barlow and Big Shoulders Display typefaces (SIL Open Font License 1.1, `games/updraft/fonts/`). Its crews, courts, music and sounds are made in code.

@@ -5386,6 +5386,49 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Galindo and Grandstander typefaces are under the SIL Open Font License 1.1.",
       "readme": "A cozy 3D platformer trilogy starring a honey badger: 68 levels, 14 bosses and five art styles"
+    },
+    {
+      "id": "updraft",
+      "title": "Updraft",
+      "path": "games/updraft/index.html",
+      "claude": "https://claude.ai/artifact/Hhh2yFmM1kwEyQyrxNkCSb",
+      "tagline": "Two-on-two rooftop basketball, where floor vents throw you at the rim and rivals learn how you play.",
+      "kind": "game",
+      "categories": ["Arcade and collections"],
+      "keywords": ["basketball", "sports", "hoops", "dunk", "two player", "street", "rooftop", "night", "slam", "alley-oop"],
+      "genres": ["Sports", "Arcade"],
+      "version": "1.2",
+      "added": "2026-12-22",
+      "input": ["Controller", "Keyboard", "Touch"],
+      "cover": "games/updraft/art/cover.jpg",
+      "hero": "games/updraft/art/hero.jpg",
+      "shots": [
+        ["games/updraft/art/shot1.jpg", "A sky dunk off a floor vent"],
+        ["games/updraft/art/shot5.jpg", "Paper Lanterns finish at the rim on Night Stack"],
+        ["games/updraft/art/shot6.jpg", "Tailwind: every vent is open for the Soot Foxes"],
+        ["games/updraft/art/shot4.jpg", "A jumper over Stormglass at Harbor Dusk"],
+        ["games/updraft/art/shot2.jpg", "Spinning past a defender"],
+        ["games/updraft/art/shot3.jpg", "A hard check in the paint"],
+        ["games/updraft/art/shot7.jpg", "Eight crews, each with its own habits"]
+      ],
+      "about": [
+        "Fast two-on-two basketball on city rooftops after dark. The courts have giant fans in the floor. Shoot with turbo while one is blowing and it launches you at the rim, for three points if you finish. Shove, steal, spin past people and throw lobs. Big plays fill your windsock, and a full one gives your crew twelve seconds of endless turbo with every vent open.",
+        "Rival crews run real plays and keep the ones that work. Each has a style: the Boilerworks shove, the Kitewrights shoot from deep, the Night Ferry runs. On Medium and up they also notice how you like to score and move to stop it.",
+        "Play a quick match, climb a ladder of seven crews that ends with Stormglass, or share a keyboard or two controllers with a friend."
+      ],
+      "features": ["8 crews, 16 players", "3 rooftop courts", "Four levels of rival", "Rivals that adapt", "Seven-step ladder", "Two players on one screen", "Broadcast and chase cameras", "Works offline"],
+      "controls": [
+        ["Move", "Left stick", "WASD or arrows"],
+        ["Shoot, or jump on defense", "A or X", "K or Space"],
+        ["Pass, or steal on defense", "B or Y", "J"],
+        ["Turbo", "RT or RB", "Shift or L"],
+        ["Dunk", "RT + A near the hoop", "Shift + K near the hoop"],
+        ["Lob, or shove on defense", "RT + B", "Shift + J"],
+        ["Spin or fake, or switch player", "LB", "Q or I"],
+        ["Change camera", "", "C"],
+        ["Pause", "Start", "P or Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The crews, players and courts are made up, and everything in it is drawn and sounded in code. 3D graphics by three.js."
     }
   ]
 }
