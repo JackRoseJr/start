@@ -1,6 +1,6 @@
-# LabSim: ninety-nine interactive labs in the browser
+# LabSim: one hundred interactive labs in the browser
 
-A single-page 3D simulator with 1,140 topics across ninety-nine labs:
+A single-page 3D simulator with 1,146 topics across one hundred labs:
 
 | Lab | Topics |
 |---|---|
@@ -103,6 +103,7 @@ A single-page 3D simulator with 1,140 topics across ninety-nine labs:
 | **AirportSim**: airport | 6 topics: runway numbers, approach lights, wake turbulence, baggage sorting, security X-rays, de-icing |
 | **StageSim**: theatre | 6 topics: the fly tower, the revolve, coloured shadows, ancient theatres, sightlines, stage fog |
 | **CircusSim**: circus | 6 topics: juggling, spinning plates, the teeterboard, the tightrope, the trapeze, the human cannonball |
+| **DetectiveSim**: detective work | 6 topics: fingerprints, writing on the page below, footprints, cracks in glass, cooling tea, the odds in court |
 
 Each topic includes:
 - a live 3D simulation with controls
@@ -115,13 +116,13 @@ Each topic includes:
 
 ## How it is laid out
 
-LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the ninety-nine labs grouped by family. On a phone the plate stays in view while the page scrolls.
+LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the one hundred labs grouped by family. On a phone the plate stays in view while the page scrolls.
 
 SoundSim has a Listen box on each topic that plays what the model shows. It is off until you tick it.
 
 Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
-Search covers all ninety-nine labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
+Search covers all one hundred labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
 ## Run it
 
@@ -129,7 +130,7 @@ Open `index.html` in a modern browser. No build step or server is needed.
 
 ## Files
 
-- `index.html`: the whole app. In the labs from AstroSim to CircusSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
+- `index.html`: the whole app. In the labs from AstroSim to DetectiveSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
 - `demo.mp4` (on the `app-data` branch), `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
