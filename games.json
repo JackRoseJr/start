@@ -776,6 +776,60 @@
       "credits": "Produced by Jack Orville Rose Jr. The car, crew and places are made up, and everything in it is drawn and sounded in code. 3D graphics by three.js."
     },
     {
+      "id": "racing-world",
+      "title": "Racing World - The Big One",
+      "path": "games/racing-world/index.html",
+      "claude": "https://claude.ai/artifact/UkxWd9YJ34mFSj35x7VhV5",
+      "tagline": "Stock cars, 54 ovals, 24-car draft packs, and the wreck everyone sees coming.",
+      "kind": "game",
+      "categories": ["Racing"],
+      "keywords": ["stock car", "oval", "superspeedway", "short track", "drafting", "pit stops", "crashes", "career", "replays", "last lap"],
+      "genres": ["Racing", "Stock car"],
+      "version": "3.0",
+      "added": "2026-12-23",
+      "input": ["Controller", "Keyboard", "Touch"],
+      "cover": "games/racing-world/art/cover.jpg",
+      "hero": "games/racing-world/art/hero.jpg",
+      "shots": [
+        ["games/racing-world/art/shot1.jpg", "Up on its nose at Thunder Gulf"],
+        ["games/racing-world/art/shot2.jpg", "Three wide to the line at Cahaba Valley"],
+        ["games/racing-world/art/shot3.jpg", "Under the big wheel at Boardwalk"],
+        ["games/racing-world/art/shot4.jpg", "A fuel cell goes up in the middle of the pack"],
+        ["games/racing-world/art/shot5.jpg", "The pack at sundown, Red Rock"],
+        ["games/racing-world/art/shot6.jpg", "Out of turn four at Quarry Mile"],
+        ["games/racing-world/art/shot7.jpg", "From the driver’s seat at Sawtooth"],
+        ["games/racing-world/art/shot9.jpg", "Over the wall at the Iron Bowl"],
+        ["games/racing-world/art/shot8.jpg", "Pick from 54 tracks and watch the pack run each one"]
+      ],
+      "about": [
+        "Race in packs of up to 24 cars on 54 made-up ovals, from three-mile superspeedways to bullrings under half a mile, plus five-cornered and three-cornered oddities. Tuck into the draft, push the car ahead, and try to be somewhere else when somebody gets turned.",
+        "Every driver races in their own way. Aces set up slingshots, bullies use the bumper, patient drivers save their tires and closers wait for the end. Wreck one and they will remember. Cars crumple, shed parts, catch the fence and burn, and the best wrecks come back as replays.",
+        "A career runs 12, 24 or 36 races a season, with sponsors, upgrades and rivals. There are also single races with pit stops and stages, last-lap shootouts, ten challenges and a mode that scores you on the size of the pileup."
+      ],
+      "features": [
+        "54 tracks",
+        "24 drivers with their own racing styles",
+        "Seasons of up to 36 races",
+        "Tires, fuel, engine heat and pit stops",
+        "Cars that crumple and lose parts",
+        "Five camera views",
+        "Replays from any camera",
+        "Day, golden hour and night",
+        "Works offline"
+      ],
+      "controls": [
+        ["Steer", "Left stick", "A / D or arrows"],
+        ["Throttle", "RT", "W or up"],
+        ["Brake", "LT", "S, down or Space"],
+        ["Change camera", "Y", "C"],
+        ["Look behind", "RB", "B"],
+        ["Call a pit stop", "D-pad down or LB", "F"],
+        ["Rewind six seconds", "X", "R"],
+        ["Pause", "Start", "P or Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Every driver, sponsor and track is made up, and it is not connected with any racing series. The cars, tracks, crashes and sounds are made in code. 3D graphics by three.js (MIT). Lettering is Saira and Saira Extra Condensed (SIL Open Font License 1.1)."
+    },
+    {
       "id": "street-illegal-rally",
       "title": "Street Illegal Rally",
       "path": "games/street-illegal-rally/index.html",
