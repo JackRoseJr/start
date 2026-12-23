@@ -35,6 +35,8 @@ screen 0
 5 23,77 Build, Units, Design, Research: The four things you do when you are not shooting.
 6 65,90 Buildings: With what each one costs. A gray one is not ready yet.
 7 85,77 Next truck: Finds you a truck that is doing nothing.
+## More room to look
+Press M, or Hide menu, to fold the bottom menu down to one row. Press it again to get it back, or pick Build, Units or Research. The mouse wheel and the + and - buttons bring the camera closer, and it stays roughly where you like it next time.
 ## The music
 Every map has its own. It stays calm while you build, gets loud when somebody starts shooting, and has an alarm in it when headquarters is hit. If you would rather have the lift music, it is under Audio in the pause menu. I did not ask why.
 # Using the Controller

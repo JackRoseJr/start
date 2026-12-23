@@ -1394,7 +1394,7 @@
         "Real-time strategy",
         "Comedy"
       ],
-      "version": "5.1",
+      "version": "5.2",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -1437,7 +1437,7 @@
         "Drill for oil, build a base and bolt together tanks that no engineer would sign for. Your adviser is DOLORES, who has asked for a transfer. Your opponent is Gary, who has a management style.",
         "Fight a ten-mission campaign where your research, your designs and your best survivors come with you, or play skirmishes on ten maps. Then leave Earth for the Moon, Mars, Europa, Enceladus, Titan and Ganymede, each with its own rules, hazards and ways to win.",
         "Every map has its own industrial soundtrack, which picks up when the shooting starts and again when headquarters is hit. The old lift music is still there, under Audio in the pause menu.",
-        "The game saves in this browser by itself. It is heavy on the graphics card, so there is a Potato setting on the title screen."
+        "The game saves in this browser by itself. It is heavy on the graphics card, so it lowers its own resolution when it has to and puts it back when it can, and there is a Potato setting on the title screen."
       ],
       "features": [
         "Ten-mission campaign",
@@ -1484,6 +1484,11 @@
           "Build, units, research",
           "D-pad left / right / down",
           "B, U, V"
+        ],
+        [
+          "Hide or show the bottom menu",
+          "Hide menu button, D-pad opens it",
+          "M"
         ],
         [
           "Design a vehicle",
