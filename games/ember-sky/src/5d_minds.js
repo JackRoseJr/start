@@ -15,7 +15,7 @@ const Mind={loss:new Float32Array(8),spread:22,acc:v3(),pv:v3(),jam:0,t:0,seenW:
   // foot soldiers cut off on a ledge give up; when only one or two are left they stop being clever, so the end of a fight does not drag
   {let n=0;for(const e of E)if(e.team===1&&!e.dead&&e.d.count!==false&&!e.d.hum)n++;if(this.few>32)for(const e of E)if(e.team===1&&!e.dead&&e.d.inf&&e.p.distanceTo(G.pl.p)>90){kill(e);break}this.few=n>0&&n<=2?(this.few||0)+dt:0}
   this.jam=0;for(const e of E)if(e.k==='siren'&&!e.dead){const d=e.p.distanceTo(p.p);this.jam=max(this.jam,ss(520,340,d))}
-  this.t-=dt;if(this.t>0)return;this.t=.5;const F=E.filter(e=>FLY[e.k]&&!e.dead);if(!F.length){this.gt=0;return}
+  this.t-=dt;if(this.t>0)return;this.t=.5;const F=E.filter(e=>FLY[e.k]&&!e.dead&&!e.sw);if(!F.length){this.gt=0;return}
   // choose a side for each: away from past losses, away from your sights, away from each other
   const used=new Float32Array(8),ly=p.yaw;for(const e of F)if(e.st===0&&e.slot!==undefined)used[e.slot]++;
   let far=0,near=0;for(const e of F){const D=e.p.distanceTo(p.p);if(e.st===0&&D>440)far++;else near++;if(e.slot===undefined||e.st===1&&!e.rs){e.rs=1;let b=0,bs=1e9;const cur=this.sec(e.p.x-p.p.x,e.p.z-p.p.z);for(let s=0;s<8;s++){const a=(s+.5)*PI/4,k=cos(a-ly),d=abs(wrap((s-cur)*PI/4));const v=this.loss[s]*1.1+used[s]*1.4+(k>0?k*1.5:k*.7)+d*.55+random()*.9;if(v<bs){bs=v;b=s}}e.slot=b;used[b]++}if(e.st===0)e.rs=0}

@@ -90,6 +90,8 @@ fig 9
 - **Carrier:** the largest of them.
 ## They are paying attention
 They come from several sides at once, and stay away from the places where you keep shooting them down.
+Hit a swarm hard and it breaks off. That is not the end of it. They gather out of your fire, usually on a side you are not watching, and come back together: some for you, the rest for your base.
+$ When the radio says they are pulling back, find them on the radar before they return.
 # The Other Side
 fig 5
 Twelve missions in a Dart, a Skimmer, a Lantern and a Strider. Everything that worked against them now works against you.
