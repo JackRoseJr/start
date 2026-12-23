@@ -211,7 +211,7 @@ const ROOMS=RM.map(r=>({id:r[0],n:r[1],w:r[2],d:r[3],wall:r[4].split(','),floor:
 const HW={}; // half-widths, so parts on a wall never overlap
 Object.assign(World,{
  async tour(id,prog){let k=roomAt(id);if(k<0)k=Math.random()*ROOMS.length|0;const n=ROOMS.length,L=[ROOMS[(k+n-1)%n],ROOMS[k],ROOMS[(k+1)%n]];this.clear();this.kind='back';this.tourId=ROOMS[k].id;const S=View.S;S.background=new THREE.Color('#050506');S.fog=new THREE.Fog('#0b0c0f',18,48);View.U.grade.value.set(1.01,1,.98);this.follow=1;
-  const W=L.map(r=>r.w),x0=-W[1]/2,x1=W[1]/2,X=[[x0-W[0],x0],[x0,x1],[x1,x1+W[2]]];this.doors=[x0,x1];this.rects=[];const steel=M('#5b5f63',.45,.8),H=3.3,DH=2.3,DW=1.05;
+  const W=L.map(r=>r.w),x0=-W[1]/2,x1=W[1]/2,X=[[x0-W[0],x0],[x0,x1],[x1,x1+W[2]]];this.doors=[x0,x1];this.rects=[];const steel=M('#5b5f63',.45,.8),H=CEIL,DH=2.3,DW=1.05;
   const plane=(w,h,m,x,y,z,ry=0,rx=0)=>{const q=this.add(new THREE.PlaneGeometry(w,h),m,x,y,z,{cast:false});q.rotation.set(rx,ry,0,'YXZ');return q};
   L.forEach((r,i)=>{const[a,b]=X[i],c=(a+b)/2,w=r.w,z0=-r.d/2-.2,z1=r.d/2-.2,D=r.d;this.rects.push([a+(i?.12:.35),b-(i<2?.12:.35),z0+.30,z1-.28]);if(i<2)this.rects.push([b-.9,b+.9,-DW+.33,DW-.33]);
    const fm=surfF(r.floor),wm=surfW(r.wall),ZF=z1+6.5,DF=ZF-z0; // the room carries on behind the camera

@@ -59,15 +59,19 @@ class Rig{
     const e=st.e;e[0]=v[6]+ad.b;e[1]=v[7]+ad.t;e[2]=v[8]+ad.s;e[3]=v[9]+ad.hp+this.lookP;e[4]=v[10]+ad.hy+this.look;e[5]=v[11];e[6]=v[12];e[7]=v[13];if(SX){e[0]+=SX[0];e[1]+=SX[1];e[2]+=SX[2];e[3]+=SX[3];e[4]+=SX[4];e[5]+=SX[5]}
     let fu=1,F=this.fade;if(F){this.fT+=dt;fu=smooth(this.fT/this.fD);if(this.fT>=this.fD){F=this.fade=null;fu=1}else{const K=.075*(1-Math.exp(-this.fT/.075));F.K=K;P.lerp(MT.copy(F.P).addScaledVector(F.vP,K),1-fu);Q.slerp(MQ.setFromAxisAngle(F.ax,F.wv*K).multiply(F.Q),1-fu);for(let i=0;i<8;i++)e[i]=lerp(F.e[i]+F.vE[i]*K,e[i],fu)}}
     const wg=this.sway(dt,P,qr).p;const ex=this.ex||0;this.br+=dt*(2.1+2.6*ex);const bz=clamp(wg[2]*58,-11,11),bx=clamp(wg[0]*50,-9,9),bq=Math.sin(this.br)*(.9+2.4*ex),E0=[e[0],e[2],e[3]];
-    let p1,q1,p2,q2;const E1=eq(_q(),(e[0]-bz+bq)*.45,e[1]*.4,(e[2]+bx)*.45),E2=eq(_q(),(e[0]-bz+bq)*.55,e[1]*.6,(e[2]+bx)*.55),fy=this.cap&&!this.noRest?(floorAt?floorAt(P.x,P.z):rp.y):null;
+    /* people fold at the hips: the pelvis tips first and slides back over the heels, and the back only curves for what is left */
+    const Q0=Q.clone(),P0=P.clone();let lift=0;const upr=clamp(T1.set(0,1,0).applyQuaternion(Q).y*1.25),B0=e[0],hs=B0>0?lerp(.16,.30+.34*smooth(B0/75),upr):lerp(.10,.30,upr),pb=B0*hs,pt=e[1]*.20*upr,ps=e[2]*.22*upr;let Qp=Q;
+    if(Math.abs(pb)+Math.abs(pt)+Math.abs(ps)>.05){const hc=T2.set(0,-.045*s,0).applyQuaternion(Q).clone();Qp=Q.clone().multiply(eq(QB,pb,pt,ps));const back=(B0>0?.0024:.0016)*B0*upr*s;P.add(hc).sub(T2.set(0,-.045*s,0).applyQuaternion(Qp)).add(T2.set(-e[2]*.0016*upr*s,-Math.abs(back)*.10,-back).applyQuaternion(Q))}Q.copy(Qp);
+    const rb=B0-pb,rt=e[1]-pt,rs=e[2]-ps;this.bend=rb;this.bside=rs;
+    let p1,q1,p2,q2;const E1=eq(_q(),(rb-bz+bq)*.48,rt*.4,(rs+bx)*.5),E2=eq(_q(),(rb-bz+bq)*.52,rt*.6,(rs+bx)*.5),fy=this.cap&&!this.noRest?(floorAt?floorAt(P.x,P.z):rp.y):null;
     /* a trunk rests on its own thickness: heavy people lie higher than thin ones and nobody sinks into the mat */
-    for(let it=0;it<3;it++){this.set('hips',P,Q);p1=T1.copy(this.o.spine).applyQuaternion(Q).add(P).clone();q1=Q.clone().multiply(E1);this.set('spine',p1,q1);p2=T1.copy(this.o.chest).applyQuaternion(q1).add(p1).clone();q2=q1.clone().multiply(E2);this.set('chest',p2,q2);if(fy==null||P.y-fy>.45*s&&p2.y-fy>.45*s)break;let up=0;for(const n of['hips','spine','chest']){const c=this.cap[n],R=this.rot[c.b],d=T3.set(0,-1,0).applyQuaternion(MQ.copy(R).invert()),sp=c.r*.90*s*Math.hypot(d.x*c.k,d.y*.55,d.z),y=T4.copy(c.e).multiplyScalar(.5*s).applyQuaternion(R).add(this.pos[c.b]).y;up=Math.max(up,fy+sp-y)}if(up<.003)break;P.y+=up}
+    for(let it=0;it<3;it++){this.set('hips',P,Q);p1=T1.copy(this.o.spine).applyQuaternion(Q).add(P).clone();q1=Q.clone().multiply(E1);this.set('spine',p1,q1);p2=T1.copy(this.o.chest).applyQuaternion(q1).add(p1).clone();q2=q1.clone().multiply(E2);this.set('chest',p2,q2);if(fy==null||P.y-fy>.45*s&&p2.y-fy>.45*s)break;let up=0;for(const n of['hips','spine','chest']){const c=this.cap[n],R=this.rot[c.b],d=T3.set(0,-1,0).applyQuaternion(MQ.copy(R).invert()),sp=c.r*.90*s*Math.hypot(d.x*c.k,d.y*.55,d.z),y=T4.copy(c.e).multiplyScalar(.5*s).applyQuaternion(R).add(this.pos[c.b]).y;up=Math.max(up,fy+sp-y)}if(up<.003)break;P.y+=up;lift+=up}
     const p3=T1.copy(this.o.neck).applyQuaternion(q2).add(p2).clone(),q3=q2.clone().multiply(eq(QB,(e[3]-bz*1.1-clamp(wg[1]*60,-10,10))*.45,e[4]*.4,e[5]*.45));this.set('neck',p3,q3);
     const p4=T1.copy(this.o.head).applyQuaternion(q3).add(p3).clone(),q4=q3.clone().multiply(eq(QB,e[3]*.55,e[4]*.6,e[5]*.55));this.set('head',p4,q4);
     const yawQ=QC.setFromAxisAngle(T1.set(0,1,0),ry+v[4]*D2R).clone(),qi=q2.clone().invert();
     const place=(F0,c,sg,arm,sh,out)=>{ // a limb target, in whichever frame the key named
       if(F0==='c')return out.set(c[0]*sg*s,c[1]*s,c[2]*s).applyQuaternion(q2).add(sh);
-      if(F0==='p')return out.set(c[0]*sg*s,c[1]*s,c[2]*s).applyQuaternion(Q).add(sh);
+      if(F0==='p')return out.set(c[0]*sg*s,c[1]*s,c[2]*s).applyQuaternion(Q0).add(sh);
       if(F0==='r')return out.set(c[0]*sg*s,(c[1]+(arm?0:.092))*s,c[2]*s).applyQuaternion(qr).add(rp);
       if(F0==='g'){out.set(c[0]*sg*s,0,c[2]*s).applyQuaternion(yawQ);out.x+=P.x;out.z+=P.z;out.y=rp.y+(c[1]+(arm?0:.092))*s;return out}
       if(opp&&F0[0]==='o'){opp.bonePt(F0.slice(2),out.set(c[0],c[1],c[2]).clone(),out);if(arm&&this.cap)CT.grip(this,opp,F0.slice(2),out,sh,GP);return out}
@@ -91,12 +95,13 @@ class Rig{
       if(F)A.lerp(MT.copy(F.al[i]).addScaledVector(F.vA[i],F.K),1-fu);st.al[i].copy(A);
       const g=fl(A.x,A.z),gy=g+.088*s,on=clamp(1-(A.y-gy)/(.16*s));if(A.y<gy)A.y=gy;if(me&&on<.35)this.hang(2+i,A,lm*.8,dt);else if(this.hg)this.hg[2+i].ok=0;if(this.plant)this.foot(i,A,on,gy,dt);if(nr)CT.push(nr,A,.052*s,CT.TRUNK);const am=this.aim;if(am&&am.w>.001&&(am.k===2+i||am.two&&am.k>1)){MT.copy(am.P);if(am.two)MT.addScaledVector(T5.set(sg*.085*s,0,0).applyQuaternion(qr),1);A.lerp(MT,am.w)}if(A.y<gy)A.y=gy;
       let sp=v[I.k+i],tp=v[I.f+i];if(F){sp=lerp(F.k[i],sp,fu);tp=lerp(F.f[i],tp,fu)}st.k[i]=sp;st.f[i]=tp;
-      const pl=_v().set(Math.sin((sp+9)*D2R)*sg,.0,Math.cos((sp+9)*D2R)).applyQuaternion(Q);if(me)this.drag(2+i,H,A,pl,dt);
+      const pl=_v().set(Math.sin((sp+9)*D2R)*sg,.0,Math.cos((sp+9)*D2R)).applyQuaternion(Q0);if(me)this.drag(2+i,H,A,pl,dt);
       this.limb(H,A,pl,a,'thigh'+a.c,'shin'+a.c,a.ri,a.ri2,Q,'tsw'+a.c,me?E=>{let m=nr?CT.push(nr,E,.060*s,CT.TRUNK):0;const y=fl(E.x,E.z)+this.cap.shinL.r*1.05*s;if(E.y<y){m+=y-E.y;E.y=y}return m}:null);
       if(me&&this.eg)this.trail(2+i,this.pos[BI['shin'+a.c]],dt);const qs=this.rot[BI['shin'+a.c]],fw=T2.set(0,0,1).applyQuaternion(qs);fw.y=0;const up=T3.set(0,1,0).applyQuaternion(qs).y;
       const qf=qs.clone().multiply(eq(QB,28+tp,0,0));if(on>0&&up>.35&&fw.lengthSq()>.01){const yw=Math.atan2(fw.x,fw.z);qf.slerp(QB.setFromAxisAngle(T3.set(0,1,0),yw).multiply(eq(QC,tp,0,0)),on)}
       this.set('foot'+a.c,A,qf);this.an[i].copy(A)}
-    this.track(dt);
+    /* the pose keeps its own idea of where the root is; the pelvis tilt is only for show */
+    P.copy(P0);P.y+=lift;Q.copy(Q0);this.track(dt);
     // hair trails behind the head
     const g1=T1.copy(this.o.hair1).applyQuaternion(q4).add(p4).clone(),tip=T2.set(0,-.22*s,-.03*s).applyQuaternion(q4).add(g1).clone();tip.y-=.05*s;
     if(!this.hp||this.hp.distanceToSquared(tip)>1){this.hp=tip.clone();this.hv=_v()}if(dt>0){const n=Math.min(dt,.033);this.hv.addScaledVector(T3.copy(tip).sub(this.hp),130*n).multiplyScalar(Math.exp(-7*n));this.hp.addScaledVector(this.hv,n)}
@@ -155,6 +160,6 @@ class Body{ // one visible brawler: meshes + rig
     MQ.copy(r.rot[2]).invert();const a=MT.copy(P[8]).sub(P[2]).applyQuaternion(MQ),b=MW.copy(P[14]).sub(P[2]).applyQuaternion(MQ),sq=clamp((.62*r.s-Math.abs(a.x-b.x))/(.6*r.s));F[9]+=(sq*.9-F[9])*k;
     const j=this.jg||(this.jg={p:_v(),v:_v(),l:_v(),lv:_v(),ok:0});if(dt>1e-4){MT.copy(P[0]).add(P[2]).multiplyScalar(.5);if(!j.ok||j.l.distanceToSquared(MT)>.4){j.l.copy(MT);j.lv.set(0,0,0);j.v.set(0,0,0);j.p.set(0,0,0);j.ok=1}else{const h=Math.min(dt,.033);MW.copy(MT).sub(j.l).divideScalar(dt);j.l.copy(MT);T5.copy(MW).sub(j.lv).divideScalar(Math.max(dt,.008)).clampLength(0,45);j.lv.copy(MW);for(let q=0;q<2;q++){j.v.addScaledVector(j.p,-260*h/2).addScaledVector(j.v,-9*h/2).addScaledVector(T5,-h/2*.9);j.p.addScaledVector(j.v,h/2)}j.p.clampLength(0,.075)}
       this.u.uJg.value.copy(j.p).applyQuaternion(MQ)}}
-  tick(dt){this.flex(dt);const f=this.fx,u=this.u;f.bl-=dt;f.gz=(f.gz??2)-dt;if(f.gz<0){f.gz=.5+Math.random()*2.6;f.lk=Math.random()<.55?-1:6+(Math.random()*2.35|0)}let w=this.tex.late?-1:this.want?EXN.indexOf(this.want):f.talk>0?-1:f.lk??-1;if((w<0||w>5)&&f.bl<0&&!this.tex.late){w=0;if(f.bl<-.11)f.bl=1.6+Math.random()*3.4}if(w!==f.cur){u.uFA.value=f.cur;u.uFB.value=w;u.uFM.value=0;f.cur=w}u.uFM.value=Math.min(1,u.uFM.value+dt*(w===0||u.uFA.value===0?22:9));
+  tick(dt){this.flex(dt);{const g=this.rig,u=this.u;if(u.uBd){u.uBd.value=clamp((g.bend||0)/42,-.4,1);u.uBs.value=clamp((g.bside||0)/30,-1,1)}}const f=this.fx,u=this.u;f.bl-=dt;f.gz=(f.gz??2)-dt;if(f.gz<0){f.gz=.5+Math.random()*2.6;f.lk=Math.random()<.55?-1:6+(Math.random()*2.35|0)}let w=this.tex.late?-1:this.want?EXN.indexOf(this.want):f.talk>0?-1:f.lk??-1;if((w<0||w>5)&&f.bl<0&&!this.tex.late){w=0;if(f.bl<-.11)f.bl=1.6+Math.random()*3.4}if(w!==f.cur){u.uFA.value=f.cur;u.uFB.value=w;u.uFM.value=0;f.cur=w}u.uFM.value=Math.min(1,u.uFM.value+dt*(w===0||u.uFA.value===0?22:9));
     let j={shout:1,hurt:.35,out:.55,grit:.12,smug:.05}[this.want]||0;if(f.talk>0){f.talk-=dt;f.tp=(f.tp||0)+dt*(9+4*Math.sin(f.tp*1.7||0));j=Math.max(j,.15+.75*Math.abs(Math.sin(f.tp)*Math.sin(f.tp*.37+1)))}f.jaw+=(j-f.jaw)*Math.min(1,dt*18);u.uJaw.value=f.jaw}
   dispose(){this.gone=1;clearTimeout(this.tex.lt);this.group.removeFromParent();if(this.bl){this.bl.removeFromParent();this.bl=null}this.group.children.slice().forEach(m=>{if(!m.isMesh)return;if(m.ink){INK.all.delete(m.ink);}m.geometry.dispose();m.material.userData.t?.dispose();m.material.map?.dispose()/* the material itself is let go quietly, so its compiled shader stays ready for the next brawler */});for(const k of['tb','tm','th','tf','thm'])this.tex[k].dispose();this.rig.skel.dispose()}}

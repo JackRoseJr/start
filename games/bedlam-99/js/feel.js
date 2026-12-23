@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 const Q={pose:Game.pose,pair:Game.pairStep,react:Game.react,impact:Game.impact,collide:Game.collide,unpair:Game.unpair,bodyHit:Game.bodyHit,strike:Game.strike},A0=new V3(),A1=new V3(),A2=new V3(),OV=new V3();
-const FALLS=new Set(['fallB','flip','spin','gutfall','stagger','crash','hitby']),nameOf=c=>{if(!nameOf.m){nameOf.m=new Map();for(const k in CL)nameOf.m.set(CL[k],k)}return nameOf.m.get(c)};
+const FALLS=new Set(['fallB','flip','spin','gutfall','stagger','crash','hitby','timber','sitfall','twistfall','stumblefall','kneefall','insideout','corkscrew','reelback']),nameOf=c=>{if(!nameOf.m){nameOf.m=new Map();for(const k in CL)nameOf.m.set(CL[k],k)}return nameOf.m.get(c)};
 const calm=w=>w.pair||w.lying||w.air!=null||w.show;
 /* who is close enough to touch */
 function nearest(G,w){let b=null,bd=2.0;for(const o of G.ws)if(o!==w&&o.state!=='out'&&o.state!=='gone'&&o.rig.ok&&o.b.group.visible!==false&&Math.abs((o.gy||0)-(w.gy||0))<.5){const d=w.dist(o);if(d<bd){bd=d;b=o}}return b}
