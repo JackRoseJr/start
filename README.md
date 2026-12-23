@@ -91,6 +91,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | **T** | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | Life sims | `games/tansy-hollow/` |
 |  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
 |  | **Time Served** Life inside the US justice system, as a prisoner or as an officer | Life sims | `games/time-served/` |
+| **U** | **Updraft** Two-on-two rooftop basketball, where floor vents throw you at the rim and rivals learn how you play | Arcade and collections | `games/updraft/` |
 | **W** | **A Walk in the Woods** A stroll through 500 places in 355 painted styles, with a camera and field notes | Walking and exploring | `games/walk-in-the-woods/` |
 |  | **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | Adventure | `games/river-turns/` |
 |  | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | Adventure | `games/wick/` |
@@ -197,3 +198,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Tansy Hollow is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/tansy-hollow/vendor/`) and the Sansita and Asap typefaces (SIL Open Font License 1.1, `games/tansy-hollow/fonts/`). Its characters, places, music and sounds are original and made in code.
 - Rain Walk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/rain-walk/vendor/`) and the National Park typeface (SIL Open Font License 1.1, `games/rain-walk/fonts/`). Its places, weather and sounds are made in code.
 - Gatepost 83 is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/gatepost-83/vendor/`) and the Barlow, Barlow Condensed and Caveat typefaces (SIL Open Font License 1.1, `games/gatepost-83/fonts/`). Its car, crew, places and sounds are made in code, and the co-driver speaks with the browser’s own voice.
+- Updraft is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/updraft/vendor/`) and the Barlow and Big Shoulders Display typefaces (SIL Open Font License 1.1, `games/updraft/fonts/`). Its crews, courts, music and sounds are made in code.
