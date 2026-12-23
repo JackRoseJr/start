@@ -73,10 +73,22 @@ export const TRACK_ORDER = ['gulf', 'cahaba', 'mesa', 'bowl', ...NEW_ORDER];
 
 // Recreated wrecks, "filmed" with the game's own physics. Files live in clips/<id>.json
 export const CLIPS = [
-  { id: 'catchfence', track: 'gulf',   title: 'Catchfence',        sub: 'Hooked at the line, launched into the fence' },
-  { id: 'biggest',    track: 'cahaba', title: 'The Big One',       sub: 'One bump, half the field' },
-  { id: 'wallflip',   track: 'gulf',   title: 'Wall to roof',      sub: 'Leader turned right, over, and hit again' },
-  { id: 'grassroll',  track: 'mesa',   title: 'Infield barrel roll', sub: 'Sideways at 170, then the grass bit' },
-  { id: 'fireball',   track: 'gulf',   title: 'Backstretch fireball', sub: 'Pileup at full song' },
-  { id: 'bowlpile',   track: 'bowl',   title: 'Bowl game',         sub: 'Short-track stack-up' },
+  { id: 'catchfence', track: 'gulf', title: 'Catchfence', sub: 'Hooked at the line, launched into the fence' },
+  { id: 'overpack', track: 'thunderhead', title: 'Over the pack', sub: 'Off the wall, over ten cars, down in flames' },
+  { id: 'biggest', track: 'cahaba', title: 'The Big One', sub: 'One bump, half the field' },
+  { id: 'blowover', track: 'northshore', title: 'Blowover', sub: 'Tail first at 190, and the air got under it' },
+  { id: 'upsidedown', track: 'capefury', title: 'Upside down to the line', sub: 'On its roof from the grass to the outside wall' },
+  { id: 'wallflip', track: 'gulf', title: 'Wall to roof', sub: 'Leader turned right, over, and hit again' },
+  { id: 'endover', track: 'neonmile', title: 'End over end', sub: 'Dug in off turn four and never stopped tumbling' },
+  { id: 'sundown', track: 'redrock', title: 'Sundown smash', sub: 'Two cars into the wall with the sun in their eyes' },
+  { id: 'fireball', track: 'gulf', title: 'Backstretch fireball', sub: 'Pileup at full song' },
+  { id: 'wallgrind', track: 'steelriver', title: 'Fire on the wall', sub: 'Pinned to the concrete and burning, still going' },
+  { id: 'dustup', track: 'granite', title: 'Dust-up', sub: 'First and second take each other through the grass' },
+  { id: 'roofslide', track: 'blackwater', title: 'Roof slide', sub: 'Half a mile upside down with the pack all around' },
+  { id: 'bowlpile', track: 'bowl', title: 'Bowl game', sub: 'Short-track stack-up' },
+  { id: 'backwards', track: 'drylake', title: 'Backwards to the checkers', sub: 'Turned off four, first across the line anyway' },
+  { id: 'insidewall', track: 'slab', title: 'Inside wall', sub: 'The leaders tangle and find the pit wall' },
+  { id: 'grassroll', track: 'mesa', title: 'Infield barrel roll', sub: 'Sideways at 170, then the grass bit' },
+  { id: 'lightsout', track: 'colossus', title: 'Lights out', sub: 'A night pack checks up and runs out of room' },
+  { id: 'parkinglot', track: 'paperclip', title: 'Parking lot', sub: 'Nobody gets through turn two' },
 ];

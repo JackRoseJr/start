@@ -40,7 +40,7 @@ export class Sim {
   }
   trouble() { // somebody in traffic loses it; physics decides whether it is a harmless spin or half the field
     const T = this.T; let best = null, bs = 0; for (const c of this.cars) { if (c.player || c.out || c.ghost || c.mode || c.spun || c.speed < 30) continue; let n = 0, side = 0; for (const o of this.cars) { if (o === c || o.ghost || o.mode) continue; const e = T.ds(o.s, c.s), l = abs(o.d - c.d); if (e < 0 && e > -70) n++; if (abs(e) < 7 && l < 3.6) side++; } const sc = (min(n, 8) + side * 2 + c.ag * 2) * (.4 + this.R()); if (n > 1 && sc > bs) { bs = sc; best = c; } }
-    if (!best) return false; const c = best, g = this.R() < .5 ? -1 : 1, th = T.head(c.s), k = 2 + this.R() * 3.5; c.spun = true; c.r += g * (1.4 + this.R() * 1.6); c.vx += Math.cos(th) * g * k; c.vz -= Math.sin(th) * g * k; this.noteWreck2 = this.t; return true;
+    if (!best) return false; const c = best; let near = 0, nb = null, nd = 9; for (const o of this.cars) { if (o === c || o.ghost || o.mode) continue; const e = T.ds(o.s, c.s), l = o.d - c.d; if (abs(e) < 9 && abs(l) < 5) { near += Math.sign(l); if (abs(e) + abs(l) < nd) { nd = abs(e) + abs(l); nb = o; } } } const g = near && this.R() < .8 ? -Math.sign(near) : this.R() < .5 ? -1 : 1; this.daze = this.t + 2.2; c.whim = 1.2; if (nb && !nb.player) nb.whim = max(nb.whim, .5); const th = T.head(c.s), k = 2 + this.R() * 3.5; c.spun = true; c.r += g * (1.4 + this.R() * 1.6); c.vx += Math.cos(th) * g * k; c.vz -= Math.sin(th) * g * k; this.noteWreck2 = this.t; return true;
   }
   mk(drv, i) {
     return { i, drv, player: false, s: 0, d: 5, x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, vy: 0, r: 0, mode: DRIVE, p: [0, 0, 0], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], steer: 0, thr: 0, brk: 0, in: { steer: 0, thr: 0, brk: 0 }, dmg: 0, out: false, spun: false, beta: 0, speed: 0, prog: 0, best: 0, lapT: 0, lastLap: 0, lapStart: 0, slip: 0, spark: 0, sp: [0, 0, 0], fire: 0, lost: 0, draft: 0, tail: 0, lane: 1, dt: 5, laneT: 0, react: 0, still: 0, fin: 0, pitchV: 0, roll: 0, rollv: 0, pitch: 0, air: 0, hitT: -9, load: 1, stuck: 0, skill: drv.sk, ag: drv.ag, whim: 0, evade: 0, evT: 0, rev: 0, vPrev: 0, collected: 0, ghost: 0, tire: 0, fuel: 1, heat: .35, nose: 99, flat: 0, pit: null, call: null, gr: 0, pay: 0, stops: 0, led: 0, up: null };
@@ -76,7 +76,7 @@ export class Sim {
       if (!c.fin && c.prog >= this.lapsTotal * this.T.L) { c.fin = ++this.finished; c.finT = this.t; this.ev({ type: 'finish', c: c.i, pos: c.fin }); if (c.fin === 1) this.flag = 'checkered'; }
       else if (!c.fin && this.finished && lap > (c.lapAtCheck ?? (c.lapAtCheck = lap))) { c.fin = ++this.finished; c.finT = this.t; this.ev({ type: 'finish', c: c.i, pos: c.fin }); }
     }
-    this.collide(); if (this.tick % 12 === 0) { this.rank(); if (this.opt.stages && this.stageN < this.opt.stages.length && this.order[0].prog >= this.opt.stages[this.stageN] * T0(this)) { this.stageN++; this.ev({ type: 'stage', n: this.stageN, top: this.order.slice(0, 10).map(c => c.i) }); } if (this.inc.length && !this.pace && !this.finished && this.order[0].prog > this.inc[0] * T0(this) && this.t - this.wreckT > 12 && this.trouble()) this.inc.shift();
+    this.collide(); if (this.tick % 12 === 0) { this.rank(); if (this.opt.stages && this.stageN < this.opt.stages.length && this.order[0].prog >= this.opt.stages[this.stageN] * T0(this)) { this.stageN++; this.ev({ type: 'stage', n: this.stageN, top: this.order.slice(0, 10).map(c => c.i) }); } if (this.inc.length && !this.pace && !this.finished && this.order[0].prog > this.inc[0] * T0(this) && this.t - this.wreckT > 12 && this.trouble()) { this.inc.shift(); this.incT = this.t; } if (this.incT && this.t - this.incT > 5) { this.incT = 0; if (this.cars.filter(c => c.out || c.spun).length < 3 && !this.again && !this.finished) { this.again = 1; this.inc.unshift(this.order[0].prog / T0(this) + .15); } else this.again = 0; }
       for (const c of cs) if (!c.player && !c.ghost && !c.pit && (c.out || c.stuck > 9 || (c.dry && c.speed < 2)) && c.speed < 2.5) { c.idle = (c.idle || 0) + .1; if (c.idle > (this.opt.tow_t ?? 14)) { c.ghost = 1; c.out = true; this.ev({ type: 'tow', c: c.i }); } } else c.idle = 0; }
   }
   rank() { this.order.sort((a, b) => (a.fin && b.fin) ? a.fin - b.fin : a.fin ? -1 : b.fin ? 1 : (a.out && a.speed < 5) !== (b.out && b.speed < 5) ? ((a.out && a.speed < 5) ? 1 : -1) : b.prog - a.prog); this.order.forEach((c, i) => c.pos = i + 1); this.lead = max(0, Math.floor(this.order[0].prog / this.T.L)); if (this.flag === 'green' && this.lead >= this.lapsTotal - 1 && this.order[0].prog > 0) this.flag = 'white'; }
@@ -144,10 +144,13 @@ export class Sim {
     // things that send a stock car over
     if (this.opt.flip > 0 && c.t0 === undefined && v > 30) { const sd = abs(Math.sin(c.beta));
       if (grass && sd > .72 && v > 33 && this.R() < dt * 2.2 * this.opt.flip) this.barrel(c, 1); 
-      else if (!grass && sliding && v > 64 && (sd > .8 || Math.cos(c.beta) < -.6) && this.R() < dt * .38 * this.opt.flip) this.barrel(c, .55); }
+      else if (!grass && sliding && v > 66 && Math.cos(c.beta) < -.8 && this.R() < dt * .55 * this.opt.flip) this.blowover(c, 1); else if (!grass && sliding && v > 64 && (sd > .8 || Math.cos(c.beta) < -.6) && this.R() < dt * .38 * this.opt.flip) this.barrel(c, .55); }
   }
   barrel(c, m) { // start rolling in the direction of travel
     const v = hyp(c.vx, c.vz) || 1, ux = c.vx / v, uz = c.vz / v; this.launch(c, 2.6 + 2.6 * m * this.R() + 1.2 * m, [uz * v * .11 * m, (this.R() - .5) * 1.5, -ux * v * .11 * m]);
+  }
+  blowover(c, m, out = 0) { // tail first at speed the air gets under it: up on its nose and over
+    const v = hyp(c.vx, c.vz) || 1, ux = c.vx / v, uz = c.vz / v, th = this.T.head(c.s); this.launch(c, 4.2 + 2.6 * m + this.R() * 1.2, [uz * (1.7 + 1.2 * m) + ux * (this.R() - .5) * 1.6, (this.R() - .5) * 1.4, -ux * (1.7 + 1.2 * m) + uz * (this.R() - .5) * 1.6]); c.v[0] -= Math.cos(th) * out; c.v[2] += Math.sin(th) * out; this.lose(c, 1);
   }
   launch(c, up, w) { if (c.mode !== DRIVE || this.opt.flip <= 0) return; c.mode = TUMBLE; const u = qrot(c.q, [0, .5, 0], [0, 0, 0]); c.p = [c.x + u[0], c.y + u[1] + .02, c.z + u[2]]; c.v = [c.vx, c.vy + up, c.vz]; c.w = [w[0], c.r + w[1], w[2]]; c.still = 0; c.out = true; c.dmg = max(c.dmg, .75); this.ev({ type: 'launch', c: c.i }); this.noteWreck(c); }
   orient(c, dt) {
