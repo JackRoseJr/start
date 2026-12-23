@@ -1071,7 +1071,7 @@
       "title": "LabSim",
       "path": "games/biosim-3d/index.html",
       "action": "Open",
-      "tagline": "Sixty-four 3D labs with 930 topics, and a field test that asks you to point.",
+      "tagline": "Seventy-six 3D labs with 1,002 topics, and a field test that asks you to point.",
       "kind": "app",
       "categories": ["Learning and reference"],
       "keywords": ["science", "3d labs", "biology", "chemistry", "physics", "astronomy", "engineering", "quiz", "school", "offline"],
@@ -1089,14 +1089,14 @@
         ["games/biosim-3d/art/shot7.jpg", "All the labs on one page, grouped by family"]
       ],
       "about": [
-        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering, ecology, sound, photography, the internet, economics, maps, sport, making things, the mind, evolution, the home, medicine, the sea, cooking, farming, transport, ancient engineering, games, codes, animals, art, music, toys, film, computer graphics, clocks, tools, safety, ice, plants, the senses, dinosaurs, microscopes, language, fairness, logistics, gadgets, space travel, human body, light in the sky, birds, insects, life in the sea, pets and animals, forest, water supply, energy, recycling, cars or bicycles. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
-        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all sixty-four.",
-        "Version 3.4 adds 12 labs with 72 topics. Roll an egg in a circle, find a leak under a road by ear, let a bicycle ride itself, or spread a forest fire past its tipping point.",
+        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering, ecology, sound, photography, the internet, economics, maps, sport, making things, the mind, evolution, the home, medicine, the sea, cooking, farming, transport, ancient engineering, games, codes, animals, art, music, toys, film, computer graphics, clocks, tools, safety, ice, plants, the senses, dinosaurs, microscopes, language, fairness, logistics, gadgets, space travel, human body, light in the sky, birds, insects, life in the sea, pets and animals, forest, water supply, energy, recycling, cars, bicycles, fairground rides, magic tricks, puzzles, patterns in nature, chaos, numbers, shapes and spaces, crowds, data, privacy and security, software or computer chips. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
+        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all seventy-six.",
+        "Version 3.5 adds 12 labs with 72 topics. Watch a leopard get its spots, push seventy people through one door, fold a cube into the fourth dimension, or grow a crack in drying mud.",
         "It is laid out like a pocket field guide. Numbers on the model match a printed key, thumb tabs down the edge open each lab, and one page lists them all by family. On a phone the model stays in view while you move its controls."
       ],
-      "features": ["930 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
+      "features": ["1,002 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Alegreya Sans, under the SIL Open Font License.",
-      "version": "3.4",
+      "version": "3.5",
       "controls": [
         ["Turn the model", "Right stick", "Drag"],
         ["Zoom", "LT, RT", "Wheel or pinch"],

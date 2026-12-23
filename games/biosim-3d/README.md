@@ -1,6 +1,6 @@
-# LabSim: sixty-four interactive labs in the browser
+# LabSim: seventy-six interactive labs in the browser
 
-A single-page 3D simulator with 930 topics across sixty-four labs:
+A single-page 3D simulator with 1,002 topics across seventy-six labs:
 
 | Lab | Topics |
 |---|---|
@@ -68,6 +68,18 @@ A single-page 3D simulator with 930 topics across sixty-four labs:
 | **RecycleSim**: recycling | 6 topics: sorting machines, paper fibres, compost, refillable bottles, landfill, old phones |
 | **CarSim**: cars | 6 topics: anti-lock brakes, gears, recovering braking energy, aquaplaning, steering geometry, stopping distance |
 | **BikeSim**: bicycles | 6 topics: balance, gears, spokes, braking, tyre pressure, where the power goes |
+| **RideSim**: fairground rides | 6 topics: loops, drop towers, chair swings, the rotor, bumper cars, the pirate ship |
+| **MagicSim**: magic tricks | 6 topics: the 21-card trick, the mirror box, mind-reading cards, Möbius strips, Kruskal’s count, balancing forks |
+| **PuzzleSim**: puzzles | 6 topics: the fifteen puzzle, the Königsberg bridges, sudoku, mazes, the missing square, wolf and goat and cabbage |
+| **PatternSim**: patterns in nature | 6 topics: leopard spots, honeycomb, mud cracks, seashells, branching, sand ripples |
+| **ChaosSim**: chaos | 6 topics: rabbit populations, the magnetic pendulum, billiards, three suns, the Mandelbrot set, folding dough |
+| **NumberSim**: numbers | 6 topics: primes, finding pi with needles, Hilbert’s hotel, adding to a hundred, times-table hearts, the Collatz puzzle |
+| **ShapeSim**: shapes and spaces | 6 topics: the tesseract, wheels that are not round, soap films, triangles on a ball, knots, the length of a coast |
+| **CrowdSim**: crowds | 6 topics: crowded doors, walking lanes, stadium waves, dangerous density, rumours, groups at a party |
+| **DataSim**: data | 6 topics: first digits, misleading charts, Simpson’s paradox, cause or coincidence, zip compression, luck and skill |
+| **PrivacySim**: privacy and security | 6 topics: birthday and postcode, randomised answers, web tracking, reading a link, one-time codes, shared secrets |
+| **SoftwareSim**: software | 6 topics: undo, version control, hunting bugs by halving, caches, deadlock, autocorrect |
+| **ChipSim**: computer chips | 6 topics: a one-bit memory, adding with switches, leaky memory, the pipeline, printing with light, heat |
 
 Each topic includes:
 - a live 3D simulation with controls
@@ -80,13 +92,13 @@ Each topic includes:
 
 ## How it is laid out
 
-LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the sixty-four labs grouped by family. On a phone the plate stays in view while the page scrolls.
+LabSim works like a pocket field guide. Each topic is a numbered plate: the 3D model, with a small number on every named part and a key below it that uses the same numbers. The page beside it has four tabs: Try it (controls and scenarios), Watch (the concept animation), Read and Quiz. Thumb tabs down the right edge open each lab, and Index lists every plate in it. All labs, at the top of the edge, shows the seventy-six labs grouped by family. On a phone the plate stays in view while the page scrolls.
 
 SoundSim has a Listen box on each topic that plays what the model shows. It is off until you tick it.
 
 Keys: `/` index and search, `L` numbers, names or no labels, `Space` pause, `W` wide view for a projector, `Esc` menu, `1` to `4` answers in the field test.
 
-Search covers all sixty-four labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
+Search covers all seventy-six labs, so you can type a word like *ribosome*, *capacitor*, *magma* or *half-life* to find the topics that mention it.
 
 ## Run it
 
@@ -94,7 +106,7 @@ Open `index.html` in a modern browser. No build step or server is needed.
 
 ## Files
 
-- `index.html`: the whole app. In the labs from AstroSim to BikeSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
+- `index.html`: the whole app. In the labs from AstroSim to ChipSim each topic is one self-contained `xlab('lab')({...})` call, with its text, controls, quiz, animation steps and 3D scene in one place
 - `src/fieldtest.js`: the field test, wide view and menu. After editing it, run `python3 src/build.py` from this folder
 - `fonts/`: Alegreya Sans, cut down to the characters LabSim uses
 - `demo.mp4` (on the `app-data` branch), `demo.vtt` and `demo-poster.jpg`: the BioSim concept film with subtitles, opened from the end of the Biology index or from the menu
