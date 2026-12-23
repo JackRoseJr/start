@@ -1,0 +1,104 @@
+logo EMBER / SKY
+code ember
+band #ffb347
+frame #6a4a5c
+deep #3a2233
+icon ufo
+save The game saves by itself in this browser. Losing a phase costs you nothing but the phase.
+warn Contains bright flashes, explosions and screen shake. Screen shake can be switched off in Options.
+= story Something On The Radar
+It began as a warm patch on a cold screen, forty miles up. By the time anybody had written it down there were nine of them, and the sky behind them was the color of a banked fire.
+They did not answer on any channel. They took the dishes first, then the power, and then they started on the towns.
+" "All stations, guns free.
+" Whatever it is, it is over the ridge."
+You are the crew that was left. You have one gun position, one helicopter, one armoured car, and one jet that was in for repair.
+= quest Hold The Line
+fig 1 right
+Finish the job the radio gives you before your machine is lost, and keep whatever you are guarding on its feet while you do it.
+There are 182 missions: a campaign of thirty, 140 in real places, and twelve from the other side.
+$ Your own shells hurt your own buildings. If the radio says to check your fire, it means you.
+# Before You Start
++ flag Start the campaign: Three theatres with ten phases each. Finish one theatre to open the next.
++ map Real places: 100 missions in West Virginia, 20 in Hawaii and 20 in Greenland. All of them are open from the start.
++ alien Play as the aliens: Twelve missions in their craft instead of yours.
++ book Hostile craft: Every craft on the other side, with a line on how to beat it.
++ eye Sightings: Things you have seen that were on nobody's side.
+## Difficulty
+| Setting | Hostile fire |
+| Recruit | Hits softly |
+| Regular | Hits fairly |
+| Veteran | Hits hard |
+It is under Options, and you can change it at any time.
+# Viewing the Screen
+screen 0
+1 5,4 Mission: Where you are and what this job is called.
+2 90,4 Armour: Your machine. It mends itself after a few quiet seconds.
+3 90,8 Outpost or town: What is left of the place you are guarding.
+4 50,52 Sight: A red bracket around a target means the guns will lead it for you.
+5 54,24 Red arc: You are being hit, and this is the direction.
+6 7,88 Radar: Green is yours. Red is not.
+7 94,95 Second weapon: When the bar is full, it is ready.
+# Using the Controller
+controls
+& Fire: Hold it down. The guns do not run out.
+& Flak burst, rockets, heavy shell or missiles: The second weapon depends on the machine you are in.
+## On a phone or tablet
+Hold it sideways. There is a pad for moving, a pad for aiming, and buttons marked FIRE and ALT.
+# Your Machines
++ target Bastion flak gun: You cannot move, so watch the radar. The flak burst breaks up a crowd.
++ copter Kestrel gunship: Guns, rockets, and a hook for lifting cargo. Stay low behind hills when the sky is busy.
++ tank Mule armoured car: Cannon and heavy shell. If it gets stuck, keep pushing for a few seconds and you are put back on the road.
++ plane Swift interceptor: Fast, with missiles that follow. Slow down to turn tighter.
+# The Three Theatres
+@ sun Kilo Ridge: Dry hills at dusk. A good place to learn.
+@ snow Frostline: Polar night under the aurora.
+@ wave Tidewall: A storm coast at first light, and the most of them.
+# Real Places
+fig 2
+Each one is three kilometers across, with its real roads, railways, rivers, shoreline and buildings. The hills are drawn from heights in the map, so they are close, but not exact.
+| Mark | How to earn it |
+| First | Finish the mission |
+| Second | Keep the town standing |
+| Third | Be quick |
+! The towns are real. The invasion is not.
+# Know The Enemy
+fig 9
+### In the air
+- **Dart:** fast and light, from the side you are not watching.
+- **Needle:** a swarm that flies as one. Break it with flak or rockets.
+- **Wraith:** fades from sight until it fires. Shoot at the shimmer.
+- **Lancer:** charges a long purple beam. Do not sit still.
+- **Mantis:** hides behind hills and pops up to shoot.
+- **Lantern:** a bomber. It has to be over a building to drop its load.
+### On the ground
+- **Skimmer:** a hovering gun that hides when it is hurt.
+- **Crawler:** small walkers that rush in packs.
+- **Auger:** it digs. Watch for the moving earth.
+- **Howler:** fires over the hills. Red rings show where the shells will land.
+- **Ram:** solid armour in front. Let it charge past and hit it from behind.
+- **Ferry:** carries troops. Bring it down before it lands and none of them get out.
+- **Husk and Brute:** the troops. A Brute carries a wall of light, so go round it.
+### Kill these first
+- **Veil:** shields the others, but not itself.
+- **Mender:** repairs damaged craft with a green beam.
+- **Siren:** blinds your radar and your lock.
+### The big ones
+- **Anchor:** keeps bringing Skimmers in.
+- **Strider:** a walking tower with a burning beam. Aim for the body.
+- **Hive:** lets Needles out until it falls.
+- **Leviathan:** the head is the weak part.
+- **Carrier:** the largest of them.
+## They are paying attention
+They come from several sides at once, and stay away from the places where you keep shooting them down.
+# The Other Side
+fig 5
+Twelve missions in a Dart, a Skimmer, a Lantern and a Strider. Everything that worked against them now works against you.
+# Sightings
+fig 6 right
+Now and then something goes by, far away, that is not theirs and is not yours. You cannot lock on to it or hit it. Look at it for a moment and it goes in the book.
+There are fifteen. Their shapes and movements follow written descriptions in files the United States government released in 2026, and earlier Navy reports. Those cases are officially unresolved, so the close-up detail is imagined.
+$ Watch the horizon in the quiet moments between waves.
+## Last words of advice
+- Shoot the one that is helping the others.
+- Smoke on your own roof is a message. Turn round.
+- If the picture runs slowly, leave Picture detail on Auto. It finds its own level.

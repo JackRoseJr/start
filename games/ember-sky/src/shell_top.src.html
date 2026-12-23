@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="claude:search" content="Ember Sky is a 3D arcade combat game played in the browser. Across three theatres and thirty phases you defend an outpost from a flak gun, fly a helicopter gunship, drive an armoured car and fly a jet against invading alien craft. Similar to late-1990s arcade shooters where you defend a base from alien fighters. Keyboard, mouse, gamepad and touch.">
+<title>Ember Sky</title>
+<!-- Produced by Jack Orville Rose Jr -->
+<style>
+/* Barlow Condensed, SIL Open Font License */
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:block;src:url(data:font/woff2;base64,@@B6@@)}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:block;src:url(data:font/woff2;base64,@@B7@@)}
+:root{color-scheme:dark;
+ --slate:#11161c;   /* briefing board: every sheet */
+ --slate2:#1b232c;  /* the row you are on */
+ --rule:#34404c;    /* dividers */
+ --amber:#ffb347;   /* your instruments, and the one thing to press */
+ --paper:#ece7da;   /* reading text */
+ --dim:#929aa3;     /* second-rank text */
+ --red:#ff5a44;     /* hostile, damage, failure */
+ --green:#93e28c;   /* ours, done */
+ --f:'Barlow Condensed','Arial Narrow',sans-serif;--gut:28px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#07090c;color:var(--paper);font:600 19px/1.3 var(--f);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;letter-spacing:.01em}
+#game{position:fixed;inset:0}#cv{display:block;width:100%;height:100%;outline:none;cursor:crosshair}
+#hud{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#hurt{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,60,40,0) 52%,rgba(255,50,30,.55) 100%)}
+#fade{position:fixed;inset:0;pointer-events:none;background:#07090c;opacity:1;transition:opacity .5s}
+#ui{position:fixed;inset:0;pointer-events:none}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+/* a sheet clipped to the left edge, like a board on a briefing-room wall */
+.sheet{pointer-events:auto;position:absolute;left:0;top:0;bottom:0;width:min(470px,94vw);background:rgba(17,22,28,.94);border-right:1px solid var(--rule);display:flex;flex-direction:column;padding-left:env(safe-area-inset-left)}
+.sheet .body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:max(22px,env(safe-area-inset-top)) 0 18px;display:flex;flex-direction:column}
+.sheet .mark{font:700 15px/1 var(--f);letter-spacing:.34em;color:var(--amber);padding:0 var(--gut);margin-bottom:18px}
+.sheet h1{font:700 clamp(34px,6vmin,52px)/.95 var(--f);margin:0 var(--gut) 6px;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+.sheet .sub{color:var(--dim);margin:0 var(--gut) 18px}
+.sheet p{margin:0 var(--gut) 14px;font-weight:600;line-height:1.38;color:var(--paper)}
+.sheet .note{color:var(--dim);font-size:17px;margin-top:12px}
+.menu{display:grid;margin-top:4px}.menu.pin{flex:none;margin:0;padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+.menu button{position:relative;min-height:48px;padding:9px var(--gut) 8px calc(var(--gut) + 14px);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:22px;border-top:1px solid transparent}
+.menu button.sel{background:var(--slate2);color:#fff}.menu button.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--amber)}
+.menu button.gap{margin-top:12px;border-top-color:var(--rule)}
+.menu button.off{color:#5d6670}
+.menu button.go{color:var(--amber);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.05em}
+.menu .t small{display:block;font-size:16px;color:var(--dim);font-weight:600;letter-spacing:.02em}
+.menu .n{font:700 30px/1 var(--f);color:var(--amber);min-width:34px;font-variant-numeric:tabular-nums}.menu button.off .n{color:#5d6670}.menu .t{flex:1}
+.v{display:flex;align-items:center;gap:8px;color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ar{width:44px;height:44px;margin:-9px -10px;display:grid;place-items:center}.ar::before{content:"";border:7px solid transparent}.ar.l::before{border-right-color:var(--amber);border-left-width:0}.ar.r::before{border-left-color:var(--amber);border-right-width:0}
+.seg{display:flex;gap:3px}.seg i{width:9px;height:20px;background:#3a4652}.seg i.on{background:var(--amber)}
+.sw{width:44px;height:22px;border:1px solid var(--dim);position:relative}.sw b{position:absolute;top:2px;left:2px;width:18px;height:16px;background:var(--dim);transition:left .1s}.sw.on{border-color:var(--amber)}.sw.on b{left:22px;background:var(--amber)}
+dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:4px var(--gut) 16px;font-size:20px}dt{color:var(--dim);display:flex;gap:8px;align-items:baseline}dt::after{content:"";flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-4px)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}dd.big{color:var(--amber);font-size:26px;font-weight:700}
+table{border-collapse:collapse;margin:2px var(--gut) 10px;width:calc(100% - var(--gut)*2);font-size:18px}td{padding:6px 0 5px;border-top:1px solid var(--rule);vertical-align:top}td:first-child{color:var(--dim);width:44%;padding-right:10px}tr.hd td{border:0;color:var(--amber);padding-top:14px;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+.tag{display:inline-block;font:700 15px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);background:var(--amber);padding:5px 8px 4px;margin:0 var(--gut) 12px;align-self:flex-start}
+.tag.red{background:var(--red)}.tag.green{background:var(--green)}
+#title{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));text-align:right;font:700 clamp(44px,9vmin,104px)/.82 var(--f);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+#title span{display:block;font-size:.2em;letter-spacing:.42em;color:var(--amber);margin-bottom:.7em}
+/* thumbs */
+#touch{position:fixed;inset:0;pointer-events:none;display:none}.touch #touch.on{display:block}
+#tl,#tr2{pointer-events:auto;position:absolute;bottom:max(18px,env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,179,71,.6);background:rgba(17,22,28,.28);touch-action:none}
+#tl{left:max(18px,env(safe-area-inset-left))}#tr2{right:max(18px,env(safe-area-inset-right))}
+#tl i,#tr2 i{position:absolute;left:47px;top:47px;width:54px;height:54px;border-radius:50%;background:rgba(255,179,71,.75)}
+#tl::after,#tr2::after{position:absolute;left:0;right:0;top:-22px;text-align:center;font:700 13px var(--f);letter-spacing:.2em;color:rgba(255,179,71,.8)}#tl::after{content:"MOVE"}#tr2::after{content:"AIM"}
+.tb{pointer-events:auto;position:absolute;min-width:76px;height:64px;border:1px solid var(--amber);background:rgba(17,22,28,.5);color:var(--amber);font:700 17px var(--f);letter-spacing:.12em;text-align:center;touch-action:none}
+#tf{right:calc(max(18px,env(safe-area-inset-right)) + 164px);bottom:max(24px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;background:rgba(255,179,71,.22)}
+#ta{right:calc(max(18px,env(safe-area-inset-right)) + 150px);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 104px)}
+#tu{left:calc(max(18px,env(safe-area-inset-left)) + 164px);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 74px)}#td{left:calc(max(18px,env(safe-area-inset-left)) + 164px);bottom:max(24px,env(safe-area-inset-bottom))}
+#tu,#td{display:none}body.heli #tu,body.heli #td{display:block}
+#tp{left:50%;top:max(10px,env(safe-area-inset-top));margin-left:-28px;min-width:56px;height:46px}#tp::before{content:"";display:inline-block;width:6px;height:16px;border-left:5px solid var(--amber);border-right:5px solid var(--amber);vertical-align:middle}
+#boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#07090c;color:var(--amber);font:700 20px var(--f);letter-spacing:.34em;padding:24px}
+@media(max-height:520px){:root{--gut:20px}.sheet{width:min(400px,60vw)}.sheet .body{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px}.sheet h1{font-size:30px}.menu button{min-height:44px;padding-top:6px;padding-bottom:5px;font-size:19px}.sheet .mark{margin-bottom:10px}#tl,#tr2{width:128px;height:128px}#tl i,#tr2 i{left:37px;top:37px}#title{display:none}}
+@media(orientation:portrait){#tl,#tr2{width:124px;height:124px;bottom:max(14px,env(safe-area-inset-bottom))}#tl i,#tr2 i{left:35px;top:35px}#tf{right:max(18px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 154px);width:84px;height:84px}#ta{right:calc(max(18px,env(safe-area-inset-right)) + 96px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 164px)}#tu{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 232px)}#td{left:max(18px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px)}#tp{left:auto;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 92px);margin:0}.sheet{top:auto;right:0;width:auto;max-height:82vh;border-right:0;border-top:1px solid var(--rule)}.sheet .body{padding-top:20px;padding-bottom:max(16px,env(safe-area-inset-bottom))}#title{top:max(26px,env(safe-area-inset-top));bottom:auto;left:24px;right:auto;text-align:left}}
+@media(prefers-reduced-motion:reduce){.sw b,#fade{transition:none}}
+</style>
+</head>
+<body>
+<div id="game"><canvas id="cv" tabindex="0" aria-label="Ember Sky, a playable 3D combat game"></canvas></div>
+<canvas id="hud"></canvas>
+<div id="hurt"></div>
+<div id="fade"></div>
+<div id="ui"></div>
+<div id="touch"><div id="tl"><i></i></div><div id="tr2"><i></i></div><button class="tb" id="tf">FIRE</button><button class="tb" id="ta">ALT</button><button class="tb" id="tu">UP</button><button class="tb" id="td">DOWN</button><button class="tb" id="tp" aria-label="Pause"></button></div>
+<div id="boot">STANDING BY</div>
+<script>

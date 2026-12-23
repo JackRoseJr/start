@@ -1,0 +1,79 @@
+EMBER SKY
+Produced by Jack Orville Rose Jr.
+
+The game code, models, sounds, music and missions were written for this project.
+
+THREE.JS (3D graphics library, r160)
+
+The MIT License
+
+Copyright (c) 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+BARLOW CONDENSED (typeface)
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Licensed under the SIL Open Font License, Version 1.1. The full text is at https://openfontlicense.org
+
+
+PHOTOGRAPHED TEXTURES (packed into photo.js by bake.py)
+
+All of these are released into the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required; it is given here with thanks.
+
+From Poly Haven (https://polyhaven.com):
+  Gravelly Sand ........ Dario Barresi
+  Dirt Aerial 02 ....... Rob Tuytel
+  Grass Ground ......... Charlotte Baglioni
+  Leafy Grass .......... Charlotte Baglioni
+  Rock Face 03 ......... Dario Barresi (photography), Rico Cilliers (processing)
+  Aerial Rocks 02 ...... Rob Tuytel
+  Snow 02 .............. Rob Tuytel
+  Gravel Floor 02 ...... Dimitrios Savva, Jenelle van Heerden
+  Concrete Floor 01 .... Rob Tuytel
+  Plastered Wall ....... Amal Kumar
+  Road Damaged Clean ... Dimitrios Savva
+  Tree Bark 03 ......... Rob Tuytel
+  Fir Tree 01 (twig) ... Rico Cilliers (modelling), Rob Tuytel (photography)
+  Tree Small 02 (leaves) Rico Cilliers
+  Grass Medium 01 ...... Rob Tuytel (photography), Rico Cilliers (modelling)
+
+From ambientCG (https://ambientcg.com):
+  a rusted painted metal
+
+Colours are tinted, resized and recompressed; leaf clusters are arranged from the scanned leaves.
+
+
+----------------------------------------------------------------
+Map data (wvdata.js, and the copy of it inside index.html)
+
+Roads, railways, rivers, coastlines, building outlines, land use, power
+lines, landmarks and spot heights for the 140 real places come from
+OpenStreetMap: (c) OpenStreetMap contributors, available under the Open
+Database License (ODbL) 1.0.
+  https://www.openstreetmap.org/copyright
+  https://opendatacommons.org/licenses/odbl/1-0/
+The extracts used were West Virginia, Hawaii and Greenland, dated 19 December
+2026. wvdata.js is a derived database under the same licence. The credit shown
+in the game must stay if you share it. Terrain is interpolated from the spot
+heights and is not surveyed.
+
+----------------------------------------------------------------
+Picture upscaling (the UP_F shader in src/2_world.js)
+
+Written for this game after the edge-adaptive method in AMD FidelityFX Super
+Resolution 1.0, Copyright (c) 2021 Advanced Micro Devices, Inc., MIT licence:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions: The above copyright
+notice and this permission notice shall be included in all copies or
+substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

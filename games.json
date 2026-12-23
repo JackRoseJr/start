@@ -2,6 +2,151 @@
   "library": "Game library",
   "games": [
     {
+      "id": "ember-sky",
+      "title": "Ember Sky",
+      "path": "games/ember-sky/index.html",
+      "manual": "manuals/books/ember-sky.txt",
+      "claude": "https://claude.ai/artifact/54FgJr3z4xGfpTReNJ3rTN",
+      "exit": "own",
+      "tagline": "Hold real towns against an alien invasion with a flak gun, a gunship, an armoured car and a jet. Then change sides.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "3D",
+        "shooter",
+        "aliens",
+        "invasion",
+        "flak gun",
+        "turret",
+        "helicopter",
+        "tank",
+        "jet",
+        "flying",
+        "defense",
+        "west virginia",
+        "hawaii",
+        "greenland",
+        "real maps",
+        "openstreetmap",
+        "ufo",
+        "uap",
+        "tic tac",
+        "boss fights",
+        "arcade",
+        "retro",
+        "play as the aliens",
+        "offline"
+      ],
+      "genres": [
+        "Arcade shooter",
+        "Vehicle combat"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/ember-sky/art/cover.jpg",
+      "hero": "games/ember-sky/art/hero.jpg",
+      "shots": [
+        [
+          "games/ember-sky/art/shot1.jpg",
+          "The first morning on Kilo Ridge"
+        ],
+        [
+          "games/ember-sky/art/shot2.jpg",
+          "A Strider walks into Kailua-Kona"
+        ],
+        [
+          "games/ember-sky/art/shot3.jpg",
+          "A Hive over Ilulissat, from the Kestrel"
+        ],
+        [
+          "games/ember-sky/art/shot4.jpg",
+          "Nuuk under the aurora"
+        ],
+        [
+          "games/ember-sky/art/shot5.jpg",
+          "A Lantern above Wheeling at night"
+        ],
+        [
+          "games/ember-sky/art/shot6.jpg",
+          "The other side: a Lantern with its shield up"
+        ],
+        [
+          "games/ember-sky/art/shot7.jpg",
+          "Hanalei, and something in the sky that nobody ordered"
+        ],
+        [
+          "games/ember-sky/art/shot8.jpg",
+          "The Mule on the road through Fayetteville"
+        ],
+        [
+          "games/ember-sky/art/shot9.jpg",
+          "The first alien mission"
+        ],
+        [
+          "games/ember-sky/art/shot10.jpg",
+          "Hostile craft: what is up there, and how to beat it"
+        ]
+      ],
+      "about": [
+        "Something is coming down out of a burning sky, and you have four machines to meet it with: a flak gun you sit behind, a helicopter gunship, an armoured car and a jet. Fight a thirty-phase campaign across dry hills, polar night and a storm coast.",
+        "Then defend real places. There are 100 missions in West Virginia, 20 in Hawaii and 20 in Greenland, built from the real map with its roads, rivers, bridges, shorelines and buildings. Your own shells can knock down the town you came to save, so watch where you point them.",
+        "The other side has 22 kinds of craft. They come at you from several directions, hide when they are hurt, mend each other, jam your radar and land troops. Or play as them for twelve missions. And now and then something passes far off that belongs to nobody: fifteen distant sightings, most of them shaped after descriptions in the UAP files released in 2026."
+      ],
+      "features": [
+        "182 missions",
+        "140 real places on real maps",
+        "22 kinds of hostile craft",
+        "4 machines to fight in",
+        "4 alien craft to play as",
+        "15 distant sightings to spot",
+        "Buildings that break and fall",
+        "Up to 5K, with automatic detail",
+        "3 difficulty levels",
+        "Saves as you go"
+      ],
+      "controls": [
+        [
+          "Aim, steer or turn",
+          "Right stick",
+          "Mouse or arrow keys"
+        ],
+        [
+          "Fly or drive, jet throttle",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Fire",
+          "RT or A",
+          "Space or left button"
+        ],
+        [
+          "Flak burst, rockets, heavy shell or missiles",
+          "LT or B",
+          "Shift or right button"
+        ],
+        [
+          "Climb and descend (helicopter)",
+          "RB, LB",
+          "E, Q"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its craft, missions, music and sounds are original and made in code. The towns are real and the invasion is not. Roads, rivers, shorelines and buildings © OpenStreetMap contributors, under the Open Database License; hill shapes are estimated from spot heights. Ground and wall surfaces are photographs from Poly Haven and ambientCG (CC0). 3D drawing uses three.js (MIT), and sharpening follows AMD FidelityFX Super Resolution 1 (MIT). Barlow Condensed is under the SIL Open Font License 1.1.",
+      "readme": "Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens"
+    },
+    {
       "id": "tansy-hollow",
       "title": "Tansy Hollow",
       "path": "games/tansy-hollow/index.html",
