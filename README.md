@@ -147,6 +147,7 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `cover` | Portrait art, 600 × 900 |
 | `hero` | Wide banner, about 1920 × 880 |
 | `shots` | Screenshots, each `["picture.jpg", "Caption"]` |
+| `playthrough` | A film of the whole game, with chapters. See below |
 | `about` | Paragraphs, one per list item |
 | `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
 | `credits` | Credits and licenses |
@@ -154,6 +155,20 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `page` | `"full"` opens the game on a page of its own instead of inside the library, for games that cannot run in a frame |
 | `action` | Button word for something that is not a game, such as `"Open"`; play time is then not shown |
 | `claude` | Link to the game's page on claude.ai, used when the library itself runs there |
+
+### Playthroughs
+
+A game with a `playthrough` gets a video player and a chapter list on its page, and shows up under "With a playthrough" in the Category menu:
+
+```json
+"playthrough": {
+  "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/my-game.mp4", 1126.5]],
+  "chapters": [[0, 0, "Opening"], [0, 96, "Level 1"]],
+  "note": "Played by a bot from the first level to the ending."
+}
+```
+
+`films` lists each video with its length in seconds. A long game can be split over several, and they play one after another. Each chapter is the number of its film (from 0), the second it starts at, and its name. Optional `poster` is a picture, otherwise the banner is used. The videos are in `playthroughs/` on the `app-data` branch.
 
 ### Going back to the library
 
