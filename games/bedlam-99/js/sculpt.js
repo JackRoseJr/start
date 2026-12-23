@@ -163,7 +163,7 @@ function bodyField(b0){
 /* ---------- outer layers: coats, open shirts, robes and kilts, as their own swinging mesh ---------- */
 function layerField(F,q){const J=F.J,S=J.sh,b=F.b,hx=(F.ex?F.ex[0]+.012:(.158+.05*b.fat)*b.hip)+q.th,hz=(F.ex?F.ex[1]+.014:.130+.075*b.fat)+q.th,fl=q.flare,f=(X,y,z)=>{const x=Math.abs(X),t=(x-S[0])*AD[0]+(y-S[1])*AD[1],arm=x>S[0]-.01&&x>.17&&y<1.58;
     let d=y>.88?F.f(X,y,z)-q.th-(q.loose||0)*(.5+.5*Math.sin(y*40+x*22+z*17))*.35:1;
-    if(q.hem<1.0){const u=clamp((1.04-y)/(1.04-q.hem),0,1),fold=1+.045*u*Math.sin(Math.atan2(X,z)*(q.pleat||9)),rx=(hx+(fl)*u)*fold,rz=(hz+(fl*.9)*u)*fold,dc=(Math.hypot(x/rx,(z+.012)/rz)-1)*Math.min(rx,rz);if(y<1.06){const w=1-sstep(.90,1.06,y);d=w>=1?dc:d+(dc-d)*w;if(y<.96)d=Math.max(d,-(dc+.017))}}
+    if(q.hem<1.0){const u=clamp((1.04-y)/(1.04-q.hem),0,1),fold=1+.045*u*Math.sin(Math.atan2(X,z)*(q.pleat||9)),rx=(hx+(fl)*u)*fold,rz=(hz+(fl*.9)*u)*fold,dc=(Math.hypot(x/rx,(z+.012)/rz)-1)*Math.min(rx,rz);if(y<1.06){const w=1-sstep(.90,1.06,y);d=w>=1?dc:d+(dc-d)*w;if(y<.96)d=Math.max(d,-(d+.017))}}
     if(q.top<1.2&&y>q.top-.05&&arm&&t>.05)d=1;
     d=Math.max(d,y-q.top,q.hem-y);
     if(q.top>1.2){if(arm||t>0&&x>S[0])d=Math.max(d,(t-q.slv)*.9);const nk=Math.hypot(x,(z+.02)*1.1);d=Math.max(d,-(nk-.074)*1+(y>1.47?0:-1));if(q.collar&&y>1.44){const c=Math.max(Math.abs(nk-.094)-.012,y-1.565,1.44-y,.03-(z<0?1:x));d=smin(d,c,.02)}}
