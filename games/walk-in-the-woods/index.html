@@ -817,8 +817,8 @@ function buildScene(t) {
     z = z2; }
   segs.sort((a, b) => b.z - a.z); for (const sg of segs) back.push(sg);
   const objs = [];
-  for (const [ck, c] of CELLS) { const [ci, cj] = ck.split(',').map(Number), mx = ci * CELL + 4 - C.cx, mz = cj * CELL + 4 - C.cz; if (mx * C.s + mz * C.c < -7 || mx * mx + mz * mz > (VIEW + 8) ** 2) continue; for (const o of c.objs) { const n0 = PR.length; objPrims(o, C, t, false); if (PR.length > n0) { const g = PR.splice(n0); if (G3.on) for (const p of g) p.src = o; objs.push(g); } } }
-  for (const a of ANIMALS) { const n0 = PR.length; objPrims(a, C, t, true); if (PR.length > n0) objs.push(PR.splice(n0)); }
+  for (const [ck, c] of CELLS) { const [ci, cj] = ck.split(',').map(Number), mx = ci * CELL + 4 - C.cx, mz = cj * CELL + 4 - C.cz; if (mx * C.s + mz * C.c < -7 || mx * mx + mz * mz > (VIEW + 8) ** 2) continue; for (const o of c.objs) { if (LIVE.on && LIVESKIP.has(o.t)) continue; const n0 = PR.length; objPrims(o, C, t, false); if (PR.length > n0) { const g = PR.splice(n0); if (G3.on || LIVE.on) for (const p of g) p.src = o; objs.push(g); } } }
+  for (const a of ANIMALS) { if (LIVE.on && LIVESKIP.has(a.t)) continue; const n0 = PR.length; objPrims(a, C, t, true); if (PR.length > n0) objs.push(PR.splice(n0)); }
   objs.sort((a, b) => b[0].z - a[0].z);
   const front = []; for (const g of objs) for (const p of g) front.push(p);
   if (S.extra) S.extra(front, C, t);
@@ -1044,8 +1044,8 @@ function cityBuild(C, t, back) {
   roads.sort((a, b) => b.z - a.z); marks.sort((a, b) => b.z - a.z);
   for (const p of roads) back.push(p); for (const p of marks) back.push(p);
   const groups = [];
-  for (const c of CELLS.values()) for (const o of c.objs) if (o.t !== 'lawn' && o.t !== 'pond' && o.t !== 'plaza') { const n0 = groups.length; cityObjPrims(o, C, t, groups); if (G3.on) for (let i = n0; i < groups.length; i++) for (const p of groups[i].prims) p.src = o; }
-  for (const a of ANIMALS) { if (a.t === 'car') { carPrims(a, C, groups); continue; } const n0 = PR.length; objPrims(a, C, t, true); if (PR.length > n0) groups.push({ key: Math.hypot(a.x - C.cx, a.z - C.cz), prims: PR.splice(n0) }); }
+  for (const c of CELLS.values()) for (const o of c.objs) if (o.t !== 'lawn' && o.t !== 'pond' && o.t !== 'plaza') { const n0 = groups.length; cityObjPrims(o, C, t, groups); if (G3.on || LIVE.on) for (let i = n0; i < groups.length; i++) for (const p of groups[i].prims) p.src = o; }
+  for (const a of ANIMALS) { if (LIVE.on && LIVESKIP.has(a.t)) continue; if (a.t === 'car') { carPrims(a, C, groups); continue; } const n0 = PR.length; objPrims(a, C, t, true); if (PR.length > n0) groups.push({ key: Math.hypot(a.x - C.cx, a.z - C.cz), prims: PR.splice(n0) }); }
   groups.sort((a, b) => b.key - a.key);
   const front = []; for (const g of groups) for (const p of g.prims) front.push(p);
   return front;
@@ -1104,12 +1104,12 @@ function roomBuild(C, t, back) {
   const groups = [];
   for (const o of CELLS.get('0,0').objs) {
     const d = Math.hypot(o.x - C.cx, o.z - C.cz);
-    if (o.t === 'ptree') { const L2 = []; boxR(L2, C, o.x, o.z, 0.6, 0.6, 0, 0.55, 0, 'trunk', 'deerD', o.id * 11, 0, true); const n0 = PR.length; objPrims(o.tree, C, t, false); for (const p of PR.splice(n0)) L2.push(p); if (L2.length) groups.push({ key: d, prims: L2 }); }
+    if (o.t === 'ptree') { const L2 = []; boxR(L2, C, o.x, o.z, 0.6, 0.6, 0, 0.55, 0, 'trunk', 'deerD', o.id * 11, 0, true); const n0 = PR.length; if (!LIVE.on) objPrims(o.tree, C, t, false); for (const p of PR.splice(n0)) L2.push(p); if (L2.length) groups.push({ key: d, prims: L2 }); }
     else if (o.t === 'planter') { const L2 = []; boxR(L2, C, o.x, o.z, o.hl, o.hw, 0, 0.5, 0, 'trunk', 'deerD', o.id * 11, 0, true); if (L2.length) groups.push({ key: d + 0.3, prims: L2 }); }
     else if (o.t === 'pend') { const b = P(C, o.x, 4.2, o.z); if (b[2] > 0.5) { const s = F / b[2], tp = P(C, o.x, RH, o.z), q = (u, v) => [b[0] + u * s, b[1] - v * s]; groups.push({ key: d, prims: [{ k: 'l', pts: [[tp[0], tp[1]], q(0, 0.3)], role: 'lamp', z: b[2], id: o.id, s, w: Math.max(0.7, 0.03 * s) }, { k: 'p', pts: [q(-0.15, 0.3), q(0.15, 0.3), q(0.42, 0), q(-0.42, 0)], role: 'lamp', z: b[2], id: o.id + 1, s }, { k: 'p', pts: E(b[0], b[1] + 0.03 * s, 0.16 * s, 0.07 * s, 10), role: 'winL', z: b[2], id: o.id + 2, s, sm: 1 }] }); } }
-    else cityObjPrims(o, C, t, groups);
+    else if (!LIVE.on || !LIVESKIP.has(o.t)) cityObjPrims(o, C, t, groups);
   }
-  for (const a of ANIMALS) { if (a.yard) continue; const n0 = PR.length; objPrims(a, C, t, true); if (PR.length > n0) groups.push({ key: Math.hypot(a.x - C.cx, a.z - C.cz), prims: PR.splice(n0) }); }
+  for (const a of ANIMALS) { if (a.yard || (LIVE.on && LIVESKIP.has(a.t))) continue; const n0 = PR.length; objPrims(a, C, t, true); if (PR.length > n0) groups.push({ key: Math.hypot(a.x - C.cx, a.z - C.cz), prims: PR.splice(n0) }); }
   groups.sort((a, b) => b.key - a.key);
   const objs = []; for (const g of groups) for (const p of g.prims) objs.push(p);
   // three spaces in a row: this room (0) -> hallway (1) -> back room (2). Painter's order: farthest space first, the one you stand in last.
@@ -1232,8 +1232,8 @@ function yardPass(C, t) {
   g0(grect(Y.X0 + 0.4, Y.ZF - 3.1, Y.X1 - 0.4, Y.ZF - 0.5), 'trunk', 8610); g0(grect(0.2, Z + 1.2, 12, Z + 3), 'trunk', 8611);   // flower beds
   g0(gell(10.6, Z + 9.6, 2.5, 1.65), 'rock', 8612); g0(gell(10.6, Z + 9.6, 2.1, 1.3), 'water', 8613);   // pond
   for (let i = 0; i < 11; i++) g0(gell(6.15 + Math.sin(i * 1.1) * 0.35, Z + 3.6 + i * 1.25, 0.42, 0.3, 10), 'walk', 8620 + i, { sm: 1 });   // stepping stones to the gate
-  for (const o of Y.objs) omapObj(o, C, t, groups);
-  for (const a of ANIMALS) if (a.yard) omapAnimal(a, C, t, groups);
+  for (const o of Y.objs) if (!LIVE.on || !LIVESKIP.has(o.t)) omapObj(o, C, t, groups);
+  for (const a of ANIMALS) if (a.yard && !(LIVE.on && LIVESKIP.has(a.t))) omapAnimal(a, C, t, groups);
   groups.sort((a, b) => b.key - a.key); for (const g of groups) for (const p of g.prims) out.push(p);
   return out;
 }
@@ -1383,7 +1383,7 @@ function omapAnimal(a, C, t, groups) {
   else { const o = a.t === 'skater' ? (a.proxy || (a.proxy = Object.assign(Object.create(a), { t: 'person' }))) : a, n0 = PR.length; objPrims(o, C, t, true); if (PR.length > n0) pr = PR.splice(n0); }
   if (pr) groups.push({ key: d, prims: pr });
 }
-function clipScr(p) { const M = 260, B = [[1, 0, M], [-1, 0, W + M], [0, 1, M], [0, -1, H + M]]; for (const [ax, ay, c] of B) { const o = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], da = ax * a[0] + ay * a[1] + c, db = ax * b[0] + ay * b[1] + c; if (da >= 0) o.push(a); if ((da >= 0) !== (db >= 0)) { const u = da / (da - db); o.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); } } p = o; if (p.length < 3) return null; } return p; }
+function clipScr(p) { const M = 260, B = [[1, 0, M], [-1, 0, W + M], [0, 1, M], [0, -1, H + M]]; for (const [ax, ay, c] of B) { const o = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], da = ax * a[0] + ay * a[1] + c, db = ax * b[0] + ay * b[1] + c; if (da >= 0) o.push(a); if ((da >= 0) !== (db >= 0)) { const u = da / (da - db); const q = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; if (a.d && b.d) q.d = 1 / (1 / a.d + (1 / b.d - 1 / a.d) * u); o.push(q); } } p = o; if (p.length < 3) return null; } return p; }
 function G(C, to, pts, role, id, extra, y = 0.003) { const g = groundPoly(C, pts, y); if (g) { g.pts = clipScr(g.pts); if (!g.pts) return; } if (g && (g.z < VIEW * 1.7 || (extra && extra.far))) to.push(Object.assign({ k: 'p', pts: g.pts, role, z: g.z, id: Math.round(id), s: F / g.z, gnd: 1 }, extra)); }
 function zsteps(C, fn) { let z = C.cz - VIEW; while (z < C.cz + VIEW) { const d = Math.abs(z - C.cz), st = d < 6 ? 1 : d < 20 ? 2.5 : 6, z2 = z + st; fn(z, z2); z = z2; } }
 function gstrip(C, to, xa, xb, role, idb, extra) { zsteps(C, (z, z2) => G(C, to, [[xa(z), z], [xb(z), z], [xb(z2), z2], [xa(z2), z2]], role, idb + (Math.floor(z) & 1023), extra)); }
@@ -1428,8 +1428,8 @@ function omapBuild(C, t, back) {
   if (TRL && Math.abs(TRL.x - TRL.cx) > 2) { const a = Math.min(TRL.x, TRL.cx), b = Math.max(TRL.x, TRL.cx) + 0.8; for (let x = a - 0.8; x < b - 0.01; x += 3) G(C, gl, [[x, TRL.z0 - 0.8], [Math.min(b, x + 3), TRL.z0 - 0.8], [Math.min(b, x + 3), TRL.z0 + 0.8], [x, TRL.z0 + 0.8]], 'path', 78000 + Math.round(x), { tone: -0.04 }, 0.02); }   // from the back of the house across to where the trail sets off
   for (const p of gl) back.push(p);
   if (TRL) { const o = TRL.sign, d = Math.hypot(o.x - C.cx, o.z - C.cz); if (d < VIEW) { const pr = bill(o, C, t, NEWT.trailsign, false); if (pr) groups.push({ key: d, prims: pr, ox: o.x, oz: o.z }); } }
-  for (const [key, c] of CELLS) { if (!M.single) { const q = key.split(','), mx = q[0] * size + size / 2 - C.cx, mz = q[1] * size + size / 2 - C.cz; if (mx * C.s + mz * C.c < -size * 1.3 || mx * mx + mz * mz > (VIEW * 1.3 + size) ** 2) continue; } for (const o0 of c.objs) { if (TRL && onTrail(o0)) continue; for (const o of TRL && o0.t === 'fence' ? fenceGap(o0, TRL) : [o0]) { const n0 = groups.length; omapObj(o, C, t, groups); for (let i = n0; i < groups.length; i++) { groups[i].ox = o.x; groups[i].oz = o.z; if (G3.on) for (const p of groups[i].prims) p.src = o; } } } }
-  for (const a of ANIMALS) { const n0 = groups.length; omapAnimal(a, C, t, groups); for (let i = n0; i < groups.length; i++) { groups[i].ox = a.x; groups[i].oz = a.z; } }
+  for (const [key, c] of CELLS) { if (!M.single) { const q = key.split(','), mx = q[0] * size + size / 2 - C.cx, mz = q[1] * size + size / 2 - C.cz; if (mx * C.s + mz * C.c < -size * 1.3 || mx * mx + mz * mz > (VIEW * 1.3 + size) ** 2) continue; } for (const o0 of c.objs) { if (TRL && onTrail(o0)) continue; for (const o of TRL && o0.t === 'fence' ? fenceGap(o0, TRL) : [o0]) { const n0 = groups.length; omapObj(o, C, t, groups); for (let i = n0; i < groups.length; i++) { groups[i].ox = o.x; groups[i].oz = o.z; if (G3.on || LIVE.on) for (const p of groups[i].prims) p.src = o; } } } }
+  for (const a of ANIMALS) { if (LIVE.on && LIVESKIP.has(a.t)) continue; const n0 = groups.length; omapAnimal(a, C, t, groups); for (let i = n0; i < groups.length; i++) { groups[i].ox = a.x; groups[i].oz = a.z; } }
   if (HS) houseOrder(groups, C);
   groups.sort((a, b) => b.key - a.key); const front = []; for (const g of groups) for (const p of g.prims) front.push(p); return front;
 }
@@ -1585,7 +1585,7 @@ function corder(n, fx, fz, out) { if (typeof n === 'string') { out.push(n); retu
 
 // ----- drawing helpers (feet in, screen out) -----
 function cq(to, C, pts, role, id, extra) { const g = poly3(C, pts.map(p => [p[0] * FT, p[1] * FT, p[2] * FT])); if (!g) return; const q = clipScr(g.pts); if (!q) return; to.push(Object.assign({ k: 'p', pts: q, role, z: g.z, id, s: F / g.z }, extra)); }
-function cl(to, C, a, b, role, id, wft = 0.12) { const p = P(C, a[0] * FT, a[1] * FT, a[2] * FT), q = P(C, b[0] * FT, b[1] * FT, b[2] * FT); if (p[2] < 0.05 || q[2] < 0.05) return; const z = (p[2] + q[2]) / 2, s = F / z; to.push({ k: 'l', pts: [[p[0], p[1]], [q[0], q[1]]], role, z, id, s, w: Math.max(0.8, wft * FT * s) }); }
+function cl(to, C, a, b, role, id, wft = 0.12) { const p = P(C, a[0] * FT, a[1] * FT, a[2] * FT), q = P(C, b[0] * FT, b[1] * FT, b[2] * FT); if (p[2] < 0.05 || q[2] < 0.05) return; const z = (p[2] + q[2]) / 2, s = F / z; to.push({ k: 'l', pts: [Object.assign([p[0], p[1]], { d: p[2] }), Object.assign([q[0], q[1]], { d: q[2] })], role, z, id, s, w: Math.max(0.8, wft * FT * s) }); }
 // a wall on plane ax=p from a to b with rectangular holes; hOf(s) is the wall height at position s, brk are the places its slope changes
 function cwall(to, C, y0, hOf, brk, ax, p, a, b, ops, role, id, extra) {
   const pt = (s, y) => ax === 'z' ? [s, y0 + y, p] : [p, y0 + y, s];
@@ -2627,7 +2627,7 @@ function blockShell(C, t, out) { const B0 = HS.blocks[0], chFirst = C.cy / FT < 
     else if (b.roof === 'shed') { const hi = b.hi || 'z0', L = hi[0] === 'z' ? b.z1 - b.z0 : b.x1 - b.x0, T = E + L * P, yAt = (x, z) => E + P * (hi === 'z0' ? b.z1 - z : hi === 'z1' ? z - b.z0 : hi === 'x0' ? b.x1 - x : x - b.x0), tri3 = (pts, n2) => cq(out, C, pts, W2[0], 60000 + bi * 1500 + 1440 + n2, { lv: W2[1], tone: -0.06 });
       if (hi[0] === 'z') { for (const x of [b.x0, b.x1]) if ((x === b.x0) === (fx < x)) tri3([[x, E, b.z0], [x, E, b.z1], [x, yAt(x, hi === 'z0' ? b.z0 : b.z1), hi === 'z0' ? b.z0 : b.z1]], x === b.x0 ? 0 : 1); const zh = hi === 'z0' ? b.z0 : b.z1; if (!b.openHi && (hi === 'z0') === (fz < zh)) tri3([[b.x0, E, zh], [b.x1, E, zh], [b.x1, T, zh], [b.x0, T, zh]], 2); }
       else { for (const z of [b.z0, b.z1]) if ((z === b.z0) === (fz < z)) tri3([[b.x0, E, z], [b.x1, E, z], [hi === 'x0' ? b.x0 : b.x1, T, z]], z === b.z0 ? 0 : 1); const xh = hi === 'x0' ? b.x0 : b.x1; if ((hi === 'x0') === (fx < xh)) tri3([[xh, E, b.z0], [xh, E, b.z1], [xh, T, b.z1], [xh, T, b.z0]], 2); }
-      if (fy > yAt(Math.max(rr[0], Math.min(rr[2], fx)), Math.max(rr[1], Math.min(rr[3], fz))) - 0.05) R4([[rr[0], yAt(rr[0], rr[1]), rr[1]], [rr[2], yAt(rr[2], rr[1]), rr[1]], [rr[2], yAt(rr[2], rr[3]), rr[3]], [rr[0], yAt(rr[0], rr[3]), rr[3]]], 0.02); }
+      if (fy > yAt(fx, fz) - 0.05) R4([[rr[0], yAt(rr[0], rr[1]), rr[1]], [rr[2], yAt(rr[2], rr[1]), rr[1]], [rr[2], yAt(rr[2], rr[3]), rr[3]], [rr[0], yAt(rr[0], rr[3]), rr[3]]], 0.02); }
     else if (b.roof === 'flat' && fy > E) { R4([[rr[0], E + 0.3, rr[1]], [rr[2], E + 0.3, rr[1]], [rr[2], E + 0.3, rr[3]], [rr[0], E + 0.3, rr[3]]], 0.05); roofUnits(out, C, id, rr, E + 0.3, fx, fy, fz); }
     for (const d of b.fd || []) { const zf = b.z0 + (d.back || 3), yb = E + (zf - b.z0) * P, yt = yb + d.h, zr = b.z0 + (yt + 0.3 - E) / P; if (!(fz < zf || fy > E + (fz - b.z0) * P)) continue;   // a dormer on the front slope
       if (fx < d.a0) cq(out, C, [[d.a0, yb, zf], [d.a0, yt, zf], [d.a0, yt, zr]], W2[0], id.n++, { lv: W2[1], tone: -0.1 }); if (fx > d.a1) cq(out, C, [[d.a1, yb, zf], [d.a1, yt, zf], [d.a1, yt, zr]], W2[0], id.n++, { lv: W2[1], tone: -0.1 });
@@ -2705,7 +2705,7 @@ function furnish(H) { H.furn = {}; const M = OMAPS[H.key], path = [[], []];
     for (const b of H.breasts) if (b.cell === c.id) zones.push([b.x0 - (b.fire ? 3 : 0.6), b.z0 - 0.8, b.x1 + (b.fire ? 3 : 0.6), b.z1 + 0.8]);
     const ok = (r, tall, flat) => r[0] >= c.x0 + 0.1 && r[2] <= c.x1 - 0.1 && r[1] >= c.z0 + 0.1 && r[3] <= c.z1 - 0.1 && !zones.some(z => hit(r, z, 0)) && !(tall && tallZones.some(z => hit(r, z, 0))) && (flat || (!placed.some(p => hit(r, p, 0.35)) && !path[c.lvl].some(q => q[0] > r[0] - 1.5 && q[0] < r[2] + 1.5 && q[1] > r[1] - 1.5 && q[1] < r[3] + 1.5)));
     const put = (name, side, pos, cx, cz) => { const K = FKIT[name], boxes = K[3].map(b => { let x0, z0, x1, z1; if (side < 0) { x0 = cx + b[0]; x1 = cx + b[2]; z0 = cz + b[1]; z1 = cz + b[3]; } else if (side === 0) { x0 = pos + b[0]; x1 = pos + b[2]; z0 = c.z0 + 0.15 + b[1]; z1 = c.z0 + 0.15 + b[3]; } else if (side === 1) { x0 = pos - b[2]; x1 = pos - b[0]; z0 = c.z1 - 0.15 - b[3]; z1 = c.z1 - 0.15 - b[1]; } else if (side === 2) { z0 = pos - b[2]; z1 = pos - b[0]; x0 = c.x0 + 0.15 + b[1]; x1 = c.x0 + 0.15 + b[3]; } else { z0 = pos + b[0]; z1 = pos + b[2]; x0 = c.x1 - 0.15 - b[3]; x1 = c.x1 - 0.15 - b[1]; } return [x0, z0, x1, z1, b[4], b[5], b[6], b[7] === undefined ? undefined : (b[6] === 'awning' ? (b[7] + kit[3]) % 4 : b[7]), b[8] || 0]; });
-      const r = [Math.min(...boxes.map(b => b[0])), Math.min(...boxes.map(b => b[1])), Math.max(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3]))]; return { r, boxes, tall: K[2] }; };
+      const r = [Math.min(...boxes.map(b => b[0])), Math.min(...boxes.map(b => b[1])), Math.max(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3]))]; return { r, boxes, tall: K[2], kit: name, side, pos, cx, cz, nb: boxes.length }; };
     if (stairC) { const st = H.stair; zones.push([st.x0 - 1, st.z0 - 2, st.x1 + 1, st.z1 + 2]); tallZones.push([st.x0 - 1, st.z0 - 2, st.x1 + 1, st.z1 + 2]); }   // a stair hall: keep clear of the stairs, and furnish only the hall round them
     if (!stairC) kit[1].forEach((name, k) => { if (small && !/shelf|chest|barrel|washstand|bench|tub|plant|seat|console|coatrack/.test(name)) return; for (const nm of name === 'bed' ? ['bed', 'bedS'] : [name]) { const w = FKIT[nm][0]; for (let s = 0; s < 4; s++) { const side = (s + k + c.n) % 4, a = side < 2 ? c.x0 : c.z0, b = side < 2 ? c.x1 : c.z1, mid = (a + b) / 2;
           for (let o = 0; o <= (b - a) / 2; o += 0.5) for (const pos of o ? [mid - o, mid + o] : [mid]) { if (pos - w / 2 < a + 0.3 || pos + w / 2 > b - 0.3) continue; const f = put(nm, side, pos); if (ok(f.r, f.tall)) { placed.push(f.r); list.push(f); return; } } } } });
@@ -2716,7 +2716,7 @@ function furnish(H) { H.furn = {}; const M = OMAPS[H.key], path = [[], []];
         if (zones.some(z => hit(probe, z, 0)) || tallZones.some(z => hit(probe, z, 0))) continue; list.push({ r: fr, rug: 1, boxes: [[fr[0], fr[1], fr[2], fr[3], 4, 6, 'deerD'], [fr[0] + (ax ? 0.2 : 0), fr[1] + (ax ? 0 : 0.2), fr[2] - (ax ? 0.2 : 0), fr[3] - (ax ? 0 : 0.2), 4.2, 5.8, ['blossom', 'pleaf', 'awning', 'flower'][(i + side + c.n) % 4], 1]] }); } }
     if (!small && !/kitchen|bath|closet|pantry|store|gallery|loggia/.test(c.name.toLowerCase()) && c.floor !== 'tile') { const w = Math.min(9, c.x1 - c.x0 - 5), d = Math.min(7, c.z1 - c.z0 - 5), mx = (c.x0 + c.x1) / 2, mz = (c.z0 + c.z1) / 2, r = [mx - w / 2, mz - d / 2, mx + w / 2, mz + d / 2]; if (w > 3 && d > 3 && ok(r, 0, 1)) list.unshift({ r, rug: 1, boxes: [[r[0], r[1], r[2], r[3], 0.02, 0.03, 'awning', (c.n + kit[3]) % 4, -0.18], [r[0] + 0.6, r[1] + 0.6, r[2] - 0.6, r[3] - 0.6, 0.03, 0.04, 'awning', (c.n + kit[3] + 2) % 4, -0.1]] }); }
     if (!list.length) continue; H.furn[c.id] = list; for (const f of list) if (!f.rug) { const [x0, z0, x1, z1] = f.r; H.seg[c.lvl].push({ gen: true, furn: true, x0, z0, x1, z1: z0 }, { gen: true, furn: true, x0: x1, z0, x1, z1 }, { gen: true, furn: true, x0: x1, z0: z1, x1: x0, z1 }, { gen: true, furn: true, x0, z0: z1, x1: x0, z1: z0 }); } } }
-function furnPrims(c, C, out) { const L = HS.furn && HS.furn[c.id]; if (!L) return; const fx = C.cx / FT, fz = C.cz / FT, fy = C.cy / FT, y0 = c.lvl ? HS.UF : 0; if (fy < y0 - 1 || fy > y0 + 12 || Math.hypot(Math.max(c.x0 - fx, 0, fx - c.x1), Math.max(c.z0 - fz, 0, fz - c.z1)) > 42) return;
+function furnPrims(c, C, out) { const L = HS.furn && HS.furn[c.id]; if (!L || LIVE.on) return; const fx = C.cx / FT, fz = C.cz / FT, fy = C.cy / FT, y0 = c.lvl ? HS.UF : 0; if (fy < y0 - 1 || fy > y0 + 12 || Math.hypot(Math.max(c.x0 - fx, 0, fx - c.x1), Math.max(c.z0 - fz, 0, fz - c.z1)) > 42) return;
   const dist = r => Math.hypot((r[0] + r[2]) / 2 - fx, (r[1] + r[3]) / 2 - fz); let id = c.base + 540;
   for (const f of L.slice().sort((a, b) => (b.rug || 0) - (a.rug || 0) || dist(b.r) - dist(a.r))) { for (const b of f.boxes.slice().sort((u, v) => f.rug ? 0 : (u[5] <= v[4] ? -1 : v[5] <= u[4] ? 1 : dist(v) - dist(u)))) { const [x0, z0, x1, z1, ya, yb, role, lv, tone] = b, A = y0 + ya, B = y0 + yb, e = (pts, tn) => cq(out, C, pts, role, id++, { lv, tone: tone + tn });
       if (fz < z0) e([[x0, A, z0], [x1, A, z0], [x1, B, z0], [x0, B, z0]], 0); else if (fz > z1) e([[x0, A, z1], [x1, A, z1], [x1, B, z1], [x0, B, z1]], 0); if (fx < x0) e([[x0, A, z0], [x0, A, z1], [x0, B, z1], [x0, B, z0]], -0.13); else if (fx > x1) e([[x1, A, z0], [x1, A, z1], [x1, B, z1], [x1, B, z0]], -0.13);
@@ -3795,7 +3795,7 @@ function rural(key, d) {
   for (const p of d.xprops || []) if (Array.isArray(p) ? p[5] - p[4] > 1 && p[4] < 4 && !p[8] : !p.walk && !p.roof) Array.isArray(p) ? box(p[0], p[1], p[2], p[3]) : box(p.x0, p.z0, p.x1, p.z1);
   const byCell = {}; H.byCell = byCell; for (const p of props) { const mx = (p[0] + p[2]) / 2, mz = (p[1] + p[3]) / 2, c = Object.values(H.cells).find(c => c.lvl === (p[9] || 0) && mx >= c.x0 && mx <= c.x1 && mz >= c.z0 && mz <= c.z1); if (c) (byCell[c.id] = byCell[c.id] || []).push(p); } H.byCell = byCell;
   const LN = d.lining === undefined ? ['rabbit', 0.06, 0.85] : d.lining; if (LN) H.wallExtra = (c, C, t, out) => { if (!(H.custom && H.custom[c.id]) && c.floor !== 'tile') lining(H, c, C, out, (d.liningBy && d.liningBy[c.id]) || LN); };
-  const ex0 = H.cellExtra; H.cellExtra = (c, C, t, out) => { if (ex0) ex0(c, C, t, out); const y0 = c.lvl ? H.UF : 0, fy = C.cy / FT; if (fy < y0 - 1 || fy > y0 + 18) return; const fx = C.cx / FT, fz = C.cz / FT; if (Math.hypot(Math.max(c.x0 - fx, 0, fx - c.x1), Math.max(c.z0 - fz, 0, fz - c.z1)) > 55) return; if (!(H.custom && H.custom[c.id])) propPrims(byCell[c.id], C, out, c.base + 700, y0); };
+  const ex0 = H.cellExtra; H.cellExtra = (c, C, t, out) => { if (ex0) ex0(c, C, t, out); const y0 = c.lvl ? H.UF : 0, fy = C.cy / FT; if (fy < y0 - 1 || fy > y0 + 18) return; const fx = C.cx / FT, fz = C.cz / FT; if (Math.hypot(Math.max(c.x0 - fx, 0, fx - c.x1), Math.max(c.z0 - fz, 0, fz - c.z1)) > 55) return; if (!LIVE.on && !(H.custom && H.custom[c.id])) propPrims(byCell[c.id], C, out, c.base + 700, y0); };
   for (const b of d.blocks) if (b.hut) { H.custom = H.custom || {}; H.custom[b.cell] = hutRoom(H, b, byCell[b.cell] || []); const n = b.sides || 14, rr = b.walk || b.r * 0.97, g0 = (b.gap + 0) / n * TAU + (b.rot || 0), g1 = (b.gap + 1) / n * TAU + (b.rot || 0);   // the round wall, open at the door, with a short passage in from the door
     for (let i = 0; i < n; i++) { if (i === b.gap) continue; const a0 = i / n * TAU + (b.rot || 0), a1 = (i + 1) / n * TAU + (b.rot || 0); L.push({ gen: true, x0: b.cx + Math.cos(a0) * rr, z0: b.cz + Math.sin(a0) * rr, x1: b.cx + Math.cos(a1) * rr, z1: b.cz + Math.sin(a1) * rr }); }
     for (const a of [g0, g1]) L.push({ gen: true, x0: b.cx + Math.cos(a) * rr, z0: b.cz + Math.sin(a) * rr, x1: b.cx + Math.cos(a) * b.r, z1: b.cz + Math.sin(a) * b.r }); }
@@ -10297,7 +10297,7 @@ XT.townhouse = (o, C, t, groups, d) => { const l = o.lot, H = l.H, rad = Math.hy
   useAct = function () { const n = ownerNear(); if (n && !(HS && townLocal(() => doorNear() || liftNear()))) { talkTo(n); return; } return townLocal(u0); };
   capeOrbitCam = function () { const c = o0(); const l = MAP === 'town' && HS ? TOWN.active : null; if (l) { const [x, z] = toWorld(l, c.cx, c.cz); c.cx = x; c.cz = z; if (l.rot) { c.yaw += Math.PI; c.c = -c.c; c.s = -c.s; } } return c; };
   startTour = function () { if (MAP === 'town') { toastMsg('Guided tours run on each building\'s own map. Here, walk in and explore.'); return; } return s0(); }; }
-{ const s = TOWN.streets.find(s => s.name === 'Main Street'); if (s) OMAPS.town.start = [TOWN.cross[1] ? TOWN.cross[1].x - 12 : 20, s.z - 6.4]; }
+{ const s = TOWN.streets.find(s => s.name === 'Main Street'); if (s) OMAPS.town.start = [TOWN.cross[1] ? TOWN.cross[1].x - 15 : 20, s.z - 6.4]; }
 
 // 99 lemo-opuscar styles applied to one woodland walk. Produced by Jack Orville Rose Jr
 const STYLES = {};
@@ -12060,7 +12060,8 @@ let horrorLast = 0;
 function horrorOver(ctx, C) { if (!HORROR.on) return; const now = T, dt = clamp(now - horrorLast, 0, 0.1); horrorLast = now;
   ctx.save(); ctx.setTransform(OS, 0, 0, OS, 0, 0);
   const inside = typeof capeInside === 'function' && HS && capeInside() || MAP === 'room' || MAP === 'empty';
-  if (!inside) { const g = ctx.createLinearGradient(0, 0, 0, HZ + 10); g.addColorStop(0, 'rgba(6,2,3,0.93)'); g.addColorStop(0.75, 'rgba(26,6,8,0.85)'); g.addColorStop(1, 'rgba(30,10,10,0.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HZ + 10);   // the sky goes black-red
+  if (LIVE.on) { if (!inside) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(8,2,4,0.9)'); g.addColorStop(0.42, 'rgba(16,5,7,0.72)'); g.addColorStop(0.6, 'rgba(14,6,8,0.5)'); g.addColorStop(1, 'rgba(8,3,4,0.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); } }
+  else if (!inside) { const g = ctx.createLinearGradient(0, 0, 0, HZ + 10); g.addColorStop(0, 'rgba(6,2,3,0.93)'); g.addColorStop(0.75, 'rgba(26,6,8,0.85)'); g.addColorStop(1, 'rgba(30,10,10,0.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HZ + 10);   // the sky goes black-red
   const m = ctx.createLinearGradient(0, HZ - 60, 0, HZ + 120); m.addColorStop(0, 'rgba(40,34,36,0)'); m.addColorStop(0.5, 'rgba(40,34,36,0.35)'); m.addColorStop(1, 'rgba(40,34,36,0)'); ctx.fillStyle = m; ctx.fillRect(0, HZ - 60, W, 180); }   // low mist
   const fl = hash(Math.floor(T * 14), 3, 9) % 100, dark = fl < 3 ? 0.88 : fl < 9 ? 0.35 : 0.08 + 0.05 * Math.sin(T * 23);   // the light stutters, and now and then goes out
   ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, W, H);
@@ -12086,7 +12087,7 @@ async function set3D(on) {
     G3.busy = false;
   }
   G3.on = !!on; try { localStorage.setItem('woods-3d', G3.on ? '1' : '0'); } catch (e) { }
-  if (G3.v) G3.v.show(G3.on); if (!G3.on && $('c3o')) $('c3o').style.display = 'none';
+  livingSync(); if (!G3.on && $('c3o')) $('c3o').style.display = 'none';
   show3D(); say(G3.on ? '3D view on · ' + G3.v.backend + (G3.v.backend === 'WebGPU' ? '' : ' (this browser has no WebGPU)') : '3D view off'); dirty = true;
 }
 function render3D(tl, C, prims) {
@@ -12111,7 +12112,8 @@ function render(t) {
   const tl = t % 5; TICK = S.step ? Math.floor(tl * S.step) / S.step : tl;
   HZ = HZ0 + Math.round((HS && CP.orbit ? HS.orbit[2] : PL.pitch) * F);
   FD_MIN = HS && CP.orbit ? HS.orbit[0] * 1.6 : 0;
-  const { C, prims } = buildScene(t); worldWatch(prims); if (showInfo) infoLine(C);
+  const { C, prims } = buildScene(t); if (!LIVE.on) worldWatch(prims); if (showInfo) infoLine(C);
+  if (LIVE.on && renderLiving(C, prims)) return;
   if (G3.on && G3.v && render3D(tl, C, prims)) return;
   sx.setTransform(RES, 0, 0, RES, 0, 0);
   sx.globalAlpha = 1; sx.globalCompositeOperation = 'source-over'; sx.filter = 'none';
@@ -12139,11 +12141,38 @@ function render(t) {
 // ---------- state ----------
 // Default: the walk as the engine draws it, with no style on top (natural colours, flat shapes, light fog). It comes first and the game starts on it.
 STYLES.default = { key: 'default', name: 'Default', num: 0, plain: true, fam: 'flat' };
-let KEYS = ['default'].concat(REAL).concat(CANDLE).concat(L.filter(k => !STYLES[k].orig && !STYLES[k].real && !STYLES[k].cand).sort()).concat(ORIG);   // Default, then the five realistic styles
-function rebuildKeys() { KEYS = ['default'].concat(REAL).concat(CANDLE).concat(L.filter(k => STYLES[k] && !STYLES[k].orig && !STYLES[k].real && !STYLES[k].cand).sort()).concat(ORIG).concat(Object.keys(STYLES).filter(k => k.startsWith('custom-'))); rebuildPick(); }
+// ---------- living light: six looks drawn by living.js as a real 3D world (see source/living.js) ----------
+const LIVING = [];
+const LEAFY = { ground: '#56702f', grass: '#9ab83f', path: '#a8855a', trunk: '#6d5443', birch: '#e9e4d8', leaf: ['#5f9a34', '#7cae3a', '#4b8630'], leafL: '#a6c44a', pine: '#3f7446', pineD: '#2f6146', maple: ['#d8632a', '#e6922c', '#c5432a'], blossom: ['#f2b3c8', '#f7ccd9', '#e99db8'], bush: ['#4f8434', '#66953a', '#40712f'], fern: '#6ca63c', flower: ['#f6c83a', '#ea6086', '#f6f1e4'], pleaf: ['#c97a2c', '#a9552a', '#dba645'], rock: '#96938b', deer: '#b0733c', deerD: '#6d452a', fox: '#d9672a', rabbit: '#a08a6e', squirrel: '#b0602c', awning: ['#ab3f2e', '#3f5f7d', '#56775a', '#c79a45'], hedgehog: '#75604c', bear: '#4d3424' };
+const defL = (key, name, note, c, look) => { STYLES[key] = { key, name: 'Living light, ' + name, living: true, note, num: 'L' + (LIVING.length + 1), fam: 'flat', fog: 0.55, fd: 55, c: Object.assign({}, LEAFY, { skyT: look.skyT, skyB: look.skyB, fog: look.fog }, c), look: Object.assign({ id: key }, look) }; LIVING.push(key); };
+defL('living-morning', 'morning', 'Clear early sun through fresh leaves.', {}, { sun: [0.5, 0.5, -0.78], sunC: [4.1, 3.35, 2.25], skyA: [0.46, 0.6, 0.72], gndA: [0.2, 0.21, 0.1], skyT: '#4f8fd0', skyB: '#e6e8d2', fog: '#c3d5cb', fogS: '#ffe9b8', fogK: 1.25, fogD: 58, hill: '#6f94a0', cloud: 0.5, vol: 1, air: 0, airC: '#fff0c4', exp: 0.92, grade: [1.03, 1, 0.95], shade: [0.94, 1, 1.05] });
+defL('living-golden', 'golden hour', 'The last hour of sun, straight down the path.', { grass: '#b3ae3c', leaf: ['#7f9a30', '#a2a436', '#678a2e'] }, { sun: [0.28, 0.235, -0.93], sunC: [6.2, 3.35, 1.25], skyA: [0.42, 0.43, 0.58], gndA: [0.27, 0.17, 0.09], skyT: '#5877b4', skyB: '#ffd08a', fog: '#dfb08a', fogS: '#ffb45c', fogK: 1.7, fogD: 52, hill: '#8a6f86', cloud: 0.62, cloudC: '#ffdcc0', vol: 1.25, air: 0, airC: '#ffd27a', exp: 0.86, bloom: 0.55, grade: [1.07, 1, 0.88], shade: [0.94, 0.95, 1.1], glow: 0.7, lamp: [0.7, 0.45, 0.2] });
+defL('living-mist', 'mist', 'Quiet, pale and close. Shapes come out of the white.', { grass: '#8ea553', leaf: ['#5d8745', '#73964d', '#4b7540'] }, { sun: [0.35, 0.42, -0.84], sunC: [1.7, 1.6, 1.4], skyA: [0.68, 0.75, 0.78], gndA: [0.3, 0.33, 0.27], skyT: '#b4c4c8', skyB: '#e2e6df', fog: '#cdd8d6', fogS: '#fbf3df', fogK: 1.12, fogD: 21, fogM: 0.985, mist: 0.75, hill: '#9fb0b0', cloud: 0.2, vol: 0.8, disc: 0.25, wind: 0.35, glow: 0.45, lamp: [0.6, 0.43, 0.24], exp: 0.95, sat: 0.94, grade: [1.01, 1, 0.98], shade: [0.96, 1, 1.03] });
+defL('living-autumn', 'autumn', 'Every tree has turned, and the leaves are coming down.', { ground: '#76622f', grass: '#b99a40', leaf: ['#e08a26', '#d2a52c', '#c25a24'], leafL: '#edc23c', bush: ['#a5662c', '#b98a34', '#8a4a2a'], fern: '#b38a34', maple: ['#cf3d22', '#e0602a', '#b02a24'], blossom: ['#e5a34a', '#edbe5a', '#d98a3a'] }, { sun: [0.55, 0.4, -0.73], sunC: [4.9, 3.4, 1.85], skyA: [0.45, 0.52, 0.64], gndA: [0.29, 0.2, 0.1], skyT: '#4a86c4', skyB: '#f3e2c0', fog: '#dcc6a4', fogS: '#ffd590', fogK: 1.35, fogD: 55, hill: '#8c7f86', cloud: 0.42, vol: 1, glow: 0.25, lamp: [0.55, 0.38, 0.2], air: 3, airC: '#e08a2a', exp: 0.9, grade: [1.05, 1, 0.91], shade: [0.97, 0.98, 1.05] });
+defL('living-moon', 'moonlight', 'A full moon, a sky of stars, and fireflies.', { grass: '#7d9a68', leaf: ['#4f7a4a', '#5f8a55', '#416a45'] }, { sun: [0.4, 0.62, -0.68], sunC: [0.62, 0.8, 1.2], skyA: [0.075, 0.11, 0.2], gndA: [0.022, 0.032, 0.045], skyT: '#070d22', skyB: '#1d3152', fog: '#13233c', fogS: '#3b5a88', fogK: 1.2, fogD: 46, mist: 0.28, hill: '#0e1a30', cloud: 0.4, cloudC: '#33456a', star: 1.4, disc: 5, vol: 1.7, air: 1, airC: '#ffd75a', wind: 0.6, exp: 1.5, bloom: 0.8, sat: 0.98, vig: 0.55, grade: [0.98, 1, 1.05], shade: [0.9, 0.97, 1.13], glow: 1.5, lamp: [1.5, 0.92, 0.42], inA: 0.9 });
+defL('living-snow', 'first snow', 'It started an hour ago and nothing has been disturbed.', { ground: '#9aa08e', grass: '#a4aa86', leaf: ['#7b8a62', '#8d9468', '#6a7a58'], leafL: '#a9ac7c', bush: ['#6d7d5a', '#7c8862', '#5e6e50'], pine: '#3d6350', pineD: '#31564a', path: '#a59a8c' }, { sun: [0.5, 0.36, -0.79], sunC: [2.7, 2.35, 2], skyA: [0.62, 0.71, 0.86], gndA: [0.4, 0.44, 0.5], skyT: '#8fa9c6', skyB: '#ece7e2', fog: '#d3dbe4', fogS: '#ffeeda', fogK: 1.1, fogD: 40, hill: '#a7b5c6', cloud: 0.75, vol: 0.8, disc: 0.4, glow: 0.6, lamp: [0.7, 0.48, 0.25], air: 2, snow: 1, wind: 0.4, exp: 0.86, sat: 0.98, grade: [1.02, 1, 0.98], shade: [0.94, 0.99, 1.07] });
+const LIVE = { v: null, busy: false, fail: false, get on() { return !!(this.v && S && S.living && !this.fail); } };
+const LIVESKIP = new Set(['oak', 'maple', 'blossom', 'pear', 'citrus', 'liveoak', 'willow', 'birch', 'dead', 'pine', 'spruce', 'snowpine', 'bush', 'berry', 'fern', 'flow', 'grass', 'mush', 'rock', 'stump', 'log', 'pleaf', 'deer', 'fox', 'rabbit', 'squirrel', 'hedgehog', 'boar', 'bear', 'cat', 'cow', 'sheep', 'pig', 'bird', 'bfly', 'person', 'skater', 'car', 'duck', 'chicken', 'pigeon', 'crane', 'gull', 'palm', 'cactus', 'yucca', 'tumble', 'skull', 'pole', 'sign', 'hay', 'pumpkin', 'scarecrow', 'silo', 'windmill', 'tractor', 'sunflower', 'umbrella', 'boat', 'starfish', 'castle', 'tower', 'lamp', 'hydrant', 'bin', 'tlight', 'mailbox', 'snowman', 'sled', 'xmas', 'bamboo', 'lantern', 'lily', 'birdbath']);
+async function livingSync() {
+  if (S.living && !LIVE.v && !LIVE.busy && !LIVE.fail) { LIVE.busy = true; try { const m = await import('./living.js'); LIVE.v = await m.create(); } catch (e) { LIVE.fail = true; say('Living light needs 3D graphics, which this browser has turned off. Here are the painted looks instead.'); if (typeof console !== 'undefined') console.warn(e); } LIVE.busy = false; dirty = true; }
+  if (LIVE.v) LIVE.v.show(LIVE.on); if (G3.v) G3.v.show(G3.on && !LIVE.on); document.body.classList.toggle('living', LIVE.on);
+}
+function livingView(C, prims) { const k = QMUL * Math.max(0.6, DYN), cw = Math.min(innerWidth, innerHeight * W / H) * Math.min(devicePixelRatio || 1, 2), w = Math.max(480, Math.min(2560, cw)) * k; let n = 0; for (const c of CELLS.values()) n += c.objs.length;
+  return LIVE.v.draw({ C, prims, W, H, F, HZ, w, h: w * H / W, t: T, map: MAP, look: S.look, roles: ROLES, colorOf: roleCol3, cells: CELLS, cellKey: lastCellKey + n, animals: ANIMALS, view: VIEW, house: HS, FT, wallSet, yard: YARD && (MAP === 'room' || MAP === 'empty') ? YARD.objs : [], indoor: MAP === 'room' || MAP === 'empty', groundRole: OMAPS[MAP] ? OMAPS[MAP].groundRole : MAP === 'city' ? 'walk' : 'ground', fps: started && !paused && T > 4 ? fpsS : 0 }); }
+function renderLiving(C, prims) {
+  let c4; try { c4 = livingView(C, prims); } catch (e) { noteErr(e, 'living light'); if (typeof console !== 'undefined') console.warn(e); LIVE.fail = true; livingSync(); return false; }
+  let o = $('c4o'); if (HORROR.on && !o) { o = document.createElement('canvas'); o.id = 'c4o'; o.width = W * OS; o.height = H * OS; o.style.cssText = c4.style.cssText; c4.after(o); }
+  if (o) { const x = o.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, o.width, o.height); o.style.display = HORROR.on ? 'block' : 'none'; if (HORROR.on) horrorOver(x, C); }
+  return true;
+}
+// the picture on screen, whichever canvas it is on (for photographs)
+function screenCanvas() { if (LIVE.on) { const { C, prims } = buildScene(T); livingView(C, prims); return LIVE.v.canvas; } if (G3.on && G3.v) { render(T); return G3.v.canvas; } return cv; }
+
+let KEYS = LIVING.concat(['default']).concat(REAL).concat(CANDLE).concat(L.filter(k => !STYLES[k].orig && !STYLES[k].real && !STYLES[k].cand).sort()).concat(ORIG);   // Default, then the five realistic styles
+function rebuildKeys() { KEYS = LIVING.concat(['default']).concat(REAL).concat(CANDLE).concat(L.filter(k => STYLES[k] && !STYLES[k].orig && !STYLES[k].real && !STYLES[k].cand).sort()).concat(ORIG).concat(Object.keys(STYLES).filter(k => k.startsWith('custom-'))); rebuildPick(); }
 const STYLESELS = ['pick', 'pickb', 'pstyle', 'startstyle'], MAPSELS = ['mapsel', 'pmap', 'startmap'];
 function rebuildPick() { for (const id of STYLESELS) rebuildPick1($(id)); }
-function rebuildPick1(sel) { if (!sel) return; sel.innerHTML = ''; const grp = (label, ks) => { if (!ks.length) return; const g = document.createElement('optgroup'); g.label = label; for (const k of ks) { const o = document.createElement('option'); o.value = k; o.textContent = STYLES[k].plain ? 'Default (no style)' : String(STYLES[k].num).padStart(2, '0') + ' — ' + STYLES[k].name; g.appendChild(o); } sel.appendChild(g); }; grp('Default', KEYS.filter(k => STYLES[k].plain)); grp('Hyper-realistic', KEYS.filter(k => STYLES[k].real)); grp('Candlelit', KEYS.filter(k => STYLES[k].cand)); grp('lemo-opuscar styles', KEYS.filter(k => !STYLES[k].plain && !STYLES[k].orig && !STYLES[k].custom && !STYLES[k].real && !STYLES[k].cand)); grp('New originals', KEYS.filter(k => STYLES[k].orig)); grp('Your styles', KEYS.filter(k => STYLES[k].custom)); if (KEYS[SI]) sel.value = KEYS[SI]; }
+function rebuildPick1(sel) { if (!sel) return; sel.innerHTML = ''; const grp = (label, ks) => { if (!ks.length) return; const g = document.createElement('optgroup'); g.label = label; for (const k of ks) { const o = document.createElement('option'); o.value = k; o.textContent = STYLES[k].plain ? 'Default (no style)' : STYLES[k].living ? STYLES[k].name.replace('Living light, ', '').replace(/^./, x => x.toUpperCase()) : String(STYLES[k].num).padStart(2, '0') + ' — ' + STYLES[k].name; g.appendChild(o); } sel.appendChild(g); }; grp('Living light', KEYS.filter(k => STYLES[k].living)); grp('Default', KEYS.filter(k => STYLES[k].plain)); grp('Hyper-realistic', KEYS.filter(k => STYLES[k].real)); grp('Candlelit', KEYS.filter(k => STYLES[k].cand)); grp('lemo-opuscar styles', KEYS.filter(k => !STYLES[k].plain && !STYLES[k].living && !STYLES[k].orig && !STYLES[k].custom && !STYLES[k].real && !STYLES[k].cand)); grp('New originals', KEYS.filter(k => STYLES[k].orig)); grp('Your styles', KEYS.filter(k => STYLES[k].custom)); if (KEYS[SI]) sel.value = KEYS[SI]; }
 let paused = false, dirty = true, resT = 0, SI = 0, T = 0, last = performance.now(), stepIdx = -1, started = false, muted = false, toastT = 0, fpsS = 60, showFps = false;
 const keys = new Set();
 const $ = id => document.getElementById(id);
@@ -12152,6 +12181,7 @@ function chooseStyle(i) {
   $('sname').textContent = String(S.num).padStart(2, '0') + '  ' + S.name; for (const id of STYLESELS) if ($(id)) $(id).value = KEYS[SI]; dirty = true;
   $('toast').textContent = S.name; $('toast').style.opacity = 1; toastT = 1.6;
   try { localStorage.setItem('woods-style', KEYS[SI]); } catch (e) {}
+  livingSync();
 }
 let DYN = 1;
 function applyRes() { RES = S.res * QMUL * DYN * (S.res >= 1 ? OS : 1); sc.width = Math.round(W * RES); sc.height = Math.round(H * RES); sx = sc.getContext('2d'); }
@@ -12359,7 +12389,7 @@ function boot() {
   $('act').addEventListener('click', e => { e.stopPropagation(); useAct(); $('act').blur(); });
   $('bp').addEventListener('click', () => showBlueprint(false));
   for (const [id, fn] of [['bV', () => chooseStyle(SI + 1)], ['bB', () => chooseStyle(SI - 1)], ['bH', () => $('help').classList.toggle('show')], ['mute', () => setMute(!muted)], ['qual', () => setQuality(QMUL === 1 ? 0.75 : QMUL === 0.75 ? 0.5 : 1)], ['close', () => $('help').classList.remove('show')], ['mapb', () => setMap(NEXTMAP[MAP])], ['bM', () => openMaker()], ['mkopen', () => { $('help').classList.remove('show'); openMaker(); }]]) $(id).addEventListener('click', e => { e.stopPropagation(); fn(); });
-  let k0 = 0; try { const s = localStorage.getItem('woods-style'); if (localStorage.getItem('woods-default') === 'plain1' && s && STYLES[s] && KEYS.includes(s)) k0 = KEYS.indexOf(s); localStorage.setItem('woods-default', 'plain1'); } catch (e) { k0 = 0; }   // everyone starts once on Default (no style); after that the last style picked is remembered
+  let k0 = 0; try { const s = localStorage.getItem('woods-style'); if (localStorage.getItem('woods-default') === 'living1' && s && STYLES[s] && KEYS.includes(s)) k0 = KEYS.indexOf(s); localStorage.setItem('woods-default', 'living1'); } catch (e) { k0 = 0; }   // everyone starts once on Living light, morning; after that the last style picked is remembered
   if (QS.style && STYLES[QS.style]) k0 = KEYS.indexOf(QS.style);
   if (/Mobi|Android/i.test(navigator.userAgent)) { QMUL = 0.75; VIEW = 42; $('qual').textContent = $('pqual').textContent = 'Medium'; }
   let m0 = 'forest'; try { m0 = localStorage.getItem('woods-map') || 'forest'; } catch (e) {} if (QS.map) m0 = QS.map;

@@ -3955,26 +3955,29 @@
       "id": "walk-in-the-woods",
       "title": "A Walk in the Woods",
       "path": "games/walk-in-the-woods/index.html",
-      "tagline": "Five hundred places to stroll through, in 355 painted styles, with a camera for what you find.",
+      "tagline": "Five hundred places to stroll through, in living light or 355 painted styles, with a camera for what you find.",
       "kind": "game",
       "categories": ["Walking and exploring"],
       "keywords": ["forest", "walking", "relaxing", "nature", "art styles", "camera", "field notes", "houses", "blueprints"],
       "genres": ["Walking", "Exploration"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/walk-in-the-woods/art/cover.jpg",
       "hero": "games/walk-in-the-woods/art/hero.jpg",
       "shots": [
-        ["games/walk-in-the-woods/art/shot1.jpg", "Photograph what you find for your field notes"],
-        ["games/walk-in-the-woods/art/shot2.jpg", "Five hundred places"],
-        ["games/walk-in-the-woods/art/shot3.jpg", "Fifty-eight things to find"]
+        ["games/walk-in-the-woods/art/shot1.jpg", "Every house has real siding, brick, shingles and glass"],
+        ["games/walk-in-the-woods/art/shot2.jpg", "Furnished rooms, with a fire in the hearth"],
+        ["games/walk-in-the-woods/art/shot3.jpg", "Moonlight, lit windows and fireflies"],
+        ["games/walk-in-the-woods/art/shot4.jpg", "First snow in the village"],
+        ["games/walk-in-the-woods/art/shot5.jpg", "Or walk through 355 painted styles"]
       ],
       "about": [
         "Pick a place and walk. There are forests, cities, deserts, rooms and whole houses with a guided tour. Then change how it is painted: candlelight, charcoal, golden hour, or a style you make yourself.",
-        "New here: a camera and a field notebook with 58 animals, plants and sights to photograph along the way."
+        "Version 3.0 brings living light: six looks where the woods are really there, with sun through the leaves, long grass that moves, mist, falling leaves, snow and a full moon. The houses have changed most. Outside they are clapboard, brick, stone and slate. Inside they are furnished, with curtains, lamps, bookshelves, laid tables and a fire in the hearth.",
+        "Bring the camera. Your field notebook has 58 animals, plants and sights to find along the way."
       ],
-      "features": ["500 places", "355 styles and a style maker", "Field notes with 58 finds", "House tours and blueprints", "3D view", "Horror mode, if you want it"],
+      "features": ["500 places", "Six living light looks, from morning to moonlight", "355 painted styles and a style maker", "Furnished houses you can walk through", "Field notes with 58 finds", "House tours and blueprints", "3D view", "Horror mode, if you want it"],
       "controls": [
         ["Walk", "Left stick", "W A S D"],
         ["Look", "Right stick", "Mouse"],
@@ -3984,9 +3987,9 @@
         ["Next place", "Y", "N"],
         ["Pause", "Menu", "Esc or P"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
+      "credits": "Produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT). Lettering under the SIL Open Font License.",
       "exit": "own",
-      "readme": "A stroll through 500 places in 355 painted styles, with a camera and field notes"
+      "readme": "A stroll through 500 places in living light or 355 painted styles, with furnished houses, a camera and field notes"
     },
     {
       "id": "river-turns",
