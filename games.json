@@ -5496,7 +5496,7 @@
         "3D platformer",
         "Retro"
       ],
-      "version": "3.1",
+      "version": "3.2",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5563,6 +5563,7 @@
       "features": [
         "3 games, 68 levels",
         "14 bosses",
+        "Its own music for every level, boss and map",
         "Bonus rounds and hidden doors",
         "68 prisms, extra endings",
         "5 art styles, switch any time",
@@ -5603,7 +5604,7 @@
           "Esc or P"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Galindo, Grandstander and Barlow Condensed typefaces are under the SIL Open Font License 1.1.",
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art and sounds are original and made in code. The music is the Zuzu soundtrack, 108 recorded pieces, with the earlier music made in code as a choice in Options. 3D drawing uses three.js (MIT). The Galindo, Grandstander and Barlow Condensed typefaces are under the SIL Open Font License 1.1.",
       "readme": "A cozy 3D platformer trilogy starring a honey badger: 68 levels, 14 bosses and five art styles"
     },
     {

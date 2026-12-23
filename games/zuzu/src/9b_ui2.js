@@ -28,12 +28,12 @@ Object.assign(TALK2,{bullfrog:[['Baron Bullfrog','Fine. Dawn has its fans too. T
 const AFTER2=[['bullfrog','Baron Bullfrog','sings at dawn now. The reviews are mixed.'],['periwinkle','Dame Periwinkle','still lights the cape, and sends every ship home on time.'],['umbra','Count Umbra','keeps half of every night for himself. He says it is the better half.']];
 const V3=(x,y,z)=>new T3.Vector3(x,y,z),pocketAt=()=>{const p=V.pk=zuzu({pocket:1}),q=npos(G.at);p.root.scale.setScalar(.66);p.root.position.set(q.x+1.25,q.y+.22,q.z+.35);p.root.rotation.y=-.55;V.grp.add(p.root)},pkPose=(t,dt,hop)=>{const j=hop?max(0,sin(t*6)):0;V.pk.root.position.y=npos(G.at).y+.22+j*.4;poseZuzu(V.pk,{sp:0,air:j>.1,vy:3,tw:0,t,run:0,ride:false},dt)};
 function play2(){if(S.g2)toMap(S.at2||32);else intro2()}
-function intro2(){fade(()=>{Snd.play('dark');setLook(4);const duo=t=>{const p=npos(G.at);return[V3(p.x+2.6,p.y+1.9,p.z+5),V3(p.x+.6,p.y+.95,p.z)]};scene([
+function intro2(){fade(()=>{Snd.play('dark','intro2');setLook(4);const duo=t=>{const p=npos(G.at);return[V3(p.x+2.6,p.y+1.9,p.z+5),V3(p.x+.6,p.y+.95,p.z)]};scene([
  {set:()=>{G.at=34;enterMap();V.hero.root.visible=false},map:1,cut:1,say:['','The night the Grand Mainspring stopped, nobody noticed that the Moon had stopped too.'],draw:t=>({cam:[V3(-8+t*.5,6,15),V3(0,15,-80)],focus:V3(0,1,0)})},
  {set:()=>shotLevel(32,0,6,PI),say:['','It was clockwork all along. Its fifteen cogs shook loose and fell across the isles. The tide stayed out, and snow settled on the palms.'],draw:t=>({cam:[vv(1.7-t*.05,1.5,2.6),vv(0,1.05,6)]})},
- {set:()=>{G.at=34;enterMap();pocketAt();Snd.play('hub')},map:1,say:['Pocket','I counted the pieces as they fell. Fifteen cogs, behind fifteen doors. I built the doors.'],draw:(t,dt)=>{pkPose(t,dt);return{face:.5,cam:duo(t)}}},
+ {set:()=>{G.at=34;enterMap();pocketAt();Snd.play('hub','pulled')},map:1,say:['Pocket','I counted the pieces as they fell. Fifteen cogs, behind fifteen doors. I built the doors.'],draw:(t,dt)=>{pkPose(t,dt);return{face:.5,cam:duo(t)}}},
  {map:1,say:['Zuzu','Then we wind it ourselves. By hand, this time.'],draw:(t,dt)=>{pkPose(t,dt,1);return{face:.35,cam:duo(t)}}}],()=>{S.g2=1;save();toMap(32)})})}
-function ending2(first){fade(()=>{Snd.play('title');const all=nPrism(1)>=15,duo=t=>{const p=npos(G.at);return[V3(p.x+2.6,p.y+1.9,p.z+5),V3(p.x+.6,p.y+.95,p.z)]};const q=[
+function ending2(first){fade(()=>{Snd.play('title','end2');const all=nPrism(1)>=15,duo=t=>{const p=npos(G.at);return[V3(p.x+2.6,p.y+1.9,p.z+5),V3(p.x+.6,p.y+.95,p.z)]};const q=[
  {set:()=>{G.at=49;enterMap();pocketAt()},map:1,cut:1,say:['Pocket','Fifteen cogs. One very large key. Ready?'],draw:(t,dt)=>{pkPose(t,dt);return{face:.5,cam:duo(t)}}},
  {map:1,say:['Zuzu','Both hands. On three.'],draw:(t,dt)=>{pkPose(t,dt,1);return{face:.35,cam:duo(t)}}},
  {set:()=>{S.ended2=1;save();G.at=40;enterMap();V.hero.root.visible=false},map:1,say:['','The Moon ticked once, rolled over, and the tide came back in as if it had only popped out for a minute.'],draw:t=>({cam:[V3(-6+t*.5,5,18-t*.4),V3(0,16,-80)],focus:V3(0,1,0)})}];

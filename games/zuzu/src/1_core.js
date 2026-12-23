@@ -9,7 +9,7 @@ const HAS=typeof window!=='undefined';
 
 // ----- what the player has done, kept in the browser -----
 const FRESH=()=>({v:1,at:0,at2:32,at3:50,done:{},prism:{},best:{},lives:5,figs:0,keys:{},ended:0,true:0,secs:0,opt:null});
-const OPT0={mus:7,sfx:8,look:0,gentle:false,shake:true,lives:true,res:0};
+const OPT0={mus:7,rec:true,sfx:8,look:0,gentle:false,shake:true,lives:true,res:0};
 let S=FRESH(),OPT={...OPT0};
 function save(){try{localStorage.setItem('zuzu-1',JSON.stringify(S))}catch(e){}}
 function saveOpt(){try{localStorage.setItem('zuzu-opt',JSON.stringify(OPT))}catch(e){}}
