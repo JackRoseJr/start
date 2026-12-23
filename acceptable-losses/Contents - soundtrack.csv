@@ -1,0 +1,86 @@
+﻿File,Use,Length,BPM,Beats per bar,Key
+8 Menus and results/Title screen.mp3,Loop on the title screen,2:17,112,4/4,D minor
+8 Menus and results/Campaign briefing.mp3,Loop on the campaign screen,1:44,92,4/4,D minor
+8 Menus and results/Design bureau.mp3,Loop in the vehicle designer,1:38,118,4/4,C Dorian
+8 Menus and results/Leaving Earth.mp3,Loop when choosing a world,2:29,90,4/4,A Lydian
+4 Maps/Earth/Gravel Flats/Gravel Flats - base building.mp3,Loop while the player builds,2:04,108,4/4,D Phrygian dominant
+4 Maps/Earth/Gravel Flats/Gravel Flats - battle.mp3,Loop during fighting,2:04,108,4/4,D Phrygian dominant
+4 Maps/Earth/Gravel Flats/Gravel Flats - last stand.mp3,Loop while headquarters is under attack,1:11,108,4/4,D Phrygian dominant
+4 Maps/Earth/The Bog Standard/The Bog Standard - base building.mp3,Loop while the player builds,2:11,88,4/4,Eb Locrian
+4 Maps/Earth/The Bog Standard/The Bog Standard - battle.mp3,Loop during fighting,2:11,88,4/4,Eb Locrian
+4 Maps/Earth/The Bog Standard/The Bog Standard - last stand.mp3,Loop while headquarters is under attack,1:05,88,4/4,Eb Locrian
+4 Maps/Earth/Passive-Aggressive Canyon/Passive-Aggressive Canyon - base building.mp3,Loop while the player builds,2:12,116,4/4,E Phrygian
+4 Maps/Earth/Passive-Aggressive Canyon/Passive-Aggressive Canyon - battle.mp3,Loop during fighting,2:12,116,4/4,E Phrygian
+4 Maps/Earth/Passive-Aggressive Canyon/Passive-Aggressive Canyon - last stand.mp3,Loop while headquarters is under attack,1:06,116,4/4,E Phrygian
+4 Maps/Earth/Cold Call Pass/Cold Call Pass - base building.mp3,Loop while the player builds,2:14,100,4/4,C harmonic minor
+4 Maps/Earth/Cold Call Pass/Cold Call Pass - battle.mp3,Loop during fighting,2:14,100,4/4,C harmonic minor
+4 Maps/Earth/Cold Call Pass/Cold Call Pass - last stand.mp3,Loop while headquarters is under attack,1:17,100,4/4,C harmonic minor
+4 Maps/Earth/Greater Nowhere/Greater Nowhere - base building.mp3,Loop while the player builds,2:04,124,4/4,A minor
+4 Maps/Earth/Greater Nowhere/Greater Nowhere - battle.mp3,Loop during fighting,2:04,124,4/4,A minor
+4 Maps/Earth/Greater Nowhere/Greater Nowhere - last stand.mp3,Loop while headquarters is under attack,1:02,124,4/4,A minor
+4 Maps/Earth/The Big Dent/The Big Dent - base building.mp3,Loop while the player builds,2:03,96,7/8,B Hungarian minor
+4 Maps/Earth/The Big Dent/The Big Dent - battle.mp3,Loop during fighting,2:03,96,7/8,B Hungarian minor
+4 Maps/Earth/The Big Dent/The Big Dent - last stand.mp3,Loop while headquarters is under attack,1:10,96,7/8,B Hungarian minor
+4 Maps/Earth/Slag Works/Slag Works - base building.mp3,Loop while the player builds,2:11,132,4/4,E Phrygian
+4 Maps/Earth/Slag Works/Slag Works - battle.mp3,Loop during fighting,2:11,132,4/4,E Phrygian
+4 Maps/Earth/Slag Works/Slag Works - last stand.mp3,Loop while headquarters is under attack,1:13,132,4/4,E Phrygian
+4 Maps/Earth/Archipelago Of Regret/Archipelago Of Regret - base building.mp3,Loop while the player builds,2:09,104,4/4,G harmonic minor
+4 Maps/Earth/Archipelago Of Regret/Archipelago Of Regret - battle.mp3,Loop during fighting,2:09,104,4/4,G harmonic minor
+4 Maps/Earth/Archipelago Of Regret/Archipelago Of Regret - last stand.mp3,Loop while headquarters is under attack,1:14,104,4/4,G harmonic minor
+4 Maps/Earth/Night Shift/Night Shift - base building.mp3,Loop while the player builds,2:00,112,4/4,B minor
+4 Maps/Earth/Night Shift/Night Shift - battle.mp3,Loop during fighting,2:00,112,4/4,B minor
+4 Maps/Earth/Night Shift/Night Shift - last stand.mp3,Loop while headquarters is under attack,1:09,112,4/4,B minor
+4 Maps/Earth/Synergy Plaza/Synergy Plaza - base building.mp3,Loop while the player builds,2:02,126,4/4,F# harmonic minor
+4 Maps/Earth/Synergy Plaza/Synergy Plaza - battle.mp3,Loop during fighting,2:02,126,4/4,F# harmonic minor
+4 Maps/Earth/Synergy Plaza/Synergy Plaza - last stand.mp3,Loop while headquarters is under attack,1:01,126,4/4,F# harmonic minor
+4 Maps/Moon/Sea Of Mediocrity/Sea Of Mediocrity - base building.mp3,Loop while the player builds,2:05,92,4/4,D Dorian
+4 Maps/Moon/Sea Of Mediocrity/Sea Of Mediocrity - battle.mp3,Loop during fighting,2:05,92,4/4,D Dorian
+4 Maps/Moon/Sea Of Mediocrity/Sea Of Mediocrity - last stand.mp3,Loop while headquarters is under attack,1:03,92,4/4,D Dorian
+4 Maps/Moon/Tranquillity Briefly/Tranquillity Briefly - base building.mp3,Loop while the player builds,2:07,106,4/4,F Lydian
+4 Maps/Moon/Tranquillity Briefly/Tranquillity Briefly - battle.mp3,Loop during fighting,2:07,106,4/4,F Lydian
+4 Maps/Moon/Tranquillity Briefly/Tranquillity Briefly - last stand.mp3,Loop while headquarters is under attack,1:12,106,4/4,F Lydian
+4 Maps/Moon/The Far Side/The Far Side - base building.mp3,Loop while the player builds,2:17,84,4/4,Bb Locrian
+4 Maps/Moon/The Far Side/The Far Side - battle.mp3,Loop during fighting,2:17,84,4/4,Bb Locrian
+4 Maps/Moon/The Far Side/The Far Side - last stand.mp3,Loop while headquarters is under attack,1:09,84,4/4,Bb Locrian
+4 Maps/Mars/Utopia Allegedly/Utopia Allegedly - base building.mp3,Loop while the player builds,2:08,120,4/4,E Mixolydian
+4 Maps/Mars/Utopia Allegedly/Utopia Allegedly - battle.mp3,Loop during fighting,2:08,120,4/4,E Mixolydian
+4 Maps/Mars/Utopia Allegedly/Utopia Allegedly - last stand.mp3,Loop while headquarters is under attack,1:04,120,4/4,E Mixolydian
+4 Maps/Mars/The Big Ditch/The Big Ditch - base building.mp3,Loop while the player builds,2:07,132,5/4,D Phrygian
+4 Maps/Mars/The Big Ditch/The Big Ditch - battle.mp3,Loop during fighting,2:07,132,5/4,D Phrygian
+4 Maps/Mars/The Big Ditch/The Big Ditch - last stand.mp3,Loop while headquarters is under attack,1:13,132,5/4,D Phrygian
+4 Maps/Mars/Polar Opposites/Polar Opposites - base building.mp3,Loop while the player builds,2:10,118,4/4,Bb harmonic minor
+4 Maps/Mars/Polar Opposites/Polar Opposites - battle.mp3,Loop during fighting,2:10,118,4/4,Bb harmonic minor
+4 Maps/Mars/Polar Opposites/Polar Opposites - last stand.mp3,Loop while headquarters is under attack,1:05,118,4/4,Bb harmonic minor
+4 Maps/Europa/Thin Ice/Thin Ice - base building.mp3,Loop while the player builds,2:17,98,4/4,C# minor
+4 Maps/Europa/Thin Ice/Thin Ice - battle.mp3,Loop during fighting,2:17,98,4/4,C# minor
+4 Maps/Europa/Thin Ice/Thin Ice - last stand.mp3,Loop while headquarters is under attack,1:18,98,4/4,C# minor
+4 Maps/Europa/The Red Lines/The Red Lines - base building.mp3,Loop while the player builds,2:13,130,4/4,C Hungarian minor
+4 Maps/Europa/The Red Lines/The Red Lines - battle.mp3,Loop during fighting,2:13,130,4/4,C Hungarian minor
+4 Maps/Europa/The Red Lines/The Red Lines - last stand.mp3,Loop while headquarters is under attack,1:14,130,4/4,C Hungarian minor
+4 Maps/Enceladus/Tiger Stripes/Tiger Stripes - base building.mp3,Loop while the player builds,2:05,138,4/4,Eb Phrygian
+4 Maps/Enceladus/Tiger Stripes/Tiger Stripes - battle.mp3,Loop during fighting,2:05,138,4/4,Eb Phrygian
+4 Maps/Enceladus/Tiger Stripes/Tiger Stripes - last stand.mp3,Loop while headquarters is under attack,1:10,138,4/4,Eb Phrygian
+4 Maps/Enceladus/Fresh Powder/Fresh Powder - base building.mp3,Loop while the player builds,2:12,102,4/4,A Lydian
+4 Maps/Enceladus/Fresh Powder/Fresh Powder - battle.mp3,Loop during fighting,2:12,102,4/4,A Lydian
+4 Maps/Enceladus/Fresh Powder/Fresh Powder - last stand.mp3,Loop while headquarters is under attack,1:15,102,4/4,A Lydian
+4 Maps/Titan/Lake Petrol/Lake Petrol - base building.mp3,Loop while the player builds,2:06,114,6/8,D Dorian
+4 Maps/Titan/Lake Petrol/Lake Petrol - battle.mp3,Loop during fighting,2:06,114,6/8,D Dorian
+4 Maps/Titan/Lake Petrol/Lake Petrol - last stand.mp3,Loop while headquarters is under attack,1:03,114,6/8,D Dorian
+4 Maps/Titan/The Orange Murk/The Orange Murk - base building.mp3,Loop while the player builds,2:24,80,4/4,A Phrygian
+4 Maps/Titan/The Orange Murk/The Orange Murk - battle.mp3,Loop during fighting,2:24,80,4/4,A Phrygian
+4 Maps/Titan/The Orange Murk/The Orange Murk - last stand.mp3,Loop while headquarters is under attack,1:12,80,4/4,A Phrygian
+4 Maps/Ganymede/Poles Apart/Poles Apart - base building.mp3,Loop while the player builds,2:15,114,4/4,G# minor
+4 Maps/Ganymede/Poles Apart/Poles Apart - battle.mp3,Loop during fighting,2:15,114,4/4,G# minor
+4 Maps/Ganymede/Poles Apart/Poles Apart - last stand.mp3,Loop while headquarters is under attack,1:07,114,4/4,G# minor
+4 Maps/Ganymede/Attraction/Attraction - base building.mp3,Loop while the player builds,2:04,122,7/8,C# Dorian
+4 Maps/Ganymede/Attraction/Attraction - battle.mp3,Loop during fighting,2:04,122,7/8,C# Dorian
+4 Maps/Ganymede/Attraction/Attraction - last stand.mp3,Loop while headquarters is under attack,1:09,122,7/8,C# Dorian
+2 Vehicles/Named vehicles/The Quarterly Review.mp3,Loop for the Night Shift boss,2:09,104,4/4,A Locrian
+2 Vehicles/Named vehicles/Gary In The Company Car.mp3,Loop for the Synergy Plaza boss,2:12,146,4/4,D harmonic minor
+6 Characters/DOLORES.mp3,Plays once,0:27,84,4/4,D minor
+6 Characters/Gary.mp3,Plays once,0:27,126,4/4,F# major
+6 Characters/Linda.mp3,Plays once,0:22,108,4/4,E harmonic minor
+6 Characters/Trent.mp3,Plays once,0:31,140,4/4,E Phrygian
+8 Menus and results/Victory.mp3,Plays once,0:39,112,4/4,D Mixolydian
+8 Menus and results/Defeat.mp3,Plays once,0:44,76,4/4,D Phrygian
+8 Menus and results/Credits.mp3,Plays once,2:23,112,4/4,D minor
