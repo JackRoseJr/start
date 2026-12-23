@@ -80,18 +80,18 @@ float skd(vec2 p){return mix(uDk,1.,smoothstep(1.2,uSk.w,distance(p,uSk.xz)))*mi
 float caus(vec2 p){vec2 q=p;float c=0.;for(int i=0;i<3;i++){float t=uT*(.55+float(i)*.17);q=p*1.5+vec2(cos(t-q.x)+sin(t+q.y),sin(t-q.y)+cos(t+q.x));c+=1./length(vec2(p.x*1.5/(sin(q.x+t)*3.+.01),p.y*1.5/(cos(q.y+t)*3.+.01))+.0001);}return clamp(pow(abs(1.1-pow(c/3.*6.,.5)*.55),5.),0.,1.);}
 vec3 fogit(vec3 c,vec3 w){float d=distance(w,cameraPosition)*uFd;float f=1.-exp(-d*d);return mix(c,uFog*(glum(w.xz)*skd(w.xz)*.55+.004),f);}
 `;
-function patch(m,opt={}){m.defines=Object.assign(m.defines||{},{GRIME:(opt.grime??.35).toFixed(2)});
+function patch(m,opt={}){const gr=m.userData.grime={value:opt.grime??.35};m.defines=m.defines||{};
   if(opt.caus)m.defines.CAUS=1;
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.uniforms.uGrime=gr;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>',`#include <project_vertex>
       {vec4 w0=vec4(transformed,1.);
       #ifdef USE_INSTANCING
       w0=instanceMatrix*w0;
       #endif
       vWP=(modelMatrix*w0).xyz;}`);
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;\n'+GLSL)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform float uGrime;\n'+GLSL)
     .replace('#include <color_fragment>',`#include <color_fragment>
-      {vec3 nz=texture2D(tN,(vWP.xz+vWP.yy*vec2(.7,.4))*.061).rgb;float gr=smoothstep(.36,.66,nz.r*.7+nz.g*.3);diffuseColor.rgb*=mix(1.-GRIME,1.,gr);}`)
+      {vec3 nz=texture2D(tN,(vWP.xz+vWP.yy*vec2(.7,.4))*.061).rgb;float gr=smoothstep(.36,.66,nz.r*.7+nz.g*.3);diffuseColor.rgb*=mix(1.-uGrime,1.,gr);}`)
     .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
       {vec3 wn=inverseTransformDirection(normal,viewMatrix),gn=inverseTransformDirection(nonPerturbedNormal,viewMatrix);
       vec2 p=vWP.xz+gn.xz*.24;vec3 L=gl0(p);float l0=dot(L,vec3(.3333))+.02,e=.45;
@@ -109,7 +109,7 @@ function patch(m,opt={}){m.defines=Object.assign(m.defines||{},{GRIME:(opt.grime
       reflectedLight.indirectSpecular+=L*ao*pow(max(dot(wn,hv),0.),mix(6.,120.,sm*sm))*sm*sm*1.5;}`)
     .replace('#include <opaque_fragment>',`#include <opaque_fragment>
       gl_FragColor.rgb=fogit(gl_FragColor.rgb,vWP);`)};
-  m.customProgramCacheKey=()=>'grid'+(opt.caus?1:0)+(opt.grime??.35);return m}
+  m.customProgramCacheKey=()=>'grid'+(opt.caus?1:0);return m}
 const MAT={};
 function stdMat(tex,o={}){const p={roughness:o.rough??.9,metalness:o.metal??0,color:o.color??0xffffff};if(tex){p.map=tex.map;p.normalMap=tex.normalMap}
   if(o.vc)p.vertexColors=true;if(o.trans){p.transparent=true;p.depthWrite=false;p.polygonOffset=true;p.polygonOffsetFactor=-2}

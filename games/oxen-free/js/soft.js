@@ -2,7 +2,7 @@
 // It reads the same scene three.js would draw: triangles go into a "which triangle is here" buffer, then every
 // pixel is lit once from the baked lamp map. The picture is camcorder sized and stretched to fit.
 class Soft{
- constructor(cv){this.cv=cv;this.cx=cv.getContext('2d',{alpha:false});if(!this.cx)throw new Error('no 2D canvas');this.W=this.H=0;this.lv=2;this.ms=0;this.fr=0;
+ constructor(cv){this.cv=cv;this.cx=cv.getContext('2d',{alpha:false,willReadFrequently:true});if(!this.cx)throw new Error('no 2D canvas');this.W=this.H=0;this.lv=2;this.ms=0;this.fr=0;
   this.lin=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;this.lin[i]=c<=.04045?c/12.92:((c+.055)/1.055)**2.4}
   this.geo=new WeakMap();this.tex=new WeakMap();this.cap=0;this.grow(20000);this.mats=[];this.lut=new Uint8ClampedArray(3*1024);this.lutK='';
   this.rnd=new Float32Array(65536);for(let i=0;i<65536;i++)this.rnd[i]=Math.random()-.5;
@@ -44,7 +44,7 @@ class Soft{
  matOf(m){const s=m.userData.soft,i=this.mats.length,o={k:0,t:null,r:1,g:1,b:1,gr:0,ca:0,dbl:m.side===2,back:m.side===1,dec:false,vc:!!m.vertexColors,er:0,eg:0,eb:0,et:null,m:1,o:null};
   if(s){o.k={fix:2,shade:3,tv:4,scr:5,bulb:6}[s.k]||0;o.o=s;o.vc=s.k==='scr';if(s.c){o.r=s.c.r;o.g=s.c.g;o.b=s.c.b}if(!o.k)return -1}
   else if(m.isShaderMaterial||m.isPointsMaterial)return -1;
-  else{o.r=m.color.r;o.g=m.color.g;o.b=m.color.b;if(m.map?.image)o.t=this.texOf(m.map,m.normalMap);if(m.isMeshBasicMaterial)o.k=1;else{o.dec=m.transparent;o.gr=+(m.defines?.GRIME??0);o.ca=m.defines?.CAUS&&U.uCaus.value?1:0;o.m=1-(m.metalness||0);const I=m.emissiveIntensity;if(I>0&&(m.emissive.r||m.emissive.g||m.emissive.b)){o.er=m.emissive.r*I;o.eg=m.emissive.g*I;o.eb=m.emissive.b*I;if(m.emissiveMap?.image)o.et=this.texOf(m.emissiveMap)}}}
+  else{o.r=m.color.r;o.g=m.color.g;o.b=m.color.b;if(m.map?.image)o.t=this.texOf(m.map,m.normalMap);if(m.isMeshBasicMaterial)o.k=1;else{o.dec=m.transparent;o.gr=m.userData.grime?.value??0;o.ca=m.defines?.CAUS&&U.uCaus.value?1:0;o.m=1-(m.metalness||0);const I=m.emissiveIntensity;if(I>0&&(m.emissive.r||m.emissive.g||m.emissive.b)){o.er=m.emissive.r*I;o.eg=m.emissive.g*I;o.eb=m.emissive.b*I;if(m.emissiveMap?.image)o.et=this.texOf(m.emissiveMap)}}}
   this.mats.push(o);return i}
  rast(P,n,t,A,B,C,dec){const W=this.W,H=this.H,xl=this.xl,xr=this.xr,zb=this.zb;let a=1e9,b=-1e9;for(let i=1;i<n*2;i+=2){const y=P[i];if(y<a)a=y;if(y>b)b=y}let y0=Math.ceil(a-.5),y1=Math.ceil(b-.5);if(y0<0)y0=0;if(y1>H)y1=H;if(y0>=y1)return;for(let y=y0;y<y1;y++){xl[y]=1e9;xr[y]=-1e9}
   for(let i=0,j=n-1;i<n;j=i++){let ax=P[j*2],ay=P[j*2+1],bx=P[i*2],by=P[i*2+1];if(ay>by){let q=ax;ax=bx;bx=q;q=ay;ay=by;by=q}let s=Math.ceil(ay-.5),e=Math.ceil(by-.5);if(s<y0)s=y0;if(e>y1)e=y1;if(s>=e)continue;const k=(bx-ax)/(by-ay);let x=ax+(s+.5-ay)*k;for(let y=s;y<e;y++,x+=k){if(x<xl[y])xl[y]=x;if(x>xr[y])xr[y]=x}}

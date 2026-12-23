@@ -99,18 +99,24 @@ class Level{
   const t=new THREE.DataTexture(d,n,m,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.NearestFilter;t.needsUpdate=true;
   const u=this.wu=Object.assign({},U,{tG:{value:t},uGr:{value:new THREE.Vector2(n,m)},uWC:{value:new THREE.Color(col)},uWall:{value:new THREE.Color(o.wall??0xd6e2dc)},uPud:{value:o.puddle?1:0},uRip:{value:new THREE.Vector4(0,0,-99,0)},uLH:{value:this.h},uLW:{value:o.lampW??1},uSky:{value:o.sky?1:0}});
   const g=new THREE.PlaneGeometry(n*CS,m*CS).rotateX(-Math.PI/2);const me=this.water=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-   fragmentShader:`varying vec3 vW;uniform sampler2D tG;uniform vec2 uGr;uniform vec3 uWC,uWall,uFP,uFD;uniform float uPud,uFI,uLH,uLW,uSky;uniform vec4 uRip;${GLSL}
+   fragmentShader:`varying vec3 vW;uniform sampler2D tG;
+#if __VERSION__==300
+#define TG(u) textureLod(tG,u,0.)
+#else
+#define TG(u) texture2D(tG,u)
+#endif
+uniform vec2 uGr;uniform vec3 uWC,uWall,uFP,uFD;uniform float uPud,uFI,uLH,uLW,uSky;uniform vec4 uRip;${GLSL}
    float hgt(vec2 p){float t=uT*.35;float a=texture2D(tN,p*.045+vec2(t*.05,t*.03)).g+texture2D(tN,p*.071-vec2(t*.04,-t*.045)).g*.7+texture2D(tN,p*.19+vec2(-t*.07,t*.05)).r*.25;return a;}
    vec3 surf(vec3 h,vec3 n){vec2 q=abs(n.y)>.5?h.xz:(abs(n.x)>.5?h.zy:h.xy);vec2 f=abs(fract(q/.15)-.5);float gr=mix(smoothstep(.5,.42,max(f.x,f.y)),1.,uPud);vec3 c=uWall*(.6+.4*gr);return c*gl0(h.xz+n.xz*.3)*skd(h.xz)*(abs(n.y)>.5?.5:.62);}
    vec3 refl(vec3 o,vec3 d){vec2 p=o.xz/${CS.toFixed(2)},v=d.xz;float tc=(uLH-o.y)/max(d.y,.001);vec2 ic=floor(p),st=sign(v),td=abs(${CS.toFixed(2)}/max(abs(v),vec2(1e-5))),tm=(st*(ic-p)+st*.5+.5)*td;float t=0.;vec3 n=vec3(0.);bool hit=false;
-     for(int i=0;i<34;i++){if(tm.x<tm.y){t=tm.x;tm.x+=td.x;ic.x+=st.x;n=vec3(-st.x,0.,0.);}else{t=tm.y;tm.y+=td.y;ic.y+=st.y;n=vec3(0.,0.,-st.y);}if(t>tc)break;if(texture2D(tG,(ic+.5)/uGr).r>.5){hit=true;break;}}
-     vec3 h,c;if(hit){h=o+d*t;c=surf(h,n);}else if(uSky>.5){vec3 m=normalize(vec3(.55,.42,-.72));float a=max(dot(d,m),0.);return vec3(.006,.009,.015)+vec3(.7,.75,.8)*(smoothstep(.985,.998,a)*.9+pow(a,40.)*.1);}else{h=o+d*tc;vec4 g=texture2D(tG,h.xz/${CS.toFixed(2)}/uGr);c=surf(h,vec3(0.,-1.,0.));if(g.g>.05){vec2 q=(fract(h.xz/${CS.toFixed(2)})-.5)*${CS.toFixed(2)};float k=g.g*255./40.-1.;vec3 L=k<.5?uC[0]:k<1.5?uC[1]:k<2.5?uC[2]:uC[3];float s=smoothstep(.46*uLW,.36*uLW,length(q));c=mix(c,L*2.4*skd(h.xz),s);}}
+     for(int i=0;i<34;i++){if(tm.x<tm.y){t=tm.x;tm.x+=td.x;ic.x+=st.x;n=vec3(-st.x,0.,0.);}else{t=tm.y;tm.y+=td.y;ic.y+=st.y;n=vec3(0.,0.,-st.y);}if(t>tc)break;if(TG((ic+.5)/uGr).r>.5){hit=true;break;}}
+     vec3 h,c;if(hit){h=o+d*t;c=surf(h,n);}else if(uSky>.5){vec3 m=normalize(vec3(.55,.42,-.72));float a=max(dot(d,m),0.);return vec3(.006,.009,.015)+vec3(.7,.75,.8)*(smoothstep(.985,.998,a)*.9+pow(a,40.)*.1);}else{h=o+d*tc;vec4 g=TG(h.xz/${CS.toFixed(2)}/uGr);c=surf(h,vec3(0.,-1.,0.));if(g.g>.05){vec2 q=(fract(h.xz/${CS.toFixed(2)})-.5)*${CS.toFixed(2)};float k=g.g*255./40.-1.;vec3 L=k<.5?uC[0]:k<1.5?uC[1]:k<2.5?uC[2]:uC[3];float s=smoothstep(.46*uLW,.36*uLW,length(q));c=mix(c,L*2.4*skd(h.xz),s);}}
      vec2 k=uSk.xz-o.xz;float al=dot(k,normalize(v));if(uSk.y>.5&&al>0.){float per=abs(k.x*v.y-k.y*v.x)/max(length(v),1e-4);float yy=o.y+d.y*al/max(length(v),1e-4);if(yy<2.4&&al/max(length(v),1e-4)<(hit?t:tc))c*=1.-.93*smoothstep(.27,.12,per+max(0.,yy-1.9)*.2);}
      return fogit(c,h);}
    void main(){vec2 p=vW.xz;float e=.09;float am=mix(.55,.10,uPud);float h0=hgt(p),hx=hgt(p+vec2(e,0.)),hz=hgt(p+vec2(0.,e));vec3 n=normalize(vec3((h0-hx)*am,e,(h0-hz)*am));
     float rd=distance(p,uRip.xy),ra=uT-uRip.z;float w=sin(rd*9.-ra*11.)*exp(-rd*.7)*exp(-ra*1.1)*uRip.w*step(rd,ra*2.6);n=normalize(n+vec3((p-uRip.xy)/max(rd,.05)*w*.35,0.).xzy);
     vec3 v=normalize(cameraPosition-vW);vec3 r=reflect(-v,n);r.y=abs(r.y)+.002;float fr=.03+.97*pow(1.-max(dot(v,n),0.),5.);
-    vec3 c=refl(vec3(p.x,vW.y+.02,p.y),normalize(r));float dp=texture2D(tG,p/(${CS.toFixed(2)}*uGr)).b*4.;
+    vec3 c=refl(vec3(p.x,vW.y+.02,p.y),normalize(r));float dp=TG(p/(${CS.toFixed(2)}*uGr)).b*4.;
     vec3 L=gl0(p)*skd(p);vec3 body=uWC*(L*.5+.004);float a=mix(.22,.97,smoothstep(.2,3.,dp));
     if(uPud>.5){float m=texture2D(tN,p*.043+.31).r*.75+texture2D(tN,p*.21).g*.25;float k=smoothstep(.555,.6,m);if(k<.01)discard;fr=.06+.94*fr;a=.55*k;body=vec3(.004);fr*=k;}
     vec3 fl=normalize(uFP-vW);float sp=pow(max(dot(reflect(-fl,n),v),0.),140.)*uFI*smoothstep(.8,.95,dot(-fl,uFD))/(1.+.06*dot(uFP-vW,uFP-vW));
