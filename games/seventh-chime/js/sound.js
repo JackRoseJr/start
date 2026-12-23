@@ -27,7 +27,15 @@ const Snd = (() => {
     timer = setInterval(tick, 70);
     document.addEventListener('visibilitychange', () => { document.hidden ? ctx.suspend() : ctx.resume(); });
   }
-  const levels = () => { if (ctx) { mus.gain.value = [0, .3, .55][Opt.music]; sfx.gain.value = [0, .45, .8][Opt.sfx]; } };
+  /* The title has a recorded theme, "The Lantern Road". It fades in on the title page and out again when the story starts.
+     Browsers hold sound back until the first tap or key, so it waits for one if it must. If it cannot be played, the written title tune plays instead. */
+  let th = null, thBad = false, thOn = false, thV = 0, thT = 0; const thMax = () => [0, .38, .72][Opt.music];
+  const THEME = 'audio/the-lantern-road.mp3'; let thAlt = 0; // if the player will not stream the file, fetch it whole and try once more
+  const thFail = () => { if (thAlt === 1) return; if (thAlt === 2) { thBad = true; return thSay(); } thAlt = 1; fetch(THEME).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { thAlt = 2; th.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); if (thOn) thTry(); }).catch(() => { thBad = true; thSay(); }); };
+  function theme(on) { thOn = on; if (on && !th && !thBad) { th = new Audio(THEME); th.loop = true; th.preload = 'auto'; th.volume = 0; th.addEventListener('error', thFail); } if (on) thTry(); if (th && !thT) thT = setInterval(() => { const to = thOn && !document.hidden ? thMax() : 0, step = thOn ? .03 : .018; thV = thV < to ? Math.min(to, thV + step) : Math.max(to, thV - step); th.volume = clamp(thV, 0, 1); if (thV === 0 && !to && !th.paused) th.pause(); else if (to && th.paused && !th.ended && thOk) thTry(); if (!thOn && thV === 0) { clearInterval(thT); thT = 0; try { th.currentTime = 0; } catch (e) { } } }, 60); }
+  let thOk = false; function thTry() { if (!th || thBad || !Opt.music) return thSay(); const p = th.play(); if (p) p.then(() => { thOk = true; thSay(); }, e => { thOk = false; if (e && e.name === 'NotSupportedError') thFail(); thSay(); }); }
+  const thSay = () => { if (window.onTheme) onTheme(thBad ? 'none' : !Opt.music ? 'off' : th && !th.paused ? 'on' : 'wait'); };
+  const levels = () => { if (thOn) { if (Opt.music) thTry(); else thSay(); } if (ctx) { mus.gain.value = [0, .3, .55][Opt.music]; sfx.gain.value = [0, .45, .8][Opt.sfx]; } };
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function osc(type, f, t, a, peak, d, out, det = 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; env(g, t, a, peak, d); o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05); return o; }
   function nz(t, d, peak, freq, q, out, type = 'bandpass') { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; env(g, t, .003, peak, d); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
@@ -93,8 +101,9 @@ const Snd = (() => {
     fold: () => { nz(ctx.currentTime, .16, .2, 3200, .8, sfx, 'highpass'); slide('triangle', 700, 240, .2, .1); }, whoosh: () => { nz(ctx.currentTime, .42, .16, 1500, .7, sfx); slide('sine', 380, 1500, .4, .1); }, crit: () => { nz(ctx.currentTime, .16, .5, 420, .6, sfx); slide('sawtooth', 340, 60, .22, .16); bellAt(91, .02, .16, .5); }
   };
   return {
-    wake() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, levels,
-    play(n) { if (ctx && Opt.sfx && ctx.state === 'running' && FX[n]) FX[n](); }, song(n) { wanted = n; },
+    wake() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); if (thOn && !thOk) thTry(); }, levels,
+    play(n) { if (ctx && Opt.sfx && ctx.state === 'running' && FX[n]) FX[n](); }, song(n) { theme(n === 'title'); wanted = n === 'title' && !thBad ? null : n; },
+    themeTap() { if (thOn && !thOk) thTry(); },
     note(n) { if (ctx && ctx.state === 'running') bellAt(n, 0, .34, 1); },
     voice(w) { if (!ctx || !Opt.sfx || ctx.state !== 'running') return; let h = 0; for (const c of w || 'x') h = h * 31 + c.charCodeAt(0) | 0; const b = 50 + Math.abs(h) % 26; osc(Math.abs(h) % 2 ? 'triangle' : 'square', hz(b + Math.random() * 4), ctx.currentTime, .003, Math.abs(h) % 2 ? .1 : .035, .05, sfx); },
     get now() { return wanted; }, names: Object.keys(SONGS)

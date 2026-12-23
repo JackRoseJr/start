@@ -149,7 +149,7 @@ function portrait(name) {
 function faceOf(id) {
   if (faces[id]) return faces[id]; if (!R3 || Bot) return '';
   const N = 512, rt = new T3.WebGLRenderTarget(N, N, { encoding: T3.sRGBEncoding }), s = new T3.Scene(), m = model(id), c = new T3.OrthographicCamera(-.58, .58, .58, -.58, .1, 20);
-  s.add(new T3.HemisphereLight(0xffffff, 0x8a7a90, .55)); const l = new T3.DirectionalLight(0xfff0dd, 1.9); l.position.set(-2, 3, 4); s.add(l); s.environment = Env.of(TH.village); FXU.uFogY.value.set(-9, 5); FXU.uCl.value = 0; FXU.uRim.value.setRGB(.9, .95, .8); m.userData.bl = 0; pose(m, .4); m.rotation.y = .3; s.add(m);
+  s.add(new T3.HemisphereLight(0xffffff, 0x8a7a90, .55)); const l = new T3.DirectionalLight(0xfff0dd, 1.9); l.position.set(-2, 3, 4); s.add(l); s.environment = Env.of(FACELIT); Lite.use(null); FXU.uFogY.value.set(-9, 5); FXU.uCl.value = 0; FXU.uRim.value.setRGB(.9, .95, .8); m.userData.bl = 0; pose(m, .4); m.rotation.y = .3; s.add(m);
   const tall = /goose|brack|crane|master/.test(id) ? .3 : id === 'low' ? .08 : 0; c.position.set(0, 1.1 + tall, 6); c.lookAt(0, 1.1 + tall, 0);
   const oc = new T3.Color(), oa = R3.getClearAlpha(); R3.getClearColor(oc); R3.setClearColor(0x000000, 0); R3.setRenderTarget(rt); R3.clear(); R3.render(s, c);
   const buf = new Uint8Array(N * N * 4); R3.readRenderTargetPixels(rt, 0, 0, N, N, buf); R3.setRenderTarget(null); R3.setClearColor(oc, oa); rt.dispose(); for (let i = 3; i < buf.length; i += 4) if (buf[i]) buf[i] = 255;

@@ -9,7 +9,7 @@ function strip(th, len, half, seed) { // one stretch of scrolling ground
   for (let j = 0; j < g.d; j++) for (let i = 0; i < g.w; i++) { const z = j + g.oz, k = j * g.w + i, n = noise((i % len) * .4, z * .4, seed) * (i < 3 || i > len - 4 ? .5 : 1); if (z >= -half && z < half) { g.H[k] = 0; g.K[k] = 1; } else if (th.sur !== 'void' && th.sur !== 'room') { g.K[k] = 2; g.H[k] = z < 0 ? .6 + Math.floor(n * 3) * .6 : -.6 - Math.floor(n * 2 + (z - half) * .4) * .6; put0.push([i, z, g.H[k]]); } }
   const G0 = new T3.Group(), B = new Planter(seed); rollLand(g, -3.4, seed);
   for (const [i, z] of put0) if (i > 1 && i < len - 2 && r() < .2) { const y = g.hAt(i + .5, z + .5); if (y > -2.4) B.put(pick(z < 0 ? th.back : th.small, r), i + .5, y, z + .5, r() * 6, .7 + r() * .5); }
-  const t = terrain(g, { ...th, pw: half * .9, low: 0, beach: 0 }, seed, [[[-9, 0], [len + 9, 0]]], null, { liq: -3.4, spots: B.spots }); G0.add(t); B.flush(G0); return G0;
+  const t = terrain(g, { ...th, pw: half * .9, low: 0, beach: 0 }, seed, [[[-9, 0], [len + 9, 0]]], null, { liq: -3.4, spots: B.spots }); G0.add(t); B.flush(G0); Lite.paint(Mi.scene, G0, g, B.lamps, -3.4, th.liq[2] === 1); return G0;
 }
 /* Dodge, jump and collect. Returns what was caught and how often you were hit. */
 async function runGame(o) {

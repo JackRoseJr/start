@@ -19,11 +19,11 @@ Seven Chimes are out there somewhere. Every one that you find brings back a line
 $ Post boxes are for resting. Once doors hold again, a post box heals the whole party.
 # Your Round
 screen 2 This is the map of the valley.
-1 9,6 Delivered: How many places you have finished with.
+1 9,6 Calls made: How many places you have finished with.
 2 87,5 Coins: Shops take them. So do snails.
 3 94,5 Bag: Items, things to wear, and the letter so far.
 4 49,31 Posy: On her way.
-5 40,90 The next place: Its number and name. "Not delivered yet" means you have work to do.
+5 40,90 The next place: Its number and name. "Not called at yet" means you have work to do.
 6 71,91 Go in: Or press Confirm.
 # Using the Controller
 controls
@@ -75,4 +75,5 @@ Things to wear help too. A **lucky stamp** gives you wider timing, and **rubber 
 - If a foe is too hot, too sharp or too dark to hit, somebody in the party knows what to do.
 - Three stamps are hidden about the world. One is at the foot of a theatre.
 - You can go back and play any level again.
+- Is it too dark where you are sitting? Settings has a brightness row. The music note on the title page plays "The Lantern Road".
 fig 6

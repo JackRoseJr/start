@@ -28,6 +28,9 @@ const SH = {};
       for (const [x, y2] of [[0, -.5], [-.42, .1], [.42, .1], [0, 1]]) { P.push(q.x + t.x * x * k + (b.x * .8 + v.x * lift) * y2 * k, q.y + t.y * x * k + (b.y * .8 + v.y * lift) * y2 * k, q.z + t.z * x * k + (b.z * .8 + v.z * lift) * y2 * k); Nn.push(v.x, v.y, v.z); A.push((.62 + .5 * clamp(v.y * .5 + .5, 0, 1)) * (.86 + r() * .26) * (y2 > .5 ? 1.12 : .92)); } I.push(o, o + 2, o + 1, o + 1, o + 2, o + 3, o, o + 1, o + 2, o + 1, o + 3, o + 2); }
     const G = new T3.BufferGeometry(); G.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T3.Float32BufferAttribute(Nn, 3)); G.setAttribute('ao', new T3.Float32BufferAttribute(A, 1)); G.setIndex(I); return G; };
   { const phone = matchMedia('(pointer:coarse)').matches; SH.F = phone ? leafy(1, 84, .15) : leafy(1, 150, .115); SH.f = leafy(5, phone ? 44 : 70, phone ? .2 : .17); }
+  // cloth that catches the wind: V a flag flying along +x, H a sheet hanging down, J a pennant
+  { const cloth = (nx, ny, at, sway) => { const P = [], N = [], W = [], I = [], w = nx + 1; for (const f of [1, -1]) { const o = P.length / 3; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const u = i / nx, v = j / ny, q = at(u, v); P.push(...q); N.push(0, .25, f); W.push(sway(u, v)); } for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = o + j * w + i; if (f > 0) I.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); else I.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); } } const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(N, 3)); g.setAttribute('sw', new T3.Float32BufferAttribute(W, 1)); g.setIndex(I); return g; };
+    SH.V = cloth(7, 2, (u, v) => [u, .5 - v, Math.sin(u * 7) * .05 * u], u => u * .13); SH.H = cloth(3, 5, (u, v) => [u - .5, -v, Math.sin(u * 9) * .03 * v], (u, v) => v * .11); SH.J = cloth(2, 3, (u, v) => [(u - .5) * (1 - v * .96), -v, 0], (u, v) => v * .1); }
   // one tier of a pine, with a ragged drooping hem
   { const g = new T3.ConeGeometry(.5, 1, 26, 4, true), p = g.attributes.position, ao = [], r = rng(8); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), d = .5 - y, k = 1 + (.2 * Math.sin(a * 13) + .1 * Math.sin(a * 7 + 2)) * d; p.setXYZ(i, x * k, y - d * d * (.1 + .16 * Math.sin(a * 13 + .4)), z * k); ao.push(.55 + d * .62 + .14 * Math.sin(a * 13) * d); } g.computeVertexNormals(); g.setAttribute('ao', new T3.Float32BufferAttribute(ao, 1)); const I = [...g.index.array], n = I.length; for (let i = 0; i < n; i += 3) I.push(I[i], I[i + 2], I[i + 1]); g.setIndex(I); SH.P = g; }
   // a palm frond along +x, arching down, with leaflets both sides
@@ -41,10 +44,10 @@ const SWAY = { F: .035, f: .03, P: .025, L: .06 }, DULL = { F: .82, f: .82, P: .
 class Batch {
   constructor() { this.p = []; this.n = []; this.c = []; this.f = []; this.i = []; }
   add(part, base) {
-    const [sh, color, x = 0, y = 0, z = 0, w = 1, h = w, d = w, rx = 0, ry = 0, rz = 0] = part, g = SH[sh], k = col(color), m = Batch.m.compose(Batch.v.set(x, y, z), Batch.q.setFromEuler(Batch.e.set(rx, ry, rz)), Batch.s.set(w, h, d));
-    if (base) m.premultiply(base); const fe = FEEL[color], sw = SWAY[sh] || 0, ro = fe ? fe[3] : DULL[sh] || .56;
+    const [sh, color, x = 0, y = 0, z = 0, w = 1, h = w, d = w, rx = 0, ry = 0, rz = 0, blow] = part, g = SH[sh], k = col(color), m = Batch.m.compose(Batch.v.set(x, y, z), Batch.q.setFromEuler(Batch.e.set(rx, ry, rz)), Batch.s.set(w, h, d));
+    if (base) m.premultiply(base); const fe = FEEL[color], sw = blow || SWAY[sh] || 0, SW = g.attributes.sw, ro = fe ? fe[3] : DULL[sh] || .56;
     const nm = Batch.nm.getNormalMatrix(m), P = g.attributes.position, N = g.attributes.normal, A = g.attributes.ao, o = this.p.length / 3, v = Batch.w;
-    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m); this.p.push(v.x, v.y, v.z); const q = A ? A.getX(i) : 1; v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(k.r * q, k.g * q, k.b * q); this.f.push(sw, fe ? fe[1] : 0, fe ? fe[2] : 0, ro); }
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m); this.p.push(v.x, v.y, v.z); const q = A ? A.getX(i) : 1; v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(k.r * q, k.g * q, k.b * q); this.f.push(SW ? SW.getX(i) : sw, fe ? fe[1] : 0, fe ? fe[2] : 0, ro); }
     if (g.index) for (let i = 0; i < g.index.count; i++) this.i.push(o + g.index.getX(i)); else for (let i = 0; i < P.count; i++) this.i.push(o + i);
   }
   geo() { const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new T3.Float32BufferAttribute(this.c, 3)); g.setAttribute('fx', new T3.Float32BufferAttribute(this.f, 4)); g.setIndex(new T3.Uint32BufferAttribute(this.i, 1)); return g; }
@@ -67,7 +70,7 @@ function model(id, v) {
 }
 function tint(g, mat) { g.userData.meshes.forEach(m => m.material = mat || m.userData.mat); }
 /* Little life in everything: walking, breathing, blinking, flapping. */
-function pose(g, t, w = 0, air = 0) {
+let pose = pose0; function pose0(g, t, w = 0, air = 0) {
   const P = g.userData.parts, ph = t * 11, S = Math.sin, set = (n, x, y, z) => { const m = P[n]; if (m) m.rotation.set(m.userData.r.x + x, m.userData.r.y + y, m.userData.r.z + z); }, idle = 1 - Math.min(1, w);
   const br = S(t * 2.6) * .012, hop = Math.abs(S(ph)) * .065 * w, tk = g.userData.talk > t ? 1 : 0, nod = tk * Math.abs(S(t * 13)) * .05;
   for (const n of ['body', 'head', 'armL', 'armR', 'hold']) if (P[n]) P[n].position.y = P[n].userData.p.y + hop + (n === 'body' ? br * .5 : br) + (n === 'head' ? nod : 0);

@@ -25,7 +25,7 @@ function stepTweens(dt) {
 
 /* ---------- saving ---------- */
 const KEY = 'seventh-chime-1', SETKEY = 'seventh-chime-set';
-const Opt = { music: 1, sfx: 1, timing: 1, text: 1, zoom: 1, pic: 1 };
+const Opt = { music: 1, sfx: 1, timing: 1, text: 1, zoom: 1, pic: 1, bright: 1 };
 try { Object.assign(Opt, JSON.parse(localStorage.getItem(SETKEY) || '{}')); } catch (e) { }
 const saveOpt = () => { try { localStorage.setItem(SETKEY, JSON.stringify(Opt)); } catch (e) { } };
 let D = null;   // the running save
@@ -102,7 +102,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 async function talkBox(who, text, opts) {
   if (Bot) { Bot.lines = (Bot.lines || 0) + 1; return opts ? (Bot.choose ? Bot.choose(who, text, opts) : 0) : 0; }
   const box = $('#talk'), line = $('#line'), asks = $('#asks'), says = $('#says');
-  const face = who && window.portrait ? portrait(who) : null, body = who && typeof W !== 'undefined' && W.speaker ? W.speaker(who) : null;
+  if (typeof Stage !== 'undefined') Stage.line(who, text); const face = who && window.portrait ? portrait(who) : null, body = who && typeof W !== 'undefined' && W.speaker ? W.speaker(who) : null;
   box.classList.toggle('plain', !face); if (face) $('#faceImg').src = face; $('#more').innerHTML = isTouch ? 'Tap to go on' : '<kbd>Space</kbd>';
   $('#who').textContent = who || ''; $('#who').style.display = who ? '' : 'none';
   asks.innerHTML = ''; says.classList.toggle('bare', !!opts); says.classList.remove('done'); show(box); show('#hint', false); if (window.refreshTouch) refreshTouch();

@@ -3,7 +3,7 @@
 const LOOKS = {
   village: { gr: 1, air: 'pollen', cl: .38 }, hedge: { gr: 1, air: 'pollen', cl: .38 }, city: { gr: .85, air: 'petal', cl: .3 }, dusk: { gr: .8, air: 'firefly' }, slip: { gr: .9, air: 'leaf', cl: .34 }, keep: { rug: '#7d2436', pw: 1.1, fl: 0, wl: 0, air: 'dust' }, drains: { fl: 0, wl: 0, air: 'bubble' }, falls: { gr: .45, air: 'bubble', cl: .2 },
   hive: { gr: .12, air: 'pollen', cl: .15 }, bramble: { gr: .8, air: 'petal', cl: .3 }, thistle: { gr: 1, air: 'leaf', cl: .25 }, wood: { gr: .9, air: 'firefly' }, tube: { fl: 0, wl: 1, air: 'dust' }, isle: { gr: .8, air: 'pollen', cl: .25, beach: 1 }, kiln: { gr: .3, air: 'sand', cl: .2 }, mine: { fl: 1, wl: 3, air: 'dust' }, pass: { gr: 1, air: 'leaf', cl: .45 },
-  play: { rug: '#6d2f4a', pw: 1.1, fl: 1, wl: 2, air: 'dust' }, roof: { fl: 1, wl: 1, air: 'spark' }, hill: { gr: .3, air: 'sand', cl: .3 }, opera: { rug: '#5a2038', pw: 1.3, fl: 2, wl: 2, air: 'dust' }, field: { gr: .7, air: 'spark' }, cockle: { gr: .7, air: 'pollen', cl: .25, beach: 1 }, cave: { gr: 0, fl: 0, wl: 3, air: 'bubble' }, wreck: { fl: 1, wl: 1, air: 'bubble' }, cliff: { gr: .8, air: 'pollen', cl: .3, beach: 1 },
+  play: { rug: '#6d2f4a', pw: 1.1, fl: 1, wl: 2, air: 'dust' }, roof: { fl: 1, wl: 1, air: 'spark' }, hill: { gr: .3, air: 'sand', cl: .3 }, opera: { rug: '#5a2038', pw: 1.3, fl: 2, wl: 2, air: 'dust' }, field: { gr: .7, air: 'mail' }, cockle: { gr: .7, air: 'pollen', cl: .25, beach: 1 }, cave: { gr: 0, fl: 0, wl: 3, air: 'bubble' }, wreck: { fl: 1, wl: 1, air: 'bubble' }, cliff: { gr: .8, air: 'pollen', cl: .3, beach: 1 },
   dune: { gr: .05, air: 'sand', cl: .22 }, temple: { rug: '#8a4a2a', pw: 1, fl: 0, wl: 0, air: 'dust' }, oddment: { gr: .85, air: 'firefly' }, topiary: { gr: 1, air: 'petal', cl: .25 }, lamp: { rug: '#b9a0dc', pw: 1.1, fl: 2, wl: 2, air: 'spark' }, palace: { rug: '#a34a78', pw: 1.2, fl: 2, wl: 2, air: 'petal' }, volcano: { gr: 0, air: 'ember' }, void: { fl: 2, wl: 2, air: 'paper' }, count: { rug: '#6a2a30', pw: 1, fl: 0, wl: 1, air: 'paper' }, inside: { rug: '#3f6d78', pw: 1.1, fl: 1, wl: 2, air: 'dust' }
 };
 const WATER = -2.1;
@@ -77,15 +77,15 @@ function terrain(g, th0, seed, segs, colorOf, o = {}) {
 const Plants = { geo: {}, small: { grass: 1, flower: 1, letter: 1, shell: 1, ember: 1 } };
 const TINY = { grass: .12, flower: .1, letter: .2, shell: .12, ember: .12, shroom: .22, glow: .16, rock: .42, crag: .95, rockD: .42, cragD: .95, bush: .5, bushA: .5, pine: .6, bramble: .6, autumn: .45, dark: .5, tree: .5, palm: .3, honey: .5, cactus: .3, crystal: .4, basalt: .8, coral: .3, weed: .3, topi: .5, lantern: .2, gear: .4, pipe: .4, books: .35, paper: .35, bone: .3, star: .25, sack: .35, banner: 0, window: 0, torch: .1, portrait0: 0, shelf: .3, porthole: 0, pipeh: 0, cloud: .5 };
 class Planter {
-  constructor(seed) { this.l = {}; this.r = rng(seed); this.spots = []; this.glows = []; this.wins = []; }
-  put(name, x, y, z, ry = 0, s = 1, o) {
+  constructor(seed) { this.l = {}; this.r = rng(seed); this.spots = []; this.lamps = []; this.glows = []; this.wins = []; }
+  put(name, x, y, z, ry = 0, s = 1, o) { const lm = lampOf(name, x, z, ry, s); if (lm) this.lamps.push(lm);
     const v = o ? 'o' + JSON.stringify(o) : Math.floor(this.r() * 4), key = name + '|' + v; (this.l[key] = this.l[key] || { name, v, o, m: [] }).m.push(new T3.Matrix4().compose(new T3.Vector3(x, y, z), new T3.Quaternion().setFromEuler(new T3.Euler(0, ry, 0)), new T3.Vector3(s, s, s)));
     const S = SOLID[name], tr = Math.abs(Math.sin(ry)) > .7; if (S && S[0] && S[0] > .5) this.spots.push({ x, z, a: (tr ? S[1] : S[0]) * s * .92, b: (tr ? S[0] : S[1]) * s * .92, r: .45, k: .62 }); else { const q = TINY[name] == null ? .4 : TINY[name]; if (q > .05) this.spots.push({ x, z, r: q * s, k: q < .2 ? .22 : .5 }); }
     const gl = { lantern: [0, 1.32, 0, 2.6, '#ffd98a'], torch: [0, 1.7, .1, 4.2, '#ff8a3a'], glow: [0, .5, 0, .8, '#9ff0c8'], ember: [0, .2, 0, .8, '#ff8a3a'], star: [0, .3, 0, .8, '#ffe9a0'], crystal: [0, .5, 0, .7, '#a8c8ff'] }[name]; if (gl) this.glows.push([x + gl[0] * s, y + gl[1] * s, z + gl[2] * s, gl[3] * s, gl[4], name]); if (name === 'window') this.wins.push([x, y - 1.43, z, ry]);
   }
   flush(root) {
     if (Bot) return; for (const k in this.l) { const e = this.l[k]; let q = Plants.geo[k]; if (!q) { const B = new Batch(), r = rng((typeof e.v === 'number' ? e.v : 1) * 977 + e.name.length * 31 + e.name.charCodeAt(0)); for (const p of PROP[e.name](r, e.o)) B.add(p); if (!B.p.length) continue; q = Plants.geo[k] = B.geo(); } const m = new T3.InstancedMesh(q, MatL, e.m.length); e.m.forEach((M, i) => m.setMatrixAt(i, M)); m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; m.castShadow = !Plants.small[e.name]; m.receiveShadow = true; m.userData.inst = 1; root.add(m); }
-    Life.halos = []; for (const [x, y, z, s, c, n] of this.glows.slice(0, 40)) { const h = halo(x, y, z, s, c, n === 'torch' ? .8 : .55); root.add(h); if (n === 'torch') Life.halos.push([h, s, x * 3 + z]); }
+    const H = root.userData.halos = [], fl = []; for (const [x, y, z, s, c, n] of this.glows.slice(0, 40)) { const h = halo(x, y, z, s, c, n === 'torch' ? .8 : .55); root.add(h); if (n === 'torch') { H.push([h, s, x * 3 + z]); fl.push([x, y - s / 4.2 * .18, z, s / 4.2 * .8]); } } if (fl.length) root.add(flames(fl));
     for (const [x, y, z, ry] of this.wins.slice(0, 14)) root.add(sunPatch(x, y, z, ry));
   }
 }
@@ -109,17 +109,17 @@ function scatter(g, th, r, segs, put, keep, cols, liqY = WATER) {
 
 /* ---------- a lit stage used by the field, battles, side games and the map ---------- */
 function stageScene() {
-  const s = new T3.Scene(), hemi = new T3.HemisphereLight(0xffffff, 0x888888, .7), sun = new T3.DirectionalLight(0xffffff, .5), pt = new T3.PointLight(0xffd9a0, 0, 9, 1.6), liq = new T3.Mesh(new T3.PlaneGeometry(190, 190), Liq()), air = airPoints();
-  liq.rotation.x = -Math.PI / 2; liq.position.y = -2.4; sun.castShadow = true; const n = isTouch ? 1024 : 2048; sun.shadow.mapSize.set(n, n); const c = sun.shadow.camera; c.left = c.bottom = -15; c.right = c.top = 15; c.near = 1; c.far = 60; sun.shadow.bias = -.0012; sun.shadow.normalBias = .035; sun.shadow.radius = 3; pt.color.copy(lin('#ffb870'));
-  s.add(hemi, sun, sun.target, pt, liq, air); const U = s.userData = { hemi, sun, pt, liq, air, base: .5, fx: {} };
+  const s = new T3.Scene(), hemi = new T3.HemisphereLight(0xffffff, 0x888888, .7), sun = new T3.DirectionalLight(0xffffff, .5), liq = new T3.Mesh(new T3.PlaneGeometry(190, 190), Liq()), air = airPoints();
+  liq.rotation.x = -Math.PI / 2; liq.position.y = -2.4; sun.castShadow = true; const n = isTouch ? 1024 : 2048; sun.shadow.mapSize.set(n, n); const c = sun.shadow.camera; c.left = c.bottom = -15; c.right = c.top = 15; c.near = 1; c.far = 60; sun.shadow.bias = -.0012; sun.shadow.normalBias = .035; sun.shadow.radius = 3;
+  s.add(hemi, sun, sun.target, liq, air); const U = s.userData = { hemi, sun, liq, air, base: .5, fx: {}, lo: 0 };
   U.look = th0 => {
     const th = th0, a = th.amb || ['#ffffff', '#9a8a98', .7], u = th.sun || ['#fff0d0', .44], L = liq.material.uniforms, room = th.sur === 'room' || th.sur === 'void', dk = th.dark || 0; U.th = th;
-    hemi.color.copy(lin(a[0])); hemi.groundColor.copy(lin(a[1])); hemi.intensity = a[2] * (room ? .72 : .5); sun.color.copy(lin(u[0])); sun.intensity = u[1] * (room ? 4.1 : 4.3); s.background = lin(room || th.liq[2] > 2 ? th.liq[0] : th.sky); L.a.value.copy(lin(th.liq[0])); L.b.value.copy(lin(th.liq[1])); L.m.value = th.liq[2]; L.sun.value.copy(sun.color).multiplyScalar(1.2); L.lit.value = clamp(u[1] * 2.2, .35, 1); pt.intensity = dk * 2.6; s.environment = Env.of(th);
-    U.fx = { cl: th.cl || 0, fog: lin(th.liq[2] === 1 ? '#5a1206' : room || th.liq[2] > 2 ? th.liq[0] : shade(th.liq[0], .8)), fy: room ? [-.9, 5.5] : [liq.position.y + .55, 2.6], rim: lin(a[0]).lerp(sun.color, .5).multiplyScalar(.62 + dk * .3) };
+    hemi.color.copy(lin(a[0])); hemi.groundColor.copy(lin(a[1])); hemi.intensity = a[2] * (room ? .72 : .5); sun.color.copy(lin(u[0])); sun.intensity = u[1] * (room ? 4.1 : 4.3); U.i0 = [hemi.intensity, sun.intensity]; s.background = lin(room || th.liq[2] > 2 ? th.liq[0] : th.sky); L.a.value.copy(lin(th.liq[0])); L.b.value.copy(lin(th.liq[1])); L.m.value = th.liq[2]; L.sun.value.copy(sun.color).multiplyScalar(1.2); L.lit.value = clamp(u[1] * 1.6, .3, 1); L.dim.value = th.dim || 1; U.lo = th.lo || 0; U.lan = th.lan == null ? dk * .8 : th.lan; U.gob = th.gob; s.environment = Env.of(th);
+    U.fx = { cl: th.cl || 0, fog: lin(th.liq[2] === 1 ? '#5a1206' : room || th.liq[2] > 2 ? th.liq[0] : shade(th.liq[0], .8)).multiplyScalar(th.dim || 1), fy: room ? [-.9, 5.5] : [liq.position.y + .55, 2.6], rim: lin(a[0]).lerp(sun.color, .4).multiplyScalar(.7 + dk * .3) };
     const A = AIR[th.air]; air.visible = !!A && !Bot; if (A) { const q = air.material.uniforms; q.col.value.copy(lin(A[0])); q.k.value.set(A[2], A[3], A[4], A[5]); q.glow.value = A[6] * 1.4; air.geometry.setDrawRange(0, A[1]); }
   };
-  U.follow = (x, y, z) => { sun.position.set(x - 6, y + 17, z + 12); sun.target.position.set(x, y, z); liq.position.x = x; liq.position.z = z; };
+  U.follow = (x, y, z) => { const lo = U.lo; sun.position.set(x - 6 - lo * 4, y + 17 - lo * 5.5, z + 12 - lo * 1.5); FXU.uSunD.value.set((-6 - lo * 4) / (17 - lo * 5.5), (12 - lo * 1.5) / (17 - lo * 5.5)); sun.target.position.set(x, y, z); liq.position.x = x; liq.position.z = z; };
   U.wet = R => { const L = liq.material.uniforms; L.uMap.value = R && R.userData.map || NoiseTex; if (R && R.userData.map) L.uG.value.copy(R.userData.uG); else L.uG.value.set(0, 0, 0, 0); };
-  U.prep = (cam, H, pr) => { const f = U.fx; FXU.uCl.value = f.cl || 0; if (f.fog) { FXU.uFogC.value.copy(f.fog); FXU.uFogY.value.set(...f.fy); FXU.uRim.value.copy(f.rim); } const q = air.material.uniforms; q.c0.value.set(Cam.x, Cam.y, Cam.z); q.px.value = H * pr / (2 * Cam.hh); };
+  U.prep = (cam, H, pr) => { const f = U.fx; FXU.uCl.value = f.cl || 0; if (f.fog) { FXU.uFogC.value.copy(f.fog); FXU.uFogY.value.set(...f.fy); FXU.uRim.value.copy(f.rim); } Lite.use(U); if (U.gob) FXU.uGob.value.set(U.gob[0], U.gob[1], U.gob[2], 1); else FXU.uGob.value.z = 0; const q = air.material.uniforms; q.c0.value.set(Cam.x, Cam.y, Cam.z); q.px.value = H * pr / (2 * Cam.hh); };
   return s;
 }

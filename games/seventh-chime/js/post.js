@@ -15,7 +15,7 @@ function stampOf(id, v, ink = [194, 31, 46]) {
   const key = id + JSON.stringify(v || 0); if (stampArt[key]) return stampArt[key]; if (!R3 || Bot) return '';
   const w = 138, h = 168, k = 2, s = new T3.Scene(), m = model(id, v), b = new T3.Box3(); m.userData.bl = 0; pose(m, .4); m.rotation.y = .38; m.updateMatrixWorld(true); b.setFromObject(m);
   const sz = b.getSize(new T3.Vector3()), c = b.getCenter(new T3.Vector3()), folk = CASTM[id] && sz.y < 2.6, hh = folk ? .62 : Math.max(sz.y, sz.x * h / w) * .56, cy = folk ? Math.min(b.max.y - .52, 1.2) : c.y, cam = new T3.OrthographicCamera(-hh * w / h, hh * w / h, hh, -hh, .1, 60);
-  cam.position.set(c.x, cy + 1.2, 20); cam.lookAt(c.x, cy, c.z); s.add(new T3.HemisphereLight(0xffffff, 0x777777, .5)); const l = new T3.DirectionalLight(0xffffff, 2.2); l.position.set(-3, 4, 4); s.add(l, m); s.environment = Env.of(TH.village); FXU.uFogY.value.set(-9, 5); FXU.uCl.value = 0; FXU.uRim.value.setRGB(.6, .6, .6);
+  cam.position.set(c.x, cy + 1.2, 20); cam.lookAt(c.x, cy, c.z); s.add(new T3.HemisphereLight(0xffffff, 0x777777, .5)); const l = new T3.DirectionalLight(0xffffff, 2.2); l.position.set(-3, 4, 4); s.add(l, m); s.environment = Env.of(FACELIT); Lite.use(null); FXU.uFogY.value.set(-9, 5); FXU.uCl.value = 0; FXU.uRim.value.setRGB(.6, .6, .6);
   const rt = new T3.WebGLRenderTarget(w * k, h * k, { encoding: T3.sRGBEncoding }), oc = new T3.Color(), oa = R3.getClearAlpha(); R3.getClearColor(oc); R3.setClearColor(0x000000, 0); R3.setRenderTarget(rt); R3.clear(); R3.render(s, cam); const px = new Uint8Array(w * k * h * k * 4); R3.readRenderTargetPixels(rt, 0, 0, w * k, h * k, px); R3.setRenderTarget(null); R3.setClearColor(oc, oa); rt.dispose();
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d'), im = x.createImageData(w, h), D0 = im.data, M = 13;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
@@ -26,7 +26,7 @@ function stampOf(id, v, ink = [194, 31, 46]) {
 }
 
 /* Settings are rows on a form: circle one. Shared by the title and the bag. */
-const SETTINGS = [['music', 'Music', ['Off', 'Soft', 'Full']], ['sfx', 'Sounds', ['Off', 'Soft', 'Full']], ['timing', 'Timed hits', ['Relaxed', 'Normal', 'Strict']], ['text', 'Text speed', ['Slow', 'Normal', 'Instant']], ['zoom', 'Camera', ['Far', 'Normal', 'Close']], ['pic', 'Picture', ['Fast', 'Automatic', 'Finest']]];
+const SETTINGS = [['music', 'Music', ['Off', 'Soft', 'Full']], ['sfx', 'Sounds', ['Off', 'Soft', 'Full']], ['timing', 'Timed hits', ['Relaxed', 'Normal', 'Strict']], ['text', 'Text speed', ['Slow', 'Normal', 'Instant']], ['zoom', 'Camera', ['Far', 'Normal', 'Close']], ['bright', 'Brightness', ['Darker', 'Normal', 'Brighter']], ['pic', 'Picture', ['Fast', 'Automatic', 'Finest']]];
 function settingRows(into) {
   const g = el('div'), rows = SETTINGS.map(([k, n, v]) => {
     const vals = k === 'zoom' ? [.8, 1, 1.2] : [0, 1, 2], r = el('div', 'opt'), box = el('div'), bs = v.map((t, i) => { const b = el('button', '', t); b.onclick = e => { e.stopPropagation(); set(i); }; box.append(b); return b; }), at = () => Math.max(0, vals.indexOf(Opt[k])), mark = () => bs.forEach((b, i) => { b.classList.toggle('yes', i === at()); b.setAttribute('aria-pressed', i === at()); });
