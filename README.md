@@ -15,7 +15,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | **E** | **EasyMix Studio** Audio editor and mixer that splits songs into parts | Music | `games/easymix/` |
 | **F** | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | Music, Learning and reference | `games/fretly/` |
 | **G** | **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | Planning and home | `games/gsd/` |
-| **L** | **LabSim** Eighty-eight 3D labs, 1,074 topics and a timed field test | Learning and reference | `games/biosim-3d/` |
+| **L** | **LabSim** Ninety-nine 3D labs, 1,140 topics and a timed field test | Learning and reference | `games/biosim-3d/` |
 |  | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | Money and business | `games/ledgerwell/` |
 | **M** | **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | Music | `games/fretlab/` |
 |  | **Music Toolkit** 157 music tools and a band that plays along | Music | `games/music-toolkit/` |
