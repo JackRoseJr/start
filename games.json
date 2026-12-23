@@ -1198,8 +1198,9 @@
       "id": "labsim",
       "title": "LabSim",
       "path": "games/biosim-3d/index.html",
+      "manual": "manuals/books/labsim.txt",
       "action": "Open",
-      "tagline": "One hundred 3D labs with 1,146 topics, and a field test that asks you to point.",
+      "tagline": "One hundred and twenty 3D labs with 1,266 topics, and a field test that asks you to point.",
       "kind": "app",
       "categories": ["Learning and reference"],
       "keywords": ["science", "3d labs", "biology", "chemistry", "physics", "astronomy", "engineering", "quiz", "school", "offline"],
@@ -1217,14 +1218,14 @@
         ["games/biosim-3d/art/shot7.jpg", "All the labs on one page, grouped by family"]
       ],
       "about": [
-        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering, ecology, sound, photography, the internet, economics, maps, sport, making things, the mind, evolution, the home, medicine, the sea, cooking, farming, transport, ancient engineering, games, codes, animals, art, music, toys, film, computer graphics, clocks, tools, safety, ice, plants, the senses, dinosaurs, microscopes, language, fairness, logistics, gadgets, space travel, human body, light in the sky, birds, insects, life in the sea, pets and animals, forest, water supply, energy, recycling, cars, bicycles, fairground rides, magic tricks, puzzles, patterns in nature, chaos, numbers, shapes and spaces, crowds, data, privacy and security, software, computer chips, quantum, telescopes, planets, life in extreme places, inventions, castles, clothes, pens, paper and print, materials, metalworking, houses, cities, money, illusions, athletics, ball games, camping, garden, food, rescue, airport, theatre, circus or detective work. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
-        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all one hundred.",
-        "Version 4.0 is the hundredth lab: Detective. Compare fingerprints, read a note from the page below it, and work out which stone broke the window first. The 47 labs before it run from Body to Circus.",
+        "Pick a topic in biology, chemistry, physics, electricity, Earth science, astronomy, maths, statistics, coding, AI, robotics, machines, flight, civil engineering, ecology, sound, photography, the internet, economics, maps, sport, making things, the mind, evolution, the home, medicine, the sea, cooking, farming, transport, ancient engineering, games, codes, animals, art, music, toys, film, computer graphics, clocks, tools, safety, ice, plants, the senses, dinosaurs, microscopes, language, fairness, logistics, gadgets, space travel, human body, light in the sky, birds, insects, life in the sea, pets and animals, forest, water supply, energy, recycling, cars, bicycles, fairground rides, magic tricks, puzzles, patterns in nature, chaos, numbers, shapes and spaces, crowds, data, privacy and security, software, computer chips, quantum, telescopes, planets, life in extreme places, inventions, castles, clothes, pens, paper and print, materials, metalworking, houses, cities, money, illusions, athletics, ball games, camping, garden, food, rescue, airport, theatre, circus, detective work, safari animals, winter sports, water sports, climbing, sweets, drinks, parties, the bathroom, sleep, the playground, skateboarding, gliding and ballooning, building sites, the supermarket, board games, paradoxes, archaeology, Mars, the Sun or radio. Each has a live 3D model with controls, a short explanation, key numbers, common mistakes and a quiz.",
+        "Field test gives you ten plates against the clock. Point at the part it names or answer the question, and build a streak. Play one lab or all one hundred and twenty.",
+        "Version 4.2 adds 10 labs with 60 topics: Skatepark, Gliding, Building, Supermarket, Tabletop, Paradoxes, Archaeology, Mars, The Sun and Radio. Ride a thermal, land on Mars, blast a tower block, and find out why foreign stations turn up on the radio at night.",
         "It is laid out like a pocket field guide. Numbers on the model match a printed key, thumb tabs down the edge open each lab, and one page lists them all by family. On a phone the model stays in view while you move its controls."
       ],
-      "features": ["1,146 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
+      "features": ["1,266 topics", "Field test with streaks", "Live 3D models", "Wide view", "Concept animations", "Quizzes", "Read aloud", "Works without the internet"],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Alegreya Sans, under the SIL Open Font License.",
-      "version": "4.0",
+      "version": "4.2",
       "controls": [
         ["Turn the model", "Right stick", "Drag"],
         ["Zoom", "LT, RT", "Wheel or pinch"],
@@ -1282,6 +1283,7 @@
       "id": "polyglot",
       "title": "Polyglot",
       "path": "games/polyglot/index.html",
+      "manual": "manuals/books/polyglot.txt",
       "action": "Open",
       "tagline": "Learn Spanish, French, Italian, German, Portuguese and Dutch side by side.",
       "kind": "app",
@@ -1336,6 +1338,7 @@
       "id": "bible-verses",
       "title": "Bible Verses",
       "path": "games/bible-verses/index.html",
+      "manual": "manuals/books/bible-verses.txt",
       "action": "Open",
       "tagline": "A quiet King James Bible to read, search and mark, with devotionals and prayers.",
       "kind": "app",
@@ -1740,6 +1743,7 @@
       "id": "play-along-2",
       "title": "Play-Along Studio 2",
       "path": "games/play-along-2/index.html",
+      "manual": "manuals/books/play-along-2.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "The chord now, the chord next, and where both sit on the neck, with a band behind you.",
@@ -1856,6 +1860,7 @@
       "id": "chalktab",
       "title": "ChalkTab",
       "path": "games/chalktab/index.html",
+      "manual": "manuals/books/chalktab.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "Scrolling guitar and bass tab on a blackboard, with the whole song laid out on a neck.",
@@ -1968,6 +1973,7 @@
       "id": "chalk-band",
       "title": "Chalk Band",
       "path": "games/chalk-band/index.html",
+      "manual": "manuals/books/chalk-band.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "A whole band drawn in chalk, every instrument played note by note.",
@@ -2080,6 +2086,7 @@
       "id": "backing-tracks",
       "title": "Backing Track Video Studio",
       "path": "games/backing-tracks/index.html",
+      "manual": "manuals/books/backing-tracks.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "A theory board for soloing. It shows the notes to land on before the chord changes.",
@@ -2192,6 +2199,7 @@
       "id": "chord-charts",
       "title": "Chord Chart Studio",
       "path": "games/chord-charts/index.html",
+      "manual": "manuals/books/chord-charts.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "A bar-by-bar chord chart on a 1920s newsreel, with the next shapes ready.",
@@ -2304,6 +2312,7 @@
       "id": "play-along",
       "title": "Play-Along Studio",
       "path": "games/play-along/index.html",
+      "manual": "manuals/books/play-along.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "The tune on one big fretboard, with rings on the notes about to come.",
@@ -2533,6 +2542,7 @@
       "id": "pocket-ref",
       "title": "Pocket Ref",
       "path": "games/pocket-ref/index.html?library",
+      "manual": "manuals/books/pocket-ref.txt",
       "page": "full",
       "action": "Open",
       "tagline": "A trades and science handbook that answers back: conversions, tap drills, wire sizes and sums.",
@@ -2796,6 +2806,7 @@
       "id": "fretlab",
       "title": "ManicRulesGuitar",
       "path": "games/fretlab/live/index.html",
+      "manual": "manuals/books/fretlab.txt",
       "exit": "own",
       "action": "Open",
       "tagline": "Play along with a band and see which notes to land on.",
@@ -2834,6 +2845,7 @@
       "id": "tabforge",
       "title": "TabForge X",
       "path": "games/tabforge/index.html",
+      "manual": "manuals/books/tabforge.txt",
       "claude": "https://claude.ai/artifact/XxfWGVHdYwLE37gbGmsq87",
       "tagline": "Write guitar tab, hear it played, then play along with it full screen.",
       "kind": "app",
@@ -2916,6 +2928,7 @@
       "id": "music-toolkit",
       "title": "Music Toolkit",
       "path": "games/music-toolkit/index.html",
+      "manual": "manuals/books/music-toolkit.txt",
       "claude": "https://claude.ai/artifact/9M64dmH37VMsQqtr7JMieW",
       "exit": "own",
       "tagline": "157 music tools and a band that plays along in your key.",
@@ -2956,6 +2969,7 @@
       "id": "fretly",
       "title": "Fretly",
       "path": "games/fretly/index.html",
+      "manual": "manuals/books/fretly.txt",
       "exit": "own",
       "tagline": "Learn guitar, then get on stage. It listens to you play.",
       "kind": "app",
@@ -3085,6 +3099,7 @@
       "id": "easymix",
       "title": "EasyMix Studio",
       "path": "games/easymix/index.html",
+      "manual": "manuals/books/easymix.txt",
       "page": "full",
       "tagline": "Open a song, pull it apart into voice, drums, bass and music, and mix it your way.",
       "kind": "app",
@@ -3342,6 +3357,7 @@
       "id": "ledgerwell",
       "title": "Ledgerwell",
       "path": "games/ledgerwell/index.html?library",
+      "manual": "manuals/books/ledgerwell.txt",
       "page": "full",
       "action": "Open",
       "tagline": "Books for a small business: bills, invoices, stock, customers, suppliers and quality.",
@@ -3703,16 +3719,16 @@
       "title": "Rain Walk",
       "path": "games/rain-walk/index.html",
       "manual": "manuals/books/rain-walk.txt",
-      "tagline": "A quiet walk through 136 places, from a rainy jungle river to a lava field, the city rooftops and Mars.",
+      "tagline": "A quiet walk through 272 places, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole.",
       "kind": "game",
       "categories": ["Walking and exploring"],
-      "keywords": ["rain", "walking", "relaxing", "nature", "jungle", "city", "mars", "umbrella", "ambient sounds", "first person"],
+      "keywords": ["rain", "walking", "relaxing", "nature", "jungle", "city", "mars", "umbrella", "ambient sounds", "first person", "snow", "storybook", "space", "history", "train", "photo mode", "sleep", "companion"],
       "genres": [
         "Simulation",
         "Exploration",
         "First person"
       ],
-      "version": "4.3",
+      "version": "5.0",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3723,135 +3739,185 @@
       "hero": "games/rain-walk/art/hero.jpg",
       "shots": [
         [
-          "games/rain-walk/art/shot1.jpg",
-          "The river trail, with clay, ferns and mossy stones"
+          "games/rain-walk/art/river.jpg",
+          "The river trail in steady rain"
         ],
         [
-          "games/rain-walk/art/rooftops.jpg",
-          "Across the rooftops at dusk"
+          "games/rain-walk/art/board.jpg",
+          "272 places in ten kinds, on one signpost"
         ],
         [
-          "games/rain-walk/art/aqueduct.jpg",
-          "Roman aqueduct, early morning"
+          "games/rain-walk/art/abbey.jpg",
+          "Abbey in the valley, early morning"
         ],
         [
-          "games/rain-walk/art/aquarium.jpg",
-          "Aquarium tunnel"
+          "games/rain-walk/art/chessboard.jpg",
+          "Living chessboard"
         ],
         [
-          "games/rain-walk/art/treehouses.jpg",
-          "Treehouse village"
+          "games/rain-walk/art/glowforest.jpg",
+          "Glowing forest"
         ],
         [
-          "games/rain-walk/art/pyramids.jpg",
-          "Pyramid road"
+          "games/rain-walk/art/cherry.jpg",
+          "Cherry canal"
         ],
         [
-          "games/rain-walk/art/arcade.jpg",
-          "Glass arcade in the rain"
+          "games/rain-walk/art/skylanterns.jpg",
+          "Lantern festival"
         ],
         [
-          "games/rain-walk/art/lavanight.jpg",
-          "Lava field at night"
+          "games/rain-walk/art/sporesea.jpg",
+          "Fungus towers"
         ],
         [
-          "games/rain-walk/art/marble.jpg",
-          "Marble ruins, with real sun shadows"
+          "games/rain-walk/art/hypostyle.jpg",
+          "Hall of columns"
         ],
         [
-          "games/rain-walk/art/library.jpg",
-          "Old library, rain on the skylight"
+          "games/rain-walk/art/kit.jpg",
+          "A fox for company and a lantern in your hand"
         ],
         [
-          "games/rain-walk/art/castle.jpg",
-          "Castle ward by torchlight"
+          "games/rain-walk/art/beach.jpg",
+          "Palm beach"
         ],
         [
-          "games/rain-walk/art/wisteria.jpg",
-          "Wisteria tunnel"
-        ],
-        [
-          "games/rain-walk/art/lagoon.jpg",
-          "Lagoon pier"
-        ],
-        [
-          "games/rain-walk/art/funfair.jpg",
-          "Wet funfair"
-        ],
-        [
-          "games/rain-walk/art/maples.jpg",
-          "Red maples"
-        ],
-        [
-          "games/rain-walk/art/painted.jpg",
-          "Painted street"
-        ],
-        [
-          "games/rain-walk/art/himalaya.jpg",
-          "Prayer flag pass"
-        ],
-        [
-          "games/rain-walk/art/glow.jpg",
-          "The glowing shore"
+          "games/rain-walk/art/icepalace.jpg",
+          "Ice palace"
         ],
         [
           "games/rain-walk/art/gates.jpg",
           "Red gates climbing the hill"
         ],
         [
-          "games/rain-walk/art/winter.jpg",
-          "Winter lights"
+          "games/rain-walk/art/giantgarden.jpg",
+          "Giant’s garden"
         ],
         [
-          "games/rain-walk/art/camp.jpg",
-          "Night camp, with a fire you can hear"
+          "games/rain-walk/art/cathedral.jpg",
+          "Great cathedral"
         ],
         [
-          "games/rain-walk/art/seafloor.jpg",
-          "The sea floor"
-        ],
-        [
-          "games/rain-walk/art/neon.jpg",
-          "Neon street in the rain"
+          "games/rain-walk/art/ringed.jpg",
+          "Ringed world"
         ],
         [
           "games/rain-walk/art/aurora.jpg",
           "Northern lights over a frozen lake"
         ],
         [
-          "games/rain-walk/art/tulips.jpg",
-          "Tulip fields"
+          "games/rain-walk/art/bookshop.jpg",
+          "Back of the bookshop"
         ],
         [
-          "games/rain-walk/art/salt.jpg",
-          "Salt flats at sunset"
+          "games/rain-walk/art/greatwall.jpg",
+          "Long wall"
         ],
         [
-          "games/rain-walk/art/park.jpg",
-          "Autumn park, mirrored in the pond"
+          "games/rain-walk/art/pianopath.jpg",
+          "Piano path"
         ],
         [
-          "games/rain-walk/art/canyon.jpg",
-          "Red canyon"
+          "games/rain-walk/art/mermaid.jpg",
+          "Mermaid palace"
         ],
         [
-          "games/rain-walk/art/moon.jpg",
-          "The Moon"
+          "games/rain-walk/art/balloons.jpg",
+          "Balloon morning"
+        ],
+        [
+          "games/rain-walk/art/redcourt.jpg",
+          "Red palace court"
+        ],
+        [
+          "games/rain-walk/art/jellysky.jpg",
+          "Sky of jellies"
+        ],
+        [
+          "games/rain-walk/art/wisteria.jpg",
+          "Wisteria tunnel"
+        ],
+        [
+          "games/rain-walk/art/blackhole.jpg",
+          "Edge of a black hole"
+        ],
+        [
+          "games/rain-walk/art/pirateisle.jpg",
+          "Pirate cove"
+        ],
+        [
+          "games/rain-walk/art/gondolas.jpg",
+          "Boats at blue hour"
+        ],
+        [
+          "games/rain-walk/art/neon.jpg",
+          "Neon street in the rain"
+        ],
+        [
+          "games/rain-walk/art/umbrellas.jpg",
+          "Umbrella lane"
+        ],
+        [
+          "games/rain-walk/art/sculpture.jpg",
+          "Hall of marbles"
+        ],
+        [
+          "games/rain-walk/art/whalesky.jpg",
+          "Whales in the sky"
+        ],
+        [
+          "games/rain-walk/art/camp.jpg",
+          "Night camp, with a fire you can hear"
+        ],
+        [
+          "games/rain-walk/art/highway.jpg",
+          "Desert highway"
+        ],
+        [
+          "games/rain-walk/art/tournament.jpg",
+          "Tournament field"
+        ],
+        [
+          "games/rain-walk/art/rhododell.jpg",
+          "Rhododendron dell"
+        ],
+        [
+          "games/rain-walk/art/lagoon.jpg",
+          "Lagoon pier"
+        ],
+        [
+          "games/rain-walk/art/maples.jpg",
+          "Red maples"
+        ],
+        [
+          "games/rain-walk/art/fjord.jpg",
+          "Fjord"
+        ],
+        [
+          "games/rain-walk/art/library.jpg",
+          "Old library, rain on the skylight"
+        ],
+        [
+          "games/rain-walk/art/marble.jpg",
+          "Marble ruins"
         ]
       ],
       "about": [
-        "Pick a place from the signpost and its board of pictures, or type a word like snow or river to find one. There are 136, and each goes on for as long as you do: jungle and tree-top bridge, black sand and icebergs, canyons, caves and a lava field, poppies and corn, a castle, a library, a grand station, city rooftops, an aquarium tunnel, a subway platform, a funfair, the sea floor, a shipwreck, the Moon and Mars.",
-        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
+        "Pick a place from the signpost and its board of pictures, or type a word like snow or river to find one. There are 272, sorted into ten kinds, and each goes on for as long as you do: woods, water, wild country, fields and towns, and now great indoor halls, places from long ago, trains, ships and balloons, storybook lands and other worlds.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain, mist, wind and light, or let a whole day pass overhead. Bring a dog, a fox, a small dragon or a polite ghost, carry a lantern, ride a bicycle, fly, or see it all from the height of a mouse. Take pictures and turn them into postcards, pick up keepsakes, follow a tour, or have the walk fade out as you fall asleep. There is nothing to win."
       ],
       "features": [
-        "136 endless places",
-        "Draws in up to 4K, with shadows from the sun",
-        "Rain, snow, mist, storms and four kinds of light",
-        "Black or yellow umbrella",
-        "Mirror reflections in ponds and wet streets",
-        "Campfires, aurora, fireflies, waterfalls and surf",
-        "Real recordings of rain, thunder, rivers, wind, birds and footsteps",
-        "Walks by itself or by hand"
+        "272 endless places in ten kinds",
+        "Draws in up to 4K, with shadows from the sun and light through the mist",
+        "Rain, snow, mist, wind and storms, four kinds of light or a day that passes",
+        "Rainbows, moon phases, shooting stars and northern lights when you want them",
+        "13 companions, 9 things to carry and 8 umbrellas",
+        "Walk, run, cycle, glide, fly or sit, at seven heights from mouse to treetop",
+        "A camera with an album, 14 films, 8 drawn styles, postcards and 4K pictures",
+        "A journal with 80 keepsakes, 31 badges, notes and favourites",
+        "Nine guided tours, breathing exercises, and sleep and focus timers",
+        "Real recordings of rain, thunder, rivers, wind, birds and footsteps, with soft music if you like"
       ],
       "controls": [
         [
@@ -3875,9 +3941,24 @@
           "Shift"
         ],
         [
+          "Turn round",
+          "B",
+          "T"
+        ],
+        [
           "Go somewhere else",
           "View",
           "P"
+        ],
+        [
+          "Kit: every setting",
+          "Start",
+          "O, or 1 to 8 for a page"
+        ],
+        [
+          "Take a picture",
+          "L3",
+          "K"
         ],
         [
           "Umbrella",
@@ -3885,39 +3966,89 @@
           "U"
         ],
         [
+          "Change the light",
+          "Y",
+          "Y"
+        ],
+        [
           "Less or more rain",
           "LB / RB",
-          "Weather panel"
+          "[ and ]"
         ],
         [
           "Less or more mist",
           "D-pad down / up",
-          "Weather panel"
+          "- and ="
         ],
         [
-          "Change the light",
-          "Y",
-          "Weather panel"
+          "Whistle for your companion",
+          "LT",
+          "G"
+        ],
+        [
+          "Next companion",
+          "Kit",
+          "B"
+        ],
+        [
+          "Something to carry",
+          "Kit",
+          "I"
+        ],
+        [
+          "Walk, cycle, glide or fly",
+          "Kit",
+          "V"
+        ],
+        [
+          "Climb or come down when flying",
+          "Kit",
+          "E and Q"
+        ],
+        [
+          "Look closer",
+          "Kit",
+          "Hold Z"
+        ],
+        [
+          "Jump",
+          "Kit",
+          "J"
+        ],
+        [
+          "Sit down",
+          "Kit",
+          "C"
         ],
         [
           "Look straight ahead",
           "R3",
-          ""
+          "R"
+        ],
+        [
+          "Favourite",
+          "Kit",
+          "F"
+        ],
+        [
+          "Music",
+          "Kit",
+          "N"
         ],
         [
           "Sound on or off",
-          "Weather panel",
+          "Kit",
           "M"
         ],
         [
-          "Weather and settings",
-          "Start",
-          "Weather button"
+          "Hide the signs",
+          "Kit",
+          "H"
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
       "exit": "own",
-      "readme": "A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars"
+      "readme": "A quiet first-person walk through 272 places in up to 4K, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole"
     },
     {
       "id": "listening-dark",
@@ -4374,6 +4505,7 @@
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lantern-run/art/cover.jpg",
       "hero": "games/lantern-run/art/hero.jpg",
+      "playthrough": {"films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/lantern-run.mp4", 1126.5]], "chapters": [[0, 0, "Title screen"], [0, 6.2, "Story scene"], [0, 95.7, "Story scene"], [0, 126.9, "Dawn Path"], [0, 148.2, "Mushroom Hollow"], [0, 176.1, "Rickety Bridges"], [0, 205.5, "Thornback's Thicket"], [0, 240.1, "Story scene"], [0, 279.4, "Story scene"], [0, 311.8, "Snowdrift Trail"], [0, 336.4, "Glass Lake"], [0, 364.6, "Icicle Gorge"], [0, 391.9, "Queen Rime's Hall"], [0, 429.0, "Story scene"], [0, 466.5, "Story scene"], [0, 499.2, "Ember Stair"], [0, 526.3, "Dark Tunnels"], [0, 553.9, "Geyser Gallery"], [0, 584.3, "Old Basalt's Deep"], [0, 625.8, "Story scene"], [0, 662.1, "Story scene"], [0, 689.2, "Cloudstep"], [0, 717.6, "Windward"], [0, 746.4, "Crumbling Isles"], [0, 777.8, "Gale's Roost"], [0, 835.6, "Story scene"], [0, 871.6, "Story scene"], [0, 901.8, "Gearworks Gate"], [0, 929.1, "Conveyor Hall"], [0, 957.9, "Crusher Row"], [0, 989.4, "The Hush"], [0, 1035.2, "Story scene"], [0, 1111.8, "Credits"]], "note": "The whole story, played by a bot through the real game: all 20 levels, all five bosses, every cutscene and the credits. The glow effect was switched off for filming."},
       "shots": [
         ["games/lantern-run/art/shot1.jpg", "Flares light lamps and scare enemies"],
         ["games/lantern-run/art/shot2.jpg", "Mossglen Meadows"],
@@ -4943,6 +5075,7 @@
       "id": "popstudio-3",
       "title": "PopStudio03",
       "path": "games/popstudio-3/index.html",
+      "manual": "manuals/books/popstudio-3.txt",
       "tagline": "A shelf of 245 pop-up books that open, fold and move on a wooden desk.",
       "kind": "app",
       "categories": ["Books and stories"],
@@ -4979,6 +5112,7 @@
       "id": "popstudio-5",
       "title": "PopStudio05",
       "path": "games/popstudio-5/index.html",
+      "manual": "manuals/books/popstudio-5.txt",
       "tagline": "Two hundred bedtime pop-ups under a warm lamp.",
       "kind": "app",
       "categories": ["Books and stories"],
@@ -5015,6 +5149,7 @@
       "id": "popfold-studio",
       "title": "PopFold Studio",
       "path": "games/popfold-studio/index.html",
+      "manual": "manuals/books/popfold-studio.txt",
       "tagline": "Two hundred pop-up books on a sunny playroom table.",
       "kind": "app",
       "categories": ["Books and stories"],
@@ -5051,6 +5186,7 @@
       "id": "budget",
       "title": "0h $hit",
       "path": "games/budget/index.html",
+      "manual": "manuals/books/budget.txt",
       "tagline": "The one number that matters: what is safe to spend until payday.",
       "kind": "app",
       "categories": ["Money and business"],
@@ -5086,6 +5222,7 @@
       "id": "gsd",
       "title": "Get Stuff Done!",
       "path": "games/gsd/index.html",
+      "manual": "manuals/books/gsd.txt",
       "tagline": "Three things to do today, and 200 apps to do them with.",
       "kind": "app",
       "categories": ["Planning and home"],
@@ -5122,6 +5259,7 @@
       "id": "newstart",
       "title": "NewStart",
       "path": "games/newstart/index.html",
+      "manual": "manuals/books/newstart.txt",
       "tagline": "Rebuild your life one day at a time, and watch a valley grow while you do.",
       "kind": "app",
       "categories": ["Planning and home"],
@@ -5157,6 +5295,7 @@
       "id": "tidewatch",
       "title": "Tidewatch",
       "path": "games/tidewatch/index.html",
+      "manual": "manuals/books/tidewatch.txt",
       "tagline": "The markets as a stretch of night water: red buoys lean sell, green ones lean buy.",
       "kind": "app",
       "categories": ["Money and business"],
@@ -5192,6 +5331,7 @@
       "id": "quiet-corner",
       "title": "Quiet Corner",
       "path": "games/quiet-corner/index.html",
+      "manual": "manuals/books/quiet-corner.txt",
       "tagline": "A window seat, rain on the glass, and three notebooks for the things on your mind.",
       "kind": "app",
       "categories": ["Planning and home"],
@@ -5229,6 +5369,7 @@
       "id": "recipe-book",
       "title": "Recipe Book",
       "path": "games/recipe-book/index.html",
+      "manual": "manuals/books/recipe-book.txt",
       "tagline": "Cook from big, clear steps with timers built in, then plan the week and get the shopping list.",
       "kind": "app",
       "categories": ["Planning and home"],
@@ -5504,7 +5645,7 @@
       "manual": "manuals/books/bedlam-99.txt",
       "claude": "https://claude.ai/artifact/Kx2X2gEDJEttHJkzVG11Zq",
       "exit": "own",
-      "tagline": "Masked wrestling at full speed: 47 brawlers, nine arenas, and a table that is already on fire.",
+      "tagline": "Masked wrestling at full speed: 67 brawlers, twenty of them giants, and a stage that is already on fire.",
       "kind": "game",
       "categories": [
         "Action and strategy"
@@ -5526,13 +5667,16 @@
         "create a wrestler",
         "season",
         "backstage",
-        "offline"
+        "offline",
+        "giants",
+        "combos",
+        "taunts"
       ],
       "genres": [
         "Wrestling",
         "Fighting"
       ],
-      "version": "3.0",
+      "version": "4.0",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5542,6 +5686,22 @@
       "cover": "games/bedlam-99/art/cover.jpg",
       "hero": "games/bedlam-99/art/hero.jpg",
       "shots": [
+        [
+          "games/bedlam-99/art/shot8.jpg",
+          "Rook Maddox drives to the ring"
+        ],
+        [
+          "games/bedlam-99/art/shot9.jpg",
+          "Giants do not use the door"
+        ],
+        [
+          "games/bedlam-99/art/shot10.jpg",
+          "Kaiju Goro, one of twenty giants"
+        ],
+        [
+          "games/bedlam-99/art/shot11.jpg",
+          "An Overkill from Monolith, eight feet tall"
+        ],
         [
           "games/bedlam-99/art/shot1.jpg",
           "Through a burning table in the Plaza del Fuego"
@@ -5572,16 +5732,19 @@
         ]
       ],
       "about": [
-        "A fast, hard-hitting wrestling game in the spirit of the late 1990s, with its own brawlers, venues, moves and music. Everybody wears a mask. The crowd throws weapons into the ring, tables catch fire, and there are no disqualifications.",
+        "A fast, hard-hitting wrestling game in the spirit of the late 1990s, with its own brawlers, venues, moves and music. Everybody wears a mask. The crowd throws weapons into the ring, tables catch fire, and there are no disqualifications. Launch people into the air and keep hitting, or save three finisher marks for an Overkill that takes the ring with it.",
         "Pick from 84 kinds of match, from a plain one on one to exploding barbed wire, flaming tables, light tubes, a ring that blows up every minute, and mask against mask, where the loser is unmasked. Fight in nine arenas, on a freight dock with a live train, or through 55 backstage rooms.",
         "Play two 12-week seasons with story scenes and choices, climb the title run, or build your own brawler from the mask to the finisher. One or two players. Comic violence: bruises, sparks and broken furniture."
       ],
       "features": [
-        "47 masked brawlers",
+        "67 masked brawlers, 20 of them giants",
+        "416 moves",
+        "10 taunts for every brawler",
+        "Entrances with cars, cannons and fire",
+        "41 challenges",
         "84 match types",
         "9 arenas, 55 backstage rooms",
         "27 weapons",
-        "289 moves",
         "2 seasons",
         "Create a brawler",
         "2 players"
@@ -5613,12 +5776,12 @@
           "I"
         ],
         [
-          "Finisher",
+          "Finisher, or Overkill at three marks",
           "L1",
           "Space"
         ],
         [
-          "Taunt",
+          "Taunt, with a direction for more",
           "Select",
           "U or O"
         ],
@@ -5629,7 +5792,49 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Anton and Barlow Condensed typefaces are under the SIL Open Font License 1.1, and Permanent Marker is under the Apache License 2.0.",
-      "readme": "Fast, brutal masked wrestling: 47 brawlers, 84 match types, nine arenas, 55 backstage rooms and 27 weapons"
+      "readme": "Fast, brutal masked wrestling: 67 brawlers (20 giants), 416 moves, 84 match types, nine arenas, 55 backstage rooms and 27 weapons"
+    },
+    {
+      "id": "seventh-chime",
+      "title": "The Seventh Chime",
+      "path": "games/seventh-chime/index.html",
+      "manual": "manuals/books/seventh-chime.txt",
+      "claude": "https://claude.ai/artifact/HcHZDSXXGYWcf5t3dkXq78",
+      "exit": "own",
+      "tagline": "A storybook role-playing adventure: carry one registered letter across a valley where promises have stopped holding.",
+      "kind": "game",
+      "categories": ["Adventure"],
+      "keywords": ["role-playing", "RPG", "turn-based", "timed hits", "boss fights", "party", "platforming", "isometric", "3D", "post office", "letters", "bells", "story", "cozy", "funny", "offline"],
+      "genres": ["Role-playing", "Adventure"],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": ["Controller", "Keyboard", "Touch"],
+      "cover": "games/seventh-chime/art/cover.jpg",
+      "hero": "games/seventh-chime/art/hero.jpg",
+      "shots": [
+        ["games/seventh-chime/art/shot1.jpg", "The Baroness has opinions about Cockle Bay"],
+        ["games/seventh-chime/art/shot2.jpg", "The Furnace Whale, and the strip of stamps that counts it down"],
+        ["games/seventh-chime/art/shot3.jpg", "The round so far, on the map of the Carillon Valley"],
+        ["games/seventh-chime/art/shot4.jpg", "Old Mumble, at home in his temple"],
+        ["games/seventh-chime/art/shot5.jpg", "Three paths in the Crossed Wood. The right one hums louder"],
+        ["games/seventh-chime/art/shot6.jpg", "Snail racing on Skitter Isle"],
+        ["games/seventh-chime/art/shot7.jpg", "Every Chime you find brings back a line of the letter"],
+        ["games/seventh-chime/art/shot8.jpg", "Delivered, stamped and paid for"]
+      ],
+      "about": [
+        "In the Carillon Valley a kept promise used to be a solid thing. Bridges stood on them and doors hung on them. Then the Great Carillon broke into seven Chimes, and promises stopped holding. Posy Rudd is a postwoman with one registered letter to deliver, and she means to deliver it.",
+        "Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds. Slip past the guards on their rounds, ride a mine cart, race snails, and pick up four friends on the way.",
+        "Fights take turns, but your hands stay busy. Press as the ring closes and your hit lands with a postmark; do it again to block. A boss's strength is a strip of stamps, and when every one is cancelled it is beaten."
+      ],
+      "features": ["38 levels", "5 heroes, three to a fight", "Timed hits and blocks", "7 Chimes to find", "Snail races, mine carts and bell tunes", "Relaxed, normal or strict timing", "Play any level", "Saves as you go", "Works offline"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "W A S D or arrows"],
+        ["Jump, confirm, time a hit", "A", "Space or Z"],
+        ["Talk, open, go back", "B", "E, X or Enter"],
+        ["Open the bag", "Start", "Esc or M"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Hammersmith One, Cabin and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
+      "readme": "A storybook role-playing adventure about a postwoman, 38 levels and one very late letter"
     }
   ]
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rain walk</title>
-<meta name="claude:search" content="A first-person 3D walking simulator with 136 endless places: woods, rivers, beaches, canyons, glaciers, caves, flower fields, rainy city streets, ruins, an old library, a funfair, a night campfire, northern lights, a shipwreck, an aquarium, a rooftop walk, the Moon and Mars. Search or pick from a board of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella. A relaxing POV nature and city walk with ambient sound.">
+<meta name="claude:search" content="A first-person 3D walking simulator with 272 endless places of ten kinds: woods, water, wild country, fields, towns, indoors (cathedrals, libraries, attics), long ago (Roman streets, mammoths, castles), on the move (sleeper trains, airships, ocean liners), storybook (gingerbread lanes, floating islands, a giant garden) and other worlds (glowing forests, a black hole, Mars farms). Search or pick from a board of pictures. It walks by itself or with keyboard, mouse, touch or a game controller; set rain, snow, mist, time of day and an umbrella; bring a dog or a small dragon, a lantern, music, a camera with film looks, tours, timers and a journal of keepsakes. A relaxing POV nature and city walk with ambient sound.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:'National Park';font-weight:400;font-display:swap;src:url(fonts/national-park-latin-400-normal.woff2) format('woff2')}
@@ -49,7 +49,7 @@ h1,h2,p,dl,dd,dt{margin:0;font-weight:inherit;font-size:inherit}
 #post>*{position:relative;flex:none;margin-left:16px}
 #start.gone #post{transform:translateX(-100%)}#start.gone #board{transform:translateX(100%)}
 h1{background:var(--enamel);padding:8px 22px 9px calc(var(--post) + 14px);font-size:var(--t5);line-height:1;font-weight:700;letter-spacing:-.01em;box-shadow:0 2px 0 rgb(24 33 29/.42)}
-#sift{order:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:var(--s3);width:calc(100% - 16px)}
+#sift{order:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:var(--s3);width:calc(100% - 16px)}
 #sift button{width:min(244px,78%);font-size:var(--t2);font-weight:500;justify-content:space-between;gap:10px;transition:width .18s}
 #sift button b{font-weight:400;font-variant-numeric:tabular-nums}
 #sift [aria-pressed=true]{width:min(300px,96%);font-weight:700}#sift [aria-pressed=true]::before{background:var(--sign)}
@@ -163,9 +163,47 @@ summary::-webkit-details-marker{display:none}
 #note>div{background:var(--enamel);padding:22px 26px 18px;max-width:46ch}#note h2{font-size:var(--t4);line-height:1.1;font-weight:700;margin-bottom:var(--s2)}
 #note button{margin-top:var(--s2);padding:0 34px 0 18px;font-weight:700}#note button::before{background:var(--sign)}
 
+/* ---- the kit: tabs across the top of the board, each a small plate ---- */
+#panel{width:404px;padding-top:0}
+#tabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,auto);gap:2px;margin:0 -18px;padding:4px 14px 8px;background:var(--enamel);box-shadow:0 2px 0 var(--ink)}
+#tabs button{min-height:36px;padding:0 10px;font-weight:500;justify-self:start}
+#tabs [aria-selected=true]{background:var(--sign);font-weight:700;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);padding-right:19px}
+#other{position:static}#pages section>h2:first-child{border-top:0}#pages section{padding-top:4px}
+.lab{margin-top:var(--s3)!important;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{min-height:38px;padding:5px 11px 6px;font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 1px var(--line)}
+.chip[aria-pressed=true]{background:var(--sign);box-shadow:none;font-weight:700}
+@media(hover:hover){.chip:hover{box-shadow:inset 0 0 0 2px var(--ink)}}
+.plain .face::before{background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--steel) 0 1.5px,transparent 1.5px 10%) 0 100%/100% 12px no-repeat,linear-gradient(90deg,var(--sign) calc(var(--v)*100%),transparent 0) 0 100%/100% 12px no-repeat}
+.say2{margin-top:8px!important;color:var(--quiet);font-size:var(--t1);line-height:1.45}
+.say3{display:flex;align-items:baseline;gap:12px;margin-top:var(--s3)}.say3 input{flex:1;height:40px;border:0;border-bottom:2px solid var(--ink);background:none;font-weight:500;user-select:text;-webkit-user-select:text}
+.arm.big{width:100%;min-height:58px;margin-top:var(--s3);padding-left:18px;font-size:var(--t3);font-weight:700}.arm.big::before{background:var(--sign)}
+#pages textarea{width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit;resize:vertical;user-select:text;-webkit-user-select:text}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 10px;margin-top:var(--s3)}.fact b{display:block;font-size:22px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.fact span{display:block;color:var(--quiet);font-size:var(--t1);line-height:1.25}
+.stamp{display:grid;grid-template-columns:7.2em 1fr auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.stamp i{height:12px;background:linear-gradient(90deg,var(--sign) calc(var(--v)*100%),transparent 0),repeating-linear-gradient(90deg,var(--steel) 0 1px,transparent 1px 10%);box-shadow:inset 0 -2px 0 var(--ink)}.stamp b{font-weight:500;font-variant-numeric:tabular-nums}.stamp small{grid-column:2/-1;color:var(--quiet);font-size:var(--t1)}
+.badge{padding:7px 0;border-top:1px solid var(--line);color:var(--quiet);font-size:15px}.badge b{display:block;font-weight:500}.badge span{font-size:var(--t1)}.badge.got{color:var(--ink)}.badge.got b{font-weight:700;box-shadow:inset 0 -7px 0 var(--sign);display:inline-block}.badge.got span{display:block}
+#album{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}#album .pic{display:block;width:100%;min-height:0}#album img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line)}#album span{display:block;font-size:var(--t1);line-height:1.2;padding-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#umb{flex-wrap:wrap}#umb button{flex:0 0 calc(20% - 4px);min-height:46px}
+#only{padding:var(--s4) var(--s5) 0 var(--s4);margin:0}#only+#find{padding-top:var(--s2)}
+/* ---- on the glass while walking ---- */
+#sign{position:fixed;z-index:6;left:50%;top:max(26px,env(safe-area-inset-top));max-width:min(560px,calc(100vw - 40px));padding:12px 20px 13px;background:var(--enamel);font-size:var(--t3);font-weight:500;line-height:1.25;box-shadow:0 2px 0 rgb(24 33 29/.42);transform:translate(-50%,-170%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility 0s .35s;pointer-events:none}#sign.on{visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.3,1);transform:translate(-50%,0)}
+#start:not(.gone)~#plate,#start:not(.gone)~#caps,#start:not(.gone)~#breath{visibility:hidden}
+#plate{position:fixed;z-index:3;left:0;top:max(20px,env(safe-area-inset-top));padding:8px 18px 9px 20px;background:var(--enamel);white-space:pre-line;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.35;box-shadow:0 2px 0 rgb(24 33 29/.42);pointer-events:none}
+#caps{position:fixed;z-index:3;left:50%;bottom:98px;transform:translateX(-50%);max-width:min(620px,calc(100vw - 40px));padding:6px 14px 7px;background:rgb(24 33 29/.82);color:#fff;font-size:var(--t2);text-align:center;pointer-events:none}
+#frame{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 200vmax rgb(10 14 12/.62);pointer-events:none}
+#thirds{position:fixed;z-index:2;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgb(255 255 255/.55) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgb(255 255 255/.55) 66.66%,transparent calc(66.66% + 1px)),linear-gradient(transparent calc(33.33% - 1px),rgb(255 255 255/.55) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgb(255 255 255/.55) 66.66%,transparent calc(66.66% + 1px))}
+#flash{position:fixed;z-index:7;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.on{animation:snap .32s ease-out}@keyframes snap{0%{opacity:.75}100%{opacity:0}}
+#veil{position:fixed;z-index:8;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;background:#1b2521;color:#ECEFEB;text-align:center;padding:30px;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}#veil.on{opacity:1;visibility:visible;transition:opacity .6s}#veil b{font-size:var(--t5);line-height:1.05;font-weight:700}#veil span{font-size:var(--t3)}
+#dim{position:fixed;z-index:9;inset:0;width:100%;height:100%;background:#000;opacity:0;pointer-events:none}#dim.on{pointer-events:auto}
+#breath{position:fixed;z-index:3;left:50%;top:44%;width:240px;height:240px;margin:-120px;display:grid;place-items:center;color:#fff;font-size:var(--t3);font-weight:500;text-shadow:0 1px 6px rgb(0 0 0/.55);pointer-events:none}#breath i{position:absolute;inset:0;border-radius:50%;border:3px solid rgb(255 255 255/.85);background:rgb(255 255 255/.10)}#breath span{position:relative}
+#look{position:fixed;z-index:9;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:24px;background:rgb(24 33 29/.92)}#look img{width:100%;height:100%;object-fit:contain}#look .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#look .arm{padding-left:18px;font-weight:700}
+.bold{--quiet:#18211D;--line:#5B6862;--enamel:#FFFFFF}
+.lefty #stick{left:auto;right:24px}
+
 /* ---- short windows ---- */
 @media(min-width:601px) and (orientation:landscape) and (max-height:760px){:root{--t4:26px;--t5:36px}#post{padding:var(--s4) var(--s4) var(--s3) 0}#sift{gap:3px}#go{min-height:78px}@media(pointer:fine){#sift button{min-height:36px}}}
-@media(min-width:601px) and (orientation:landscape) and (max-height:640px){#sift{display:grid;grid-template-columns:1fr 1fr;gap:4px 2px}#sift .arm,#sift [aria-pressed=true]{--tip:12px;width:100%;padding:0 18px 0 11px;font-size:15px;gap:5px;white-space:nowrap}#keys{display:none}#lucky{margin-top:8px}}
+@media(min-width:601px) and (orientation:landscape) and (max-height:1020px){#sift{display:grid;grid-template-columns:1fr 1fr;gap:5px 3px}#sift .arm,#sift [aria-pressed=true]{--tip:12px;width:100%;padding:0 18px 0 11px;font-size:15px;gap:5px;white-space:nowrap}}
+@media(min-width:601px) and (orientation:landscape) and (max-height:640px){#keys{display:none}#lucky{margin-top:8px}}
 @media(min-width:601px) and (orientation:landscape) and (max-height:480px){#post{padding:12px 16px 10px 0}#say{display:none}#find{padding-top:6px}#seek{height:44px}#picks h2{padding-top:8px}}
 /* ---- phones: the view on top, the board below, the way on always under your thumb ---- */
 @media (max-width:860px) and (orientation:portrait),(max-width:600px){
@@ -211,6 +249,7 @@ summary::-webkit-details-marker{display:none}
     <div id="say"><p id="blurb"></p><p id="keys"></p></div>
   </div>
   <div id="board">
+    <div id="only" class="chips" role="group" aria-label="Which places to show"></div>
     <div id="find"><input id="seek" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off" spellcheck="false" enterkeyhint="search"><span id="tally" role="status"></span></div>
     <div id="none" hidden><p>No path goes to <b id="lost"></b>. Try a plain word: snow, river, night, castle.</p><button id="all">Show every place</button></div>
     <div id="picks" role="group" aria-label="Where to walk"></div>
@@ -222,12 +261,16 @@ summary::-webkit-details-marker{display:none}
   <div class="tools">
     <button id="places">Places</button>
     <button id="mute">Mute</button>
-    <button id="set" aria-expanded="false" aria-controls="panel">Weather</button>
+    <button id="snapB">Picture</button>
+    <button id="set" aria-expanded="false" aria-controls="panel">Kit</button>
   </div>
 </div>
 
 <div id="panel" hidden>
   <button id="other"><b id="here"></b> <u>Go somewhere else</u></button>
+  <div id="tabs" role="tablist" aria-label="Your kit"></div>
+  <div id="pages">
+  <section id="page_sky">
   <div id="sky">
     <svg viewBox="0 0 372 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="372" height="128" fill="var(--air)"/>
@@ -242,28 +285,48 @@ summary::-webkit-details-marker{display:none}
   </div>
   <label class="dial gauge" for="rain"><span id="rainName">Rain</span><span class="say" id="rainSay"></span><span class="face"><input id="rain" type="range" min="0" max="1" step="0.01"></span></label>
   <label class="dial fog" for="mist"><span>Mist</span><span class="say" id="mistSay"></span><span class="face"><input id="mist" type="range" min="0" max="1" step="0.01"></span></label>
+  <div class="own"></div></section>
+  <section id="page_walk">
+  <label class="dial steps" for="pace"><span>Pace</span><span class="say" id="paceSay"></span><span class="face"><input id="pace" type="range" min="0.6" max="2.6" step="0.05"></span></label>
+  <label class="chk" for="bob"><span>Sway with each step</span><input id="bob" type="checkbox"></label>
+  <div class="own"></div></section>
+  <section id="page_company">
   <div class="pick"><span>Umbrella</span><div id="umb" role="group" aria-label="Umbrella">
     <button data-v="off"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M27 4v20c0 4-6 4-6 0" fill="none" stroke="#87938F" stroke-width="2.4"/><path d="M27 4c3 5 3 10 1.500 15h-3C24 14 24 9 27 4z" fill="#87938F"/></svg>Folded</button>
     <button data-v="black"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M25 3C14 3 6 10 5 20c4-3 7-3 10 0 3-3 7-3 10 0 3-3 7-3 10 0 3-3 6-3 10 0C44 10 36 3 25 3z" fill="#26302C" stroke="#18211D" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 19v8.5c0 3-4.500 3-4.500 0" fill="none" stroke="#18211D" stroke-width="2"/></svg>Black</button><button data-v="yellow"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M25 3C14 3 6 10 5 20c4-3 7-3 10 0 3-3 7-3 10 0 3-3 7-3 10 0 3-3 6-3 10 0C44 10 36 3 25 3z" fill="#F6C40E" stroke="#18211D" stroke-width="1.6" stroke-linejoin="round"/><path d="M25 19v8.5c0 3-4.500 3-4.500 0" fill="none" stroke="#18211D" stroke-width="2"/></svg>Yellow</button></div></div>
 
-  <h2>Walking</h2>
-  <label class="dial steps" for="pace"><span>Pace</span><span class="say" id="paceSay"></span><span class="face"><input id="pace" type="range" min="0.6" max="2.6" step="0.05"></span></label>
-  <label class="chk" for="bob"><span>Sway with each step</span><input id="bob" type="checkbox"></label>
-  <label class="dial loud" for="vol" style="margin-top:0"><span>Volume</span><span class="say" id="volSay"></span><span class="face"><input id="vol" type="range" min="0" max="1" step="0.01"></span></label>
+  <div class="own"></div></section>
+  <section id="page_sound">
+  <label class="dial loud" for="vol"><span>Volume</span><span class="say" id="volSay"></span><span class="face"><input id="vol" type="range" min="0" max="1" step="0.01"></span></label>
 
-  <h2>Picture</h2>
+  <div class="own"></div></section>
+  <section id="page_comfort">
   <div class="pick" style="margin-top:4px"><div id="quality" role="group" aria-label="Sharpness"><button data-v="auto">Auto</button><button data-v="low">Low</button><button data-v="high">High</button><button data-v="4k">4K</button></div>
   <p id="resline">Drawing <span id="res"></span> pixels</p></div>
   <label class="chk" for="lens"><span>Raindrops on the lens</span><input id="lens" type="checkbox"></label>
+  <div class="own"></div>
   <button id="full" class="line">Fill the screen</button>
   <details id="help"><summary>Every key and button</summary><table id="every"><thead><tr><th></th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead><tbody></tbody></table></details>
   <details id="heard"><summary>Who recorded the sounds</summary><p>Everything you hear is a real recording, cut and level-matched for the walk. Light rain by alex36917 and the city by gezortenplotz, both CC BY, from freesound.org.</p><p>The rest were given to the public domain by timothyd4y, bbrownmuse, kyles, dannydandanshababaloo, morvei01, jasonm911, frnk_cnt, datapopstar2, Anya_Media, craiggroshek, Tim_Verberne, jackstraton, TRP, martypinso, kvgarlic, newlocknew, myrinvp, Defelozedd94, HECKFRICKER, SpaceJoe, Vrymaa, JW_Audio, Nox_Sound, Corsica_S, HenKonen, sillygrizzlies, qubodup, PotatokingXII, savataivanov and 13FPanska_Marval_Lukas.</p></details>
+  </section>
+  </div>
   <button id="leave" class="line" hidden>Back to the library</button>
 </div>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
+<div id="frame" hidden aria-hidden="true"></div>
+<div id="thirds" hidden aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+<div id="breath" hidden aria-hidden="true"><i></i><span></span></div>
+<div id="plate" hidden></div>
+<div id="caps" hidden></div>
+<div id="sign" role="status"></div>
+<div id="veil" aria-hidden="true"><b></b><span></span></div>
+<button id="dim" aria-label="Wake up"></button>
+<div id="look" role="dialog" aria-label="Your picture" hidden></div>
 <div id="note" role="alert" hidden></div>
 <script src="vendor/three.min.js"></script>
 <script src="shaders.js"></script>
+<script src="light.js"></script>
 <script src="assets.js"></script>
 <script src="world.js"></script>
 <script src="village.js"></script>
@@ -274,7 +337,9 @@ summary::-webkit-details-marker{display:none}
 <script src="places4.js"></script>
 <script src="places5.js"></script>
 <script src="places6.js"></script>
+<script src="places7.js"></script><script src="places8.js"></script><script src="places9.js"></script><script src="places10.js"></script><script src="places11.js"></script><script src="places12.js"></script><script src="places13.js"></script><script src="places14.js"></script><script src="places15.js"></script><script src="places16.js"></script><script src="places17.js"></script><script src="places18.js"></script>
 <script src="sound.js"></script>
+<script src="more.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

@@ -138,7 +138,7 @@ body.flow .front .in{padding-top:1.4em}
 
 /* Shelf of all booklets */
 #rack{flex:1;overflow:auto;padding:22px clamp(14px,3vw,44px) 60px}#rack h2{font:400 34px/1.1 Bree,serif;margin:0 0 4px}#rack>p{margin:0 0 22px;color:#b0adb6;max-width:60ch}
-#rack ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+#rack h3{font:400 24px/1.2 Bree,serif;margin:26px 0 14px}#rack h3 small{font:400 16px Arimo;color:#b0adb6;margin-left:6px}#rack ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
 #rack a{display:block;text-decoration:none;font-weight:700;line-height:1.25}#rack a div.mini{aspect-ratio:460/673;overflow:hidden;position:relative;margin-bottom:8px;box-shadow:0 8px 20px #0008;border-radius:2px;transition:transform .16s}#rack a:hover div.mini,#rack a:focus-visible div.mini{transform:translateY(-4px)}
 #rack .mini .pg{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 

@@ -1,0 +1,50 @@
+logo 0h $hit
+code ohsh
+band #ffd23f
+frame #3f4aa8
+deep #1f2a7a
+icon money
+save Everything stays in your browser. You can back it up, or bring in a spreadsheet.
+= story Three Days Until Friday
+It is Tuesday. There is money in the account. That is not the same as there being money.
+Some of it is the electric bill, which has not left yet but is putting its coat on. Some of it is the car. A little is for a subscription that you were going to cancel in March.
+So how much is left? Really?
+There is one number at the top of the page. It is the answer. You may not like it, but you will not be surprised by it on Thursday, and that is worth a good deal.
+= quest One Honest Number
+Put in your pay and your bills. It tells you what is safe to spend until payday, and what that comes to for each day.
+$ Before you buy it, ask. Press **Can I afford this?** and type the price.
+fig 1
+# Viewing the Page
+screen 0
+1 32,26 Safe to spend: The number. Everything else on the page is there to get this one right.
+2 34,37 Until payday: The day, how many days off, and how much for each.
+3 31,43 Can I afford this?: Ask first.
+4 54,43 How it's figured: If you do not believe it.
+5 57,54 Day stubs: One for each day, with what comes out.
+6 73,87 Projected balance: The next sixty days.
+7 95,92 Add: Spent something? Put it in now, while you remember.
+8 8,20 Sections: Shopping, meals, cars, utilities, loans and the rest.
+# Using the Page
+controls
+# Getting Set Up
+- Try the **sample household** first, and press everything.
+- Add your pay, and the day that it comes.
+- Add your bills. Do the big ones today and the small ones as they turn up.
+- Look at the number. Breathe.
+# What Feeds the Number
++ page Bills: What repeats, and when it leaves.
++ parcel Shopping: A list that knows the budget, and remembers what things cost and where.
++ bowl Meals: Cook what you have already bought.
++ car Cars: Fuel, trips and repairs, and what each mile really costs.
++ bolt Utilities: Put in the usage as well as the cost, and you will notice a leak.
++ filmcan Subscriptions: Tap Used whenever you use one. The ones without taps are the ones to cancel.
++ chest Savings: A little, on purpose.
+# Giving Every Dollar a Job
+Share out what you expect to earn until there is nothing left to assign. It sounds strict. It is a relief.
+## Loans
+The payoff planner shows what happens if you pay a bit more, and in which order to do it.
+fig 2
+## Hints
+- Put it in on the day. A week later it is a detective story.
+- A bad number is not a telling-off. It is Tuesday's news, on Tuesday.
+! It adds up. It does not give financial advice.

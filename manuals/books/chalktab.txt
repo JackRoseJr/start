@@ -1,0 +1,47 @@
+logo CHALK / TAB
+code ctab
+band #cfd8bf
+frame #4f7258
+deep #23452c
+icon pencil
+save Your files stay on your computer. Your songs and settings are kept in this browser.
+= story On the Board by Monday
+Everybody had a teacher once who could draw a perfect circle.
+Somebody like that has been at this blackboard. The staff lines are straight. The chord shapes are square. As the song goes along, the numbers are written up one after another, a moment before you need them, and nobody has to stand with their back to the class.
+There is a little chalk dust on the ledge. The piano is drawn along the bottom, and its keys go down by themselves.
+"Bars five to eight," says the board. "Again, please."
+= quest Read It as It Is Written
+fig 0
+Every note goes up on the board as it plays: guitar and bass tab, fretboards, pianos and drums.
+There are 6,500 songs and lessons built in, or you can open your own MIDI and Guitar Pro files.
+$ Six lines are six strings. The number is the fret. That is all that tab is, and now you can read it.
+# Viewing the Board
+screen 0
+1 23,8 Chords: The one in orange is now.
+2 40,22 Tab: The numbers, as they come.
+3 10,30 Diagrams: Each instrument has its own.
+4 25,48 Keys: The piano part.
+5 27,68 Map: The whole song. The bright part is on repeat.
+6 27,80 Practice tools: Loop, speed, build up, count-in and click.
+7 72,46 Songs: Press one to put it on the board.
+8 93,46 Tabs: Library, music, style, diagrams, sound and export.
+# Using the Controller
+controls
+& Set the ends of a loop: Press one as the part begins, and the other as it ends.
+# Arranging the Board
+fig 1 right
++ hand Move It: Drag a diagram to where you want it.
++ eye Turn It Off: Too much to look at? Switch off the ones that you do not need.
++ palette Looks: There are 102. A blueprint is easy on the eyes at night.
++ notes Transpose: Move the song to a key that you can sing.
+# How to Practice
+| If | Then |
+| It is too fast | Go down to 60%, and use Build up |
+| One bar trips you | Loop that bar and the one before it |
+| You are not sure it is right | Listen to me, and look for the red bars |
+| It is easy | Take the diagram away |
+## Write your own
+The Song builder makes a song out of sections and chords. Then the board writes it out for you.
+## Save it
+Export makes an MP4 video, and it can do a whole list one after another.
+fig 3

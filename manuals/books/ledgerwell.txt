@@ -1,0 +1,44 @@
+logo LEDGER / WELL
+code ledg
+band #6f9a7c
+frame #3f6a52
+deep #14402a
+icon books
+save Your records stay in this browser, on this device. Download a backup often. Nobody else has a copy.
+= story Harbor Street Bakery, Monday
+Three things want reordering, and one of them is ribbon. Two bills are late. Somebody owes you for forty wedding cookies, and has done since November.
+The scale is due to be calibrated. A nice woman from Northeast Mills said that she would call back about flour. It was on a piece of paper. The paper was here a moment ago.
+You did not open a bakery in order to look for pieces of paper. You did it for the bread.
+= quest Know Where You Stand
+Write down what you owe and what you are owed, what you have on the shelf, and who promised you what. Then look at one page in the morning, and it tells you what wants doing.
+$ Not sure where to start? Open the sample bakery. Press everything. You cannot hurt it, and nobody will go without bread.
+fig 1
+# Viewing the Page
+screen 0
+1 60,20 Needs attention: Whatever is late, low or due. Each line takes you there.
+2 82,5 Enter a bill: What you owe.
+3 94,5 New invoice: What you are owed.
+4 40,73 To pay: The next fourteen days, oldest first.
+5 78,58 Cash on hand: All of your accounts together.
+6 85,73 The rest of it: What you owe, what is owed to you, and what the stock is worth.
+7 8,45 Sections: A red number means that something in there is waiting.
+# A Day With the Books
++ page Bills to Pay: Put them in the day they arrive. Set a day to pay each one.
++ letter Receivables: Who owes you, how much and since when.
++ box Inventory: Count it now and then. Enter what is really there, and only what changed is adjusted.
++ parcel Receiving and Shipping: What came in, and what has to go out.
++ people Customers and Suppliers: Phone numbers, promises, prices and follow-ups.
++ clock Schedules: Everything that comes round again, on one calendar.
+# Seeing What Is Coming
+**Projections** puts your bills and invoices in order, and shows the balance after each. If the line goes under, it goes under on the screen first, and you have time to do something.
+- Move a payment to a later day.
+- Ask for a late invoice again, politely.
+- Order less ribbon.
+fig 3
+# Quality Control
+For anybody who has to show their work, there are tools for ISO 9001: calibration, corrective actions, supplier approval and records.
+## Good habits
+- Back up every Friday. Put the file somewhere else.
+- Bring in old records as CSV files, and take them out the same way.
+- Paying off a card, or moving money between accounts? Choose the other account as the category.
+! Ledgerwell keeps records and adds them up. It is not an accountant. Show it to yours.

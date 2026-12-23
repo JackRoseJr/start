@@ -1,0 +1,46 @@
+logo CHORD / CHART // Studio
+code ccst
+band #c9b48a
+frame #7a6a4c
+deep #4a2c0c
+icon page
+save Your files stay on your computer. Your settings are kept in this browser.
+= story One Sheet of Paper
+A song will go on one sheet of paper, if you leave out everything but the chords.
+Working musicians have always known this. Somebody hands you the sheet in the dressing room. It is folded in four, and there is coffee on the bridge. You have never heard the song. You are on in ten minutes.
+You look for where it goes somewhere odd. You find it, in bar 13. You put your finger on that place, and you nod, and you go on.
+This is that sheet of paper. But it keeps its place for you, and it shows you the odd one before you get there.
+= quest Read Ahead
+fig 0
+Read the song bar by bar, with the shape that you are playing, the change that is coming, and the shapes after that. The whole band plays along the bottom.
+$ Do not look at the chord that you are on. Your hand is already there. Look at the next one.
+# Viewing the Chart
+screen 0
+1 48,8 Title: The song, its key and its speed.
+2 50,20 Chart: The bars. The bright one is now.
+3 33,36 This chord: And how to hold it.
+4 43,36 Coming up: How soon, and what.
+5 60,36 After that: The next shapes.
+6 48,55 The band: Everybody else's part.
+7 50,72 Map: The whole song.
+8 48,82 Practice tools: Loop, speed, build up and count-in.
+9 87,25 Transpose: Put the song in another key.
+# Using the Controller
+controls
+& Section before, after: Handy when somebody says "from the bridge".
+# Getting From One Shape to the Next
++ hand Keep a Finger Down: Most shapes share one. Do not lift it.
++ clock Change Early: Leave the last half beat empty. Nobody will hear the gap. Everybody will hear a late chord.
++ rope Two Bars, Looped: Go between two chords for a minute. Then put them back in the song.
++ ladder Build Up: Slow enough to be right, and then a little faster.
+# What the Letters Mean
+| You see | It is |
+| G | G major. Plain and bright |
+| Am | A minor. The small m matters a great deal |
+| D7 | It wants to go somewhere |
+| Cmaj7 | It does not |
+| ii-V-I | Three chords that go home. Jazz is full of them |
+# Make Your Own
+fig 3
+The progression builder takes your chords and turns them into a chart with a band behind it. Start with four chords. Many people never need a fifth.
+It has 4,740 songs and lessons, opens MIDI and Guitar Pro files, and saves MP4 videos in any of 101 looks.

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Seventh Chime</title>
+<meta name="claude:search" content="The Seventh Chime is a full 3D role-playing game with 37 levels, played in the browser. You guide a mail courier and her party through isometric diorama levels, jumping, dodging patrolling guards, talking to townsfolk, solving puzzles and fighting timed-hit turn-based battles. It has a world map, shops, minigames, over 30 bosses, saves, touch controls and controller support. It is an original adventure in the spirit of 1990s console RPGs.">
+<meta name="description" content="A 37-level role-playing game about a mail courier with one registered letter to deliver.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/post.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Game view"></canvas>
+<div id="fx"></div>
+<div id="hud" class="hide">
+  <div id="place" class="reg"><i>R<small></small></i><div><b></b><span></span></div></div>
+  <div id="hudr"><div id="purse"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#f6b720" stroke="#15211e" stroke-width="2.5"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="#15211e" stroke-opacity=".55" stroke-width="1.6"/></svg><span>0</span></div>
+  <button id="menuBtn">Bag<kbd>Esc</kbd></button></div>
+</div>
+<div id="hint" class="hide"></div>
+<div id="toast" class="off" role="status"></div>
+<section id="talk" class="hide" aria-live="polite">
+  <div id="face"><img alt="" id="faceImg"></div>
+  <div id="says"><div id="who"></div><p id="line"></p><div id="asks"></div><div id="more"></div></div>
+</section>
+<div id="inter" class="hide"><p></p><small></small></div>
+<section id="fight" class="hide">
+  <div id="bossbar" class="hide"></div>
+  <div id="msg" class="hide" role="status"></div>
+  <div id="team"></div>
+  <div id="cmd"></div>
+</section>
+<div id="touch" class="hide"><div id="stick"><i></i></div><button class="tb" id="bA">Jump</button><button class="tb" id="bB">Do</button></div>
+<div id="mini" class="hide"></div>
+<div id="mapbar" class="hide"></div>
+<main id="title"><h1>The Seventh Chime</h1><footer><p>Carry one letter across a valley where promises have stopped holding.</p><div id="titleList"><p id="load" role="status">Unpacking the mailbag...</p></div></footer></main>
+<div id="sheets"></div>
+<div id="iris"></div>
+<div id="fade"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/look.js"></script>
+<script src="js/models.js"></script>
+<script src="js/beasts.js"></script>
+<script src="js/post.js"></script>
+<script src="js/land.js"></script>
+<script src="js/world.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/life.js"></script>
+<script src="js/party.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/bosses.js"></script>
+<script src="js/mini.js"></script>
+<script src="js/levels1.js"></script>
+<script src="js/levels2.js"></script>
+<script src="js/levels3.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+logo POP / STUDIO / 05
+code pop5
+band #6fa8c8
+frame #c98a4a
+deep #7a3a10
+icon bulb
+save The shelf is kept in your browser. Settings are for grown-ups: hold the gear for two seconds.
+= story Under the Lamp
+It is night, and the lamp is on.
+There is a teddy bear on the desk, and a wooden star. There is a book. It is shut, and it is a little bit too fat, the way that a book is when there is something in it.
+Open it.
+Up comes a drainpipe. It is nearly as tall as the bear. A very small spider is standing at the bottom, looking up.
+You know what she is going to do. You know what is going to happen to her. She does not. Turn the page, and **hurry**.
+= quest Open It and See
+fig 0
+There are two hundred short books. Each one rises off the page in layers: spouts, beanstalks, moons and brick houses. In every one there is something to pull, spin or unfold.
+$ The lamp lights the paper from the side. Watch the shadows. They are half of it.
+# Reading a Book
+screen 1
+1 3,45 Last page: Go back and see it again.
+2 96,45 Next page: Go on.
+3 50,45 The pop-up: Press it. It does something.
+4 50,93 The words: Read along.
+5 86,6 Read aloud: On or off.
+6 92,6 Music: Each book has a tune of its own.
+7 97,6 Grown-ups: Hold it down for two seconds.
+8 3,6 Home: Back to the books.
+# Using the Controller
+controls
+& Turn the page: Wait for everything to fold up first. It is worth seeing.
+# Good Ones to Start With
++ bug The Spider and the Spout: Short and wet.
++ house The Third Little Pig: Brick. He was right all along.
++ leaf The Beanstalk: It goes up a good deal further than you think.
++ moon Anything With a Moon in It: They all glow.
+# For Grown-Ups
+- Turn the lights down, and let the lamp do it.
+- Read it once straight through. Then go back and press everything.
+- Ask what will happen **before** you turn the page.
+- Two books, then teeth. Then one book.
+fig 3

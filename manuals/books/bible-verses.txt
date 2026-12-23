@@ -1,0 +1,43 @@
+logo BIBLE / VERSES
+code bibl
+band #b99a5a
+frame #4a7a80
+deep #1f4a52
+icon book
+save Notes, favorites and highlights stay in this browser. Save app, under the disk button, makes a backup file. It works offline after the first visit.
+= story A Book of Books
+There are sixty-six of them, and they were written over a very long time by a great many people: shepherds, kings, prisoners, a doctor, a tax collector.
+Some are history. Some are letters. One hundred and fifty of the chapters are songs.
+People have read them at the start of the day and at the end of it, at weddings and at bedsides, and under lamps when they could not sleep. Some have read them straight through. Most people have opened one in the middle, and found that somebody had been there before them.
+= quest Find Your Place
+Open any of the sixty-six books and read. The words of Jesus are in red.
+If you do not know where to begin, choose a topic, or take the short survey. It asks how things are, and picks some verses for the moment.
+$ There is no right order. If you would like a suggestion, begin with a Psalm.
+fig 1
+# Viewing the Page
+screen 0
+1 14,5 Menu: Everything else is in here.
+2 38,5 Search: Type the name of a book.
+3 65,5 Show random: Opens the book somewhere, and leaves the rest to you.
+4 78,5 Devotional and survey: Readings, and help with choosing one.
+5 32,25 Book: Which of the sixty-six.
+6 62,25 Chapter: Its number, and what it is about.
+7 50,46 The heading: The star keeps it. The square lets you choose several verses.
+8 50,65 Verses: Each number is a verse. Press one to look at it closely.
+# Keeping What You Find
++ star Favorites: Keep a verse or a chapter, and it will be there next time.
++ pencil Notes: Write beside a verse. Only you will see it.
++ brush Highlights: Choose the words, and save the highlight.
++ page Copy: Choose some verses and copy them into a letter or a card.
++ disk Backup: Press the disk button, and Save app. Load app brings it back.
+# Ways to Read
+| If you want | Open |
+| To begin at the beginning | Genesis |
+| A song, or a prayer | Psalms |
+| Good advice in one line | Proverbs |
+| The life of Jesus | Matthew, Mark, Luke or John |
+| A letter from a friend | Philippians |
+## Devotionals and prayers
+A devotional gathers passages on one subject, so that they can be read together. The church icon opens the prayers. The Our Father is at the foot of the page, with each sentence on a line of its own.
+## The guide
+The guide goes to each button on the page and shows you what it does. Use it the first time.

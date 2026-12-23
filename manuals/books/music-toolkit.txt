@@ -1,0 +1,53 @@
+logo MUSIC / TOOLKIT
+code mtk
+band #e8643c
+frame #8a5a3a
+deep #6a2408
+icon drum
+save Projects and settings are kept in this browser. It works offline.
+= story No Wrong Notes
+The lid was open, and you pressed a key. Then you pressed another one, further up. It sounded rather good.
+You pressed five at once, with your whole hand, like a small child or a very serious composer. That sounded good as well.
+You looked for the wrong one. There is always a wrong one. You went all the way along, sixteen of them, and it was not there. Somebody has taken it out.
+So you started the band, and kept going, and when you looked up it was dark.
+= quest Open It and Play
+fig 0
+Sixteen colored keys are tuned to your song, so nothing you press is a wrong note. Start the band, and it backs you with drums, bass and chords in 19 styles.
+Underneath are 157 tools: things to play, things to write with, and things to practise on.
+$ The band goes on playing whichever tool you open. That is rather the point of having a band.
+# Viewing the Page
+screen 0
+1 29,3 Tempo and key: Set them here, and every tool follows.
+2 10,20 Tools: Sorted into rooms: create, train, theory, utilities.
+3 58,43 The keys: Press them, or slide along.
+4 58,59 Chords: One for each number key.
+5 26,29 Start band: And choose the sound beside it.
+6 58,78 What do you want to do?: If you have no plan, begin here.
+7 40,95 Energy: How hard the band is working.
+8 79,95 Keep last minute: Read the next page about this one.
+# Using the Keyboard
+controls
+& Find a tool, tempo or key: Quicker than looking.
+# Keep the Last Minute
+Whatever you play is remembered for one minute, even when you are not recording.
+So when something good comes out by accident, and it will, press **Keep last minute**. It saves it as an MP3 or a WAV. Then play it to somebody and say that you meant it.
+# Some of the Tools
++ drum Drum Machine: Press squares to make a beat. Four patterns, in any order, and eight kits.
++ spool Looper: Play a bit. It goes round. Play another bit on top.
++ planet Circle of Fifths: Chords that are neighbors get along.
++ question Ear Training: It plays something, and you say what it was. Ten minutes a day.
++ clock Metronome: It is not your friend, but it is honest.
++ pencil Songwriting: Chords, titles, rhymes, and a push.
++ gauge Tuner: Of course.
+fig 1
+# Ways to Begin
+| You want to | Open |
+| Make a beat | Drum Machine |
+| Write a song | Song Idea Generator |
+| Train your ear | Daily Challenge |
+| Learn guitar | Guitar Chords |
+| Only make a noise | Nothing. You are there already |
+## Hints
+- A MIDI keyboard works, if you plug one in.
+- Leave gaps in a beat. That is where people dance.
+- Change the key when you are bored, and the style when you are stuck.

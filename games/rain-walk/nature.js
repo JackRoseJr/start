@@ -36,7 +36,7 @@ function kit(W,c,idx,T,salt){
   const spot=(d,lt)=>{const t=t0+lt,x=T.x(t)+d;return{x,t,z:-lt,y:T.height(x,t),sh:T.shade?T.shade(d,x,t):1,d}};
   const K={R,r,pick,t0,rocks,b,E,spot,c,W,T,solid:c.solid,
     // growth: kind, metres right, metres on, scale; o: gloss, up, squash, bright, hue, yaw, lean
-    plant(k,d,lt,s,o={}){const p=spot(d,lt),l=o.lean??.12;W.put(c,k,p.x,p.y+(o.up??-.02),p.z,o.yaw??r(0,TAU),s,s*(o.sq||1),s,p.sh*(o.br||1),o.hue??R(),o.gl??.5,r(-l,l),r(-l,l));if(o.solid)c.solid.push([p.x,p.t,o.solid*s]);return p},
+    plant(k,d,lt,s,o={}){const p=spot(d,lt),l=o.lean??.12;if(T.gold&&(k=='grass'||k=='tuft'))o={...o,hue:2.16+R()*.30,br:(o.br||1)*1.15};W.put(c,k,p.x,p.y+(o.up??-.02),p.z,o.yaw??r(0,TAU),s,s*(o.sq||1),s,p.sh*(o.br||1),o.hue??R(),o.gl??.5,r(-l,l),r(-l,l));if(o.solid)c.solid.push([p.x,p.t,o.solid*s]);return p},
     rock(d,lt,s,moss,o={}){const p=spot(d,lt),k='rock'+pick(['A','B','C']),sx=s*r(.8,1.35),sy=s*r(.62,.95)*(o.flat||1),sz=s*r(.8,1.3),y=p.y+sy*(.5-(o.sink??.3));W.put(c,k,p.x,y,p.z,o.yaw??r(0,TAU),sx,sy,sz,p.sh,R(),moss,o.tx??r(-.2,.2),o.tz??r(-.2,.2));rocks.push([p.x,p.t,s,d]);if(s>.34&&!o.ghost)c.solid.push([p.x,p.t,s*1.02]);return{...p,top:y+sy*.72,s}},
     pebbles(n,f,s0=.018,s1=.05,moss=.1){for(let i=0;i<n;i++){const lt=r(0,CL),p=spot(f(t0+lt),lt),s=r(s0,s1)*(R()<.12?2.3:1);W.put(c,i%2?'pebA':'pebB',p.x,p.y+s*.1,p.z,r(0,TAU),s*r(.8,1.5),s*r(.5,.9),s,p.sh,R(),r(0,moss),r(-.3,.3),r(-.3,.3))}},
     frame(t,s=1){const h=Math.atan2(T.x(t+2)-T.x(t-2),4);b.frame(T.x(t),(T.level??T.y)(t),-(t-t0),h,s)},

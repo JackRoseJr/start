@@ -1,0 +1,49 @@
+logo TIDE / WATCH
+code tide
+band #3fa8a0
+frame #2f6a78
+deep #0c4450
+icon wave
+warn For learning only. Nothing here is financial advice. Every signal is a model's reading of past prices, and the past does not promise anything.
+save Your games, portfolio and settings are kept in this browser. Export save makes a backup.
+= story Moderate Swell
+The lighthouse keeper does not know what the sea will do. He has kept it for thirty years. People ask him all the same.
+He can tell you how high the waves are, and how high they were yesterday. He can tell you which of the buoys are leaning, and which way. He has twelve instruments, and they do not agree with one another. He writes down what each one says.
+"So will it be fine tomorrow?" people say.
+"Moderate swell," says the keeper. "Mind how you go."
+= quest Look at the Water
+fig 0 right
+Each buoy is a stock, a fund, a coin or a commodity. The height of the waves is the volatility index: the more nervous the markets, the bigger the sea.
+Pick a buoy to open its chart, and see why it leans the way that it does.
+$ Prices are daily closes up to **December 8, 2026**. They are not live.
+# Viewing the Sea
+screen 0
+1 20,34 In short: How many lean each way today.
+2 30,62 Red water: The models lean toward sell.
+3 75,60 Green water: They lean toward buy.
+4 29,53 A buoy: Its name, and how far it moved.
+5 50,81 The swell: How rough it is.
+6 28,10 Search: All 1,937 of them.
+7 40,17 Tabs: The rest of the harbor.
+# At the Signal Desk
+screen 1
+1 50,45 Pulse: A few well-known ones.
+2 12,61 Which one: And its last close.
+3 12,75 How far back: A month, a year or all of it.
+4 82,79 What the models say: From sell, through wait, to buy.
+5 82,91 Score: How many of the twelve say each thing.
+6 60,63 Trade in game: With pretend money.
+## Twelve models
+They all get the same prices, and each of them has a different idea about what matters. When they agree, it is interesting. It is not a promise.
+# Around the Harbor
++ joystick Play: A trading game with pretend money. Lose some of it. It is the cheapest lesson there is.
++ book Learn: Five hundred short lessons, from what a share is.
++ hourglass Backtest Lab: See how a model would have done, with honest costs. Most ideas look better before the costs.
++ dice Simulation Lab: A great many possible tomorrows. Look at the bad ones too.
++ chest Portfolio and Alerts: Keep an eye on the ones that you follow.
+fig 2
+## From the keeper's notebook
+- One dollar in the bank also earns something. A model has to beat that.
+- If you do not know why it went up, you will not know when to leave.
+- A big sea is not a bad sea. It is a big one.
+- When you have real money to think about, talk to somebody who is licensed to help.

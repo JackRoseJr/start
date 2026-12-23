@@ -1,6 +1,6 @@
 # Instruction books
 
-One booklet for each game. `index.html` shows them all, and `index.html?book=zuzu` opens one. Add `&page=5` for a page, or `&view=flow` for one long page with larger type.
+One booklet for each game and app. `index.html` shows them all, and `index.html?book=zuzu` opens one. Add `&page=5` for a page, or `&view=flow` for one long page with larger type.
 
 | File | What it does |
 | --- | --- |

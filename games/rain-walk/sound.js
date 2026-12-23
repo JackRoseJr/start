@@ -42,12 +42,12 @@ class Sound{
     if(this.tags)return this.shot(name,{at:n+.12,len:.8,gain,rate});
     this.get(name).then(b=>{const on=b.on||(b.on=Array.from({length:takes},(_,k)=>{const d=b.getChannelData(0),r=b.sampleRate,a=k*r,e=Math.min(d.length,a+r*.95|0);let m=0;for(let i=a;i<e;i++)m=Math.max(m,Math.abs(d[i]));for(let i=a;i<e;i++)if(Math.abs(d[i])>m*.06)return Math.max(0,i/r-.006);return k+.15}));this.shot(name,{at:on[n],len:.8,gain,rate,side,late})}).catch(()=>{})}
   // wet: 0 dry ... 1 ankle-deep; kind: mud, hard, gravel, leaves, snow, wood
-  step(wet,kind,foot){if(!this.c||this.muted)return;const s=foot*.14,l=.85+Math.random()*.3,[f,n,g]=kind=='snow'?['snow',10,.62]:kind=='wood'?['boards',10,.72]:kind=='leaves'?['leaves',8,.60]:kind=='gravel'?['gravel',10,.58]:kind=='hard'?(wet>.22?['rock',10,.62]:['road',10,.60]):Math.random()<.45?['dirt',4,.5]:['grass',10,.62];
+  step(wet,kind,foot){if(!this.c||this.muted)return;const s=foot*.14,l=(.85+Math.random()*.3)*((this.mix||{}).steps??1),[f,n,g]=kind=='snow'?['snow',10,.62]:kind=='wood'?['boards',10,.72]:kind=='leaves'?['leaves',8,.60]:kind=='gravel'?['gravel',10,.58]:kind=='hard'?(wet>.22?['rock',10,.62]:['road',10,.60]):Math.random()<.45?['dirt',4,.5]:['grass',10,.62];
     this.foot('step-'+f,n,g*l*(1-.45*wet),s,0);if(wet>.08)this.foot('step-water',4,.75*Math.min(1,wet)*l,s,.015)}
   // ---------- the mix, once a frame ----------
   update(s){if(!this.c||this.held)return;const c=this.c,ct=c.currentTime,R=s.rain,W=s.water,under=UNDER.has(s.key),gust=.5+.5*Math.sin(ct*.19)*Math.sin(ct*.071+1),q=this.quiet=this.muted||!!s.paused,M=q?0:this.vol*1.95;
     if(M!=this.m){this.m=M;this.master.gain.setTargetAtTime(M,ct,.12)}
-    const open=under?0:s.umb?.62:1,P=(n,g,o,t)=>this.play(n,g,o,t);
+    const open=under?0:s.umb?.62:1,mx=this.mix||{},GR=n=>/^rain/.test(n)?'rain':/^wind/.test(n)?'wind':/^birds/.test(n)?'birds':n=='crickets'||n=='city'||n=='fire'?n:'water',P=(n,g,o,t)=>this.play(n,g*(mx[GR(n)]??1),o,t);
     P('rain-light',R>.01?open*.80*Math.pow(R,.55)*(1-.55*R):0);P('rain-heavy',open*1.05*Math.pow(R,1.8));P('rain-puddles',R>.01?open*(s.hard?.42:.30)*Math.pow(R,.7)*(1-.4*R):0);
     P('rain-roof',under?0:s.roof*R*.95);P('rain-umbrella',s.umb&&!under?.95*Math.pow(R,.8):0);
     const w=Math.min(1.25,Math.pow(W,.85)),r=s.rapid,flow=!s.surf&&!s.still&&!under;
@@ -58,7 +58,7 @@ class Sound{
     P('crickets',s.crickets*.42,undefined,1);P('fire',s.fire*1.7);P('drips',s.drip*.6);P('city',s.city*.72,this.dull,1);
     this.dull.frequency.setTargetAtTime(s.indoor?650:16000,ct,.3);
     if(this.pan.pan){const x=clamp(s.side*.55*Math.min(1,W*2),-.7,.7)*(s.still?.5:1);if(Math.abs(x-(this.px??9))>.01){this.px=x;this.pan.pan.setTargetAtTime(x,ct,.1)}}
-    if(ct>this.next){this.next=ct+35+Math.random()*70;if(R>.7&&!q&&!s.indoor&&!under){this.thunder();s.onThunder&&s.onThunder()}}}
+    if(ct>this.next){this.next=ct+35+Math.random()*70;if(R>.7&&!q&&!s.indoor&&!under&&!this.noThunder){this.thunder();s.onThunder&&s.onThunder()}}}
   // the tab was hidden or shown again
   hold(on){this.held=on;if(!this.c)return;on?this.c.suspend():this.c.resume();if(this.tags)for(const n in this.v)this.v[n].e.forEach((a,i)=>on?a.pause():i==this.v[n].i&&a.play().catch(()=>{}))}
 }

@@ -1,0 +1,45 @@
+logo GET / STUFF / DONE!
+code gsd
+band #ff6a2a
+frame #4a5262
+deep #a32c04
+icon finish
+save Everything is kept in this browser. Make a backup now and then.
+= story Three Things
+You wrote a list. It had forty-one things on it. You were so pleased with it that you went and lay down.
+That is the trouble with lists. They will hold anything. "Renew passport" sits next to "learn Italian", and they are both the same size.
+So here is a board with room for three. One, two, three. The first one is overdue, and you knew that.
+Do that one. Press the box. A ring goes round. It is a small ring, and it is silly how good it feels.
+= quest Do the First One First
+fig 0
+The **Today** board shows what to do first, how the day is laid out, and how much is done. Behind it are 200 apps: docs, sheets, slides, calendar, notes, projects, contacts and tools.
+$ Type it as you would say it. _Call Ana tomorrow 1pm high #work_ goes in on the right day, at the right time, under the right heading.
+# Viewing the Board
+screen 0
+1 40,34 Still to do today: Three things. Press the box when one is done.
+2 45,65 Add something: Type it in your own words.
+3 91,46 The ring: It goes round as you go on.
+4 60,80 The day: What is fixed, and where you are now.
+5 50,4 Search: It looks in everything.
+6 87,4 New: A document, a sheet, a task or anything else.
+7 9,40 Your apps: Put the ones that you use here.
+# Using the Keyboard
+controls
+& Something new: Learn this one, if you learn only one.
+# The Apps You Will Use
++ page Docs: Letters and reports. Opens and saves Word files.
++ calculator Sheets: Sums that stay right. Opens and saves Excel files.
++ filmcan Slides: For standing in front of. Opens and saves PowerPoint files.
++ clock Calendar: What is fixed.
++ pencil Notes: What is not.
++ ladder Projects: Something with more than one step.
++ people Contacts: And what you last said to them.
++ wrench Tools: More than a hundred small ones.
+fig 3
+There are 1,300 templates. Never start from an empty page if somebody has already ruled the lines.
+# How to Get Something Done
+- Put the worst one first. The rest will look better.
+- If it takes two minutes, do not write it down. Do it.
+- If it has been on the list for a month, it is a project, or it is a no.
+- Put a time on it. "Later" is not in the calendar.
+- Three is enough. When they are done, you may have another three.

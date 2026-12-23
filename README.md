@@ -15,7 +15,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | **E** | **EasyMix Studio** Audio editor and mixer that splits songs into parts | Music | `games/easymix/` |
 | **F** | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | Music, Learning and reference | `games/fretly/` |
 | **G** | **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | Planning and home | `games/gsd/` |
-| **L** | **LabSim** One hundred 3D labs, 1,146 topics and a timed field test | Learning and reference | `games/biosim-3d/` |
+| **L** | **LabSim** One hundred and twenty 3D labs, 1,266 topics and a timed field test | Learning and reference | `games/biosim-3d/` |
 |  | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | Money and business | `games/ledgerwell/` |
 | **M** | **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | Music | `games/fretlab/` |
 |  | **Music Toolkit** 157 music tools and a band that plays along | Music | `games/music-toolkit/` |
@@ -38,7 +38,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | --- | --- | --- | --- |
 | **A** | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | Action and strategy | `games/acceptable-losses/` |
 |  | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | Racing | `games/apex-rally/` |
-| **B** | **Bedlam '99** Fast, brutal masked wrestling: 47 brawlers, 84 match types, nine arenas, 55 backstage rooms and 27 weapons | Action and strategy | `games/bedlam-99/` |
+| **B** | **Bedlam '99** Fast, brutal masked wrestling: 67 brawlers (20 giants), 416 moves, 84 match types, nine arenas, 55 backstage rooms and 27 weapons | Action and strategy | `games/bedlam-99/` |
 | **C** | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
 |  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
 |  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |
@@ -86,9 +86,10 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **PrintLab** Build a 3D printer, take orders for it and film the prints | Work simulators | `games/3d-sims/printlab/` |
 | **Q** | **The Quiet Within** A reflective story of 60 chapters and 3,000 choices beside a changing road | Adventure, Books and stories | `games/quiet-within/` |
 | **R** | **Racing World - The Big One** Stock car racing on 54 ovals, with 24-car draft packs, pit stops, long careers and huge wrecks | Racing | `games/racing-world/` |
-|  | **Rain Walk** A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars | Walking and exploring | `games/rain-walk/` |
+|  | **Rain Walk** A quiet first-person walk through 272 places in up to 4K, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole | Walking and exploring | `games/rain-walk/` |
 |  | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | Racing | `games/rally/` |
-| **S** | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
+| **S** | **The Seventh Chime** A storybook role-playing adventure about a postwoman, 38 levels and one very late letter | Adventure | `games/seventh-chime/` |
+|  | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
 |  | **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | Racing | `games/street-illegal-rally/` |
 | **T** | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | Life sims | `games/tansy-hollow/` |
 |  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
@@ -146,6 +147,7 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `cover` | Portrait art, 600 × 900 |
 | `hero` | Wide banner, about 1920 × 880 |
 | `shots` | Screenshots, each `["picture.jpg", "Caption"]` |
+| `playthrough` | A film of the whole game, with chapters. See below |
 | `about` | Paragraphs, one per list item |
 | `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
 | `credits` | Credits and licenses |
@@ -154,6 +156,20 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `page` | `"full"` opens the game on a page of its own instead of inside the library, for games that cannot run in a frame |
 | `action` | Button word for something that is not a game, such as `"Open"`; play time is then not shown |
 | `claude` | Link to the game's page on claude.ai, used when the library itself runs there |
+
+### Playthroughs
+
+A game with a `playthrough` gets a video player and a chapter list on its page, and shows up under "With a playthrough" in the Category menu:
+
+```json
+"playthrough": {
+  "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/my-game.mp4", 1126.5]],
+  "chapters": [[0, 0, "Opening"], [0, 96, "Level 1"]],
+  "note": "Played by a bot from the first level to the ending."
+}
+```
+
+`films` lists each video with its length in seconds. A long game can be split over several, and they play one after another. Each chapter is the number of its film (from 0), the second it starts at, and its name. Optional `poster` is a picture, otherwise the banner is used. The videos are in `playthroughs/` on the `app-data` branch.
 
 ### Going back to the library
 
@@ -171,7 +187,7 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 
 ## Instruction books
 
-Every game has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on a game's page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
+Every game and app has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on its page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
 
 ## Credits
 - The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
@@ -213,3 +229,4 @@ Every game has an instruction booklet laid out like the ones that came in the bo
 - Zuzu and the Wind-Up Isles is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/zuzu/src/`. It carries its own copy of three.js (MIT) and the Galindo and Grandstander typefaces (SIL Open Font License 1.1), listed in `games/zuzu/LICENSES.txt`.
 - Updraft is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/updraft/vendor/`) and the Barlow and Big Shoulders Display typefaces (SIL Open Font License 1.1, `games/updraft/fonts/`). Its crews, courts, music and sounds are made in code.
 - Bedlam '99 is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. It carries its own copy of three.js (MIT), the Anton and Barlow Condensed typefaces (SIL Open Font License 1.1) and Permanent Marker (Apache License 2.0), listed in `games/bedlam-99/LICENSES.txt`.
+- The Seventh Chime is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/seventh-chime/vendor/`) and the Hammersmith One, Cabin and La Belle Aurore typefaces (SIL Open Font License 1.1, `games/seventh-chime/fonts/`). Its characters, places, story, music and sounds are made in code.

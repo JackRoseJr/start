@@ -1,0 +1,50 @@
+logo NEW / START
+code newst
+band #f0c04a
+frame #5a9a6a
+deep #1f5a3a
+icon sun
+warn NewStart is not a replacement for professional help. If you are in danger or thinking about harming yourself, press Get help. It is on every page.
+save Everything is private to your browser. Download a backup now and then, so that you never lose your progress.
+= story The Valley
+There is a valley with a lake in it, and one house. On the first day there is not very much else.
+You check in. Somebody plants a tree. It is a small one.
+The next day there is another. If you kept a habit there is a flower too, down by the path. The sun is a little higher than it was.
+It does not matter if you miss a day. Nothing is dug up. The trees that you have planted are still there in the morning, and so is the path.
+After seventy days there is a wood.
+= quest One Day, and Then Another
+fig 0
+Check in each morning. Keep a few habits. Pick your top three. That is a whole day's work, and the valley grows when you have done it.
+There is a tree for every day, a flower for every habit kept, and a light in a window for every goal that you finish.
+$ You have got through every hard day so far. That is a real record.
+# Getting Started
+- Say how you are today. One word is enough.
+- Choose **one** habit. Make it so small that it seems silly.
+- Choose three things for today. They can be small as well.
+- Look at the valley.
+# Your Life, Area by Area
+screen 1
+1 9,24 Life: Every part of it, in one place.
+2 40,62 The wheel: How each part is going, as you see it.
+3 65,40 Areas: Mind, body, money, work, people, home, habits and purpose.
+4 90,24 Rate my life again: Do it once a month. Then look at the one before.
+5 9,60 Tools: For right now.
+6 9,67 Journal: For later on.
+7 87,3 Get help: Always there.
+You need not work on all eight. Pick the one that would make the others easier.
+# Tools for Right Now
+screen 3 More than a hundred, and most take less than five minutes.
+1 50,28 Search: Type what is wrong, such as _sleep_ or _anger_.
+2 60,42 Kinds: Or choose one of these.
+3 32,75 Breathe: One calm minute.
+4 57,75 Ground me: For when everything is too much.
+5 85,75 Ride an urge: They rise, and they pass.
+# What Else Is Here
++ sun Days-Free Counters: If you are stopping something. Starting again is allowed.
++ book Journal: Nobody else reads it.
++ money Money: A small budget.
++ page Work: A resume builder, and help with looking for a job.
++ people People: Make a list of who you can call. Ask them now, on a good day.
+# When It Is a Hard Day
+Press **Get help**. It has numbers to call, text or chat with, at any time of the day or night. In the United States you can call or text **988**. There is also a link to find a free helpline in your country.
+You do not have to be sure that it is bad enough. That is a good moment to call.
