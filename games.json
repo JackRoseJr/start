@@ -2569,7 +2569,7 @@
         "Simulation",
         "Life sim"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-21",
       "input": [
         "Keyboard and mouse",
@@ -2585,22 +2585,22 @@
         ],
         [
           "games/time-served/art/shot2.jpg",
-          "The dayroom, from behind the officer station"
+          "The dayroom at midday, with sun through the skylights"
         ],
         [
           "games/time-served/art/shot3.jpg",
-          "Your cell, with needs and the day's schedule"
+          "Booking: the board shows your name as you type it"
         ],
         [
           "games/time-served/art/shot4.jpg",
-          "Four security feeds at once"
+          "Recreation in the yard"
         ]
       ],
       "about": [
         "You are arrested, charged and taken through a randomized legal process: first appearance, bail, motions, a plea offer, trial and sentencing. Then you serve the time, day by day, on a real calendar.",
         "Inside, you keep up your health, stress, hunger and family ties. Work a job, take programs, use the commissary, phone and tablet, file appeals and go before the parole board. A thousand inmates have their own moods and routines.",
         "Or put on the other uniform. As a correctional officer you work shifts, run counts and rounds, answer requests, handle incidents and earn promotions.",
-        "Version 2.0 adds a cinematic look with bloom and colour grading, a dressed courtroom, a new title sequence, and automatic resolution so it runs well on slower computers."
+        "Version 3.0 is a new look throughout: a booking lineup where you design your character, sunlight through real skylights, contact shadows and floor reflections, redrawn people, a clear new display, and a tally scratched on your cell wall for every day you serve."
       ],
       "features": [
         "Prisoner and officer modes",
