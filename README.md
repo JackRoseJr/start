@@ -86,7 +86,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **PrintLab** Build a 3D printer, take orders for it and film the prints | Work simulators | `games/3d-sims/printlab/` |
 | **Q** | **The Quiet Within** A reflective story of 60 chapters and 3,000 choices beside a changing road | Adventure, Books and stories | `games/quiet-within/` |
 | **R** | **Racing World - The Big One** Stock car racing on 54 ovals, with 24-car draft packs, pit stops, long careers and huge wrecks | Racing | `games/racing-world/` |
-|  | **Rain Walk** A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars | Walking and exploring | `games/rain-walk/` |
+|  | **Rain Walk** A quiet first-person walk through 272 places in up to 4K, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole | Walking and exploring | `games/rain-walk/` |
 |  | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | Racing | `games/rally/` |
 | **S** | **The Seventh Chime** A storybook role-playing adventure about a postwoman, 38 levels and one very late letter | Adventure | `games/seventh-chime/` |
 |  | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |

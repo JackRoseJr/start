@@ -3669,16 +3669,16 @@
       "id": "rain-walk",
       "title": "Rain Walk",
       "path": "games/rain-walk/index.html",
-      "tagline": "A quiet walk through 136 places, from a rainy jungle river to a lava field, the city rooftops and Mars.",
+      "tagline": "A quiet walk through 272 places, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole.",
       "kind": "game",
       "categories": ["Walking and exploring"],
-      "keywords": ["rain", "walking", "relaxing", "nature", "jungle", "city", "mars", "umbrella", "ambient sounds", "first person"],
+      "keywords": ["rain", "walking", "relaxing", "nature", "jungle", "city", "mars", "umbrella", "ambient sounds", "first person", "snow", "storybook", "space", "history", "train", "photo mode", "sleep", "companion"],
       "genres": [
         "Simulation",
         "Exploration",
         "First person"
       ],
-      "version": "4.3",
+      "version": "5.0",
       "added": "2026-12-22",
       "input": [
         "Keyboard and mouse",
@@ -3689,135 +3689,185 @@
       "hero": "games/rain-walk/art/hero.jpg",
       "shots": [
         [
-          "games/rain-walk/art/shot1.jpg",
-          "The river trail, with clay, ferns and mossy stones"
+          "games/rain-walk/art/river.jpg",
+          "The river trail in steady rain"
         ],
         [
-          "games/rain-walk/art/rooftops.jpg",
-          "Across the rooftops at dusk"
+          "games/rain-walk/art/board.jpg",
+          "272 places in ten kinds, on one signpost"
         ],
         [
-          "games/rain-walk/art/aqueduct.jpg",
-          "Roman aqueduct, early morning"
+          "games/rain-walk/art/abbey.jpg",
+          "Abbey in the valley, early morning"
         ],
         [
-          "games/rain-walk/art/aquarium.jpg",
-          "Aquarium tunnel"
+          "games/rain-walk/art/chessboard.jpg",
+          "Living chessboard"
         ],
         [
-          "games/rain-walk/art/treehouses.jpg",
-          "Treehouse village"
+          "games/rain-walk/art/glowforest.jpg",
+          "Glowing forest"
         ],
         [
-          "games/rain-walk/art/pyramids.jpg",
-          "Pyramid road"
+          "games/rain-walk/art/cherry.jpg",
+          "Cherry canal"
         ],
         [
-          "games/rain-walk/art/arcade.jpg",
-          "Glass arcade in the rain"
+          "games/rain-walk/art/skylanterns.jpg",
+          "Lantern festival"
         ],
         [
-          "games/rain-walk/art/lavanight.jpg",
-          "Lava field at night"
+          "games/rain-walk/art/sporesea.jpg",
+          "Fungus towers"
         ],
         [
-          "games/rain-walk/art/marble.jpg",
-          "Marble ruins, with real sun shadows"
+          "games/rain-walk/art/hypostyle.jpg",
+          "Hall of columns"
         ],
         [
-          "games/rain-walk/art/library.jpg",
-          "Old library, rain on the skylight"
+          "games/rain-walk/art/kit.jpg",
+          "A fox for company and a lantern in your hand"
         ],
         [
-          "games/rain-walk/art/castle.jpg",
-          "Castle ward by torchlight"
+          "games/rain-walk/art/beach.jpg",
+          "Palm beach"
         ],
         [
-          "games/rain-walk/art/wisteria.jpg",
-          "Wisteria tunnel"
-        ],
-        [
-          "games/rain-walk/art/lagoon.jpg",
-          "Lagoon pier"
-        ],
-        [
-          "games/rain-walk/art/funfair.jpg",
-          "Wet funfair"
-        ],
-        [
-          "games/rain-walk/art/maples.jpg",
-          "Red maples"
-        ],
-        [
-          "games/rain-walk/art/painted.jpg",
-          "Painted street"
-        ],
-        [
-          "games/rain-walk/art/himalaya.jpg",
-          "Prayer flag pass"
-        ],
-        [
-          "games/rain-walk/art/glow.jpg",
-          "The glowing shore"
+          "games/rain-walk/art/icepalace.jpg",
+          "Ice palace"
         ],
         [
           "games/rain-walk/art/gates.jpg",
           "Red gates climbing the hill"
         ],
         [
-          "games/rain-walk/art/winter.jpg",
-          "Winter lights"
+          "games/rain-walk/art/giantgarden.jpg",
+          "Giant’s garden"
         ],
         [
-          "games/rain-walk/art/camp.jpg",
-          "Night camp, with a fire you can hear"
+          "games/rain-walk/art/cathedral.jpg",
+          "Great cathedral"
         ],
         [
-          "games/rain-walk/art/seafloor.jpg",
-          "The sea floor"
-        ],
-        [
-          "games/rain-walk/art/neon.jpg",
-          "Neon street in the rain"
+          "games/rain-walk/art/ringed.jpg",
+          "Ringed world"
         ],
         [
           "games/rain-walk/art/aurora.jpg",
           "Northern lights over a frozen lake"
         ],
         [
-          "games/rain-walk/art/tulips.jpg",
-          "Tulip fields"
+          "games/rain-walk/art/bookshop.jpg",
+          "Back of the bookshop"
         ],
         [
-          "games/rain-walk/art/salt.jpg",
-          "Salt flats at sunset"
+          "games/rain-walk/art/greatwall.jpg",
+          "Long wall"
         ],
         [
-          "games/rain-walk/art/park.jpg",
-          "Autumn park, mirrored in the pond"
+          "games/rain-walk/art/pianopath.jpg",
+          "Piano path"
         ],
         [
-          "games/rain-walk/art/canyon.jpg",
-          "Red canyon"
+          "games/rain-walk/art/mermaid.jpg",
+          "Mermaid palace"
         ],
         [
-          "games/rain-walk/art/moon.jpg",
-          "The Moon"
+          "games/rain-walk/art/balloons.jpg",
+          "Balloon morning"
+        ],
+        [
+          "games/rain-walk/art/redcourt.jpg",
+          "Red palace court"
+        ],
+        [
+          "games/rain-walk/art/jellysky.jpg",
+          "Sky of jellies"
+        ],
+        [
+          "games/rain-walk/art/wisteria.jpg",
+          "Wisteria tunnel"
+        ],
+        [
+          "games/rain-walk/art/blackhole.jpg",
+          "Edge of a black hole"
+        ],
+        [
+          "games/rain-walk/art/pirateisle.jpg",
+          "Pirate cove"
+        ],
+        [
+          "games/rain-walk/art/gondolas.jpg",
+          "Boats at blue hour"
+        ],
+        [
+          "games/rain-walk/art/neon.jpg",
+          "Neon street in the rain"
+        ],
+        [
+          "games/rain-walk/art/umbrellas.jpg",
+          "Umbrella lane"
+        ],
+        [
+          "games/rain-walk/art/sculpture.jpg",
+          "Hall of marbles"
+        ],
+        [
+          "games/rain-walk/art/whalesky.jpg",
+          "Whales in the sky"
+        ],
+        [
+          "games/rain-walk/art/camp.jpg",
+          "Night camp, with a fire you can hear"
+        ],
+        [
+          "games/rain-walk/art/highway.jpg",
+          "Desert highway"
+        ],
+        [
+          "games/rain-walk/art/tournament.jpg",
+          "Tournament field"
+        ],
+        [
+          "games/rain-walk/art/rhododell.jpg",
+          "Rhododendron dell"
+        ],
+        [
+          "games/rain-walk/art/lagoon.jpg",
+          "Lagoon pier"
+        ],
+        [
+          "games/rain-walk/art/maples.jpg",
+          "Red maples"
+        ],
+        [
+          "games/rain-walk/art/fjord.jpg",
+          "Fjord"
+        ],
+        [
+          "games/rain-walk/art/library.jpg",
+          "Old library, rain on the skylight"
+        ],
+        [
+          "games/rain-walk/art/marble.jpg",
+          "Marble ruins"
         ]
       ],
       "about": [
-        "Pick a place from the signpost and its board of pictures, or type a word like snow or river to find one. There are 136, and each goes on for as long as you do: jungle and tree-top bridge, black sand and icebergs, canyons, caves and a lava field, poppies and corn, a castle, a library, a grand station, city rooftops, an aquarium tunnel, a subway platform, a funfair, the sea floor, a shipwreck, the Moon and Mars.",
-        "You walk on your own and look where you like, or take over and steer. Set the rain or snow, bring the mist in, put up an umbrella, and choose misty morning, day, dusk or night. Each place remembers how you left it, and Surprise me picks one for you. There is nothing to win."
+        "Pick a place from the signpost and its board of pictures, or type a word like snow or river to find one. There are 272, sorted into ten kinds, and each goes on for as long as you do: woods, water, wild country, fields and towns, and now great indoor halls, places from long ago, trains, ships and balloons, storybook lands and other worlds.",
+        "You walk on your own and look where you like, or take over and steer. Set the rain, mist, wind and light, or let a whole day pass overhead. Bring a dog, a fox, a small dragon or a polite ghost, carry a lantern, ride a bicycle, fly, or see it all from the height of a mouse. Take pictures and turn them into postcards, pick up keepsakes, follow a tour, or have the walk fade out as you fall asleep. There is nothing to win."
       ],
       "features": [
-        "136 endless places",
-        "Draws in up to 4K, with shadows from the sun",
-        "Rain, snow, mist, storms and four kinds of light",
-        "Black or yellow umbrella",
-        "Mirror reflections in ponds and wet streets",
-        "Campfires, aurora, fireflies, waterfalls and surf",
-        "Real recordings of rain, thunder, rivers, wind, birds and footsteps",
-        "Walks by itself or by hand"
+        "272 endless places in ten kinds",
+        "Draws in up to 4K, with shadows from the sun and light through the mist",
+        "Rain, snow, mist, wind and storms, four kinds of light or a day that passes",
+        "Rainbows, moon phases, shooting stars and northern lights when you want them",
+        "13 companions, 9 things to carry and 8 umbrellas",
+        "Walk, run, cycle, glide, fly or sit, at seven heights from mouse to treetop",
+        "A camera with an album, 14 films, 8 drawn styles, postcards and 4K pictures",
+        "A journal with 80 keepsakes, 31 badges, notes and favourites",
+        "Nine guided tours, breathing exercises, and sleep and focus timers",
+        "Real recordings of rain, thunder, rivers, wind, birds and footsteps, with soft music if you like"
       ],
       "controls": [
         [
@@ -3841,9 +3891,24 @@
           "Shift"
         ],
         [
+          "Turn round",
+          "B",
+          "T"
+        ],
+        [
           "Go somewhere else",
           "View",
           "P"
+        ],
+        [
+          "Kit: every setting",
+          "Start",
+          "O, or 1 to 8 for a page"
+        ],
+        [
+          "Take a picture",
+          "L3",
+          "K"
         ],
         [
           "Umbrella",
@@ -3851,39 +3916,89 @@
           "U"
         ],
         [
+          "Change the light",
+          "Y",
+          "Y"
+        ],
+        [
           "Less or more rain",
           "LB / RB",
-          "Weather panel"
+          "[ and ]"
         ],
         [
           "Less or more mist",
           "D-pad down / up",
-          "Weather panel"
+          "- and ="
         ],
         [
-          "Change the light",
-          "Y",
-          "Weather panel"
+          "Whistle for your companion",
+          "LT",
+          "G"
+        ],
+        [
+          "Next companion",
+          "Kit",
+          "B"
+        ],
+        [
+          "Something to carry",
+          "Kit",
+          "I"
+        ],
+        [
+          "Walk, cycle, glide or fly",
+          "Kit",
+          "V"
+        ],
+        [
+          "Climb or come down when flying",
+          "Kit",
+          "E and Q"
+        ],
+        [
+          "Look closer",
+          "Kit",
+          "Hold Z"
+        ],
+        [
+          "Jump",
+          "Kit",
+          "J"
+        ],
+        [
+          "Sit down",
+          "Kit",
+          "C"
         ],
         [
           "Look straight ahead",
           "R3",
-          ""
+          "R"
+        ],
+        [
+          "Favourite",
+          "Kit",
+          "F"
+        ],
+        [
+          "Music",
+          "Kit",
+          "N"
         ],
         [
           "Sound on or off",
-          "Weather panel",
+          "Kit",
           "M"
         ],
         [
-          "Weather and settings",
-          "Start",
-          "Weather button"
+          "Hide the signs",
+          "Kit",
+          "H"
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering: National Park, under the SIL Open Font License. The places, weather and sounds are made in code.",
       "exit": "own",
-      "readme": "A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars"
+      "readme": "A quiet first-person walk through 272 places in up to 4K, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole"
     },
     {
       "id": "listening-dark",
