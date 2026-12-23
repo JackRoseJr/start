@@ -88,7 +88,8 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | **R** | **Racing World - The Big One** Stock car racing on 54 ovals, with 24-car draft packs, pit stops, long careers and huge wrecks | Racing | `games/racing-world/` |
 |  | **Rain Walk** A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars | Walking and exploring | `games/rain-walk/` |
 |  | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | Racing | `games/rally/` |
-| **S** | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
+| **S** | **The Seventh Chime** A storybook role-playing adventure about a postwoman, 38 levels and one very late letter | Adventure | `games/seventh-chime/` |
+|  | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
 |  | **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | Racing | `games/street-illegal-rally/` |
 | **T** | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | Life sims | `games/tansy-hollow/` |
 |  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
@@ -207,3 +208,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Zuzu and the Wind-Up Isles is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/zuzu/src/`. It carries its own copy of three.js (MIT) and the Galindo and Grandstander typefaces (SIL Open Font License 1.1), listed in `games/zuzu/LICENSES.txt`.
 - Updraft is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/updraft/vendor/`) and the Barlow and Big Shoulders Display typefaces (SIL Open Font License 1.1, `games/updraft/fonts/`). Its crews, courts, music and sounds are made in code.
 - Bedlam '99 is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. It carries its own copy of three.js (MIT), the Anton and Barlow Condensed typefaces (SIL Open Font License 1.1) and Permanent Marker (Apache License 2.0), listed in `games/bedlam-99/LICENSES.txt`.
+- The Seventh Chime is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/seventh-chime/vendor/`) and the Hammersmith One, Cabin and La Belle Aurore typefaces (SIL Open Font License 1.1, `games/seventh-chime/fonts/`). Its characters, places, story, music and sounds are made in code.
