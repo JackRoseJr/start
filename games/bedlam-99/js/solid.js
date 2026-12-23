@@ -23,6 +23,7 @@ const WM=new WeakMap(),SO={v:new Float32Array(I.tw+2)};
 function warp(c,L){let q=WM.get(c);if(!q){const n=Math.ceil(c.len/.02)+1,r=new Float32Array(n).fill(1),S=SO;let x=0,y=0,z=0;for(let i=0;i<n;i++){sample(c,Math.min(c.len,i*.02),S);const v=S.v,sp=i?Math.hypot(v[0]-x,v[1]-y,v[2]-z)/.02:0;x=v[0];y=v[1];z=v[2];r[i]=sp}q=new Float32Array(n);for(let i=0;i<n;i++){let m=0;for(let j=-2;j<=2;j++)m=Math.max(m,r[clamp(i+j,0,n-1)]||0);q[i]=m}for(let i=0;i<n;i++)r[i]=(q[Math.max(0,i-1)]+q[i]*2+q[Math.min(n-1,i+1)])/4;q=r;WM.set(c,q)}return t=>{const i=clamp(Math.round(t/.02),0,q.length-1);return q[i]>L?Math.max(.3,L/q[i]):1}}
 /* the whole figure moves, springs and memory included, so nothing jerks */
 function shift(R,x,z){for(const q of R.pos){q.x+=x;q.z+=z}R.st.P.x+=x;R.st.P.z+=z;if(R.mo&&R.mo.P){R.mo.P.x+=x;R.mo.P.z+=z}if(R.wr)for(const q of R.wr){q.x+=x;q.z+=z}}
+Game._shift=shift;
 const lim=(w,dt,hard)=>{const d=Math.hypot(nd[0],nd[1]),m=Math.min(13*dt,Math.max(hard*dt,d*(1-Math.exp(-26*dt))));return d>m?m/d:1};
 const lean=w=>{if(World.kind!=='ring'||(w.gy||0)<RH-.2)return;const p=w.rig.pos;for(const i of[TR[0],TR[1]]){const b=p[i],y=b.y-RH;if(y>.3&&y<1.5&&(Math.abs(b.x)>RI-.2||Math.abs(b.z)>RI-.2))World.leanRopes(b.x,b.z,1.15)}};
 Object.assign(Game,{
