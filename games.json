@@ -5430,6 +5430,139 @@
         ["Pause", "Start", "P or Esc"]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The crews, players and courts are made up, and everything in it is drawn and sounded in code. 3D graphics by three.js."
+    },
+    {
+      "id": "bedlam-99",
+      "title": "Bedlam '99",
+      "path": "games/bedlam-99/index.html",
+      "claude": "https://claude.ai/artifact/Kx2X2gEDJEttHJkzVG11Zq",
+      "exit": "own",
+      "tagline": "Masked wrestling at full speed: 47 brawlers, nine arenas, and a table that is already on fire.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "wrestling",
+        "lucha libre",
+        "masks",
+        "fighting",
+        "brawler",
+        "hardcore",
+        "tables",
+        "ladders",
+        "cage",
+        "weapons",
+        "1990s",
+        "retro",
+        "two players",
+        "create a wrestler",
+        "season",
+        "backstage",
+        "offline"
+      ],
+      "genres": [
+        "Wrestling",
+        "Fighting"
+      ],
+      "version": "3.0",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/bedlam-99/art/cover.jpg",
+      "hero": "games/bedlam-99/art/hero.jpg",
+      "shots": [
+        [
+          "games/bedlam-99/art/shot1.jpg",
+          "Through a burning table in the Plaza del Fuego"
+        ],
+        [
+          "games/bedlam-99/art/shot2.jpg",
+          "Arena Relámpago"
+        ],
+        [
+          "games/bedlam-99/art/shot3.jpg",
+          "Inferno: the ring is on fire"
+        ],
+        [
+          "games/bedlam-99/art/shot4.jpg",
+          "The Whole Arsenal, at the Midway of Bad Ideas"
+        ],
+        [
+          "games/bedlam-99/art/shot5.jpg",
+          "Gigante de Barro in trouble at the Temple"
+        ],
+        [
+          "games/bedlam-99/art/shot6.jpg",
+          "Thrown across the Crater of the Sleeper"
+        ],
+        [
+          "games/bedlam-99/art/shot7.jpg",
+          "Fighting in the bowling alley, one of 55 rooms"
+        ]
+      ],
+      "about": [
+        "A fast, hard-hitting wrestling game in the spirit of the late 1990s, with its own brawlers, venues, moves and music. Everybody wears a mask. The crowd throws weapons into the ring, tables catch fire, and there are no disqualifications.",
+        "Pick from 84 kinds of match, from a plain one on one to exploding barbed wire, flaming tables, light tubes, a ring that blows up every minute, and mask against mask, where the loser is unmasked. Fight in nine arenas, on a freight dock with a live train, or through 55 backstage rooms.",
+        "Play two 12-week seasons with story scenes and choices, climb the title run, or build your own brawler from the mask to the finisher. One or two players. Comic violence: bruises, sparks and broken furniture."
+      ],
+      "features": [
+        "47 masked brawlers",
+        "84 match types",
+        "9 arenas, 55 backstage rooms",
+        "27 weapons",
+        "289 moves",
+        "2 seasons",
+        "Create a brawler",
+        "2 players"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick or D-pad, R1 or R2",
+          "W A S D, Shift"
+        ],
+        [
+          "Strike",
+          "X",
+          "J"
+        ],
+        [
+          "Grapple, throw a weapon",
+          "B",
+          "K"
+        ],
+        [
+          "Counter",
+          "Y",
+          "L"
+        ],
+        [
+          "Pin, climb, pick up a weapon",
+          "A",
+          "I"
+        ],
+        [
+          "Finisher",
+          "L1",
+          "Space"
+        ],
+        [
+          "Taunt",
+          "Select",
+          "U or O"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Anton and Barlow Condensed typefaces are under the SIL Open Font License 1.1, and Permanent Marker is under the Apache License 2.0.",
+      "readme": "Fast, brutal masked wrestling: 47 brawlers, 84 match types, nine arenas, 55 backstage rooms and 27 weapons"
     }
   ]
 }

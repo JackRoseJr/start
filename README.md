@@ -38,6 +38,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | --- | --- | --- | --- |
 | **A** | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | Action and strategy | `games/acceptable-losses/` |
 |  | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | Racing | `games/apex-rally/` |
+| **B** | **Bedlam '99** Fast, brutal masked wrestling: 47 brawlers, 84 match types, nine arenas, 55 backstage rooms and 27 weapons | Action and strategy | `games/bedlam-99/` |
 | **C** | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
 |  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
 |  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |
@@ -205,3 +206,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - The Unrung Bell is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/unrung-bell/src/`. Its lettering is Jersey 15, under the SIL Open Font License 1.1, in `games/unrung-bell/FONT_LICENSE.txt`.
 - Zuzu and the Wind-Up Isles is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/zuzu/src/`. It carries its own copy of three.js (MIT) and the Galindo and Grandstander typefaces (SIL Open Font License 1.1), listed in `games/zuzu/LICENSES.txt`.
 - Updraft is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/updraft/vendor/`) and the Barlow and Big Shoulders Display typefaces (SIL Open Font License 1.1, `games/updraft/fonts/`). Its crews, courts, music and sounds are made in code.
+- Bedlam '99 is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. It carries its own copy of three.js (MIT), the Anton and Barlow Condensed typefaces (SIL Open Font License 1.1) and Permanent Marker (Apache License 2.0), listed in `games/bedlam-99/LICENSES.txt`.
