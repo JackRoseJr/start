@@ -81,8 +81,12 @@ fig 4
 @ train Freight Dock 9: The train is real. Listen for the crossing bell.
 @ star Grand Delusion Ballroom: Gold balcony, three tables under it. Somebody planned that.
 @ bell Old Main Gymnasium: Home of the Fighting Badgers. Look up.
+@ star The Planetarium: You are here. Sorry.
+@ moon Castle Dread: Trial by ladder. The battlement is not a seat.
+@ train Last Train Terminal: Mind the gap. And the chair.
+There are twenty-nine arenas in all. Try the frozen lake, the oil rig, the casino and the mall.
 ## Backstage
-You can fight right out of the arena and through sixty rooms. One of them is a bowling alley.
+You can fight right out of the arena and through sixty rooms. One of them is a bowling alley. The ceilings are low, and people do hit them.
 ## Hints from the locker room
 - Do not climb the corner twice in a row. They were watching.
 - In a cage, nobody can run in and save you. Nobody can run in at all.
