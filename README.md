@@ -50,7 +50,8 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
 | **F** | **FreePlay** A 28-floor arcade tower with a kart track out front | Arcade and collections, Walking and exploring | `games/freeplay/` |
 |  | **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | Platformers | `games/frizz/` |
-| **G** | **Grapple Cat** Swing across city rooftops on a ball of yarn, home by dawn | Platformers | `games/grapple-cat/` |
+| **G** | **Gatepost 83** Squeeze a 1983 rally coupe through stone gates on thirty stages of tarmac, gravel and snow | Racing | `games/gatepost-83/` |
+|  | **Grapple Cat** Swing across city rooftops on a ball of yarn, home by dawn | Platformers | `games/grapple-cat/` |
 | **H** | **Hollow Paws** Adopt 443 strange animals at a crooked house beside a graveyard | Pets and animals, Survival and horror | `games/hollow-paws/` |
 |  | **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | Platformers | `games/hollow-woods/` |
 |  | **Hollow Woods II** A puzzle platformer where every level tears open into a second world | Platformers | `games/hollow-woods-2/` |
@@ -195,3 +196,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Wick and the Long Dusk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/wick/vendor/`), and its lettering is Londrina Solid and Nunito, under the SIL Open Font License 1.1, in `games/wick/fonts/`. Its characters, places, story, music and sounds are made in code.
 - Tansy Hollow is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/tansy-hollow/vendor/`) and the Sansita and Asap typefaces (SIL Open Font License 1.1, `games/tansy-hollow/fonts/`). Its characters, places, music and sounds are original and made in code.
 - Rain Walk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/rain-walk/vendor/`) and the National Park typeface (SIL Open Font License 1.1, `games/rain-walk/fonts/`). Its places, weather and sounds are made in code.
+- Gatepost 83 is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/gatepost-83/vendor/`) and the Barlow, Barlow Condensed and Caveat typefaces (SIL Open Font License 1.1, `games/gatepost-83/fonts/`). Its car, crew, places and sounds are made in code, and the co-driver speaks with the browser’s own voice.

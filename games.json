@@ -721,6 +721,61 @@
       "credits": "Produced by Jack Orville Rose Jr. Made with the Twirl engine in games/twirl-engine/. 3D graphics by three.js (MIT). Lettering is Bagel Fat One and Figtree (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
     },
     {
+      "id": "gatepost-83",
+      "title": "Gatepost 83",
+      "path": "games/gatepost-83/index.html",
+      "claude": "https://claude.ai/artifact/LUxWCaDq1Pod6ZRNBxqniY",
+      "tagline": "Squeeze a 1983 rally coupe through stone gates on thirty stages of tarmac, gravel and snow.",
+      "kind": "game",
+      "categories": ["Racing"],
+      "keywords": ["rally", "co-driver", "pace notes", "1980s", "onboard camera", "cockpit", "stone walls", "gravel", "snow", "replays"],
+      "genres": ["Racing", "Rally"],
+      "version": "1.1",
+      "added": "2026-12-22",
+      "input": ["Controller", "Keyboard", "Touch"],
+      "cover": "games/gatepost-83/art/cover.jpg",
+      "hero": "games/gatepost-83/art/hero.jpg",
+      "shots": [
+        ["games/gatepost-83/art/shot1.jpg", "Through the first gate at Glen Varrow, 19 cm to spare"],
+        ["games/gatepost-83/art/shot5.jpg", "Low sun on the Langsjo Trail"],
+        ["games/gatepost-83/art/shot2.jpg", "Gull Road, along the cliff top"],
+        ["games/gatepost-83/art/shot3.jpg", "Climbing the Col de Vaire"],
+        ["games/gatepost-83/art/shot4.jpg", "Golden trees and gravel at Larch Walk"],
+        ["games/gatepost-83/art/shot6.jpg", "A gate and a crowd at Ponte Vella"],
+        ["games/gatepost-83/art/shot7.jpg", "Ballavane Lanes in the wet, from the driver’s seat"],
+        ["games/gatepost-83/art/shot8.jpg", "The 1983 tape picture"],
+        ["games/gatepost-83/art/shot9.jpg", "Six regions, five stages each"]
+      ],
+      "about": [
+        "Thirty narrow roads in six regions: walled green lanes, sea cliffs, fir forests, alpine passes, packed snow and dry southern hills. Every one has at least one stone gateway barely wider than the car. Get through and you are told how many centimetres were left, and how fast you were going.",
+        "The view is an onboard camera between the seats, as it was in 1983. The driver’s hands work the wheel and gear lever, and the co-driver’s notebook shows the real notes for the road ahead, read aloud as you go.",
+        "Tarmac, gravel and snow each let go in their own way, and rain or snowfall changes them again. Drive any stage in either direction, chase the works time, then watch the replay from the roadside."
+      ],
+      "features": [
+        "30 stages, each way",
+        "6 regions",
+        "Tarmac, gravel and snow",
+        "Spoken pace notes",
+        "Five camera views",
+        "Three levels of driving help",
+        "Roadside replays",
+        "Modern, film or 1983 tape picture",
+        "Works offline"
+      ],
+      "controls": [
+        ["Steer", "Left stick", "A / D or arrows"],
+        ["Throttle", "RT", "W or up"],
+        ["Brake, reverse", "LT", "S or down"],
+        ["Handbrake", "A or B", "Space"],
+        ["Shift up, down", "RB, LB", "E, Q"],
+        ["Next view", "Select", "V"],
+        ["Back on the road, +5 seconds", "Y", "R"],
+        ["Change the picture", "", "F"],
+        ["Pause", "Start", "P or Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The car, crew and places are made up, and everything in it is drawn and sounded in code. 3D graphics by three.js."
+    },
+    {
       "id": "street-illegal-rally",
       "title": "Street Illegal Rally",
       "path": "games/street-illegal-rally/index.html",
