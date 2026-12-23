@@ -11,7 +11,7 @@ class Post{
    void main(){vec2 p=u-.5;float r2=dot(p,p);vec2 v=.5+p*(.955+r2*.09);float ln=floor(v.y*rs.y*.5);
     float g=gl;float tear=step(.985-g*.12,ns(v.y*9.+T*3.1))*g;v.x+=(h(vec2(ln,floor(T*24.)))-.5)*(.0006+g*.012)+tear*(ns(T*31.)-.5)*.14;v.x+=sin(v.y*7.+T*1.3)*wob*.012;v.y+=sin(v.x*5.+T*1.9)*wob*.008;
     float roll=smoothstep(.04,0.,abs(fract(v.y*.7+T*.11)-.5))*(.12+g);v.x+=roll*.006*(h(vec2(ln,T))-.3);
-    float ca=.0011+r2*.0042+g*.006;vec3 c;c.r=texture2D(t,v+vec2(ca,0.)).r;c.g=texture2D(t,v).g;c.b=texture2D(t,v-vec2(ca,0.)).b;vec3 b=texture2D(bl,v).rgb;c+=b*.085;
+    float ca=.0011+r2*.0042+g*.006;vec3 c;c.r=texture2D(t,v+vec2(ca,0.)).r;c.g=texture2D(t,v).g;c.b=texture2D(t,v-vec2(ca,0.)).b;vec2 q=1./rs;vec3 bl4=texture2D(t,v+vec2(q.x,0.)).rgb+texture2D(t,v-vec2(q.x,0.)).rgb+texture2D(t,v+vec2(0.,q.y)).rgb+texture2D(t,v-vec2(0.,q.y)).rgb;c=max(c+clamp((texture2D(t,v).rgb-bl4*.25)*.55,-c*.4,c*.4+.01),0.);vec3 b=texture2D(bl,v).rgb;c+=b*.085;
     c*=ex;c*=1.-smoothstep(.12,.62,r2)*.78;c=aces(c);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.90-red*.3);c=mix(c,c*vec3(1.12,.62,.56),red);c+=vec3(.0012,.0014,.002);
     c=pow(c,vec3(1./2.2));float n=h(v*rs*.75+fract(T*vec2(7.1,3.7))*91.);c+=(n-.5)*(grain+.09*(1.-l)*grain*4.+g*.22);c*=.972+.028*sin(v.y*rs.y*1.57);
     c+=roll*g*.35*step(.6,h(vec2(floor(v.x*160.),ln+floor(T*30.))));float wn=h(floor(u*rs*.5)+fract(T)*77.);c=mix(c,vec3(wn*.75),st);

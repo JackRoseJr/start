@@ -3237,7 +3237,7 @@
       "categories": ["Survival and horror"],
       "keywords": ["backrooms", "hide and seek", "horror story", "monster", "stealth", "first person", "scary", "endings"],
       "genres": ["Horror", "Survival"],
-      "version": "1.5",
+      "version": "2.0",
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/oxen-free/art/cover.jpg",
@@ -3254,7 +3254,7 @@
         "While it counts, it covers its eyes and leaves you alone. At a hundred it comes looking. Hide in wardrobes, under desks and in the backs of cars, hold your breath, and do not run unless you have to.",
         "Ten chapters, three endings, and rooms that are laid out differently each time. Contains jump scares, sudden loud sound, flickering light and themes of grief and a missing child."
       ],
-      "features": ["10 chapters", "3 endings", "Rooms change every new game", "Hide, creep and hold your breath", "Three difficulty levels", "Option to reduce flashing and shake", "Plays even when the browser has 3D graphics switched off"],
+      "features": ["10 chapters", "3 endings", "Rooms change every new game", "Hide, creep and hold your breath", "Fly mode: go straight through the walls", "25 hidden strange things, each with its own story", "Three difficulty levels", "Option to reduce flashing and shake", "Plays even when the browser has 3D graphics switched off"],
       "controls": [
         ["Walk", "Left stick", "W A S D"],
         ["Look", "Right stick", "Mouse"],
@@ -3264,6 +3264,7 @@
         ["Camera light", "X", "F"],
         ["Hold your breath", "LT", "Space"],
         ["Call out, find the way", "Y", "Q"],
+        ["Fly through walls", "R3", "V"],
         ["Pause", "Start", "P"]
       ],
       "credits": "3D graphics by three.js. Fonts from Google Fonts."

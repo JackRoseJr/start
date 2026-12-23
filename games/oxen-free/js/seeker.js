@@ -118,11 +118,11 @@ class Seeker{
  // pick a wall far from the player and start counting
  startCount(from,near){const L=G.level,P=G.pl.pos,f=L.flow(P.x,P.z),c=L.wallSpots.filter(s=>{const d=f[s.i]*CS;return d>(near?.[0]??17)&&d<(near?.[1]??34)&&!L.blk[s.i]&&!L.los(s.x,s.z,P.x,P.z)});const s=(c.length?c:L.wallSpots.filter(s=>f[s.i]*CS>12&&f[s.i]<9999))[0+Math.floor(Math.random()*(c.length||1))]||L.wallSpots[0];
   this.place(s.x+s.nx*.42,s.z+s.nz*.42,Math.atan2(-s.nx,-s.nz));this.show(true);this.state='count';this.n=from;this.nT=0;this.tm=0;this.det=0;this.body.p.cover=1;this.body.p.reach=0;this.body.p.run=0;this.body.p.spd=0;this.speed=0;G.caption(null)}
- hear(x,z,r){if(this.state==='off'||this.state==='grab'||this.frozen)return;const d=Math.hypot(x-this.pos.x,z-this.pos.z);
+ hear(x,z,r){if(this.state==='off'||this.state==='grab'||this.frozen||G.pl.fly)return;const d=Math.hypot(x-this.pos.x,z-this.pos.z);
   if(this.state==='count'){if(r>9&&d<r*1.1&&this.skipT<=0){this.skipT=5;const j=4+Math.floor(Math.random()*7);this.n=Math.min(98,this.n+j);G.hint('It heard you. It skipped ahead.',2.6)}return}
   if(['roam','investigate','search'].includes(this.state)){const L=G.level,f=this.ff;const pd=L.los(this.pos.x,this.pos.z,x,z)?d:d*1.45;if(pd<r){if(this.state!=='investigate')AU.sfx('growl',{pos:V3(this.pos.x,1.8,this.pos.z),vol:.5,rate:1.2});this.state='investigate';this.goal(x,z);this.tm=0}}}
  goal(x,z){this.gx=x;this.gz=z;this.ff=G.level.flow(x,z);this.fT=0;this.wpT=0}
- sees(){const P=G.pl,dx=P.pos.x-this.pos.x,dz=P.pos.z-this.pos.z,d=Math.hypot(dx,dz);if(P.hidden||G.noTarget)return 0;const li=G.level.lightAt(P.pos.x,P.pos.z),R=(5.5+11*clamp(li*1.3)+(P.lamp?5:0))*(P.crouch?.62:1)*DIFF[G.diff].see;if(d>R)return 0;
+ sees(){const P=G.pl,dx=P.pos.x-this.pos.x,dz=P.pos.z-this.pos.z,d=Math.hypot(dx,dz);if(P.hidden||unseen())return 0;const li=G.level.lightAt(P.pos.x,P.pos.z),R=(5.5+11*clamp(li*1.3)+(P.lamp?5:0))*(P.crouch?.62:1)*DIFF[G.diff].see;if(d>R)return 0;
   const a=Math.abs(angDiff(Math.atan2(dx,dz),this.yaw+this.body.p.look));if(a>(d<2.4?2.4:1.15))return 0;if(!G.level.los(this.pos.x,this.pos.z,P.pos.x,P.pos.z,P.crouch))return 0;return clamp(1.15-d/R,.15,1)}
  startSeek(){if(this.state==='turn'){this.visited=false;this.hideT=0;this.hideAt=6+Math.random()*9}this.state='roam';this.seekT=0;this.wander=null;this.ff=null}
  update(dt){const B=this.body,p=B.p,P=G.pl,L=G.level;if(this.state==='off')return;this.tm+=dt;this.skipT=(this.skipT||0)-dt;const dx=P.pos.x-this.pos.x,dz=P.pos.z-this.pos.z,dist=this.dist=Math.hypot(dx,dz),df=DIFF[G.diff];let sp=0,face=null,cover=0,reach=0,bend=0,run=0,look=0;
@@ -131,7 +131,7 @@ class Seeker{
   switch(this.state){
   case'scene':{const s=this.sc||{};this.anim(dt,s);return}
   case'count':{cover=1;this.nT-=dt;if(this.nT<=0){if(this.n>100){this.state='turn';this.tm=0;this.said=0;break}const k=Math.floor(this.n);this.say(numWords(k),{f0:205+(k%10)*2});G.caption(numWords(k)+'…',clamp(1.15-dist/40,.3,1));p.nod=.12;this.n++;this.nT=k===100?1.6:1.42*df.count}
-   if(dist<1.05&&!P.hidden&&!G.noTarget){this.state='grab';G.caught('touched');return}break}
+   if(dist<1.05&&!P.hidden&&!unseen()){this.state='grab';G.caught('touched');return}break}
   case'turn':{cover=this.tm<1.5?1:0;if(!this.said&&this.tm>.25){this.said=1;this.say('ready or not',{f0:190,rate:.74,vol:1.9});G.caption('READY OR NOT',1)}if(this.said===1&&this.tm>2.1){this.said=2;this.say('here i come',{f0:170,rate:.7,vol:2});G.caption('HERE I COME',1);G.lampSurge()}
    if(this.tm>1.8)face=this.yaw+(this.tm>1.8&&this.tm<3?2.2*dt/.35*4:0);if(this.tm>3.6)this.startSeek();break}
   case'roam':{this.seekT+=dt;if((this.vt=(this.vt??5)-dt)<=0){this.vt=7+Math.random()*7;const w=['olly','where are you','sorry','marnie','come out','i hear you'][Math.random()*6|0];this.say(w,{f0:172,rate:.76,vol:1.25});if(dist<26)G.caption(w+(w==='where are you'?'?':'…'),clamp(.75-dist/34,.12,.6))}sp=df.roam*(1+G.ch*.022);if(!this.wander||L.dist(this.pos,this.wander)<1.2||this.tm>16){this.tm=0;const f=L.flow(P.pos.x,P.pos.z),bias=P.hidden?.35:.62,o=L.cells;let best=null,bs=-1e9;for(let i=0;i<26;i++){const c=o[Math.floor(Math.random()*o.length)],pd=f[c]*CS;if(pd>900)continue;const x=(c%L.W+.5)*CS,z=((c/L.W|0)+.5)*CS,s=-Math.abs(pd-lerp(16,5,bias*Math.min(1,this.seekT/40)))*bias+Math.random()*9-Math.hypot(x-this.pos.x,z-this.pos.z)*.12;if(s>bs){bs=s;best={x,z}}}if(best){this.wander=best;this.goal(best.x,best.z)}}
@@ -145,7 +145,7 @@ class Seeker{
    else{this.direct=false;this.lostT+=dt;if(this.lostT<1.5&&!P.hidden)this.lastSeen.copy(P.pos);if((this.fT-=dt)<=0){this.goal(this.lastSeen.x,this.lastSeen.z);this.fT=.5}
     if(P.hidden&&P.sawHide){if(dist<1.7){this.state='grab';G.caught('dragged');return}this.lastSeen.copy(P.pos);this.lostT=0}
     if(this.lostT>df.lose||(this.lostT>1.5&&L.dist(this.pos,this.lastSeen)<1)){this.state='search';this.tm=0;this.sN=0;this.pickCheck();G.onLost()}}
-   if(this.wind<=0&&dist<.95&&!P.hidden&&!G.noTarget){this.state='grab';G.caught('chase');return}if(G.noTarget&&this.lostT>1){this.startSeek()}break}
+   if(this.wind<=0&&dist<.95&&!P.hidden&&!unseen()){this.state='grab';G.caught('chase');return}if(unseen()&&this.lostT>1){this.startSeek()}break}
   case'search':{sp=df.roam*1.25;this.seekT+=dt*.6;look=Math.sin(this.tm*2.2)*1;if(this.chk){if(L.dist(this.pos,this.chk.stand)<.55){this.state='check';this.tm=0;this.bt=0;this.warned=0;break}}else if(!this.wander||L.dist(this.pos,this.wander)<1){const a=Math.random()*TAU,r=2+Math.random()*5,x=this.lastSeen.x+Math.cos(a)*r,z=this.lastSeen.z+Math.sin(a)*r;if(L.free(x,z)){this.wander={x,z};this.goal(x,z)}}
    if(this.tm>11){this.chk=null;this.startSeek()}break}
   case'check':{const w=this.chk;face=Math.atan2(w.x-this.pos.x,w.z-this.pos.z);bend=smooth(.6,1.8,this.tm)*smooth(5.4,4.6,this.tm)*(w.low?1.02:w.car?.85:.62);look=Math.sin(this.tm*3)*.12;const inside=P.hidden===w;if(!this.warned&&this.tm>.4){this.warned=1;AU.sfx('creak',{pos:V3(w.x,1.2,w.z),vol:.7});if(inside)G.hint('Hold '+kn('breath')+'. Do not breathe.',4)}
