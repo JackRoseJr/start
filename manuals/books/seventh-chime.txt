@@ -68,7 +68,7 @@ Things to wear help too. A **lucky stamp** gives you wider timing, and **rubber 
 + notes The Crossed Wood: Every fork looks the same. Do not look. Listen. The right way hums.
 + eye Guards: They walk a round. Go behind them.
 + train Mine Carts: Jump the crates and dodge the rocks.
-+ flag Snail Races: On Skitter Isle. It is more exciting than it sounds.
++ flag Snail Races: On Skitter Isle. Press in time with the music. It is more exciting than it sounds.
 + bell Bell Tunes: Press the notes in turn, on the beat.
 ## Hints
 - A friend who is inked cannot use specials. Wait it out, or use the soap.
@@ -76,4 +76,5 @@ Things to wear help too. A **lucky stamp** gives you wider timing, and **rubber 
 - Three stamps are hidden about the world. One is at the foot of a theatre.
 - You can go back and play any level again.
 - Is it too dark where you are sitting? Settings has a brightness row. The music note on the title page plays "The Lantern Road".
+- Every room has its own music, and so does every place where a fight can start.
 fig 6

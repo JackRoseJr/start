@@ -27,9 +27,9 @@ async function fight(ids, o = {}) {
   if (typeof ids === 'string') ids = ids.split(' '); const song = Snd.now, boss = ids.some(i => FOES[i].boss); Snd.play('swing');
   const was = Mode; await fade(true); show('#hud', false); show('#hint', false); let r;
   for (; ;) {
-    Snd.song(o.song || (boss ? 'boss' : 'battle')); Mode = 'battle'; Bt.cs = 1.3; Bt.big = boss; Bt.arena(o.th || W.room.bth || W.room.th, W.lv.n); Bt.view(); show('#fight'); refreshTouch(); fade(false);
+    Snd.song(o.song || (boss ? 'boss' : 'battle'), Score.fight(o.th || W.room.bth || W.room.th), true); Mode = 'battle'; Bt.cs = 1.3; Bt.big = boss; Bt.arena(o.th || W.room.bth || W.room.th, W.lv.n); Bt.view(); show('#fight'); refreshTouch(); fade(false);
     r = await battle(ids, o); if (r !== 'lose') break;
-    Snd.song('sad'); if (Bot) { Bot.losses = (Bot.losses || []); Bot.losses.push(`L${W.lv.n} ${ids.join(' ')}`); healAll(); if (Bot.losses.filter(x => x === `L${W.lv.n} ${ids.join(' ')}`).length > 3) throw Error('Cannot win ' + ids); D.heroes.posy.l++; continue; }
+    Snd.song('sad', CUE.lost); if (Bot) { Bot.losses = (Bot.losses || []); Bot.losses.push(`L${W.lv.n} ${ids.join(' ')}`); healAll(); if (Bot.losses.filter(x => x === `L${W.lv.n} ${ids.join(' ')}`).length > 3) throw Error('Cannot win ' + ids); D.heroes.posy.l++; continue; }
     const c = await ask('', 'Everyone is down. The post must get through.', 'Rest and try that fight again', 'Go back to the map'); await fade(true); Bt.clear(); healAll(); if (c) { show('#fight', false); Cam.size = 1; Mode = was; Cam.fit(); Snd.song(song); throw LEAVE; }
   }
   await fade(true); Bt.clear(); show('#fight', false); Cam.size = 1; Cam.fit(); Mode = was; if (was === 'field') { show('#hud'); Cam.snap(W.pl.x, W.pl.y * .9 + .4, W.pl.z); } hudPurse(); Snd.song(song); refreshTouch(); fade(false); await wait(120); return r;

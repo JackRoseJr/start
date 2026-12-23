@@ -5808,7 +5808,7 @@
       "categories": ["Adventure"],
       "keywords": ["role-playing", "RPG", "turn-based", "timed hits", "boss fights", "party", "platforming", "isometric", "3D", "post office", "letters", "bells", "story", "cozy", "funny", "offline"],
       "genres": ["Role-playing", "Adventure"],
-      "version": "2.0",
+      "version": "2.1",
       "added": "2026-12-23",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/seventh-chime/art/cover.jpg",
@@ -5828,14 +5828,14 @@
         "Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds. Slip past the guards on their rounds, ride a mine cart, race snails, and pick up four friends on the way.",
         "Fights take turns, but your hands stay busy. Press as the ring closes and your hit lands with a postmark; do it again to block. A boss's strength is a strip of stamps, and when every one is cancelled it is beaten."
       ],
-      "features": ["38 levels", "5 heroes, three to a fight", "Timed hits and blocks", "7 Chimes to find", "Snail races, mine carts and bell tunes", "Acted story scenes", "Relaxed, normal or strict timing", "Play any level", "Saves as you go", "Works offline"],
+      "features": ["38 levels", "5 heroes, three to a fight", "Timed hits and blocks", "7 Chimes to find", "Snail races, mine carts and bell tunes", "Acted story scenes", "Its own music for every room and every fight", "Relaxed, normal or strict timing", "Play any level", "Saves as you go", "Works offline"],
       "controls": [
         ["Move", "Left stick or D-pad", "W A S D or arrows"],
         ["Jump, confirm, time a hit", "A", "Space or Z"],
         ["Talk, open, go back", "B", "E, X or Enter"],
         ["Open the bag", "Start", "Esc or M"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code, and so is the music inside the levels. The title music is \"The Lantern Road\". 3D drawing uses three.js (MIT). The Hammersmith One, Cabin and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. The music is The Seventh Chime soundtrack, 128 recorded pieces, and the title theme, \"The Lantern Road\". 3D drawing uses three.js (MIT). The Hammersmith One, Cabin and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
       "readme": "A storybook role-playing adventure about a postwoman, 38 levels and one very late letter"
     }
   ]

@@ -1,7 +1,8 @@
 'use strict';
-/* All music is composed on the fly from short seeded motifs, voiced with bells, reeds and plucks. */
+/* The music is recorded: one piece for every room, one for every place a fight happens (score.js says which goes where).
+   Behind it sit short tunes that the game writes for itself; they only play if a recording cannot be loaded. */
 const Snd = (() => {
-  let ctx, master, mus, sfx, noiseBuf, song = null, timer = 0, next = 0, step = 0, wanted = null, cur = '';
+  let ctx, master, mus, sfx, noiseBuf, song = null, timer = 0, next = 0, step = 0, wanted = null, now = null, cur = '';
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
   const MODES = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], dor: [0, 2, 3, 5, 7, 9, 10], lyd: [0, 2, 4, 6, 7, 9, 11], mix: [0, 2, 4, 5, 7, 9, 10], phr: [0, 1, 3, 5, 7, 8, 10] };
   // name: bpm, root, mode, chords (scale degrees), lead voice, feel, seed
@@ -23,19 +24,41 @@ const Snd = (() => {
     if (ctx) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
     ctx = new A(); master = ctx.createGain(); master.gain.value = .8; const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
     mus = ctx.createGain(); sfx = ctx.createGain(); mus.connect(master); sfx.connect(master); levels();
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    tape.bus = ctx.createGain(); tape.bus.gain.value = loud(); tape.bus.connect(ctx.destination); noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     timer = setInterval(tick, 70);
     document.addEventListener('visibilitychange', () => { document.hidden ? ctx.suspend() : ctx.resume(); });
   }
+  /* ---------- the recordings: each is a loop whose last sample runs straight into its first ----------
+     An MP3 carries a little silence at both ends, and browsers differ on whether they trim it, so the player reads the true length from the file and loops exactly that. */
+  const tape = { bus: null, want: null, cur: null, alt: null, busy: null, files: new Map(), bufs: new Map(), pos: {}, duck: 1 }, loud = () => [0, .34, .62][Opt.music] * tape.duck;
+  const lately = (m, k, v, max) => { m.delete(k); m.set(k, v); for (const q of m.keys()) { if (m.size <= max) break; if (q !== k && q !== tape.want && !(tape.cur && tape.cur.k === q)) m.delete(q); } return v; };
+  function grab(k, low) { const h = tape.files.get(k); if (h) return lately(tape.files, k, h, 10); const p = fetch(`audio/${k}.mp3`, low ? { priority: 'low' } : {}).then(r => { if (!r.ok) throw Error(k + ' ' + r.status); return r.arrayBuffer(); }); p.catch(() => tape.files.delete(k)); return lately(tape.files, k, p, 10); }
+  function span(ab) { // seconds of music in the file, from its own header
+    const b = new Uint8Array(ab), v = new DataView(ab); let i = 0; if (b[0] === 73 && b[1] === 68 && b[2] === 51) i = 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9]); while (i < b.length - 200 && !(b[i] === 255 && (b[i + 1] & 224) === 224)) i++;
+    const one = (b[i + 1] >> 3 & 3) === 3, sr = [44100, 48000, 32000][b[i + 2] >> 2 & 3] / (one ? 1 : 2); for (let q = i + 4; q < i + 60; q++) { const t = v.getUint32(q); if (t !== 0x58696e67 && t !== 0x496e666f) continue; const f = v.getUint32(q + 4); let p = q + 8; if (!(f & 1)) return 0; const n = v.getUint32(p); p += 4 + (f & 2 ? 4 : 0) + (f & 4 ? 100 : 0) + (f & 8 ? 4 : 0) + 21; const cut = (b[p] << 4 | b[p + 1] >> 4) + ((b[p + 1] & 15) << 8 | b[p + 2]); return (n * (one ? 1152 : 576) - cut) / sr; } return 0;
+  }
+  function decode(ab) { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, go = c => new Promise((y, n) => { const p = c.decodeAudioData(ab.slice(0), y, n); if (p && p.then) p.then(y, n); }); let c = null; try { c = new O(2, 1, 32000); } catch (e) { } return c ? go(c).catch(() => go(ctx)) : go(ctx); } // at the recordings' own rate, which takes a third less memory
+  function ready(k) {
+    const h = tape.bufs.get(k); if (h) return lately(tape.bufs, k, h, 3);
+    const p = grab(k).then(async ab => { const buf = await decode(ab), len = span(ab), more = buf.duration - len; let a = 0; if (len && more > .004) { const x = buf.getChannelData(0), sr = buf.sampleRate, e = (s, t) => { let q = 0; for (let i = s * sr | 0; i < t * sr; i++) q += x[i] * x[i]; return q / (t - s); }; if (more > .033 && e(0, .03) < .05 * e(.036, .1)) a = 1105 / 32000; } return { buf, a, b: len ? Math.min(buf.duration, a + len) : buf.duration }; });
+    p.catch(() => tape.bufs.delete(k)); return lately(tape.bufs, k, p, 3);
+  }
+  const at = () => { const c = tape.cur; return c ? (c.from + Math.max(0, ctx.currentTime - c.t0)) % (c.b - c.a) : null; };
+  function hush(out) { const c = tape.cur; if (!c) return; tape.pos[c.k] = at(); tape.cur = null; const t = ctx.currentTime, g = c.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + out); c.s.stop(t + out + .05); }
+  function piece(k, keep, quick) {
+    tape.want = k; tape.keep = keep; tape.quick = quick; if (tape.cur && tape.cur.k === k) return; hush(quick ? .22 : .6); if (!k || !ctx || !Opt.music || tape.busy === k) return; tape.busy = k;
+    ready(k).then(d => { if (tape.busy === k) tape.busy = null; if (tape.want !== k || tape.cur || !Opt.music) return; const t = ctx.currentTime + .02, from = tape.keep && tape.pos[k] || 0, s = ctx.createBufferSource(), g = ctx.createGain(), up = from ? .7 : tape.quick ? .012 : .12; s.buffer = d.buf; s.loop = true; s.loopStart = d.a; s.loopEnd = d.b; s.connect(g); g.connect(tape.bus); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + up); s.start(t, d.a + from); tape.cur = { k, s, g, t0: t, from, a: d.a, b: d.b }; },
+      () => { if (tape.busy === k) tape.busy = null; if (tape.want === k) wanted = tape.alt; });
+  }
   /* The title has a recorded theme, "The Lantern Road". It fades in on the title page and out again when the story starts.
      Browsers hold sound back until the first tap or key, so it waits for one if it must. If it cannot be played, the written title tune plays instead. */
-  let th = null, thBad = false, thOn = false, thV = 0, thT = 0; const thMax = () => [0, .38, .72][Opt.music];
+  let th = null, thBad = false, thOn = false, thV = 0, thT = 0; const thMax = () => [0, .32, .6][Opt.music];
   const THEME = 'audio/the-lantern-road.mp3'; let thAlt = 0; // if the player will not stream the file, fetch it whole and try once more
   const thFail = () => { if (thAlt === 1) return; if (thAlt === 2) { thBad = true; return thSay(); } thAlt = 1; fetch(THEME).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { thAlt = 2; th.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); if (thOn) thTry(); }).catch(() => { thBad = true; thSay(); }); };
   function theme(on) { thOn = on; if (on && !th && !thBad) { th = new Audio(THEME); th.loop = true; th.preload = 'auto'; th.volume = 0; th.addEventListener('error', thFail); } if (on) thTry(); if (th && !thT) thT = setInterval(() => { const to = thOn && !document.hidden ? thMax() : 0, step = thOn ? .03 : .018; thV = thV < to ? Math.min(to, thV + step) : Math.max(to, thV - step); th.volume = clamp(thV, 0, 1); if (thV === 0 && !to && !th.paused) th.pause(); else if (to && th.paused && !th.ended && thOk) thTry(); if (!thOn && thV === 0) { clearInterval(thT); thT = 0; try { th.currentTime = 0; } catch (e) { } } }, 60); }
   let thOk = false; function thTry() { if (!th || thBad || !Opt.music) return thSay(); const p = th.play(); if (p) p.then(() => { thOk = true; thSay(); }, e => { thOk = false; if (e && e.name === 'NotSupportedError') thFail(); thSay(); }); }
-  const thSay = () => { if (window.onTheme) onTheme(thBad ? 'none' : !Opt.music ? 'off' : th && !th.paused ? 'on' : 'wait'); };
-  const levels = () => { if (thOn) { if (Opt.music) thTry(); else thSay(); } if (ctx) { mus.gain.value = [0, .3, .55][Opt.music]; sfx.gain.value = [0, .45, .8][Opt.sfx]; } };
+  const thSay = () => { if (thBad && thOn) wanted = 'title'; if (window.onTheme) onTheme(thBad ? 'none' : !Opt.music ? 'off' : th && !th.paused ? 'on' : 'wait'); };
+  const levels = () => { if (thOn) { if (Opt.music) thTry(); else thSay(); } if (ctx) { tape.bus && tape.bus.gain.setTargetAtTime(loud(), ctx.currentTime, .05); if (tape.want && !tape.cur && wanted == null) piece(tape.want, tape.keep, tape.quick); mus.gain.value = [0, .3, .55][Opt.music]; sfx.gain.value = [0, .45, .8][Opt.sfx]; } };
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function osc(type, f, t, a, peak, d, out, det = 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; env(g, t, a, peak, d); o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05); return o; }
   function nz(t, d, peak, freq, q, out, type = 'bandpass') { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; env(g, t, .003, peak, d); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
@@ -101,11 +124,15 @@ const Snd = (() => {
     fold: () => { nz(ctx.currentTime, .16, .2, 3200, .8, sfx, 'highpass'); slide('triangle', 700, 240, .2, .1); }, whoosh: () => { nz(ctx.currentTime, .42, .16, 1500, .7, sfx); slide('sine', 380, 1500, .4, .1); }, crit: () => { nz(ctx.currentTime, .16, .5, 420, .6, sfx); slide('sawtooth', 340, 60, .22, .16); bellAt(91, .02, .16, .5); }
   };
   return {
-    wake() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); if (thOn && !thOk) thTry(); }, levels,
-    play(n) { if (ctx && Opt.sfx && ctx.state === 'running' && FX[n]) FX[n](); }, song(n) { theme(n === 'title'); wanted = n === 'title' && !thBad ? null : n; },
+    wake() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); if (thOn && !thOk) thTry(); if (tape.want && !tape.cur && wanted == null) piece(tape.want, tape.keep, tape.quick); }, levels,
+    play(n) { if (ctx && Opt.sfx && ctx.state === 'running' && FX[n]) FX[n](); },
+    /* n: the written tune to fall back on. k: the recording. Handed back what .now gave, it picks the piece up where it stopped. */
+    song(n, k, quick) { let keep = false; if (n && n.n) { keep = true; k = n.k; n = n.n; } theme(n === 'title'); tape.alt = n; now = n ? { n, k } : null; wanted = n === 'title' ? thBad ? n : null : k ? null : n; piece(k && n !== 'title' ? k : null, keep, quick); },
+    fresh() { tape.pos = {}; }, at, soon(...l) { if (!ctx || !Opt.music || navigator.connection && navigator.connection.saveData) return; const w = tape.want ? ready(tape.want).catch(() => 0) : Promise.resolve(); l.reduce((p, k) => p.then(() => k && grab(k, true).catch(() => 0)), w); }, ready: k => ctx && Opt.music ? ready(k).catch(() => 0) : Promise.resolve(),
+    duck(v) { tape.duck = v; if (tape.bus) tape.bus.gain.setTargetAtTime(loud(), ctx.currentTime, .12); },
     themeTap() { if (thOn && !thOk) thTry(); },
     note(n) { if (ctx && ctx.state === 'running') bellAt(n, 0, .34, 1); },
     voice(w) { if (!ctx || !Opt.sfx || ctx.state !== 'running') return; let h = 0; for (const c of w || 'x') h = h * 31 + c.charCodeAt(0) | 0; const b = 50 + Math.abs(h) % 26; osc(Math.abs(h) % 2 ? 'triangle' : 'square', hz(b + Math.random() * 4), ctx.currentTime, .003, Math.abs(h) % 2 ? .1 : .035, .05, sfx); },
-    get now() { return wanted; }, names: Object.keys(SONGS)
+    get now() { return now; }, tape, names: Object.keys(SONGS)
   };
 })();
