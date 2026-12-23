@@ -29,7 +29,7 @@ function bodyParams(l0){ // what the sculptor needs to know about a look
 /* ----- original logos, drawn in a -1..1 box ----- */
 function logo(c,n,col,x,y,s,l){if(n==='none')return;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=c.strokeStyle=col;c.lineCap=c.lineJoin='round';c.lineWidth=.12;
   const P=(p,f=1)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(f){c.closePath();c.fill()}else c.stroke()},O=(x,y,r,f)=>{c.beginPath();c.arc(x,y,r,0,7);f?c.fill():c.stroke()};
-  switch(n){
+  if(window.LOGO2&&LOGO2[n])LOGO2[n](c);else switch(n){
   case'piston':c.fillRect(-.55,-.9,1.1,.62);c.save();c.globalCompositeOperation='destination-out';c.restore();P([[-.16,-.28],[.16,-.28],[.24,.5],[-.24,.5]]);O(0,.62,.3,1);for(const a of[-1,1])P([[a*.7,-.9],[a*1,-1],[a*.95,-.1],[a*.7,-.25]]);break;
   case'wheel':c.lineWidth=.3;O(0,0,.8);O(0,0,.28,1);for(let i=0;i<8;i++){const a=i*.785;O(Math.cos(a)*.48,Math.sin(a)*.48,.07,1)}break;
   case'plug':P([[-.5,-.2],[.5,-.2],[.42,.35],[.15,.6],[-.15,.6],[-.42,.35]]);c.lineWidth=.2;P([[-.25,-.25],[-.25,-.85]],0);P([[.25,-.25],[.25,-.85]],0);P([[0,.6],[.1,.8],[-.1,.9],[0,1.1]],0);break;
@@ -61,7 +61,7 @@ function logo(c,n,col,x,y,s,l){if(n==='none')return;c.save();c.translate(x,y);c.
 /* ----- patterns fill whatever is clipped. units: metres, y down ----- */
 function pattern(c,n,a,b,x0,y0,x1,y1,seed=1,hub=0){const r=rng(seed*97+3),w=x1-x0,h=y1-y0;if(n!=='net'){c.fillStyle=a;c.fillRect(x0,y0,w,h)}c.fillStyle=c.strokeStyle=n==='net'?a:b;
   const poly=p=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath();c.fill()};
-  switch(n){
+  if(window.PAT2&&PAT2[n]){PAT2[n](c,a,b,x0,y0,x1,y1,r,hub);return}switch(n){
   case'stripe':for(const s of[-1,1]){c.fillRect(s*(hub+.075)-.012,y0,.024,h);c.fillRect(s*(hub+.045)-.003,y0,.006,h)}break;
   case'hazard':for(let y=y0-.4;y<y1;y+=.09)poly([[x0,y],[x1,y+w*.6],[x1,y+w*.6+.045],[x0,y+.045]]);break;
   case'checkside':for(const s of[-1,1])for(let y=y0,i=0;y<y1;y+=.024,i++)for(let k=0;k<3;k++)if((i+k)%2)c.fillRect(s*(hub+.065)-.036+k*.024,y,.024,.024);break;
@@ -270,15 +270,15 @@ function paintHead(l,cvs,ex,mk){const X0=ex?EXPR[ex]:{e:'open',b:0,m:'closed'},p
     if(l.mask!=='none'){const a=l.maskC,b=l.maskC2;c.fillStyle=a;
       if(l.mask==='ninja'&&!side){c.fillRect(-.17,Y(1.705),.34,.2)}else if(l.mask==='ninja'){c.fillRect(-.17,Y(1.72),.34,.2)}else c.fillRect(-.17,0,.34,.34);
       if(MASKP[l.mask])MASKP[l.mask](c,a,b,side,Y,r);
-      if(!side&&l.mask!=='ninja'){for(const m of[-1,1]){ // eye openings
+      if(!side&&l.mask!=='ninja'&&!(window.NOEYES&&NOEYES.has(l.mask))){for(const m of[-1,1]){ // eye openings
           c.fillStyle=b;if(l.mask==='bird'){for(let i=0;i<5;i++){c.save();c.translate(m*.034,Y(1.730));c.rotate(m*(-.2-i*.33));c.beginPath();c.ellipse(m*.03,-.006,.036-.003*i,.0062,0,0,7);c.fill();c.restore()}}
           if(l.mask==='luchador'){c.beginPath();c.ellipse(m*.032,Y(1.728),.031,.024,m*-.3,0,7);c.fill()}if(l.mask==='demon'){c.beginPath();c.moveTo(m*.010,Y(1.71));c.lineTo(m*.07,Y(1.775));c.lineTo(m*.06,Y(1.705));c.fill();c.beginPath();c.moveTo(m*.02,Y(1.79));c.quadraticCurveTo(m*.05,Y(1.80),m*.05,Y(1.85));c.quadraticCurveTo(m*.065,Y(1.81),m*.04,Y(1.775));c.fill()}
           if(l.mask==='robot'){c.strokeStyle=b;c.lineWidth=.002;for(let i=0;i<5;i++){c.beginPath();c.moveTo(m*(.02+i*.012),Y(1.84));c.lineTo(m*(.02+i*.012),Y(1.77+i*.006));c.lineTo(m*.08,Y(1.75-i*.012));c.stroke()}}
           c.fillStyle='#120c0a';c.beginPath();c.ellipse(m*.0315,Y(1.7265),.020,.0135,m*-.16,0,7);c.fill()}
         if(l.mask==='bird'){c.fillStyle='#f0b429';c.beginPath();c.moveTo(-.017,Y(1.742));c.quadraticCurveTo(0,Y(1.76),.017,Y(1.742));c.lineTo(.0065,Y(1.674));c.lineTo(-.0065,Y(1.674));c.fill()}
-        c.fillStyle=b;ell(0,1.6495,.0345,.0195);c.fillStyle=sk;ell(0,1.6495,.0295,.0150);c.fillStyle=mixc(sk,'#8a2f28',.38);ell(0,1.6495,.0262,.0100);c.fillStyle=X0.m!=='closed'?'#250606':'rgba(40,8,6,.85)';ell(0,1.6494,.0205,{open:.0052,grit:.0046,slack:.0036,smile:.0030,closed:.0012}[X0.m]);if(X0.m==='open'||X0.m==='grit'||X0.m==='smile'){c.fillStyle='#e9dfcc';const h=X0.m==='open'?.0016:.0021;ell(0,1.6500+(X0.m==='open'?.0018:.0006),.0150,h);if(X0.m==='grit')ell(0,1.6474,.0135,.0015)}}
+        const nl=window.NOLIPS&&NOLIPS.has(l.mask);if(nl){if(X0.m!=='closed'){c.fillStyle='#120406';ell(0,1.6494,.0215,{open:.0062,grit:.0046,slack:.0036,smile:.0030}[X0.m]);if(X0.m==='grit'||X0.m==='open'){c.fillStyle='#e9dfcc';ell(0,1.6512,.0150,.0016)}}}else{c.fillStyle=b;ell(0,1.6495,.0345,.0195);c.fillStyle=sk;ell(0,1.6495,.0295,.0150);c.fillStyle=mixc(sk,'#8a2f28',.38);ell(0,1.6495,.0262,.0100);c.fillStyle=X0.m!=='closed'?'#250606':'rgba(40,8,6,.85)';ell(0,1.6494,.0205,{open:.0052,grit:.0046,slack:.0036,smile:.0030,closed:.0012}[X0.m]);if(X0.m==='open'||X0.m==='grit'||X0.m==='smile'){c.fillStyle='#e9dfcc';const h=X0.m==='open'?.0016:.0021;ell(0,1.6500+(X0.m==='open'?.0018:.0006),.0150,h);if(X0.m==='grit')ell(0,1.6474,.0135,.0015)}}}
       if(side&&l.mask!=='ninja'){c.strokeStyle=b;c.lineWidth=.0035;for(let y=1.60;y<1.82;y+=.018){c.beginPath();c.moveTo(-.013,Y(y));c.lineTo(.013,Y(y+.012));c.moveTo(.013,Y(y));c.lineTo(-.013,Y(y+.012));c.stroke()}c.fillStyle=b;c.fillRect(-.022,Y(1.83),.003,.24);c.fillRect(.019,Y(1.83),.003,.24)}}
-    if(!side){ // eyes and brows
+    if(!side&&!(window.NOEYES&&NOEYES.has(l.mask))){ // eyes and brows
       const D=k=>+l[k]||0,lid=1-.30*D('el'),lash='#160806',fold=mixc(sk,'#3a1008',.62),paintSk=l.mask==='none'&&['skull','cracks','clown','half'].includes(l.paint);
       for(const m of[-1,1]){const ex=m*.0312,ey=1.7265,a=.0148,I=[ex-m*a,ey-.0016],T=[ex+m*a,ey+.0014]; // inner corner, outer corner
         if(pain){const p=X0.e==='pinch';c.strokeStyle=lash;c.lineCap='round';c.lineWidth=.0034;c.beginPath();c.moveTo(I[0],Y(I[1]+(p?-.001:.001)));c.quadraticCurveTo(ex,Y(ey-(p?.0010:.0068)),T[0],Y(T[1]-(p?.002:0)));c.stroke();if(f){c.lineWidth=.0018;for(const q of[.55,.85]){c.beginPath();c.moveTo(ex+m*a*q,Y(ey-.003*(1-q)));c.lineTo(ex+m*(a*q+.0035),Y(ey-.0055));c.stroke()}}
@@ -350,11 +350,11 @@ const INK={on:false,m:null,all:new Set()};
 function inkMaterial(rg,s,head){const m=new THREE.MeshBasicMaterial({color:new THREE.Color('#0d0605'),side:THREE.BackSide,toneMapped:false,fog:true});m.customProgramCacheKey=()=>'ink'+(rg?1:0)+(head?1:0);m.onBeforeCompile=q=>{q.uniforms.uJaw=head||{value:0};q.uniforms.uS={value:s};if(rg)swayVS(q,rg);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+(head?'attribute float part;attribute vec3 rest;':'')+'uniform float uJaw,uS;').replace('#include <begin_vertex>','#include <begin_vertex>\n'+(head?'if(part>.5){float jw=smoothstep(1.654,1.640,rest.y)*smoothstep(-.03,.05,rest.z)*smoothstep(1.575,1.60,rest.y);transformed.y-=uJaw*jw*.017*uS;transformed.z-=uJaw*jw*.005*uS;}':'')).replace('#include <project_vertex>','{float vd=-(modelViewMatrix*vec4(transformed,1.)).z;transformed+=normalize(objectNormal)*(.0012+.00105*clamp(vd,1.,9.))'+(head?'*(part>.5?.72:1.)':'')+';}\n#include <project_vertex>')};return m}
 const swayVS=(s,rg)=>{if(!rg)return;Object.assign(s.uniforms,rg.sw);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float loose;uniform vec3 uSway;uniform float uFl,uTm;').replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=loose*(uSway+vec3(sin(uTm*11.+position.y*24.+position.x*13.),0.,cos(uTm*9.+position.y*21.+position.z*15.))*uFl);')};
 function bodyMaterial(tex,scale,rg){
-  const u={tBody:{value:tex.tb},tMask:{value:tex.tm},tHead:{value:tex.th},tFace:{value:tex.tf},uFA:{value:-1},uFB:{value:-1},uFM:{value:0},uJaw:{value:0},tHM:{value:tex.thm},tDet:{value:detailTex()},uSweat:{value:.15},uHurt:{value:0},uS:{value:scale},uFlash:{value:0},uGlow:{value:new THREE.Color(0)},uFx:{value:new Float32Array(10)},uJg:{value:new THREE.Vector3()},uCoat:{value:0}};
+  const u={tBody:{value:tex.tb},tMask:{value:tex.tm},tHead:{value:tex.th},tFace:{value:tex.tf},uFA:{value:-1},uFB:{value:-1},uFM:{value:0},uJaw:{value:0},tHM:{value:tex.thm},tDet:{value:detailTex()},uSweat:{value:.15},uHurt:{value:0},uS:{value:scale},uFlash:{value:0},uGlow:{value:new THREE.Color(0)},uFx:{value:new Float32Array(10)},uJg:{value:new THREE.Vector3()},uCoat:{value:0},uEye:{value:new THREE.Color(0)}};
   const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6,metalness:0,envMapIntensity:.55});m.userData.u=u;
   m.customProgramCacheKey=()=>'body'+(rg?1:0);m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);swayVS(s,rg);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float ao;attribute float part;attribute vec3 rest;varying vec3 vR;varying vec3 vRN;varying float vA;varying float vP;uniform float uS,uJaw,uCoat,uFx[10];uniform vec3 uJg;attribute vec3 flx;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normal*(uFx[int(flx.x+.5)]*flx.y*.0135*uS)+uJg*flx.z;if(uCoat>0.)transformed-=normal*.030*uS*smoothstep(uCoat+.02,uCoat+.14,rest.y)*smoothstep(.98,.90,rest.y)*step(abs(rest.x),.36);vR=rest;vRN=normal;vA=ao;vP=part;if(part>.5){float jw=smoothstep(1.6525,1.6462,vR.y)*smoothstep(-.03,.05,vR.z)*smoothstep(1.575,1.60,vR.y);transformed.y-=uJaw*jw*.017*uS;transformed.z-=uJaw*jw*.005*uS;}');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tBody,tMask,tHead,tFace,tHM,tDet;uniform float uFA,uFB,uFM,uSweat,uHurt,uFlash,uJaw;uniform vec3 uGlow;varying vec3 vR;varying vec3 vRN;varying float vA;varying float vP;vec4 gM;\nvec3 face(float i,vec3 n,vec2 q){if(i<-.5)return n;vec2 u=(vec2(mod(i,3.),2.-floor(i/3.))+clamp(q,.004,.996))/vec2(3.,3.);return texture2D(tFace,u).rgb;}')
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tBody,tMask,tHead,tFace,tHM,tDet;uniform float uFA,uFB,uFM,uSweat,uHurt,uFlash,uJaw;uniform vec3 uGlow,uEye;varying vec3 vR;varying vec3 vRN;varying float vA;varying float vP;vec4 gM;\nvec3 face(float i,vec3 n,vec2 q){if(i<-.5)return n;vec2 u=(vec2(mod(i,3.),2.-floor(i/3.))+clamp(q,.004,.996))/vec2(3.,3.);return texture2D(tFace,u).rgb;}')
     .replace('#include <map_fragment>',`
       float fb=smoothstep(-.10,.10,normalize(vRN).z);vec3 C;
       if(vP<.5){vec2 a=vec2((vR.x+.8)/3.2,vR.y/1.6),b=vec2((-vR.x+.8)/3.2+.5,vR.y/1.6);
@@ -372,7 +372,7 @@ function bodyMaterial(tex,scale,rg){
       vec3 T=normalize(cross(vec3(0.,1.,0.),normal)+vec3(1e-4,0.,0.)),B=cross(normal,T);float sk=1.-smoothstep(.1,.4,gM.g);
       vec2 g=d.xy*.17*sk*(1.-.6*step(.5,vP))+d2.zw*.75*ck;normal=normalize(normal+T*g.x+B*g.y);}`)
     .replace('#include <emissivemap_fragment>',`{float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);float sk=1.-smoothstep(.1,.4,gM.g);
-      totalEmissiveRadiance+=diffuseColor.rgb*(vec3(.42,.20,.12)*fr+vec3(.055,.030,.020))*sk*vA+uGlow*fr*1.4+vec3(1.,.9,.8)*uFlash*fr;}`)};
+      if(vP>.5&&uEye.r+uEye.g+uEye.b>0.){vec2 e=vec2((abs(vR.x)-.0315)/.0135,(vR.y-1.7268)/.0070);float bl=uFB>-.5&&(uFB<.5||abs(uFB-1.)<.5||abs(uFB-5.)<.5)?1.-uFM:1.;totalEmissiveRadiance+=uEye*bl*step(0.,vRN.z)*(1.6*(1.-smoothstep(.15,1.,length(e)))+.10*(1.-smoothstep(.6,2.6,length(e))));}totalEmissiveRadiance+=diffuseColor.rgb*(vec3(.42,.20,.12)*fr+vec3(.055,.030,.020))*sk*vA+uGlow*fr*1.4+vec3(1.,.9,.8)*uFlash*fr;}`)};
   return m}
 // a bandana: folded band, crossed creases, and a printed border of rings and drops
 const PRINT=`{float a=atan(vR.x,vR.z+.02),h=vR.y-1.775;vec2 g=vec2(a*3.2,h*34.);vec2 c=fract(g+vec2(floor(g.y)*.5,0.))-.5;float d=length(c*vec2(1.,1.)),ink=smoothstep(.05,.0,abs(d-.27)-.045)+smoothstep(.13,.08,d);float sp=smoothstep(.10,.05,length(fract(g*2.+.5)-.5))*.6;

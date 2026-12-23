@@ -38,7 +38,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | --- | --- | --- | --- |
 | **A** | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | Action and strategy | `games/acceptable-losses/` |
 |  | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | Racing | `games/apex-rally/` |
-| **B** | **Bedlam '99** Fast, brutal masked wrestling: 67 brawlers (20 giants), 416 moves, 84 match types, nine arenas, 55 backstage rooms and 27 weapons | Action and strategy | `games/bedlam-99/` |
+| **B** | **Bedlam '99** Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 84 match types, nine arenas, 55 backstage rooms and over 500 weapons | Action and strategy | `games/bedlam-99/` |
 | **C** | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
 |  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
 |  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |

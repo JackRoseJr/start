@@ -225,6 +225,25 @@ function hairField(b){const s=b.hair,P=[],cut=[];let low=1.66;
   if(HT==='spines')for(let i=0;i<6;i++){const a=-.55+i*.42,y=1.760+Math.cos(a)*.094,z=-.012-Math.sin(a)*.112;hat.push(C([0,y-.006,z],[0,1.760+Math.cos(a)*.150,-.012-Math.sin(a)*.168],.014,.003,.004));if(i<5&&i>0)hat.push(C([.052,1.762+Math.cos(a)*.070,-.012-Math.sin(a)*.090],[.086,1.762+Math.cos(a)*.118,-.012-Math.sin(a)*.130],.011,.003,.004))}
   if(HT==='plume')for(let i=0;i<4;i++){const a=.10+i*.30,L=.215-i*.030;hat.push(C([.012+i*.012,1.822,-.045],[.012+Math.sin(a)*L*.6,1.822+Math.cos(a)*L*.6,-.075],.012,.020,.006),C([.012+Math.sin(a)*L*.6,1.822+Math.cos(a)*L*.6,-.075],[.012+Math.sin(a)*L,1.822+Math.cos(a)*L,-.100],.020,.005,.006))}
   if(HT==='gills')for(let i=0;i<3;i++){const a=1.10-i*.55,y=1.745+(1-i)*.030,X=.080+.03*(i===1);hat.push(C([.072,y,-.020],[.072+Math.sin(1.57-(1-i)*.5)*.085,y+(1-i)*.040+.012,-.040],.014,.010,.006),E([.150,y+(1-i)*.036+.012,-.040],[.022,.018,.010],.014))}
+  if(HT==='witch')hat.push(E([0,1.800,-.012],[.195,.010,.210],.012),C([0,1.800,-.012],[0,1.985,-.045],.098,.040,.012),C([0,1.985,-.045],[0,2.085,-.115],.040,.006,.01));
+  if(HT==='stem')hat.push(C([0,1.838,-.012],[0,1.880,-.020],.032,.017,.014),C([0,1.880,-.020],[0,1.925,-.055],.017,.014,.01),C([.02,1.846,-.012],[.052,1.838,.012],.010,.004,.01));
+  if(HT==='spiderlegs')for(let i=0;i<4;i++){const z=.052-i*.044,o=(1.5-i)*.045;hat.push(C([.052,1.806,z],[.118,1.892-.008*i,z+o],.010,.0075,.006),C([.118,1.892-.008*i,z+o],[.186,1.846-.01*i,z+o*2.1],.0075,.0035,.004))}
+  if(HT==='ramhorns'){let p=null;for(let i=0;i<=9;i++){const t=.25+i*.62,q=.066-.0042*i,c=[.074+.0085*i,1.800+Math.sin(t+1.2)*q,-.040-Math.cos(t+1.2)*q],R=.024-.0021*i;if(p)hat.push(C(p[0],c,p[1],R,.004));p=[c,R]}}
+  if(HT==='candle')hat.push(C([0,1.836,-.012],[0,1.945,-.012],.024,.021,.012),E([0,1.842,-.012],[.052,.016,.056],.012),C([.022,1.915,-.012],[.026,1.870,-.012],.007,.009,.005),C([0,1.945,-.012],[0,1.962,-.012],.0032,.0028,.002),E([0,1.982,-.012],[.0085,.020,.0085],.003));
+  if(HT==='chef')hat.push(C([0,1.812,-.012],[0,1.868,-.012],.092,.090,.012),E([0,1.925,-.014],[.128,.060,.128],.03),E([.062,1.945,.030],[.060,.045,.060],.03),E([-.062,1.945,.030],[.060,.045,.060],.03),E([0,1.950,-.070],[.075,.045,.060],.03));
+  if(HT==='mane')for(let i=0;i<13;i++){const a=i*.262,s=Math.sin(a),c=Math.cos(a);hat.push(C([s*.078,1.742+c*.092,-.018],[s*(.150+.014*(i%2)),1.742+c*(.160+.014*(i%2)),-.050],.036,.012,.016))}
+  if(HT==='snakes')for(let i=0;i<7;i++){const a=i*.40,s=Math.sin(a),c=Math.cos(a),k=(i%2?1:-1),z=-.012+.030*(i%3-1),A=[s*.070,1.770+c*.076,z],Bq=[s*.105+c*.018*k,1.770+c*.118-s*.018*k,z+.018],D2=[s*.150-c*.014*k,1.770+c*.156+s*.014*k,z+.006];hat.push(C(A,Bq,.014,.012,.008),C(Bq,D2,.012,.010,.008),E([D2[0]+s*.012,D2[1]+c*.012,D2[2]+.012],[.013,.013,.019],.006))}
+  if(HT==='jesterhat')hat.push(E([0,1.800,-.012],[.088,.066,.108],.012),C([.040,1.830,-.012],[.120,1.905,-.010],.040,.022,.02),C([.120,1.905,-.010],[.178,1.850,-.005],.022,.010,.012),E([.182,1.836,-.005],[.017,.017,.017],.003),C([0,1.850,-.030],[0,1.935,-.090],.036,.020,.02),C([0,1.935,-.090],[0,1.890,-.150],.020,.010,.012),E([0,1.876,-.153],[.017,.017,.017],.003));
+  if(HT==='antlers')hat.push(C([.036,1.824,-.010],[.098,1.915,-.030],.013,.010,.006),C([.098,1.915,-.030],[.150,2.010,-.010],.010,.006,.004),C([.072,1.878,-.022],[.070,1.955,.030],.008,.004,.004),C([.108,1.930,-.028],[.172,1.935,.010],.008,.004,.004),C([.128,1.968,-.020],[.108,2.030,.005],.007,.004,.004));
+  if(HT==='propeller')hat.push(E([0,1.798,-.013],[.086,.082,.107],.01),C([0,1.872,-.012],[0,1.905,-.012],.006,.006,.004),C([.012,1.908,-.012],[.110,1.912,-.012],.012,.016,.006),E([0,1.910,-.012],[.012,.012,.012],.004));
+  if(HT==='laurel')for(let i=0;i<9;i++){const a=.35+i*.30,s=Math.sin(a),c=Math.cos(a);hat.push(C([s*.086,1.790,-.012+c*.108],[s*.098,1.818,-.012+c*.118-.014],.013,.004,.006))}
+  if(HT==='tentacles')for(let i=0;i<6;i++){const a=.95+i*.44,s=Math.sin(a),c=Math.cos(a),k=i%2?.018:-.012;hat.push(C([s*.066,1.800,-.012+c*.082],[s*.098,1.742,-.020+c*.120],.028,.024,.016),C([s*.098,1.742,-.020+c*.120],[s*.108+k,1.660,-.030+c*.128],.024,.017,.014),C([s*.108+k,1.660,-.030+c*.128],[s*.124-k,1.585,-.040+c*.140],.017,.007,.012))}
+  if(HT==='tentacles')hat.push(E([0,1.800,-.020],[.080,.064,.100],.02));
+  if(HT==='plunger')hat.push(E([0,1.850,-.012],[.056,.034,.056],.012),C([0,1.880,-.012],[0,2.110,-.012],.0115,.0115,.008));
+  if(HT==='eyestalks')hat.push(C([.036,1.822,.020],[.066,1.905,.040],.0110,.0085,.008),E([.070,1.922,.045],[.024,.024,.024],.006));
+  if(HT==='knobs')hat.push(C([.080,1.760,-.010],[.122,1.768,-.010],.016,.013,.006),E([.128,1.769,-.010],[.012,.026,.026],.005),C([0,1.845,-.012],[0,1.880,-.012],.024,.018,.006));
+  if(HT==='tricorn')hat.push(E([0,1.812,-.012],[.090,.072,.110],.01));
+  if(HT==='hood')hat.push(E([0,1.745,-.020],[.104,.128,.126],.03),C([0,1.66,-.040],[0,1.610,-.050],.098,.108,.04));
   const field=(X,y,z)=>{const x=Math.abs(X);let d=1e3;
     if(P.length){for(const p of P)d=d>900?pd(p,x,y,z):smin(d,pd(p,x,y,z),p.k);
       const st={flat:.001,short:.001,topknot:.001,undercut:.0014,spikes:.0008,braids:.0012,afro:.0042,curls:.0060}[s]??.0022;
@@ -241,7 +260,9 @@ function hairField(b){const s=b.hair,P=[],cut=[];let low=1.66;
     return d};
   const hf=(x,y,z)=>{const X=Math.abs(x);let e=1e3;for(const p of hat)e=e>900?pd(p,X,y,z):smin(e,pd(p,X,y,z),p.k);
     if(b.hat==='cap'){const bill=smax(Math.abs(y-(1.797-(z-.08)*.30-x*x*4.2))-.0074,(Math.hypot(x/.078,(z-.085)/.108)-1)*.078,.006);e=Math.min(pd(hat[0],X,y,z),bill);e=Math.max(e,1.776-(z>.06?.01:0)-y)}
-    if(b.hat==='rain')e=Math.max(e,1.768-y);
+    if(b.hat==='rain')e=Math.max(e,1.768-y);if(HT==='witch')e=Math.max(e,1.782-y);if(HT==='jesterhat')e=Math.max(e,y<1.79&&x<.12?1.790-y:-1);if(HT==='propeller')e=Math.max(e,1.780-y);if(HT==='chef')e=Math.max(e,1.788-y);
+    if(HT==='tricorn'){const a=Math.atan2(X,z+.012),r=Math.hypot(x,(z+.012)*.94),up=.100*sstep(.095,.185,r)*Math.pow(Math.abs(Math.cos(a*1.5)),.7);e=Math.max(e,1.780-y);e=Math.min(e,Math.max(Math.abs(y-(1.795+up))-.0058,r-.176-.020*(1-Math.abs(Math.cos(a*1.5))))*.72)}
+    if(HT==='hood'){e=Math.abs(e+.004)-.0062;const o=(Math.hypot(x/.070,(y-1.712)/.106)-1)*.070;e=smax(e,z>-.02?-o:-1,.006);e=Math.max(e,1.600-y)}
     if(HT==='cowboy'){e=smin(e,1e2,.01);const br=Math.abs(y-(1.796+x*x*3.4-Math.max(0,z)*.10))-.0055,rr=(Math.hypot(x/.172,(z+.012)/.205)-1)*.17;e=Math.min(pd(hat[0],X,y,z),Math.max(br,rr));e=smax(e,-(Math.hypot(x,(y-1.925)*1.0)-.020),.02);e=Math.max(e,1.784-y)}
     if(HT==='beanie')e=Math.max(e,1.768-y);if(HT==='hardhat'||HT==='miner'||HT==='tophat')e=Math.max(e,1.780-y);
     if(HT==='crown'){const a=Math.atan2(X,z+.012);e=Math.max(e,1.788-y,y-(1.816+.034*Math.abs(Math.cos(a*4))));e=Math.max(e,-(Math.hypot(x/.079,(z+.012)/.098)-1)*.09)}
@@ -251,13 +272,19 @@ function hairField(b){const s=b.hair,P=[],cut=[];let low=1.66;
   const gr=[],GT=b.gear;
   if(GT==='shades'||GT==='round'||GT==='visor'){if(GT==='visor')gr.push(E([.026,1.7275,.098],[.046,.0135,.0095],.006));else gr.push(E([.0315,1.7265,.1005],GT==='round'?[.0185,.0175,.0055]:[.0245,.0150,.0060],.003));gr.push(C([0,1.733,.108],[.014,1.731,.104],.0032,.0032,.004),C([.054,1.731,.088],[.084,1.732,-.005],.0034,.0034,.004))}
   if(GT==='goggles')gr.push(E([.031,1.728,.098],[.0275,.0225,.0140],.004),C([0,1.731,.108],[.012,1.731,.105],.005,.005,.004),C([.055,1.729,.082],[.086,1.733,-.01],.0075,.0075,.004),C([.086,1.733,-.01],[0,1.738,-.112],.0075,.0075,.01));
+  if(GT==='horn')gr.push(C([0,1.688,.105],[0,1.716,.165],.024,.017,.010),C([0,1.716,.165],[0,1.772,.200],.017,.003,.010));
+  if(GT==='tusks')gr.push(C([.026,1.640,.098],[.040,1.644,.132],.0095,.0085,.006),C([.040,1.644,.132],[.046,1.688,.142],.0085,.0025,.006));
+  if(GT==='filter')gr.push(C([0,1.660,.095],[0,1.645,.135],.027,.027,.006),C([0,1.645,.135],[0,1.640,.150],.031,.031,.004));
+  if(GT==='phones')gr.push(E([.086,1.722,-.010],[.020,.034,.032],.010),C([0,1.862,-.012],[.052,1.846,-.012],.010,.010,.006),C([.052,1.846,-.012],[.088,1.790,-.012],.010,.010,.006),C([.088,1.790,-.012],[.092,1.740,-.012],.010,.012,.006));
+  if(GT==='beak')gr.push(C([0,1.706,.092],[0,1.690,.175],.036,.020,.012),C([0,1.690,.175],[0,1.640,.262],.020,.0045,.012));
+  if(GT==='snout')gr.push(E([0,1.672,.108],[.028,.021,.046],.012),E([0,1.683,.150],[.0125,.0095,.0095],.006));
   if(GT==='headset')gr.push(E([.086,1.722,-.006],[.011,.026,.024],.004),C([.084,1.735,-.006],[.062,1.862,-.006],.005,.005,.01),C([.062,1.862,-.006],[0,1.888,-.006],.005,.005,.01));
   const gf=(X,y,z)=>{const x=Math.abs(X);let e=1e3;for(const p of gr)e=e>900?pd(p,x,y,z):smin(e,pd(p,x,y,z),p.k);
     if(GT==='headset'){const m=pd(C([.088,1.712,.0],[.052,1.652,.092],.0032,.0032),X,y,z);e=Math.min(e,m,pd(E([.040,1.650,.104],[.011,.008,.009]),X,y,z))}
     if(GT==='patch'){e=Math.min(pd(E([.0315,1.7265,.0995],[.0215,.0185,.0060]),X,y,z),1e3);const st=Math.abs((y-1.742)-X*.42)-.0035,R=E([0,1.742,-.010],[.0790,.090,.1045]);e=Math.min(e,Math.max(st,Math.abs(pd(R,X,y,z))-.0032,y-1.80,1.69-y))}
     if(GT==='bandit'){e=Math.max(Math.abs(b.raw(X,y,z)-.004)-.0038,y-1.698-(z>.09?.004:0),1.585-y+Math.max(0,.05-z)*.3)}return e};
   const gear=GT&&GT!=='none'?gf:null;
-  return{f:field,gear,hat:hat.length?hf:null,has:P.length+D.length+M.length>0,low}}
+  return{f:field,gear,hat:hat.length?hf:null,has:P.length+D.length+M.length>0,low,hatBox:{witch:[[-.24,1.76,-.27],[.24,2.12,.25]],hood:[[-.15,1.58,-.21],[.15,1.90,.15]],chef:[[-.17,1.76,-.17],[.17,2.03,.14]],mane:[[-.21,1.55,-.12],[.21,1.95,.05]],snakes:[[-.20,1.68,-.08],[.20,1.98,.08]],jesterhat:[[-.21,1.76,-.19],[.21,1.98,.12]],antlers:[[-.20,1.79,-.07],[.20,2.06,.06]],plunger:[[-.08,1.80,-.09],[.08,2.14,.07]],eyestalks:[[-.12,1.79,-.02],[.12,1.97,.09]],tentacles:[[-.19,1.56,-.22],[.19,1.89,.11]],spiderlegs:[[-.21,1.76,-.24],[.21,1.93,.25]]}[HT],gearBox:{beak:[[-.10,1.60,.02],[.10,1.79,.30]],horn:[[-.05,1.64,.05],[.05,1.80,.23]],tusks:[[-.08,1.60,.06],[.08,1.71,.17]],filter:[[-.05,1.59,.05],[.05,1.71,.17]],phones:[[-.13,1.66,-.08],[.13,1.89,.05]],snout:[[-.06,1.60,.04],[.06,1.72,.19]]}[GT]}}
 
 /* ---------- surface nets ---------- */
 function net(f,lo,hi,h){
@@ -370,8 +397,8 @@ function sculptBody(b,q=1){
   const F=bodyField(b),J=F.J,W=J.wr,hb=.0125*q,hd=.0056*q,hh=.0068*q,wx=(J.wr[0]+J.kn[0])/2-.035;
 const FW=faceWarp(F.b),J_=J,body=humanBody(F,FW),out={body,J,hair:null,hat:null};
   F.b.raw=F.raw;const H=hairField(F.b);if(H.has){const m=net(H.f,[-.19,H.low-.06,-.23],[.19,1.97,.19],.0066*q);if(m.idx.length){finish(m,H.f,.0066*q,1);weigh(m,J,'hair');m.part=0;out.hair=merge([m])}}
-  if(H.hat){const m=net(H.hat,[-.215,1.675,-.25],[.215,2.0,.23],.006*q);finish(m,H.hat,.006,0);weigh(m,J,'hair');for(let i=0;i<m.si.length;i+=4){m.si[i]=4;m.sw[i]=1;m.sw[i+1]=m.sw[i+2]=m.sw[i+3]=0}out.hat=merge([m])}
-  if(H.gear){const m=net(H.gear,[-.115,1.56,-.135],[.115,1.91,.135],.0046*q);if(m.idx.length){finish(m,H.gear,.0046,0);weigh(m,J,'hair');for(let i=0;i<m.si.length;i+=4){m.si[i]=4;m.sw[i]=1;m.sw[i+1]=m.sw[i+2]=m.sw[i+3]=0}out.gear=merge([m])}}
+  if(H.hat){const m=net(H.hat,H.hatBox?H.hatBox[0]:[-.215,1.675,-.25],H.hatBox?H.hatBox[1]:[.215,2.0,.23],.006*q);finish(m,H.hat,.006,0);weigh(m,J,'hair');for(let i=0;i<m.si.length;i+=4){m.si[i]=4;m.sw[i]=1;m.sw[i+1]=m.sw[i+2]=m.sw[i+3]=0}out.hat=merge([m])}
+  if(H.gear){const m=net(H.gear,H.gearBox?H.gearBox[0]:[-.115,1.56,-.135],H.gearBox?H.gearBox[1]:[.115,1.91,.135],.0046*q);if(m.idx.length){finish(m,H.gear,.0046,0);weigh(m,J,'hair');for(let i=0;i<m.si.length;i+=4){m.si[i]=4;m.sw[i]=1;m.sw[i+1]=m.sw[i+2]=m.sw[i+3]=0}out.gear=merge([m])}}
   const FM=b.over||b.skirt?Object.assign({},F,{f:meshField(body,F),ex:girth(body)}):F;if(b.over&&LAYERS[b.over]){const m=layerMesh(FM,b.over,q);if(m)out.over=merge([m])}if(b.skirt&&LAYERS[b.skirt]){const L=LAYERS[b.skirt],m=layerMesh(FM,b.skirt,q);if(m)out.skirt=merge([m]);
     // legs hidden by the skirt are slimmed a little so they never poke through it
     const p=body.pos,A=J.hip,K=J.knee;for(let i=0;i<p.length;i+=3){const y=p[i+1];if(y>.97||y<L.hem+.02||Math.abs(p[i])>A[0]+.16)continue;const u=clamp((A[1]-y)/(A[1]-K[1]),0,1),k=.24*sstep(L.hem+.02,L.hem+.12,y)*(1-sstep(.90,.97,y)),cx=(A[0]+(K[0]-A[0])*u)*(p[i]<0?-1:1),cz=A[2]+(K[2]-A[2])*u;p[i]-=(p[i]-cx)*k;p[i+2]-=(p[i+2]-cz)*k}}

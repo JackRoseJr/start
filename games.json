@@ -5652,7 +5652,7 @@
       "manual": "manuals/books/bedlam-99.txt",
       "claude": "https://claude.ai/artifact/Kx2X2gEDJEttHJkzVG11Zq",
       "exit": "own",
-      "tagline": "Masked wrestling at full speed: 67 brawlers, twenty of them giants, and a stage that is already on fire.",
+      "tagline": "Masked wrestling at full speed: 192 brawlers in fourteen crews, 31 giants, and a stage that is already on fire.",
       "kind": "game",
       "categories": [
         "Action and strategy"
@@ -5683,7 +5683,7 @@
         "Wrestling",
         "Fighting"
       ],
-      "version": "4.3",
+      "version": "5.0",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5739,20 +5739,21 @@
         ]
       ],
       "about": [
-        "A fast, hard-hitting wrestling game in the spirit of the late 1990s, with its own brawlers, venues, moves and music. Everybody wears a mask. The crowd throws weapons into the ring, tables catch fire, and there are no disqualifications. Launch people into the air and keep hitting, or save three finisher marks for an Overkill that takes the ring with it.",
+        "A fast, hard-hitting wrestling game in the spirit of the late 1990s, with its own brawlers, venues, moves and music. Everybody wears a mask. Weapons are propped around the ring, a different set every night, tables catch fire, and there are no disqualifications. Launch people into the air and keep hitting, or save three finisher marks for an Overkill that takes the ring with it.",
         "Pick from 84 kinds of match, from a plain one on one to exploding barbed wire, flaming tables, light tubes, a ring that blows up every minute, and mask against mask, where the loser is unmasked. Fight in nine arenas, on a freight dock with a live train, or through 55 backstage rooms.",
         "Play two 12-week seasons with story scenes and choices, climb the title run, or build your own brawler from the mask to the finisher. One or two players. Comic violence: bruises, sparks and broken furniture."
       ],
       "features": [
-        "67 masked brawlers, 20 of them giants",
+        "192 masked brawlers in 14 crews",
+        "31 giants and 25 horror brawlers",
         "Realistic bodies that bend, flex and move",
-        "416 moves",
+        "555 moves",
         "10 taunts for every brawler",
-        "Entrances with cars, cannons and fire",
+        "Entrances with cars, cannons, coffins and bats",
         "41 challenges",
         "84 match types",
         "9 arenas, 55 backstage rooms",
-        "27 weapons",
+        "Over 500 weapons, found around the ring",
         "2 seasons",
         "Create a brawler",
         "2 players"
@@ -5800,7 +5801,7 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code, except that the brawlers' bodies are shaped from the MakeHuman base human model (CC0, public domain). 3D drawing uses three.js (MIT). The Anton and Barlow Condensed typefaces are under the SIL Open Font License 1.1, and Permanent Marker is under the Apache License 2.0.",
-      "readme": "Fast, brutal masked wrestling: 67 brawlers (20 giants), 416 moves, 84 match types, nine arenas, 55 backstage rooms and 27 weapons"
+      "readme": "Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 84 match types, nine arenas, 55 backstage rooms and over 500 weapons"
     },
     {
       "id": "seventh-chime",
