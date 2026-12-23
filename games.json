@@ -5278,7 +5278,7 @@
         "3D platformer",
         "Retro"
       ],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5349,6 +5349,7 @@
         "68 prisms, extra endings",
         "5 art styles, switch any time",
         "Remaster look, up to 4K",
+        "Birds, flags and wind-up toys beside every path",
         "Gentle mode",
         "Saves as you go"
       ],
@@ -5371,7 +5372,7 @@
         [
           "Crouch, slide, body slam (Zuzu 2 and 3)",
           "B, L1 or L2",
-          "C, L or Ctrl"
+          "C or L"
         ],
         [
           "Change art style",
@@ -5384,7 +5385,7 @@
           "Esc or P"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Galindo and Grandstander typefaces are under the SIL Open Font License 1.1.",
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Galindo, Grandstander and Barlow Condensed typefaces are under the SIL Open Font License 1.1.",
       "readme": "A cozy 3D platformer trilogy starring a honey badger: 68 levels, 14 bosses and five art styles"
     },
     {

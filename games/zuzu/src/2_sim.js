@@ -1,5 +1,5 @@
 // ---------- the rules of the world. Nothing here draws or plays sound: it only pushes events ----------
-const HR=.36,HH=1.45,RUN=7.6,JUMP=11.3;
+const HR=.36,HH=1.45,RUN=7.6,JUMP=11.3,SOFT='PQLMKRSJ';
 const BREAK='PQLMKSB',COUNT='PQLMKSBRN';           // parcels that open, and those that count towards a prism
 const FOE={ // stomp and twirl: 1 frees it, 0 hurts you, 2 bounces you off
  crab:{r:.55,h:.7,st:1,tw:1},puffin:{r:.5,h:.8,st:1,tw:1},mine:{r:.6,h:1.1,st:0,tw:2,fly:1},turtle:{r:.6,h:.75,st:3,tw:1},roller:{r:.55,h:1,st:1,tw:1},snap:{r:.5,h:1.5,st:0,tw:1},guard:{r:.5,h:1.5,st:1,tw:2},hog:{r:.55,h:.8,st:0,tw:1},bat:{r:.5,h:.6,st:1,tw:1,fly:1},drone:{r:.5,h:.8,st:1,tw:1,fly:1},barrel:{r:.62,h:1.2,st:2,tw:2},rat:{r:.4,h:.5,st:1,tw:1},stilt:{r:.45,h:2.3,st:1,tw:1}};
@@ -89,17 +89,20 @@ function step(W,I,dt=1/60){const h=W.h,L=W.L;W.t+=dt;if(h.dead){h.dead+=dt;if(h.
   const gr=h.vy>0?(h.jh||h.spr>0?25:h.vy>4?52:34):h.tw>0?15:34;h.spr-=dt;h.vy=max(-22,h.vy-gr*dt);if(fz){h.fvy=damp(h.fvy||0,I.mz*6.2,9,dt);h.vy=h.fvy}else h.fvy=0;h.fl=fz?1:0;
   const N=near(W,h.x,h.z,h.y);if(h.low&&h.hh===HH&&!clear(h,N,h.y))h.hh=.8;h.low=h.hh<HH;let vz=h.vz,vx=h.vx;if(h.belt)vz+=h.belt;
   const sup=h.g;
+  // coming down over a parcel: ease off so you land on it instead of sailing past
+  if(!h.g&&h.vy<0&&!ride&&!fz&&!h.slam&&L.cam!=='out')for(const b of N)if(b.c&&SOFT.includes(b.c.k)&&h.y>=b.y1-.05&&h.y-b.y1<1.35&&h.x>b.x0-.3&&h.x<b.x1+.3&&h.z>b.z0-.3&&h.z<b.z1+.3){h.vx*=.8;h.vz*=.8;vx*=.6;vz*=.6;break}
   // sideways, then forwards, then up and down
-  h.x+=vx*dt;for(const b of N)if(!b.ow&&hit(h,b)){if(sup&&b.y1-h.y<=.42&&!b.c&&clear(h,N,b.y1)){h.y=b.y1;continue}if(b.c&&b.c.k==='N'){boom(W,b.c);continue}if(b.c&&(h.tw>0||h.sl>0)&&BREAK.includes(b.c.k)){brk(W,b.c,'tw');if(b.c.dead)continue}h.x=vx>0?b.x0-HR-.001:b.x1+HR+.001;h.vx=0}
-  h.z+=vz*dt;for(const b of N)if(!b.ow&&hit(h,b)){if(sup&&b.y1-h.y<=.42&&!b.c&&clear(h,N,b.y1)){h.y=b.y1;continue}if(b.c&&b.c.k==='N'){boom(W,b.c);continue}if(b.c&&(h.tw>0||h.sl>0)&&BREAK.includes(b.c.k)){brk(W,b.c,'tw');if(b.c.dead)continue}if((ride||fz)&&b.c&&'PQLMK'.includes(b.c.k)){brk(W,b.c,'st');continue}h.z=vz>0?b.z0-HR-.001:b.z1+HR+.001;h.vz=0;if(ride&&!b.floor)hurt(W,'bump')}
+  h.x+=vx*dt;for(const b of N)if(!b.ow&&hit(h,b)){if(sup&&b.y1-h.y<=.42&&!b.c&&clear(h,N,b.y1)){h.y=b.y1;continue}if(b.c&&b.c.k==='N'){boom(W,b.c);continue}if(b.c&&(h.tw>0||h.sl>0)&&BREAK.includes(b.c.k)){brk(W,b.c,'tw');if(b.c.dead)continue}if(b.c&&!sup&&h.vy<=0&&!h.slam&&SOFT.includes(b.c.k)&&b.y1-h.y<=.4&&clear(h,N,b.y1)){h.y=b.y1;continue}h.x=vx>0?b.x0-HR-.001:b.x1+HR+.001;h.vx=0}
+  h.z+=vz*dt;for(const b of N)if(!b.ow&&hit(h,b)){if(sup&&b.y1-h.y<=.42&&!b.c&&clear(h,N,b.y1)){h.y=b.y1;continue}if(b.c&&b.c.k==='N'){boom(W,b.c);continue}if(b.c&&(h.tw>0||h.sl>0)&&BREAK.includes(b.c.k)){brk(W,b.c,'tw');if(b.c.dead)continue}if(b.c&&!sup&&h.vy<=0&&!h.slam&&SOFT.includes(b.c.k)&&b.y1-h.y<=.4&&clear(h,N,b.y1)){h.y=b.y1;continue}if((ride||fz)&&b.c&&'PQLMK'.includes(b.c.k)){brk(W,b.c,'st');continue}h.z=vz>0?b.z0-HR-.001:b.z1+HR+.001;h.vz=0;if(ride&&!b.floor)hurt(W,'bump')}
   const oy=h.y;h.y+=h.vy*dt;if(fz)h.y=clamp(h.y,fz.y+.25,fz.y+fz.h);h.g=0;h.on=-1;h.ice=0;h.belt=0;let land=null;
-  for(const b of N){if(h.x+HR*.8<b.x0||h.x-HR*.8>b.x1||h.z+HR*.8<b.z0||h.z-HR*.8>b.z1)continue;
+  for(const b of N){const fm=HR*.8+(b.c&&SOFT.includes(b.c.k)&&h.vy<=0?.16:0);if(h.x+fm<b.x0||h.x-fm>b.x1||h.z+fm<b.z0||h.z-fm>b.z1)continue;
     if(h.vy<=0&&h.y<=b.y1&&oy>=b.y1-.34-(b.m?abs(b.m.dy):0)){if(!land||b.y1>land.y1+.01||(abs(b.y1-land.y1)<.01&&b.c&&land.c&&hypot(b.c.x-h.x,b.c.z-h.z)<hypot(land.c.x-h.x,land.c.z-h.z)))land=b}
     else if(h.vy>0&&!b.ow&&h.y+h.hh>b.y0&&oy+h.hh<=b.y0+.3){h.y=b.y0-h.hh;h.vy=-1;if(b.c)b.c.k==='N'?boom(W,b.c):brk(W,b.c,'hd')}}
-  if(land){h.y=land.y1;const c=land.c;
+  if(land){h.y=land.y1;const c=land.c;if(c&&SOFT.includes(c.k)){h.x=clamp(h.x,land.x0-.12,land.x1+.12);h.z=clamp(h.z,land.z0-.12,land.z1+.12)}
     if(c&&c.k==='N'){boom(W,c)}else if(h.slam&&c&&'PQLMR'.includes(c.k)){brk(W,c,'slam');h.vy=-15}
     else if(c&&'PQLMK'.includes(c.k)){if(c.k==='Q'&&(c.n=(c.n||0)+1)<5){figs(W,2);ev(W,'fig',c.x,c.y+1,c.z)}else brk(W,c,'st');h.vy=I.jh?JUMP:7.6;h.jh=1;h.spr=.3;h.coy=0;ev(W,'bounce',h.x,h.y,h.z)}
     else if(c&&(c.k==='S'||c.k==='J')){h.vy=16.6;h.jh=1;h.spr=.7;c.sq=1;h.coy=0;ev(W,'spring',h.x,h.y,h.z)}
+    else if(c&&c.k==='R'&&h.vy<-3){c.n=(c.n||0)+1;if(c.n>=2)brk(W,c,'slam');else{c.sq=1;ev(W,'band',c.x,c.y+1,c.z)}h.vy=I.jh?JUMP:7.6;h.jh=1;h.spr=.3;h.coy=0;ev(W,'bounce',h.x,h.y,h.z)}
     else if(c&&c.k==='B'){const was=c.fuse;brk(W,c,'st');if(!was){h.vy=I.jh?JUMP:7.6;h.jh=1;h.spr=.3;h.coy=0}else{h.vy=0;h.g=1;h.coy=.1}}
     else{if(c&&(c.k==='X'||c.k==='G'))brk(W,c,'st');if(h.slam){h.slam=0;ev(W,'slam',h.x,h.y,h.z);for(const e of W.ents)if(e.t==='c'&&!e.dead&&abs(e.z-h.z)<1.7&&abs(e.x-h.x)<1.7&&abs(e.y-h.y)<.7)brk(W,e,'tw')}else if(h.vy<-9)ev(W,'land',h.x,h.y,h.z);h.vy=0;h.g=1;h.coy=.1;if(land.m)h.on=land.m.id;if(land.ice)h.ice=1;if(land.belt)h.belt=land.belt;if(land.m&&land.m.spr){h.vy=16;h.jh=1;h.spr=.6;h.g=0;ev(W,'spring',h.x,h.y,h.z)}}}
   h.run+=hypot(h.vx,h.vz)*dt;
