@@ -55,12 +55,13 @@ class Rig{
   bonePt(n,off,out){const i=BI[n];return out.copy(off).multiplyScalar(this.s).applyQuaternion(this.rot[i]).add(this.pos[i])}
   /* rp,ry: root (or shared move frame) position and heading */
   solve(o,rp,ry,dt,opp,floorAt){this.ok=1;const v=o.v,s=this.s,st=this.st,ad=this.add;const qr=QA.setFromAxisAngle(T1.set(0,1,0),ry).clone();
-    const P=st.P.set(v[0]*s,v[1]*s,v[2]*s).applyQuaternion(qr).add(rp),Q=st.Q.copy(qr).multiply(eq(QB,v[3],v[4],v[5]));P.y+=ad.y*s;
-    const e=st.e;e[0]=v[6]+ad.b;e[1]=v[7]+ad.t;e[2]=v[8]+ad.s;e[3]=v[9]+ad.hp+this.lookP;e[4]=v[10]+ad.hy+this.look;e[5]=v[11];e[6]=v[12];e[7]=v[13];
+    const P=st.P.set(v[0]*s,v[1]*s,v[2]*s).applyQuaternion(qr).add(rp),Q=st.Q.copy(qr).multiply(eq(QB,v[3],v[4],v[5]));P.y+=ad.y*s;const SX=this.springs?this.springs(dt):null;if(SX){P.x+=SX[6]*s;P.z+=SX[7]*s;P.y+=SX[8]*s*.6}if(this.off)P.add(this.off);
+    const e=st.e;e[0]=v[6]+ad.b;e[1]=v[7]+ad.t;e[2]=v[8]+ad.s;e[3]=v[9]+ad.hp+this.lookP;e[4]=v[10]+ad.hy+this.look;e[5]=v[11];e[6]=v[12];e[7]=v[13];if(SX){e[0]+=SX[0];e[1]+=SX[1];e[2]+=SX[2];e[3]+=SX[3];e[4]+=SX[4];e[5]+=SX[5]}
     let fu=1,F=this.fade;if(F){this.fT+=dt;fu=smooth(this.fT/this.fD);if(this.fT>=this.fD){F=this.fade=null;fu=1}else{const K=.075*(1-Math.exp(-this.fT/.075));F.K=K;P.lerp(MT.copy(F.P).addScaledVector(F.vP,K),1-fu);Q.slerp(MQ.setFromAxisAngle(F.ax,F.wv*K).multiply(F.Q),1-fu);for(let i=0;i<8;i++)e[i]=lerp(F.e[i]+F.vE[i]*K,e[i],fu)}}
     const wg=this.sway(dt,P,qr).p;this.br+=dt*2.1;const bz=clamp(wg[2]*58,-11,11),bx=clamp(wg[0]*50,-9,9),bq=Math.sin(this.br)*.9,E0=[e[0],e[2],e[3]];
-    this.set('hips',P,Q);const p1=T1.copy(this.o.spine).applyQuaternion(Q).add(P).clone(),q1=Q.clone().multiply(eq(QB,(e[0]-bz+bq)*.45,e[1]*.4,(e[2]+bx)*.45));this.set('spine',p1,q1);
-    const p2=T1.copy(this.o.chest).applyQuaternion(q1).add(p1).clone(),q2=q1.clone().multiply(eq(QB,(e[0]-bz+bq)*.55,e[1]*.6,(e[2]+bx)*.55));this.set('chest',p2,q2);
+    let p1,q1,p2,q2;const E1=eq(_q(),(e[0]-bz+bq)*.45,e[1]*.4,(e[2]+bx)*.45),E2=eq(_q(),(e[0]-bz+bq)*.55,e[1]*.6,(e[2]+bx)*.55),fy=this.cap&&!this.noRest?(floorAt?floorAt(P.x,P.z):rp.y):null;
+    /* a trunk rests on its own thickness: heavy people lie higher than thin ones and nobody sinks into the mat */
+    for(let it=0;it<3;it++){this.set('hips',P,Q);p1=T1.copy(this.o.spine).applyQuaternion(Q).add(P).clone();q1=Q.clone().multiply(E1);this.set('spine',p1,q1);p2=T1.copy(this.o.chest).applyQuaternion(q1).add(p1).clone();q2=q1.clone().multiply(E2);this.set('chest',p2,q2);if(fy==null||P.y-fy>.45*s&&p2.y-fy>.45*s)break;let up=0;for(const n of['hips','spine','chest']){const c=this.cap[n],R=this.rot[c.b],d=T3.set(0,-1,0).applyQuaternion(MQ.copy(R).invert()),sp=c.r*.90*s*Math.hypot(d.x*c.k,d.y*.55,d.z),y=T4.copy(c.e).multiplyScalar(.5*s).applyQuaternion(R).add(this.pos[c.b]).y;up=Math.max(up,fy+sp-y)}if(up<.003)break;P.y+=up}
     const p3=T1.copy(this.o.neck).applyQuaternion(q2).add(p2).clone(),q3=q2.clone().multiply(eq(QB,(e[3]-bz*1.1-clamp(wg[1]*60,-10,10))*.45,e[4]*.4,e[5]*.45));this.set('neck',p3,q3);
     const p4=T1.copy(this.o.head).applyQuaternion(q3).add(p3).clone(),q4=q3.clone().multiply(eq(QB,e[3]*.55,e[4]*.6,e[5]*.55));this.set('head',p4,q4);
     const yawQ=QC.setFromAxisAngle(T1.set(0,1,0),ry+v[4]*D2R).clone(),qi=q2.clone().invert();
@@ -69,28 +70,29 @@ class Rig{
       if(F0==='p')return out.set(c[0]*sg*s,c[1]*s,c[2]*s).applyQuaternion(Q).add(sh);
       if(F0==='r')return out.set(c[0]*sg*s,(c[1]+(arm?0:.092))*s,c[2]*s).applyQuaternion(qr).add(rp);
       if(F0==='g'){out.set(c[0]*sg*s,0,c[2]*s).applyQuaternion(yawQ);out.x+=P.x;out.z+=P.z;out.y=rp.y+(c[1]+(arm?0:.092))*s;return out}
-      if(opp&&F0[0]==='o')return opp.bonePt(F0.slice(2),out.set(c[0],c[1],c[2]).clone(),out);
+      if(opp&&F0[0]==='o'){opp.bonePt(F0.slice(2),out.set(c[0],c[1],c[2]).clone(),out);if(arm&&this.cap)CT.grip(this,opp,F0.slice(2),out,sh,GP);return out}
       return out.set(.05*sg*s,-.4*s,.1*s).applyQuaternion(q2).add(sh)};
-    const mix=(k,at,sg,arm,sh,out)=>{const fa=o.a.F[k],fb=o.b.F[k];if(fa===fb)return place(fa,[v[at],v[at+1],v[at+2]],sg,arm,sh,out);
-      place(fa,o.a.v.subarray(at,at+3),sg,arm,sh,T4);const A=T4.clone();place(fb,o.b.v.subarray(at,at+3),sg,arm,sh,T5);return out.copy(A).lerp(T5,o.u)};
+    const mix=(k,at,sg,arm,sh,out)=>{GP.on=0;const fa=o.a.F[k],fb=o.b.F[k];if(fa===fb)return place(fa,[v[at],v[at+1],v[at+2]],sg,arm,sh,out);
+      place(fa,o.a.v.subarray(at,at+3),sg,arm,sh,T4);const A=T4.clone(),ga=GP.on;GP.on=0;place(fb,o.b.v.subarray(at,at+3),sg,arm,sh,T5);GP.on=(ga?1-o.u:0)+(GP.on?o.u:0);return out.copy(A).lerp(T5,o.u)};
+    const nr=this.near&&this.near.ok&&this.near.cap?this.near:null,me=this.cap?this:null,lm=this.limp||0;
     const fl=(x,z)=>floorAt?floorAt(x,z):rp.y;
     for(let i=0;i<2;i++){const a=this.arm[i],k=i?'R':'L',sg=a.sg,cp=T1.copy(a.cl).applyQuaternion(q2).add(p2).clone(),s0=T1.copy(a.sh).applyQuaternion(q2).add(cp).clone();
       const W=mix(k,I[k],sg,1,s0,_v());let pl=_v().set(v[I['e'+k]]*sg,v[I['e'+k]+1],v[I['e'+k]+2]);
-      let loc=W.clone().sub(s0).applyQuaternion(qi);if(F){loc.lerp(MT.copy(F.wl[i]).addScaledVector(F.vW[i],F.K),1-fu);pl.lerp(F.pl[i],1-fu);W.copy(loc).applyQuaternion(q2).add(s0)}st.wl[i].copy(loc);st.pl[i].copy(pl);
+      let loc=W.clone().sub(s0).applyQuaternion(qi);if(F){loc.lerp(MT.copy(F.wl[i]).addScaledVector(F.vW[i],F.K),1-fu);pl.lerp(F.pl[i],1-fu);W.copy(loc).applyQuaternion(q2).add(s0)}st.wl[i].copy(loc);st.pl[i].copy(pl);const gr=GP.on;GR.n.copy(GP.n);GR.ax.copy(GP.ax);if(gr<.5&&lm>.02)this.hang(i,W,lm,dt);if(gr<.4&&me){CT.push(this,W,.030*s,TK);if(nr)CT.push(nr,W,.036*s,CT.MOST)}const am=this.aim;if(am&&am.w>.001&&(am.k===i||am.two&&am.k<2))W.lerp(am.P,am.w);
       const gy=fl(W.x,W.z)+.045*s;if(W.y<gy){W.y=gy}
       const L=a.l1+a.l2,up=clamp(loc.y/L,-.35,1),fw=clamp(loc.z/L,-.6,1),qc=q2.clone().multiply(eq(QB,0,-fw*sg*14,sg*(up>0?up*30:up*8)));this.set('clav'+a.c,cp,qc);
       const S=T1.copy(a.sh).applyQuaternion(qc).add(cp).clone();
       if(up>.35)pl.add(T2.set(sg*.9*up,0,.25*up));pl.applyQuaternion(q2);
-      this.limb(S,W,pl,a,'uarm'+a.c,'farm'+a.c,a.ri,a.ri,qc,'usw'+a.c);
-      const hi=BI['hand'+a.c],qh=this.rot[BI['farm'+a.c]].clone().multiply(QB.setFromAxisAngle(a.d0,(v[I.tw+i]||0)*D2R*sg));this.set(hi,W,qh);this.wr[i].copy(W);
-      const cu=clamp(e[6+i],0,1)*.92+.08;const kp=T1.copy(a.k).applyQuaternion(qh).add(W).clone(),kq=qh.clone().multiply(QB.setFromAxisAngle(HZ,-sg*cu*1.45));this.set('f1'+a.c,kp,kq);
+      T4.copy(W);const tw0=(this.tw||(this.tw=[_v(),_v()]))[i].copy(W);this.limb(S,W,pl,a,'uarm'+a.c,'farm'+a.c,a.ri,a.ri,qc,'usw'+a.c,me?(E,n)=>{let m=CT.push(this,E,.034*s,TK);if(nr)m+=CT.push(nr,E,.040*s,CT.TRUNK);const y=fl(E.x,E.z)+.045*s;if(E.y<y){m+=y-E.y;E.y=y}return m}:null);
+      const hi=BI['hand'+a.c],qh=this.rot[BI['farm'+a.c]].clone().multiply(QB.setFromAxisAngle(a.d0,(v[I.tw+i]||0)*D2R*sg));(this.miss||(this.miss=[_v(),_v()]))[i].copy(tw0).sub(W).multiplyScalar(gr>.5?1:0);if(gr>.02&&this.cap){/* palm to the skin, fingers along it */const fd=T2.copy(a.d0).applyQuaternion(this.rot[BI['farm'+a.c]]);T3.copy(fd).addScaledVector(GR.n,-fd.dot(GR.n));if(T3.lengthSq()<.06)T3.copy(GR.ax).cross(GR.n);T3.normalize();const pn=T4.copy(HZ).cross(a.d0).multiplyScalar(-sg).normalize();/* rest palm */MB.makeBasis(a.d0,pn,T5.copy(a.d0).cross(pn));QG.setFromRotationMatrix(MB).invert();const w=T1.copy(GR.n).negate();MB.makeBasis(T3,w,T5.copy(T3).cross(w));QH.setFromRotationMatrix(MB).multiply(QG);const an=qh.angleTo(QH);qh.slerp(QH,Math.min(1,1.25/Math.max(an,.001))*Math.min(1,gr))}this.set(hi,W,qh);this.wr[i].copy(W);
+      const cu=clamp(lerp(clamp(e[6+i],0,1),.52,Math.min(1,gr)*.75),0,1)*.92+.08;const kp=T1.copy(a.k).applyQuaternion(qh).add(W).clone(),kq=qh.clone().multiply(QB.setFromAxisAngle(HZ,-sg*cu*1.45));this.set('f1'+a.c,kp,kq);
       this.set('f2'+a.c,T1.copy(a.k2).applyQuaternion(kq).add(kp),kq.clone().multiply(QB.setFromAxisAngle(HZ,-sg*cu*1.75)))}
     for(let i=0;i<2;i++){const a=this.legs[i],k=i?'q':'l',sg=a.sg,H=T1.copy(a.hp).applyQuaternion(Q).add(P).clone(),A=mix(k,I[k],sg,0,H,_v());
       if(F)A.lerp(MT.copy(F.al[i]).addScaledVector(F.vA[i],F.K),1-fu);st.al[i].copy(A);
-      const g=fl(A.x,A.z),gy=g+.088*s,on=clamp(1-(A.y-gy)/(.16*s));if(A.y<gy)A.y=gy;
+      const g=fl(A.x,A.z),gy=g+.088*s,on=clamp(1-(A.y-gy)/(.16*s));if(A.y<gy)A.y=gy;if(lm>.02&&k)this.hang(2+i,A,lm*.8,dt);if(this.plant)this.foot(i,A,on,gy,dt);if(nr)CT.push(nr,A,.052*s,CT.TRUNK);const am=this.aim;if(am&&am.w>.001&&(am.k===2+i||am.two&&am.k>1)){MT.copy(am.P);if(am.two)MT.addScaledVector(T5.set(sg*.085*s,0,0).applyQuaternion(qr),1);A.lerp(MT,am.w)}if(A.y<gy)A.y=gy;
       let sp=v[I.k+i],tp=v[I.f+i];if(F){sp=lerp(F.k[i],sp,fu);tp=lerp(F.f[i],tp,fu)}st.k[i]=sp;st.f[i]=tp;
       const pl=_v().set(Math.sin((sp+9)*D2R)*sg,.0,Math.cos((sp+9)*D2R)).applyQuaternion(Q);
-      this.limb(H,A,pl,a,'thigh'+a.c,'shin'+a.c,a.ri,a.ri2,Q,'tsw'+a.c);
+      this.limb(H,A,pl,a,'thigh'+a.c,'shin'+a.c,a.ri,a.ri2,Q,'tsw'+a.c,me?E=>{let m=nr?CT.push(nr,E,.060*s,CT.TRUNK):0;const y=fl(E.x,E.z)+this.cap.shinL.r*1.05*s;if(E.y<y){m+=y-E.y;E.y=y}return m}:null);
       const qs=this.rot[BI['shin'+a.c]],fw=T2.set(0,0,1).applyQuaternion(qs);fw.y=0;const up=T3.set(0,1,0).applyQuaternion(qs).y;
       const qf=qs.clone().multiply(eq(QB,28+tp,0,0));if(on>0&&up>.35&&fw.lengthSq()>.01){const yw=Math.atan2(fw.x,fw.z);qf.slerp(QB.setFromAxisAngle(T3.set(0,1,0),yw).multiply(eq(QC,tp,0,0)),on)}
       this.set('foot'+a.c,A,qf);this.an[i].copy(A)}
@@ -102,9 +104,9 @@ class Rig{
     for(let i=0;i<this.bones.length;i++)this.bones[i].matrixWorld.compose(this.pos[i],this.rot[i],ONE);
     // loose clothing trails the hips and hangs toward the floor
     const lp=this.lp||=P.clone();if(lp.distanceToSquared(P)>1)lp.copy(P);const vx=dt>0?Math.min(1,P.distanceTo(this.pp||P)/dt/4):0;this.pp=(this.pp||new V3()).copy(P);lp.lerp(P,1-Math.exp(-7*dt));const sw=this.sw.uSway.value;sw.copy(lp).sub(P);const m=sw.length(),mx=.13*s;if(m>mx)sw.multiplyScalar(mx/m);sw.y-=.05*s*(1-Math.max(0,T1.set(0,1,0).applyQuaternion(Q).y));this.sw.uFl.value+=((.0015+.011*vx)-this.sw.uFl.value)*Math.min(1,dt*8);this.sw.uTm.value+=dt;if(this.after)this.after(dt,floorAt)}
-  limb(S,W,pl,a,n1,n2,r1,r2,qpar,sw){const n=T2.copy(W).sub(S);let L=n.length()||.001;n.divideScalar(L);const mx=(a.l1+a.l2)*.9985,mn=Math.abs(a.l1-a.l2)+.06*this.s;if(L>mx){L=mx;W.copy(S).addScaledVector(n,L)}if(L<mn){L=mn;W.copy(S).addScaledVector(n,L)}
+  limb(S,W,pl,a,n1,n2,r1,r2,qpar,sw,avoid){const n=T2.copy(W).sub(S);let L=n.length()||.001;n.divideScalar(L);const mx=(a.l1+a.l2)*.9985,mn=Math.abs(a.l1-a.l2)+.06*this.s;if(L>mx){L=mx;W.copy(S).addScaledVector(n,L)}if(L<mn){L=mn;W.copy(S).addScaledVector(n,L)}
     const x=(a.l1*a.l1-a.l2*a.l2+L*L)/(2*L),h=Math.sqrt(Math.max(0,a.l1*a.l1-x*x));pl.addScaledVector(n,-pl.dot(n));if(pl.lengthSq()<1e-6)pl.set(n.y,-n.x,.01);pl.normalize();
-    const E=T3.copy(S).addScaledVector(n,x).addScaledVector(pl,h).clone(),hg=T4.copy(n).cross(pl).normalize().clone();const d1=T5.copy(E).sub(S).normalize().clone(),d2=_v().copy(W).sub(E).normalize();
+    const n0=n.clone(),E=T3.copy(S).addScaledVector(n,x).addScaledVector(pl,h).clone();if(avoid&&h>.02&&avoid(E,n0)>.004){/* the elbow or knee swings round whatever is in its way */const q=U3.copy(E).sub(S);q.addScaledVector(n0,-q.dot(n0));if(q.lengthSq()>1e-6){pl.lerp(q.normalize(),.85).normalize();E.copy(S).addScaledVector(n0,x).addScaledVector(pl,h)}}n.copy(n0);const hg=T4.copy(n).cross(pl).normalize().clone();const d1=T5.copy(E).sub(S).normalize().clone(),d2=_v().copy(W).sub(E).normalize();
     this.set(n1,S,this.basis(d1,hg,QB).multiply(r1));this.set(n2,E,this.basis(d2,hg,QB).multiply(r2));
     const cur=U3.copy(a.d0).applyQuaternion(qpar);this.set(sw,S,QB.setFromUnitVectors(cur,d1).multiply(qpar))}
 }
@@ -119,6 +121,11 @@ const Forge={ws:[],q:new Map(),n:0,
   run(op,arg,q){return new Promise((ok,no)=>{const local=()=>setTimeout(()=>{try{ok(op==='car'?Sculpt.sculptCar(arg):op==='over'?Sculpt.sculptOver(arg,q):Sculpt.sculptBody(arg,q))}catch(e){no(e)}},0);if(!this.ws.length)return local();const up=this.ws.filter(w=>w.up),w=(up.length?up:this.ws).slice().sort((a,b)=>a.jobs-b.jobs)[0],id=++this.n,c={ok,no,local,w};w.jobs++;this.q.set(id,c);
     c.tm=setTimeout(()=>{if(!this.q.has(id))return;if(!w.up||performance.now()-w.t0>4000)this.drop(w);else{this.done(id);local()}},w.up?1800+w.jobs*700:1200);w.t0=performance.now();w.postMessage({id,op,arg,q})})}};
 function geo(m,s=1){const g=new THREE.BufferGeometry(),p=m.pos;if(s!==1&&!m.sc){m.sc=1;for(let i=0;i<p.length;i++)p[i]*=s}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(m.nor,3));if(m.rest)g.setAttribute('rest',new THREE.BufferAttribute(m.rest,3));if(m.fx)g.setAttribute('flx',new THREE.BufferAttribute(m.fx,3));g.setAttribute('ao',new THREE.BufferAttribute(m.ao,1));g.setAttribute('part',new THREE.BufferAttribute(m.part,1));g.setAttribute('loose',new THREE.BufferAttribute(m.loose,1));g.setAttribute('skinIndex',new THREE.BufferAttribute(m.si,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(m.sw,4));g.setIndex(new THREE.BufferAttribute(m.idx,1));g.boundingSphere=new THREE.Sphere(new V3(),1e5);return g}
+const TK=['spine','chest','hips'],GP={on:0,n:new V3(),ax:new V3()},GR={n:new V3(),ax:new V3()},QG=new Q4(),QH=new Q4();
+/* loose limbs have weight: they lag, swing and drop */
+Rig.prototype.hang=function(i,W,lm,dt){const H=this.hg||(this.hg=[0,1,2,3].map(()=>({q:_v(),v:_v(),ok:0}))),h=H[i];if(!h.ok||h.q.distanceToSquared(W)>.8||!(dt>0)){h.q.copy(W);h.v.set(0,0,0);h.ok=1;return}const n=Math.ceil(dt/.009),e=dt/n,k=lerp(420,95,lm),c=lerp(34,7.5,lm);for(let q=0;q<n;q++){h.v.x+=((W.x-h.q.x)*k-h.v.x*c)*e;h.v.y+=((W.y-h.q.y)*k-h.v.y*c-6.5*lm)*e;h.v.z+=((W.z-h.q.z)*k-h.v.z*c)*e;h.q.addScaledVector(h.v,e)}W.lerp(h.q,Math.min(1,lm*1.15))};
+/* a planted foot stays where it is until the body has moved far enough to need a step */
+Rig.prototype.foot=function(i,A,on,gy,dt){const L=this.fk||(this.fk=[{},{}]),f=L[i],o=L[1-i],s=this.s;if(on<.75){f.m=0;return}if(!f.m||!isFinite(f.x)){f.m=1;f.x=A.x;f.z=A.z;f.t=0;f.go=0;return}const d=Math.hypot(A.x-f.x,A.z-f.z);if(d>.75*s){f.x=A.x;f.z=A.z;f.go=0;return}if(!f.go&&d>.115*s&&!(o.go&&d<.24*s)){f.go=1;f.t=0;f.sx=f.x;f.sz=f.z}if(f.go){f.t+=dt/lerp(.24,.13,clamp(d/(.4*s)));const u=smooth(f.t);f.x=lerp(f.sx,A.x,u);f.z=lerp(f.sz,A.z,u);A.y=Math.max(A.y,gy+Math.sin(clamp(f.t)*Math.PI)*.055*s);if(f.t>=1)f.go=0}A.x=f.x;A.z=f.z};
 const lookScale=l=>l.h/1.85;
 class Body{ // one visible brawler: meshes + rig
   /* the body and the coat are separate jobs, so two helpers can share the work */
@@ -128,7 +135,7 @@ class Body{ // one visible brawler: meshes + rig
   /* for the menus: whoever is picked is on screen as soon as the body is ready */
   static async quick(l){const r=await Body.part('body',l,1);return new Body(l,r,false,true)}
   dress(o){if(!o||this.gone||this.over)return;this.over=this.add(o,layerMaterial(this.look,this.look.over,this.s,this.rig));this.over.visible=!!this.worn;this.tuck()}
-  constructor(l,r,plain,late){this.look=l;const s=this.s=lookScale(l);this.rig=new Rig(r.J,s);this.tex=makeSkin(l,r.J,plain,late);this.group=new THREE.Group();this.mats=[];
+  constructor(l,r,plain,late){this.look=l;const s=this.s=lookScale(l);this.rig=new Rig(r.J,s);if(!plain)this.rig.cap=CT.measure(r,this.rig);this.tex=makeSkin(l,r.J,plain,late);this.group=new THREE.Group();this.mats=[];
     const add=(m,mat)=>{const k=new THREE.SkinnedMesh(geo(m,s),mat);k.bindMode='detached';k.bind(this.rig.skel,new THREE.Matrix4());k.frustumCulled=false;k.castShadow=true;k.receiveShadow=true;k.matrixAutoUpdate=false;this.group.add(k);this.mats.push(mat);if(!plain){const o=new THREE.SkinnedMesh(k.geometry,inkMaterial(m.loose&&(mat===this.mat||mat.userData.t)?this.rig:null,s,mat===this.mat?this.u.uJaw:null));o.bindMode='detached';o.bind(this.rig.skel,new THREE.Matrix4());o.frustumCulled=false;o.castShadow=o.receiveShadow=false;o.matrixAutoUpdate=false;o.isInk=true;k.ink=o;o.visible=INK.on;k.add(o);INK.all.add(o)}return k};
     this.add=add;this.mat=bodyMaterial(this.tex,s,this.rig);this.u=this.mat.userData.u;this.mesh=add(r.body,this.mat);if(r.hair)this.hair=add(r.hair,hairMaterial(l.hairC,s));if(r.hat){this.hat=add(r.hat,hairMaterial(l.hatC,s,true,['hardhat','miner','helmet','crown'].includes(l.hat)?.28:null,l.hat==='bandana'));if(l.hat==='crown')this.hat.material.metalness=.9}
     if(r.gear){this.gear=add(r.gear,hairMaterial(l.gearC||'#141416',s,true,l.gear==='bandit'||l.gear==='patch'?.8:.12))}
