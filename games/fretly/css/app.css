@@ -1070,4 +1070,3 @@ body.staged { overflow: hidden; }
 @media print { .rail, .topbar, #toasts { display: none; } }
 @media (max-width: 900px) { .today-next { order: 0; } .today-pad { order: 1; } .today-side { order: 2; } .today-warm { order: 3; } .today-index { order: 4; } }
 @media (max-width: 860px) { .find-btn { padding: 0 10px; font-size: 14px; } .topbar-in { gap: 10px; } }
-
