@@ -3477,6 +3477,7 @@
       ],
       "cover": "games/hollow-woods-2/art/cover.jpg",
       "hero": "games/hollow-woods-2/art/hero.jpg",
+      "playthrough": {"label": "Playthrough: levels 1 to 20 of 50", "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/hollow-woods-2-a.mp4", 654.3], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/hollow-woods-2-b.mp4", 864.6], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/hollow-woods-2-c.mp4", 1391.7]], "chapters": [[0, 2.2, "Level 1"], [0, 119.4, "Level 2"], [0, 243.3, "Level 3"], [0, 355.1, "Level 4"], [0, 499.1, "Level 5"], [1, 2.2, "Level 6"], [1, 143.2, "Level 7"], [1, 305.3, "Level 8"], [1, 474.9, "Level 9"], [1, 650.1, "Level 10"], [1, 853.0, "Story scene"], [2, 2.2, "Level 11"], [2, 97.1, "Level 12"], [2, 202.5, "Level 13"], [2, 317.4, "Level 14"], [2, 446.9, "Level 15"], [2, 589.6, "Level 16"], [2, 728.4, "Level 17"], [2, 892.4, "Level 18"], [2, 1051.7, "Level 19"], [2, 1201.1, "Level 20"], [2, 1380.1, "Story scene"]], "note": "The Forest and the Caves in full with their story scenes, played by a bot through the real game. One optional object was left out of seven levels for filming. The other 30 levels are not filmed."},
       "shots": [
         [
           "games/hollow-woods-2/art/shot1.jpg",
@@ -4433,6 +4434,7 @@
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/threadbare/art/cover.jpg",
       "hero": "games/threadbare/art/hero.jpg",
+      "playthrough": {"label": "Playthrough: kingdoms 1 to 5 of 30", "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/threadbare-a.mp4", 498.1]], "chapters": [[0, 0, "Title and opening story"], [0, 62.0, "1. The Fellowship of Celestial Strings"], [0, 103.3, "Boss: The Messenger"], [0, 160.2, "2. The Regiment of Sacred Strings"], [0, 201.7, "Boss: The Commander and the Matron"], [0, 249.2, "3. The Order of the Final Dawn"], [0, 294.5, "Boss: The Enlightened One"], [0, 345.3, "4. The Colony of the Hollow Tree"], [0, 377.2, "Boss: The Patriarch"], [0, 427.2, "5. The Order of the Sacred Mother"], [0, 462.2, "Boss: The Living Reflection"]], "note": "The opening story and the first five kingdoms with their bosses, played by a bot through the real game. The glow effect was switched off for filming. The other 25 kingdoms are not filmed."},
       "shots": [
         ["games/threadbare/art/shot1.jpg", "The Cellar Kingdom"],
         ["games/threadbare/art/shot2.jpg", "Pick a candle"],
