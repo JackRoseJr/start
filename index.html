@@ -186,7 +186,7 @@ const long = s => { const m = Math.max(1, Math.round(s / 60)), h = m / 60 | 0; r
 const film = p => { const at = []; let t = 0; for (const [, len] of p.films) { at.push(t); t += len; } return { at, total: t }; };
 function filmHtml(g) {
   const p = g.playthrough; if (!p) return ''; const f = film(p);
-  return `<section id="film"><h2>Full playthrough <span class="small">${long(f.total)}</span></h2>${HOSTED ? `<p><a href="${esc(p.films[0][0])}" target="_blank" rel="noopener">Open the video</a></p>` : `<div class="film"><video controls playsinline preload="none" poster="${esc(p.poster || g.hero || '')}" src="${esc(p.films[0][0])}" aria-label="Playthrough of ${esc(g.title)}"></video>
+  return `<section id="film"><h2>${esc(p.label || 'Full playthrough')} <span class="small">${long(f.total)}</span></h2>${HOSTED ? `<p><a href="${esc(p.films[0][0])}" target="_blank" rel="noopener">Open the video</a></p>` : `<div class="film"><video controls playsinline preload="none" poster="${esc(p.poster || g.hero || '')}" src="${esc(p.films[0][0])}" aria-label="Playthrough of ${esc(g.title)}"></video>
     <ol aria-label="Chapters">${p.chapters.map(([n, s, t], i) => `<li><button data-chap="${i}"><time>${clock(f.at[n] + s)}</time><span>${esc(t)}</span></button></li>`).join('')}</ol></div>`}${p.note ? `<p class="small">${esc(p.note)}</p>` : ''}</section>`;
 }
 function filmStart(g) {

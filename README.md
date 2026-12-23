@@ -147,7 +147,7 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `cover` | Portrait art, 600 × 900 |
 | `hero` | Wide banner, about 1920 × 880 |
 | `shots` | Screenshots, each `["picture.jpg", "Caption"]` |
-| `playthrough` | A film of the whole game, with chapters. See below |
+| `playthrough` | A film of the game, with chapters. See below |
 | `about` | Paragraphs, one per list item |
 | `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
 | `credits` | Credits and licenses |
@@ -169,7 +169,7 @@ A game with a `playthrough` gets a video player and a chapter list on its page, 
 }
 ```
 
-`films` lists each video with its length in seconds. A long game can be split over several, and they play one after another. Each chapter is the number of its film (from 0), the second it starts at, and its name. Optional `poster` is a picture, otherwise the banner is used. The videos are in `playthroughs/` on the `app-data` branch.
+`films` lists each video with its length in seconds. A long game can be split over several, and they play one after another. Each chapter is the number of its film (from 0), the second it starts at, and its name. Optional `poster` is a picture, otherwise the banner is used. The heading says "Full playthrough" unless `label` gives other words, for a film that covers only part of a game. The videos are in `playthroughs/` on the `app-data` branch.
 
 ### Going back to the library
 

@@ -4616,6 +4616,7 @@
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/hundred-nodes/art/cover.jpg",
       "hero": "games/hundred-nodes/art/hero.jpg",
+      "playthrough": {"label": "Playthrough highlights", "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/hundred-nodes/videos/playthrough.mp4", 236.5], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/hundred-nodes/videos/story-trailer.mp4", 298]], "chapters": [[0, 0, "Title screen"], [0, 4, "Opening story"], [0, 18, "1-1 First Steps"], [0, 48, "Boss: Young Bramble Beast"], [0, 58, "Hopping Road"], [0, 68, "Scarab Run"], [0, 93, "Frozen Falls"], [0, 103, "Boss: Bright Frost Warden"], [0, 118, "Kite Line"], [0, 128, "Boss: Wailing Storm Roc"], [0, 138, "Rivet Road"], [0, 158, "Boss: Dread Iron Automaton"], [0, 168, "The First Door"], [0, 178, "Last boss: Dusk"], [0, 188, "Ending"], [0, 222, "Credits"], [1, 0, "Story trailer"], [1, 39, "Story: The Meadows"], [1, 75, "Story: The Deep"], [1, 111, "Story: The Skyreach"], [1, 135, "Story: The Emberfields"], [1, 153, "Story: The Gearworks"], [1, 177, "Story: The Hollow"], [1, 213, "Story: the ending"]], "note": "A four-minute run from the first level to the last boss and the ending, without sound. The story trailer follows it, with sound."},
       "shots": [
         ["games/hundred-nodes/art/shot1.jpg", "First steps"],
         ["games/hundred-nodes/art/shot2.jpg", "One bit fell free"],
