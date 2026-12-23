@@ -1,0 +1,50 @@
+logo PLAY- / ALONG // Studio
+code play
+band #7f9fd8
+frame #3f4f86
+deep #1c2a5e
+icon notes
+save Your files stay on your computer. Your settings are kept in this browser.
+= story The Band Will Wait
+You have heard the tune a hundred times. You could whistle it. You know exactly how it goes, right up to the moment when you pick up the guitar.
+So here is one long neck, right across the board. The first note has a ring round it. You find it. You play it.
+The next one lights up.
+The band has stopped. They are all looking out of the window, politely. They have nowhere to be. When you find the note, they will come back in, exactly where they left off.
+= quest Play the Tune
+fig 2 right
+Follow the melody on one large neck, with the next notes ringed before they arrive.
+Choose **Play the melody** and **Wait for me**, and the band stops at each note until you have found it.
+$ Sing it first. If you can sing it, your fingers have something to aim at.
+# Viewing the Screen
+screen 0
+1 60,14 Title: And the section and bar that you are in.
+2 57,27 This chord: With its notes under it.
+3 75,24 The next few: Read ahead.
+4 70,46 The neck: Next notes have rings.
+5 63,70 Map: Every bar, marked as you go.
+6 63,80 Practice tools: Repeat, speed and count-in.
+7 83,80 Listen to me: So that it can wait for you.
+8 73,87 How it is going: A percentage. It is only between the two of you.
+9 14,60 Library: 4,500 songs and lessons.
+# Using the Controller
+controls
+& Bar before, after: Miss one? Go back one. That is all there is to it.
+# Learning a Tune
+- Listen to it right through, once, with your hands in your lap.
+- Turn on Wait for me, and find each note.
+- Do it again. It is the second time that it goes in.
+- Turn off Wait for me, and go at 60%.
+- Use Build up until it is at full speed, or until dinner.
+# If You Have a Recording
++ filmcan Follow It: Add a recording of your own, and the board keeps up with it.
++ page MIDI and Guitar Pro: It reads those too, with every part in them.
++ block Progression Builder: Make up a band part of your own, and play over it.
+fig 3
+## Which studio is which?
+| If you want | Open |
+| The tune, on one neck | This one |
+| To solo over the changes | Backing Track Video Studio |
+| To read chords | Chord Chart Studio |
+| To read tab | ChalkTab |
+| To watch every instrument | Chalk Band |
+| Everything, and to write songs | Play-Along Studio 2 |

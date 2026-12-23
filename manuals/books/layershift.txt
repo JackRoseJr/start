@@ -1,0 +1,57 @@
+logo LAYER / SHIFT
+code layer
+band #d98a45
+frame #5e7480
+deep #a3480c
+icon spool
+save The shop and your best Rush Hour shift are kept in this browser. Shape models download the first time you open them, so that part needs the internet.
+= story The Shop Opens at Eight
+There is a counter, a queue and one printer. The printer is a good one. It would like you to know that it is not a fast one.
+Somebody wants a yellow torus ring. Somebody else wants a phone stand, also yellow, and quickly. The spool is running low, the first layer is lifting at one corner, and every layer has just started landing two millimetres to the left.
+That last one has a name. You will find it over the door.
+= quest Keep the Customers Happy
+fig 1 right
+There are two ways to spend the day.
+**Rush Hour** is a five-minute shift with a queue, a clock and one printer. Take the money and mind the patience.
+**The full shop** has no clock. Choose one of 155 machines, build it piece by piece, level it, load it, slice a model and take jobs from the board.
+$ Quality takes time and time is money. Every order tells you how good it has to be. Do not print it any better than that.
+# Before You Start
+Choose Rush Hour to learn what the machine does wrong. Choose the shop to learn why.
+| Kind of machine | What it eats |
+| Desktop printers | Filament, by the spool |
+| Resin printers | Liquid resin |
+| Powder and metal printers | Powder, under inert gas |
+| CNC routers | Wood, plastic and aluminium |
+| Cutters and presses | Vellum, card and transfers |
+Guided building walks you through each step. Four farm layouts put a whole rack of machines in your hands at once.
+# Viewing the Screen
+screen 0 This is Rush Hour. In the full shop, the same places hold the money, the day and the tool bar.
+1 4,12 Clock: Time left until closing.
+2 21,12 Takings: What you have earned this shift.
+3 12,24 The order: What they want, in which color, and how good. The green line is their patience.
+4 12,37 Next in line: Look at this one too. It may be the same color.
+5 50,93 Quality: Draft is fast, fine is slow, standard is in between.
+6 62,55 The printer: Point at it when it needs you.
+# Using the Controller
+controls
+& Slow down, speed up time: A long print can be a short one.
+# Running a Print
+fig 2 right
++ spool Load: The right material, in the right color.
++ ladder Level: Judge it by the first layer. Round lines that do not touch mean the nozzle is too high.
++ computer Slice: Turn the model into layers. Finer layers look better and take longer.
++ thermo Heat: The bed and the nozzle each have a temperature for each material.
++ printer Print: Watch the first layer. If that one is good, the rest usually are.
++ box Collect: Let it cool, take it off and clear the plate.
+# When It Goes Wrong
+| What you see | What to try |
+| Weak first layer | Level the bed again and lower the nozzle a little |
+| Layers landing to one side | Something slipped. Stop, check the belt and start again |
+| Plastic leaking at the nozzle | It was tightened cold. Heat it first, then tighten |
+| Nothing coming out | Check the spool, then the temperature |
+! On a build, every connector goes to exactly one socket. Plug one in wrongly and something can burn. It is only a simulation, so find out here.
+## Hints from the back room
+- In Rush Hour, group orders by color. Changing the spool costs time.
+- Draft is good enough more often than you think.
+- Specs and prices are approximate. Do not go shopping with them.
+- Photo mode makes any print look intentional.

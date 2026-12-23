@@ -1,0 +1,46 @@
+logo STEEPED // 500 doors
+code tea
+band #a8875a
+frame #6b5844
+deep #4a2410
+icon door
+warn Unsettling places, flickering light, darkness and things that walk in it. The film look can be turned down in Settings.
+save The doors you have opened are marked in the ledger and kept in this browser.
+= story The Kettle Is On
+You are at Sam's flat. It has been raining, and the rain is going. Sam has put the kettle on. You had the cup in your hands a moment ago.
+You went to look for something, and now you cannot think what.
+There is a hallway, and it has a carpet, and it has more doors in it than it should. You could have sworn that there were three. You try the nearest one. It is a break room, with a table, a clock and a vending machine, and behind that it is another break room.
+You could go back. The door you came in by is just along here. It is one of these.
+= quest Open Them
+fig 1
+There are five hundred doors. Behind each one is a place that keeps going: pool halls, offices, stairwells, a house with one room too many.
+Go in. Look round. Come out by a different way than you went in. The ledger marks every door that you have opened.
+$ Stay out of the dark when something is walking in it.
+# Viewing the Screen
+screen 0
+1 50,17 Number: Which door this is.
+2 50,22 Name: What the ledger calls it.
+3 50,49 The way on: Go towards the light, on the whole.
+4 32,60 Doors: Most of them open.
+5 50,88 Thought: What you have noticed. It is worth reading.
+# Using the Controller
+controls
+& Run: It gets you there sooner. It also gets you noticed.
+& What was I doing?: A reasonable question. It opens your notes.
+# House Rules
++ flashlight Flashlight: The battery will not last. Use it in short looks.
++ bulb Lights: Something heavy walks between the lights. It does not come into them.
++ boot Running: Some of them notice running. Walk, if you can bear to.
++ page The Ledger: All five hundred, by number and by name. You can search it.
+# What Is Behind the Doors
+| Kind of place | For instance |
+| Endless rooms | The Mustard Partition Maze, The Carpeted Plain |
+| Offices | The Cubicle Sea at 2 A.M., The Executive Floor |
+| Below | The Sublevel Hum, The Floor Drain Basement |
+| Above | The Drop-Ceiling Crawl, The Walk-In Ducts |
+| Nowhere | The Lobby With No Building, The 14th Floor That Isn't |
+## Hints
+- Every room may look the same. The hum does not. Listen to which way it gets louder.
+- If the footprints are ahead of you, let them stay ahead.
+- Some places are warm, and quite safe. You will not be told which.
+- Drink your tea, when you find it.

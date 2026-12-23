@@ -1,0 +1,51 @@
+logo RECIPE / BOOK
+code reci
+band #d8402a
+frame #d08a5a
+deep #8a1c10
+icon bowl
+save Your own recipes, your week and your list are kept in this browser.
+= story There Is Something on Page 12
+Every kitchen has the one book. It is the one that falls open by itself, at the page with the splash on it.
+There are notes in the margin. _Needs longer._ _Mum's way: no wine._ _Double this._ Somebody has crossed out a teaspoon and written _tablespoon_, and underlined it, and everybody in the family knows that story.
+This book has no splashes yet. The pictures are painted, and it is all very clean.
+Give it a week.
+= quest What Is for Dinner?
+fig 0
+There are twenty-four recipes to begin with, and room for yours. Pick one, say how many people are coming, and cook it.
+$ Read the recipe right to the end before you light the stove. Everybody says this. Everybody has learned it the same way.
+# Reading a Recipe
+screen 1
+1 20,45 The dish: What you are aiming for.
+2 43,54 Servings: Change the number, and all of the amounts follow.
+3 58,46 Show grams: Or go back to cups.
+4 45,75 Ingredients: Get everything out first.
+5 80,55 Method: One step after another.
+6 15,80 Times: Prep, cooking, and what is in it.
+7 43,31 Start cooking: This opens Cook mode.
+8 88,31 Make my own copy: So that you can cross out the teaspoon.
+# Cook Mode
+screen 2 One step at a time, in letters that you can read from the sink.
+1 7,50 Step: Which one you are on.
+2 38,45 What to do: Only this. Forget the rest.
+3 80,41 What you need: For this step alone.
+4 82,56 Timer: When the step mentions minutes.
+5 88,15 Still running: The one from before.
+6 90,91 Next step: Use an elbow.
+# Using the Controller
+controls
+& Next step, last step: You can cook with a controller. Wipe it afterwards.
+# Planning the Week
+fig 3
+Drag meals around the week. Press **Fill the gaps** if you cannot think of anything.
+Then the shopping list writes itself, sorted by aisle, so you need only go round once.
+# Adding Your Own
++ camera Photo: Take it before anybody starts.
++ pencil Words: Write it for somebody who has never seen you make it.
++ page Print: It prints cleanly, for the fridge door or for a friend.
+## In the kitchen
+- Wash your hands, and turn pan handles inward.
+- Salt a little, taste, and salt again.
+- Cook chicken until it reaches 165 °F (74 °C) in the middle.
+- Check the ingredients for anyone with an allergy.
+- If it burns, open a window. If it is good, write it down.

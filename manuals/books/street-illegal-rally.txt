@@ -1,0 +1,67 @@
+logo STREET / ILLEGAL / RALLY
+code sir
+band #d6b63a
+frame #5a6672
+deep #7a1d14
+icon police
+save Your warrants, garage, credits and best times are kept in this browser.
+= story Wanted, In A Golf Cart
+There is a police car parked by the side of the road. There is a sensible way to pass it, at a sensible speed, with a nod.
+You have a golf cart and somewhere else to be.
+Go past too fast and the lights come on. One car becomes four. Then somebody closes the road, somebody lays out the spikes, and a helicopter arrives with a searchlight. None of them can touch you once you are over the county line.
+" "Close the road.
+" Leave it nowhere to go."
+Afterwards the charges are added up from what you really did: the speed, the roadblocks, the dents, the fences. The total is the price on your head, and it is paid to you.
+= quest Thirty Places to Be Wanted
+fig 1 right
+Earn a warrant in every one of the thirty places on the list. Pick up a chase, survive it, and cross the county line.
+You can save the wanted poster each time. They look good in a row.
+$ Stop beside a police car for too long and you are busted. Whatever else you do, keep moving.
+# Before You Start
+| Mode | What it is |
+| Street Illegal | The chase. Thirty warrants to earn |
+| Quick race | Beat your own ghost for medals |
+| Championship | Many maps in a row, with damage carried over |
+| Daily stage | The same road for everyone that day. The first finish pays double |
+| Tutorial | Two minutes on the controls, the corner calls and getting back on the road |
+## The garage
+Spend prize credits on engine, suspension, brakes, weight and boost. Fit the right tyres for the surface before each stage. One set of tyres serves every vehicle you own.
+# Viewing the Screen
+screen 0
+1 8,10 Time: How long you have been wanted.
+2 8,15 Heat: Each box is more trouble. It brings more cars, then roadblocks, spikes and the helicopter.
+3 50,6 Corner strip: The next corner on the left, and the ones after it.
+4 13,24 Radio: What the police are telling each other. It is meant for them, but listen.
+5 93,15 Map: The road to the county line.
+6 11,92 Condition: Damage, grip, tyres and brakes.
+7 50,97 Boost: Sliding fills it up again.
+8 94,87 Speed: More is better, up to a point.
+# Using the Controller
+controls
+& Recover to road: It costs a few seconds. So does the ditch.
+& Boost, if fitted: Fit it in the garage first. Slides recharge it.
+# Getting Away With It
++ police Police Cars: They slow you, box you and lean on you. When you go slowly beside one, a red bar fills. When it is full, you are busted.
++ wall Roadblocks: Every roadblock has a gap. Look for it early and aim before you get there.
++ spikes Spike Strips: They take your tyres. Go round, or fit the spare afterwards.
++ copter The Helicopter: It follows you with a light. Trees help.
++ flag County Line: The end of it. Behind you they stop. It is a rule.
+## Reading the road
+A voice calls each corner before you reach it, and the strip shows how far off it is. The number is how fast the corner is: **1** is a hairpin, and **6** is nearly flat out.
+## Staying on it
+The rough costs you speed, and trees cost you damage. A tidy corner loses more police than a wild one.
+# The Charge Sheet
+Everything counts, and it is all written down.
+| Charge | How to earn it |
+| Speeding | Naturally |
+| Roadblocks | Going through one, or slipping round it |
+| Spikes | Missing them |
+| Damage | Yours and other people's fences |
+| Over the line | Not being there any more |
+## Hints from other fugitives
+- Raise the Heat on a road you know, not on a new one.
+- Rain makes it hard for you. It makes it just as hard for them.
+- Look round the next bend with the scout camera while you practise.
+- Star the camera views you like, and the view button flips through only those.
+! There are 145 maps and 400 vehicles. Not all of the vehicles are a good idea.
+fig 4

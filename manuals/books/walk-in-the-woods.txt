@@ -1,0 +1,45 @@
+logo A WALK / IN THE / WOODS
+code wood
+band #8fa67a
+frame #5f7a52
+deep #24471f
+icon pine
+save Your photos, field notes and styles are kept in this browser.
+= story There Is a Path
+It starts just past the gate. It is not going anywhere in particular.
+If you take it in the morning, there is mist, and the sun comes through it in long pieces. If you take it in the evening, somebody has lit the lamps in the house at the end. In the autumn you can hear yourself walking. In the winter you cannot.
+There are five hundred places to go. You may set out for a wood and find a city, or a desert, or a front room with the fire going and nobody in it.
+Bring a camera. Bring the notebook too.
+= quest Go For a Walk
+fig 0 right
+Pick a place, and walk. That is the game.
+When you have looked at it, change how it is painted: candlelight, charcoal, golden hour or a style you make for yourself. Then go and look at it again.
+$ There is no score. If you must have one, there are 58 things to find for the field notebook.
+# Before You Set Out
+| Choose | From |
+| A place | 500 of them: forests, cities, deserts, rooms and houses |
+| Living light | Six looks, from morning to moonlight, where the woods are really there |
+| A painted style | 355, and a maker for your own |
+**3D view** is for a stereo display. **Horror mode** is there if you want it. It does not turn itself on.
+# Using the Controller
+controls
+& Next style, last style: The bumpers walk through them, so you can keep walking too.
+& Take a photo: The notebook looks at your photos as well.
+# What to Bring
++ camera Camera: Stop, frame it, press. Low sun behind you is kind to houses. Low sun in front is kind to trees.
++ book Field Notes: Fifty-eight animals, plants and sights. Look up, look down and stand still.
++ palette Style Maker: Mix your own and give it a name.
++ house House Tours: Go in by the front door. The tour explains why every room is where it is.
+# The Houses
+They are true to scale and furnished. Outside there is clapboard, brick, stone and slate. Inside there are curtains, lamps, bookshelves and laid tables.
+| House | What to look for |
+| Adobe courtyard house | Every room turned inward |
+| I-House | Two rooms wide, one room deep |
+| Carpenter Gothic cottage | Gingerbread along every eave |
+| Second Empire house | A slate roof ringed with dormers |
+| Mobile homes | How much fits into fourteen feet |
+fig 1
+## Hints for walkers
+- A blueprint of each house is in the tour. Read it first, and then see if it feels that size.
+- Animals leave if you hurry.
+- Come back to the same place in different light.

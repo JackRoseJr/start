@@ -1,0 +1,47 @@
+logo FREE / PLAY
+code free
+band #c98ab8
+frame #5a4a8c
+deep #3a1f6b
+icon ticket
+save Tickets, medals and prizes are kept in this browser.
+= story Going Up
+The building has twenty-eight floors and a kart track out the front. The sign on the roof can be seen from three towns away. It says FREE PLAY, and it means it.
+Nobody has a key. Nobody has ever needed one. You walk in through the lobby, past the television tower and the piano, and the elevator is already open.
+Somewhere above you there is a reef. There is also a glacier. There is a garden at the top, over the clouds. You were only going to look in for a minute.
+= quest Fill the Passport
+fig 0 right
+Visit every floor. Each has a main game, and a medal to win in it: bronze, silver or gold. Fill the passport to finish the tower.
+Every game pays tickets. Spend them at the prize counter on floor 1.
+$ You start with fifty tickets. You will not miss them. Spend some.
+# Viewing the Screen
+screen 1
+1 3,5 Floor: The number and the name.
+2 90,5 Tickets: What you have won.
+3 96,5 Menu: Settings, controls and the way home.
+4 18,58 Pinball: Two tables, and both have opinions.
+5 50,55 Cabinets: Walk up to one and press Use.
+6 81,50 Claw machine: Press Go when it is in the middle. It is never quite in the middle.
+# Using the Controller
+controls
+& Tower map: Ride straight to any floor.
+& Use, play: Whatever you are standing at.
+# Some of the Floors
+@ s1:81,48,24 Neon Arcade: Floor 2. Cabinets, pinball and a claw machine full of things you did not know you wanted.
+@ snow Glacier Run: Floor 23. Push off, steer, and ride high in the bends. Collect the gold lights for speed.
+@ constellation The Planetarium: Study the names, then find each constellation. Look at it and click.
+@ s3:46,59,18 The Lost Valley: Jump the logs, duck the branches and go round the rocks. Do not look back at the T. rex.
+@ ghost The Haunted Cart: Point the lamp and light them up. Bats are worth the most. They never hold still.
+# How to Win at Nearly Everything
+| Game | The trick |
+| Bowling and putting | Hold for power. Less than you think |
+| Timing games | Your hand is slower than your eye. Press a hair early |
+| The safe | Four different digits, ten tries. Start with four you have not used |
+| Pinball | Hold the plunger. Flip late |
+| Rocks in space | Big ones break up. Five hits and the shield is gone |
+| Stacker | Whatever hangs over is lost |
+## Prizes
+Quick shoes, a golden kart, or a robot puppy that follows you about. Get the puppy.
+## Things to make
+Build your own platform game. In the cinema, you can show films of your own.
+! You can jump on the piano. Everybody does.

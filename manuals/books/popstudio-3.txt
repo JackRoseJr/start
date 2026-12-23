@@ -1,0 +1,49 @@
+logo POP / STUDIO / 03
+code pop3
+band #d9b050
+frame #3f6f52
+deep #1c4a30
+icon books
+save The library is kept in your browser. Settings are for grown-ups: press and hold the gear.
+= story Up Stood the Moon
+You know the one. The cat has the fiddle and the cow has a plan.
+In most books the cow is flat. She has been flat for two hundred years. She is drawn halfway over the moon, and she has never once come down.
+Turn this page, and she stands up. There is a tab at the bottom of the paper, with an arrow on it. Pull it.
+**Now** she is going over.
+The little dog laughs. So would you.
+= quest Pull, Turn, Lift
+fig 1
+There are 245 pop-up books on the shelf. Take one down, and the pictures stand up off the page.
+Pull the tabs, turn the wheels and lift the flaps. There is something to do on every page.
+$ Not sure what to do? Tap anywhere. The book does the next thing.
+# Choosing a Book
+screen 0
+1 58,7 Find a story: Type a word, such as _bear_.
+2 3,14 All: Every one of them.
+3 50,14 Kinds: Rhymes, fairy tales, Christmas, funny, spooky and learning.
+4 10,48 A book: Press it to open it.
+5 95,7 Settings: For grown-ups.
+# Reading a Book
+screen 2
+1 48,6 The title: So you know what you have got.
+2 25,75 The words: It can read them to you.
+3 74,34 The picture: Standing up.
+4 50,87 What to do: Turn the page, or try the moving piece.
+5 85,85 The hand: Points to it.
+6 3,5 Home: Back to the shelf.
+# Using the Controller
+controls
+& Do the next thing: One button does it all, so small hands can manage.
+# On the Shelf
++ rabbit Rhymes: Short, and you know the words.
++ crown Fairy Tales: Wolves, bears, straw, sticks and bricks.
++ tree Christmas: Any time of year.
++ duck Funny: Some of these are very silly.
++ ghost Spooky: Not **too** spooky.
++ rocket Learn: How a few things work.
+# For Grown-Ups
+- Press and hold the gear for the settings: voice, music and speed.
+- It can read aloud, or you can. They like it better when you do.
+- **Record this book** makes a film of it, to keep or to send to somebody's grandmother.
+- "One more" means three more. Plan for it.
+fig 3

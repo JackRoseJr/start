@@ -1,0 +1,56 @@
+logo THE / HUNDRED / NODES_
+code node
+band #5fbf9a
+frame #3f5f56
+deep #0f4a38
+icon computer
+save Worlds, keys and stats are kept in this browser.
+= story ONE BIT FELL FREE
+THERE WERE A HUNDRED WORLDS ON THE NETWORK, AND THE ROOT KEPT THEM ALL LIT.
+THEN THE ROOT WENT OUT.
+Every world on this old screen is made of letters: hedges, foxes, lightning, the sea. One by one they are going dark. When the root fell, one bit came loose and rolled into the first meadow it could find.
+It can run. It can jump. It is very small.
+Something called Dusk is in charge now. It has kept the system running for a thousand years, it says, and it will not lose it. It is not clear that it has noticed what it has lost already.
+" You have not kept it.
+" You have only hidden it.
+= quest Bring Back the Keys
+fig 0 right
+There are a hundred worlds, with ten levels in each. At the end of each world is a guardian. Beat it, and take back its key.
+Every key makes you a little brighter. It also makes Dusk a little louder.
+$ Lost? Follow the little one. It knows the way, or at least it is going somewhere.
+# Viewing the Map
+screen 2
+1 46,5 World: Which of the hundred you are in.
+2 9,56 You: Standing on the level you will play next.
+3 17,63 Levels: Nine, along the road.
+4 91,63 X: The guardian.
+5 23,91 Level name: And whether you have cleared it.
+# Using the Controller
+controls
+& Dash: It smashes enemies too.
+& Shoot, when you can: Only when you have been given something to shoot.
+# How to Move
+## Jumping
+Hold for higher. Let go early for a short hop, which is worth practising.
+## Walls
+Slide down a wall and press Jump to leap off it.
+## Stomp
+Press Down in the air. It breaks cracked blocks, and it is not good for beetles.
+## Springs
+They throw you high. Trust them.
+# Things With Teeth
+@ horse Chargers: They wait, then they run you down. Jump when they wind up.
+@ bird Flyers: Watch the arc. Go under or over.
+@ gun Spitters: They fire along the floor. Jump the shots or duck under them.
+@ crown Guardians: One for each world. Every one has a pattern, and the pattern is made of things you have already met.
+# Some of the Hundred
+| World | What to expect |
+| The Meadows | Clover, brambles and first steps |
+| The Dunes | Hot sand and mirages. Jump higher than you think |
+| The Deep | Kelp, bubbles, and a tide that rises |
+| The Frostlands | Slippery from the first step |
+There are three difficulties, and four colors of screen: green, amber, magenta and violet.
+## Hints
+- Each new thing is shown to you once where it cannot hurt. Pay attention there.
+- The bumpers dash and shoot, so you can keep your thumb on Jump.
+- There are stats for everything. Do not look at the number of falls.

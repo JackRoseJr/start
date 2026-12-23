@@ -1,0 +1,52 @@
+logo THE QUIET / WITHIN
+code quie
+band #a98fa8
+frame #6a5a7c
+deep #40284f
+icon book
+seal This booklet belongs to The Quiet Within, version 2.0. It is a story to read, and it is filed under adventure and books. There is nothing in it to win.
+warn This story touches on loss, grief and worry. Stop whenever you like. It keeps your place.
+save Your place is saved in this browser. You can make a backup, and save the story to read without the internet.
+= story A Stone Road, Early
+You awaken beside a stone road. You do not remember arriving.
+There are two signs. One points east, to towers that catch the morning light. _The City of Becoming_, it says. _Everything you want is waiting there._ The other points along a narrow path into the trees. _The Quiet Village_, says that one. _Nothing important happens here._
+A traveler goes by with a very heavy pack, and smiles as if it were all settled, and walks east.
+The mist moves through the grass. Nothing asks you to interpret it.
+= quest Read, Choose, Walk On
+fig 0 right
+Read a scene. Make a choice. Walk on.
+That is all of it. There are sixty chapters and three thousand choices, and the road beside the words shows the season, the weather and the hour of the story that you are in.
+$ There are no wrong choices. There are only different roads, and some of them meet again.
+# Viewing the Page
+screen 1
+1 20,4 Chapter and level: Where you are in the story.
+2 41,4 How far: Out of three thousand.
+3 72,4 Sound: And beside it, Look around, Photo, Leave and Saved.
+4 6,14 Journal: What you have done, in a few words.
+5 6,25 World: The places that you have been.
+6 6,37 Things and Self: What you carry, and how you are.
+7 6,62 Meditations: Short, guided, and between chapters or whenever you like.
+8 40,40 The scene: Take your time.
+9 28,98 What do you do?: Your choices.
+# Using the Controller
+controls
+& Choose: Up to four at a time.
+# Ways to Read
++ speech Read Aloud: A voice reads to you, if you would rather listen. Walk about. It will wait.
++ eye Look Around: Puts the words away for a minute and leaves you the road.
++ cloud Meditations: A few quiet minutes. You can open them at any time from the side.
++ disk Save and Back Up: It saves as you go. Make a backup before you change computers.
+# Some of the Chapters
+| Chapter | Its name |
+| 1 | The Restless Beginning |
+| 2 | The Tyranny of Thought |
+| 5 | The Self That Must Be Protected |
+| 11 | The Quiet Between Words |
+| 17 | The Ordinary Miracle |
+| 20 | The Open Gate |
+## A few suggestions
+- One chapter in an evening is plenty.
+- Answer as yourself, and not as somebody better.
+- Some things that you find need not become yours.
+- If a chapter is close to something sore, leave it for another day. If it stays sore, talk to somebody you trust.
+fig 2

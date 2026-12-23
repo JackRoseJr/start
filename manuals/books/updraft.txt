@@ -1,0 +1,53 @@
+logo UP / DRAFT
+code updr
+band #e0813c
+frame #4a5a72
+deep #8a2c0c
+icon hoop
+save Your ladder and options are kept in this browser. The game also works offline.
+= story Ride the Wind
+On the rooftops, after dark, there are courts with giant fans in the floor.
+Nobody agrees whose idea it was. The buildings needed vents. The crews needed somewhere to play. On the first night the vents were switched on, somebody was standing over one with a ball, and went up a good deal further than planned.
+That was the beginning of Stormglass. They have not lost since.
+There are seven crews between you and them.
+= quest Two On Two
+fig 6 right
+Get the ball through the hoop more often than they do.
+You and one other. Shoot, pass, shove, steal, spin and throw lobs. Stand on a vent while it blows, and it will launch you at the rim.
+$ A big play fills your windsock. A full one is **Tailwind**: twelve seconds of endless turbo with every vent open.
+# Before You Start
+| Mode | What it is |
+| Quick match | Pick two crews and a roof |
+| Ladder | Seven crews, one after another, ending with Stormglass |
+| Two players | Share a keyboard, or bring two controllers |
+There are three courts: **Storm Roof**, **Harbor Dusk** and **Night Stack**. There are four levels of rival. On Medium and above they notice how you like to score.
+# Viewing the Screen
+screen 0
+1 33,6 Score: Theirs and yours.
+2 51,6 Clock: Time left in the quarter.
+3 33,12 Windsock: The bar under each name. Fill it for Tailwind.
+4 72,40 Vent: That column of air is on. Get in it.
+5 55,40 You: On the way up.
+6 48,65 The rim: On the way there.
+# Using the Controller
+controls
+& Turbo: Hold it. It runs out, and comes back when you rest.
+& Shoot, or jump on defense: Let go at the top of the jump.
+& Dunk: Hold turbo and shoot near the hoop.
+# How to Play the Wind
++ fan Vents: Shoot with turbo while one is blowing. Finish at the rim and it is worth three.
++ hand Shove: Clears the lane. They will do it to you too.
++ glove Steal: Quick hands. Miss, and you are standing in the wrong place.
++ ball Lob: Throw it near the hoop and let somebody else be brave.
++ wind Spin: Goes round a steal and away from a shove.
+## On defense
+Jump with the shooter, not after. Switch to the player who is nearer. Get back the moment that you lose the ball.
+# The Crews
+@ s2:78,60,16 Kitewrights: Kite builders. They live behind the arc, so close out early.
+@ wave Tidebreak: Harbor crew. They trap the sideline. Pass out of it.
+@ fox Soot Foxes: Chimney sweeps by day. They steal everything. Keep moving, and spin away.
+@ lantern Paper Lanterns: Night market champions. Every vent is a runway to them. Stand on it first.
+@ fire Boilerworks: Night-shift stokers. They shove first. Save turbo and spin past.
+@ leaf Glasshouse: Rooftop gardeners. Watch the open shooter, not just the ball.
+@ boat Night Ferry: Deckhands who only know full speed ahead. Get back early.
+@ bolt Stormglass: They do everything, and they learn. Never score the same way twice.

@@ -1,0 +1,53 @@
+logo TAB / FORGE X
+code tabx
+band #f0a830
+frame #4a4a52
+deep #7a3a08
+icon hammer
+save Your settings stay in this browser. Save your scores as files, as you would with any editor.
+= story Somebody Wrote It Down Wrong
+You found the tab. It was on an old web page, typed by somebody who called himself Shredder, in 1998. It is nearly right.
+Bar nine is not right. You have been playing bar nine as he wrote it for years, and every time, something in it has bothered you.
+Open it here. Put the cursor on bar nine. Move one number from the fifth string to the fourth.
+Play it.
+Oh. **That** is how it goes.
+= quest Open It, Fix It, Play It
+fig 3
+TabForge X opens Guitar Pro, MIDI, MusicXML and plain text tab, and it comes with a library of 7,721 songs. Read one, write one or change one.
+Then go up on **Stage** and play it.
+$ Lost? Press {F}, and type what you want. It finds any command and any song.
+# Viewing the Editor
+screen 2
+1 28,2 Menus: Everything is in here somewhere.
+2 50,7 Transport: Play, stop, and where you are.
+3 5,24 Notes: How long the next note is, and how loud.
+4 48,40 The score: Press a beat, and type a fret number.
+5 45,62 Fretboard: Shows the beat that you are on. You can press it.
+6 45,72 Keyboard: The same, for people who think in piano.
+7 60,86 Tracks: The whole band, and the whole song.
+8 91,35 Song details: Title, artist, tuning and tempo.
+# Using the Keyboard
+controls
+& All shortcuts: There are a great many. This shows them.
+# On Stage
+screen 0 Any part, turned into notes that come at you.
+1 53,10 Chord: This one, and then the next.
+2 50,40 Notes: On their way. The number is the fret.
+3 50,78 The line: Play each one as it gets here.
+4 90,4 Highway or tape: Two ways of seeing the same thing.
+5 18,95 Speed: Start slowly.
+6 31,95 My part, Listen, Practice: Mute it, mark it or work on it.
+## Being marked
+Turn on the microphone, and it marks each note that you hit or miss. Afterwards it names the bars to practise. It is always the same two bars.
+# The Practice Coach
++ rope Loop: Choose the bars. As few as you can bear.
++ hourglass Speed: Begin at 60%, or lower.
++ ladder Step by Step: It goes a bit faster after each few times round.
++ gauge Tuner: Do this first. Nothing sounds right until you have.
++ book Lessons: 500 for each instrument, with chord and scale charts.
+# Hints for Tidy Tab
+- In text tab, each dash is one sixteenth note. A number on dashes 1, 5, 9 and 13 is four quarter notes.
+- Type over the dashes. Do not push them along.
+- Night paper is easier on the eyes than white.
+- Save in Guitar Pro 5 format to keep everything. Older formats drop second voices and lyrics.
+- When it is right, listen to it once with your eyes shut.

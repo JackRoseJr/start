@@ -1,0 +1,48 @@
+logo BACKING / TRACK // Video Studio
+code btvs
+band #d9a23c
+frame #4a6a5c
+deep #1f3f34
+icon target
+save Your files stay on your computer. Your settings are kept in this browser.
+= story Twelve Bars, and They Are Yours
+It is the middle of the song. The singer has stepped back. The drummer has looked up. It is quite clear that somebody is about to take a solo, and it is quite clear who.
+There are twelve bars. You know one scale, and it is mostly the right one.
+But just before the chord changes, a yellow ring lights up on the neck. It says: **here**. Be on this note when it turns over.
+You land on it. The whole band seems to land on it with you. Nobody needs to know about the ring.
+= quest Land on the Right Note
+fig 0 right
+The band plays, and you solo. The board shows the chord, its shape, and the scale that fits.
+Yellow rings mark the notes to aim for, just before each change.
+$ You need not play a lot of notes. You need one, and to be there on time.
+# Viewing the Board
+screen 0
+1 18,22 Now: The chord, very large.
+2 18,45 Next: So that it is no surprise.
+3 55,14 Chart: Four bars at a time.
+4 38,30 Shape: One way to hold the chord.
+5 72,35 The scale: Rings show where to land.
+6 45,58 Piano: The same notes, on keys.
+7 45,78 Map: Here, bars 5 to 8 are on repeat.
+8 12,40 Songs: 3,500 of them, with progressions and lessons.
+# Using the Controller
+controls
+& Repeat this part: Four bars is plenty to learn a solo on.
+# How to Take a Solo
+- Play **only** the ringed notes, one to a chord. It already sounds like something.
+- Now add one note on the way to each.
+- Leave gaps. The band will fill them in.
+- Say it again, a bit differently. That is called having an idea.
+- When it goes wrong, do it twice. Then it was on purpose.
+# Which Scale?
+| Under this chord | Try |
+| Major 7th | The major scale |
+| Minor 7th | Dorian |
+| Dominant 7th | Mixolydian |
+| A whole blues | The blues scale, and mean it |
+The board writes the name of the scale beside the neck, so you can look it up afterwards.
+# Listening Back
+fig 1
+Turn on **Listen to me**, and each bar is colored by how well it went. Do not chase a hundred per cent. Some of the best notes in the world do not fit the chord.
+## Save it
+Export makes an MP4 of the board and the band. Add as many songs as you like to the queue, and save them all in one go.

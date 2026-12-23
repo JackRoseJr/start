@@ -1,0 +1,50 @@
+logo CHALK / BAND
+code cbnd
+band #d9d2b0
+frame #4a6f52
+deep #1f4028
+icon drum
+save Your files stay on your computer. Your settings are kept in this browser.
+= story The Trumpet Is Drawn On
+Somebody has drawn a band on the blackboard. There is a guitar as long as your arm, and a trumpet, and a saxophone with all of its keys.
+It is only chalk. But when the song begins, the valves on the trumpet go down. Dots walk up the neck of the guitar. The bow goes across the bass. And what you hear is not chalk at all. It is a real trumpet, that somebody really played.
+Whoever has the tune stands at the front, and is drawn bigger.
+There is room on the board for one more.
+= quest Watch Their Hands
+fig 0 right
+This is the one to choose if you want to see **how** it is played. Guitars show the string and the fret, trumpets their valves, saxophones their fingerings, and pianos their keys.
+There are 4,596 songs and lessons, or you can open your own files.
+$ Learn from the wrong instrument sometimes. Guitar players get a good deal out of watching a trumpet breathe.
+# Viewing the Board
+screen 1
+1 48,10 Title and chord: What is playing.
+2 48,28 Lead player: Whoever has the tune is drawn largest.
+3 50,42 The others: Each at work on its own part.
+4 45,66 Map: Green bars went well.
+5 45,74 Practice tools: Loop and speed.
+6 68,80 Listen to me: On, just now.
+7 62,86 How you are doing: How much of it fitted the chord.
+8 10,42 Songs: The list.
+9 87,50 Sound and board: Volume, realism, and what is drawn.
+# Using the Controller
+controls
+& Change the look: There are 105 of them.
+# Listening to You
++ eye Fit the Chords: Any note that belongs to the chord is a good one. Best for making it up as you go.
++ hourglass Wait for Me: The band stops until you have played it.
++ gauge In Tune: The little needle shows whether your string is flat or sharp. Do that first.
+! Wear headphones. Otherwise it will hear the band, and give them your marks.
+# Setting Up the Board
+| Switch | What it does |
+| Your turn | Leaves a gap for you |
+| Lyrics | The words, when the song has them |
+| Section names | Verse, chorus, solo |
+| Human feel | Loosens the timing a little |
+| Recorded instruments | The real ones |
+fig 2
+## Bring your own
+Open MIDI and Guitar Pro files, or add a recording of your own as the sound.
+## Hints
+- Mute your own part when you can play it. That is the whole point of a band.
+- Four slow times beat ten fast ones.
+- Save an MP4 of the day that it went well.

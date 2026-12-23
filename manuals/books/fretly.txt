@@ -1,0 +1,54 @@
+logo FRETLY
+code frtl
+band #c8935a
+frame #7a5236
+deep #5a2a10
+icon hand
+save Progress is saved in this browser only. A backup code lets you move it to another device.
+= story It Has Been in the Cupboard
+There is a guitar in the house. There is one in most houses. It was a present, or it was a bargain, or it belonged to somebody who was going to learn.
+You have taken it out. It is dusty and it has five strings, or six, but not in the right order. You put your fingers where the picture says. It makes a sound like a gate.
+Do not put it back.
+It takes one tuner, one note and about four minutes. Then you will have played the first bit of something. It gets easier after that, and it does not stop getting easier for years.
+= quest From One Note to a Whole Set
+fig 1
+Thirty short lessons go from your very first note to playing a set for someone. You need no experience, and no reading of music.
+Between the lessons there are twenty-four songs to play, with a band behind you.
+$ Ten minutes every day. Leave the guitar out, where you can see it. That is most of the secret.
+# Tune Up First
+screen 3 Turn on the microphone, and pluck one string.
+1 41,42 The needle: Upright is right.
+2 26,64 Too low: Leaning left. Tighten the peg.
+3 57,64 Too high: Leaning right. Loosen it.
+4 30,78 The note: What it thinks you have played.
+5 80,66 Strings: Each is ticked off when it holds steady.
+Always finish by tuning **up** to the note. It stays there longer.
+# On Stage
+screen 0 This is the Songbook. The notes come from the right.
+1 23,27 The line: Play each note as it arrives.
+2 45,33 A note: Its color is its string, and its number is its fret.
+3 23,61 Words: So that you know where you are.
+4 50,75 The neck: Where to put your finger.
+5 84,4 Your score: How much you hit, and how many in a row.
+6 60,96 Where you are: In the song.
+7 95,96 Set up: Speed, sounds and how it listens.
+## Two ways to play
+**With the band:** they keep going, and you are scored. **Or the music waits:** it stops at each note until you find it. Do that one first.
+# Using the Keyboard
+No guitar handy? You can still play in time.
+controls
+& Play a note in time, on stage: Click the lit dots, or press this.
+# Around the Room
++ book Course: The thirty lessons, in order.
++ notes Jam: A band in twelve styles, with a map of notes to solo with.
++ hand Chords: Every shape, and a finder for the ones that you make up.
++ page Tabs: Exercises. Short ones.
++ drum Rhythm: Reading it, and clapping it.
++ eye Ear Training: Knowing what you heard.
+# When It Hurts
+- Your fingertips will be sore for a week or two. It passes. Stop when they are.
+- Press just **behind** the metal fret, not on top of it.
+- A buzz means press harder, or move along a bit.
+- Slow is not cheating. Slow is how everybody did it.
+- If you play left-handed, there is a left-handed mode. It turns every picture round.
+! Wear headphones, so that the microphone hears you and not the band.

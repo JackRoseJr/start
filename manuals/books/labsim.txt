@@ -1,0 +1,54 @@
+logo LAB / SIM
+code lab
+band #7fae9a
+frame #3f7268
+deep #0f4a42
+icon potion
+save Everything works without the internet once it has loaded.
+= story What Is That Bit For?
+You are looking at a cell. It is about the size of a football, and it is turning slowly. There is an orange thing in it, shaped like a bean.
+You point at the orange thing. It is a mitochondrion. It makes the energy. You always knew that, but you had not seen it from behind before.
+You turn the cell round and look at the back. That was twenty minutes ago, and now you know how a glider stays up, why the sunflower has spirals, and what is inside a clock.
+There are 1,266 more where that came from.
+= quest Turn It, Press It, Find Out
+fig 5
+Pick a subject and a topic. Each one has a live 3D model with controls, a short explanation, the key numbers, the common mistakes and a quiz.
+There are 120 labs, from biology and bridges to sweets, castles, paradoxes and Mars.
+$ Everything has a number on it. Press the number, and it tells you what it is and what it does.
+# Reading a Plate
+screen 0
+1 13,17 The topic: What this is, in a few sentences.
+2 10,42 Try it, Watch, Read, Quiz: Four ways into the same thing.
+3 10,49 Controls: Drag one, and see what changes.
+4 61,49 The model: Drag to turn it, and scroll or pinch to zoom.
+5 43,69 Part: What you have just pressed.
+6 64,89 Key: The numbers on the model match these.
+7 96,40 Thumb tabs: One for each lab.
+8 30,3 Field test: When you think you know it.
+# Using the Controller
+controls
+& Labels: Shows every name at once. Good for learning, bad for tests.
+& Pause: Stops the model where it is.
+# The Field Test
+screen 1 Ten plates, against the clock.
+1 36,8 The question: Point at the part that it names.
+2 49,55 The plate: You can still turn it round.
+3 73,4 Streak: How many you have had right in a row.
+4 93,95 Leave: No harm done.
+You can test yourself on one lab, or on all hundred and twenty. That is quite a mixture.
+# How to Use It Well
++ eye Look First: Turn the model right round before you read a word.
++ gear Change One Thing: Move one control at a time, and guess what will happen before you let go.
++ filmcan Watch: Some topics have an animation of the idea.
++ speech Read Aloud: Press the speaker beside any section.
++ question Quiz: Short, and it tells you why.
+# Things to Try Today
+| Lab | Try |
+| Plants | Count the spirals in a sunflower |
+| Gliding | Ride a thermal |
+| Mars | Land on it |
+| Building | Blast a tower block |
+| Radio | Find out why far stations turn up at night |
+| Paradoxes | Get cross |
+fig 6
+! The labs explain how things work. They are not instructions for medicine, wiring or anything else that can hurt you.

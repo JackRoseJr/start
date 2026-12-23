@@ -1,0 +1,67 @@
+logo PATCH // and the Broken Moon
+code patch
+band #e08a2a
+frame #6a4a86
+deep #4a2468
+icon pumpkin
+save There are three save slots, kept in this browser. Each slot keeps its own candy, bars, fangs and best times.
+= story The Night the Moon Fell Down
+Every Halloween, the people of Doorstep Hill hoist the Harvest Moon up the clock tower. It is made entirely of candy.
+This year Dr. Grimsby Molar, a skeleton dentist, smashed it into eighteen pieces and filed them away where they could do no harm to anybody's teeth.
+Patch is a white pumpkin who carved himself without a mirror. Percy is a ghost who is scared of most things. Together they set out to knock on every door in the county until somebody gives the moon back.
+-- The Thirteenth Hour
+Then the clock strikes thirteen, and a door opens onto a second hill. It is the same hill, but backwards, and the grass is the wrong colour.
+Beyond it are a ghost harbour, a midnight carnival and the far side of the moon, where the mice have eaten half of what you saved.
+= quest Knock On Every Door
+There are six worlds, with six levels and a boss in each. Doorstep Hill joins them together: walk up to a door and knock to go through it.
+In every level, reach the end. In most, do it while something large is trying to stop you.
+$ Smash every cauldron in a level to win a full-size bar. Then come back and beat the clock for a gold fang.
+fig 0
+# Before You Start
+Pick a save slot and choose how hard you want it to be. Comfort settings calm the camera and the flashing, and reading settings make the words bigger or read them aloud.
+| World | Where it is |
+| Hollow Acres | Pumpkin fields and crypts |
+| Witchwater Bog | Slime, broth and brooms |
+| Toothache Heights | Rooftops and the dentist's |
+| Barnacle Bay | A harbour for ghosts |
+| Midnight Carnival | Rides that nobody has checked |
+| Far Side of the Moon | Everything falls slowly |
+# Viewing the Screen
+screen 5 This is a boss fight. In a level, the bar at the top shows how far you have come.
+1 4,5 Candy: A hundred pieces make a life.
+2 50,9 Boss: One box goes each time you hurt him.
+3 89,5 Lives: How many tries you have.
+4 93,5 Percy: He is with you, and will take a knock for you.
+5 50,76 Patch: That is you.
+6 14,78 Cauldron: Smash it. There may be something useful in it.
+# Using the Controller
+controls
+& Jump, hold to glide: Later on you can jump again in the air, and hold to come down gently.
+& Slide, flop in the air: Slide under low things. Flop to land hard.
+& Leaf twirl, throw sweets: Twirls through cauldrons and creatures. On a broom it throws sweets.
+# How Patch Gets About
+## Growing as you go
+Patch learns as the bosses fall. First a **double jump**: press Jump again in mid-air. Then the **glide**: hold Jump while falling, and his leaves become a parachute.
+## The long leap
+Slide and jump together to clear the widest gaps.
+## Slime and ice
+Glowing slime has no grip at all. Jump, then use the second jump to correct yourself.
+## Rides
+Soot the cat stops for nobody. Steer, jump, and twirl through anything breakable. On the carousel, hold on to the pole. In a cannon, there is not much to do but aim.
+## The broom
+Percy borrowed it. Fly through rings for speed, and twirl or jump to throw sweets.
+fig 6
+# Things You Will Find
++ candy Candy: Pick up a hundred for another life.
++ pumpkin Cauldrons: Every level has a number of them. Break the lot for the full-size bar.
++ ghost Percy's Help: With Percy beside you, one mistake is forgiven.
++ tooth Gold Fang: For finishing against the clock. Your best run comes back as a ghost to race.
++ moon Moon Pieces: Eighteen on this side of the clock. Do not lick them.
+# The Bosses
+@ pumpkin Lord Bucket the Bottomless: Jump over his shockwaves. When his eyes start rolling, twirl him.
+@ bowl Granny Ladle: She cooks for a crowd, and you are the crowd. Watch what comes out of the pot.
+@ s5:50,33,22 Admiral Inkwell: Eight arms and one eye. Mind the arms.
+@ ball Jolly Jumbles: Jump his shockwaves, duck the glove, and twirl him when he is dizzy.
+@ s8:50,30,16 King Nibbleton XIII: He ate the moon. He is not sorry.
+@ s9:50,32,14 Dr. Grimsby Molar: He will see you now.
+! Plaque Attack is a gobstopper with eleven layers and no manners. Run towards the screen, and do not stop to look.

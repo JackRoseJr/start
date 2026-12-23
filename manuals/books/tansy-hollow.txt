@@ -1,0 +1,87 @@
+logo TANSY / HOLLOW
+code tansy
+band #c9a24c
+frame #7f9a4e
+deep #3f5a1f
+icon sprout
+save There are 3 save slots. Your farm is kept in this browser, so clearing the browser's site data clears the farm as well.
+= story The Notice For a Free Farm
+You answered a notice for a free farm. The only condition was at the bottom, in small writing: help the hollow light its oak again.
+Twelve lanterns hang in the branches of the Lantern Oak, and every one of them is dark. One comes back each time you do something worth remembering.
+The house is small, the field is all weeds, and eighteen neighbours are watching from their windows to see how long you last. Odessa Quill, who sells the seed, has put you down for six weeks.
+" "A melon takes eleven days.
+" Plant by the third or save your money."
+-- Past the Quarry
+A road beyond the quarry leads to Tansy Bay, where eight more people live beside a lighthouse called the Long Light. It has been dark for a long time.
+= quest Your Life in the Hollow
+Grow things, make things, and get to know people. There is no wrong order.
+A year has four seasons of fourteen days, and each season has its own crops, fish and wild food. Each one also ends with a festival. When it turns, whatever was in the ground from the old season is finished, so watch the calendar.
+$ Every lantern you light on the oak is a step toward the ending. Look at the oak now and then to see how many are burning.
+fig 5
+# Before You Begin
+Pick one of the three save slots, name yourself and choose how you look. The first morning starts at your own front door.
+## Your first week
+- Clear a small patch with your tools, then hoe it, sow it and water it.
+- Water every crop every day, unless it rains.
+- Gather what grows wild. It costs nothing, and it makes a decent first gift.
+- Say hello to everyone once. They remember.
+- Keep a little wood, stone and copper back. Most early plans need them.
+! A new job goes up every Monday after your first week.
+# Viewing the Screen
+screen 0
+1 6,5 Clock: The time of day. Shops and people keep their own hours.
+2 28,5 Season and weather: Today, and what tomorrow will bring. Rain does your watering for you.
+3 30,12 Calendar: Fourteen days to a season. Press a day in the calendar to mark it.
+4 5,23 Map: The ground close to you.
+5 75,5 Purse: Your money.
+6 87,13 Lantern: What the oak would like to see next.
+7 40,88 Energy: Tools use it up. Food and sleep put it back.
+8 45,94 Belt: The first ten pockets of your pack. The one in the box is in your hand.
+# Using the Controller
+controls
+& Use what you hold: With a copper or silver tool, hold the button to work more tiles at once.
+& Quick bite, last item, next belt row: Press V, or the energy bar, for a quick bite.
+# Working the Land
+### The Seasons
+| Season | Some of what grows |
+| Spring | Radish, snap peas, strawberry, cabbage, tulip |
+| Summer | Tomato, corn, melon, blueberry, sunflower |
+| Autumn | Pumpkin, yam, eggplant, wheat, cranberry |
+| Winter | Frost kale, moonbell, leek, frostberry |
+A greenhouse ignores the calendar. Seeds bought out of season cost a little more, and only grow under glass.
+* can Sprinkler: Waters the eight tiles around it each morning. Better ones reach twenty-four tiles, then forty-eight.
+* bee Beehive: Bees make honey while you do something else.
+* gears Machines: Stand one in the field, hold something it can use and press Use. It works overnight.
+* horse Your Horse: Whistle, and it comes. The far side of the hollow is suddenly close.
+## Animals
+Sheep, ducks, rabbits, a goat and pigs each want feeding, brushing and a kind word. Pigs find truffles. Nobody knows how. They have been asked.
+# Down the Mine and Out on the Water
+fig 6 right
+The mine is sixty levels deep. The lift brings you back to levels you have already reached, so go down in stages and take food.
++ pickaxe Digging: Break rock for stone, copper and silver. Deeper down there is glimmerstone, emberglass and starstone.
++ shovel Loose Earth: Mounds of loose earth hide old things. Use your hoe on them.
++ rod Fishing: Cast, and wait for the bite. Hold Use to reel, and ease off when the fish runs. An option changes this to press once to reel, again to stop.
++ bug Net: Swing it near anything small that flies, hops or crawls.
++ books The Hollow Hall: Hattie would like to see one of everything. What you find goes on show.
+# Your Neighbours
+Everyone has a story that opens as they come to trust you. Talk once a day, and bring gifts they like.
+@ person Odessa Quill: Runs Quill Seed and Sundry. She has a drawer for every season and could find you a bean in the dark.
+@ hammer Bram Tolliver: Runs Tolliver Works. You hold a hammer at the end, he says. People hold it in the middle and then blame the hammer.
+@ bread Marigold Finch: Bakes at the Finch Bakery.
+@ s13:51,49,18 Elias Marrow: Mostly found by the water. Lost his good hat in the lake in ninety-one, and still sees it go by.
+@ note Cass Renn: Came to fix a wheel in the spring of last year, and stayed. Plays music.
+## Courtship and family
+If you grow close to someone, a ribbon posy says so. In time you can marry, share the house and raise a child.
+# Festivals
+Every season has something to look forward to, and nobody goes home hungry.
+| On the 14th | What happens |
+| Spring: Lantern Night | Lanterns at the oak |
+| Summer: Firefly Night | A jar in each hand and no breath left |
+| Autumn: The Long Table | Every table in the hollow, carried into the square. Bring three good things from your farm |
+| Winter: Snowfolk | Snow, and somebody to build out of it |
+In between come the Egg Hunt, the Fishing Derby, the Leaf Fair and the Night Market.
+## Hints from the hollow
+- Hold Shift while you buy to take ten at once.
+- Cook. A good dish gives far more energy than what went into it.
+- Paths are worth laying. You walk a little faster on them.
+- If a crop needs more days than the season has left, save your money.

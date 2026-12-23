@@ -1,0 +1,66 @@
+logo RACING / WORLD // The Big One
+code race
+band #c4b184
+frame #7a7f86
+deep #7c1a1a
+icon finish
+save Your career, records and options are kept in this browser. The game also works offline.
+= story Somewhere Else When It Happens
+Twenty-four cars, two feet apart, at two hundred miles an hour. Everybody is flat on the throttle. Nobody can see past the car in front.
+Sooner or later somebody gets turned. The people in this sport call what follows **The Big One**, and there are two ways to deal with it. One is to be ahead of it. The other is to have it on film.
+You start with a slow car, a small loan of $25k and a great deal of optimism. Win races, please the sponsors and build the car. And watch out for the people you wreck, because they will remember.
+= quest Win, or at Least Finish
+fig 3
+There are 54 made-up ovals, from three-mile superspeedways to bullrings under half a mile. Finish ahead of as many cars as you can.
+$ The fastest car on its own is slower than two cars nose to tail. Make friends, briefly.
+# Before You Start
+| Mode | What it is |
+| Career | Seasons of 12, 24 or 36 races, with sponsors, upgrades and rivals |
+| Single race | Any track, with pit stops and stages if you want them |
+| Last-lap shootout | Only the bit that matters |
+| Challenges | Ten problems that are already going wrong |
+| The Big One | Scored on the size of the pileup |
+Before a race, pick the time of day: day, golden hour or night.
+# Viewing the Screen
+screen 9
+1 8,20 Running order: The lap, the flag and who is where. The gap to each car is on the right.
+2 50,9 Mirror: Who is behind you. Look before you move down.
+3 93,7 Your place: And the time to the next car.
+4 89,72 Speed: How fast you are going.
+5 89,85 Draft: Fills when you are tucked in behind somebody.
+6 89,93 Car: Damage, engine heat, tires and fuel.
+7 26,91 Crew chief: He has seen this before. Read what he says.
+8 6,86 Track map: Where everyone is.
+# Using the Controller
+controls
+& Rewind six seconds: It never happened.
+& Call a pit stop: Press again to change what you want done.
+# The Art of the Draft
+## Tucking in
+Sit close behind another car and the air does some of the work. The Draft bar fills, and you go faster for nothing.
+## Pushing
+Push the car ahead dead square and you **both** go faster. Your engine heats up while you do it. Duck out for clean air before it boils.
+## Passing
+Build up a run, pull out and go by. A line of cars moves faster than one car alone, so bring somebody with you.
+## Lifting
+Hold the throttle flat at the superspeedways. Everywhere else you have to lift for the corners.
+# Pit Stops
+Call the stop, then be in the bottom lane before turn four. The car drives pit road by itself. Hit the throttle the moment the crew drops the jack.
++ tire Tires: Worn ones slide, and it costs you more every lap.
++ fuel Fuel: The bar counts the laps you have left.
++ thermo Engine Heat: Pushing makes it, clean air cures it.
++ wrench Damage: A bent car is a slow car. The crew can straighten some of it.
+# The People Around You
+@ crown Aces: They set up slingshots. If one drops back a length, something is about to happen.
+@ glove Bullies: They use the bumper. Give them the lane, or do not.
+@ hourglass Patient Drivers: They save their tires for the end, and then they are gone.
+@ clock Closers: They wait for the last two laps. So should you.
+! Wreck somebody and they will remember it next week.
+# When It All Goes Wrong
+Cars crumple, shed parts, catch the fence and burn. If smoke goes up ahead, aim for where the crash **was**, not where it is. It will have moved.
+The best wrecks come back as replays that you can watch from any camera.
+fig 0
+## Tracks with a personality
+- **The Colossus** and the superspeedways: drafting decides everything.
+- **Three-cornered and five-cornered tracks**: no two turns are alike, so learn them one at a time.
+- **The bullrings**: short, crowded and rude.

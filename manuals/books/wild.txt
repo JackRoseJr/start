@@ -1,0 +1,68 @@
+logo WILD
+code wild
+band #a8884a
+frame #6f7a4c
+deep #4a3a10
+icon axe
+warn Survival, with danger, injury and hunting. "Just explore" in Survival mode has no attacks.
+save The game saves in this browser, and keeps earlier saves that you can go back to. A code moves a save to another device.
+credits Wild is produced by Jack Orville Rose Jr. Its rivers, trails, roads, cliffs, buildings and land cover are © OpenStreetMap contributors, available under the Open Database License. Hill heights are estimated, and the settlements, people and supplies are invented.
+= story It Is Heavier Than Air
+Three years ago the old coal mines opened, and blackdamp came up out of the ground. It has no color and no smell. It is heavier than air. It fills the hollows at dusk and drains at dawn, and every night it climbs a little higher.
+You have washed ashore at the bottom of the New River Gorge. You have one day to get above it.
+Your sister came this way first. She left notes. They go up: to Kaymoor, to Coketon, to Seneca Rocks, and at last to Spruce Knob, which is the highest ground there is.
+" "In the morning the whole valley was a lake,
+" and the lake was gray.
+" We are staying up here."
+= quest Be Higher Than Last Night
+fig 0
+Every day has the same shape. Find food and water, make what you need, and be above **tonight's line** before dark.
+Between those there is a great deal else: about sixty-five things to do in every place, and people to do some of them for.
+$ The line on the leveling rod is where the air will stop tonight. Sleep above it.
+# Before You Start
+| Way to play | What it is |
+| Story | Four places in West Virginia, and your sister's notes |
+| Survival | 1,566 real places on 16 maps. Pick a kit, and any of 16 extra rules |
+| Just explore | No attacks. Bring a camera |
+Rainforest, prairie, swamp, tundra and ice each have their own trees, animals, fish and food.
+# Viewing the Screen
+screen 0
+1 9,4 Next: What to do, and how high you are now.
+2 2,50 Leveling rod: Your height against the air. The red mark is you.
+3 8,49 Tonight's line: Be above this by dark.
+4 5,90 Watch: The time, the way you are facing, and how you are.
+5 17,95 Bars: Health, stamina and sanity.
+6 91,95 Tools: Four quick slots.
+7 6,24 Pinned plans: What you still need to make something.
+# Using the Controller
+You need about ten of these to begin with. Hold {F1} in the game to see every key.
+controls
+# Your First Day
+- Pick up everything by the water: stone, sticks, cordage.
+- Make a stone axe, then a torch.
+- Drink clean water. Boil it, if you did not see it fall.
+- Eat something. Your health can only climb as high as you eat well.
+- Start uphill by the middle of the afternoon. It is further than it looks.
+- Before dark, press **Nearest safe ground**, and go there.
+! The air comes at about dusk. Today's page tells you the exact time it will reach where you are standing.
+# Things to Know How to Do
++ axe Chop: Hold the swing to hit up to twice as hard. Two hands, feet apart.
++ fire Fire: Warmth, clean water, cooked food and a light to come home by.
++ rod Fish: From the bank with a pole, or in the shallows with a spear. A split tip holds them.
++ house Build: Lean-to first. Then a hearth, a garden and a palisade. You can move what you have built.
++ bandage Treat a Wound: Look at it, then press the wound key. Do not leave it until morning.
++ ladder Climb: Jump at a ledge and haul yourself over. More than about twelve feet down hurts.
++ map Navigate: Open the paper map and walk with it. Your own tracks will take you back to camp.
+# What Is Out There
+@ s8:51,56,16 Stragglers: They were people. They come out at dusk. Every attack has a wind-up, so step away and it misses.
+@ paw Animals: Most of them would rather not. Some of them would. Ferns and brush hide you when you crouch.
+@ cloud The Air: You cannot fight it. You can only be somewhere else.
+@ dog Blue: A bluetick hound. Feed him, and he will come along, look for things, and tell you what you have not noticed.
+## Trading posts
+Do errands, dig up buried boxes and win foot races to earn tokens. Spend them at a trading post.
+# Hints From the Notes
+- Light a lamp at camp before you go out. You will see it from a long way off.
+- Swimming tires you. Cross where it is shallow.
+- Search your pack, and pin the plans that you are working on. It remembers so that you do not have to.
+- Throw out everything that has gone bad, in one press.
+- If the night goes wrong, go up. Do not go home. Go up.

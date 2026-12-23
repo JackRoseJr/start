@@ -1,0 +1,55 @@
+logo NIGHT / AND / DAY
+code night
+band #b7a7d8
+frame #4e4f86
+deep #2b2a5a
+icon moon
+save Your progress, seals and best runs are kept in this browser.
+= story The Great Sundial
+The Great Sundial kept every hour of the world in its place, twelve bright and twelve dark, until it cracked.
+Now the hours have come apart. In some places it is noon and midnight on the same hill, and the ground cannot decide which one to believe in.
+Lumi carries a lantern with both flames in it, the day flame and the night flame, and can swap one for the other at any moment. Even while falling.
+There are twenty-four broken hours. Each is a world of its own. Finish its levels and that hour is whole again, and the shadow on the sundial moves on by one.
+-- Past the Last Hour
+There is a twenty-fifth. It is on no clock, and time comes apart behind you while you are in it.
+= quest One World, Two Skies
+Golden blocks are only there by day. Violet blocks are only there by night. Your job is to be standing on the right one at the right time.
+Press the switch, and the new hour spreads out from where you stand like a ring in a pond. A block appears, or goes, as the ring reaches it. A block far away changes later than one beside you.
+$ You can switch in mid-air. Most of the game is about when.
+fig 0
+# Viewing the Screen
+screen 4 Night is spreading out from Lumi, and the violet blocks are arriving with it.
+1 8,4 Level: The world, the level and your time so far.
+2 48,6 Rays: Six in each level. A ray lights up here when you find it.
+3 89,7 Clock: The hour. It turns over each time you switch.
+4 44,54 Lumi: That is you, and the light you carry.
+5 70,74 Violet blocks: Solid at night.
+6 85,74 Golden blocks: Solid by day.
+# Using the Controller
+controls
+& Rewind time: Hold it. You go back along the path you took.
+& Turn the clock: Moves the hour a little at a time.
+# The Tricks of the Trade
+## Falling is not the end
+If you miss a jump, hold Rewind until you are back where it was going well, then let go. Redo takes you forward again if you went too far.
+## Switch late
+Jump for a block that is not there yet and switch on the way. If you switch too early, the block you are standing on goes first.
+## After dark
+Nights are truly dark. Lanterns, rays, flares and Lumi are the only lights. In a strange place, take a look by day before you cross it by night.
++ sun Rays: Six in every level, and seldom on the straight road.
++ lantern Lanterns: Your way back. If you come to harm, you wake at the last one you lit.
++ spikes Thorns: They do not care what time it is.
+# Three Seals For Each Level
+| Seal | How to earn it |
+| Bright | Find all six rays |
+| Whole | Never get sent back to a lantern |
+| Swift | Beat the time |
+You need not earn them all in one run. There are 288 seals in all, and they pay for eight cloaks. Every Swift time has been beaten by the machine that checked the levels, so it can be done.
+## The ghost
+Your best run comes with you as a ghost. Follow it to learn, then get in front of it.
+# The 25th Hour
+fig 1
+An endless chase made from pieces of all the other worlds, in a new order every time. Reach each lantern before the wall behind you does.
++ hourglass Sand: Turning back time burns it. Lanterns and rays refill it. When it is gone, a mistake is a mistake.
++ clock Daily Run: The same road for everybody that day.
+! Assist options can slow the game, allow a second jump, give unlimited switches, or stop thorns and creatures from harming you.

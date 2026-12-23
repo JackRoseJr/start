@@ -1,0 +1,51 @@
+logo GRAPPLE / CAT
+code grap
+band #d98ab0
+frame #6a4a86
+deep #4a1f5e
+icon yarn
+save Your levels and fish are kept in this browser.
+= story Home By Dawn
+The window is on the far side of the city. It is the one with the light on.
+The cat had only gone out for a minute. Then there had been a pigeon, and a fire escape, and a second pigeon. Now it is two in the morning on somebody else's roof, and it is a long way down.
+He does, however, have the yarn.
+= quest Six Roofs and a Window
+fig 1
+Swing from ring to ring across the rooftops and get home before the sun does. Home is the glowing window.
+On the way there are fish. Every one that you find counts towards your paws at the end of the level.
+$ Hold on for the bottom of the swing. Let go near the top. That is the whole game, and it takes a while.
+# Viewing the Screen
+screen 0
+1 60,29 Ring: Throw the yarn at one of these.
+2 72,39 Yarn: It really swings, so give it time.
+3 80,52 You: Going up. This is a good moment to let go.
+4 32,76 Roof: A place to stand and think.
+5 78,86 Spikes: No place to stand at all.
+# Using the Controller
+controls
+& Throw yarn, hold to swing: Let go of the button and you let go of the ring.
+& Jump, leap off a swing: Jump as you let go, and you go further.
+& Last bed: Back to the last place you had a rest.
+# How to Swing
++ rope Hold On: Aim at a ring in front of you and above you.
++ wind Pump: Press left and right with the swing, not against it.
++ ladder Reel In: Shorter yarn swings faster and higher. Reel out to reach something below.
++ star Let Go: Near the top, on the way up. Then find the next ring before you need it.
+## On foot
+Jump up through a fire escape from below. In a chimney, jump from wall to wall.
+# The Way Home
+| Rooftops | What is there |
+| Rooftop Pounce | The Old Town, and your first ring |
+| Laundry Lines | Washing |
+| Neon Avenue | Downtown, and noodles |
+| Water Tower Heights | A long way up |
+| Dog Days | Park side. Mind the dogs |
+| Skyline Sprint | The last climb |
+## Guard dogs
+Land on a dog's head to stun it. Or jump right over and say nothing.
+## The endless skyline
+No window, no hurry. It is there for when you only want to swing.
+## Hints
+- Falling is only a swing that has not started yet. Throw.
+- Three small swings beat one big one.
+- The fish that look impossible are at the far end of a perfect swing.

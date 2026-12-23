@@ -1,0 +1,51 @@
+logo MANIC / RULES / GUITAR
+code mrg
+band #5f8fd8
+frame #2f5a9a
+deep #123a7a
+icon pick
+save It works offline after the first visit. With Listen on, the sound of your guitar stays on this device.
+= story There Are Only Two Rules
+Your uncle knew two things about soloing, and he said them both at once, usually over his shoulder.
+"Play what fits," he said. "And be somewhere good when it changes."
+That was all. He never said **how**. He went on playing, and he was always somewhere good when it changed, and you never saw him look.
+Well, here is the neck, lit up. The bright notes are the ones that fit. And when the chord is about to change, a ring starts closing on one of them. That is the somewhere good. He could see those rings the whole time. He might have mentioned it.
+= quest Be There When the Ring Closes
+fig 1 right
+Start the band. The neck shows the notes that fit each chord. Just before the chord changes, rings close on the notes that are about to belong.
+Play one as the chord arrives, and your solo follows the song.
+$ Watch one string at a time to begin with. There is nearly always a ring on it.
+# Viewing the Neck
+screen 0
+1 3,13 This chord: And the notes that are in it.
+2 60,15 The chords to come: The bar underneath shows how long is left.
+3 95,14 Landed: How many changes in a row you have caught.
+4 49,36 Rings: Closing. Be there when they do.
+5 33,53 Lit notes: These fit now.
+6 50,82 Tab: Whatever you play is written down here.
+7 74,83 Hear it, copy, save: Keep a good one as tab or MIDI.
+8 5,95 Start and stop: The band.
+9 40,95 Song, key, band and tempo: Slow it down. It is allowed.
+# Using the Keyboard
+controls
+& Pick a fret and play it: For when you have no guitar, or no mouse.
+# With Your Own Guitar
+- Press **Listen**, and let the page use your microphone.
+- Tune up.
+- Wear headphones, or it will hear the band as well as you.
+- Play. Each note shows on the neck, and goes into the tab.
+There are eleven instruments and tunings, and left-handed necks.
+# Note Hunt
+screen 2 One minute at a time, until you know where everything is.
+1 3,30 Known: The green notes are yours.
+2 49,30 Not yet: The red ones have caught you out.
+3 59,60 Still to come: The blue ones.
+4 8,95 Start the hunt: You get a note and a string. Find the fret.
+5 30,95 Where on the neck: Take a few frets at a time.
+# The Workshop
+Behind the neck there is a whole building.
++ book Lessons: Courses, scales and chords.
++ notes Jam Studio: Thirteen feels and eighteen progressions.
++ page Tab and Notation: Write it, read it and print it.
++ books Books: To print, and to put on a stand.
++ radio Song Library: 9,720 songs.

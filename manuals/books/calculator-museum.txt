@@ -1,0 +1,50 @@
+logo CALCULATOR / MUSEUM
+code calc
+band #a9b98a
+frame #6a8a94
+deep #1c4a5a
+icon calculator
+save Your stamps are kept in this browser. Everything works without the internet.
+= story Every Bored Student Knew This One
+In 1978, somewhere at the back of a classroom, somebody typed a number, turned the calculator upside down and passed it along the row. It said hello.
+This is a museum for that person.
+There are fifty-one machines in the hall, from the kind that lives in a kitchen drawer to the kind that draws curves and solves algebra. You may touch all of them. In fact it is the only thing to do here.
+= quest Collect Twelve Stamps
+fig 3
+Walk the hall, pick up a calculator and press its keys. Each one works.
+The **stamp book** sets twelve small jobs. The calculators check the answer themselves, so there is nobody to argue with.
+$ In a hurry? Leave the hall for the flat page, and every calculator is one click away.
+# Viewing the Screen
+screen 1
+1 5,5 Menu: Settings and the way out.
+2 11,5 Hall or flat page: Switches between walking and the flat view.
+3 21,5 Stamp book: How many stamps you have, and what is left.
+4 50,55 Label: What you are looking at, and the button that picks it up.
+5 50,68 The card: The machine, and why it mattered.
+# Using the Controller
+controls
+& Press the key under the dot: Look at a key, then press.
+& 2ND or SHIFT, ALPHA: The small print above each key.
+# The Stamp Book
+screen 2 One page, twelve jobs. "Take me to one" walks you to a machine that can do it.
+1 19,26 Done: A stamped job. You can always do it again.
+2 40,26 To do: An empty ring.
+3 49,33 Take me to one: For when your feet hurt.
++ speech Say Hello: Type the number that greets you upside down.
++ bowl Dinner Is on You: The bill came, and the service was good. Work out the tip.
++ bomb Break the Machine: Divide anything by zero.
++ ball Nearly Pi: One fraction from long ago gets remarkably close.
++ rocket Off the Scale: Get a number too big for the display.
+# Kinds of Calculator
+| Kind | What to know |
+| Four-function | What you press is what you get. M+ remembers |
+| Business | Cost, sell and margin: enter two, press the third |
+| Scientific | Check whether it is in degrees before you blame it |
+| Postfix (RPN) | Numbers first, then the sum: 3 ENTER 4 + |
+| Graphing | Type a function, set the window, press GRAPH |
+| Algebra | It moves the letters about for you |
+## Things worth trying
+- Press an operator twice on a simple one. It keeps the constant.
+- Press 1/x on a very long number and see what changes.
+- Find the Python app and run HELLO.
+! Each machine is an original design with firmware written for this museum. They are inspired by the famous makers, but they are not their software.

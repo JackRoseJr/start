@@ -1,0 +1,44 @@
+logo POCKET / REF
+code pref
+band #e0c040
+frame #6f8a5c
+deep #2f4a1f
+icon calculator
+save Notes, pins and what you typed stay in this browser. It opens offline after the first visit. The textbooks need the internet.
+= story It Was in the Glove Box
+There used to be a little black book. It lived in the glove box, or the top of the toolbox, or the back pocket of somebody who knew what he was doing.
+It had the thread sizes in it. It had wire gauges, and nail sizes, and how many cups there are in a gallon, and which stars you ought to be able to see in March. The corners were round and the print was tiny and there was a thumbprint on page 212.
+This is one of those. It is a good deal bigger inside. You can wash your hands first, but nobody will check.
+= quest Look It Up, Get On With It
+fig 1
+Type what you want to know: a conversion, a sum in feet and inches, a thread, a wire gauge or the colors on a resistor. The answer comes up as you type.
+$ You need not be tidy about it. Type _5' 7 3/8" + 2' 9"_, just like that, and it will add them up.
+# Viewing the Page
+screen 0
+1 53,35 Ask: Type here. It is the quickest way to anything.
+2 55,44 Try: A few things that it understands.
+3 60,57 Units: Choose what the slide rule converts.
+4 60,75 Slide rule: Drag it. It really slides.
+5 43,91 Answer: Where the hairline is.
+6 10,14 Home, calculators, instruments: The main parts.
+7 10,70 Chapters: Forty-seven, by subject.
+# What Is in It
++ calculator Calculators: There are 637. Pin the ones that you use, and they stay on the home page.
++ ladder Instruments: A ruler, a level, a protractor and a compass.
++ book Chapters: Engines, building, wiring, materials, water, weather, music and more.
++ books Textbooks: Thirty-eight, as PDFs.
++ pencil Notebook: Write it down while you remember.
+fig 4
+# Things You Can Ask
+| Type | And get |
+| 45 psi to kPa | The other one |
+| 1/4-20 | The thread, and the tap drill for it |
+| 12 awg | What that wire is, and what it can carry |
+| yellow violet red gold | What the resistor is |
+| sqrt(3^2 + 4^2) | Five |
+# Before You Rely On It
+- Values are for general guidance. Check the code that applies where you are, and the maker's own data.
+- Hold the phone still when you use the level, and put it against something that you know is flat.
+- Set the ruler against a real one, once.
+- Measure twice. The book cannot do that for you.
+fig 3

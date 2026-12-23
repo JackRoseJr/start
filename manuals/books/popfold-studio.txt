@@ -1,0 +1,40 @@
+logo POP / FOLD // Studio
+code fold
+band #e08a5a
+frame #4a5a9a
+deep #1f2a6a
+icon scroll
+save The shelf is kept in your browser. Settings are for grown-ups: press and hold the gear.
+= story How Does It All Fit?
+That is the real question. Never mind the princess.
+There is a whole castle in there. It has towers. It has a drawbridge. And the book is only **this** thick.
+So turn the page slowly, and watch. The tower leans. The wall folds in the middle. The flags lie down one on another, like people being polite. For a moment it is all sticking out at the sides, and it will never go.
+And then it is flat, and it is gone. And on the other side something is already getting up.
+= quest Turn the Page Slowly
+fig 2 right
+Two hundred pop-up books, on a real table, with toys round it. The pop-ups fold flat as the page turns, and stand up again on the next.
+Tap a page to make its pieces move.
+$ Stop halfway. That is the best bit.
+# Reading a Book
+screen 1
+1 7,94 Back: The page before.
+2 90,94 Next: The page after.
+3 50,88 The words: In large print.
+4 91,5 Page: Which one you are on, and how many there are.
+5 35,45 The fold: On its way up, or down.
+6 85,77 Pieces: Tap to make them move.
+7 8,5 Read aloud: Somebody else does the voices.
+# Using the Controller
+controls
+& Do the next thing: Tap, and tap, and tap.
+# What Is on the Shelf
++ crown Classics: Princesses, peas, puppets and one very cross fisherman's wife.
++ hat Silly Ones: A duck who wanted to bark. A penguin who wanted to be a pirate.
++ skull Spooky Ones: The skeletons sing. They are rather good.
++ sprout Ones to Learn From: From egg to butterfly, from wheat to bread, and the way that a river goes.
+fig 3
+# Things to Look For
+- Which piece gets up last?
+- What is behind the tallest thing?
+- Is there something on this page that was on the last one?
+- Can you make one of your own? You need a card, some scissors, and somebody big to help with the scissors.

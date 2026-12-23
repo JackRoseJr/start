@@ -1,0 +1,62 @@
+logo RAIN / WALK
+code rain
+band #8aa39a
+frame #587268
+deep #1f463c
+icon umbrella
+save Your settings, keepsakes and album are kept in this browser.
+= story It Has Just Started
+It is not heavy yet. You can hear it in the leaves before you feel it.
+There is a signpost at the edge of the trees, with a great many arms. One of them says _River trail_. One says _Rooftops_. One, further up, says _The Moon_, and the paint on it is no fresher than on the others.
+You have good shoes and an umbrella, and there is nobody waiting.
+= quest There Is Nothing to Win
+fig 0
+Pick a place from the signpost and walk. There are 272, and each goes on for as long as you do.
+You walk by yourself and look where you like. Or take over, and steer.
+$ If you came here to relax, press Go and put the controller down.
+# Setting Out
+screen 1 Choose from the board of pictures, or type a word such as _snow_ or _river_.
+1 8,13 Every place: All 272 of them.
+2 8,42 Ten kinds: Press an arm of the signpost to see one kind.
+3 42,9 Find a place: Type what you feel like.
+4 66,28 Pictures: Press one to look at it.
+5 12,80 Start walking: Off you go.
+6 8,96 Surprise me: For when you cannot decide.
+| Kind of place | A few of them |
+| Woods | Red maples, a wisteria tunnel, a glowing forest |
+| Water | A river trail, a lagoon pier, a fjord |
+| Fields and towns | A balloon morning, a neon street, umbrella lane |
+| Indoors | The old library, a great cathedral, the back of a bookshop |
+| Long ago | An abbey, a long wall, a tournament field |
+| Storybook | A giant's garden, a mermaid palace, a living chessboard |
+| Other worlds | A ringed world, the edge of a black hole |
+# Using the Controller
+controls
+# The Weather Is Yours
++ rain Rain or Snow: As little or as much as you like, with wind and storms if you want them.
++ cloud Mist: Brings the edge of the world in closer. Try a lot of it, once.
++ sun Light: Four kinds, or let a whole day pass overhead.
++ star The Sky: Rainbows, moon phases, shooting stars and northern lights, when you ask for them.
++ umbrella Umbrella: There are eight. It sounds different underneath.
+# Company, and Something to Carry
+screen 9 The Kit has eight pages. This one is Company.
+1 83,20 Umbrella: Pick a color.
+2 90,34 Walk with: Thirteen companions, from a dog to a small dragon and a polite ghost.
+3 85,57 They like to go: Beside you, ahead, behind or exploring.
+4 87,75 In your hand: Nine things. The lantern comes on by itself when it is dark.
+5 56,73 The fox: Whistle, and it comes.
+6 5,95 How far: You have gone four meters. There is no hurry.
+## Ways to go
+Walk, run, cycle, glide, fly or sit. You can also choose how tall you are, from a mouse to a treetop.
+# Things to Do, If You Must
++ camera Camera: Fourteen films, eight drawn styles, an album, and postcards to send.
++ book Journal: Eighty keepsakes, thirty-one badges, and room for your own notes.
++ flag Tours: Nine of them, with somebody else choosing the way.
++ moon Sleep Timer: The walk fades out as you fall asleep.
++ wind Breathing: A few quiet minutes, in time with the rain.
+## Best with
+Headphones. The rain, thunder, rivers, wind, birds and footsteps are real recordings.
+## Good to know
+- Try night by a wet street, and look down as well as up.
+- There is a campfire at the night camp, and you can hear it.
+- If the picture runs slowly, turn down the sharpness first.

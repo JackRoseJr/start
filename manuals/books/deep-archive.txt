@@ -1,0 +1,46 @@
+logo THE DEEP / ARCHIVE
+code arch
+band #b3924f
+frame #6a5c3e
+deep #4a3410
+icon constellation
+save The halls you have finished, and their marks, are kept in this browser.
+= story The Stars Came Down
+There was a library under the sea with the night sky painted on its ceilings. It was a very good painting. The stars were real.
+One by one they came loose and fell among the shelves. The readers went to look for them, with their lamps, and did not come back up. They are still looking. They have been at it so long that they have forgotten what it was they wanted, except that it was bright.
+You have come in with a light.
+= quest Put the Stars Back
+fig 2 right
+There are six drowned halls, and each is a maze of shelves in the dark. Gather every star, then find the stairs.
+Finish a hall, and its stars go back on the ceiling as a constellation.
+$ The wraiths are only old readers. If they catch you, you wake beside the last brazier you lit.
+# Viewing the Screen
+screen 0
+1 50,5 The hall: Its name.
+2 50,10 Stars: One mark for each. They fill in as you find them.
+3 50,41 You: And your light, which reaches as far as it reaches.
+4 80,31 Shelves: You cannot see over them. Nor can they.
+5 50,81 Message: Read these. The library is trying to help.
+6 47,97 Pulse: When the line is full, your light is ready.
+# Using the Controller
+controls
+& Light pulse: Dazes the wraiths and lights a brazier. Then it has to gather itself again.
+# In the Dark
++ star Stars: They shine a little by themselves. Look down the aisles.
++ fire Braziers: Pulse beside one to light it. A lit brazier is safe ground, and it is where you wake if you are caught.
++ ghost Wraiths: They follow you when they can see you. Get a shelf between you and them.
++ ladder Stairs: They open when you have every star.
+# Six Halls
+| Hall | Its constellation |
+| Silt Gallery | The Heron |
+| The Bell Vault | The Bell |
+| The Drowned Index | The Key |
+| The Map Room | The Boat |
+| The Reading Well | The Lantern |
+| The Last Shelf | The Diver |
+Get through a hall without a scratch and you earn its mark.
+## Hints
+- Light a brazier near the middle of a hall, and you always have somewhere to run to.
+- Do not pulse the moment you see one. Wait until it is close, daze it and slip past.
+- Remember where you saw the stairs.
+- If one star is missing, go back to the aisle that you left in a hurry.

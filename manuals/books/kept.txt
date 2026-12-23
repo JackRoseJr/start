@@ -1,0 +1,54 @@
+logo KEPT
+code kept
+band #9a7f68
+frame #5a4038
+deep #4a1c14
+icon key
+warn A haunted house, with dread, illness and sad stories about animals. The horror can be switched off.
+save The house, its animals and your journal are kept in this browser.
+= story Your Aunt's House
+The cat watches you unpack. It will not eat from the bowl that your aunt used.
+She left you the house. She also left you everybody in it. There is a dog who has been returned three times, and every owner said the same: he is the sweetest dog that you have ever met, and at 3:17 every night he barks at the hallway.
+There is a ferret, who drops a key into your shoe. There is an opossum who plays dead whenever something walks past the window. It does that a lot.
+You will find your aunt's diary. Some of the pages are missing. In the mornings, they are on your pillow.
+= quest Keep Them, and Be Kept
+fig 1 right
+They need food, water, warmth and play. Neglect them, and they sicken. And at night they **change**.
+Walk the house, see to everybody, and keep the dread down until the sun is up. There are 459 animals to keep, and a tale in five chapters for each kind.
+$ Things are only as strange as you let them be. You can switch the horror off, and simply keep house.
+# Viewing the Screen
+screen 0
+1 8,6 Clock: The day and the hour. Late is worse.
+2 8,19 Room: Where you are.
+3 5,24 Dread: It climbs in the dark. Do not let it fill.
+4 10,28 Torch: What is left of the battery.
+5 10,32 Stamina: For the stairs.
+6 91,17 Your animals: How each of them is. Red means go now.
+7 48,40 The hearth: The safest place in the house.
+# Using the Controller
+controls
+& Pets: Everybody, all on one page.
+& Store, recipes, journal: The journal has a better memory than you do.
+# What Keeps the Dark Off
++ candle Candles: One in each room that you mean to come back to.
++ block Salt: Across a doorway. It does not stop everything. It stops enough.
++ bulb Night Lights: For the ones who sleep upstairs.
++ fire The Hearth: Feed it, and sit by it, and count heads.
++ heart Kindness: A happy animal does not change so much, or for so long.
+# Who You Keep
+@ s0:41,72,14 The Husky: Fond of the fire. Fonder of the stairs.
+@ s0:58,67,12 The Raccoon: Clever hands. Opens every door that you lock.
+@ s0:49,60,12 The Bengal: Knows more than she lets on, and always has.
+@ bone The Ferret: Hoards. You will find out what it buried.
+# Keeping House
+| Every day | Every night |
+| Fresh water, then food | Count them |
+| Play with whoever is dull | Light the candles before you need to |
+| Clean, and mend | Listen for 3:17 |
+| Cook something | Stay out of the hall |
+## The night shift
+In vet mode, you read the charts and work out what is wrong. Weigh the numbers before you look at the face.
+## From your aunt's diary
+- It gets weaker every time that it stops one. Look after the cat.
+- If the wheel spins faster, turn the lights on.
+- You will not find the music box. Leave the key where the ferret put it.

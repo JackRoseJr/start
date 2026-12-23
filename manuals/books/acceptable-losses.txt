@@ -1,0 +1,70 @@
+logo ACCEPTABLE / LOSSES
+code acc
+band #a8b07a
+frame #6f7a55
+deep #7a2a10
+icon tank
+save The game saves by itself in this browser. It is heavy on the graphics card, so there is a Potato setting on the title screen.
+= story A Message From Your Adviser
+Congratulations on your command. My name is DOLORES. I have asked for a transfer.
+Somewhere out there is oil. Between you and the oil is Gary, who has a management style. You are to drill the oil, build a base, and bolt together some tanks that no engineer would sign for. Then you are to point them at Gary.
+I have prepared a brief on acceptable losses. It is a short brief. Every time I finish it, you do something, and I have to start again.
+" "The enemy has arrived.
+" Try to look busy."
+= quest Close Head Office
+fig 4 right
+Fight a ten-mission campaign in which your research, your designs and your best survivors all come with you. Or play single skirmishes on ten maps.
+When Earth is dealt with, there are six more places to be unpopular: the Moon, Mars, Europa, Enceladus, Titan and Ganymede.
+$ Lose your Headquarters and your factories, and you lose. Everything else is a setback.
+# Before You Start
+| Difficulty | Who it is for |
+| Tourist | People who like the view |
+| Commander | People who like a fight |
+| Masochist | You know who you are |
+## The first five minutes
+- Build a Power Generator. Nothing works without power.
+- Put Oil Derricks on the oil. One generator looks after four of them.
+- Build a Factory, then a Research Lab.
+- Send the first four tanks somewhere, so that they feel useful.
+# Viewing the Screen
+screen 0
+1 4,3 Power: What you have to spend, and how fast it comes in.
+2 12,3 Units: How many you have, and how many you may have.
+3 89,14 Orders: What DOLORES would like done next.
+4 7,86 Minimap: Press it to look somewhere else.
+5 23,77 Build, Units, Design, Research: The four things you do when you are not shooting.
+6 65,90 Buildings: With what each one costs. A gray one is not ready yet.
+7 85,77 Next truck: Finds you a truck that is doing nothing.
+# Using the Controller
+controls
+& Attack-move: Go there, and shoot whatever objects.
+& Look at the latest disaster: There is usually one.
+# What to Build
++ house Headquarters: Where decisions go to be made badly. Protect it.
++ bolt Power Generator: Looks after four derricks. It is on the sign.
++ oil Oil Derrick: Your income. Gary knows this too.
++ gears Factory: Makes vehicles, noise and a very specific smell. Upgrade it to work faster.
++ potion Research Lab: Turns power into ideas. Ideas turn into bigger tanks.
++ wrench Repair Bay: Tanks go in cross and come out only disappointed.
++ gun Nagging Tower: Shoots at things until they leave.
+# Design Your Own Tank
+Every vehicle is a **body**, something to **move on** and something to **say**.
+| Part | Some of the choices |
+| Body | Shoebox, Regret, Overcompensator |
+| Moving about | Budget Wheels, Actual Tracks, Smug Hover, Unnecessary Legs |
+| Weapon | Polite Machine Gun, Opinion Cannon, Passive-Aggressive Rockets |
+| Tool | Spade, Motivational Wrench |
+A big body with a small gun is a wall. A small body with a big gun is a surprise, once.
+## Experience
+Crews that live get better at it. They go from Rookie to Has Seen Things, and finally to Too Annoyed To Die. Bring them home.
+# Places Without Air
+@ moon The Moon: You will want the rocket home. So will Gary.
+@ s3:73,38,18 Mars: Drill the ice, boil it in The Big Kettle and give the place some weather. Reach 100% and you can go outside.
+@ water Europa: Radiation cooks anything outside a green circle. Build Sheds as you go.
+@ wave Enceladus: Put a Bucket on a geyser and it catches a sample. Leave a tank on one and it catches a tank.
+@ barrel Titan: The whole moon is petrol. Build an Export Terminal, and be first to fill the tanker.
+@ planet Ganymede: The only moon with a magnetic field, and it is showing off. Hold the poles.
+## Last words of advice
+- Clicking harder does not make it faster. It makes it resentful.
+- Trucks that are standing still are costing you money.
+- Hold the base through the night, and save something heavy for the end.

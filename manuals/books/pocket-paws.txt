@@ -1,0 +1,50 @@
+logo POCKET / PAWS / ISLAND
+code pock
+band #e0a0b0
+frame #6fa87a
+deep #7a2f4a
+icon rabbit
+save Your island and its tales are kept in this browser.
+= story The Mayor Would Like a Word
+Mayor Maple has written to you, on good paper, about the teacups.
+Every night, at three in the morning, something knocks them off the shelf. The mayor does not know who it is. You know exactly who it is. She is asleep on your bed with her feet in the air.
+It is a small island. There are stepping stones, a clinic, a great deal of blossom, and nobody who does not have an opinion about your dog. Every sailor owes him a biscuit.
+It is that sort of place. You will want to stay.
+= quest Three Parts to Every Tale
+fig 0 right
+Rescue a kitten. Nurse a raccoon. Let a fawn go free. Every animal on the island has a tale, and every tale has three parts.
+Or go to the sandbox, where the bells never run out and nobody gets hungry unless you want them to.
+$ The third part of a tale is worth waiting for. Do not hurry the second.
+# Viewing the Screen
+screen 1
+1 5,4 Pocket Paws: Back to the start.
+2 38,4 Weather and time: Both of them matter, to somebody.
+3 51,4 Bells: What you have to spend.
+4 4,38 Your animals: Press a face to go and see it.
+5 83,34 Who this is: Name, breed, age, and how well it knows you.
+6 83,50 Needs: Food, water, fun, energy, cleaning and health.
+7 73,62 Bond: It starts low. It does not stay low.
+8 83,83 Care: Feed, play, train, perform, dress and the vet.
+# Using the Controller
+controls
+& Turn and zoom the view: Drag, or use the slider beside the card.
+# Every Day on the Island
++ bowl Feed: Then watch. How they eat tells you how they are.
++ ball Play: Especially before three in the morning.
++ medal Train and Perform: Teach a trick, and then let them show it off.
++ hat Dress Up: Only if they do not mind. They will let you know.
++ trophy Pet Show: Clean, calm and in a good mood. That goes for you as well.
++ book Diary and Pet-o-pedia: What has happened, and what is true.
+# At the Clinic
+There is a waiting room, and it is full of worried owners. Take them one at a time.
+- Ask what is wrong, and then look for yourself.
+- Choose a test, if a test would help.
+- Explain what you are going to do. It is the owner who needs calming down.
+## True things from the Pet-o-pedia
+| Animal | Did you know |
+| Rabbit | Most dislike being picked up, but they love you to sit on the floor |
+| Sea otter | Holds hands while asleep, so as not to drift apart |
+| Lemur | Lives only in Madagascar, and belongs there |
+| Fish | Uneaten food makes the water foul |
+! If you find a hurt wild animal in real life, telephone a wildlife rehabilitator.
+fig 2

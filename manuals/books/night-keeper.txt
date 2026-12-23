@@ -1,0 +1,55 @@
+logo NIGHT / KEEPER
+code nite
+band #8f8272
+frame #5a5248
+deep #3a2418
+icon flashlight
+warn Set in the dark, with sudden sounds and things that come closer when you are frightened.
+save Your nights and your animals are kept in this browser.
+= story The Lodge Does Not Sleep
+The job was in the paper. _Night keeper wanted. Must like animals._ There was no mention of the lodge, or of how far it was from the road.
+You have a flashlight, a laptop for the groceries and a stove that wants feeding. There is a fuse box in the kitchen, and a basement door that you would sooner not look at.
+It is one minute past nine. When you turn the light toward the rug, three pairs of eyes shine back at you.
+They look pleased.
+= quest Until Morning
+fig 0 right
+Walk the lodge, fill the bowls, keep the stove going, and see to whoever needs you.
+Choose who stays. Then look after them, night after night. There is a story to follow, and a night clinic when you want to be useful.
+$ Darkness wears on your **nerve**. Lamps and good company bring it back. When your nerve is low, you are not alone.
+# Viewing the Screen
+screen 0
+1 9,5 Clock: The night, and the hour.
+2 5,9 Money: For groceries.
+3 11,85 Your animals: One line each. Green is content.
+4 73,90 Them: Their eyes shine when the light finds them.
+5 95,90 Flashlight: What is left of the battery.
+6 94,94 Nerve: Watch this one.
+7 50,54 Stove: Do not let it go out.
+# Using the Controller
+controls
+& Call your pets: They come. It helps.
+& Flashlight: Look, then switch it off.
+# The Rounds
++ bowl Bowls: Food and water. Look in every room, since somebody will have moved one.
++ fire Stove: It is warm, it is light, and it is the middle of the house.
++ lantern Lamps: Leave them on behind you as you go.
++ computer Laptop: Order the groceries, and cook something with them.
++ bolt Fuse Box: Sometimes the power goes. The box is in the kitchen. You will have to cross the dark to get to it.
++ heart Company: Sit with somebody. Your nerve comes back, and so does theirs.
+# When You Are Not Alone
+fig 1
+- Do not run about in the dark. Go to a light.
+- If something is gnawing at the basement door, stay where you are for a moment.
+- Call your animals. A room with a dog in it is a different room.
+- Your nerve will come back. It always does, by the stove.
+# The Night Clinic
+Animals come in with something wrong, and you find out what. Some want rest, and some want medicine, and a goldfish that is floating sideways wants somebody who will not laugh.
+| If you see | Think of |
+| Coughing | Rest and warmth first |
+| Floating sideways | The water, then the food |
+| Playing dead | It is afraid. Turn the light down |
+fig 2
+## Hints
+- Learn the way to the kitchen while the lights are on.
+- Learn where the light switches are before you need them.
+- The gallery shows every breed. Look at it by day.

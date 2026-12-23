@@ -1,0 +1,74 @@
+logo WICK // and the Long Dusk
+code wick
+band #d8a94a
+frame #5f8f8c
+deep #1f4f50
+icon lantern
+save Lamps heal you and save the game. Save codes let you move a game to another copy of the library.
+= story It Has Been Bedtime For Three Days
+The Snuffer has put out the lighthouse at Wickhaven, because it was keeping him awake. The sun went with it. It has now been bedtime for three days, and nobody is any less tired.
+Wick is a lamplighter whose head is a lantern. That makes him the right person for the job. It also makes him, technically, a lamp.
+With him goes Oona, a moth who is a scholar and would like that noted, and Tolliver, a buoy who has been stuck in some reeds for eleven years and has opinions about it.
+-- Act Two
+Something enormous under the bay needs tucking in.
+-- Act Three
+Everyone is finally asleep, and the sun has not come up. A nervous rooster called Reggie joins to find out why. The trail leads to a clock where it is always three in the morning.
+= quest Light the Lamps
+Walk through sixteen places sculpted in clay, light every lamp you can reach, and be polite to people who want to hit you with cutlery.
+Wick explores by running, jumping, pushing blocks and riding draughts. When he bumps into a foe the picture changes and a battle begins. Battles take turns, but they also need good timing.
+$ If you lose your way, open the quest log. It always knows what comes next.
+fig 0
+# Before You Start
+Choose a difficulty. You can change your mind later.
+| Timed presses | What it does |
+| Relaxed | Widens every timed press |
+| Automatic | Never misses, so you can enjoy the story |
+| Mash meters: Hold | They fill by themselves |
+Every key can be changed in the menu. When the story is over, **New Game Plus** lets you start again and keep your level, charms, items, coins, fish, socks and badges.
+# Getting Around
+## Jumping
+Tap for a hop, hold for a full leap. If you press jump just before you land it still counts. Walking never takes you into the water: jump to cross a gap.
+## Pushing
+Walk into a clay block to push it. Blocks go on plates, and plates open things. If one gets stuck, pull the Reset Blocks lever.
+## Bonking
+Bonk a foe before it reaches you, and the battle starts with free damage.
+## Draughts, belts and ice
+Updraughts lift you to higher ground. Conveyor belts carry you whether you like it or not. On ice you slide until something stops you.
++ lantern Lamps: Light them. They heal you, save the game and mark the way back.
++ chest Chests: Coins, items and the odd surprise.
++ sock Odd Socks: Twenty-one blew off Mr. Argyle's washing line, three in each of seven places. He knew every one by name.
++ hat Hats: Sixteen to find or win. None are necessary. All are important.
+# Using the Controller
+controls
+& Timed press in battle: Press just as the closing ring touches the circle.
+& Talk, open, light, bonk: One button for being sociable, and the opposite.
+# How to Win an Argument
+screen 2 When it is your turn, choose what to do. Then watch the ring.
+1 75,55 The ring: It closes in on the target. Press as it touches the circle to hit harder.
+2 75,71 Foe: Its health is under its feet.
+3 45,87 Glow: Spent on Arts. Lamps and Lamp Oil bring it back.
+4 45,95 Team-Up: Fills with good presses. When it is full, everybody joins in.
+5 57,92 Your friends: Each one's health. The bright card is whose turn it is.
+## Hitting and blocking
+Press on time when you attack to hit harder. Press on time when _they_ attack to block. Several good presses in a row make a streak, and each one adds damage.
+## Team-Up
+A full gauge can be spent on a move for the whole party, up to and including a conga line.
+## How everybody is feeling
+| Mood | What it means |
+| Soggy | Defence is halved |
+| Cosy | Tucked in. Takes half damage for two turns |
+| Dizzy | Not able to do much about anything |
+# The Travelling Party
+@ lantern Wick: Strikes hard, burns bright. Triple Flare sends out three bursts of light. Press as each ring closes.
+@ s2:14,54,14 Oona: Heals with Moon Mend and shares facts with Small Talk. A good press heals more.
+@ boat Tolliver: Rings his own bell and drops his own anchor. Soaks up trouble so others do not have to.
+@ rooster Reggie: Joins in Act Three. Nervous in the daytime, and it is not even the daytime.
+@ s3:67,38,18 Forkenstein: Lives in Spoonfall Quarry. Would like his spoon back.
+@ s5:73,19,16 The Things in the Way: Storm clouds, scissors, stale bread and one very old television. Read their names. It helps.
+# Between Lamps
+- There are 24 side missions. People with a problem tend to stand still and look at you.
+- The forge improves your gear, and charms change how you fight.
+- Cooking and fishing are both worth the time. Yes, you can fish in a cloud.
+- The Midnight Carnival opens after the first ending. Win tickets, try on hats, and watch out for the pudding.
+- Tickwood, the Paper Kingdom and Static Shoals wait in Act Three.
+! Losing in the endless staircase costs nothing. You keep the coins and the experience.

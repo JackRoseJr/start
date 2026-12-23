@@ -1,0 +1,53 @@
+logo HOME / FIX / 3D
+code fix
+band #c9a648
+frame #6d7f86
+deep #7d4a08
+icon wrench
+warn For learning only. Real electrical, gas and structural work can injure or kill. Use a licensed professional.
+save Your progress is kept in this browser. Settings can give you a save text to copy to another one.
+= story Father Brennan's Boiler
+The phone rings at two minutes past eight. Father Brennan has soot near the burner door and a church hall full of people who expect hot water.
+He does not know what is wrong. He will tell you what he can see, what he can hear and what his brother-in-law thinks. Two of those are useful.
+There are five calls today. Dolores, Marcus, Eddie, Grace and Old Walt are all on the list, and every one of them has already tried something.
+= quest Five Calls Before Supper
+Find out what is wrong, then fix **that**.
+Each customer has a hidden fault. Tests take time but rule things out. Wrong guesses cost time, parts and stars. Some callers only need somebody to talk them through it over the phone.
+$ Test first. Repair second. The other order is more expensive.
+fig 0
+# Before You Start
+| Mode | What it is |
+| On call | Five customers a day, with ratings |
+| Guided | Each step explained as you do it |
+| Pro | No hints |
+| Sandbox | Break things and see |
+In the workshop there are nine working fixtures and 400 jobs to try on them, from a wheel to a water heater.
+# Viewing the Screen
+screen 1 This is a call. Everything you need to decide with is on one card.
+1 45,4 The call: Which one of five, who it is, minutes used and money spent on parts.
+2 50,32 Complaint: What the customer noticed. It is a clue, not a diagnosis.
+3 43,46 Tests: Each shows how long it takes. A gray one has been done.
+4 40,68 Results: What your tests have told you.
+5 38,79 Possible causes: They come off the list as you rule them out.
+6 22,96 Repair: Choose one when only one cause makes sense.
+# Using the Controller
+controls
+& Turn a fastener: Drag right to tighten and left to loosen.
+& Wrench direction: A ratchet only drives one way. Swinging back just clicks.
+& Explain: Tells you about whatever you are looking at.
+# Tools and How to Hold Them
++ hand Bare Hands: Start every thread by hand. If it will not go easily, it is not straight.
++ gear Sockets: The right one slides on with almost no play. A loose one rounds the corners off, and then nothing grips.
++ wrench Torque Wrench: Unlock it, set the number, lock it. Hold it at the middle of the grip, and stop at the click.
++ drill Impact Wrench: Quick for running nuts on and off. It cannot set a torque.
++ book Service Manual: The numbers are in there. Nobody remembers the numbers.
++ helmet Safety Gear: Put it on before, not after.
+## Five nuts, one wheel
+Snug each one in a star pattern, 1-3-5-2-4, so the wheel pulls in flat. Then go round again in the same order. Each nut you tighten relaxes its neighbors a little.
+# Working Out What Is Wrong
+- Do the quick tests first. Two minutes may save ten.
+- A test that rules out two causes beats one that confirms your favorite.
+- Read the complaint again after every result.
+- Soot, smells and headaches near a burner are an emergency in real life. Get out and call for help.
+- If the caller can fix it with a switch, let them. They will give you five stars.
+! In the simulator you can wait, retry and undo. On a real job you cannot.

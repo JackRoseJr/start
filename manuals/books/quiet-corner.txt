@@ -1,0 +1,51 @@
+logo QUIET / CORNER
+code quco
+band #c99a6a
+frame #7a4a4a
+deep #5a2424
+icon candle
+warn These pages are for reflection, not treatment. If you need somebody now, press "I need support now" on the window seat.
+save What you write stays in your browser. You can save it as a Word file.
+= story The Window Seat
+It is raining, and you are indoors.
+There is a seat in the window, with a cushion, and a blanket that somebody has folded. The lamp is on. There is a candle too. You can hear the rain, and you can turn it off if you would sooner not.
+There are three books on the seat: a green one, a red one and one the color of oranges. There is nothing in them yet but questions.
+There is no hurry. You may just sit here.
+= quest One Question at a Time
+fig 1
+Pick up a book. It asks you something. Write as much or as little as you like, or skip it and go on.
+$ You can skip any question. You need not say why.
+# The Window Seat
+screen 0
+1 36,60 Quiet Pages: The green one. Short workbooks for hard days.
+2 51,60 Quiet Notebook: The red one. Seven guided journals, five pages each.
+3 66,60 Personal Reset: Six hundred questions about the life that you want.
+4 67,8 Breathe: The light grows and fades. Go with it for a minute.
+5 74,8 Hour: Dawn, day, evening or night.
+6 85,8 Rain: On or off.
+7 10,93 I need support now: It opens straight away.
+# Inside a Book
+screen 1
+1 20,25 Pages: Choose the one that fits today.
+2 65,38 The question: Read it twice.
+3 65,60 Your lines: Nobody will mark them.
+4 86,88 Next: When you are ready.
+5 60,88 Saved: It keeps it as you type.
+6 73,5 Save as Word: To keep, or to print.
+7 6,5 Close the book: It will remember your place.
+# Using the Controller
+controls
+& Change the hour: Try the evening, with rain.
+# Three Books
+| Book | A good time for it |
+| Quiet Pages | Today is hard, and you know why |
+| Quiet Notebook | Something has been going round in your head |
+| Personal Reset | You would like things to be different, and are not sure how |
+fig 2
+# A Few Suggestions
+- Write by hand first, if that is easier, and type it later.
+- One page is enough for one sitting.
+- If you do not know the answer, write that. It counts.
+- Stop if it stops being useful. Put the blanket on, and listen to the rain.
+- If something you have written worries you, show it to somebody you trust, or to a doctor.
+You do not have to earn help by feeling worse first.

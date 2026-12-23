@@ -1,0 +1,60 @@
+logo INK / BOUND
+code ink
+band #c9bfa2
+frame #5a78a8
+deep #1c2f6b
+icon pencil
+save Your pages, brushes and grades are kept in this browser.
+= story The Last Drop in the Pen
+A writer sat down to tell a story, got as far as the hills, and gave up. The pen rolled off the desk. The notebook was shut.
+Inside it the story carried on for a while by itself. Then something pink came along the margin, rubbing out the trees.
+" "A drop of INK?
+" On MY blank pages?"
+That was the Smudge. The drop of ink was Naught, who had been left at the bottom of the pen. Behind him the pages are going blank, one by one. In front of him there is a gap, and no bridge. But he is made of ink. Perhaps he could draw one.
+= quest Draw Your Own Way Across
+fig 5 right
+Run, jump and draw. Every line you make is solid ground until it drips away.
+There are 42 pages in seven chapters, drawn on seven kinds of paper. Each chapter has its own song, and something at the end of it that objects to you.
+$ Draw in mid-air and time slows down. You nearly always have longer than you think.
+# Viewing the Screen
+screen 0
+1 13,6 The pen: How much ink you have left. It fills up again.
+2 31,7 Drops: Three hits, and you are a blot.
+3 41,7 Ink drops: Collected on this page, and how many there are.
+4 66,6 Time: For your grade.
+5 81,6 Brush: The one you are holding.
+6 90,6 Eraser: Rubs out your own lines. Handy when you have built a wall.
+7 43,60 Naught: Surfing. He does that.
+# Using the Controller
+controls
+& Draw: Hold it and aim. Let go when the line is long enough.
+& Ink dash: You learn it after the first boss. It goes straight through enemies.
+& Throw a doodle: For things that are too spiky to stomp.
+# How to Draw a Way Through
+## Bridges
+Start the line a little before the gap and end it a little after.
+## Surfing
+Ink is slick. Run along a downhill line and you will go faster than you can run.
+## Ramps
+A short steep line in front of you is a jump. A long shallow one is a launch.
+## Shields
+A line over your head stops what is falling on it. It will not stop it for long.
++ spring Bounce Pads: They launch you high. Draw a ledge where you want to land.
++ brush Brushes: Twelve to unlock. Each one draws a different sort of line.
++ flag Checkpoints: Clear the guards before you cross, and take a breath after.
+# Creatures of the Margin
+@ bug Crosshatch: Walks up and down. Takes two hits.
+@ gear Burnisher: Polished smooth, so stomps slide right off. Three doodles each.
+@ bird Featherlings: Small, many, and somebody keeps calling them.
+@ s2:6,68,18 The Smudge: Stomp it three times. Draw platforms to get above it.
+@ block Crosshatch Colossus: Wears three layers of lines. Strip them all.
+@ moth Thorn Quill: Flies overhead dropping thorns. Doodles, doodles, doodles.
+# Other Pages
+| Mode | What it is |
+| Runaway | The Smudge is right behind you, for ever |
+| Daily run | The same pages for everybody that day |
+| Ghosts | Your best run, drawn beside you |
+## Hints from the margin
+- Clear all your ink when the page gets crowded. It refills.
+- If you are falling, draw first and think afterwards.
+- A page can be started again at any moment. Nobody saw.

@@ -1,0 +1,51 @@
+logo POLY / GLOT
+code poly
+band #8f8fd8
+frame #4a4a9a
+deep #1f1f6a
+icon speech
+warn This is a beta. The vocabulary has not been checked by native speakers.
+save Progress is saved in this browser. You can export a backup, and you should.
+= story Good Morning, Four Times
+In Spanish it is _lanzar_. In French, _lancer_. In Italian, _lanciare_. You can see what is going on.
+In German it is _starten_, and that is German for you.
+Most people learn one language at a time, and spend a year finding out what the other ones do. Here they stand side by side, like cousins in a photograph. You notice who has whose nose.
+You need not learn all of them. But it is hard to stop looking.
+= quest From Hello to a Conversation
+fig 0 right
+Fifty lessons take you from A1, where you say hello, to B1, where you can say what you think of it.
+Learn one language, or compare them all as you go.
+$ Fifteen minutes every day beats two hours on a Sunday. Everybody knows this. The streak is there to remind you.
+# Viewing the Page
+screen 0
+1 9,14 Today: Start here. It knows what you should do next.
+2 60,24 Word of the day: In each language, side by side.
+3 36,57 Review: Words that are due to come round again.
+4 74,56 Next lesson: And how much of it you have done.
+5 60,91 Daily goal: Twenty reviews. It is fewer than it sounds.
+6 9,50 Dictionary, grammar and the rest: For when you have a question.
+# Inside a Lesson
+screen 1 Every lesson is laid out in the same order.
+1 48,16 The lesson: Its number, its name and its level.
+2 60,33 Chapters: From the overview to a test. Do them in order, the first time.
+3 40,55 What you will be able to do: Check at the end that you can.
+4 42,86 What is inside: Key words, sentences and grammar.
+| Chapters | What they are for |
+| Flashcards and more words | Meeting them |
+| Typing and spelling | Getting them right |
+| Word order, fill the blank | Putting them together |
+| Compare | Seeing what each language does differently |
+| Challenge and test | Finding out |
+# Twenty Games
+fig 3
++ clock Beat the Clock: As many right answers as you can in sixty seconds.
++ heart Three Lives: Keep going until your third mistake.
++ cards Memory Cards: Pairs. You played this when you were six.
++ pencil Type It: Write the translation from memory. This is the hard one.
++ question True or False: Do these two words mean the same?
+# Good Habits
+- Say it out loud. The neighbors will get used to it.
+- Learn each noun together with its little word: _der_, _la_, _le_.
+- Do not translate word by word. "How are you?" is a fixed phrase in every language.
+- Name everything in the kitchen while the kettle boils.
+- Do your reviews before a new lesson, not after.

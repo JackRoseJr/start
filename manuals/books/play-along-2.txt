@@ -1,0 +1,50 @@
+logo PLAY- / ALONG // Studio 2
+code pla2
+band #e0563a
+frame #4a5a86
+deep #1f2c5a
+icon note
+save Your files stay on your computer. Songs you write are kept in the Library, in this browser.
+= story Somebody Has to Play the Chords
+There is a band in this computer. It has a drummer who does not speed up, and a bass player who has never once been late.
+They know 5,650 songs. They will play any of them, at any speed, as many times as you like, and nobody will sigh.
+There is an empty chair, with a guitar leaning on it. The next chord is already on the board, and so is the place to put your hand.
+"When you are ready," says nobody. They just start.
+= quest Pick a Song, Join In
+fig 0
+Choose a song. The picture shows the chord now, the chord next, its shape on the neck, the chart, and every part in the song.
+Play along until it feels easy. Then save it as a video, if you want to show somebody.
+$ Stuck on four bars? Drag across the map to repeat **only** those four, and slow them down.
+# Viewing the Screen
+screen 0
+1 26,26 Chord now: With its notes underneath.
+2 42,26 Next: And how many beats you have to get there.
+3 63,31 Chart: The song, bar by bar.
+4 32,56 On the neck: Where to put your hand.
+5 63,58 Shapes: The next few chords.
+6 47,78 Map: The whole song. Drag across it to repeat a part.
+7 48,85 Practice tools: Loop, speed, build up and count-in.
+8 72,90 Listen to me: Turns on your microphone.
+9 90,45 Looks: There are 103.
+# Using the Controller
+controls
+& Listen to me: Wear headphones, so that it hears you and not the band.
+# How to Practice
++ rope Loop This Part: The smaller the part, the faster you will get it.
++ hourglass Slower: The pitch stays where it is.
++ ladder Build Up: Starts at 60%, and goes a bit faster each time round.
++ clock Count-in and Click: Four beats to get your hand in place, and a tick to lean on.
++ eye Listen to Me: Green bars fit the chord. Red ones need another go.
+fig 2
+# The Library and the Studio
+screen 3 The Library is sorted by style and by kind of lesson.
+1 30,16 Styles: Blues, jazz, pop, funk, metal, country and more.
+2 30,35 Search: By name, key, style or scale.
+3 40,48 Songs: Press one, and it opens.
+4 24,92 Add all: Puts the whole list in your songs.
+## Write your own
+In the **Studio**, lay out a song on a timeline: a verse, a chorus, one of 79 bands, and a drum loop from a thousand.
+## Bring your own
+Drop in MIDI or Guitar Pro files, or a whole folder.
+## Save a video
+Export makes an MP4. For a very long song, every section as its own video is easier to handle.

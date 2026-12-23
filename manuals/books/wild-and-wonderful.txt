@@ -1,0 +1,65 @@
+logo WILD & / WONDERFUL!
+code wild
+band #6fa04a
+frame #a5672f
+deep #6a2f10
+icon quilt
+save Your quilt, vehicles, credits and records are kept in this browser.
+= story Fifty-Five Patches
+West Virginia has fifty-five counties and very few straight roads. Somebody decided that the best way to see all of them was by golf cart.
+Every road in this game is real and comes from the map, with at least three in each county and twenty stretches of interstate. Finish one, and that county's patch is sewn into your quilt.
+Leaves blow up behind you in the fall. Mist lies in the hollows at dawn, fireflies come out on summer nights, and in winter you will wish the cart had a door.
+A string band plays while you drive, and it keeps up.
+= quest Finish the Quilt
+fig 1
+Drive a road in every county. That is the whole quilt. After that there are better times to set, rivals to beat and all four seasons to see it in.
+$ A new road of the day comes up at midnight. Everyone gets the same road, direction and vehicle. Drive it each day to keep a run going.
+# Before You Start
+Choose a road, a season, a time of day and something to drive.
+| What | About it |
+| Golf carts | Where it all began |
+| Mowers | Slower than they sound |
+| Karts and side-by-sides | They love a jump |
+| Tractors | They do not |
+## Your first road
+The lesson takes about two minutes. It covers the controls, the corner calls and getting back on the road.
+## A championship
+Many stages in a row, against eleven rivals. Damage carries on from one to the next, with a service stop to repair it.
+# Viewing the Screen
+screen 0
+1 9,6 Road: Where you are. It is a real place.
+2 50,5 Clock: Your time so far.
+3 92,3 Still to go: Miles left to the finish.
+4 93,20 Map: The road from above.
+5 15,95 Condition: Engine, steering, springs, tyres and body.
+6 94,89 Speed: With the gear beside it. D is for drive.
+# Using the Controller
+controls
+& Recover to road: Costs a few seconds in a race. Nobody will mention it.
+& Horn: For cows, rivals and joy.
+# Driving a Golf Cart Properly
+## The start
+Press the throttle in the last second of the countdown for a clean launch. Any earlier and the wheels spin.
+## The corner strip
+The strip at the top draws the next corner from above, with the two after it. Come in at the dot and leave by the arrow.
+## In the air
+Steer to turn, throttle to lift the nose and brake to drop it. Land level with the slope.
+## Interstates
+Traffic the other way, and no speed limit. Every vehicle goes about two and a half times its usual speed.
+# Keeping Score Like A Golfer
+Every road has a **par**, worked out for the vehicle you are in. Lower is better.
+| Card | What it means |
+| Under par | Quicker than expected. Tell people |
+| Par | Just right |
+| Over par | You were looking at the leaves |
+### Championship Points
+The first ten home score 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1. The last stage of each rally is the Power Stage, with extra points for the five fastest. Every minute over time at service costs ten seconds.
+# Things to Do on the Way
++ quilt The Quilt: Fifty-five squares. The map shows which counties are missing.
++ letter Postcards: The postcard maker turns a good view into something to keep.
++ ghost Your Ghost: Your best run drives the road with you.
++ filmcan Replays: Watch it again from the roadside.
++ leaf The Seasons: Any road can be driven in any season. Some of them are four different roads.
+## Hints from the holler
+- Night in summer is worth it for the fireflies alone.
+- Snow and hills do not mix, unless you wanted them to.

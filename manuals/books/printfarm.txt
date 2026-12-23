@@ -1,0 +1,50 @@
+logo PRINT / FARM
+code farm
+band #c98f4c
+frame #7a6a52
+deep #6e3a0c
+icon crate
+save The farm saves by itself in this browser.
+= story Nine Printers and a Rack
+It is the first day. There are nine printers on one rack, ninety-five dollars in the tin and two people on the phone.
+One would like nine purple rockets. The other would like thirteen terracotta planters. Both would like them before the bar runs out.
+If you are quick, there will be more people tomorrow, and a bigger building in the end. Sixty-four printers make a lovely noise. Mostly it is the sound of one of them jamming.
+= quest Fill Every Order
+fig 1
+Take contracts, start printers, collect the parts and clear the jams, all before each deadline. At the end of the day you see what you earned and what it cost.
+$ An idle printer earns nothing. A finished one that nobody has emptied earns nothing either.
+# Viewing the Screen
+screen 0 This is the first morning.
+1 8,4 Money: What you have, and parts made today.
+2 17,7 Day: The bar shows how much of it has gone.
+3 42,4 The floor: Printers that are printing, idle, done and jammed. Read this first.
+4 88,6 Contract: The bright one is selected. New prints go to it.
+5 97,8 Deadline: Seconds left, and what it pays.
+6 39,45 A printer: Purple is printing. A finished part waits for you.
+7 5,95 Upgrades: Spend it here.
+# Using the Controller
+controls
+& Work four at once: The nearest thing to a third hand.
+& Start, collect or clear a printer: The same press does whichever one it needs.
+# A Good Day's Work
+## Sweeping
+With a mouse or a finger, press and sweep across the racks. Every printer you pass is started, emptied or cleared.
+## Choosing contracts
+Look at the number, the time and the money together. A big order that you cannot finish pays nothing at all.
+## Jams
+A jammed printer does nothing until you clear it. They are more common than anyone admits.
+# What to Buy
+fig 2
++ gears Self-clearing Plates: Finished parts slide off by themselves.
++ page Job Queue: Idle printers pick up the selected contract without being asked.
++ bolt High-flow Nozzles: Every part prints faster. Input shaping comes after it, and is faster again.
++ camera Jam Cameras: Half as many jams, and the rest clear by themselves.
++ spool Filament by the Pallet: Filament costs less.
++ person A Salesperson: Better contracts, and every offer pays more.
++ house Bigger Buildings: Four farms, from 9 printers to 64.
+# Hints From the Night Shift
+- Buy whatever saves your hands first. Speed only helps if you can keep up with it.
+- "Every contract has enough printers on it" means stop. Pick a new contract.
+- Finish the short order first, then give everything to the long one.
+- Slide along the racks in aisle view when the farm gets too big to see.
+! The older farm view, with its cameras and walk-up service, is inside PrintLab.

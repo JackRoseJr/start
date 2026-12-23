@@ -1,0 +1,52 @@
+logo EASY / MIX // Studio
+code ezmx
+band #d8b04a
+frame #7a6a58
+deep #4a2a18
+icon radio
+save Your songs and recordings stay on your computer. The first visit downloads about 75 MB. After that it opens in seconds, even offline.
+= story Take the Singer Out
+It is a good song. It is only that somebody is singing on it.
+You press a button. There is a pause, while the machine thinks. Then the song starts again, and the drums are there, and the bass is there, and in the middle of it there is a space exactly the size of a person.
+You had not noticed the piano before. It has been there all the time.
+You could leave it like that. Or you could plug in the microphone.
+= quest Cut It, Clean It, Change It
+fig 1
+Open a song or a recording. Put it right, cut it up, slow it down or take it apart. Then save it as MP3, WAV, FLAC or OGG.
+There are more than 100 effects, and most of the useful ones are one press.
+$ Press {B} to hear it as it was before. If you cannot tell the difference, take the effect off again.
+# The Mixer
+screen 0 A finished song, split into four parts.
+1 24,12 Hear: All of it, all but the voice, or only the voice.
+2 10,24 Voice: Off, just now. Sing.
+3 10,38 Drums: You can turn them up. Nobody will stop you.
+4 10,53 Bass: You will miss it if you take it out.
+5 10,67 Music: Everything else.
+6 18,25 Mute and Solo: Leave one out, or have only that one.
+7 13,8 Record a track: Add yourself.
+8 87,96 Put the mix on the desk: When you like it.
+! Splitting is clever, but it is not magic. A little of the voice may stay behind in the echo.
+# Using the Keyboard
+controls
+& Undo: Nothing you do is final until you save.
+# One-Press Fixes
+| Press | For |
+| Make It Sound Better | When you do not know what is wrong |
+| Louder (No Distortion) | Quiet recordings |
+| Clean Up Voice Memo | A phone, in a kitchen |
+| Karaoke Night | Saturday |
+| Ringtone Polish | Very small speakers |
+| Radio Hit Sound | Vanity |
+Nothing highlighted? Then the tool works on the whole song. Drag across the picture to work on only a part.
+fig 3
+# More in the Building
++ filmcan Player: Songs with moving pictures. Dim the lights.
++ notes MIDI Studio: Write a song without playing one.
++ drum Loops: There are 10,500 drum loops.
++ note Songs: And 7,321 songs, built in.
++ wave Frequencies: The same sound drawn another way. Hums show up as straight lines.
+## Good to know
+- Record one test sentence, and listen to it, before you record the long one.
+- Cut on the quiet bits.
+- If everything is loud, nothing is.
+- Use music that you are allowed to use.

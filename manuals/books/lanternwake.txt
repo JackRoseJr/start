@@ -1,0 +1,45 @@
+logo LANTERN / WAKE
+code wake
+band #c98f3e
+frame #6f5a44
+deep #6a300c
+icon boat
+save The districts you have lit are kept in this browser.
+= story The Sea Kept Everything It Was Saying
+The sea took the city in a single evening, street by street, politely. It came up the steps. It came in at the doors. People went on talking until it reached them, and it kept what they were saying.
+You can still hear it on a still night, if you row out over the roofs.
+There is a watch tower at the end of the water, with a light that has gone out. Somebody ought to take the voices back there. You have a skiff, a pair of oars and a lantern with some oil in it.
+" "There were voices in every room.
+" We answered all of them."
+= quest Twelve Green Bottles
+fig 2 right
+There are four drowned districts. In each, find three voices in green bottles, and row them to the watch tower.
+Light the street lamps as you go. A lit lamp fills your lantern, and keeps the shadows out of that street for good.
+$ When your oil is low, do not look for a voice. Look for a lamp.
+# Viewing the Screen
+screen 0
+1 9,6 District: Where you are rowing.
+2 7,10 Voices: How many you are carrying, out of three.
+3 42,30 Street lamp: Lit. This street is safe now.
+4 50,55 Your lantern: It burns oil all the time.
+5 11,94 Lamp oil: How much is left.
+6 50,75 The skiff: Turns slowly. Plan for it.
+# Using the Controller
+controls
+& Light a lamp, pick up a voice: Row close first.
+& Flare up: Drives a shadow away. It costs oil.
+& Row hard: Faster, and louder in the water.
+# On the Water
++ lantern Lamps: They stay lit. A district gets kinder the more of it you light.
++ bottle Voices: Green bottles, floating or caught on something. Each one has something to say.
++ shadow Shadows: If one leans over the skiff, it is drinking your light. Flare, or get to a lamp.
+# Four Districts
+| District | How to row it |
+| The Quiet Shelf | Slowly. Learn how the skiff turns |
+| The Bell Foundry | Between big dark shapes |
+| The Flooded Choir | Listening |
+| The North Light | With everything you have learned |
+## Hints
+- Light the lamps in a line, so that you always have one behind you.
+- Do not flare at a shadow that has not seen you.
+- Listen to each voice before you row on. That is what you came for.
