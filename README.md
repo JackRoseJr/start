@@ -108,7 +108,7 @@ The six play-along apps share `games/practice-deck/` (loops, slow-down, listenin
 
 The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day uses the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
 
-The largest files (soundfonts, films, market data, pop-up book pictures) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
+The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
 
 Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
 

@@ -148,7 +148,7 @@ button{font:600 16px/1 var(--f);color:var(--ink);border:0;cursor:pointer;touch-a
   <h2 style="font:400 32px/1 var(--t);margin:0">Paused</h2><p style="margin:0" id="pzT">The war will wait. It has nothing better on.</p>
   <button class="key go" id="pzR" style="min-height:48px">Back to it</button><button class="key" id="pzS" style="min-height:44px">Save game</button><button class="key" id="pzH" style="min-height:44px">Controls</button>
   <span class="lab" style="color:var(--ink)">Graphics</span><div class="seg" id="qual2"><button class="key" data-v="low">Potato</button><button class="key" data-v="med">Medium</button><button class="key" data-v="high">High</button><button class="key" data-v="ultra">Ultra 4K</button></div>
-  <span class="lab" style="color:var(--ink)">Audio</span><div class="seg"><button class="key" id="aSfx">Effects</button><button class="key" id="aMus">Lift music</button><button class="key" id="aVox">DOLORES speaks</button></div>
+  <span class="lab" style="color:var(--ink)">Audio</span><div class="seg"><button class="key" id="aSfx">Effects</button><button class="key" id="aMus">Soundtrack</button><button class="key" id="aVox">DOLORES speaks</button></div>
   <div id="pzP" style="font:500 15px/1.35 var(--b)"></div>
   <button class="key" id="pzX" style="min-height:44px">Start this one again</button><button class="key" id="pzQ" style="min-height:44px">Quit to title</button>
 </div></section>
@@ -1297,7 +1297,7 @@ const shots=[];
 const hidden=(e,team)=>team===YOU&&e.team===THEM&&!seen(e.x,e.z);
 const clsOf=e=>e.k==='u'?PROPS[e.des.p].cls:BLD[e.type].hard?'hard':'bld', radOf=e=>e.k==='u'?BODIES[e.des.b].wid*.5:BLD[e.type].sz*.85;
 function scan(e,w,extra=0){let best=0,bs=-1e9;const R=w.range+extra;for(const list of[units,structs])for(const o of list){if(o.team===e.team||o.hp<=0||o.k==='s'&&BLD[o.type].mine)continue;const d=hypot(o.x-e.x,o.z-e.z)-radOf(o);if(d>R||w.minr&&d<w.minr||hidden(o,e.team))continue;let s=-d*1.2+(w.mod[clsOf(o)]??1)*9;if(o.k==='s'){const b=BLD[o.type];s-=b.wep?2:b.drag?26:11}else if(isTruck(o))s-=1;if(o.hp<o.max*.35)s+=3;if(o.id===e.tid)s+=4;if(s>bs){bs=s;best=o.id}}return best}
-function hurt(e,d,src,team,wk){if(!e||e.hp<=0)return;const w=WEPS[wk],m=w?.mod?.[clsOf(e)]??1;let arm=e.k==='u'?ustat(e.team,e.des).arm*(1+e.rank*.04):BLD[e.type].hard?9:5;if(w&&w.dmg<18&&!w.burst)arm*=.3;if(wk==='acid')arm*=.2;if((e._sh||0)>S.t)d*=1-e._cut;let q=max(d*m*.34,d*m-arm);if(e.k==='s'&&e.built<1)q*=1.5;e.hp-=q;e._fl=.09;if(S.P[team])S.P[team].dmg+=q;e._hit=S.t;e._by=src;const a=ent(src);
+function hurt(e,d,src,team,wk){if(!e||e.hp<=0)return;const w=WEPS[wk],m=w?.mod?.[clsOf(e)]??1;let arm=e.k==='u'?ustat(e.team,e.des).arm*(1+e.rank*.04):BLD[e.type].hard?9:5;if(w&&w.dmg<18&&!w.burst)arm*=.3;if(wk==='acid')arm*=.2;if((e._sh||0)>S.t)d*=1-e._cut;let q=max(d*m*.34,d*m-arm);if(e.k==='s'&&e.built<1)q*=1.5;e.hp-=q;e._fl=.09;heat(e,q,team);if(S.P[team])S.P[team].dmg+=q;e._hit=S.t;e._by=src;const a=ent(src);
   if(alive(a)&&a.k==='u'){a.xp+=q/e.max*(e.k==='u'?1:.7);const r=[0,1,2.5,5,9,15,24].filter(v=>a.xp>=v).length-1;if(r>a.rank){a.rank=r;const h=a.max*.12;a.max+=h;a.hp=min(a.max,a.hp+h*2);EV.rank(a)}}
   if(e.hp<=0)kill(e,team);else EV.hit(e,q)}
 function kill(e,team){e.hp=0;S.ents.delete(e.id);S.P[e.team].lost++;if(S.P[team]&&team!==e.team)S.P[team].kills++;if(e.k==='s')removeStruct(e);EV.dead(e,team)}
@@ -1436,7 +1436,7 @@ const draw=(o,k,w='')=>{let b=bags[w+k];if(!b?.length){b=bags[w+k]=[...o[k].keys
 const now=()=>performance.now()/1000, later=(f,ms)=>{const g=S;setTimeout(()=>S&&S===g&&f(),ms)}; // dropped if the game has changed since
 function say(k,cool=30,pri=1){if(demo)return;const t=now();if(said[k]&&t-said[k]<cool)return;if(t-lastSay<(pri>1?1.5:7)&&pri<=lineP&&lineP)return;said[k]=t;const W2=S?.moon?SAYM:S?.mars?SAYR:SAYX[S?.m],m=W2?.[k]&&(!SAY[k]||rnd()<.6);speak(m?draw(W2,k,S.m):draw(SAY,k),0,pri)}
 function gary(k){if(demo)return;if(S&&!S.over||k==='end')speak(draw(GARY,k),1,2)}
-function speak(txt,g,pri){g=g===1?'gary':g||'';if(g==='dol')g='';lastSay=now();lineP=pri;const d=$('dol'),K=CAST[g||'dol'];d.classList.remove('quiet');$('face').style.background=K.bg||'';$('who').style.color=K.ink||'';$('who').textContent=K.n;$('line').textContent=txt;setFace(g,txt);const ms=2200+txt.length*62;lineEnd=now()+ms/1000;clearTimeout(lineT);lineT=setTimeout(()=>{d.classList.add('quiet');lineP=0;if(!g)eyeRoll()},ms);vox(txt,g)}
+function speak(txt,g,pri){g=g===1?'gary':g||'';if(g==='dol')g='';lastSay=now();lineP=pri;const d=$('dol'),K=CAST[g||'dol'];d.classList.remove('quiet');$('face').style.background=K.bg||'';$('who').style.color=K.ink||'';$('who').textContent=K.n;$('line').textContent=txt;setFace(g,txt);const ms=2200+txt.length*62;if(aud.vox&&AC)talkT=AC.currentTime+min(ms,txt.length*66+500)/1000;lineEnd=now()+ms/1000;clearTimeout(lineT);lineT=setTimeout(()=>{d.classList.add('quiet');lineP=0;if(!g)eyeRoll()},ms);vox(txt,g)}
 /* scripted lines wait their turn */
 let lineEnd=0;const lineQ=[];const talk=(who,t)=>lineQ.push([who,t]),pumpTalk=()=>{if(lineQ.length&&now()>lineEnd-1.2){const[w,t]=lineQ.shift();speak(t,w,3)}};
 const FACES={linda:c=>`<svg viewBox="0 0 76 76" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"><rect x="11" y="25" width="23" height="15" rx="3"/><rect x="42" y="25" width="23" height="15" rx="3"/><path d="M34 31h8M11 19l20 3M65 19l-20 3"/><circle cx="23" cy="33" r="2.4" fill="${c}"/><circle cx="53" cy="33" r="2.4" fill="${c}"/><path id="mouth" d="M30 56q8-4 16 0"/></svg>`,trent:c=>`<svg viewBox="0 0 76 76" width="100%" height="100%" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"><path d="M10 24h56v10q0 8-9 8h-7q-8 0-10-8h-4q-2 8-10 8h-7q-9 0-9-8z" fill="${c}"/><path d="M16 14l8-6 6 5 8-7 8 7 7-4 6 6"/><path id="mouth" d="M26 54q14 10 26-3"/></svg>`};
@@ -1773,10 +1773,10 @@ function stepFX(dt){let n=0;for(const p of pt){if(p.a>=p.l)continue;p.a+=dt;if(p
 
 /* ================= sound: everything is synthesised ================= */
 let AC=null,mWorld,mSfx,mMus,mAll;const aud={sfx:store.get('sfx')!=='0',mus:store.get('mus')!=='0',vox:store.get('vox')!=='0'};let nz;
-function audioOn(){if(AC){AC.resume?.();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();mAll=AC.createDynamicsCompressor();mAll.connect(AC.destination);mSfx=AC.createGain();mMus=AC.createGain();mSfx.gain.value=aud.sfx?.55:0;mMus.gain.value=aud.mus?.2:0;mWorld=AC.createBiquadFilter();mWorld.type='lowpass';mWorld.connect(mSfx);airless();mSfx.connect(mAll);mMus.connect(mAll);nz=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;musicT=AC.currentTime+.2}catch(e){AC=null}}
+function audioOn(){if(AC){AC.resume?.();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();mAll=AC.createDynamicsCompressor();const lim=AC.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;lim.connect(AC.destination);mAll.connect(lim);sVol=AC.createGain();sVol.gain.value=aud.mus?.5:0;sDuck=AC.createGain();sDuck.connect(sVol).connect(lim);mSfx=AC.createGain();mMus=AC.createGain();mSfx.gain.value=aud.sfx?.55:0;mMus.gain.value=aud.mus?.2:0;mWorld=AC.createBiquadFilter();mWorld.type='lowpass';mWorld.connect(mSfx);airless();mSfx.connect(mAll);mMus.connect(mAll);nz=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;musicT=AC.currentTime+.2}catch(e){AC=null}}
 /* there is no air on the Moon, so the war is heard through the floor */
 function airless(){LOWG=BM.lowg||1;if(AC&&mWorld)mWorld.frequency.value=BM.lp||20000}
-const setAud=()=>{if(AC){mSfx.gain.setTargetAtTime(aud.sfx?.55:0,AC.currentTime,.05);mMus.gain.setTargetAtTime(aud.mus?.2:0,AC.currentTime,.2)}if(!aud.vox)try{speechSynthesis.cancel()}catch(e){}for(const k in aud)store.set(k,aud[k]?'1':'0')};
+const setAud=()=>{if(AC){mSfx.gain.setTargetAtTime(aud.sfx?.55:0,AC.currentTime,.05);mMus.gain.setTargetAtTime(aud.mus?.2:0,AC.currentTime,.2);sVol.gain.setTargetAtTime(aud.mus?.5:0,AC.currentTime,.1)}if(!aud.vox)try{speechSynthesis.cancel()}catch(e){}for(const k in aud)store.set(k,aud[k]?'1':'0')};
 let voices=0;function noise(dst,t,len,f0,f1,g,type='lowpass',q=.8){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain();s.buffer=nz;s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(max(30,f1),t+len);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(a).connect(dst);s.start(t,Math.random());s.stop(t+len);voices++;s.onended=()=>voices--}
 function tone(dst,t,len,f0,f1,g,type='sine',at=.003){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(max(20,f1),t+len);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+at);a.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(a).connect(dst);o.start(t);o.stop(t+len+.02)}
 function at(x,z){const d=hypot(x-view.x,z-view.z),g=clamp(1.25-d/75)*clamp(1.25-view.d/170,.35,1);if(g<=.02||voices>34)return null;const G1=AC.createGain(),p=AC.createStereoPanner?AC.createStereoPanner():null;G1.gain.value=g*g;if(p){const r=(x-view.x)*cos(view.yaw)+(z-view.z)*sin(view.yaw);p.pan.value=clamp(r/45,-.8,.8);G1.connect(p).connect(mWorld)}else G1.connect(mWorld);return G1}
@@ -1792,6 +1792,53 @@ function music(){if(!AC||!aud.mus||AC.state!=='running')return;if(musicT<AC.curr
   if([0,3,6,10,13].includes(s))for(const n of c[1]){tone(mMus,t+rnd(.012),.55,mf(n),mf(n),.13,'sine',.006);tone(mMus,t,.22,mf(n+12),mf(n+12),.035,'triangle')}
   noise(mMus,t,.035,8000,6000,s%2?.05:.1,'highpass');if([0,3,6,10,12].includes(s))tone(mMus,t,.03,1900,1500,.11,'triangle',.001);
   if(floor(mStep/64)%3!==2&&[0,3,5,8,11,14].includes(s)&&rnd()<.6){const o=c[2];mel=o.reduce((a,n)=>abs(n-mel-rnd(-4,4))<abs(a-mel)+1?n:a,pick(o));for(const d of[-.006,.006])tone(mMus,t,.5,mf(mel)*(1+d),mf(mel)*(1+d),.09,'sine',.03)}musicT+=b*(mStep%2?.92:1.08);mStep++}}
+/* ================= the soundtrack =================
+   Recorded tracks live on the app-data branch, named the same way as the maps. Every map has three, in one key and tempo:
+   base building and battle run side by side and fade across on the bar, and last stand comes in when headquarters is hit.
+   If they cannot be fetched, the lift music plays instead. */
+const TRACKS='https://raw.githubusercontent.com/JackRoseJr/start/app-data/acceptable-losses/', MENU='8 Menus and results/';
+// beats a minute, and sixteenth notes in a bar
+const TEMPO={flats:[108],bog:[88],canyon:[116],frost:[100],city:[124],crater:[96,14],slag:[132],isles:[104],night:[112],plaza:[126],moon1:[92],moon2:[106],moon3:[84],mars1:[120],mars2:[132,20],mars3:[118],europa1:[98],europa2:[130],enceladus1:[138],enceladus2:[102],titan1:[114,12],titan2:[80],ganymede1:[114],ganymede2:[122,14]};
+const mapTrack=(id,k)=>{const m=MAPS[id],n=m.n.replace(/\s*,\s*/g,' '),w=m.world||(m.moon?'moon':m.mars?'mars':'earth');return`4 Maps/${w[0].toUpperCase()+w.slice(1)}/${n}/${n} - ${k}`};
+let oldTune=store.get('lift')==='1',sDuck,sVol,talkT=0;
+const reels=new Map(), voices2=new Map(), hot={g:null,h:0,t:0,q:0,qt:-99,mode:'',st:0}, SC={key:'',seq:0,t0:0,down:0,cur:''};
+/* a reel is one file: fetched once, unpacked only while it is wanted */
+function reel(p){let r=reels.get(p);if(!r)reels.set(p,r={p,raw:null,buf:null,busy:false,fail:0});return r}
+async function wind(r,open=true){if(r.busy||r.fail>AC.currentTime||(open?r.buf:r.raw))return;r.busy=true;try{if(!r.raw){const q=await fetch(TRACKS+r.p.split('/').map(encodeURIComponent).join('/')+'.mp3');if(!q.ok)throw Error(q.status);r.raw=await q.arrayBuffer()}
+  if(open){const D=window.OfflineAudioContext||window.webkitOfflineAudioContext;r.buf=await new D(2,1,touchy?32000:44100).decodeAudioData(r.raw.slice(0))}SC.down=0}catch(e){r.fail=AC.currentTime+45;SC.down=1}r.busy=false}
+function hush(p,tc=.5){const v=voices2.get(p);if(!v)return;voices2.delete(p);v.g.gain.cancelScheduledValues(AC.currentTime);v.g.gain.setTargetAtTime(0,AC.currentTime,tc);v.s.onended=null;v.s.stop(AC.currentTime+tc*6)}
+function roll(p,when,off,loop,done){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=reel(p).buf;s.loop=loop;g.gain.value=0;s.connect(g).connect(sDuck);const v={s,g,to:0,t:when};voices2.set(p,v);s.onended=()=>{voices2.delete(p);done?.()};s.start(when,off);return v}
+const level=(v,to,when,tc)=>{if(v.to===to)return;v.to=to;v.g.gain.setTargetAtTime(to,when,tc)};
+/* how much shooting there is, in damage, cooling off over a few seconds */
+function heat(e,q,team){if(demo||e.team===team||team<0)return;hot.h=min(240,hot.h+q);hot.t=S.t;if(e.type==='hq'&&e.team===YOU){hot.q+=q/e.max;hot.qt=S.t}}
+function mood(){if(hot.g!==S){Object.assign(hot,{g:S,h:0,t:S.t,q:0,qt:-99,mode:'base building',st:S.t})}const dt=max(0,S.t-hot.st);hot.st=S.t;hot.h*=exp(-dt/8);hot.q*=exp(-dt/12);
+  const bo=S.ms?.boss&&ent(S.ms.boss);if(alive(bo))return'boss';if(hot.mode==='boss')hot.mode='battle';
+  if(hot.q>.02)hot.mode='last stand';else if(hot.mode==='last stand'&&S.t-hot.qt>12)hot.mode='battle';
+  if(hot.mode==='base building'&&hot.h>45)hot.mode='battle';else if(hot.mode==='battle'&&hot.h<6&&S.t-hot.t>10)hot.mode='base building';return hot.mode}
+/* what should be playing: a list to play in order, or a map */
+function cueNow(){const up=i=>!$(i).hidden,T=n=>'6 Characters/'+n;if(up('camp')){const w={gary:'Gary',linda:'Linda',trent:'Trent'}[MISS[campI].who];return{key:'camp'+w,list:[...(w?[T(w)]:[]),MENU+'Campaign briefing']}}
+  if(up('lunar'))return{key:'lunar',list:[MENU+'Leaving Earth']};if(demo)return{key:'title',list:[MENU+'Title screen']};
+  if(S.over){const last=S.m===MISS.at(-1).id;return S.over>0?{key:'won',end:1,list:[MENU+'Victory',...(last?[MENU+'Credits']:[])]}:{key:'lost',end:1,list:[MENU+'Defeat',T('DOLORES')]}}
+  if(up('designer'))return{key:'design',list:[MENU+'Design bureau']};return{key:'map',map:S.map}}
+function score(){if(!AC||AC.state!=='running')return;const t=AC.currentTime,off=!aud.mus||oldTune;if(off){if(voices2.size)for(const p of[...voices2.keys()])hush(p,.15);SC.key='';if(aud.mus&&!demo)music();return}
+  const sc=cueNow(),key=sc.key+(sc.map||'');sDuck.gain.setTargetAtTime((paused&&sc.map?.5:1)*(t<talkT?.5:1),t,.18);
+  if(key!==SC.key){SC.key=key;SC.seq=0;const keep=sc.map?['base building','battle','last stand'].map(k=>mapTrack(sc.map,k)):[];
+    for(const p of[...voices2.keys()])if(!keep.includes(p)){if(sc.key==='design'&&p.startsWith('4 '))level(voices2.get(p),0,t,.4);else hush(p,sc.end?.25:.6)}
+    const lay=sc.key==='design'?hot.map:sc.map;hot.map=lay;for(const r of reels.values())if(!sc.list?.includes(r.p)&&!voices2.has(r.p)&&!(lay&&r.p.includes(`/${MAPS[lay].n.replace(/\s*,\s*/g,' ')}/`))){r.buf=null;if(reels.size>14)reels.delete(r.p)}}
+  if(sc.list){const p=sc.list[SC.seq];if(!p){SC.cur='';return}const r=reel(p),last=SC.seq===sc.list.length-1;if(sc.list[SC.seq+1])wind(reel(sc.list[SC.seq+1]));if(!r.buf){wind(r);if(r.fail>t&&!last)SC.seq++;if(!demo&&!sc.end&&SC.down&&!voices2.size)music();return}
+    let v=voices2.get(p);if(!v){if(SC.done===key+SC.seq&&last&&sc.end)return;v=roll(p,t+.04,0,last&&!sc.end,()=>{if(SC.key===key){SC.done=key+SC.seq;SC.seq++}})}level(v,1,t,SC.seq||sc.end?.02:.35);SC.cur=p;return}
+  /* the war itself */
+  let m=mood();const P=k=>mapTrack(sc.map,k),A=P('base building'),B2=P('battle'),L2=P('last stand'),X='2 Vehicles/Named vehicles/'+(sc.map==='plaza'?'Gary In The Company Car':'The Quarterly Review');
+  wind(reel(A));if(reel(A).buf)wind(reel(B2));if(reel(B2).buf)wind(reel(L2),m==='last stand');if(S.m==='m9'||S.m==='m10')if(reel(B2).buf)wind(reel(X),m==='boss');
+  const [bpm,sp=16]=TEMPO[sc.map],bar=sp*15/bpm;for(const p of[A,B2])if(reel(p).buf&&!voices2.has(p)){const n=voices2.has(A)||voices2.has(B2);if(!n)SC.t0=t+.05;const at=max(t+.05,SC.t0);roll(p,at,(at-SC.t0)%reel(p).buf.duration,true)}
+  if(!voices2.size){if(reel(A).fail>t)music();return}
+  if(m==='boss'&&!reel(X).buf)m='battle';if(m==='last stand'&&!reel(L2).buf)m='battle';if(m==='battle'&&!voices2.has(B2))m='base building';
+  const want={'base building':A,battle:B2,'last stand':L2,boss:X}[m];if(SC.want===want&&voices2.has(want)&&voices2.get(want).to===1)return;
+  const first=![...voices2.values()].some(v=>v.to),next=SC.t0+ceil((t+.08-SC.t0)/bar)*bar,when=first?t:next;let v=voices2.get(want);if(!v)v=roll(want,when,0,true);
+  const calm=want===A;for(const[p,q]of voices2)if(p!==want){level(q,0,when,calm?1.1:.12);if(p===L2||p===X)hush2(p,when)}level(v,1,when,first?.5:calm?1.3:.05);SC.want=want;SC.cur=want}
+function hush2(p,when){const v=voices2.get(p);voices2.delete(p);v.s.onended=null;v.s.stop(when+7)}
+document.addEventListener('visibilitychange',()=>{document.hidden?AC?.suspend?.():AC?.resume?.()});
+
 let voc=null;function vox(txt,g){const K=CAST[g];if(!aud.vox||!AC)return;try{const y=speechSynthesis;y.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/DOLORES/g,'Dolores').replace(/CV/g,'C V'));const l=y.getVoices().filter(v=>/^en/i.test(v.lang));if(!voc&&l.length)voc=[l.find(v=>/google uk english female|sonia|libby|serena|kate|martha|hazel/i.test(v.name))||l.find(v=>/en-GB/i.test(v.lang)&&/female/i.test(v.name))||l.find(v=>/samantha|zira|female|aria|jenny/i.test(v.name))||l[0],l.find(v=>/google us|guy|alex|david|fred|male|daniel/i.test(v.name)&&!/female/i.test(v.name))||l[1]||l[0]];if(voc)u.voice=voc[K?K.v:0]||voc[0];u.rate=K?K.r||1.18:.96;u.pitch=K?K.p||1.25:.72;u.volume=.9;y.speak(u)}catch(e){}}
 
 /* ================= camera ================= */
@@ -2067,7 +2114,7 @@ const dz2=(x,y)=>{const m=hypot(x,y);if(m<.18)return[0,0];const k=min(1,(m-.18)/
 const hit=i=>gpad.now[i]&&!gpad.was[i], up2=i=>!gpad.now[i]&&gpad.was[i], shown=e=>e&&!e.hidden&&e.getClientRects().length>0;
 function rumble(s,ms=180){if(!gpad.rum||!gpad.on)return;try{navigator.getGamepads()[gpad.i]?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:clamp(s),weakMagnitude:clamp(s*.7)})?.catch?.(()=>{})}catch(e){}}
 function padOff(){if(!gpad.on)return;gpad.on=false;gpad.dock=false;focusOn(null);$('pad').hidden=true;gpad.sig='';dragBox=null;gpad.brush=0}
-addEventListener('pointermove',e=>{if(gpad.on&&(abs(e.movementX)+abs(e.movementY)>2||e.pointerType==='touch'))padOff()},true);addEventListener('pointerdown',()=>{padOff();AC?.resume?.()},true);addEventListener('keydown',()=>AC?.resume?.(),true);
+addEventListener('pointermove',e=>{if(gpad.on&&(abs(e.movementX)+abs(e.movementY)>2||e.pointerType==='touch'))padOff()},true);addEventListener('pointerdown',()=>{padOff();audioOn()},true);addEventListener('keydown',()=>audioOn(),true);
 /* ---- moving a highlight between buttons ---- */
 const descOf=e=>e.id?'#'+e.id:[...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>`[${a.name}="${a.value}"]`).join('');
 function focusOn(e,quiet){gpad.f?.classList.remove('gpf');gpad.f=e;if(!e){gpad.fd='';return}gpad.fd=descOf(e);e.classList.add('gpf');if(!quiet)e.scrollIntoView?.({block:'nearest',inline:'nearest'})}
@@ -2175,8 +2222,10 @@ $('pzX').onclick=()=>begin(false,S.m?{m:S.m,map:S.map}:{map:S.map});
 $('pzS').onclick=()=>{$('pzT').textContent=saveGame()?SAY.save[0]:'This browser refused to save. It may be trying to protect you.'};
 $('bSpd').onclick=e=>{speed=speed===1?2:speed===2?.5:1;e.currentTarget.textContent=speed===.5?'½x':speed+'x'};
 $('bFull').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch?.(()=>toast('Fullscreen is not allowed here. Rules.'))}catch(e){toast('Fullscreen is not allowed here. Rules.')}};if(!document.fullscreenEnabled)$('bFull').hidden=true;
-const audUI=()=>{$('aSfx').classList.toggle('on',aud.sfx);$('aMus').classList.toggle('on',aud.mus);$('aVox').classList.toggle('on',aud.vox);$('bSnd').textContent=aud.sfx||aud.mus||aud.vox?'Sound on':'Muted'};
-$('bSnd').onclick=()=>{audioOn();const v=!(aud.sfx||aud.mus||aud.vox);aud.sfx=aud.mus=aud.vox=v;setAud();audUI()};for(const[i,k]of[['aSfx','sfx'],['aMus','mus'],['aVox','vox']])$(i).onclick=()=>{aud[k]=!aud[k];setAud();audUI()};
+const audUI=()=>{$('aSfx').classList.toggle('on',aud.sfx);$('aMus').classList.toggle('on',aud.mus);$('aMus').textContent=!aud.mus?'Music off':oldTune?'Lift music':'Soundtrack';$('aVox').classList.toggle('on',aud.vox);$('bSnd').textContent=aud.sfx||aud.mus||aud.vox?'Sound on':'Muted'};
+$('bSnd').onclick=()=>{audioOn();const v=!(aud.sfx||aud.mus||aud.vox);aud.sfx=aud.mus=aud.vox=v;setAud();audUI()};for(const[i,k]of[['aSfx','sfx'],['aVox','vox']])$(i).onclick=()=>{aud[k]=!aud[k];setAud();audUI()};
+/* music goes round: soundtrack, the old lift music, off */
+$('aMus').onclick=()=>{if(!aud.mus){aud.mus=true;oldTune=false}else if(!oldTune)oldTune=true;else{aud.mus=false;oldTune=false}store.set('lift',oldTune?'1':'0');setAud();audUI()};
 for(const id of['qual','qual2'])$(id).onclick=e=>{const v=e.target.dataset?.v;if(v&&v!==quality){store.set('q',v);userQ=true;applyQuality(v)}};
 $('diff').onclick=e=>{const v=e.target.dataset?.v;if(v){store.set('diff',v);for(const b of $('diff').children)b.classList.toggle('on',b.dataset.v===v)}};if(store.get('diff')===null)store.set('diff','1');for(const b of $('diff').children)b.classList.toggle('on',b.dataset.v===(store.get('diff')??'1'));
 $('helpB').innerHTML=HELP.map(h=>`<p><kbd>${esc(h[0])}</kbd> ${esc(h[1])}</p>`).join('')+PADHELP+'<p><b>The short version.</b> Oil makes power. Four derricks need one generator. Trucks build, factories make vehicles, labs unlock better ones. Mortars beat towers, rockets beat tanks, machine guns and flames beat legs, and thinking beats most things.</p><p><b>Crates.</b> Drive over one to open it. Most hold power, research, repairs or vehicles. One or two hold regret.</p><p><b>The campaign.</b> Your research, your designs and your six best survivors follow you from mission to mission. Progress is kept in this browser.</p>';audUI();
@@ -2191,7 +2240,7 @@ function step(dt,ts=0,draw=true){G.uT.value+=dt;const run=demo||!paused&&!(S.ove
   drawWorld(clamp(acc/DT),run?dt:0);stepFX(run?dt:0);for(const k in batches)batches[k].flush();
   if(!$('designer').hidden){dzYaw+=dt*.4;const c=$('dzc').getContext('2d');shootPreview(c,960,720,()=>drawVehicle(pvAdd,m4(),dz,{team:TEAMC[0],gait:G.uT.value*1.6,mv:.8,tt:sin(G.uT.value*.7)*.5}),1.05,8.2+BODIES[dz.b].len*.55,dzYaw,.36)}
   if(!$('research').hidden&&(step.r=(step.r||0)+1)%30===0)drawRes();
-  renderFrame();if(!demo){pumpTalk();drawOverlay();drawReticle();drawHud(dt);music();if(!paused&&(saveT-=dt)<0){saveT=60;saveGame()}}
+  renderFrame();score();if(!demo){pumpTalk();drawOverlay();drawReticle();drawHud(dt);if(!paused&&(saveT-=dt)<0){saveT=60;saveGame()}}
   fT+=dt;fN++;if(fN>=45){const ms=fT/fN*1000;fT=fN=0;if(ms<95&&quality!=='ultra'&&!step.test){const o=dyn;if(ms>25)dyn=max(quality==='low'?.8:.55,dyn*.86);else if(ms<14&&dyn<1)dyn=min(1,dyn*1.08);if(o!==dyn)resize();if(ms>36&&dyn<=.56){if(++slow>3&&!userQ&&quality!=='low'){slow=0;applyQuality({high:'med',med:'low'}[quality])}}else slow=0}}}
 addEventListener('resize',()=>resize());addEventListener('pagehide',()=>saveGame());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 gl.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;store.set('q','med');toastFatal('The graphics card gave up and left the room. Reload the page. Graphics have been set to Medium.')});
@@ -2201,7 +2250,7 @@ async function boot(){const bar=(t,p)=>{$('loadT').textContent=t;$('loadB').styl
     await bar('Painting rust onto things',16);makeSurfaces();makeSky();await bar('Pouring concrete',32);const names=[...Object.keys(DEF),...Object.keys(VDEF)];for(let i=0;i<names.length;i++){buildModels(names[i]);if(i%8===7)await bar('Building tanks nobody asked for',32+i/names.length*30)}
     await bar('Scattering rocks with great care',64);loadMap('flats');await bar('Waking up DOLORES',80);makePost();applyQuality(quality,true);makePaint();stage();for(let i=0;i<60;i++){tick();stageTick()}await bar('Apologising in advance',92);step(.016);ready=true;$('load').hidden=true;$('menu').hidden=false;$('bCont').hidden=!store.get('save')}catch(e){console.error(e);toastFatal('It broke before the war even started. This game needs WebGL 2 and hardware acceleration. ('+e.message+')')}}
 requestAnimationFrame(frame);boot();
-window.game={mapsOf,crackPts,get WORLDS(){return WORLDS},MARS_MAPS,get ICES(){return ICES},solAt,isNight,shelters,groundAt,reticle,openMoon,MOON_MAPS,airCap,airUse,meteors,pad:gpad,loadMap,MISS,MI,MAPS,BIO,camp,openCamp,openSkir,setMap,thumb,free,cell,field,FAR,get BASE(){return BASE},get LANES(){return LANES},get OILS(){return OILS},BODIES,PROPS,WEPS,BLD,talk,tierDes,passC,get demo(){return demo},get S(){return S},begin,step,tick,view,select,order,placeBuild,canPlace,units,structs,ent,hAt,count,grantTech,setO,have,openDesigner,openResearch,snap,stage,get batches(){return batches},renderer,applyQuality,addStruct,addUnit,get SLOPE(){return SLOPE},startRes,queueUnit,TECH,startUpgrade,placeCam,FX,saveGame,loadGame};
+window.game={SC,hot,voices2,reels,mood,hurt,endGame,toTitle,openS,closeS,aud,mapsOf,crackPts,get WORLDS(){return WORLDS},MARS_MAPS,get ICES(){return ICES},solAt,isNight,shelters,groundAt,reticle,openMoon,MOON_MAPS,airCap,airUse,meteors,pad:gpad,loadMap,MISS,MI,MAPS,BIO,camp,openCamp,openSkir,setMap,thumb,free,cell,field,FAR,get BASE(){return BASE},get LANES(){return LANES},get OILS(){return OILS},BODIES,PROPS,WEPS,BLD,talk,tierDes,passC,get demo(){return demo},get S(){return S},begin,step,tick,view,select,order,placeBuild,canPlace,units,structs,ent,hAt,count,grantTech,setO,have,openDesigner,openResearch,snap,stage,get batches(){return batches},renderer,applyQuality,addStruct,addUnit,get SLOPE(){return SLOPE},startRes,queueUnit,TECH,startUpgrade,placeCam,FX,saveGame,loadGame};
 </script>
 </body>
 </html>
