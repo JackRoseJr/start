@@ -5135,6 +5135,50 @@
       "page": "full",
       "action": "Open",
       "readme": "Recipes with painted pictures, a cook mode with timers, a week planner and a shopping list"
+    },
+    {
+      "id": "unrung-bell",
+      "title": "The Unrung Bell",
+      "path": "games/unrung-bell/index.html",
+      "claude": "https://claude.ai/artifact/2jwGNKvd7zRKcJNHVUEW6m",
+      "exit": "own",
+      "tagline": "Explore a cozy autumn valley and its silent twin, where sound brings the colour back.",
+      "kind": "game",
+      "categories": ["Adventure"],
+      "keywords": ["pixel art", "16-bit", "retro", "hand-drawn", "dungeons", "two worlds", "boss fights", "puzzles", "cozy", "autumn", "music", "art styles", "top-down", "offline"],
+      "genres": ["Action adventure", "Pixel art"],
+      "version": "1.0",
+      "added": "2026-12-22",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/unrung-bell/art/cover.jpg",
+      "hero": "games/unrung-bell/art/hero.jpg",
+      "shots": [
+        ["games/unrung-bell/art/shot1.jpg", "Little Carrow in the autumn"],
+        ["games/unrung-bell/art/shot2.jpg", "The same valley in the Hush, where nothing makes a sound"],
+        ["games/unrung-bell/art/shot7.jpg", "One village in all four art styles"],
+        ["games/unrung-bell/art/shot3.jpg", "The Three-Throated Kiln"],
+        ["games/unrung-bell/art/shot4.jpg", "Strike the chime to raise and lower the blocks"],
+        ["games/unrung-bell/art/shot6.jpg", "Riding the rail over the fire"],
+        ["games/unrung-bell/art/shot5.jpg", "Warm inside the inn"]
+      ],
+      "about": [
+        "Carrow Vale has two sides. One is a bright autumn valley of cottages, woods and desert. The other is the Hush, the same valley with the sound and colour gone out of it. Strike your tuning fork there and ripples of sound bring the colour back for a moment.",
+        "Cross between the two worlds, clear fourteen levels, collect tools and learn a melody one note at a time. Each level ends in a boss, and there are houses to visit, shops, and heart shards hidden all over the valley.",
+        "Switch between four art styles at any time while you play. The game saves as you go and works offline."
+      ],
+      "features": ["14 levels, 14 bosses", "Two worlds", "15 tools", "24 heart shards", "4 art styles, switch any time", "Boss practice", "Gentle damage option"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "W A S D or arrows"],
+        ["Strike, hold for a spin", "X", "Space or J"],
+        ["Roll, dash", "B", "Shift or K"],
+        ["Talk, open, lift", "A", "E, L or Enter"],
+        ["Tools 1 to 4", "L1, L2, click left stick, click right stick", "1, 2, 3, 4"],
+        ["Drink a tonic", "Y", "Q"],
+        ["Change art style", "R1 next, R2 back", "F"],
+        ["Gear, map, options", "Select, Start", "G, M, Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. The Jersey 15 typeface is under the SIL Open Font License 1.1.",
+      "readme": "A cozy 16-bit adventure across a valley and its silent twin, with 14 levels and four art styles"
     }
   ]
 }
