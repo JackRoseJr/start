@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <small>An original game with its own brawlers, venues, moves and music.</small></section>
 
 <style>
-#card{flex-direction:column;justify-content:space-between;pointer-events:none}#card>*{pointer-events:auto}
+#card #ghost{position:absolute;left:50%;top:12%;width:min(30vh,42vw);aspect-ratio:1;transform:translateX(-50%) scale(.94);opacity:0;pointer-events:none;border:3px solid var(--brass);transition:opacity .1s,transform .14s}#card #ghost.on{opacity:1;transform:translateX(-50%)}#card{flex-direction:column;justify-content:space-between;pointer-events:none}#card>*{pointer-events:auto}
 .top{display:flex;gap:12px;align-items:center;padding:12px clamp(12px,3vw,32px);background:linear-gradient(#120c0a,rgba(18,12,10,0))}.top h2{font-size:clamp(24px,4vw,38px);flex:1}
 #slots{position:absolute;left:clamp(12px,3vw,32px);top:78px;width:min(300px,42vw);display:grid;gap:7px}
 #slots button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;text-align:left;background:rgba(30,20,16,.86);border:0;border-left:0;padding:4px 10px 4px 4px;min-height:58px}#slots button.sel{background:var(--bone);color:var(--soot)}
@@ -50,7 +50,7 @@ select{background:var(--iron);border:0;min-height:44px;padding:6px 10px;font-siz
 @media(max-width:720px){#bio .bar,#bio .from{display:none}#slots{width:46vw}#grid{grid-template-columns:repeat(6,1fr);max-height:128px}#rules label span{display:none}#rules select{font-size:16px;padding:4px}}
 @media(max-height:560px){#grid{max-height:70px;grid-template-columns:repeat(12,1fr)}#slots{top:56px;width:min(440px,54vw);grid-template-columns:1fr 1fr;gap:5px}#slots b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#slots span{font-size:12px;line-height:1.05;display:block}#slots button{padding:2px 6px 2px 2px;font-size:12px}#slots button>:last-child{min-width:0}#slots button{min-height:36px;grid-template-columns:34px 1fr;gap:7px}#slots img,#slots i{width:34px;height:34px}#bio{top:56px}#bio p{display:none}#bio .bar{display:none}}
 </style>
-<section class="scr" id="card"><div class="top"><button class="b" data-go="title">Back</button><h2>Fight card</h2></div>
+<section class="scr" id="card"><img id="ghost" alt=""><div class="top"><button class="b" data-go="title">Back</button><h2>Fight card</h2></div>
 <div id="slots"></div><div id="bio"></div>
 <div id="deck"><div id="grid"></div><p id="sdesc" style="display:none"></p><div id="rules">
 <label><span>Match</span><select id="s-type"><option value="1v1">One on one</option><option value="3">Triple threat</option><option value="4">Four corners</option><option value="tag">Tornado tag</option><option value="team">Tag team</option><option value="royal">Battle royal</option></select></label>

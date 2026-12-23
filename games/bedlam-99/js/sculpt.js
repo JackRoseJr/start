@@ -400,9 +400,11 @@ function sculptCar(kind){
   const h=.036,m=net(f,[-S.W-.25,.1,-S.L-.2],[S.W+.25,S.top+.15,S.L+.2],h);finish(m,f,h,1);
   return{body:merge([m]),S,kind}}
 
-const API={LAYERS,sculptBody,sculptCar,joints,BONES,AD,DEF};
+/* only the coat, so the brawler can walk out first and put it on a moment later */
+function sculptOver(b,q=1){const F=bodyField(b);if(!b.over||!LAYERS[b.over])return{over:null};const body=humanBody(F,faceWarp(F.b)),m=layerMesh(Object.assign({},F,{f:meshField(body,F),ex:girth(body)}),b.over,q);return{over:m?merge([m]):null}}
+const API={LAYERS,sculptBody,sculptOver,sculptCar,joints,BONES,AD,DEF};
 if(typeof window==='undefined'&&typeof self!=='undefined'&&typeof postMessage==='function'){
-  self.onmessage=e=>{const{id,op,arg,q}=e.data;let r;try{r=op==='car'?sculptCar(arg):sculptBody(arg,q)}catch(err){postMessage({id,err:String(err.stack||err)});return}
+  self.onmessage=e=>{const{id,op,arg,q}=e.data;let r;if(op==='hello'){try{sculptBody({},1)}catch(err){}postMessage({id:-1});return}try{r=op==='car'?sculptCar(arg):op==='over'?sculptOver(arg,q):sculptBody(arg,q)}catch(err){postMessage({id,err:String(err.stack||err)});return}
     const tr=[];for(const k of['body','hair','hat','gear','over','skirt'])if(r[k])for(const a of Object.values(r[k]))tr.push(a.buffer);postMessage({id,r},tr)}}
 G.Sculpt=API;if(typeof module!=='undefined')module.exports=API;
 })(typeof self!=='undefined'?self:globalThis);
