@@ -7,7 +7,7 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),tv=V(),tw=V();
 const foot=(u,a,l)=>{u=((u%1)+1)%1;if(u<.5)return[a*(1-4*u),0,u<.08?-.25*(1-u/.08):u>.36?(u-.36)*4.4:0];const k=(u-.5)*2,e=k*k*(3-2*k);return[a*(2*e-1),sin(k*PI)*l,.62*(1-k)-(k>.75?(k-.75)*1.2:0)]};
 
 export class Actor{
-  constructor(scene,pl,team,q){this.rig=new Rig(pl,team,q);this.g=this.rig.group;scene.add(this.g);this.tar=newPose();this.ph=random();this.side=-1;this.cel=0;this.spin=0;this.sag=0;this.lt=random()*9}
+  constructor(scene,pl,team){this.rig=new Rig(pl,team);this.g=this.rig.group;scene.add(this.g);this.tar=newPose();this.ph=random();this.side=-1;this.cel=0;this.spin=0;this.sag=0;this.lt=random()*9}
   // o: sim player, s: sim, dt; returns true when this actor's hand owns the ball
   update(p,s,dt,bm){
     const T=this.tar,rig=this.rig,k=rig.scale,b=s.ball,has=b.h===p,th=p.th,sp=hypot(p.vx,p.vz),f=(p.vx*sin(th)+p.vz*cos(th))/k,r=(p.vx*cos(th)-p.vz*sin(th))/k;

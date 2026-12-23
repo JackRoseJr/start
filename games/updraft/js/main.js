@@ -4,7 +4,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {World} from './world.js';import {Sim,HX,RIM,DIFF} from './sim.js';import {Actor,makeBall,Trail,Fx,marker,blob} from './view.js';import {CREWS,COURTS} from './roster.js';import {sound} from './audio.js';
+import {World} from './world.js';import {loadBodies} from './body.js';import {Sim,HX,RIM,DIFF} from './sim.js';import {Actor,makeBall,Trail,Fx,marker,blob} from './view.js';import {CREWS,COURTS} from './roster.js';import {sound} from './audio.js';
 const $=i=>document.getElementById(i),{min,max,abs,sin,cos,exp,PI,hypot,round}=Math,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,sp0=ms=>new Promise(r=>setTimeout(r,ms));
 /* ---- saved choices ---- */
@@ -31,8 +31,9 @@ const ballV=new THREE.Vector3(),bp=new THREE.Vector3(),cp=new THREE.Vector3(0,6,
 const inp=[{},{}];
 async function boot(){
   await bar(6,'Inflating the ball');try{await Promise.race([Promise.all([document.fonts.load('800 40px "Big Shoulders Display"'),document.fonts.load('500 16px "Barlow"')]),sp0(2500)])}catch{}
+  await bar(9,'Warming up the players');await loadBodies();
   await bar(14,'Raising the rooftop');W.set(COURTS[cfg.court].id);
-  const small=min(innerWidth,innerHeight)<620;let n=0;for(const c of CREWS){const a=[];for(const p of c.players){a.push(new Actor(S,p,c,small?.0175:.0145));await bar(20+(++n)*4.6,'Lacing up '+p.first+' '+p.last)}actors.push(a)}
+  const small=min(innerWidth,innerHeight)<620;let n=0;for(const c of CREWS){const a=[];for(const p of c.players){a.push(new Actor(S,p,c));await bar(20+(++n)*4.6,'Lacing up '+p.first+' '+p.last)}actors.push(a)}
   ballM=makeBall();S.add(ballM);trail=new Trail(S,22,.1);for(let i=0;i<4;i++)auras.push(new Trail(S,20,.24));fx=new Fx(S);mk=[marker(S),marker(S)];ballS=blob(S);
   await bar(96,'Catching the breeze');quality(cfg.q==='auto'?(small?1:2):QN.indexOf(cfg.q));W.score(CREWS[0],CREWS[1],0,0,'0:00','');sound.set('music',cfg.music);sound.set('sfx',cfg.sfx);
   title();$('load').classList.add('gone');setTimeout(()=>$('load').remove(),500);last=performance.now();requestAnimationFrame(loop)

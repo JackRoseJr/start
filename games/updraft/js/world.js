@@ -1,7 +1,7 @@
 // Rooftop, skyline, court, hoops, vents and crowd. All drawn or modelled in code.
 import * as THREE from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
-import {fanGeometry} from './body.js';
+import {fanBodies} from './body.js';
 const {PI,sin,cos,random,floor,abs,max,min}=Math;
 export const HX=11.75,RIM=3.05,VENTS=[[-6,-3.6],[-6,3.6],[6,-3.6],[6,3.6],[0,0]];
 const WHITE=new THREE.Color('#fff'),rr=(a,b)=>a+random()*(b-a);
@@ -190,12 +190,12 @@ export class World{
     for(const s of[-1,1])for(let r=0;r<2;r++){const y=.25+r*.5,x=s*(17.4+r);if(r<2)this.add(new THREE.BoxGeometry(1,y,7.4),step,x,y/2,0);for(let z=-3.3;z<=3.3;z+=.68)if(random()<.9)spots.push([x,y,z,-s*PI/2])}
     const shirts=[T.court[1],T.court[0],'#fff6e6','#f2b63c','#d9514e','#3d8fb5','#2f4858','#8fc1b5','#f28f6b','#6b4c7a'],skins=['#5b3724','#8a5636','#a96f47','#c68a5e','#d7a37b','#e3b792'],hairs=['#1a100d','#2a1610','#4d2f1c','#8a5a2c','#111','#6b6b6b'];
     this.fans=[];const M=new THREE.Matrix4(),c=new THREE.Color();
-    for(const up of[0,1]){const list=spots.filter((_,i)=>(i*7919%5<2)==!!up),g=fanGeometry(up),n=list.length,sh=new Float32Array(n*3),sk=new Float32Array(n*3),ha=new Float32Array(n*3),ph=new Float32Array(n);
+    fanBodies().forEach((g,fi)=>{const list=spots.filter((_,i)=>[0,1,2,1,0,3,0,1,3,2][i*7%10]===fi),n=list.length,sh=new Float32Array(n*3),sk=new Float32Array(n*3),ha=new Float32Array(n*3),ph=new Float32Array(n);
       const m=new THREE.MeshStandardMaterial({roughness:.85,color:new THREE.Color(T.crowd,T.crowd,T.crowd*1.08),envMapIntensity:.5});m.vertexColors=true;m.onBeforeCompile=q=>{q.uniforms.tt=this.time;q.uniforms.hy=this.hype;
         q.vertexShader='uniform float tt,hy;attribute vec3 iS,iK,iH;attribute float iP;\n'+q.vertexShader.replace('#include <color_vertex>','vec3 pants=vec3(.05,.07,.1)+iP*.05;vColor=color.r*iS+color.g*pants+color.b*iK+(1.-min(1.,color.r+color.g+color.b))*iH;')
          .replace('#include <begin_vertex>','#include <begin_vertex>\nfloat e=(.25+.75*fract(iP*7.13));float j=abs(sin(tt*(4.+fract(iP*3.7)*2.4)+iP*6.283));transformed.y+=j*(.03+hy*.34*e);transformed.x+=sin(tt*1.7+iP*20.)*.05*position.y;float ar=smoothstep(.17,.26,abs(position.x))*step(1.05,position.y);transformed.y+=ar*sin(tt*9.+iP*30.)*(.02+.1*hy);')};
       const I=new THREE.InstancedMesh(g,m,n);list.forEach(([x,y,z,r],i)=>{const s=rr(.86,1.02);M.makeRotationY(r+rr(-.25,.25)).scale(new THREE.Vector3(s,s,s)).setPosition(x,y,z);I.setMatrixAt(i,M);c.set(shirts[floor(random()*shirts.length)]);sh.set([c.r,c.g,c.b],i*3);c.set(skins[floor(random()*6)]);sk.set([c.r,c.g,c.b],i*3);c.set(hairs[floor(random()*6)]);ha.set([c.r,c.g,c.b],i*3);ph[i]=random()});
-      for(const[k,a,z]of[['iS',sh,3],['iK',sk,3],['iH',ha,3],['iP',ph,1]])g.setAttribute(k,new THREE.InstancedBufferAttribute(a,z));I.receiveShadow=true;I.frustumCulled=false;I.layers.enable(1);this.g.add(I);this.fans.push(I)}
+      for(const[k,a,z]of[['iS',sh,3],['iK',sk,3],['iH',ha,3],['iP',ph,1]])g.setAttribute(k,new THREE.InstancedBufferAttribute(a,z));I.receiveShadow=true;I.frustumCulled=false;I.layers.enable(1);this.g.add(I);this.fans.push(I)});
     // scoreboard over the far stand
     const dk=new THREE.MeshStandardMaterial({color:'#1d2a30',metalness:.5,roughness:.5});this.add(new THREE.BoxGeometry(10.6,3,.4),dk,0,6.4,-18.3);for(const x of[-4.4,4.4])this.add(new THREE.CylinderGeometry(.14,.14,6,12),dk,x,3,-18.4);
     this.add(new THREE.PlaneGeometry(10.2,2.55),new THREE.MeshBasicMaterial({map:this.boardT,toneMapped:false,color:new THREE.Color(1.15,1.15,1.15)}),0,6.4,-18.08,{c:0,v:0}).layers.enable(1);
