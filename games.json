@@ -5689,7 +5689,7 @@
         "Wrestling",
         "Fighting"
       ],
-      "version": "5.0",
+      "version": "6.0",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5699,6 +5699,18 @@
       "cover": "games/bedlam-99/art/cover.jpg",
       "hero": "games/bedlam-99/art/hero.jpg",
       "shots": [
+        [
+          "games/bedlam-99/art/shot12.jpg",
+          "Off the balcony at the Grand Delusion Ballroom"
+        ],
+        [
+          "games/bedlam-99/art/shot13.jpg",
+          "High Steel: off the scaffold, toward the tables"
+        ],
+        [
+          "games/bedlam-99/art/shot14.jpg",
+          "The title screen is a real fight in a random back room"
+        ],
         [
           "games/bedlam-99/art/shot8.jpg",
           "Rook Maddox drives to the ring"
@@ -5717,11 +5729,11 @@
         ],
         [
           "games/bedlam-99/art/shot1.jpg",
-          "A suplex beside the burning tables in the Plaza del Fuego"
+          "A throw beside the burning table in the Plaza del Fuego"
         ],
         [
           "games/bedlam-99/art/shot2.jpg",
-          "Trading blows at Arena Relámpago"
+          "Lifted over a table at Arena Relámpago"
         ],
         [
           "games/bedlam-99/art/shot3.jpg",
@@ -5733,20 +5745,20 @@
         ],
         [
           "games/bedlam-99/art/shot5.jpg",
-          "Gigante de Barro drops a knee at the Temple"
+          "Gigante de Barro carries the Ajolote at the Temple"
         ],
         [
           "games/bedlam-99/art/shot6.jpg",
-          "Slammed at the Crater of the Sleeper"
+          "Hoisted at the Crater of the Sleeper"
         ],
         [
           "games/bedlam-99/art/shot7.jpg",
-          "Fighting in the bowling alley, one of 55 rooms"
+          "Fighting in the bowling alley, one of 60 rooms"
         ]
       ],
       "about": [
         "A fast, hard-hitting wrestling game in the spirit of the late 1990s, with its own brawlers, venues, moves and music. Everybody wears a mask. Weapons are propped around the ring, a different set every night, tables catch fire, and there are no disqualifications. Launch people into the air and keep hitting, or save three finisher marks for an Overkill that takes the ring with it.",
-        "Pick from 84 kinds of match, from a plain one on one to exploding barbed wire, flaming tables, light tubes, a ring that blows up every minute, and mask against mask, where the loser is unmasked. Fight in nine arenas, on a freight dock with a live train, or through 55 backstage rooms.",
+        "Pick from 98 kinds of match, from a plain one on one to scaffold falls through stacked tables, a ring that gives way, raining chairs, exploding barbed wire, flaming tables, light tubes, a ring that blows up every minute, and mask against mask, where the loser is unmasked. Fight in 14 arenas, from a steelworks to a gilded ballroom with a balcony to fall off, on a freight dock with a live train, or through 60 backstage rooms.",
         "Play two 12-week seasons with story scenes and choices, climb the title run, or build your own brawler from the mask to the finisher. One or two players. Comic violence: bruises, sparks and broken furniture."
       ],
       "features": [

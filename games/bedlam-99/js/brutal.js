@@ -1,6 +1,6 @@
 /* Brutal pace: every match, whatever the rules, is faster, meaner and full of weapons. */
 'use strict';
-function setPace(v){Object.assign(PACE,v?{on:1,sp:1.2,dmg:1.18,shake:1.45}:{on:0,sp:1,dmg:1,shake:1})}
+function setPace(v){Object.assign(PACE,v?{on:1,sp:1.09,dmg:1.18,shake:1.45}:{on:0,sp:1,dmg:1,shake:1})}
 (()=>{
 const B0={};for(const k of['damage','bodyHit','impact','throwIt','brain','modeStep','dress','arm','react','gain','weaponHit','crash','pop','end'])B0[k]=Game[k];
 const HEAVY={},big=()=>HEAVY.f||(HEAVY.f=GRAPPLES.filter(i=>MV[i]&&MV[i].kind==='throw'&&!MV[i].rear&&!MV[i].fin&&MV[i].dmg>=13),HEAVY.r=SLOTS.find(s=>s[0]==='rf')[2].filter(i=>MV[i]&&MV[i].dmg>=12),HEAVY.f);

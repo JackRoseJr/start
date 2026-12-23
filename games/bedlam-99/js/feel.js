@@ -23,7 +23,7 @@ Object.assign(Game,{
   ga.near=gv;gv.near=ga;ga.aim&&(ga.aim.w=0);gv.aim&&(gv.aim.w=0);ga.plant=m.kind!=='hold'&&!m.over;gv.plant=false;ga.limp=0;if(p.b){p.b.rig.near=gv}
   const P=gv.st.P,s=gv.s,y=P.y-p.O.y,first=m.ev&&m.ev.find(e=>e[1]==='slam'),land=first?first[0]:9;const up=Math.abs(((v.o.v[3]%360)+540)%360-180);
   /* heavy people come up slowly and go down fast */
-  const R=clamp((v.wt/(66+a.l.pow*11)-.5)/1.1);p.vy=lerp(p.vy||0,dt>0?(y-(p.y0??y))/dt:0,.35);p.y0=y;let k=1;if(m.kind==='throw'&&p.t<land){if(p.vy>.25&&y>.8*s){k=lerp(1.06,.74,R);const T=this.time;ga.add.s+=Math.sin(T*34)*.55*R;ga.add.b+=Math.sin(T*27+1)*.45*R}else if(p.vy<-1.2)k=clamp(7.6/Math.max(.1,-p.vy/(p.k||1)),.80,1.04)}p.k=lerp(p.k??1,k,1-Math.exp(-12*dt));
+  const R=clamp((v.wt/(66+a.l.pow*11)-.5)/1.1);p.vy=lerp(p.vy||0,dt>0?(y-(p.y0??y))/dt:0,.35);p.y0=y;let k=1;if(m.kind==='throw'&&p.t<land){if(p.vy>.25&&y>.8*s){k=lerp(1.06,.74,R);const T=this.time;ga.add.s+=Math.sin(T*34)*.55*R;ga.add.b+=Math.sin(T*27+1)*.45*R}else if(p.vy<-1.2)k=clamp(7.6/Math.max(.1,-p.vy/(p.k||1)),.80,1.04)}if(p.fall)k=1;p.k=lerp(p.k??1,k,1-Math.exp(-(p.fall?40:12)*dt));
   const loose=m.kind==='throw'?(p.t>land-.02?.62:y>1.12*s||up>38?.46:.12):(m.kind==='hold'?.10:.2);gv.limp=lerp(gv.limp||0,loose,1-Math.exp(-(p.t>land-.02?26:9)*dt));
   if(p.b)p.b.rig.plant=true;
   Q.pair.call(this,p,dt*p.k);

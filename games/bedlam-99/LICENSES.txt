@@ -418,3 +418,20 @@ default skin weights of the MakeHuman project (http://www.makehumancommunity.org
 https://github.com/makehumancommunity/makehuman). MakeHuman releases these assets under
 CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 They were cut down, reposed and combined for this game. None of MakeHuman's program code is used.
+
+======================================================================
+PHOTOGRAPHED MATERIALS AND SCANNED FURNITURE (tx/ and md/)
+
+Released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+POLY HAVEN, https://polyhaven.com
+  Brick, plaster, concrete, stone, timber, tile, carpet, leather, linen and velvet surfaces,
+  and the sofa, armchair, stacking chair, stool, bookset, shelf, cabinet, table, bench,
+  picture frame, pendant lamp and potted plants, by the artists of Poly Haven. They reached
+  this game through the "fitout-assets" collection (CC0 1.0), which lists each author.
+AMBIENTCG, https://ambientcg.com, by Lennart Demes
+  Asphalt021, Bricks066, Concrete012, Grass004, Metal063, Road001, and the brick, paving and
+  rusted metal samples.
+They were resized, recoloured and repacked for this game. The corrugated sheet, tread plate,
+glazed tile, ceiling tile, rubber, ring canvas and scuff textures were made for the game.

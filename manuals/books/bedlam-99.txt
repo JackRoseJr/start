@@ -16,7 +16,7 @@ Somebody in section D is holding up a sign that says OW MY SPINE. Somebody besid
 = quest Three Seconds on the Mat
 fig 5 right
 Wear them down, throw them through something, and hold their shoulders to the mat until the referee has counted three.
-That is the plain version. There are 84 kinds of match, and most of them have other ideas about how to win.
+That is the plain version. There are 98 kinds of match, and most of them have other ideas about how to win.
 $ A brawler who is hurt is easier to counter, easier to throw and easier to pin. Do not go for the pin first.
 # Before You Start
 | Choose | What it is |
@@ -50,6 +50,8 @@ controls
 + bomb Overkill: Save up three finisher marks and spend them all at once. It takes the ring with it.
 ## Up in the air
 Launch somebody, and keep hitting them before they land. Hits in a row fill your bar.
+## Up something tall
+Some halls have a scaffold or a balcony. Stand at the foot of it and press Pin. If somebody groggy is with you, they are coming too.
 ## When they are down
 Strike to stomp. Add a direction for an elbow, or worse. Grapple picks them up. Standing at the legs, it locks on a hold.
 ## When you are down
@@ -57,7 +59,7 @@ If you are pinned or held, hammer Strike and Grapple. Everybody does. It works.
 # Things to Hit People With
 There are more than five hundred weapons, and a different few are lying around the ring every night. Look behind the steps. Throw people toward tables, desks and cars, and they will find them.
 fig 4
-# Eighty-Four Kinds of Match
+# Ninety-Eight Kinds of Match
 | Match | How it is won |
 | Inferno | The ring is on fire |
 | Ticking Ring | It blows up every minute. Be elsewhere |
@@ -66,6 +68,9 @@ fig 4
 | The Gauntlet | They keep coming, one after another |
 | Blackout | One spotlight, and it follows the fight |
 | Pile-ups | Ten, twenty or thirty. Over the top and you are out |
+| High Steel | Throw somebody off the scaffold |
+| Condemned Ring | The boards are rotten. Put them through it |
+| Raining Chairs | Everybody in the building throws one |
 | Mask against mask | Lose the match, and you lose the mask |
 # Where It Happens
 @ s5:50,55,24 Arena Relámpago: Pink lights, paper flags, and no mercy.
@@ -74,8 +79,10 @@ fig 4
 @ moon Temple of the Second Moon: It was built long before the ring.
 @ bomb Crater of the Sleeper: Please keep your voice down.
 @ train Freight Dock 9: The train is real. Listen for the crossing bell.
+@ star Grand Delusion Ballroom: Gold balcony, three tables under it. Somebody planned that.
+@ bell Old Main Gymnasium: Home of the Fighting Badgers. Look up.
 ## Backstage
-You can fight right out of the arena and through fifty-five rooms. One of them is a bowling alley.
+You can fight right out of the arena and through sixty rooms. One of them is a bowling alley.
 ## Hints from the locker room
 - Do not climb the corner twice in a row. They were watching.
 - In a cage, nobody can run in and save you. Nobody can run in at all.

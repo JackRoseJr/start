@@ -55,7 +55,7 @@ class Rig{
   bonePt(n,off,out){const i=BI[n];return out.copy(off).multiplyScalar(this.s).applyQuaternion(this.rot[i]).add(this.pos[i])}
   /* rp,ry: root (or shared move frame) position and heading */
   solve(o,rp,ry,dt,opp,floorAt){this.ok=1;const v=o.v,s=this.s,st=this.st,ad=this.add;const qr=QA.setFromAxisAngle(T1.set(0,1,0),ry).clone();
-    const P=st.P.set(v[0]*s,v[1]*s,v[2]*s).applyQuaternion(qr).add(rp),Q=st.Q.copy(qr).multiply(eq(QB,v[3],v[4],v[5]));P.y+=ad.y*s;const SX=this.springs?this.springs(dt):null;if(SX){P.x+=SX[6]*s;P.z+=SX[7]*s;P.y+=SX[8]*s*.6}if(this.off)P.add(this.off);
+    const P=st.P.set(v[0]*s,v[1]*s,v[2]*s).applyQuaternion(qr).add(rp),Q=st.Q.copy(qr).multiply(eq(QB,v[3],v[4],v[5]));P.y+=ad.y*s;const SX=this.springs?this.springs(dt):null;if(SX){P.x+=SX[6]*s;P.z+=SX[7]*s;P.y+=SX[8]*s*.6}if(this.off)P.add(this.off);if(this.bo)P.y+=this.bo;
     const e=st.e;e[0]=v[6]+ad.b;e[1]=v[7]+ad.t;e[2]=v[8]+ad.s;e[3]=v[9]+ad.hp+this.lookP;e[4]=v[10]+ad.hy+this.look;e[5]=v[11];e[6]=v[12];e[7]=v[13];if(SX){e[0]+=SX[0];e[1]+=SX[1];e[2]+=SX[2];e[3]+=SX[3];e[4]+=SX[4];e[5]+=SX[5]}
     let fu=1,F=this.fade;if(F){this.fT+=dt;fu=smooth(this.fT/this.fD);if(this.fT>=this.fD){F=this.fade=null;fu=1}else{const K=.075*(1-Math.exp(-this.fT/.075));F.K=K;P.lerp(MT.copy(F.P).addScaledVector(F.vP,K),1-fu);Q.slerp(MQ.setFromAxisAngle(F.ax,F.wv*K).multiply(F.Q),1-fu);for(let i=0;i<8;i++)e[i]=lerp(F.e[i]+F.vE[i]*K,e[i],fu)}}
     const wg=this.sway(dt,P,qr).p;const ex=this.ex||0;this.br+=dt*(2.1+2.6*ex);const bz=clamp(wg[2]*58,-11,11),bx=clamp(wg[0]*50,-9,9),bq=Math.sin(this.br)*(.9+2.4*ex),E0=[e[0],e[2],e[3]];
