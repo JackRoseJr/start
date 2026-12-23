@@ -5240,7 +5240,7 @@
       "path": "games/zuzu/index.html",
       "claude": "https://claude.ai/artifact/YMAJxhj67LZVjQd2mMjAzW",
       "exit": "own",
-      "tagline": "Run, jump and tail-twirl across three islands, pulling the keys out of wind-up animals.",
+      "tagline": "Three 3D platformers in one: a honey badger pulls the keys out of wind-up animals, winds the Moon and wins back the honey.",
       "kind": "game",
       "categories": [
         "Platformers"
@@ -5248,14 +5248,19 @@
       "keywords": [
         "3D",
         "platformer",
-        "lemur",
+        "honey badger",
+        "trilogy",
+        "sequel",
         "retro",
         "32-bit",
         "hand-drawn",
         "claymation",
         "pencil",
+        "remaster",
+        "4K",
         "boss fights",
         "chase",
+        "flying",
         "collecting",
         "cozy",
         "islands",
@@ -5266,7 +5271,7 @@
         "3D platformer",
         "Retro"
       ],
-      "version": "1.0",
+      "version": "3.0",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5278,11 +5283,39 @@
       "shots": [
         [
           "games/zuzu/art/shot1.jpg",
-          "Fern Hollow, with snappers in the path"
+          "Fern Hollow, in the first game"
         ],
         [
           "games/zuzu/art/shot8.jpg",
-          "One moment in all four art styles"
+          "One moment in four of the five art styles"
+        ],
+        [
+          "games/zuzu/art/shot10.jpg",
+          "Zuzu 2: First Frost, in the Remaster look"
+        ],
+        [
+          "games/zuzu/art/shot11.jpg",
+          "Zuzu 2: flying on the Whirlikey"
+        ],
+        [
+          "games/zuzu/art/shot12.jpg",
+          "Zuzu 2: Baron Bullfrog and his sinking pads"
+        ],
+        [
+          "games/zuzu/art/shot16.jpg",
+          "Zuzu 3: five rings of doors under the Great Hive"
+        ],
+        [
+          "games/zuzu/art/shot13.jpg",
+          "Zuzu 3: down the river by duck"
+        ],
+        [
+          "games/zuzu/art/shot14.jpg",
+          "Zuzu 3: Bumblewood"
+        ],
+        [
+          "games/zuzu/art/shot15.jpg",
+          "Zuzu 3: chasing Empress Vespa through the sky"
         ],
         [
           "games/zuzu/art/shot2.jpg",
@@ -5295,35 +5328,20 @@
         [
           "games/zuzu/art/shot6.jpg",
           "Drum Major Bertram and his shock waves"
-        ],
-        [
-          "games/zuzu/art/shot3.jpg",
-          "Up the river on leaves and snapping clams"
-        ],
-        [
-          "games/zuzu/art/shot4.jpg",
-          "The Lamplit Vaults"
-        ],
-        [
-          "games/zuzu/art/shot7.jpg",
-          "Climbing through Gears and Gantries"
-        ],
-        [
-          "games/zuzu/art/shot9.jpg",
-          "The Winding Room"
         ]
       ],
       "about": [
-        "Professor Thimble has fitted every animal on the Wind-Up Isles with a brass key and turned them into toys. Zuzu, a ring-tailed lemur, lost hers in a storm. Now she is off to pull everyone else’s, and to find her little brother Pocket.",
-        "Run into the screen, out of the screen and along the side of it, through jungles, rivers, ruins, factories and a castle with the lights out. Ride a runaway rooster, outrun a giant drum and take on six bosses. Nobody gets hurt: the key pops out and the animal runs home.",
-        "Open every parcel in a level to earn its prism. Three coloured prisms build glass bridges in other levels, and all 26 change the ending. Switch between four art styles at any time while you play."
+        "Zuzu is a honey badger, and she is not afraid of anything with a key in its back. In Zuzu and the Wind-Up Isles, Professor Thimble has turned every animal into a wind-up toy, and she sets off to pull the keys and find her little brother Pocket.",
+        "Zuzu 2: The Moon Stood Still adds sliding, high jumps and body slams, snow, sewers, a snow hare to ride and a key that flies, as she gathers the fifteen cogs of a clockwork Moon. Zuzu 3: Honey in the Stars is the biggest: five rings of doors, 27 levels, river rides on a duck, bees, a works among the stars and five bosses between her and the stolen honey.",
+        "Nobody gets hurt: the key pops out and the animal runs home. Open every parcel in a level to earn its prism. Switch between five art styles at any time, including a Remaster look that draws at up to 4K."
       ],
       "features": [
-        "26 levels, 2 of them secret",
-        "6 bosses",
-        "6 bonus rounds",
-        "26 prisms and two endings",
-        "4 art styles, switch any time",
+        "3 games, 68 levels",
+        "14 bosses",
+        "Bonus rounds and hidden doors",
+        "68 prisms, extra endings",
+        "5 art styles, switch any time",
+        "Remaster look, up to 4K",
         "Gentle mode",
         "Saves as you go"
       ],
@@ -5344,6 +5362,11 @@
           "K, E, X or Shift"
         ],
         [
+          "Crouch, slide, body slam (Zuzu 2 and 3)",
+          "B, L1 or L2",
+          "C, L or Ctrl"
+        ],
+        [
           "Change art style",
           "R1 next, R2 back",
           "F"
@@ -5355,7 +5378,7 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Galindo and Grandstander typefaces are under the SIL Open Font License 1.1.",
-      "readme": "A cozy 3D platformer with 26 levels, six bosses and four art styles"
+      "readme": "A cozy 3D platformer trilogy starring a honey badger: 68 levels, 14 bosses and five art styles"
     }
   ]
 }

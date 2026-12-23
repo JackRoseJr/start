@@ -99,7 +99,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1, 1.2 and 1.3 each add 100 quality of life changes | Survival and horror | `games/wild/` |
 |  | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | Racing | `games/wild-and-wonderful/` |
 | **Z** | **Zoo Garden** Keep 301 exotic animals of 36 species in habitats that suit them | Pets and animals | `games/zoo-garden/` |
-|  | **Zuzu and the Wind-Up Isles** A cozy 3D platformer with 26 levels, six bosses and four art styles | Platformers | `games/zuzu/` |
+|  | **Zuzu and the Wind-Up Isles** A cozy 3D platformer trilogy starring a honey badger: 68 levels, 14 bosses and five art styles | Platformers | `games/zuzu/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 

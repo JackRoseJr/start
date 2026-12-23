@@ -1,0 +1,42 @@
+// ---------- Zuzu 2: The Moon Stood Still. New beats, then fifteen levels and three bosses ----------
+Object.assign(Build.prototype,{
+ icy(len=10,o={}){return this.g(len,{ice:1,k:'ice',...o})},
+ // a wall with a gap at the bottom: slide under it
+ lows(n=2,sp=6){this.g(4+n*sp);for(let i=0;i<n;i++){const z=this.last.z+4.5+i*sp;this.box(-this.hw,this.hw,this.y+1.02,this.y+3.6,z,z+.7,{k:'lowbar'});this.f(0,3.9+i*sp,3,{dz:.7,y:-.35})}return this},
+ nettles(n=3,o={}){const s=this.cam==='side';this.g(4+n*3.4);for(let i=0;i<n;i++)this.c('N',s?0:(i%3-1)*1.5*(o.flip?-1:1),4+i*3.4);return this},
+ bands(n=2){const s=this.cam==='side';this.g(5+n*2.6);for(let i=0;i<n;i++)this.c(i%2?'RR':'R',s?0:(i%2?1.3:-1.3),4+i*2.6,i%2?2:1);return this},
+ gsw(){this.g(7);return this.c('G',this.cam==='side'?0:1.5,3.5)},
+ puffs(n,sp=8){this.g(5+n*sp);for(let i=0;i<n;i++)this.e('puffin',0,5+i*sp,{ax:2,per:2.6,ph:i*.31});return this},
+ // open sky: no ground, the key on your back does the flying
+ flight(len,v,pat){const d=this.d,hw=3.2,y=this.y,r=this.r,z1=this.z+len+1.2;(d.fly=d.fly||[]).push({z0:this.z-1.3,z1,y,h:5.6,hw,v});this.clamps.push({z0:this.z-1.3,z1,x0:-hw-HR,x1:hw+HR});
+  const n=pat.length,sp=len/n;this.last={z:this.z,len,y,x:0};
+  for(let i=0;i<n;i++){const k=pat[i],dz=(i+.6)*sp,x=(r()*2-1)*2.2,yy=1+r()*3.2;
+   if(k==='f')for(let j=0;j<6&&dz+j*1.1<len-5;j++)this.fg.push({x:x*(1-j/9),y:y+yy+sin(j*.9)*.7,z:this.z+dz+j*1.1});
+   else if(k==='c'){this.c('P',x,dz,1,{y:yy});this.c(r()<.4?'Q':'P',x+(x>0?-1.1:1.1),dz+1.3,1,{y:yy+.4})}
+   else if(k==='l')this.c(r()<.5?'L':'M',x,dz,1,{y:yy});
+   else if(k==='m'){const u=[];while(u.length<3){const q=floor(r()*9);if(!u.includes(q))u.push(q)}for(const q of u)this.e('mine',(q%3-1)*2.2,dz,{y:.9+floor(q/3)*1.7})}
+   else if(k==='b')this.e('bat',0,dz,{y:1.4+r()*2.4,ax:2.3,ay:.5,per:2.8,ph:r()})}
+  this.z+=len;return this}});
+const W2={walls:1,g2:1};
+// room one
+lv(101,'First Frost',4,'snow','in',{...W2,seed:1011,hw:3,song:'snow',tip:'Hold C to crouch. Press it on the run to slide under things.'},b=>b.run(14).boxes(0).icy(9).foes('puffin',2).lows(2).pits(2,3,5,{box:'P'}).boxes(6).ck().icy(12).nettles(3).foes('puffin',2,{box:'P'}).stairs(4).bands(2).pits(3,3.2,4.5).boxes(2).ck().icy(10).lows(3).foes('turtle',2).boxes(4).gsw().end());
+lv(102,'Whirlikey',4,'sky','in',{...W2,seed:1021,hw:3,song:'sky',tip:'Up and down to climb and dive. She flies herself forward.'},b=>b.run(10,3).boxes(0).g(8).flight(150,6.4,'ffcfmfcbflmcfmfcf').g(9).ck().boxes(4).g(6).flight(125,6.9,'fmcfbmfcmflcf').end());
+lv(103,'Hare Raising',4,'snow','in',{...W2,seed:1031,hw:3,ride:10.5,mount:'hare',song:'ride',tip:'The snow hare only knows one speed.'},b=>{b.run(18,7);RD.bars(b,3,10.5);RD.posts(b,4,8.6);RD.pit(b,3,6);b.ck().puffs(3,8);RD.posts(b,4,8);RD.pit(b,4,6.4);b.g(10).c('Q',0,4);RD.bars(b,3,10);b.ck().puffs(4,7.6);RD.pit(b,4,6.6);RD.posts(b,4,7.8);b.end()});
+lv(104,'The Green Stair',4,'mossy','in',{...W2,seed:1041,hw:2.8,song:'temple',tip:'Banded parcels only open to a body slam. Jump, then press C.'},b=>b.run(9).boxes(4).jets(3).pits(3,3.6,4,{box:'P'}).lows(2).foes('bat',2).stairs(5).hams(2).boxes(7).ck().movs(3,{ax:1.7,w:2.6}).spikes(3).bands(2).narrow(8,.8).foes('guard',2).pits(3,4,3.6,{foe:'bat'}).ck().drops(4).jets(4).nettles(3).boxes(9).gsw().end());
+lv(105,'Fernfall',4,'moonj','in',{...W2,seed:1051,song:'jungle',tip:'Nettle boxes sting. The green switch at the end pops them all.'},b=>b.run(12).boxes(4).rolls(3,24).nettles(4).pits(2,3.4,5,{box:'P'}).foes('snap',2).lows(2).boxes(7).ck().rolls(3,26).bands(3).foes('turtle',2,{box:'P'}).pits(3,3.6,4.5,{foe:'crab',odd:1}).spikes(3).ck().nettles(4,{flip:1}).foes('guard',2).lows(3).boxes(9).rolls(4,28).gsw().end());
+lv(-11,'Baron Bullfrog',4,'pond','boss',{boss:'bullfrog',g2:1,song:'boss',arena:[8,8],st2:()=>[],mk:()=>{const o=[];for(let j=0;j<3;j++)for(let i=-1;i<2;i++)o.push({t:'m',id:o.length,k:'leaf',pad:1,x:i*4,y:0,z:2+j*4,bx:i*4,by:0,bz:2+j*4,sx:1.6,sz:1.6,per:0,ph:0,th:.5});return o}},null);
+// room two
+lv(106,'Snowed Under',5,'frost','side',{g2:1,seed:1061,hw:1.5,song:'snow',bonus:0,tip:'Hold C and jump for a high jump.'},b=>b.run(9).foes('puffin',2).icy(8).hop([[2,1.6],[2.2,1.6,'crumb'],[2,1.4]]).g(6).c('PP',0,3,2).pins().nettles(2).lows(2).pits(3,3,3.4).icy(8).foes('bat',2).g(6).pins().ck().slides(3).bands(2).hop([[2,1.7],[2.2,1.7,'slide'],[2,1.5]]).g(7).c('Q',0,3).pins().foes('puffin',3).drops(4).boxes(2).gsw().end());
+lv(107,'Snowball Effect',5,'snowrun','out',{...W2,seed:1071,hw:2.8,chaser:'ball',song:'chase',tip:'It started as a very small snowball.'},b=>{b.run(9);chaseRun(b,150,[['p',3.2],['f'],['P'],['p',3.4],['n'],['Q'],['p',3.4],['f'],['p',3.6],['P'],['n'],['p',3.4]],6.3);b.ck().boxes(4);chaseRun(b,135,[['p',3.4],['n'],['f'],['p',3.6],['P'],['p',3.6],['f'],['n'],['p',3.6],['Q']],6.7);b.end()});
+lv(108,'Drainpipe Blues',5,'sewer','in',{...W2,seed:1081,hw:2.6,song:'sewer',tip:'The gates blink before they close.'},b=>{b.run(9).boxes(4).gates(2).foes('rat',3).lows(2).pits(3,3.6,4.2,{box:'P'}).saws(2).boxes(7).ck();barrels(b,26,3,5,0);b.nettles(3).movs(3,{ax:1.6,w:2.6}).gates(3).foes('drone',2).bands(2).ck().lows(3).pits(3,4,3.6,{foe:'rat'}).saws(3).boxes(9).gsw().end()});
+lv(109,'Red Tide',5,'sewer2','side',{g2:1,seed:1091,hw:1.5,song:'sewer',bonus:3,tip:'Hot pipes hiss before they fire.'},b=>b.run(9).foes('rat',2).jets(3).hop([[2,1.6],[2.2,1.6,'lift'],[2,1.6]]).g(6).c('PP',0,3,2).pins().gates(2).lows(2).pits(3,3.2,3.4).g(6).pins().ck().hams(3).nettles(2).slides(3).foes('drone',2).g(6).c('Q',0,3).pins().bands(2).drops(4).jets(3).boxes(2).gsw().end());
+lv(110,'Firefly Lane',5,'night','in',{...W2,seed:1101,hw:2.6,song:'dark',glow:14,tip:'The fireflies fade. Find the next jar.'},b=>{const m=()=>b.p('glow',0,2,1.1);b.g(8);m();b.boxes(4).pits(3,3.6,3.8);b.g(5);m();b.lows(2).movs(3,{ax:1.6,w:2.6,sx:1.2});b.g(5);m();b.foes('bat',3).nettles(3).ck();m();b.drops(4,{w:1.2,sx:1.4}).boxes(7);b.g(5);m();b.spikes(3).pits(3,4,3.4);b.g(5);m();b.bands(2).narrow(8,.75).ck();m();b.foes('hog',3).slides(4,{sx:1.4});b.g(5);m();b.boxes(9).gsw().end()});
+lv(-12,'Dame Periwinkle',5,'cape','boss',{boss:'periwinkle',g2:1,song:'boss',arena:[8,8]},null);
+// room three
+lv(111,'Updraft',6,'sky','in',{...W2,seed:1111,hw:3,song:'sky',tip:'Mines do not move. You do.'},b=>b.run(10,3).boxes(4).g(6).flight(170,7.3,'fmcfmbfmcmflbcmfmcf').g(9).ck().bands(2).g(6).flight(150,7.9,'mfcmbmfmclfmbmf').end());
+lv(112,'Hare Today',6,'snow','in',{...W2,seed:1121,hw:3,ride:12,mount:'hare',song:'ride',tip:'Gone tomorrow.'},b=>{b.run(18,7);RD.posts(b,5,8.2);RD.pit(b,4,6.6);RD.bars(b,3,10);b.ck().puffs(4,7.6);b.g(10).c('Q',0,4).c('P',2,6);RD.posts(b,5,7.6);RD.pit(b,5,6.9);b.ck();RD.bars(b,4,9.6).puffs(5,7.2);RD.posts(b,5,7.4);RD.pit(b,5,7);b.g(12).c('L',0,5);b.end()});
+lv(113,'Black Ice',6,'snow','in',{...W2,seed:1131,hw:2.8,song:'snow',tip:'Ice does not stop when you do.'},b=>b.run(9).icy(12).foes('puffin',3,{sp:5.5}).pits(3,3.8,4,{ice:1,k:'ice'}).lows(3).nettles(4).ck().icy(9,{hw:1.5,open:1}).movs(3,{ax:1.8,w:2.8}).saws(3).bands(2).icy(10).foes('hog',3).ck().drops(5).pits(3,4.2,3.6,{ice:1,k:'ice',foe:'puffin'}).spikes(4).boxes(9).gsw().end());
+lv(114,'Rubble Trouble',6,'ruin2','side',{g2:1,seed:1141,hw:1.5,song:'ruins',bonus:5,tip:'Up, along, and up again.'},b=>b.run(9).foes('guard',2).hop([[2,1.8],[2.2,1.8,'slide'],[2,1.8],[2.2,1.6,'crumb']]).g(6).c('PP',0,3,2).pins().shaft(6,{ks:['ledge','crumb','ledge'],box:'P'}).g(8).c('K',0,4).lows(2).nettles(2).jets(3).g(6).pins().hams(3).shaft(7,{ks:['ledge','slide','ledge'],box:'P'}).g(8).c('K',0,4).bands(2).foes('bat',3).slides(4).g(6).pins().drops(4).boxes(2).gsw().end());
+lv(115,'The Dark Side',6,'night','in',{...W2,seed:1151,hw:2.5,song:'dark',glow:11,tip:'Shorter jars, longer gaps.'},b=>{const m=()=>b.p('glow',0,2,1.1);b.g(8);m();b.jets(3).pits(3,4,3.6);b.g(5);m();b.boxes(7).lows(3);b.g(5);m();b.saws(3).foes('hog',3).nettles(4).ck();m();b.slides(4,{sx:1.4}).boxes(10);b.g(5);m();b.hams(4).drops(5,{w:1.3,sx:1.4});b.g(5);m();b.bands(3).narrow(8,.7).ck();m();b.gates(3).foes('bat',4,{sp:5});b.g(5);m();b.movs(4,{ax:1.8,w:2.9,sx:1.2}).boxes(9).gsw().end()});
+lv(-13,'Count Umbra',6,'crypt','boss',{boss:'umbra',g2:1,song:'final',arena:[8,8],glow:14},null);
+{const g0=getLevel,a0=arena;arena=d=>d.st2?d.st2():a0(d);getLevel=(i,own)=>{const L=g0(i,own);const d=LV[i];if(d.boss&&d.mk)L.ents=d.mk();return L}}

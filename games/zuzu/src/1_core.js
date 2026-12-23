@@ -8,8 +8,8 @@ const noise2=(x,y,s=0)=>{const i=floor(x),j=floor(y),f=smooth(x-i),g=smooth(y-j)
 const HAS=typeof window!=='undefined';
 
 // ----- what the player has done, kept in the browser -----
-const FRESH=()=>({v:1,at:0,done:{},prism:{},best:{},lives:5,figs:0,keys:{},ended:0,true:0,secs:0,opt:null});
-const OPT0={mus:7,sfx:8,look:0,gentle:false,shake:true,lives:true};
+const FRESH=()=>({v:1,at:0,at2:32,at3:50,done:{},prism:{},best:{},lives:5,figs:0,keys:{},ended:0,true:0,secs:0,opt:null});
+const OPT0={mus:7,sfx:8,look:0,gentle:false,shake:true,lives:true,res:0};
 let S=FRESH(),OPT={...OPT0};
 function save(){try{localStorage.setItem('zuzu-1',JSON.stringify(S))}catch(e){}}
 function saveOpt(){try{localStorage.setItem('zuzu-opt',JSON.stringify(OPT))}catch(e){}}
@@ -19,10 +19,10 @@ const LIB=HAS&&/[?&]library\b/.test(location.search)&&parent!==window,libSay=m=>
 if(LIB)libSay({type:'library:back',show:false});
 
 // ----- keys, controller and touch all end up here -----
-const KEYS={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',KeyJ:'jump',KeyK:'twirl',KeyE:'twirl',ShiftLeft:'twirl',ShiftRight:'twirl',KeyX:'twirl',Enter:'ok',Escape:'pause',KeyP:'pause',Backspace:'back',KeyF:'look'};
+const KEYS={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',KeyJ:'jump',KeyK:'twirl',KeyE:'twirl',ShiftLeft:'twirl',ShiftRight:'twirl',KeyX:'twirl',Enter:'ok',Escape:'pause',KeyP:'pause',Backspace:'back',KeyF:'look',KeyC:'crouch',KeyL:'crouch',ControlLeft:'crouch'};
 const In={held:{},hit:{},ax:0,ay:0,down(a){if(!this.held[a])this.hit[a]=1;this.held[a]=1},up(a){this.held[a]=0},clear(){this.hit={}},
   vec(){let x=(this.held.right?1:0)-(this.held.left?1:0),y=(this.held.up?1:0)-(this.held.down?1:0);if(!x&&!y){x=this.ax;y=-this.ay}const l=hypot(x,y);return l<.22?[0,0]:l>1?[x/l,y/l]:[x,y]}};
 const padWas={};
-function readPad(){const l=navigator.getGamepads?navigator.getGamepads():[];for(const p of l){if(!p||!p.connected)continue;const M={0:'jump',1:'back',2:'twirl',3:'twirl',5:'look',7:'lookback',9:'pause',12:'up',13:'down',14:'left',15:'right'};
-  for(const i in M){const v=!!(p.buttons[i]&&p.buttons[i].pressed);if(v&&!padWas[i]){In.down(M[i]);if(i==='0')In.hit.ok=1;if(i==='1')In.hit.twirl=1;In.pad=1}if(!v&&padWas[i])In.up(M[i]);padWas[i]=v}
+function readPad(){const l=navigator.getGamepads?navigator.getGamepads():[];for(const p of l){if(!p||!p.connected)continue;const M={0:'jump',1:'back',2:'twirl',3:'twirl',4:'crouch',6:'crouch',5:'look',7:'lookback',9:'pause',12:'up',13:'down',14:'left',15:'right'};
+  for(const i in M){const v=!!(p.buttons[i]&&p.buttons[i].pressed);if(v&&!padWas[i]){In.down(M[i]);if(i==='0')In.hit.ok=1;if(i==='1')In.down('crouch');In.pad=1}if(!v&&padWas[i]){In.up(M[i]);if(i==='1')In.up('crouch')}padWas[i]=v}
   const ax=p.axes[0]||0,ay=p.axes[1]||0;if(hypot(ax,ay)>.25){In.ax=ax;In.ay=ay;padWas.st=1;In.pad=1;const d=abs(ax)>abs(ay)?(ax<0?'left':'right'):(ay<0?'up':'down');if(padWas.d!==d&&hypot(ax,ay)>.6){In.hit[d]=1;padWas.d=d}}else{padWas.d='';if(padWas.st){In.ax=In.ay=0;padWas.st=0}}return}}
