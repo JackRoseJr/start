@@ -5179,6 +5179,129 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. The Jersey 15 typeface is under the SIL Open Font License 1.1.",
       "readme": "A cozy 16-bit adventure across a valley and its silent twin, with 14 levels and four art styles"
+    },
+    {
+      "id": "zuzu",
+      "title": "Zuzu and the Wind-Up Isles",
+      "path": "games/zuzu/index.html",
+      "claude": "https://claude.ai/artifact/YMAJxhj67LZVjQd2mMjAzW",
+      "exit": "own",
+      "tagline": "Run, jump and tail-twirl across three islands, pulling the keys out of wind-up animals.",
+      "kind": "game",
+      "categories": [
+        "Platformers"
+      ],
+      "keywords": [
+        "3D",
+        "platformer",
+        "lemur",
+        "retro",
+        "32-bit",
+        "hand-drawn",
+        "claymation",
+        "pencil",
+        "boss fights",
+        "chase",
+        "collecting",
+        "cozy",
+        "islands",
+        "art styles",
+        "offline"
+      ],
+      "genres": [
+        "3D platformer",
+        "Retro"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/zuzu/art/cover.jpg",
+      "hero": "games/zuzu/art/hero.jpg",
+      "shots": [
+        [
+          "games/zuzu/art/shot1.jpg",
+          "Fern Hollow, with snappers in the path"
+        ],
+        [
+          "games/zuzu/art/shot8.jpg",
+          "One moment in all four art styles"
+        ],
+        [
+          "games/zuzu/art/shot2.jpg",
+          "Run towards the screen, and do not look back"
+        ],
+        [
+          "games/zuzu/art/shot5.jpg",
+          "The rooster will not stop"
+        ],
+        [
+          "games/zuzu/art/shot6.jpg",
+          "Drum Major Bertram and his shock waves"
+        ],
+        [
+          "games/zuzu/art/shot3.jpg",
+          "Up the river on leaves and snapping clams"
+        ],
+        [
+          "games/zuzu/art/shot4.jpg",
+          "The Lamplit Vaults"
+        ],
+        [
+          "games/zuzu/art/shot7.jpg",
+          "Climbing through Gears and Gantries"
+        ],
+        [
+          "games/zuzu/art/shot9.jpg",
+          "The Winding Room"
+        ]
+      ],
+      "about": [
+        "Professor Thimble has fitted every animal on the Wind-Up Isles with a brass key and turned them into toys. Zuzu, a ring-tailed lemur, lost hers in a storm. Now she is off to pull everyone else’s, and to find her little brother Pocket.",
+        "Run into the screen, out of the screen and along the side of it, through jungles, rivers, ruins, factories and a castle with the lights out. Ride a runaway rooster, outrun a giant drum and take on six bosses. Nobody gets hurt: the key pops out and the animal runs home.",
+        "Open every parcel in a level to earn its prism. Three coloured prisms build glass bridges in other levels, and all 26 change the ending. Switch between four art styles at any time while you play."
+      ],
+      "features": [
+        "26 levels, 2 of them secret",
+        "6 bosses",
+        "6 bonus rounds",
+        "26 prisms and two endings",
+        "4 art styles, switch any time",
+        "Gentle mode",
+        "Saves as you go"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "W A S D or arrows"
+        ],
+        [
+          "Jump, hold for higher",
+          "A",
+          "Space or J"
+        ],
+        [
+          "Tail twirl",
+          "X or Y",
+          "K, E, X or Shift"
+        ],
+        [
+          "Change art style",
+          "R1 next, R2 back",
+          "F"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Galindo and Grandstander typefaces are under the SIL Open Font License 1.1.",
+      "readme": "A cozy 3D platformer with 26 levels, six bosses and four art styles"
     }
   ]
 }

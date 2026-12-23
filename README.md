@@ -98,6 +98,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1, 1.2 and 1.3 each add 100 quality of life changes | Survival and horror | `games/wild/` |
 |  | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | Racing | `games/wild-and-wonderful/` |
 | **Z** | **Zoo Garden** Keep 301 exotic animals of 36 species in habitats that suit them | Pets and animals | `games/zoo-garden/` |
+|  | **Zuzu and the Wind-Up Isles** A cozy 3D platformer with 26 levels, six bosses and four art styles | Platformers | `games/zuzu/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
@@ -199,3 +200,4 @@ parent.postMessage({ type: 'library:back', show: false }, location.origin);
 - Rain Walk is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/rain-walk/vendor/`) and the National Park typeface (SIL Open Font License 1.1, `games/rain-walk/fonts/`). Its places, weather and sounds are made in code.
 - Gatepost 83 is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/gatepost-83/vendor/`) and the Barlow, Barlow Condensed and Caveat typefaces (SIL Open Font License 1.1, `games/gatepost-83/fonts/`). Its car, crew, places and sounds are made in code, and the co-driver speaks with the browser’s own voice.
 - The Unrung Bell is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/unrung-bell/src/`. Its lettering is Jersey 15, under the SIL Open Font License 1.1, in `games/unrung-bell/FONT_LICENSE.txt`.
+- Zuzu and the Wind-Up Isles is produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code; its source is in `games/zuzu/src/`. It carries its own copy of three.js (MIT) and the Galindo and Grandstander typefaces (SIL Open Font License 1.1), listed in `games/zuzu/LICENSES.txt`.
