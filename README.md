@@ -1,96 +1,101 @@
 # Game library
 
-A launcher for browser games. Open `index.html`, pick a game, press Play. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
+A launcher for browser apps and games. Open `index.html`, pick one, press Play. Apps come first, then games, each grouped by letter. A leading "The" or "A" is ignored when filing. Search covers names, categories and keywords. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
+
+## Apps
+
+| | App | Category | Folder |
+| --- | --- | --- | --- |
+| **0–9** | **0h $hit** A household budget built around what is safe to spend until payday | Money and business | `games/budget/` |
+| **B** | **Backing Track Video Studio** A soloing board that shows the notes to land on | Music | `games/backing-tracks/` |
+|  | **Bible Verses** A King James Bible reader with notes, devotionals and prayers | Books and stories | `games/bible-verses/` |
+| **C** | **Chalk Band** Every instrument of the band drawn in chalk and played note by note | Music | `games/chalk-band/` |
+|  | **ChalkTab** Scrolling guitar and bass tab on a blackboard | Music | `games/chalktab/` |
+|  | **Chord Chart Studio** Bar-by-bar chord charts on a 1920s newsreel | Music | `games/chord-charts/` |
+| **E** | **EasyMix Studio** Audio editor and mixer that splits songs into parts | Music | `games/easymix/` |
+| **F** | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | Music, Learning and reference | `games/fretly/` |
+| **G** | **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | Planning and home | `games/gsd/` |
+| **L** | **LabSim** Sixty-four 3D labs, 930 topics and a timed field test | Learning and reference | `games/biosim-3d/` |
+|  | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | Money and business | `games/ledgerwell/` |
+| **M** | **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | Music | `games/fretlab/` |
+|  | **Music Toolkit** 157 music tools and a band that plays along | Music | `games/music-toolkit/` |
+| **N** | **NewStart** A daily planner for starting over, with a valley that grows as you go | Planning and home | `games/newstart/` |
+| **P** | **Play-Along Studio** The melody on one big fretboard, and a band that waits for you | Music | `games/play-along/` |
+|  | **Play-Along Studio 2** The chord now and next on the neck, song writing on a timeline, 5,650 songs and lessons | Music | `games/play-along-2/` |
+|  | **Pocket Ref** A trades and science handbook with instant answers and 637 calculators | Learning and reference | `games/pocket-ref/` |
+|  | **Polyglot** Six languages side by side, with 50 lessons and 20 games | Learning and reference | `games/polyglot/` |
+|  | **PopFold Studio** 200 playroom pop-up books with folds that open as the page turns | Books and stories | `games/popfold-studio/` |
+|  | **PopStudio03** 245 pop-up books with tabs to pull and wheels to turn, on a 3D desk | Books and stories | `games/popstudio-3/` |
+|  | **PopStudio05** 200 bedtime pop-up books under a warm lamp | Books and stories | `games/popstudio-5/` |
+| **Q** | **Quiet Corner** A rainy window seat with three guided notebooks and somewhere to write | Planning and home | `games/quiet-corner/` |
+| **R** | **Recipe Book** Recipes with painted pictures, a cook mode with timers, a week planner and a shopping list | Planning and home | `games/recipe-book/` |
+| **T** | **TabForge X** Guitar tab editor, player and play-along stage | Music | `games/tabforge/` |
+|  | **Tidewatch** Market signals as buoys on a night sea, with backtests, a trading game and a 500-lesson course | Money and business | `games/tidewatch/` |
 
 ## Games
 
-| Game | Folder |
-| --- | --- |
-| **LockDown** Keep a landing of neighbours alive through a siege winter, by lamplight, in 24 modes | `games/lockdown/` |
-| **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | `games/street-illegal-rally/` |
-| **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | `games/rally/` |
-| **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | `games/apex-rally/` |
-| **Time Served** Life inside the US justice system, as a prisoner or as an officer | `games/time-served/` |
-| **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | `games/fretlab/` |
-| **TabForge X** Guitar tab editor, player and play-along stage | `games/tabforge/` |
-| **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | `games/hollow-woods/` |
-| **Music Toolkit** 157 music tools and a band that plays along | `games/music-toolkit/` |
-| **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | `games/fretly/` |
-| **Inkbound** A platformer where you draw the platforms, in 42 painted pages | `games/inkbound/` |
-| **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | `games/living-rough/` |
-| **EasyMix Studio** Audio editor and mixer that splits songs into parts | `games/easymix/` |
-| **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1, 1.2 and 1.3 each add 100 quality of life changes | `games/wild/` |
-| **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | `games/oxen-free/` |
-| **FreePlay** A 28-floor arcade tower with a kart track out front | `games/freeplay/` |
-| **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | `games/ledgerwell/` |
-| **Pocket Ref** A trades and science handbook with instant answers and 637 calculators | `games/pocket-ref/` |
-| **PlaySomething!** 263 card, puzzle, casino, word and arcade games | `games/play-something/` |
-| **Hollow Woods II** A puzzle platformer where every level tears open into a second world | `games/hollow-woods-2/` |
-| **Play-Along Studio 2** The chord now and next on the neck, song writing on a timeline, 5,650 songs and lessons | `games/play-along-2/` |
-| **ChalkTab** Scrolling guitar and bass tab on a blackboard | `games/chalktab/` |
-| **Chalk Band** Every instrument of the band drawn in chalk and played note by note | `games/chalk-band/` |
-| **Backing Track Video Studio** A soloing board that shows the notes to land on | `games/backing-tracks/` |
-| **Chord Chart Studio** Bar-by-bar chord charts on a 1920s newsreel | `games/chord-charts/` |
-| **Play-Along Studio** The melody on one big fretboard, and a band that waits for you | `games/play-along/` |
-| **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | `games/doing-time/` |
-| **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | `games/wild-and-wonderful/` |
-| **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | `games/manufacturing-point/` |
-| **Layer Shift** A 3D print shop with 155 machines and five-minute Rush Hour shifts | `games/3d-sims/layershift/` |
-| **PrintLab** Build a 3D printer, take orders for it and film the prints | `games/3d-sims/printlab/` |
-| **PrintFarm** Grow a print farm from nine printers to 64 | `games/3d-sims/printfarm/` |
-| **HomeFix 3D** Five house calls a day, or 400 jobs at your own pace | `games/3d-sims/homefix3d/` |
-| **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | `games/3d-sims/offcut-workshop/` |
-| **Hollowbrook Library** A nine-floor library by day, lost pages by flashlight at night | `games/hollowbrook-library/` |
-| **LabSim** Sixty-four 3D labs, 930 topics and a timed field test | `games/biosim-3d/` |
-| **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | `games/calculator-museum/` |
-| **Polyglot** Six languages side by side, with 50 lessons and 20 games | `games/polyglot/` |
-| **Bible Verses** A King James Bible reader with notes, devotionals and prayers | `games/bible-verses/` |
-| **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | `games/dead-mile/` |
-| **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy, in 36 levels and 6 boss fights. 4.0 adds 100 quality of life changes and a new look, and 5.0 adds 100 more | `games/patch/` |
-| **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | `games/frizz/` |
-| **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | `games/iron-perimeter/` |
-| **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | `games/acceptable-losses/` |
-| **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | `games/night-and-day/` |
-| **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | `games/wick/` |
-| **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | `games/tansy-hollow/` |
-| **Rain Walk** A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars | `games/rain-walk/` |
-| **The Listening Dark** A bat finds its lost colony by echo, in caves where every sound is heard | `games/listening-dark/` |
-| **Lanternwake** Row through a drowned city at night, lighting lamps and carrying lost voices home | `games/lanternwake/` |
-| **A Walk in the Woods** A stroll through 500 places in 355 painted styles, with a camera and field notes | `games/walk-in-the-woods/` |
-| **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | `games/river-turns/` |
-| **The Quiet Within** A reflective story of 60 chapters and 3,000 choices beside a changing road | `games/quiet-within/` |
-| **The Deep Archive** Collect fallen stars in six drowned library halls, with one light and wraiths about | `games/deep-archive/` |
-| **Deep Current** Pilot a small submarine through four dives, riding currents and hiding from a leviathan | `games/deep-current/` |
-| **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | `games/deep-signal/` |
-| **Pelagic** A creature made of light wakes the sleeping sea, one call at a time | `games/pelagic/` |
-| **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | `games/steeped-500-doors/` |
-| **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | `games/threadbare/` |
-| **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | `games/dab/` |
-| **Lantern Run** A 16-bit platformer about a lamplighter relighting five beacons | `games/lantern-run/` |
-| **Cat Quest** A cat platformer and thirteen more cat games in one box | `games/cat-quest/` |
-| **! platformer: 62 styles** Thirty levels drawn in 62 looks, with 26 characters to play | `games/platformer-62/` |
-| **The Hundred Nodes** A platformer in glowing text, with 100 worlds and 1,000 levels | `games/hundred-nodes/` |
-| **Paint Runner** Paint the floor to bounce, run and climb through a white world | `games/paint-runner/` |
-| **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | `games/cardboard-hero/` |
-| **Grapple Cat** Swing across city rooftops on a ball of yarn, home by dawn | `games/grapple-cat/` |
-| **Melody Steps** A platformer where the floor moves to the beat and landing on it counts | `games/melody-steps/` |
-| **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | `games/critter-haven/` |
-| **PetVerse** A seaside house with room for 28 kinds of animal, each with a story | `games/petverse/` |
-| **Zoo Garden** Keep 301 exotic animals of 36 species in habitats that suit them | `games/zoo-garden/` |
-| **Pocket Paws Island** A cozy island for pets, with three-part tales and a vet clinic | `games/pocket-paws/` |
-| **PawPrint** Raise one pet by hand, from the first bowl of food to old age | `games/pawprint/` |
-| **Hollow Paws** Adopt 443 strange animals at a crooked house beside a graveyard | `games/hollow-paws/` |
-| **Night Keeper** Look after animals in a dark lodge by flashlight, in first person | `games/night-keeper/` |
-| **KEPT** An old house, 459 animals to keep, and something that dislikes the light | `games/kept/` |
-| **PopStudio03** 245 pop-up books with tabs to pull and wheels to turn, on a 3D desk | `games/popstudio-3/` |
-| **PopStudio05** 200 bedtime pop-up books under a warm lamp | `games/popstudio-5/` |
-| **PopFold Studio** 200 playroom pop-up books with folds that open as the page turns | `games/popfold-studio/` |
-| **0h $hit** A household budget built around what is safe to spend until payday | `games/budget/` |
-| **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | `games/gsd/` |
-| **NewStart** A daily planner for starting over, with a valley that grows as you go | `games/newstart/` |
-| **Tidewatch** Market signals as buoys on a night sea, with backtests, a trading game and a 500-lesson course | `games/tidewatch/` |
-| **Quiet Corner** A rainy window seat with three guided notebooks and somewhere to write | `games/quiet-corner/` |
-| **Recipe Book** Recipes with painted pictures, a cook mode with timers, a week planner and a shopping list | `games/recipe-book/` |
+| | Game | Category | Folder |
+| --- | --- | --- | --- |
+| **A** | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | Action and strategy | `games/acceptable-losses/` |
+|  | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | Racing | `games/apex-rally/` |
+| **C** | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
+|  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
+|  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |
+|  | **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | Pets and animals | `games/critter-haven/` |
+| **D** | **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | Platformers | `games/dab/` |
+|  | **Dead Mile** Outrun a zombie horde through eight zones, with a shotgun and a rear-view mirror | Action and strategy | `games/dead-mile/` |
+|  | **The Deep Archive** Collect fallen stars in six drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
+|  | **Deep Current** Pilot a small submarine through four dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
+|  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
+|  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
+| **F** | **FreePlay** A 28-floor arcade tower with a kart track out front | Arcade and collections, Walking and exploring | `games/freeplay/` |
+|  | **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | Platformers | `games/frizz/` |
+| **G** | **Grapple Cat** Swing across city rooftops on a ball of yarn, home by dawn | Platformers | `games/grapple-cat/` |
+| **H** | **Hollow Paws** Adopt 443 strange animals at a crooked house beside a graveyard | Pets and animals, Survival and horror | `games/hollow-paws/` |
+|  | **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | Platformers | `games/hollow-woods/` |
+|  | **Hollow Woods II** A puzzle platformer where every level tears open into a second world | Platformers | `games/hollow-woods-2/` |
+|  | **Hollowbrook Library** A nine-floor library by day, lost pages by flashlight at night | Walking and exploring, Survival and horror | `games/hollowbrook-library/` |
+|  | **HomeFix 3D** Five house calls a day, or 400 jobs at your own pace | Work simulators | `games/3d-sims/homefix3d/` |
+|  | **The Hundred Nodes** A platformer in glowing text, with 100 worlds and 1,000 levels | Platformers | `games/hundred-nodes/` |
+| **I** | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | Platformers | `games/inkbound/` |
+|  | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | Action and strategy | `games/iron-perimeter/` |
+| **K** | **KEPT** An old house, 459 animals to keep, and something that dislikes the light | Pets and animals, Survival and horror | `games/kept/` |
+| **L** | **Lantern Run** A 16-bit platformer about a lamplighter relighting five beacons | Platformers | `games/lantern-run/` |
+|  | **Lanternwake** Row through a drowned city at night, lighting lamps and carrying lost voices home | Adventure | `games/lanternwake/` |
+|  | **Layer Shift** A 3D print shop with 155 machines and five-minute Rush Hour shifts | Work simulators | `games/3d-sims/layershift/` |
+|  | **The Listening Dark** A bat finds its lost colony by echo, in caves where every sound is heard | Adventure | `games/listening-dark/` |
+|  | **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | Survival and horror, Life sims | `games/living-rough/` |
+|  | **LockDown** Keep a landing of neighbours alive through a siege winter, by lamplight, in 24 modes | Survival and horror | `games/lockdown/` |
+| **M** | **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | Work simulators | `games/manufacturing-point/` |
+|  | **Melody Steps** A platformer where the floor moves to the beat and landing on it counts | Platformers, Music | `games/melody-steps/` |
+| **N** | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | Platformers | `games/night-and-day/` |
+|  | **Night Keeper** Look after animals in a dark lodge by flashlight, in first person | Pets and animals, Survival and horror | `games/night-keeper/` |
+| **O** | **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | Work simulators | `games/3d-sims/offcut-workshop/` |
+|  | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | Survival and horror | `games/oxen-free/` |
+| **P** | **Paint Runner** Paint the floor to bounce, run and climb through a white world | Platformers | `games/paint-runner/` |
+|  | **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy, in 36 levels and 6 boss fights. 4.0 adds 100 quality of life changes and a new look, and 5.0 adds 100 more | Platformers | `games/patch/` |
+|  | **PawPrint** Raise one pet by hand, from the first bowl of food to old age | Pets and animals | `games/pawprint/` |
+|  | **Pelagic** A creature made of light wakes the sleeping sea, one call at a time | Adventure | `games/pelagic/` |
+|  | **PetVerse** A seaside house with room for 28 kinds of animal, each with a story | Pets and animals | `games/petverse/` |
+|  | **! platformer: 62 styles** Thirty levels drawn in 62 looks, with 26 characters to play | Platformers | `games/platformer-62/` |
+|  | **PlaySomething!** 263 card, puzzle, casino, word and arcade games | Arcade and collections | `games/play-something/` |
+|  | **Pocket Paws Island** A cozy island for pets, with three-part tales and a vet clinic | Pets and animals | `games/pocket-paws/` |
+|  | **PrintFarm** Grow a print farm from nine printers to 64 | Work simulators | `games/3d-sims/printfarm/` |
+|  | **PrintLab** Build a 3D printer, take orders for it and film the prints | Work simulators | `games/3d-sims/printlab/` |
+| **Q** | **The Quiet Within** A reflective story of 60 chapters and 3,000 choices beside a changing road | Adventure, Books and stories | `games/quiet-within/` |
+| **R** | **Rain Walk** A quiet first-person walk through 136 places in up to 4K, from a rainy jungle river to a lava field, the city rooftops and Mars | Walking and exploring | `games/rain-walk/` |
+|  | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | Racing | `games/rally/` |
+| **S** | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
+|  | **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | Racing | `games/street-illegal-rally/` |
+| **T** | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | Life sims | `games/tansy-hollow/` |
+|  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
+|  | **Time Served** Life inside the US justice system, as a prisoner or as an officer | Life sims | `games/time-served/` |
+| **W** | **A Walk in the Woods** A stroll through 500 places in 355 painted styles, with a camera and field notes | Walking and exploring | `games/walk-in-the-woods/` |
+|  | **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | Adventure | `games/river-turns/` |
+|  | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | Adventure | `games/wick/` |
+|  | **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1, 1.2 and 1.3 each add 100 quality of life changes | Survival and horror | `games/wild/` |
+|  | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | Racing | `games/wild-and-wonderful/` |
+| **Z** | **Zoo Garden** Keep 301 exotic animals of 36 species in habitats that suit them | Pets and animals | `games/zoo-garden/` |
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
@@ -112,20 +117,24 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. Any static web host works too, with no build step.
 
-## Add a game
+## Add an app or game
 
 1. Put the game in its own folder, such as `games/my-game/`, with an `index.html` inside.
 2. Add an entry to `games.json`:
 
 ```json
-{ "id": "my-game", "title": "My game", "path": "games/my-game/index.html" }
+{ "id": "my-game", "title": "My game", "path": "games/my-game/index.html",
+  "kind": "game", "categories": ["Adventure"], "keywords": ["cave", "treasure"] }
 ```
 
-That is enough. A game with no artwork gets a plain cover. Optional fields:
+That is enough. It files itself under its letter. A game with no artwork gets a plain cover. Optional fields:
 
 | Field | What it is |
 | --- | --- |
 | `tagline` | One line under the title |
+| `kind` | `"app"` or `"game"`. Without it, an entry with an `action` counts as an app and anything else as a game |
+| `categories` | One or more, main one first. Reuse the names already in `games.json` so the Category menu stays short |
+| `keywords` | Words people might search for, in lower case |
 | `genres`, `input`, `features` | Lists of short words |
 | `version`, `added` | Version, and the date as `2026-12-31` |
 | `cover` | Portrait art, 600 × 900 |
