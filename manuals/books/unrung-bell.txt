@@ -55,5 +55,7 @@ Talk to everybody. The innkeeper sells flasks, "only been dropped the once". The
 ## Hints
 - There are 24 heart shards. Look where a tool you have just found would be useful.
 - Gentle damage is in the options. So is boss practice.
+- Every place has its own music, and so does every boss. In the Hush it sounds clearer with each note you win back.
+- Soundtrack, in the options, swaps the recordings for the music made in code.
 - Strike the chime, and the colored blocks go up or down.
 - Do not shout into the well.

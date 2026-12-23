@@ -134,10 +134,10 @@ FOES.guard2=vary('guard',{hp:6,dmg:3,sp:104,see:290});FOES.thump2=vary('thump',{
 // ---------- bosses ----------
 const HB=(e)=>max(0,e.hp/e.mhp);
 function bossDown(e){ // every boss ends here
-  R.shots=[];for(const o of R.ents)if(o.add){o.dead=true;if(o.t==='spout')R.occ[o.ty*RW+o.tx]=0}R.wind=null;R.conv=null;R.quiet=0;Snd.fx('boom');quake(18);Snd.play('quiet');
+  R.shots=[];for(const o of R.ents)if(o.add){o.dead=true;if(o.t==='spout')R.occ[o.ty*RW+o.tx]=0}R.wind=null;R.conv=null;R.quiet=0;Snd.fx('boom');quake(18);Snd.play('quiet',e.t==='quiet'?'':'end/victory');
   for(let i=0;i<5;i++)setT(i*.12,()=>puff(e.x+rnd(-40,40),e.y+rnd(-50,20),'#ffe2a0',20,240));e.dead=true;R.boss=null;R.lock=false;solveRoom();G.S.beat[e.t]=1;
   if(G.practice){setT(1.4,endPractice);return}
-  setT(.9,()=>{const A=R.A;Snd.play(A.song);if(STORY.win[e.t])STORY.win[e.t](e);else{dropAt(e.home?e.home[0]:e.x,(e.home?e.home[1]:e.y)+T,'hp')}})}
+  setT(.9,()=>{const A=R.A;Snd.play(A.song,/^(vane|quiet)/.test(e.t)?'':tune(),1);if(STORY.win[e.t])STORY.win[e.t](e);else{dropAt(e.home?e.home[0]:e.x,(e.home?e.home[1]:e.y)+T,'hp')}})}
 const orbs=(e,n,v,o={},a0)=>{const a=a0===undefined?toP(e):a0;for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*(o.sp||.35);shot(e.x,e.y-(o.up||24),cos(b)*v,sin(b)*v,Object.assign({foe:1,k:'orb',dmg:3,lv:2,r:10},o))}};
 Object.assign(FOES,{
  // 1. swings a chained anchor; the handbell makes him tangle himself

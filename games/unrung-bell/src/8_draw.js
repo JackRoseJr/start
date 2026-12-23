@@ -225,11 +225,11 @@ let last=0,acc=0,slow=0,tnk='';
 function toolNames(){const s=G.S?G.S.slots:[],k=s.join();if(k===tnk)return;tnk=k;for(let i=0;i<4;i++){const b=document.getElementById('b'+(i+1));b.textContent=s[i]?TOOLS[s[i]]:'Empty';b.style.opacity=s[i]?1:.4}}
 function frame(t){requestAnimationFrame(frame);if(G.headless)return;const dt=min(.1,(t-last)/1000||0);pace(t-last);last=t;acc+=dt;pads();let n=0;while(acc>=1/60&&n<6){step(1/60);acc-=1/60;n++}if(n===6)acc=0;if(n){show();Snd.tick();toolNames()}
   }
-function boot(){cvs=document.getElementById('game');C=HI=cvs.getContext('2d');LO=mk(320,200);newPlayer();try{Object.assign(G.opt,JSON.parse(localStorage.getItem('unrung-bell-opt')||'{}'))}catch(e){}Snd.mus=G.opt.mus/10;Snd.sfx=G.opt.sfx/10;Snd.song='title';
+function boot(){cvs=document.getElementById('game');C=HI=cvs.getContext('2d');LO=mk(320,200);newPlayer();try{Object.assign(G.opt,JSON.parse(localStorage.getItem('unrung-bell-opt')||'{}'))}catch(e){}Snd.mus=G.opt.mus/10;Snd.sfx=G.opt.sfx/10;Tape.on=G.opt.rec;Snd.play('title');
   setLook(G.opt.look|0,1);
   fit();new ResizeObserver(()=>fit()).observe(cvs);
   addEventListener('keydown',e=>{const a=KEYS[e.code];if(!a||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();Snd.start();document.body.classList.remove('touch');if(!e.repeat)In.down(a)});addEventListener('keyup',e=>{const a=KEYS[e.code];if(a)In.up(a)});
-  addEventListener('blur',()=>{In.held={};In.ax=In.ay=0;if(G.mode==='play'&&!G.headless)UI.open('options')});document.addEventListener('visibilitychange',()=>{Snd.mute=document.hidden;if(document.hidden)save()});
+  addEventListener('blur',()=>{In.held={};In.ax=In.ay=0;if(G.mode==='play'&&!G.headless)UI.open('options')});document.addEventListener('visibilitychange',()=>{Snd.mute=document.hidden;if(Snd.ac&&Tape.on)document.hidden?Snd.ac.suspend():Snd.ac.resume();if(document.hidden)save()});
   cvs.addEventListener('pointerdown',e=>{Snd.start();cvs.focus();const r=cvs.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(e.pointerType==='touch')document.body.classList.add('touch');for(let i=G.btns.length-1;i>=0;i--){const b=G.btns[i];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){b.f();return}}if(G.mode==='play'&&e.pointerType==='mouse')In.hit.atk=1});
   // touch controls
   const st=document.getElementById('stick'),kn=document.getElementById('knob');let id=null;const mv=e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.36),y=(e.clientY-r.top-r.height/2)/(r.height*.36),l=max(1,hypot(x,y));In.ax=x/l;In.ay=y/l;kn.style.transform=`translate(${In.ax*36}px,${In.ay*36}px)`;if(G.mode!=='play'){const v=abs(x)>abs(y)?(x<0?'left':'right'):(y<0?'up':'down');if(l>1&&st.m!==v){In.hit[v]=1;st.m=v}}};

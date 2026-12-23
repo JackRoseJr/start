@@ -5420,7 +5420,7 @@
       "categories": ["Adventure"],
       "keywords": ["pixel art", "16-bit", "retro", "hand-drawn", "dungeons", "two worlds", "boss fights", "puzzles", "cozy", "autumn", "music", "art styles", "top-down", "offline"],
       "genres": ["Action adventure", "Pixel art"],
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/unrung-bell/art/cover.jpg",
@@ -5439,7 +5439,7 @@
         "Cross between the two worlds, clear fourteen levels, collect tools and learn a melody one note at a time. Each level ends in a boss, and there are houses to visit, shops, and heart shards hidden all over the valley.",
         "Switch between four art styles at any time while you play. The game saves as you go and works offline."
       ],
-      "features": ["14 levels, 14 bosses", "Two worlds", "15 tools", "24 heart shards", "4 art styles, switch any time", "Boss practice", "Gentle damage option"],
+      "features": ["14 levels, 14 bosses", "Two worlds", "15 tools", "24 heart shards", "4 art styles, switch any time", "Its own music for every place, level and boss", "Boss practice", "Gentle damage option"],
       "controls": [
         ["Move", "Left stick or D-pad", "W A S D or arrows"],
         ["Strike, hold for a spin", "X", "Space or J"],
@@ -5450,7 +5450,7 @@
         ["Change art style", "R1 next, R2 back", "F"],
         ["Gear, map, options", "Select, Start", "G, M, Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. The Jersey 15 typeface is under the SIL Open Font License 1.1.",
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art and sounds are original and made in code. The music is The Unrung Bell soundtrack, 120 recorded pieces, with the earlier music made in code as a choice in Options. The Jersey 15 typeface is under the SIL Open Font License 1.1.",
       "readme": "A cozy 16-bit adventure across a valley and its silent twin, with 14 levels and four art styles"
     },
     {

@@ -41,8 +41,8 @@ const Snd={ac:null,mus:.6,sfx:.8,song:null,step:0,next:0,mute:false,
     this.rev=a.createConvolver();this.rev.buffer=ir;const rg=a.createGain();rg.gain.value=.22;this.rev.connect(rg);rg.connect(this.master);
     this.mg.connect(this.rev);this.sg.connect(this.rev);
     const nb=a.createBuffer(1,a.sampleRate,a.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;this.nb=nb;
-    this.vol();this.next=a.currentTime+.1},
-  vol(){if(!this.ac)return;this.mg.gain.value=this.mus*.5;this.sg.gain.value=this.sfx*.7},
+    this.vol();this.next=a.currentTime+.1;Tape.init(a)},
+  vol(){Tape.vol();if(!this.ac)return;this.mg.gain.value=this.mus*.5;this.sg.gain.value=this.sfx*.7},
   tone(f,t,d,v,type='sine',out,slide){const a=this.ac,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
     if(slide)o.frequency.exponentialRampToValueAtTime(max(20,slide),t+d);
     g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -71,8 +71,8 @@ const Snd={ac:null,mus:.6,sfx:.8,song:null,step:0,next:0,mute:false,
       shock(){s.noise(t,.5,.5,3000);s.tone(80,t,.4,.4,'sawtooth',0,40)},pipe(){[0,3,7,5,10].forEach((n,i)=>s.tone(587*2**(n/12),t+i*.16,.3,.22,'triangle'))},
       roar(){s.tone(95,t,.9,.5,'sawtooth',0,42);s.noise(t,.8,.35,300)}}[n]||(()=>{}))()},
   note(i,v=.45){if(!this.ac||G.headless)return;this.bell(NOTES[i],this.ac.currentTime,v,2.8)},
-  play(name){if(this.song===name)return;this.song=name;this.step=0;if(this.ac)this.next=max(this.next,this.ac.currentTime+.08)},
-  tick(){ const a=this.ac;if(!a||!this.song||this.mute)return;const s=SONGS[this.song];if(!s)return;
+  play(name,rec,queue){Tape.ask(rec===undefined?{title:'title',end:'end/ending'}[name]||'':rec,queue);if(this.song===name)return;this.song=name;this.step=0;if(this.ac)this.next=max(this.next,this.ac.currentTime+.08)},
+  tick(){ const a=this.ac;if(!a||!this.song||this.mute)return;Tape.tick();if(Tape.hold())return;const s=SONGS[this.song];if(!s)return;
     if(this.next<a.currentTime-.3)this.next=a.currentTime+.05;
     while(this.next<a.currentTime+.18){this.seq(s,this.step,this.next);this.next+=60/s.bpm/4;this.step++}},
   seq(s,n,t){const o=this.mg,bar=floor(n/16),st=n%16,ch=s.prog[bar%s.prog.length],f=(d,oc=0)=>{const sc=s.sc||DOR,l=sc.length,i=((d%l)+l)%l;return s.root*2**((sc[i]+12*floor(d/l))/12+oc)};

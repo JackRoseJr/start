@@ -1,5 +1,5 @@
 // ---------- game state ----------
-const G={mode:'title',S:null,t:0,shake:0,flash:0,ripples:[],parts:[],msgs:[],floats:[],headless:false,opt:{gentle:false,shake:true,mus:6,sfx:8}};
+const G={mode:'title',S:null,t:0,shake:0,flash:0,ripples:[],parts:[],msgs:[],floats:[],headless:false,opt:{gentle:false,shake:true,mus:6,sfx:8,rec:true}};
 let R=null,P=null;
 const TOOLS={bell:'Handbell',sling:'Slingbow',pot:'Blast pots',frost:'Frost Reed',shell:'Echo Shell',mallet:'Mallet',hook:'Line and Hook',ember:'Ember Rod',block:'Block Reed',cloak:'Grey Cloak',thorn:'Thorn Staff',pipe:'Reed Pipe',fire:'Fire Chord',sky:'Sky Chord',ground:'Ground Chord'};
 const TORDER=Object.keys(TOOLS);
@@ -71,7 +71,8 @@ function loadRoom(key,x,y){
   updDoors(true);
   if(A.dun){if(d.opt.exit||hasBoss||Object.values(d.doors).some(q=>q.ty==='boss'))S.cp={room:key,x:P.x,y:P.y}}else if(!A.inside||!S.cp||/^d/.test(S.cp.room))S.cp={room:key,x:P.x,y:P.y};
   if(G.fol){G.fol.x=P.x;G.fol.y=P.y;G.fol.h=[]}
-  Snd.play(R.boss?(A.n>=13?'final':'boss'):S.f.ended?'end':A.over&&!A.hush&&!S.f.dawn?'storm':d.area==='in'?(d.opt.cave?'dunA':'town'):A.song);
+  Snd.play(R.boss?(A.n>=13?'final':'boss'):S.f.ended?'end':A.over&&!A.hush&&!S.f.dawn?'storm':d.area==='in'?(d.opt.cave?'dunA':'town'):A.song,tune());
+  Tape.near([...Object.values(d.doors).map(q=>tune(q.to)),...(R.boss?['end/victory','end/gameover']:[])]);
   if(G.lastArea!==d.area||A.over){if(R.name&&!(A.dun&&G.lastArea===d.area)){G.banner={t:0,s:A.dun?'Level '+A.n:A.hush&&A.over?'The Hush':'',n:A.dun?A.name:R.name}}}
   G.lastArea=d.area;
   if(STORY.enter[key])STORY.enter[key]();
@@ -143,7 +144,7 @@ function hurt(n,fx,fy,o={}){ const S=G.S;if(P.inv>0||P.roll>0&&!o.sure||P.thorn>
   if(fx!==undefined){const a=atan2(P.y-fy,P.x-fx);P.kx=cos(a)*330;P.ky=sin(a)*330}
   if(S.hp<=0){if(S.full>0){S.full--;S.hp=min(S.mhp,28);say(['|The tonic flask bursts open. Warmth runs back into your hands.'])}else die()}
   return true}
-function die(){G.S.hp=0;const n=R.A.n||0;G.S.falls[n]=(G.S.falls[n]||0)+1;G.mode='dead';G.deadT=0;Snd.fx('die');Snd.play('quiet')}
+function die(){G.S.hp=0;const n=R.A.n||0;G.S.falls[n]=(G.S.falls[n]||0)+1;G.mode='dead';G.deadT=0;Snd.fx('die');Snd.play('quiet','end/gameover')}
 function respawn(){if(G.practice){endPractice();return}const S=G.S;S.hp=max(12,floor(S.mhp*.6/4)*4);S.mp=max(S.mp,50);const c=S.cp;G.mode='play';if(G.fol&&/keg|mira/.test(G.fol.w)){if(G.fol.w==='mira')S.f.mira=0;setFollower(null)}P.inv=1.5;P.fall=0;P.ride=null;P.pull=null;
   loadRoom(c.room,c.x,c.y)}
 const FORKD=[1,1,2,3,5];
