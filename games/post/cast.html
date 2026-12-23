@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The cast of Post</title>
+<meta name="description" content="Every hero, neighbour, foe, boss, animal and object in Post, moving.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/post.css">
+<link rel="stylesheet" href="css/more.css">
+<style>body{display:flex;flex-direction:column;background:var(--form);touch-action:auto}.bar0{display:flex;align-items:center;gap:20px;background:var(--counter);color:var(--form);padding:14px 22px;flex:none}.bar0 h1{font-size:clamp(22px,3.4vw,34px);flex:1}.bar0 a{text-decoration:none;font-size:18px;padding:12px 20px;min-height:0}#cast{flex:1;min-height:0}</style>
+</head>
+<body>
+<header class="bar0"><h1>The cast of Post</h1><a class="plate" href="index.html">Play</a></header>
+<main id="cast"></main>
+<script src="cast/frames.js"></script>
+<script src="cast/names.js"></script>
+<script src="js/castpage.js"></script>
+<script>const page = CastPage.build(document.getElementById('cast')); addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -page.cols(), ArrowDown: page.cols() }[e.key]; if (d) { e.preventDefault(); page.step(d); } });</script>
+</body>
+</html>

@@ -5822,10 +5822,10 @@
       "readme": "Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 84 match types, nine arenas, 55 backstage rooms and over 500 weapons"
     },
     {
-      "id": "seventh-chime",
-      "title": "The Seventh Chime",
-      "path": "games/seventh-chime/index.html",
-      "manual": "manuals/books/seventh-chime.txt",
+      "id": "post",
+      "title": "Post",
+      "path": "games/post/index.html",
+      "manual": "manuals/books/post.txt",
       "claude": "https://claude.ai/artifact/HcHZDSXXGYWcf5t3dkXq78",
       "exit": "own",
       "tagline": "A storybook role-playing adventure: carry one registered letter across a valley where promises have stopped holding.",
@@ -5833,34 +5833,36 @@
       "categories": ["Adventure"],
       "keywords": ["role-playing", "RPG", "turn-based", "timed hits", "boss fights", "party", "platforming", "isometric", "3D", "post office", "letters", "bells", "story", "cozy", "funny", "offline"],
       "genres": ["Role-playing", "Adventure"],
-      "version": "2.1",
+      "version": "3.0",
       "added": "2026-12-23",
       "input": ["Controller", "Keyboard", "Touch"],
-      "cover": "games/seventh-chime/art/cover.jpg",
-      "hero": "games/seventh-chime/art/hero.jpg",
+      "cover": "games/post/art/cover.jpg",
+      "hero": "games/post/art/hero.jpg",
       "shots": [
-        ["games/seventh-chime/art/shot1.jpg", "The Baroness has opinions about Cockle Bay"],
-        ["games/seventh-chime/art/shot2.jpg", "The Furnace Whale, and the strip of stamps that counts it down"],
-        ["games/seventh-chime/art/shot3.jpg", "The round so far, on the map of the Carillon Valley"],
-        ["games/seventh-chime/art/shot4.jpg", "Old Mumble, at home in his temple"],
-        ["games/seventh-chime/art/shot5.jpg", "Three paths in the Crossed Wood. The right one hums louder"],
-        ["games/seventh-chime/art/shot6.jpg", "Snail racing on Skitter Isle"],
-        ["games/seventh-chime/art/shot7.jpg", "Every Chime you find brings back a line of the letter"],
-        ["games/seventh-chime/art/shot8.jpg", "Delivered, stamped and paid for"]
+        ["games/post/art/shot1.jpg", "Posy makes Round Captain. Every hero grows into new forms"],
+        ["games/post/art/shot2.jpg", "The Furnace Whale, and the strip of stamps that counts it down"],
+        ["games/post/art/shot3.jpg", "The round so far, on the map of the Carillon Valley"],
+        ["games/post/art/shot4.jpg", "Old Mumble, at home in his temple"],
+        ["games/post/art/shot5.jpg", "Three paths in the Crossed Wood. The right one hums louder"],
+        ["games/post/art/shot6.jpg", "Snail racing on Skitter Isle"],
+        ["games/post/art/shot7.jpg", "Every Chime you find brings back a line of the letter"],
+        ["games/post/art/shot8.jpg", "Meet the cast: heroes, foes, animals and everything else"]
       ],
       "about": [
-        "In the Carillon Valley a kept promise used to be a solid thing. Bridges stood on them and doors hung on them. Then the Great Carillon broke into seven Chimes, and promises stopped holding. Posy Rudd is a postwoman with one registered letter to deliver, and she means to deliver it.",
-        "Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds. Slip past the guards on their rounds, ride a mine cart, race snails, and pick up four friends on the way.",
-        "Fights take turns, but your hands stay busy. Press as the ring closes and your hit lands with a postmark; do it again to block. A boss's strength is a strip of stamps, and when every one is cancelled it is beaten."
+        "In the Carillon Valley a kept promise used to be a solid thing. Bridges stood on them and doors hung on them. Then the Great Carillon broke into Chimes, and promises stopped holding. Posy Rudd is a postwoman with one registered letter to deliver, and she means to deliver it.",
+        "Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds. Slip past the guards on their rounds, ride a mine cart, race snails, and pick up friends on the way: four who are part of the story, and ten more who will come along if you ask.",
+        "Fights take turns, but your hands stay busy. Press as the ring closes and your hit lands with a postmark; do it again to block. A boss's strength is a strip of stamps, and when every one is cancelled it is beaten.",
+        "Everybody grows. Levels bring knacks to learn on three paths, and twice on the round each hero changes into somebody new, with a new look, new strength and a bigger weapon."
       ],
-      "features": ["38 levels", "5 heroes, three to a fight", "Timed hits and blocks", "7 Chimes to find", "Snail races, mine carts and bell tunes", "Acted story scenes", "Its own music for every room and every fight", "Relaxed, normal or strict timing", "Play any level", "Saves as you go", "Works offline"],
+      "features": ["38 levels", "15 heroes, three to a fight", "Heroes evolve into new forms", "Over 100 kinds of foe and 75 animals", "Pause anywhere", "A cast page with everybody in it", "Timed hits and blocks", "Lost Chimes to find", "Snail races, mine carts and bell tunes", "Acted story scenes", "Its own music for every room and every fight", "Relaxed, normal or strict timing", "Play any level", "Saves as you go", "Works offline"],
       "controls": [
         ["Move", "Left stick or D-pad", "W A S D or arrows"],
         ["Jump, confirm, time a hit", "A", "Space or Z"],
         ["Talk, open, go back", "B", "E, X or Enter"],
-        ["Open the bag", "Start", "Esc or M"]
+        ["Pause", "Start", "Esc or P"],
+        ["Open the bag", "Y", "M or Tab"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. The music is The Seventh Chime soundtrack, 128 recorded pieces, and the title theme, \"The Lantern Road\". 3D drawing uses three.js (MIT). The Hammersmith One, Cabin and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. The music is the Post soundtrack, 128 recorded pieces, and the title theme, \"The Lantern Road\". 3D drawing uses three.js (MIT). The Hammersmith One, Cabin and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
       "readme": "A storybook role-playing adventure about a postwoman, 38 levels and one very late letter"
     }
   ]

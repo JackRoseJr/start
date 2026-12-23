@@ -1,0 +1,86 @@
+logo POST
+code chime
+band #d8a83e
+frame #3f7a96
+deep #8c1c2c
+icon letter
+save The game saves as you go, in this browser. It also works offline.
+= story One Registered Letter
+In the Carillon Valley, a kept promise used to be a solid thing. Bridges stood on them. Doors hung on them.
+Then an iron anchor broke the Great Carillon, and it fell into Chimes. Nobody's word would hold after that. The bridges went first.
+A new office opened in the valley soon afterwards. It announced that promises were cancelled, and that from today everything was owed.
+Posy Rudd is a postwoman. She has one registered letter to deliver, and it wants a signature. She has been told that the road is closed. She has been told that about a great many roads.
+" "That letter is still undelivered.
+" I am not cross. I am only mentioning it."
+= quest Deliver It
+fig 0 right
+Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds.
+The Chimes are out there somewhere. Every one that you find brings back a line of the letter, and mends something in the valley.
+$ Post boxes are for resting. Once doors hold again, a post box heals the whole party.
+# Your Round
+screen 2 This is the map of the valley.
+1 9,6 Calls made: How many places you have finished with.
+2 87,5 Coins: Shops take them. So do snails.
+3 94,5 Bag: Items, things to wear, and the letter so far.
+4 49,31 Posy: On her way.
+5 40,90 The next place: Its number and name. "Not called at yet" means you have work to do.
+6 71,91 Go in: Or press Confirm.
+# Using the Controller
+controls
+& Jump, confirm, time a hit: The same button for all three, which saves time.
+& Talk, open, go back: Talk to everybody. They have been waiting for the post.
+# How to Win an Argument
+screen 1 Fights take turns, but your hands stay busy.
+1 57,6 Stamps: A boss's strength. When every one is cancelled, it is beaten.
+2 50,17 Advice: Read it. It is usually about not touching something.
+3 12,72 The party: Three at a time, and how each one is doing.
+4 12,94 Breath: Specials use it. Guarding gets three back.
+5 85,75 Your turn: Attack, Special, Item or Guard.
+6 66,30 The other side: This one is a whale, and it is red hot.
+## Timing
+A ring closes on the target. Press as it touches the white circle, and your hit lands with a postmark. Do the same when **they** attack, and you block.
+Timing can be set to relaxed, normal or strict.
+## Getting in first
+Land on a foe from above, before the fight begins, and you have the first strike.
+# The Party
+@ letter Posy Rudd: Postwoman. Fights with a pole. **Return to Sender** sends the next hit straight back where it came from.
+@ bee Dimmet: A bee. He knows that he does not look like one. He is a late bloomer. **Read the Room** tells you what a foe is thinking.
+@ s1:28,43,16 Baroness Thrum: Very strong, not very quick. Throws furniture. The family has a mace.
+@ s1:47,64,16 Iola Fenn: The Magistrate, and the person that the letter is for. Carries a gavel. Heals with a **Recess**.
+There is one more, who keeps to low notes. That makes five who belong to the story, and three go to a fight.
+### Ten More Who Might Come
+Ten others are waiting along the round. Talk to them, and they will come if you ask. A clockmaker, a miner, a mushroom, a nearly-knight, an archer, a captain, a kettle, a witch, a fox and a very friendly bear.
+# Growing Up
+Every level lets you choose what grows, and gives a **knack point**. Spend them in the bag, under Growth, on three paths: Strike, Guard and Spirit.
+Twice on the round, each hero changes into somebody new. New clothes, a bigger weapon, and more of everything. You will know when it happens.
+$ Pause anywhere with Escape, P or Start. Even the ring stops closing. **Meet the cast**, in the pause menu and on the title page, shows everybody and everything in the valley.
+# In the Bag
+| Item | What it does |
+| Tea | Heals one friend by half. Strong tea does the rest |
+| Shared teapot | Heals everyone by two thirds |
+| Honey drop | Gives back 14 breath |
+| Smelling salts | Gets a fallen friend up |
+| Soap | Washes off ink, stamps and dazzle |
+| Firecracker | Hurts every foe |
+| Snail snack | Calls a racing snail to barge somebody |
+Things to wear help too. A **lucky stamp** gives you wider timing, and **rubber boots** keep the ink off.
+### What the Chimes Bring Back
+* bell Shelter: Doors hold, and post boxes heal the party.
+* bell Return: Travel straight to anywhere that you have reached.
+* bell Shared Load: Swap friends in the middle of a fight.
+* bell Memory: Hidden parcels show themselves.
+* bell Parley: Some foes can be talked out of it.
+# On the Road
++ notes The Crossed Wood: Every fork looks the same. Do not look. Listen. The right way hums.
++ eye Guards: They walk a round. Go behind them.
++ train Mine Carts: Jump the crates and dodge the rocks.
++ flag Snail Races: On Skitter Isle. Press in time with the music. It is more exciting than it sounds.
++ bell Bell Tunes: Press the notes in turn, on the beat.
+## Hints
+- A friend who is inked cannot use specials. Wait it out, or use the soap.
+- If a foe is too hot, too sharp or too dark to hit, somebody in the party knows what to do.
+- Three stamps are hidden about the world. One is at the foot of a theatre.
+- You can go back and play any level again.
+- Is it too dark where you are sitting? Settings has a brightness row. The music note on the title page plays "The Lantern Road".
+- Every room has its own music, and so does every place where a fight can start.
+fig 6
