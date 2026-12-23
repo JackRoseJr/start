@@ -14,3 +14,5 @@ body{font:400 18px/1.5 Marcellus,Georgia,serif;color:#f3e6c8;background:#071316}
 #pl{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);width:120px;height:4px;background:#fff2}#pl u{display:block;height:100%;background:#f0cf8a}
 .kit-toast{font-size:clamp(19px,2.2vw,25px);line-height:1.35;text-shadow:0 0 14px #000,0 0 4px #000;bottom:11vh}
 .kit-pads button{font:400 18px Marcellus;border-color:#f0cf8a;height:84px;min-width:84px;border-radius:50%}
+:root{--sd-btn:#0b1f24;--sd-btn-ink:#f0cf8a}
+.kit-toast{background:#071316c4;padding:8px 18px}

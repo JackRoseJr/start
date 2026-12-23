@@ -25,7 +25,7 @@ UI.quickPrint=function(name,tris){
  addTris(name,tris);const mc=S.mc;
  if(mc.eng!=='fdm'){G.toast('Model loaded. Slice it in the Computer panel for this machine type.','warn');UI.open('comp');return}
  if(!S.loaded){const items=UI.invItems(x=>x.mat&&x.mat.eng==='fdm'&&LS.compat(mc,x.mat).ok);const it=items[0];
-  if(!it){G.toast('No filament in stock. Buy a spool with the 🎨 Filament button or at the shelf.','warn');return}
+  if(!it){G.toast('No filament in stock. Buy a spool with the Filament button or at the shelf.','warn');return}
   if(S.ender&&!S.built.includes('hotend')){G.toast('This Ender-2 kit has no hotend yet. Finish the build or skip the guide first.','warn');return}
   S.loaded={id:it.id,color:it.color,key:it.key};const w=window.W||LS.W;try{w&&w.ctl&&w.ctl().spoolColor(LS.colorHex(it.color))}catch(e){}}
  try{const mat=LS.mat(S.loaded.id),sl=S.sl;const cfg=LS.fdmCfg(mc,mat);cfg.flavor='fdm';cfg.lh=Math.min(.28,(mc.nozzle||.4)*.8);cfg.lh1=Math.max(.2,cfg.lh);sl.cfg=cfg;sl.cfgMat=mat.id;
@@ -103,7 +103,7 @@ function slicer(b){const mc=S.mc,eng=mc.eng;
 function result(b,p){
  if(!p)return;const s=p.stats||{};
  const items=[['Time',G.dur(s.time||0)],s.layers?['Layers',s.layers]:null,s.filamentMm?['Filament',Math.round(s.filamentMm/10)/100+' m · '+fnum(s.grams,1)+' g']:s.grams?['Material','≈ '+fnum(s.grams,1)+' g']:null,s.cutMm?['Cut length',Math.round(s.cutMm)+' mm']:null,s.lines?['Lines',s.lines]:null].filter(Boolean);
- b.append(h('div',{class:'card res'},h('b',{text:'Sliced ✔ — '+p.label}),h('div',{class:'grid2'},items.map(i=>h('div',{class:'stat'},h('span',{text:i[0]}),h('b',{text:String(i[1])})))),(s.warn||[]).map(w=>h('div',{class:'fine warn',text:'⚠ '+w})),
+ b.append(h('div',{class:'card res'},h('b',{text:'Sliced ✔ — '+p.label}),h('div',{class:'grid2'},items.map(i=>h('div',{class:'stat'},h('span',{text:i[0]}),h('b',{text:String(i[1])})))),(s.warn||[]).map(w=>h('div',{class:'fine warn',text:w})),
   h('div',{class:'row'},btn('▶ Send to machine & start',()=>start(p),'primary'),btn('View / edit G-code',()=>{S.tab='program';UI.render()},'sm'))))}
 function start(p){if(p.text!=null&&S.progEdit!=null&&S.progEdit.id===p.id)p.text=S.progEdit.text;if(G.start(p)){UI.open(null);G.fly('machine')}}
 let pid=1;
@@ -124,7 +124,7 @@ function slicerPath(b){const mc=S.mc,sl=S.sl,eng=mc.eng;
   slider('Print speed','vPrint',cfg,10,Math.max(120,mc.vmax||100),5,v=>v+' mm/s'),slider('First-layer speed','vFirst',cfg,5,60,5,v=>v+' mm/s'),
   slider('Nozzle temp','tN',cfg,150,mc.tMax||300,5,v=>v+' °C'),slider('Bed temp','tB',cfg,0,mc.bedMax||110,5,v=>v+' °C'),slider('Fan','fan',cfg,0,100,5,v=>v+' %'),
   slider('Retraction','retLen',cfg,0,8,.1,v=>fnum(v,1)+' mm'),slider('Flow multiplier','flow',cfg,.8,1.2,.01,v=>fnum(v,2)),slider('Skirt loops','skirt',cfg,0,5,1));
- if(mat&&mat.tn&&Math.abs(cfg.tN-mat.tn)>25)b.append(h('div',{class:'fine warn',text:'⚠ '+mat.name+' prefers about '+mat.tn+' °C / bed '+mat.tb+' °C'}));
+ if(mat&&mat.tn&&Math.abs(cfg.tN-mat.tn)>25)b.append(h('div',{class:'fine warn',text:mat.name+' prefers about '+mat.tn+' °C / bed '+mat.tb+' °C'}));
  b.append(btn('Slice',()=>{try{const id=effModel();const c=Object.assign({},cfg);const r=LS.slicePath(id,mc,c);const label=mdl(sl.model).name;
    wrap({kind:eng==='fdm'?'fdm':'proc',render:eng==='fdm'?null:'beads',mode:'fdm',text:r.gcode,stats:r.stats,modelId:id,modelBase:sl.model,gate:sl.model,cfg:c,mat,matKey,label,color:S.loaded?LS.colorHex(S.loaded.color):(S.useKey?LS.colorHex(S.useKey.split('|')[1]):'#cfd4da')});UI.render()}catch(e){G.toast('Slicing failed: '+e.message,'bad');console.error(e)}},'primary big'));
  const pp=sl.prog;result(b,pp&&!pp.ext&&((eng==='fdm'&&pp.kind==='fdm')||(eng!=='fdm'&&pp.kind==='proc'&&pp.render==='beads'))?pp:null)}
@@ -168,7 +168,7 @@ function slicerCNC(b){const mc=S.mc,sl=S.sl;
  const t=LS.CNC_TOOLS.find(x=>x.id===cfg.tool),chip=cfg.feed/(Math.max(1,cfg.rpm)*t.fl),ideal=mat.chip*(t.d/6)**.6*(mc.rig<=1?.5:mc.rig===2?.8:1),ratio=chip/ideal;
  b.append(h('div',{class:'fine'+(ratio>1.7||ratio<.5?' warn':''),text:'Chip load '+fnum(chip,3)+' mm/tooth · '+fnum(ratio,1)+'× the ideal for '+mat.name+(ratio>1.7?' — too aggressive: bit may snap':ratio<.5?' — too light: burning / rubbing':' — good')}));
  b.append(btn('Generate G-code (GRBL style)',()=>{try{const r=LS.genCNC(job,mc,mat,Object.assign({},cfg));wrap({kind:'cnc',mode:'cnc',text:r.gcode,stats:r.stats,modelId:job.id||'svg',modelBase:job.id||'svg',gate:job.id||'svg',cfg:Object.assign({},cfg),mat,matKey:S.useKey,tool:t,label:job.id?LS.CNC_JOBS[job.id].name:'SVG '+(job.kind||'job'),color:'#c79a5a'});UI.render()}catch(e){G.toast('Failed: '+e.message,'bad');console.error(e)}},'primary big'));
- if(sl.prog&&sl.prog.kind==='cnc'&&!sl.prog.ext){result(b,sl.prog);if(!S.cond.zeroSet)b.append(h('div',{class:'fine warn',text:'⚠ Work zero is not set. Set it in the Machine panel (touch off the bit) before starting.'}))}}
+ if(sl.prog&&sl.prog.kind==='cnc'&&!sl.prog.ext){result(b,sl.prog);if(!S.cond.zeroSet)b.append(h('div',{class:'fine warn',text:'Work zero is not set. Set it in the Machine panel (touch off the bit) before starting.'}))}}
 
 /* ---------- Cricut-style cutter ---------- */
 function slicerCut(b){const mc=S.mc,sl=S.sl;
@@ -179,7 +179,7 @@ function slicerCut(b){const mc=S.mc,sl=S.sl;
   h('div',{class:'fine',text:'The pack says: '+mat.blade+' blade, about '+mat.force+' g.'}));
  b.append(btn('Generate cut program',()=>{try{const r=LS.genCut(job,mc,mat,Object.assign({},cfg));wrap({kind:'cut',mode:'cut',text:r.gcode,stats:r.stats,modelId:job.id||'svg',modelBase:job.id||'svg',gate:job.id||'svg',cfg:Object.assign({},cfg),mat,matKey:S.useKey,label:job.id?LS.CUT_JOBS[job.id].name:'SVG cut',color:'#111',hpgl:r.hpgl});UI.render()}catch(e){G.toast('Failed: '+e.message,'bad');console.error(e)}},'primary big'));
  if(sl.prog&&sl.prog.kind==='cut'&&!sl.prog.ext){result(b,sl.prog);b.append(btn('Show HPGL export',()=>{S.progView='hpgl';S.tab='program';UI.render()},'sm'),h('div',{class:'fine',text:'Real Cricut machines use a closed format; plotters/cutters (Silhouette, Roland, Graphtec) accept HPGL.'}))}
- if(!S.blade)b.append(h('div',{class:'fine warn',text:'⚠ No blade installed — fit one in the Machine panel.'}))}
+ if(!S.blade)b.append(h('div',{class:'fine warn',text:'No blade installed — fit one in the Machine panel.'}))}
 
 /* ---------- press ---------- */
 function slicerPress(b){const sl=S.sl;

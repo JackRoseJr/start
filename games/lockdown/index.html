@@ -16321,9 +16321,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     '.mm-stick{position:absolute;pointer-events:auto;touch-action:none;border-radius:0;background:rgba(24,24,30,.55);border:2px solid rgba(255,255,255,.5)}',
     '.mm-stick i{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:0;background:rgba(255,255,255,.8);border:2px solid rgba(0,0,0,.35);box-shadow:0 2px 6px rgba(0,0,0,.4)}',
     '.mm-stick b{position:absolute;color:rgba(255,255,255,.75);font-size:12px;font-weight:900}',
-    '.mm-chip{position:fixed;z-index:2147483100;top:calc(env(safe-area-inset-top,0px) + 6px);right:calc(env(safe-area-inset-right,0px) + 6px);opacity:.8;padding:6px 10px;border-radius:0;border:2px solid rgba(255,255,255,.8);',
+    '.mm-chip{position:fixed;z-index:2147483100;top:calc(env(safe-area-inset-top,0px) + 6px);right:calc(env(safe-area-inset-right,0px) + 6px);padding:0 14px;min-height:44px;border-radius:0;border:0;',
     ' background:rgba(20,20,28,.88);color:#fff;font:800 12px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;display:none;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5);touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
-    '.mm-chip.show{display:block}.mm-chip.on{background:rgba(255,255,255,.92);color:#111;border-color:#111}',
+    '.mm-chip{background:#e9d9b8!important;color:#1c1712!important;font:600 16px "LD Sans",sans-serif!important}.mm-chip.show{display:block}.mm-chip.on{outline:3px solid currentColor;outline-offset:-6px}',
     '.mm-toast{position:fixed;z-index:2147483200;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);max-width:90vw;background:rgba(0,0,0,.85);color:#fff;padding:9px 16px;border-radius:0;font:700 13px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center}',
     '.mm-toast.show{opacity:1}',
     '.mm-panel{position:fixed;z-index:2147483300;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);touch-action:manipulation}',
@@ -16596,7 +16596,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   function openPanel() { buildPanel(); panel.classList.add('show'); }
   function closePanel() { panel.classList.remove('show'); }
   function buildPanel() {
-    panel.innerHTML = ''; var box = el('div', 'mm-box', panel); el('h2', '', box, '📱 Mobile Mode');
+    panel.innerHTML = ''; var box = el('div', 'mm-box', panel); el('h2', '', box, 'Touch controls');
     function row(label, sub) { var r = el('div', 'mm-row', box); var l = el('label', '', r, label + (sub ? '<small>' + sub + '</small>' : '')); return r; }
     var r1 = row('Mode', 'Standard keeps the game exactly as it is.');
     var seg = el('div', 'mm-seg', r1); ['Standard', 'Mobile'].forEach(function (t, i) {
@@ -16630,12 +16630,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     window.MobileMode.on = v; apply();
     try { window.dispatchEvent(new Event('resize')); } catch (e) { }
     if (cfg.onChange) { try { cfg.onChange(v); } catch (e) { } }
-    toast(v ? 'Mobile mode on. Tap ⚙ for settings.' : 'Standard mode.');
+    toast(v ? 'Touch controls are on.' : 'Standard mode.');
   }
   function updateChip() {
     var show = !isPlaying() && !panel.classList.contains('show');
     chip.classList.toggle('show', show); chip.classList.toggle('on', S.on);
-    chip.textContent = S.on ? '📱 Mobile Mode · On  ⚙' : '📱 Mobile Mode';
+    chip.textContent = S.on ? 'Touch controls are on' : 'Touch controls';
   }
 
   function init(c) {
@@ -16736,7 +16736,7 @@ MobileMode.init({
   el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:2147483050;pointer-events:none;max-width:92vw;width:max-content;padding:8px 14px;border-radius:0;background:rgba(0,0,0,.85);border:1px solid #777;color:#fff;font:600 14px system-ui,sans-serif;text-align:center';
   function tick() {
     var on = document.documentElement.classList.contains('mm-on'), tall = innerHeight > innerWidth;
-    var msg = tall ? 'Turn your phone sideways for a bigger view' : (Date.now() - shownAt < 8000 ? 'Tap Mobile Mode for thumb controls' : '');
+    var msg = tall ? 'Turn your phone sideways for a bigger view' : (Date.now() - shownAt < 8000 ? 'Tap Touch controls to play with your thumbs' : '');
     el.textContent = msg; el.style.display = msg && !on ? 'block' : 'none';
     el.style.bottom = tall ? 'calc(env(safe-area-inset-bottom,0px) + 10px)' : 'auto'; el.style.top = tall ? 'auto' : '40px';
   }

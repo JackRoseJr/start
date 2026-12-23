@@ -15,6 +15,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard and mouse", "Touch"],
       "cover": "games/tansy-hollow/art/cover.jpg",
+      "spine": {"bg": "#2f6b3a", "ink": "#fff3c9", "font": "games/tansy-hollow/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
       "hero": "games/tansy-hollow/art/hero.jpg",
       "shots": [
         ["games/tansy-hollow/art/shot1.jpg", "A summer field, ready to pick"],
@@ -90,6 +91,7 @@
         "Touch"
       ],
       "cover": "games/wick/art/cover.jpg",
+      "spine": {"bg": "#3f3566", "ink": "#ffd9a0", "font": "games/wick/fonts/londrina-solid-latin-900-normal.woff2", "size": 1.12},
       "hero": "games/wick/art/hero.jpg",
       "shots": [
         [
@@ -253,6 +255,7 @@
         "Touch"
       ],
       "cover": "games/night-and-day/art/cover.jpg",
+      "spine": {"bg": "#1f2c5c", "ink": "#ffd35e", "font": "games/night-and-day/fonts/caprasimo.woff2"},
       "hero": "games/night-and-day/art/hero.jpg",
       "shots": [
         [
@@ -366,6 +369,7 @@
         "Touch"
       ],
       "cover": "games/lockdown/art/cover.jpg",
+      "spine": {"bg": "#4a3040", "ink": "#f3b98a", "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2", "size": 1.3},
       "hero": "games/lockdown/art/hero.jpg",
       "shots": [
         [
@@ -489,6 +493,7 @@
         "Touch"
       ],
       "cover": "games/patch/art/cover.jpg",
+      "spine": {"bg": "#f08a1c", "ink": "#2a1230", "font": "games/patch/fonts/ranchers.woff2", "size": 1.15},
       "hero": "games/patch/art/hero.jpg",
       "shots": [
         [
@@ -624,6 +629,7 @@
         "Touch"
       ],
       "cover": "games/frizz/art/cover.jpg",
+      "spine": {"bg": "#1e9fb4", "ink": "#06242b", "font": "games/frizz/fonts/bagel-fat-one-latin-400-normal.woff2"},
       "hero": "games/frizz/art/hero.jpg",
       "shots": [
         [
@@ -740,6 +746,7 @@
         "Touch"
       ],
       "cover": "games/street-illegal-rally/art/cover.jpg",
+      "spine": {"bg": "#e9e4d8", "ink": "#b3240f", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.15},
       "hero": "games/street-illegal-rally/art/hero.jpg",
       "shots": [
         [
@@ -848,6 +855,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/layershift/art/cover.jpg",
+      "spine": {"bg": "#22282c", "ink": "#ff8b3d", "font": "games/3d-sims/offline-fonts/dmsans-var.woff"},
       "hero": "games/3d-sims/layershift/art/hero.jpg",
       "shots": [
         ["games/3d-sims/layershift/art/shot1.jpg", "Rush Hour: a queue, a clock and one printer"],
@@ -882,10 +890,11 @@
       "categories": ["Work simulators"],
       "keywords": ["3d printing", "3d printer", "build", "assembly", "orders", "time-lapse", "slicer", "stl", "g-code", "filament"],
       "genres": ["Simulation", "3D printing"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printlab/art/cover.jpg",
+      "spine": {"bg": "#1d3b33", "ink": "#a8f0b4", "font": "games/3d-sims/offline-fonts/dmsans-var.woff"},
       "hero": "games/3d-sims/printlab/art/hero.jpg",
       "shots": [
         ["games/3d-sims/printlab/art/shot1.jpg", "A ribbed vase, layer by layer"],
@@ -922,6 +931,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printfarm/art/cover.jpg",
+      "spine": {"bg": "#6d3418", "ink": "#ffd7b0", "font": "games/3d-sims/offline-fonts/manrope-latin-700-normal.woff2"},
       "hero": "games/3d-sims/printfarm/art/hero.jpg",
       "shots": [
         ["games/3d-sims/printfarm/art/shot1.jpg", "Nine printers and two contracts"],
@@ -960,6 +970,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/homefix3d/art/cover.jpg",
+      "spine": {"bg": "#ffc41f", "ink": "#1c1a14", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
         ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick one job"],
@@ -1000,6 +1011,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/offcut-workshop/art/cover.jpg",
+      "spine": {"bg": "#a8743c", "ink": "#1d1006", "font": "games/3d-sims/offline-fonts/barlow-latin-700-normal.woff2"},
       "hero": "games/3d-sims/offcut-workshop/art/hero.jpg",
       "shots": [
         ["games/3d-sims/offcut-workshop/art/shot1.jpg", "The show stand: turn it, photograph it, film it"],
@@ -1039,6 +1051,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/hollowbrook-library/art/cover.jpg",
+      "spine": {"bg": "#4b1f22", "ink": "#f0dcb8", "font": "library/fonts/spectral-latin-600-normal.woff2"},
       "hero": "games/hollowbrook-library/art/hero.jpg",
       "shots": [
         ["games/hollowbrook-library/art/shot1.jpg", "Day, night, or forty other libraries"],
@@ -1079,6 +1092,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/biosim-3d/art/cover.jpg",
+      "spine": {"bg": "#0f4a52", "ink": "#d8fff2", "font": "games/biosim-3d/fonts/alegreya-sans-extrabold.woff2", "size": 1.12},
       "hero": "games/biosim-3d/art/hero.jpg",
       "shots": [
         ["games/biosim-3d/art/shot1.jpg", "Every part is numbered, with a key under the plate"],
@@ -1121,6 +1135,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/calculator-museum/art/cover.jpg",
+      "spine": {"bg": "#1a2f86", "ink": "#ffffff", "font": "games/calculator-museum/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/calculator-museum/art/hero.jpg",
       "shots": [
         ["games/calculator-museum/art/shot1.jpg", "Every bored student in 1978 knew this one"],
@@ -1170,6 +1185,7 @@
         "Touch"
       ],
       "cover": "games/polyglot/art/cover.jpg",
+      "spine": {"bg": "#20264f", "ink": "#f6d9c4", "font": "library/fonts/source-serif-4-latin-700-normal.woff2"},
       "hero": "games/polyglot/art/hero.jpg",
       "shots": [
         [
@@ -1223,6 +1239,7 @@
         "Touch"
       ],
       "cover": "games/bible-verses/art/cover.jpg",
+      "spine": {"bg": "#0c3a47", "ink": "#e9d9ad", "font": "games/hollow-woods/fonts/im-fell-english-latin-400-normal.woff2", "size": 1.12},
       "hero": "games/bible-verses/art/hero.jpg",
       "shots": [
         [
@@ -1269,6 +1286,7 @@
         "Touch"
       ],
       "cover": "games/acceptable-losses/art/cover.jpg",
+      "spine": {"bg": "#5a5f64", "ink": "#ffffff", "font": "games/acceptable-losses/fonts/saira-stencil-one-latin-400-normal.woff2"},
       "hero": "games/acceptable-losses/art/hero.jpg",
       "shots": [
         [
@@ -1400,6 +1418,7 @@
         "Touch"
       ],
       "cover": "games/iron-perimeter/art/cover.jpg",
+      "spine": {"bg": "#8d4526", "ink": "#ffe9d6", "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
       "hero": "games/iron-perimeter/art/hero.jpg",
       "shots": [
         [
@@ -1521,6 +1540,7 @@
         "Touch"
       ],
       "cover": "games/dead-mile/art/cover.jpg",
+      "spine": {"bg": "#0b6b43", "ink": "#ffffff", "font": "games/dead-mile/fonts/overpass-latin-800-normal.woff2"},
       "hero": "games/dead-mile/art/hero.jpg",
       "shots": [
         [
@@ -1629,6 +1649,7 @@
         "Microphone"
       ],
       "cover": "games/play-along-2/art/cover.jpg",
+      "spine": {"bg": "#1d3f9c", "ink": "#ffffff", "font": "games/play-along/fonts/archivo-800-normal.woff2"},
       "hero": "games/play-along-2/art/hero.jpg",
       "shots": [
         [
@@ -1745,6 +1766,7 @@
         "Microphone"
       ],
       "cover": "games/chalktab/art/cover.jpg",
+      "spine": {"bg": "#b7c9b8", "ink": "#1d3128", "font": "games/chalktab/src/fonts/besley.woff2"},
       "hero": "games/chalktab/art/hero.jpg",
       "shots": [
         [
@@ -1857,6 +1879,7 @@
         "Microphone"
       ],
       "cover": "games/chalk-band/art/cover.jpg",
+      "spine": {"bg": "#26352e", "ink": "#f1f3ea", "font": "games/chalk-band/fonts/architects-daughter-latin-400-normal.woff2"},
       "hero": "games/chalk-band/art/hero.jpg",
       "shots": [
         [
@@ -1969,6 +1992,7 @@
         "Microphone"
       ],
       "cover": "games/backing-tracks/art/cover.jpg",
+      "spine": {"bg": "#f0953a", "ink": "#1d1a14", "font": "games/backing-tracks/fonts/patrick-hand-latin-400-normal.woff2", "size": 1.12},
       "hero": "games/backing-tracks/art/hero.jpg",
       "shots": [
         [
@@ -2081,6 +2105,7 @@
         "Microphone"
       ],
       "cover": "games/chord-charts/art/cover.jpg",
+      "spine": {"bg": "#efe8d4", "ink": "#1b1814", "font": "games/chalk-band/fonts/josefin-sans-latin-600-normal.woff2", "size": 1.05},
       "hero": "games/chord-charts/art/hero.jpg",
       "shots": [
         [
@@ -2193,6 +2218,7 @@
         "Microphone"
       ],
       "cover": "games/play-along/art/cover.jpg",
+      "spine": {"bg": "#1d2550", "ink": "#f3cc5c", "font": "games/chalk-band/fonts/abril-fatface-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/play-along/art/hero.jpg",
       "shots": [
         [
@@ -2300,6 +2326,7 @@
         "Touch"
       ],
       "cover": "games/wild-and-wonderful/art/cover.jpg",
+      "spine": {"bg": "#2e7d32", "ink": "#fff6c8", "font": "games/wild-and-wonderful/fonts/archivo.woff2"},
       "hero": "games/wild-and-wonderful/art/hero.jpg",
       "shots": [
         [
@@ -2418,6 +2445,7 @@
         "Touch"
       ],
       "cover": "games/pocket-ref/art/cover.jpg",
+      "spine": {"bg": "#f1dd4a", "ink": "#17301f", "font": "games/pocket-ref/fonts/overpass.woff2"},
       "hero": "games/pocket-ref/art/hero.jpg",
       "shots": [
         [
@@ -2472,6 +2500,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/apex-rally/art/cover.jpg",
+      "spine": {"bg": "#c4161c", "ink": "#ffffff", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.2},
       "hero": "games/apex-rally/art/hero.jpg",
       "shots": [
         ["games/apex-rally/art/shot1.jpg", "Flat out through the hills of Greece"],
@@ -2514,7 +2543,7 @@
         "Simulation",
         "Life sim"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-21",
       "input": [
         "Keyboard and mouse",
@@ -2522,6 +2551,7 @@
         "Touch"
       ],
       "cover": "games/time-served/art/cover.jpg",
+      "spine": {"bg": "#17191c", "ink": "#ff9142", "font": "games/calculator-museum/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/time-served/art/hero.jpg",
       "shots": [
         [
@@ -2619,6 +2649,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Wheel", "Keyboard", "Touch"],
       "cover": "games/rally/art/cover.jpg",
+      "spine": {"bg": "#1b3fa6", "ink": "#ffffff", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.2},
       "hero": "games/rally/art/hero.jpg",
       "shots": [
         ["games/rally/art/shot1.jpg", "Over the Elk River in Clendenin"],
@@ -2671,6 +2702,7 @@
       "added": "2026-12-21",
       "input": ["Touch", "Mouse", "Keyboard", "Microphone"],
       "cover": "games/fretlab/art/cover.jpg",
+      "spine": {"bg": "#14305f", "ink": "#bfe3ff", "font": "games/fretlab/live/dm-sans-700.woff2"},
       "hero": "games/fretlab/art/hero.jpg",
       "shots": [
         ["games/fretlab/art/shot1.jpg", "Rings close on the next chord's notes before it arrives"],
@@ -2708,6 +2740,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard", "Mouse", "Touch", "Microphone"],
       "cover": "games/tabforge/art/cover.jpg",
+      "spine": {"bg": "#2d2520", "ink": "#ffb03b", "font": "games/tabforge/fonts/barlow-semi-condensed-700-normal.woff2", "size": 1.05},
       "hero": "games/tabforge/art/hero.jpg",
       "shots": [
         ["games/tabforge/art/shot1.jpg", "Stage: your part as a highway of notes"],
@@ -2750,6 +2783,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Mouse", "Touch"],
       "cover": "games/hollow-woods/art/cover.jpg",
+      "spine": {"bg": "#cfd2d1", "ink": "#101214", "font": "games/hollow-woods/fonts/im-fell-english-latin-400-normal.woff2", "size": 1.15},
       "hero": "games/hollow-woods/art/hero.jpg",
       "shots": [
         ["games/hollow-woods/art/shot1.jpg", "Lanterns bring you back when you fall"],
@@ -2790,6 +2824,7 @@
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "MIDI keyboard", "Microphone"],
       "cover": "games/music-toolkit/art/cover.jpg",
+      "spine": {"bg": "#c9c2b4", "ink": "#861a0d", "font": "games/music-toolkit/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/music-toolkit/art/hero.jpg",
       "shots": [
         ["games/music-toolkit/art/shot1.jpg", "Sixteen keys that are always in tune, with the band playing"],
@@ -2829,6 +2864,7 @@
       "added": "2026-12-21",
       "input": ["Guitar", "Microphone", "Mouse", "Touch", "Keyboard"],
       "cover": "games/fretly/art/cover.jpg",
+      "spine": {"bg": "#5a2e16", "ink": "#ffe2bd", "font": "games/fretly/fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.18},
       "hero": "games/fretly/art/hero.jpg",
       "shots": [
         ["games/fretly/art/shot1.jpg", "On stage with Amazing Grace"],
@@ -2869,6 +2905,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/inkbound/art/cover.jpg",
+      "spine": {"bg": "#f3b6cb", "ink": "#16357d", "font": "library/fonts/rubik-wet-paint-latin-400-normal.woff2"},
       "hero": "games/inkbound/art/hero.jpg",
       "shots": [
         ["games/inkbound/art/shot1.jpg", "Surfing a freshly drawn bridge"],
@@ -2911,6 +2948,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/living-rough/art/cover.jpg",
+      "spine": {"bg": "#274a78", "ink": "#ffffff", "font": "games/living-rough/fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.18},
       "hero": "games/living-rough/art/hero.jpg",
       "shots": [
         ["games/living-rough/art/shot1.jpg", "Rain on the way back from the library"],
@@ -2956,6 +2994,7 @@
       "added": "2026-12-21",
       "input": ["Mouse", "Keyboard", "Touch"],
       "cover": "games/easymix/art/cover.jpg",
+      "spine": {"bg": "#d4d2c4", "ink": "#1d1d1b", "font": "games/easymix/fonts/archivo-latin.woff2"},
       "hero": "games/easymix/art/hero.jpg",
       "shots": [
         ["games/easymix/art/shot2.jpg", "The Mixer, with the voice turned off"],
@@ -3003,6 +3042,7 @@
         "Touch"
       ],
       "cover": "games/wild/art/cover.jpg",
+      "spine": {"bg": "#56381b", "ink": "#ffd98a", "font": "games/rain-walk/fonts/national-park-latin-700-normal.woff2"},
       "hero": "games/wild/art/hero.jpg",
       "shots": [
         ["games/wild/art/shot23.jpg", "Dusk at the coke ovens. The rod shows how far the air has to rise"],
@@ -3128,6 +3168,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/oxen-free/art/cover.jpg",
+      "spine": {"bg": "#c5b06a", "ink": "#221c0a", "font": "games/oxen-free/fonts/reenie-beanie-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/oxen-free/art/hero.jpg",
       "shots": [
         ["games/oxen-free/art/shot1.jpg", "The yellow rooms. While it counts, it leaves you alone"],
@@ -3169,6 +3210,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Mouse", "Touch"],
       "cover": "games/freeplay/art/cover.jpg",
+      "spine": {"bg": "#5b2a8c", "ink": "#ffcf40", "font": "games/freeplay/fonts/bungee.woff2", "size": 0.88},
       "hero": "games/freeplay/art/hero.jpg",
       "shots": [
         ["games/freeplay/art/shot1.jpg", "The Grand Lobby and its television tower"],
@@ -3217,6 +3259,7 @@
         "Touch"
       ],
       "cover": "games/ledgerwell/art/cover.jpg",
+      "spine": {"bg": "#17603f", "ink": "#ffffff", "font": "library/fonts/radio-canada.woff2"},
       "hero": "games/ledgerwell/art/hero.jpg",
       "shots": [
         [
@@ -3268,6 +3311,7 @@
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
+      "spine": {"bg": "#0d5a3f", "ink": "#ffeec2", "font": "games/play-something/src/slab.woff2"},
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, with today's quests underneath"],
@@ -3315,6 +3359,7 @@
         "Touch"
       ],
       "cover": "games/hollow-woods-2/art/cover.jpg",
+      "spine": {"bg": "#5b3a56", "ink": "#f6e2ea", "font": "games/hollow-woods-2/fonts/im-fell-double-pica-latin-400-normal.woff2", "size": 1.15},
       "hero": "games/hollow-woods-2/art/hero.jpg",
       "shots": [
         [
@@ -3420,6 +3465,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/doing-time/art/cover.webp",
+      "spine": {"bg": "#e8731a", "ink": "#1e0f02", "font": "games/acceptable-losses/fonts/saira-stencil-one-latin-400-normal.woff2"},
       "hero": "games/doing-time/art/hero.webp",
       "shots": [
         ["games/doing-time/art/shot4.webp", "The Big Night: stay low, stay out of the torches"],
@@ -3462,7 +3508,7 @@
         "Simulation",
         "Management"
       ],
-      "version": "2.1",
+      "version": "2.2",
       "added": "2026-12-21",
       "input": [
         "Mouse",
@@ -3471,6 +3517,7 @@
         "Controller"
       ],
       "cover": "games/manufacturing-point/art/cover.jpg",
+      "spine": {"bg": "#2c4353", "ink": "#ffd21f", "font": "games/manufacturing-point/offline-fonts/bigshoulders-700.woff2", "size": 1.22},
       "hero": "games/manufacturing-point/art/hero.jpg",
       "shots": [
         [
@@ -3572,6 +3619,7 @@
         "Touch"
       ],
       "cover": "games/rain-walk/art/cover.jpg",
+      "spine": {"bg": "#4d6b5d", "ink": "#eef6ef", "font": "games/rain-walk/fonts/national-park-latin-700-normal.woff2"},
       "hero": "games/rain-walk/art/hero.jpg",
       "shots": [
         [
@@ -3784,6 +3832,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/listening-dark/art/cover.jpg",
+      "spine": {"bg": "#1b2536", "ink": "#c9dcf0", "font": "games/listening-dark/fonts/crimsonpro-400.woff", "size": 1.15},
       "hero": "games/listening-dark/art/hero.jpg",
       "shots": [
         ["games/listening-dark/art/shot1.jpg", "Your call lights the cave for a moment"],
@@ -3819,6 +3868,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lanternwake/art/cover.jpg",
+      "spine": {"bg": "#6e3812", "ink": "#ffcf7a", "font": "games/lanternwake/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/lanternwake/art/hero.jpg",
       "shots": [
         ["games/lanternwake/art/shot1.jpg", "A lit lamp keeps the shadows out of its street"],
@@ -3855,6 +3905,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/walk-in-the-woods/art/cover.jpg",
+      "spine": {"bg": "#8fbf5a", "ink": "#17300e", "font": "games/walk-in-the-woods/fonts/bricolage-grotesque-latin-800-normal.woff2"},
       "hero": "games/walk-in-the-woods/art/hero.jpg",
       "shots": [
         ["games/walk-in-the-woods/art/shot1.jpg", "Photograph what you find for your field notes"],
@@ -3892,6 +3943,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/river-turns/art/cover.jpg",
+      "spine": {"bg": "#b5451b", "ink": "#fff0d6", "font": "games/river-turns/fonts/young-serif-latin-400-normal.woff2"},
       "hero": "games/river-turns/art/hero.jpg",
       "shots": [
         ["games/river-turns/art/shot1.jpg", "Autumn on the trail"],
@@ -3931,6 +3983,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/quiet-within/art/cover.jpg",
+      "spine": {"bg": "#7a5673", "ink": "#ffeede", "font": "games/quiet-within/fonts/newsreader-latin-500-normal.woff2", "size": 1.1},
       "hero": "games/quiet-within/art/hero.jpg",
       "shots": [
         ["games/quiet-within/art/shot1.jpg", "Snow on the road"],
@@ -3964,6 +4017,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-archive/art/cover.jpg",
+      "spine": {"bg": "#3b2d18", "ink": "#ecc77d", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
         ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
@@ -3997,6 +4051,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-current/art/cover.jpg",
+      "spine": {"bg": "#11616a", "ink": "#e4fff4", "font": "games/deep-current/fonts/syne-latin-800-normal.woff2"},
       "hero": "games/deep-current/art/hero.jpg",
       "shots": [
         ["games/deep-current/art/shot1.jpg", "The Glass Trench"],
@@ -4034,6 +4089,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-signal/art/cover.jpg",
+      "spine": {"bg": "#0c332c", "ink": "#58f0b0", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
         ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
@@ -4070,6 +4126,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pelagic/art/cover.jpg",
+      "spine": {"bg": "#123a78", "ink": "#e6f2ff", "font": "games/pelagic/fonts/jost-latin-500-normal.woff2", "size": 1.12},
       "hero": "games/pelagic/art/hero.jpg",
       "shots": [
         ["games/pelagic/art/shot1.jpg", "The first sea, with sun still in it"],
@@ -4104,6 +4161,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/steeped-500-doors/art/cover.jpg",
+      "spine": {"bg": "#6b4a2c", "ink": "#fff1dc", "font": "games/steeped-500-doors/fonts/archivo-narrow-latin-600-normal.woff2", "size": 1.08},
       "hero": "games/steeped-500-doors/art/hero.jpg",
       "shots": [
         ["games/steeped-500-doors/art/shot1.jpg", "No. 34, the Executive Floor"],
@@ -4139,6 +4197,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/threadbare/art/cover.jpg",
+      "spine": {"bg": "#5f7086", "ink": "#fff7e4", "font": "games/threadbare/fonts/almendra-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/threadbare/art/hero.jpg",
       "shots": [
         ["games/threadbare/art/shot1.jpg", "The Cellar Kingdom"],
@@ -4175,6 +4234,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/dab/art/cover.jpg",
+      "spine": {"bg": "#f7ead0", "ink": "#c3301c", "font": "games/dab/fonts/caveat-latin-700-normal.woff2", "size": 1.35},
       "hero": "games/dab/art/hero.jpg",
       "shots": [
         ["games/dab/art/shot1.jpg", "Colour comes back where you run"],
@@ -4209,6 +4269,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lantern-run/art/cover.jpg",
+      "spine": {"bg": "#3c4a86", "ink": "#ffd84a", "font": "library/fonts/pixelify-sans-latin-700-normal.woff2", "size": 1.08},
       "hero": "games/lantern-run/art/hero.jpg",
       "shots": [
         ["games/lantern-run/art/shot1.jpg", "Flares light lamps and scare enemies"],
@@ -4243,6 +4304,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cat-quest/art/cover.jpg",
+      "spine": {"bg": "#3f9be0", "ink": "#0b1f33", "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2", "size": 1.12},
       "hero": "games/cat-quest/art/hero.jpg",
       "shots": [
         ["games/cat-quest/art/shot1.jpg", "Cat Quest"],
@@ -4278,6 +4340,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/platformer-62/art/cover.jpg",
+      "spine": {"bg": "#ffd814", "ink": "#101010", "font": "games/platformer-62/fonts/archivo-black-latin-400-normal.woff2", "size": 0.92},
       "hero": "games/platformer-62/art/hero.jpg",
       "shots": [
         ["games/platformer-62/art/shot1.jpg", "Autumn forest"],
@@ -4312,6 +4375,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/hundred-nodes/art/cover.jpg",
+      "spine": {"bg": "#0f1d1c", "ink": "#35e6c8", "font": "games/oxen-free/fonts/vt323-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/hundred-nodes/art/hero.jpg",
       "shots": [
         ["games/hundred-nodes/art/shot1.jpg", "First steps"],
@@ -4347,6 +4411,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/paint-runner/art/cover.jpg",
+      "spine": {"bg": "#f4f4f6", "ink": "#1f49e0", "font": "games/paint-runner/fonts/unbounded-latin-800-normal.woff2", "size": 0.88},
       "hero": "games/paint-runner/art/hero.jpg",
       "shots": [
         ["games/paint-runner/art/shot1.jpg", "Two colours to work with"],
@@ -4384,6 +4449,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cardboard-hero/art/cover.jpg",
+      "spine": {"bg": "#c99a5b", "ink": "#26160a", "font": "games/cardboard-hero/fonts/titan-one-latin-400-normal.woff2"},
       "hero": "games/cardboard-hero/art/hero.jpg",
       "shots": [
         ["games/cardboard-hero/art/shot1.jpg", "Desk Fan Drafts"],
@@ -4420,6 +4486,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/grapple-cat/art/cover.jpg",
+      "spine": {"bg": "#46286f", "ink": "#ffb62e", "font": "games/grapple-cat/fonts/bungee-latin-400-normal.woff2", "size": 0.88},
       "hero": "games/grapple-cat/art/hero.jpg",
       "shots": [
         ["games/grapple-cat/art/shot1.jpg", "Swing, let go, swing again"],
@@ -4456,6 +4523,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/melody-steps/art/cover.jpg",
+      "spine": {"bg": "#b0206f", "ink": "#ffffff", "font": "games/melody-steps/fonts/comfortaa-latin-700-normal.woff2"},
       "hero": "games/melody-steps/art/hero.jpg",
       "shots": [
         ["games/melody-steps/art/shot1.jpg", "Bass Bounce"],
@@ -4490,6 +4558,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/critter-haven/art/cover.jpg",
+      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
         ["games/critter-haven/art/shot1.jpg", "The garden"],
@@ -4525,6 +4594,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/petverse/art/cover.jpg",
+      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/baloo-2-latin-800-normal.woff2", "size": 1.1},
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
@@ -4560,6 +4630,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/zoo-garden/art/cover.jpg",
+      "spine": {"bg": "#a9d06a", "ink": "#1f3b12", "font": "games/zoo-garden/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
       "hero": "games/zoo-garden/art/hero.jpg",
       "shots": [
         ["games/zoo-garden/art/shot1.jpg", "Red panda"],
@@ -4596,6 +4667,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pocket-paws/art/cover.jpg",
+      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/fredoka-latin-600-normal.woff2", "size": 1.05},
       "hero": "games/pocket-paws/art/hero.jpg",
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
@@ -4631,6 +4703,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pawprint/art/cover.jpg",
+      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/bricolage-grotesque-latin-800-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
         ["games/pawprint/art/shot1.jpg", "A yard to run in"],
@@ -4667,6 +4740,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/hollow-paws/art/cover.jpg",
+      "spine": {"bg": "#566a80", "ink": "#f7f0ff", "font": "games/hollow-paws/fonts/metamorphous-latin-400-normal.woff2", "size": 0.92},
       "hero": "games/hollow-paws/art/hero.jpg",
       "shots": [
         ["games/hollow-paws/art/shot1.jpg", "Wormwood in the churchyard"],
@@ -4701,6 +4775,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/night-keeper/art/cover.jpg",
+      "spine": {"bg": "#2b1d1a", "ink": "#f2897a", "font": "games/night-keeper/fonts/special-elite-latin-400-normal.woff2"},
       "hero": "games/night-keeper/art/hero.jpg",
       "shots": [
         ["games/night-keeper/art/shot1.jpg", "The living room, nearly dark"],
@@ -4737,6 +4812,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/kept/art/cover.jpg",
+      "spine": {"bg": "#7b2a1d", "ink": "#fbe6c4", "font": "games/kept/fonts/cormorant-garamond-latin-700-normal.woff2", "size": 1.2},
       "hero": "games/kept/art/hero.jpg",
       "shots": [
         ["games/kept/art/shot1.jpg", "By the hearth"],
@@ -4773,6 +4849,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/popstudio-3/art/cover.jpg",
+      "spine": {"bg": "#274d38", "ink": "#ffe6a3", "font": "games/popstudio-3/fonts/abril-fatface-latin-400-normal.woff2"},
       "hero": "games/popstudio-3/art/hero.jpg",
       "shots": [
         ["games/popstudio-3/art/shot1.jpg", "A shelf of 245"],
@@ -4809,6 +4886,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/popstudio-5/art/cover.jpg",
+      "spine": {"bg": "#35397a", "ink": "#ffd867", "font": "games/popstudio-5/fonts/fredoka-latin-600-normal.woff2"},
       "hero": "games/popstudio-5/art/hero.jpg",
       "shots": [
         ["games/popstudio-5/art/shot1.jpg", "The spider and the spout"],
@@ -4845,6 +4923,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/popfold-studio/art/cover.jpg",
+      "spine": {"bg": "#eb5d2f", "ink": "#1f0a03", "font": "games/popfold-studio/fonts/grandstander-latin-800-normal.woff2"},
       "hero": "games/popfold-studio/art/hero.jpg",
       "shots": [
         ["games/popfold-studio/art/shot1.jpg", "The shelf"],
@@ -4881,6 +4960,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/budget/art/cover.jpg",
+      "spine": {"bg": "#ffde4d", "ink": "#1a1f6b", "font": "games/budget/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.18},
       "hero": "games/budget/art/hero.jpg",
       "shots": [
         ["games/budget/art/shot1.jpg", "Safe to spend, day by day until payday"],
@@ -4916,6 +4996,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/gsd/art/cover.jpg",
+      "spine": {"bg": "#ff5a1f", "ink": "#1c0b04", "font": "games/gsd/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/gsd/art/hero.jpg",
       "shots": [
         ["games/gsd/art/shot1.jpg", "Today: three things, one ring, one line"],
@@ -4952,6 +5033,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/newstart/art/cover.jpg",
+      "spine": {"bg": "#2b5fa8", "ink": "#ffffff", "font": "games/newstart/fonts/gabarito-latin-800-normal.woff2", "size": 1.05},
       "hero": "games/newstart/art/hero.jpg",
       "shots": [
         ["games/newstart/art/shot1.jpg", "The valley after seventy days"],
@@ -4987,6 +5069,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/tidewatch/art/cover.jpg",
+      "spine": {"bg": "#1c4552", "ink": "#d3fff0", "font": "games/tidewatch/fonts/red-hat-display-latin-800-normal.woff2"},
       "hero": "games/tidewatch/art/hero.jpg",
       "shots": [
         ["games/tidewatch/art/shot1.jpg", "Every buoy is a market"],
@@ -5022,6 +5105,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/quiet-corner/art/cover.jpg",
+      "spine": {"bg": "#324665", "ink": "#f6e6c6", "font": "games/quiet-corner/fonts/averia-serif-libre-latin-700-normal.woff2"},
       "hero": "games/quiet-corner/art/hero.jpg",
       "shots": [
         ["games/quiet-corner/art/shot1.jpg", "Evening rain"],
@@ -5059,6 +5143,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/recipe-book/art/cover.jpg",
+      "spine": {"bg": "#d92b1c", "ink": "#ffffff", "font": "games/recipe-book/fonts/bitter-latin-800-normal.woff2"},
       "hero": "games/recipe-book/art/hero.jpg",
       "shots": [
         ["games/recipe-book/art/shot1.jpg", "Twenty-four to start with"],

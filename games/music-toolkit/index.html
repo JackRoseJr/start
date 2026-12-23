@@ -30,6 +30,7 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <link href="fonts/f-0cb0ae07.css" rel="stylesheet">
 <link href="fonts/f-e38dcb1e.css" rel="stylesheet">
+<script src="../shared/ink-emoji/ink.js" data-for="Archivo, Archivo Narrow"></script>
 </head>
 <body>
 <style>
@@ -122,7 +123,7 @@ header>.btn{min-height:38px;padding:6px 12px}
 nav .nb>button[data-id]{padding-right:4px}
 nav .nb .star{width:30px;flex:none;padding:0;justify-content:center;border-left:0;color:#555;font-size:15px}
 nav .nb .star[aria-pressed=true]{color:var(--accent)}
-nav .nh{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#777;min-height:30px;padding:10px 16px 4px;justify-content:space-between;border-left:0}
+nav .nh{ font-size:13.5px;letter-spacing:0;color:#777;min-height:30px;padding:10px 16px 4px;justify-content:space-between;border-left:0}
 nav .nh span{font-size:14px}
 .navnone{padding:8px 16px;color:var(--muted);margin:0}
 .syncchk{margin:-10px 0 8px;font-size:13px;color:var(--muted);min-height:32px}
@@ -10596,7 +10597,7 @@ show((location.hash.slice(1)&&hooks[location.hash.slice(1)])?location.hash.slice
 UNDO.ready=true;undoBtns();
 }
 </script>
-<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
+<div id="jorj-credit" style="font:14px/1.4 inherit;font-family:inherit;opacity:.75;padding:10px 16px 14px;text-align:center">Produced by Jack Orville Rose Jr</div>
 <script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
 <style id="tr808">
 /* =====================================================================
@@ -10622,13 +10623,13 @@ html,body{background:var(--body);color:var(--silk);font-family:"Archivo",system-
 /* top strip: the silver panel where shared tempo, key and transport live */
 header{background:var(--top);color:var(--top-ink);border-bottom:3px solid var(--keybed);gap:10px 16px;padding:8px 18px;flex-wrap:wrap}
 @media(min-width:761px){header>*:not(.spacer):not(.pop){flex:none}header>.spacer{flex:1 1 0}}
-#libBack{color:var(--top-ink)!important;font-family:var(--f-label)!important;letter-spacing:.06em;text-transform:uppercase;font-size:13px!important}
-header h1{font:700 22px/1 var(--f-label);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--top-ink)}
+#libBack{color:var(--top-ink)!important;font-family:var(--f-label)!important;letter-spacing:0;font-size:13px!important}
+header h1{font:700 22px/1 var(--f-label);letter-spacing:0;white-space:nowrap;color:var(--top-ink)}
 header h1 b{color:var(--top-ink);font-weight:400}
 header .btn,header select,header input[type=number]{background:#DCD8CD;color:var(--top-ink);border:1px solid #8F8A7E;border-bottom-width:2px;border-radius:3px}
 header .btn:hover{border-color:var(--top-ink)}
 header .btn:disabled{opacity:.35}
-header .gctl,header .hvol{color:var(--top-ink-2);font:600 12px/1 var(--f-label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+header .gctl,header .hvol{color:var(--top-ink-2);font:600 13.5px/1 var(--f-label);letter-spacing:0;white-space:nowrap}
 header .gctl .chk{text-transform:none;letter-spacing:0;font:500 13px/1.2 "Archivo",sans-serif}
 header .chk input,header input[type=checkbox]{accent-color:var(--top-ink)}
 header input[type=range]{accent-color:var(--top-ink)}
@@ -10658,7 +10659,7 @@ main{background:var(--body)}
 .tool h2{font:700 40px/1.02 var(--f-label);letter-spacing:.01em}
 .sub{color:var(--silk-2);max-width:72ch}
 .panel{background:var(--body-2);border:1px solid var(--rule-2);border-radius:2px}
-.ctl label,.lbl{font:600 12px/1.2 var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--silk-2)}
+.ctl label,.lbl{font:600 13.5px/1.2 var(--f-label);letter-spacing:0;color:var(--silk-2)}
 .btn{background:var(--well);border:1px solid var(--rule);border-bottom:2px solid #1A1917;border-radius:3px;color:var(--silk)}
 .btn:hover{border-color:#7A7368}
 .btn:active{transform:translateY(1px);border-bottom-width:1px}
@@ -10677,7 +10678,7 @@ input[type=range],.chk input,input[type=checkbox],input[type=radio]{accent-color
 
 /* readouts */
 .dtiles{gap:0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.dtiles>div{background:none;border:0;border-left:1px solid var(--rule-2);padding:14px 18px;font:600 12px/1.2 var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.dtiles>div{background:none;border:0;border-left:1px solid var(--rule-2);padding:14px 18px;font:600 13.5px/1.2 var(--f-label);letter-spacing:0;}
 .dtiles>div:first-child{border-left:0}
 .dtiles b{font:700 34px/1.05 var(--f-label);letter-spacing:0;text-transform:none;color:var(--silk)}
 .toast{background:var(--silk);color:#161514;border-radius:2px}
@@ -10768,7 +10769,7 @@ nav .nf b{font-weight:600;margin-right:auto}
 .dkplay{background:var(--k-create);border-color:var(--k-create);color:#161514;font-weight:700;min-width:124px}
 .dkplay.on{background:var(--silk)!important;border-color:var(--silk);color:#161514}
 #bdStyle{width:140px}
-#bdEnergy{display:flex;align-items:center;gap:4px}#bdEnergy span{font:600 12px/1 var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--silk-2);margin-right:4px}
+#bdEnergy{display:flex;align-items:center;gap:4px}#bdEnergy span{font:600 13.5px/1 var(--f-label);letter-spacing:0;color:var(--silk-2);margin-right:4px}
 #bdEnergy button{width:26px;height:40px;border:0;border-radius:2px;background:#34302B;cursor:pointer;padding:0}
 #bdEnergy button.on:nth-of-type(1){background:var(--k-util)}#bdEnergy button.on:nth-of-type(2){background:var(--k-theory)}#bdEnergy button.on:nth-of-type(3){background:var(--k-train)}#bdEnergy button.on:nth-of-type(4){background:var(--k-create)}
 #bdMutes{display:flex;gap:4px}#dock [data-bdch]{min-height:40px;color:var(--silk-2)}#dock [data-bdch].on{background:var(--well);border-color:#7A7368;color:var(--silk);box-shadow:inset 0 3px 0 var(--good)}

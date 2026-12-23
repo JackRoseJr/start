@@ -414,8 +414,13 @@ table.rep td.ind{padding-left:28px}
   .topbar:has(.btnrow>:nth-child(3))>div:first-child{flex:1 0 100%}
   .topbar:has(.btnrow>:nth-child(3))>.grow{display:none}
 }
+}
 .liblink{display:block;min-height:44px;line-height:44px;font-weight:600;text-decoration:underline;color:inherit}
 
+
+/* the choices are three lines on a ledger page: ruled in red down the margin, written in ink */
+.liblink{display:block;width:max-content;margin:0 0 20px;min-height:44px;line-height:44px}.opts{border-top:0!important;background:linear-gradient(90deg,#0000 33px,#d98a82 33px 34px,#0000 34px 37px,#d98a82 37px 38px,#0000 38px)}.opt{border-top:1px solid var(--rule)!important;padding:16px 12px 16px 54px!important;min-height:64px}.opt b{font-size:20px!important}.opt span{font-size:15px}.opt:hover{background:var(--ink-wash)}
+.credit{font-size:14px;color:var(--text-2)}
 </style>
 </head>
 <body>
@@ -1152,7 +1157,7 @@ const PAGES = [
 const MOBILE_NAV = ['dashboard', 'bills', 'sales', 'schedules', 'more'];
 
 /* opened from a launcher (?library): offer the way back */
-const libraryLink = () => /[?&]library\b/.test(location.search) ? '<a class="liblink" href="../../">← Back to library</a>' : '';
+const libraryLink = () => /[?&]library\b/.test(location.search) ? '<a class="liblink" href="../../">Back to library</a>' : '';
 
 const UI = {
   route: 'dashboard', params: {},
@@ -2428,9 +2433,9 @@ Pages.more = () => {
 function renderWelcome() {
   applyTheme();
   $('#app').innerHTML = `<div class="welcome"><div class="box">${libraryLink()}${LOGO}<h1>${APP.name}</h1><p>Books for a small business: the bills you owe, what customers owe you, your stock, and where your cash is heading. Everything stays on this device and works offline.</p>
-    <div class="opts"><button class="opt" data-fresh><span class="no">1</span><div><b>Start my books</b><span>Enter your business name and today's bank balance. Takes a minute.</span></div></button>
-    <button class="opt" data-sample><span class="no">2</span><div><b>Look around with a sample bakery</b><span>Four months of bills, sales and stock for Harbor Street Bakery. Erase it any time in Settings.</span></div></button>
-    <button class="opt" data-restore><span class="no">3</span><div><b>Restore a backup file</b><span>Open a .json backup made by ${APP.name} on another computer or phone.</span></div></button><input type="file" accept=".json,application/json" data-file hidden></div>
+    <div class="opts"><button class="opt" data-fresh><div><b>Start my books</b><span>Enter your business name and today's bank balance. Takes a minute.</span></div></button>
+    <button class="opt" data-sample><div><b>Look around with a sample bakery</b><span>Four months of bills, sales and stock for Harbor Street Bakery. Erase it any time in Settings.</span></div></button>
+    <button class="opt" data-restore><div><b>Restore a backup file</b><span>Open a .json backup made by ${APP.name} on another computer or phone.</span></div></button><input type="file" accept=".json,application/json" data-file hidden></div>
     <div class="credit">${APP.name} v${APP.version} · ${APP.credit}</div></div></div>`;
   $('[data-sample]').onclick = () => { Store.reset(sampleData()); location.hash = '#/dashboard'; render(); };
   const fi = $('[data-file]'); $('[data-restore]').onclick = () => fi.click(); fi.onchange = () => restoreFile(fi.files[0]);
