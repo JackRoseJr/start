@@ -1,0 +1,83 @@
+logo LANTERN / LODE
+code lode
+band #c98a4b
+frame #7a5a3c
+deep #3a2415
+icon lantern
+save Your stars and the shift you are on are kept in this browser. The game also works offline.
+= story The Lamps Went Out
+The old mine has been quiet for a long time. Then the critters moved in, with shells made of the very gems the miners used to dig for, and every one of them is stuck.
+You have a hoist, a pile of cut stones held together in pairs, and Tamper, a copper boiler who has never left his post.
+Drop the stones. Match the colors. Let the critters out, and light the way down as you go.
+" The needle on his face shows how full the shaft is.
+" He would rather you did not let it reach the red.
+= quest Free Every Critter
+fig 0 right
+Line up **four or more** of one color, across or down. Stones in the line shatter, and any critter in the line goes free.
+Clear every critter to finish the level. If the pile blocks the top of the shaft, the shift is over.
+$ The number beside "three stars at" is how many pairs a tidy digger needs. Use that many or fewer for all three stars.
+# Before You Start
+| Choose | For |
+| Start digging | The next level of thirty |
+| Mine map | Any level you have reached, and your stars |
+| Endless shift | Seam after seam until the shaft fills |
+| Race and two player | Two shafts side by side |
+## Settings
+Pick a tune, how fast the stones fall, and how fine the picture is. Choose Fast if the game stutters.
+# Viewing the Screen
+screen 0 Everything you need is on the shaft or beside it.
+1 6,14 Critters: How many of each color are still down there.
+2 5,24 Score: Chains are worth the most.
+3 5,34 Pairs used: Fewer is better.
+4 7,41 Fuse: When it is full, you can Blast.
+5 52,16 Next: The pair that is coming, with the one after it to the right.
+6 42,16 Stash: The pair you put by for later.
+7 75,88 Tamper: The needle climbs with the pile.
+# Using the Controller
+controls
+& Turn: The pair can also kick off a wall to make room.
+& Stash: Once for each pair that falls.
+& Autopilot: Tamper plays for you. Levels he helps with are not recorded.
+# The Stones
+fig 7
++ s7:22.5,23,10 Amethyst: Six-sided and purple. Home of the crabs.
++ s7:32,23,10 Citrine: Square and golden. Home of the beetles.
++ s7:41,23,10 Emerald: Round and green. Home of the snails.
++ s7:50,23,10 Garnet: Three-cornered and red. Home of the scorpions.
++ s7:59,23,10 Aquamarine: A blue diamond shape. Home of the moths.
++ s7:68,23,10 Moonstone: Five-sided and white. Home of the spiders.
+## Two special stones
+* s7:77.5,23,10 Opal: It matches any color at all.
+* s7:41,54,10 Star Stone: Match one and its whole row goes with it.
+# Chains and Blasting
+When half a pair is cleared, the other half falls. If that makes another line, it is a **chain**, and each step multiplies the score.
+Freed critters and chains fill the fuse. When it is full, Blast turns the falling pair into dynamite.
++ bomb Blast: Clears everything around the spot where it lands, iron plates and all.
++ wall Boulders: They have no color. Clear a line beside one to crack it.
+# Down Through the Mine
+| Region | Look out for |
+| Timber Adit | A new stone on almost every level |
+| The Drip | Snails creep to an open space |
+| Salt Cathedral | Beetles wear iron, so match them twice |
+| Glowcap Gallery | Crabs kick up boulders |
+| Emberheart | All of it at once |
+## The mine map
+fig 1
+Each level you clear digs the next tunnel and lights its lamp. The mine around the shaft changes too, and the critters you free stay to watch.
+# Two Shafts
+fig 6
+Both shafts start with the same critters, and the first to clear them wins. Chains, and two lines at once, tip rubble down the other side.
+The machine comes in three tempers: Apprentice, Foreman and Relentless.
+## Sharing a keyboard
+| | Left | Right |
+| Move | {A} {D} | Left, right |
+| Lower, drop | {S} {W} | Down, up |
+| Turn | {F} {G} | {K} {L} |
+| Stash, blast | {R} {T} | {O} {P} |
+# Hints From the Night Shift
+- Build upward on a critter with its own color. Three stones on top will free it.
+- Keep the middle of the shaft low. That is where the pairs come in.
+- Stash an opal. You will want it more later.
+- Do not bury a critter under the wrong color. If you do, that is what the dynamite is for.
+- A matching pair standing on end is half of a line already.
+fig 5

@@ -5876,6 +5876,136 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. The music is the Post soundtrack, 128 recorded pieces, and the title theme, \"The Lantern Road\". 3D drawing uses three.js (MIT). The Hammersmith One, Cabin and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
       "readme": "A storybook role-playing adventure about a postwoman, 38 levels and one very late letter"
+    },
+    {
+      "id": "lantern-lode",
+      "title": "Lantern Lode",
+      "path": "games/lantern-lode/index.html",
+      "manual": "manuals/books/lantern-lode.txt",
+      "claude": "https://claude.ai/artifact/9TgyEAmJ63xSYfGTkfN8FT",
+      "tagline": "Drop clasped gems down a lamplit mine and match four to free the critters, in 30 levels.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "puzzle",
+        "match four",
+        "gems",
+        "falling blocks",
+        "mine",
+        "critters",
+        "two player",
+        "autopilot",
+        "endless",
+        "chains"
+      ],
+      "genres": [
+        "Puzzle",
+        "Falling pairs"
+      ],
+      "version": "1.1",
+      "added": "2026-12-23",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/lantern-lode/art/cover.jpg",
+      "hero": "games/lantern-lode/art/hero.jpg",
+      "shots": [
+        [
+          "games/lantern-lode/art/shot1.jpg",
+          "Two Lanterns, with garnets, aquamarines and moonstones"
+        ],
+        [
+          "games/lantern-lode/art/shot2.jpg",
+          "The mine map digs deeper with every level you clear"
+        ],
+        [
+          "games/lantern-lode/art/shot3.jpg",
+          "Snails on the move at the Waterwheel"
+        ],
+        [
+          "games/lantern-lode/art/shot4.jpg",
+          "An opal on its way down in the Choir Loft"
+        ],
+        [
+          "games/lantern-lode/art/shot5.jpg",
+          "A line going off among the glowcaps"
+        ],
+        [
+          "games/lantern-lode/art/shot6.jpg",
+          "Dynamite over Emberheart"
+        ],
+        [
+          "games/lantern-lode/art/shot7.jpg",
+          "Racing the machine"
+        ],
+        [
+          "games/lantern-lode/art/shot8.jpg",
+          "Every stone, the star stones, and the critters that wear them"
+        ]
+      ],
+      "about": [
+        "Pairs of cut gems come down the shaft held together by a brass clasp. Turn them, drop them, and line up four of a color. Any crab, beetle, snail, scorpion, moth or spider caught in the line goes free.",
+        "Thirty levels run down through five regions, and each region adds a rule: snails creep, beetles wear iron, crabs kick up boulders. Opals match anything, and a star stone takes its whole row with it.",
+        "The mine changes as you win. Tunnels are dug, lamps come on, salt and mushrooms spread, and the critters you freed stay to watch beside Tamper, a copper boiler with a pressure gauge for a face."
+      ],
+      "features": [
+        "30 levels in 5 regions",
+        "Eight kinds of gem",
+        "A mine map that grows as you play",
+        "Endless mode",
+        "Race the machine",
+        "Two players on one screen",
+        "Autopilot",
+        "Three tunes",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "D-pad or left stick",
+          "Left, right or A / D"
+        ],
+        [
+          "Turn",
+          "A, B",
+          "Up or X, Z"
+        ],
+        [
+          "Lower",
+          "D-pad down",
+          "Down or S"
+        ],
+        [
+          "Drop",
+          "D-pad up",
+          "Space"
+        ],
+        [
+          "Stash",
+          "LB",
+          "C or Shift"
+        ],
+        [
+          "Blast, when the fuse is full",
+          "X or RB",
+          "V"
+        ],
+        [
+          "Autopilot",
+          "Y",
+          "P"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The mine, the critters, Tamper, the music and the sounds are original and made in code. 3D graphics by three.js (MIT). The Barlow Semi Condensed and Stardos Stencil typefaces are under the SIL Open Font License 1.1."
     }
   ]
 }
