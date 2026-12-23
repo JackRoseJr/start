@@ -409,3 +409,12 @@ PERMANENT MARKER (fonts/permanent-marker.woff2)
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+======================================================================
+MAKEHUMAN BASE HUMAN MODEL (js/human.js)
+
+The brawlers' body and head shapes are built from the base mesh, body shape targets and
+default skin weights of the MakeHuman project (http://www.makehumancommunity.org,
+https://github.com/makehumancommunity/makehuman). MakeHuman releases these assets under
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+They were cut down, reposed and combined for this game. None of MakeHuman's program code is used.

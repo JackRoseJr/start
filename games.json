@@ -5681,7 +5681,7 @@
         "Wrestling",
         "Fighting"
       ],
-      "version": "4.0",
+      "version": "4.1",
       "added": "2026-12-23",
       "input": [
         "Keyboard and mouse",
@@ -5709,11 +5709,11 @@
         ],
         [
           "games/bedlam-99/art/shot1.jpg",
-          "Through a burning table in the Plaza del Fuego"
+          "A suplex beside the burning tables in the Plaza del Fuego"
         ],
         [
           "games/bedlam-99/art/shot2.jpg",
-          "Arena Relámpago"
+          "Trading blows at Arena Relámpago"
         ],
         [
           "games/bedlam-99/art/shot3.jpg",
@@ -5725,11 +5725,11 @@
         ],
         [
           "games/bedlam-99/art/shot5.jpg",
-          "Gigante de Barro in trouble at the Temple"
+          "Gigante de Barro drops a knee at the Temple"
         ],
         [
           "games/bedlam-99/art/shot6.jpg",
-          "Thrown across the Crater of the Sleeper"
+          "Slammed at the Crater of the Sleeper"
         ],
         [
           "games/bedlam-99/art/shot7.jpg",
@@ -5743,6 +5743,7 @@
       ],
       "features": [
         "67 masked brawlers, 20 of them giants",
+        "Realistic bodies that bend, flex and move",
         "416 moves",
         "10 taunts for every brawler",
         "Entrances with cars, cannons and fire",
@@ -5796,7 +5797,7 @@
           "Esc"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Anton and Barlow Condensed typefaces are under the SIL Open Font License 1.1, and Permanent Marker is under the Apache License 2.0.",
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, art, music and sounds are original and made in code, except that the brawlers' bodies are shaped from the MakeHuman base human model (CC0, public domain). 3D drawing uses three.js (MIT). The Anton and Barlow Condensed typefaces are under the SIL Open Font License 1.1, and Permanent Marker is under the Apache License 2.0.",
       "readme": "Fast, brutal masked wrestling: 67 brawlers (20 giants), 416 moves, 84 match types, nine arenas, 55 backstage rooms and 27 weapons"
     },
     {
