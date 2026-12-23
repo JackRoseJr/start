@@ -69,7 +69,7 @@ const STIPL=[
  ST('relay','Numbers','Relay Tag','Partners swap every twenty five seconds, ready or not.',{relay:25,team:true},{n:4,type:'team',teams:[0,1,0,1]}),
 ],STIPS=Object.fromEntries(STIPL.map(s=>[s.id,s]));
 const WHEEL=[['Live ropes',{elec:1}],['Frozen mat',{ice:1}],['Finisher frenzy',{fins:6}],['Fast forward',{speed:1.35}],['Molasses',{speed:.75}],['One count',{cnt:1}],['No throws',{fists:1}],['No strikes',{noStrike:1}],['Counter culture',{ctr:3}],['Dynamite corners',{corners:1}],['Blackout',{dark:1}]];
-const iceOn=v=>{const m=World.matM?.material?.[2];if(!m)return;m.color.set(v?'#a8dcf0':'#ffffff');m.roughness=v?.07:.82;m.envMapIntensity=v?1.4:1;m.needsUpdate=true};
+const iceOn=v=>{const m=World.matTop;if(!m||World.kind!=='ring')return;m.color.set(v?'#a8dcf0':'#ffffff');m.roughness=v?.07:.82;m.envMapIntensity=v?1.4:1;m.needsUpdate=true};
 const G0={canPin:Game.canPin,fall:Game.fall,modeStep:Game.modeStep,brain:Game.brain,damage:Game.damage,counterOdds:Game.counterOdds,grapple:Game.grapple,attack:Game.attack,pick:Game.pick,impact:Game.impact,action:Game.action,end:Game.end,holdIt:Game.holdIt,weaponHit:Game.weaponHit,eliminate:Game.eliminate,refStep:Game.refStep};
 Object.assign(Game,{queue:[],
  canPin(a,v){const R=this.R;return!R.noPin&&!a.jack&&!v.jack&&(!R.finPin||v.finT&&this.time-v.finT<9)&&G0.canPin.call(this,a,v)},

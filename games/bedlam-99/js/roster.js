@@ -131,6 +131,6 @@ const CAB=[
  ['Stats',[['s']]],
  ['Moves',[['m']]],
  ['Taunts',[['z']]],
- ['Show',[['o','taunt','Taunt 1','taunts'],['o','taunt2','Taunt 2','taunts'],['o','win','Win pose','wins'],['o','music','Entrance music','songs'],['c','pyro','Pyro and lights']]],
+ ['Show',[['o','taunt','Taunt 1','taunts'],...[2,3,4,5].map(i=>['o','tn'+i,'Taunt '+i+[' (up)',' (down)',' (left)',' (right)'][i-2],'taunts']),['o','taunt2','Taunt 6','taunts'],...[7,8,9,10].map(i=>['o','tn'+i,'Taunt '+i+[' (up)',' (down)',' (left)',' (right)'][i-7],'taunts']),['o','win','Win pose','wins'],['o','music','Entrance music','songs'],['c','pyro','Pyro and lights']]],
 ];
 const SONGS=['Checkered Past','Long Haul','Live Wire','Sold!','Breakwater','Nectar','Penalty Kill','Run It Again','Timberline','Rollover','Call Now','Ten Second Fuse','Porch Light','Dead Air'];

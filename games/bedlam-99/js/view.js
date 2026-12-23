@@ -32,7 +32,7 @@ const View={q:1,exc:0,
  tune(dt){this.ft=(this.ft||.016)*.97+dt*.03;this.tc=(this.tc||0)+dt;if(this.tc>4){this.tc=0;if(this.ft>.030&&this.scale>.5){this.scale*=.82;this.resize();this.ft=.02}}}
 };
 /* ---------- particles and debris ---------- */
-const FX={N:420,P:[],D:[],
+const FX={N:matchMedia('(pointer:coarse)').matches?1000:2200,P:[],D:[],
  init(S){const c=cv(128,64),x=c.getContext('2d');let g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);const r=rng(4);for(let i=0;i<60;i++){g=x.createRadialGradient(96+(r()-.5)*26,32+(r()-.5)*26,0,96+(r()-.5)*4,32+(r()-.5)*4,8+r()*10);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(64,0,64,64)}
   const G=new THREE.InstancedBufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));G.setIndex([0,1,2,0,2,3]);const at=(n,k)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(this.N*k),k);a.setUsage(THREE.DynamicDrawUsage);G.setAttribute(n,a);return a};this.a=at('a',4);this.v=at('vel',4);this.c=at('col',4);this.G=G;
   this.m=new THREE.ShaderMaterial({uniforms:{t:{value:new THREE.CanvasTexture(c)}},transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,

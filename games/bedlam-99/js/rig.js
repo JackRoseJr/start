@@ -26,7 +26,7 @@ const S0={v:new Float32Array(NV),a:null,b:null,u:0,wa:null,wb:null};
 function sample(c,t,o){const K=c.K;if(c.loop)t=((t%c.len)+c.len)%c.len;t=clamp(t,0,c.len);let i=0;while(i<K.length-2&&t>=K[i+1].t)i++;const a=K[i],b=K[Math.min(i+1,K.length-1)],h=b.t-a.t||1,u=clamp((t-a.t)/h),u2=u*u,u3=u2*u,A=2*u3-3*u2+1,B=u3-2*u2+u,C=-2*u3+3*u2,D=u3-u2;
   for(let j=0;j<NV;j++)o.v[j]=A*a.v[j]+B*h*a.mo[j]+C*b.v[j]+D*h*b.mi[j];o.a=a;o.b=b;o.u=smooth(u);return o}
 
-const T1=_v(),T2=_v(),T3=_v(),T4=_v(),T5=_v(),U1=_v(),U2=_v(),U3=_v(),QA=_q(),QB=_q(),QC=_q(),MB=new THREE.Matrix4(),ONE=new V3(1,1,1),HZ=new V3(0,0,1);
+const MT=_v(),MW=_v(),MQ=_q(),T1=_v(),T2=_v(),T3=_v(),T4=_v(),T5=_v(),U1=_v(),U2=_v(),U3=_v(),QA=_q(),QB=_q(),QC=_q(),MB=new THREE.Matrix4(),ONE=new V3(1,1,1),HZ=new V3(0,0,1);
 class Rig{
   constructor(J,s){this.s=s;const S=a=>new V3(a[0]*s,a[1]*s,a[2]*s),M=a=>new V3(-a[0]*s,a[1]*s,a[2]*s);
     const m={hips:J.hips,spine:J.spine,chest:J.chest,neck:J.neck,head:J.head,clavL:J.clav,uarmL:J.sh,farmL:J.el,handL:J.wr,f1L:J.kn,f2L:J.fi,thighL:J.hip,shinL:J.knee,footL:J.ank,hair1:[0,1.68,-.07],hair2:[0,1.56,-.09],uswL:J.sh,tswL:J.hip};
@@ -41,19 +41,27 @@ class Rig{
       const t=sub('shin'+c,'thigh'+c),b=sub('foot'+c,'shin'+c),d1=t.clone().normalize(),h1=d1.clone().cross(new V3(0,0,1)).normalize(),d2=b.clone().normalize();
       this.legs.push({c,hp:sub('thigh'+c,'hips'),l1:t.length(),l2:b.length(),d0:d1,ri:this.basis(d1,h1,_q()).invert(),ri2:this.basis(d2,h1.clone(),_q()).invert(),sg:c==='L'?1:-1})}
     this.wr=[_v(),_v()];this.an=[_v(),_v()];this.smp={v:new Float32Array(NV)};this.fade=null;this.fT=0;this.fD=0;this.floor=0;this.hairV=[_v(),_v()];this.hairP=[null,null];
-    this.sw={uSway:{value:new V3()},uFl:{value:0},uTm:{value:0}};this.lp=null;this.add={b:0,t:0,s:0,hp:0,hy:0,y:0};this.look=0;this.lookP=0;this.st={P:_v(),Q:_q(),e:new Float32Array(8),wl:[_v(),_v()],pl:[_v(),_v()],al:[_v(),_v()],k:[0,0],f:[0,0]};this.J=J}
+    this.sw={uSway:{value:new V3()},uFl:{value:0},uTm:{value:0}};this.lp=null;this.add={b:0,t:0,s:0,hp:0,hy:0,y:0};this.wg={P:null,V:_v(),p:[0,0,0],v:[0,0,0]};this.br=Math.random()*6;this.mo={ok:0,P:_v(),Q:_q(),W:[_v(),_v()],A:[_v(),_v()],E:new Float32Array(8),vP:_v(),vW:[_v(),_v()],vA:[_v(),_v()],vE:new Float32Array(8),ax:new V3(0,1,0),wv:0};this.look=0;this.lookP=0;this.st={P:_v(),Q:_q(),e:new Float32Array(8),wl:[_v(),_v()],pl:[_v(),_v()],al:[_v(),_v()],k:[0,0],f:[0,0]};this.J=J}
   basis(d,h,q){const y=U1.copy(h).cross(d).normalize();const z=U2.copy(d).cross(y).normalize();MB.makeBasis(d,y,z);return q.setFromRotationMatrix(MB)}
   set(n,p,q){const i=typeof n==='number'?n:BI[n];this.pos[i].copy(p);this.rot[i].copy(q)}
-  snap(d){if(!this.ok)return;const s=this.st;this.fade={P:s.P.clone(),Q:s.Q.clone(),e:s.e.slice(),wl:s.wl.map(v=>v.clone()),pl:s.pl.map(v=>v.clone()),al:s.al.map(v=>v.clone()),k:s.k.slice(),f:s.f.slice()};this.fT=0;this.fD=d}
+  /* change pose without a stop: the old motion keeps its speed and dies away while the new one takes over */
+  snap(d){if(!this.ok)return;const s=this.st,m=this.mo;this.fade={P:s.P.clone(),Q:s.Q.clone(),e:s.e.slice(),wl:s.wl.map(v=>v.clone()),pl:s.pl.map(v=>v.clone()),al:s.al.map(v=>v.clone()),k:s.k.slice(),f:s.f.slice(),vP:m.vP.clone().clampLength(0,7),vW:m.vW.map(v=>v.clone().clampLength(0,9)),vA:m.vA.map(v=>v.clone().clampLength(0,9)),vE:m.vE.map(v=>clamp(v,-700,700)),ax:m.ax.clone(),wv:clamp(m.wv,-11,11)};this.fT=0;this.fD=Math.max(d*1.3,.10)}
+  /* how fast everything is moving, kept for the next change of pose */
+  track(dt){const s=this.st,m=this.mo;if(dt>1e-4){if(m.ok&&m.P.distanceToSquared(s.P)<.5){const i=1/dt,a=.6;m.vP.lerp(MT.copy(s.P).sub(m.P).multiplyScalar(i),a);for(let j=0;j<2;j++){m.vW[j].lerp(MT.copy(s.wl[j]).sub(m.W[j]).multiplyScalar(i),a);m.vA[j].lerp(MT.copy(s.al[j]).sub(m.A[j]).multiplyScalar(i),a)}for(let j=0;j<8;j++)m.vE[j]=lerp(m.vE[j],(s.e[j]-m.E[j])*i,a);
+      MQ.copy(m.Q).invert().premultiply(s.Q);if(MQ.w<0)MQ.set(-MQ.x,-MQ.y,-MQ.z,-MQ.w);const h=Math.sqrt(Math.max(0,1-MQ.w*MQ.w));if(h>1e-4){m.ax.set(MQ.x/h,MQ.y/h,MQ.z/h);m.wv=2*Math.acos(Math.min(1,MQ.w))*i}else m.wv=0}else{m.vP.set(0,0,0);m.wv=0;for(let j=0;j<2;j++){m.vW[j].set(0,0,0);m.vA[j].set(0,0,0)}m.vE.fill(0)}
+      m.P.copy(s.P);m.Q.copy(s.Q);for(let j=0;j<2;j++){m.W[j].copy(s.wl[j]);m.A[j].copy(s.al[j])}m.E.set(s.e);m.ok=1}}
+  /* weight: the spine and head give a little when the hips speed up or stop */
+  sway(dt,P,qr){const w=this.wg;if(!(dt>1e-4))return w;if(!w.P){w.P=P.clone();return w}MT.copy(P).sub(w.P);w.P.copy(P);if(MT.lengthSq()>.3){w.V.set(0,0,0);w.p.fill(0);w.v.fill(0);return w}MT.divideScalar(dt);const a=MW.copy(MT).sub(w.V).divideScalar(Math.max(dt,.008));w.V.lerp(MT,.5);a.clampLength(0,38).applyQuaternion(MQ.copy(qr).invert());const A=[a.x,a.y,a.z],n=Math.ceil(dt/.012),h=dt/n;for(let q=0;q<n;q++)for(let j=0;j<3;j++){w.v[j]+=(-230*w.p[j]-17*w.v[j]+A[j]*.5)*h;w.p[j]+=w.v[j]*h}return w}
   bonePt(n,off,out){const i=BI[n];return out.copy(off).multiplyScalar(this.s).applyQuaternion(this.rot[i]).add(this.pos[i])}
   /* rp,ry: root (or shared move frame) position and heading */
   solve(o,rp,ry,dt,opp,floorAt){this.ok=1;const v=o.v,s=this.s,st=this.st,ad=this.add;const qr=QA.setFromAxisAngle(T1.set(0,1,0),ry).clone();
     const P=st.P.set(v[0]*s,v[1]*s,v[2]*s).applyQuaternion(qr).add(rp),Q=st.Q.copy(qr).multiply(eq(QB,v[3],v[4],v[5]));P.y+=ad.y*s;
     const e=st.e;e[0]=v[6]+ad.b;e[1]=v[7]+ad.t;e[2]=v[8]+ad.s;e[3]=v[9]+ad.hp+this.lookP;e[4]=v[10]+ad.hy+this.look;e[5]=v[11];e[6]=v[12];e[7]=v[13];
-    let fu=1,F=this.fade;if(F){this.fT+=dt;fu=smooth(this.fT/this.fD);if(this.fT>=this.fD){F=this.fade=null;fu=1}else{P.lerp(F.P,1-fu);Q.slerp(F.Q,1-fu);for(let i=0;i<8;i++)e[i]=lerp(F.e[i],e[i],fu)}}
-    this.set('hips',P,Q);const p1=T1.copy(this.o.spine).applyQuaternion(Q).add(P).clone(),q1=Q.clone().multiply(eq(QB,e[0]*.45,e[1]*.4,e[2]*.45));this.set('spine',p1,q1);
-    const p2=T1.copy(this.o.chest).applyQuaternion(q1).add(p1).clone(),q2=q1.clone().multiply(eq(QB,e[0]*.55,e[1]*.6,e[2]*.55));this.set('chest',p2,q2);
-    const p3=T1.copy(this.o.neck).applyQuaternion(q2).add(p2).clone(),q3=q2.clone().multiply(eq(QB,e[3]*.45,e[4]*.4,e[5]*.45));this.set('neck',p3,q3);
+    let fu=1,F=this.fade;if(F){this.fT+=dt;fu=smooth(this.fT/this.fD);if(this.fT>=this.fD){F=this.fade=null;fu=1}else{const K=.075*(1-Math.exp(-this.fT/.075));F.K=K;P.lerp(MT.copy(F.P).addScaledVector(F.vP,K),1-fu);Q.slerp(MQ.setFromAxisAngle(F.ax,F.wv*K).multiply(F.Q),1-fu);for(let i=0;i<8;i++)e[i]=lerp(F.e[i]+F.vE[i]*K,e[i],fu)}}
+    const wg=this.sway(dt,P,qr).p;this.br+=dt*2.1;const bz=clamp(wg[2]*58,-11,11),bx=clamp(wg[0]*50,-9,9),bq=Math.sin(this.br)*.9,E0=[e[0],e[2],e[3]];
+    this.set('hips',P,Q);const p1=T1.copy(this.o.spine).applyQuaternion(Q).add(P).clone(),q1=Q.clone().multiply(eq(QB,(e[0]-bz+bq)*.45,e[1]*.4,(e[2]+bx)*.45));this.set('spine',p1,q1);
+    const p2=T1.copy(this.o.chest).applyQuaternion(q1).add(p1).clone(),q2=q1.clone().multiply(eq(QB,(e[0]-bz+bq)*.55,e[1]*.6,(e[2]+bx)*.55));this.set('chest',p2,q2);
+    const p3=T1.copy(this.o.neck).applyQuaternion(q2).add(p2).clone(),q3=q2.clone().multiply(eq(QB,(e[3]-bz*1.1-clamp(wg[1]*60,-10,10))*.45,e[4]*.4,e[5]*.45));this.set('neck',p3,q3);
     const p4=T1.copy(this.o.head).applyQuaternion(q3).add(p3).clone(),q4=q3.clone().multiply(eq(QB,e[3]*.55,e[4]*.6,e[5]*.55));this.set('head',p4,q4);
     const yawQ=QC.setFromAxisAngle(T1.set(0,1,0),ry+v[4]*D2R).clone(),qi=q2.clone().invert();
     const place=(F0,c,sg,arm,sh,out)=>{ // a limb target, in whichever frame the key named
@@ -68,7 +76,7 @@ class Rig{
     const fl=(x,z)=>floorAt?floorAt(x,z):rp.y;
     for(let i=0;i<2;i++){const a=this.arm[i],k=i?'R':'L',sg=a.sg,cp=T1.copy(a.cl).applyQuaternion(q2).add(p2).clone(),s0=T1.copy(a.sh).applyQuaternion(q2).add(cp).clone();
       const W=mix(k,I[k],sg,1,s0,_v());let pl=_v().set(v[I['e'+k]]*sg,v[I['e'+k]+1],v[I['e'+k]+2]);
-      let loc=W.clone().sub(s0).applyQuaternion(qi);if(F){loc.lerp(F.wl[i],1-fu);pl.lerp(F.pl[i],1-fu);W.copy(loc).applyQuaternion(q2).add(s0)}st.wl[i].copy(loc);st.pl[i].copy(pl);
+      let loc=W.clone().sub(s0).applyQuaternion(qi);if(F){loc.lerp(MT.copy(F.wl[i]).addScaledVector(F.vW[i],F.K),1-fu);pl.lerp(F.pl[i],1-fu);W.copy(loc).applyQuaternion(q2).add(s0)}st.wl[i].copy(loc);st.pl[i].copy(pl);
       const gy=fl(W.x,W.z)+.045*s;if(W.y<gy){W.y=gy}
       const L=a.l1+a.l2,up=clamp(loc.y/L,-.35,1),fw=clamp(loc.z/L,-.6,1),qc=q2.clone().multiply(eq(QB,0,-fw*sg*14,sg*(up>0?up*30:up*8)));this.set('clav'+a.c,cp,qc);
       const S=T1.copy(a.sh).applyQuaternion(qc).add(cp).clone();
@@ -78,7 +86,7 @@ class Rig{
       const cu=clamp(e[6+i],0,1)*.92+.08;const kp=T1.copy(a.k).applyQuaternion(qh).add(W).clone(),kq=qh.clone().multiply(QB.setFromAxisAngle(HZ,-sg*cu*1.45));this.set('f1'+a.c,kp,kq);
       this.set('f2'+a.c,T1.copy(a.k2).applyQuaternion(kq).add(kp),kq.clone().multiply(QB.setFromAxisAngle(HZ,-sg*cu*1.75)))}
     for(let i=0;i<2;i++){const a=this.legs[i],k=i?'q':'l',sg=a.sg,H=T1.copy(a.hp).applyQuaternion(Q).add(P).clone(),A=mix(k,I[k],sg,0,H,_v());
-      if(F)A.lerp(F.al[i],1-fu);st.al[i].copy(A);
+      if(F)A.lerp(MT.copy(F.al[i]).addScaledVector(F.vA[i],F.K),1-fu);st.al[i].copy(A);
       const g=fl(A.x,A.z),gy=g+.088*s,on=clamp(1-(A.y-gy)/(.16*s));if(A.y<gy)A.y=gy;
       let sp=v[I.k+i],tp=v[I.f+i];if(F){sp=lerp(F.k[i],sp,fu);tp=lerp(F.f[i],tp,fu)}st.k[i]=sp;st.f[i]=tp;
       const pl=_v().set(Math.sin((sp+9)*D2R)*sg,.0,Math.cos((sp+9)*D2R)).applyQuaternion(Q);
@@ -86,6 +94,7 @@ class Rig{
       const qs=this.rot[BI['shin'+a.c]],fw=T2.set(0,0,1).applyQuaternion(qs);fw.y=0;const up=T3.set(0,1,0).applyQuaternion(qs).y;
       const qf=qs.clone().multiply(eq(QB,28+tp,0,0));if(on>0&&up>.35&&fw.lengthSq()>.01){const yw=Math.atan2(fw.x,fw.z);qf.slerp(QB.setFromAxisAngle(T3.set(0,1,0),yw).multiply(eq(QC,tp,0,0)),on)}
       this.set('foot'+a.c,A,qf);this.an[i].copy(A)}
+    this.track(dt);
     // hair trails behind the head
     const g1=T1.copy(this.o.hair1).applyQuaternion(q4).add(p4).clone(),tip=T2.set(0,-.22*s,-.03*s).applyQuaternion(q4).add(g1).clone();tip.y-=.05*s;
     if(!this.hp||this.hp.distanceToSquared(tip)>1){this.hp=tip.clone();this.hv=_v()}if(dt>0){const n=Math.min(dt,.033);this.hv.addScaledVector(T3.copy(tip).sub(this.hp),130*n).multiplyScalar(Math.exp(-7*n));this.hp.addScaledVector(this.hv,n)}

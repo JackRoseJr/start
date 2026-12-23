@@ -112,5 +112,5 @@ const add=(k,a)=>{const s=SLOTS.find(q=>q[0]===k);s[2].push(...a)};add('str',['c
 GRAPPLES.push('facebuster','swingneck','fallaway','belly2belly','firemans','gutbuster','backslide');FINS.push('shortfuse','lightsout','catchday','signoff','major','wetpaint','cavein','curtain','safety','rockslide','badfortune');
 SLOTS.push(['out','Dive to the floor',['tope','plancha']],['slp','Standing hold from behind',['sleeper']]);DEFMOVES.out='tope';DEFMOVES.slp='sleeper';
 Object.assign(window,{PARTS,buildTaunt,tauntOf});
-setTimeout(()=>{const bad=[];for(const l of ROSTER){for(const k in l.moves)if(!MV[l.moves[k]]&&!COMBO[l.moves[k]])bad.push(l.id+'.'+k+'='+l.moves[k]);if(!MV[l.fin])bad.push(l.id+' fin '+l.fin);for(const k of['taunt','taunt2','win'])if(!TAUNT[l[k]])bad.push(l.id+' '+l[k])}if(bad.length)console.warn('missing moves',bad.join(', '))},0);
+addEventListener('load',()=>{const bad=[];for(const l of ROSTER){for(const k in l.moves)if(!MV[l.moves[k]]&&!COMBO[l.moves[k]])bad.push(l.id+'.'+k+'='+l.moves[k]);if(!MV[l.fin])bad.push(l.id+' fin '+l.fin);for(const k of['taunt','taunt2','win'])if(!TAUNT[l[k]])bad.push(l.id+' '+l[k])}if(bad.length)console.warn('missing moves',bad.join(', '))});
 })();
