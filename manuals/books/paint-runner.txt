@@ -1,0 +1,51 @@
+logo PAINT / RUNNER
+code pnt
+band #cfd3d6
+frame #8fa3b5
+deep #a3201c
+icon paint
+save Your levels and drops are kept in this browser.
+= story A Room With Nothing In It
+It was white. The floor was white and so were the walls, and it was not possible to say where one stopped and the other started.
+There was a bucket.
+What was in the bucket was blue, and the blue was springy. It landed on the floor and the floor became a trampoline. After that, the room was never going to be tidy again.
+= quest Finish the Picture
+fig 2
+Get to the frame at the end of each level. Between you and the frame there is a great deal of white, and it does nothing at all until you paint it.
+There are eight levels, with three drops to find in each.
+$ The levels show you where to go. How you get there is up to you.
+# Viewing the Screen
+screen 1
+1 8,4 Level: The name, your time and the drops you have found.
+2 50,14 Note: A word of advice, when there is something new.
+3 50,56 You: The one with paint on.
+4 54,45 A drop: Go and get it.
+5 73,45 Paint: This is red, so it is fast.
+6 50,94 Colors: The bright one is in your hand.
+7 97,4 Menu: And the way out.
+# Using the Controller
+controls
+& Paint: Aim, and throw. It spreads where it lands.
+& Last easel: Go back to the last one you passed.
+# Three Colors
++ spring Blue is Bouncy: It throws you up. The harder you land, the higher you go. Hold Down as you land to stop bouncing.
++ bolt Red is Fast: Run along it and jump off the end. That is how you cross the wide gaps.
++ hand Green is Sticky: Jump at a green wall and hold Up to climb. While you hang there, Paint shoots up the wall ahead of you.
+## Mixing them
+Red into blue: run fast, land on the blue, go a long way up **and** a long way along. Green on a pillar gives you somewhere to wait while you think.
+# Eight Pictures
+| Level | What it teaches |
+| First Coat | That you have a bucket |
+| Bounce House | Blue |
+| Red Line | Red |
+| Speed and Spring | Both at once |
+| Stick Around | Green |
+| Tri-Color | All three |
+| Metal Works | That gray metal cannot be painted. Look for what can |
+| Masterpiece | Everything you know |
+## The white room
+An open space with nothing to win and all the paint you want. Go there when a level has annoyed you.
+## Hints
+- Paint the tops of pillars. You will be glad of it when you come down.
+- Throw paint while you are in the air.
+- A drop is never out of reach. You are the wrong color.

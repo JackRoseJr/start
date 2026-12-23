@@ -1,0 +1,61 @@
+logo APEX / RALLY
+code apex
+band #c9c4b4
+frame #6b7d5a
+deep #8a1a1a
+icon helmet
+save Best times, ghosts and your season are kept in this browser. The game needs the internet the first time; "Download all game data" in Settings lets it run offline.
+= story Eleven Names Above Yours
+A rally is not a race against cars. It is a race against a road, a clock and eleven people who drove the same road before you.
+You will not see them. You will only see their times, at each split, in small and unkind numbers.
+The season runs from the mountain tarmac of Monte Carlo to the red gravel of Kenya, by way of the snow of Sweden and the black sand of Iceland. A co-driver sits beside you and reads the road aloud. He is the only person on the stage who knows what comes next.
+= quest Win the Championship
+fig 3
+Drive each special stage as fast as you can. Times add up over a rally, and points add up over the season.
+$ The ten quickest score 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1. A steady fourth is worth more than a fast tree.
+# Before You Start
+Choose **Stage** for a single run, or **Season** for four or eight rallies. A season is saved after every stage, so you can stop and come back.
+| Rally | Surface |
+| Monte Carlo | Mountain tarmac and hairpins |
+| Sweden | Snow, between banks of it |
+| Finland | Fast gravel and crests |
+| Wales | Forest gravel, often wet |
+| Kenya | Red gravel and dust |
+| Greece | Rough stone and heat |
+| Japan | Narrow tarmac in the trees |
+| Iceland | Black sand and lava |
+Chile and Sardinia make ten. There are also real roads from eleven maps.
+## Choosing a car
+There are 135, from top rally cars to vans and tractors. If the game runs slowly, turn on the Light versions.
+# Viewing the Screen
+screen 4
+1 50,7 Stage clock: Your time. The small number is how far you are ahead or behind.
+2 66,6 Position: Your place in the field, and the gap to the next driver.
+3 7,43 This corner: Direction and number, called out before you get there.
+4 7,55 Next corner: The one after. LONG and OPENS mean what they say.
+5 92,14 Map: The whole stage.
+6 78,89 Tyres: And your brakes and damage.
+7 92,90 Speed and gear: The lights fill as the engine revs.
+# Using the Controller
+controls
+& Handbrake: For hairpins. Pull, wait, throttle.
+& Next, previous view: There are 325 of them. The default view is one press away.
+# Reading Pace Notes
+Notes come in the same order every time: direction, then number, then anything you ought to know.
+| Number | How fast |
+| 1 and 2 | Slow. Brake early |
+| 3 and 4 | Middling. Brake a little, then drive through |
+| 5 and 6 | Fast. A lift may be enough |
+Listen to the note **after** the one you are driving. By the time you hear a corner you are in, it is history.
+# What the Car Is Doing
++ tire Tyres: Each surface wants its own. Snow on tarmac tyres is a short story.
++ spring Suspension: Let the car settle before you ask for anything else.
++ fan Turbo Lag: The power arrives a moment after your foot does. Press early.
++ wrench Damage: It is not only for show. Look after it until service.
++ rain Weather: Storms, fog, night and every season. Fog hides the road, so trust the voice.
+# Hints for the Service Park
+- Slow in, fast out. It is boring, and it is quicker.
+- Drive the first rally to finish, not to win.
+- Race your ghost on a stage you like until you know it by heart.
+- Photo mode is in the pause menu. Use it before the tree, not after.
+- Three splits in green are a good reason not to try anything clever.

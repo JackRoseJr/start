@@ -1,0 +1,66 @@
+logo LIVING / ROUGH
+code livi
+band #b9925a
+frame #5f6a78
+deep #3a3f58
+icon house
+warn A serious game about homelessness. It includes cold, hunger, illness and people being unkind, and people being kind.
+save The game saves in this browser. Save and load are both on the phone.
+= story You Lost Your Home Last Night
+It is morning. You are on a bench, and it is cold, and you have what is in your pockets.
+There were fifty-six ways that this could have started. It may have been a job, or a landlord, or a letter that came to the old address. It does not matter very much this morning. What matters is water, and a meal, and somewhere to sleep.
+After that comes the long way back: ID, an address, a phone, work, savings, and a door that is yours.
+" "The doors are open.
+" Nobody minds if you only came in to sit."
+= quest A Door of Your Own
+fig 1
+Look after yourself today, and get one step further on tomorrow.
+Your journal calls the long part **The Way Out**. Each step is done at a counter, in some building, during its hours. None of them is hard. All of them take longer than they should.
+$ Cold and thirst do the damage long before hunger does. Drink first.
+# Before You Start
+Choose where you are. Each town has its own weather, places, opening days, buses and people.
+| Town | Bear in mind |
+| A river city | The most services, and the most police |
+| A fishing port | Wind |
+| A desert highway town | The danger is heat. Drink before you are thirsty |
+| A ski town | Beautiful, dear and very cold |
+| A farm market town | Work with the seasons |
+| A freeway suburb | Everything is a long way from everything |
+# Viewing the Screen
+screen 3
+1 12,5 Next step: What you are trying to do, and where.
+2 94,5 Clock: The time and date. Most things depend on it.
+3 95,14 Money: All of it.
+4 11,95 How you are: Food, water, warmth, rest, washing, health and mood.
+5 93,87 Map: The streets round you.
+6 50,61 You: In what you own.
+7 47,64 A friend: If you are lucky, and have something to share.
+# Using the Controller
+controls
+& Walk to your goal: You walk there along the pavements by yourself.
+& What can I do here: Use this a lot. There is nearly always something.
+# Your First Day
+- Find water. Public restrooms and the library have it.
+- Eat. The soup kitchen, the food bank and the community fridge keep different hours.
+- The queue for a shelter bed forms at **6 PM**. Be early.
+- Go to the Outreach Office, and ask what they need from you.
+- Sit in the library when it rains. It is what it is for.
+## Getting by
++ can2 Collecting: Cans from bins, cashed in at the Recycling Depot.
++ wrench Day Labor: Leaves the Job Center at **6 AM**. Not five past.
++ note Busking: If you have an instrument. A guitar earns more than a harmonica.
++ hand Asking: Downtown pays best, and is watched the most.
++ medkit The Free Clinic: Go before it is bad.
+# The Way Out
+| Step | What it takes |
+| ID | Patience, and the right building |
+| An address | A caseworker can help with this one |
+| A phone | A second-hand one, and a SIM |
+| Work | Clean clothes, and being there on time |
+| Savings | A bank account. A little each week |
+| A lease | Rent, a clean week, and a signature |
+## Small things
+- Your journal keeps thirty small victories. They count.
+- A stray dog hangs about near the Outreach Office. Bring food, and do not rush it.
+- People remember you. Say thank you.
+! The game is set in invented towns. If this is happening to you or to somebody you know, a local outreach service or library can tell you where to start.

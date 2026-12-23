@@ -1,0 +1,52 @@
+logo olly olly / OXEN / FREE
+code oxen
+band #b8a556
+frame #7a6d3c
+deep #4a3a0a
+icon ghost
+warn Contains jump scares, sudden loud sound, flickering light, and themes of grief and a missing child. An option reduces flashing and shake.
+save Your chapter is kept in this browser.
+= story Ninety-Eight, Ninety-Nine
+There was a carpet shop, and an afternoon to fill, and your little brother wanted to play hide-and-seek. You were the big one. You counted.
+You got to a hundred. You said _ready or not_. You looked for a while.
+That was twelve years ago.
+There are some rooms, behind other rooms, where the lights hum and the paper is yellow and it is always about ten past four. Something in there heard you start. Nobody ever told it that the game was over. It is still counting.
+" READY OR NOT
+" HERE I COME
+= quest Find Him
+fig 4 right
+Go through ten chapters and find out what happened. The rooms are laid out differently each time that you start a new game, so there is no use in asking anybody the way.
+There are three endings. Which one you come to depends on you.
+$ While it counts, it covers its eyes and leaves you alone. **At a hundred it comes looking.**
+# Before You Start
+Choose one of three difficulties. If this is your first time, choose the gentlest. It is quite enough.
+- Put your headphones on. It counts aloud.
+- Turn the brightness up until you can only just see the wall.
+- Reduce flashing and shake in Settings, if you need to.
+- The game still works if your browser has 3D graphics switched off.
+# Using the Controller
+controls
+& Run (loud): Do not, unless you have to.
+& Camera light: A look. It costs battery, and it can be seen.
+& Call out, find the way: He may answer. Something else may.
+& Fly through walls: For looking round. Press it again to land.
+# How to Hide
++ door Wardrobes: Get in, shut the door and hold your breath when it is close.
++ block Desks: Get under. It checks, but it does not check hard.
++ car Cars: Get in the back. Stay low.
++ eye Being Seen: If it saw you go in, that is not hiding. Break its line of sight first, and **then** hide.
+## Counting
+Listen to the number. Under fifty, look for things. Over seventy, look for somewhere. At ninety, be in it.
+# Who Else Is Down Here
+@ s0:59,54,18 The One Who Counts: Tall. It does not want to hurt you. It wants to find somebody, and it is so very glad when it does.
+@ s1:53,56,16 Something on the Carpet: It uses the same corridors as you do.
+@ ghost Sheets: They do not move while you look at them. That is the only rule they have.
+## Notes left by others
+- Read everything. Somebody was here before you, and his spelling is not good, but his advice is.
+- Noise brings it. That can be useful, if the noise is not you.
+- You can always call out. It does you good to hear his name.
+# Twenty-Five Strange Things
++ duck Things That Do Not Belong: There are twenty-five of them. The rooms can only make more room, and nothing down here could have thought of a duck. Somebody carried each of these in.
++ book The Book: Open Strange Things from the menu to read about the ones that you have found.
++ wind Fly Mode: Go straight through the walls, if you would sooner explore than hide.
+! It is only a game of hide-and-seek. Stop when you want to. It will still be counting tomorrow.

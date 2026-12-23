@@ -1,0 +1,62 @@
+logo TIME / SERVED
+code time
+band #b8a070
+frame #6c757c
+deep #7a3408
+icon lock
+warn A serious simulation of arrest, trial and prison life. It is not legal advice, and its state rules are approximations.
+save Your case, career and photos are kept in this browser.
+= story The Board Shows Your Name
+It takes about four minutes to be booked. You stand in front of the lines on the wall and hold a board. The board shows your name as you type it.
+After that it takes as long as it takes. There is a first appearance, and bail, or no bail. There are motions. There is a plea offer, which is good until Friday. There may be a trial.
+Then there is a number of days, and a wall to scratch them on.
+" "Every day in here is a day you can use.
+" Don't waste it."
+= quest Two Uniforms
+fig 0 right
+**As a prisoner**, you go through the whole process and then serve the time, one day after another on a real calendar. Get out sooner if you can, and in one piece whatever happens.
+**As a correctional officer**, you work the shifts, run counts and rounds, answer requests, handle incidents and earn promotions.
+$ Nothing here is a race. Time will pass if you do nothing. It goes better if you do something.
+# Your Case
+Choose a state and a charge, or leave it to chance. There are 50 states, 293 facilities and 500 charges.
+| Stage | What you decide |
+| First appearance | Who speaks for you |
+| Bail | Pay it, argue it or wait |
+| Motions | What the jury will be allowed to hear |
+| Plea offer | Certainty, or a chance |
+| Trial | Whether to speak. The jury is told not to hold silence against you |
+| Sentencing | What you say, last of all |
+! It is randomized. The same charge can end in very different ways, and that is partly the point.
+# Viewing the Screen
+screen 1 This is the dayroom, on day 47 of 300.
+1 6,7 Clock: The time and date. Things happen when they are scheduled to.
+2 8,13 Your sentence: Days served, days in all, and the day you go home.
+3 12,20 How you are: Health, stress, hunger, hygiene, standing and family.
+4 12,27 What is next: Where you have to be, and when.
+5 90,16 Map: This unit.
+6 11,95 Time: Rewind, pause, normal, ten times, sixty times or skip.
+7 80,95 Your things: Go to a place, belongings, tablet, case file, calendar and camera.
+# Using the Controller
+controls
+& Faster, slower: Ten times is comfortable. Sixty is for February.
+# Doing the Time
++ bowl Meals and Commissary: Eat when it is offered. Buy the rest with what you earn.
++ wrench Work: A job passes the hours and pays a little. The little adds up.
++ books Programs: Classes and treatment lower your security score, and parole boards read the list.
++ phone Phone and Tablet: Call home. Family ties are a meter for a reason.
++ page Appeals: They have deadlines. Missing one is the same as losing.
++ people Other People: A thousand inmates, each with moods and routines. Mind your own business until somebody makes it yours.
+## Your classification
+A score decides how closely you are held. Good conduct and finished programs lower it at each six-month review. Write-ups raise it.
+| Score | Level |
+| 0 to 11 | Minimum |
+| 12 to 15 | Low |
+| 16 to 23 | Medium |
+| 24 and over | High |
+# Working the Other Side
+fig 3
+- **Counts** come first. If the number is wrong, nothing else happens until it is right.
+- **Rounds** are for looking at people, not at doors.
+- **Requests** are small to you and large to them. Answer them.
+- If someone is not well, stay, listen, and then refer them to mental health.
+- Do it properly for long enough and somebody will promote you.

@@ -1,0 +1,65 @@
+logo GATEPOST / 83
+code gate
+band #a9b0a6
+frame #5f7a5c
+deep #2f4a2e
+icon gate
+save Your best times are kept in this browser. The game also works offline.
+= story Breathe In
+It is 1983. The roads are narrow, the walls are stone, and nobody has thought to widen anything.
+On thirty roads in six regions, a rally coupe is about to be driven faster than the people who built the gates had in mind. Each gateway was made for a horse and cart, and the car is very nearly as wide.
+Get through and your co-driver will tell you how many centimetres were left, and how fast you were going. He will also tell you what he thinks of you.
+" "Dear God!"
+" 19 cm to spare at 131 km/h
+= quest The Works Time
+fig 5 right
+Drive each stage from start to finish as quickly as you can. Every stage has a **works time** to chase, and every one can be driven in both directions.
+There are no other cars on the road. There is the clock, the weather and the masonry.
+$ Every stage has at least one stone gateway barely wider than the car. Slow down for it once. Then find out how little you needed to.
+# Before You Start
+Pick a region, a stage, a direction and the weather, then choose how much help you would like.
+| Region | What it is like |
+| The Isle | Green lanes between stone walls |
+| Skerry Coast | Cliff-top roads and squalls |
+| Carrick Forest | Fir trees and gravel |
+| High Passes | Alpine tarmac with long drops |
+| Vinterskog | Packed snow |
+| Costa Serra | Dry southern hills |
+## Driving help
+There are three levels. The highest one steadies the car for you. The lowest leaves everything to your hands and feet, and to your conscience.
+## Gears
+Choose automatic, or manual and change with [RB] and [LB].
+# Viewing the Screen
+screen 0 The view is from between the seats, as it was in 1983.
+1 5,5 Clock: Your time on the stage. At halfway it shows how you compare.
+2 44,7 Next corner: What is coming, as an arrow and a number.
+3 50,33 Remark: How much room there was, and what your co-driver thought.
+4 75,95 Notebook: The real notes for the road ahead, read aloud as you go.
+5 90,91 Speed: And the gear you are in.
+6 34,75 The driver: Those are your hands. Look after them.
+# Using the Controller
+controls
+& Back on the road, +5 seconds: For when the road and the car have parted company.
+& Change the picture: Modern, film or 1983 tape.
+# Listening To Your Co-Driver
+He speaks early, so listen to the end of the note. A corner has a **direction**, a **number**, and sometimes a warning.
+| He says | He means |
+| Hairpin | The slowest corner there is |
+| Low number | Slow. Brake in a straight line first |
+| High number | Fast. Lift, or do not |
+| Long | It goes on for longer than you expect |
+| Tightens | It gets worse before it gets better |
+# Three Ways To Slide
++ tire Tarmac: Grips hard, then lets go all at once. Be smooth.
++ block Gravel: The car moves about under you. Turn in early and let it.
++ snow Packed Snow: Do everything sooner than feels right, and more gently.
++ rain Weather: Rain and snowfall change all three. The first corner will tell you by how much.
+## The handbrake
+It swings the tail round a hairpin. Use a touch. Anywhere else it swings the tail into a wall.
+# Hints From the Notebook
+- Straighten the car before a gate, not in it.
+- Look past the gate at where you are going, not at the posts.
+- The bonnet view makes a gap look wider. It is not.
+- Watch the replay from the roadside. You will see how much road you did not use.
+- Try a stage backwards. It is a new road.
+fig 7

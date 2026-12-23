@@ -1,0 +1,56 @@
+logo WHERE THE / RIVER / TURNS
+code rivr
+band #d28a4a
+frame #7f8f5a
+deep #7a2f10
+icon leaf
+save Your journey saves by itself in this browser. Save JSON on the screen gives you a copy to keep.
+= story A New Map Every Season
+The river makes a new map each season, and somehow it never seems lost.
+It begins at a shore where every pebble is round, because the water has been patient with them for a very long time. It goes in through a wood where the bees work the foxglove as if each flower were the only one. It climbs, it freezes, it comes down the other side. People live along it here and there.
+Oru, who keeps the boathouse, says that the lake has six seasons, not four. He may be right. It is his lake.
+You are going to follow the river. That is the plan, and there is no hurry about it.
+= quest One Bend After Another
+fig 2 right
+There are 162 places on the journey. Some ask you to solve something. Some ask you to stand your ground. Some only ask you to sit for a while.
+$ When you are not sure what to do in a place, stop and look at it. That is quite often what it wanted.
+# Before You Start
+| Way to go | What it is |
+| The journey | From the shore upwards, one place at a time |
+| Explore the forest | Forage, gather and make what you need |
+| Tend a garden | Prepare the beds, plant, water and wait |
+| Be an animal | The same valley, lower down |
+| A quiet walk | Only that |
+**Friendly mode** takes the pressure off. Turn it on if you came here to rest.
+# Viewing the Screen
+screen 2
+1 10,3 Health: The red bar.
+2 10,6 Breath: The blue one. Skills use it.
+3 11,11 You: What you are carrying, and the skill that is ready.
+4 50,5 What this place asks: Read it, or do not and find out.
+5 94,7 Map: Where you are on the river.
+6 50,54 You again: In a scarf.
+7 54,43 Something to use: Walk up to it and press Interact.
+# Using the Controller
+controls
+& Skill: A few to learn. Change between them as you like.
+& Dodge: Often better than striking.
+# What the River Asks
++ gears Puzzles: Levers, channels, cairns and whistling stones. Turn each cairn to face where its shadow points.
++ shield Wardens: Old creatures guard some of the bends. You can stand your ground, or find what soothes them.
++ house Shelters: Raise one with what is lying about. The next person will be glad of it.
++ people Travelers: They remember help. They also remember being listened to.
++ paw Animals: Give them room and they will give you room.
++ chair Sitting: Some places have nothing to do in them. Do not skip these.
+# The Seasons
+Spring floods the paths. Summer dries them. Autumn makes the leaves clink when they fall, and winter slows every step.
+| Season | Bear in mind |
+| Spring | Shallow water drags at your feet. The boardwalk is faster |
+| Summer | Good growing weather |
+| Autumn | Red and gold, and easy to get lost in |
+| Winter | Stop fighting the snow, and your feet get warmer |
+fig 1
+## Hints
+- Read the carvings. Other travelers have been stuck here too.
+- Better to be gentle first. You can always be fierce afterwards.
+- Look behind you now and then. The valley is worth seeing from both ends.

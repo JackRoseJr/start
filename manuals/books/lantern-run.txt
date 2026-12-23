@@ -1,0 +1,48 @@
+logo LANTERN / RUN
+code lrun
+band #b9a45c
+frame #5b6fa0
+deep #2a3572
+icon torch
+save Your beacons, embers and settings are kept in this browser.
+= story Good Morning, Little Lamp
+For a thousand years the Great Lantern lit every window in Emberhollow, and five Beacons carried its flame to the far corners of the realm.
+Then they went out, one after another, and nobody has slept well since. Queen Rime used to sing the blizzards to sleep each night. Now she sings nothing, and the storm never stops.
+Wick is the lamplighter. He is short, and his hat is not. He has one lantern left, and it is his job.
+" "Keep your lantern high, Wick."
+= quest Five Beacons
+fig 0
+Cross five lands of four levels each and light the Beacon at the end of every one. Each Beacon has someone standing in front of it.
+$ Every trap flashes, shakes or has a sign before it hits you. If something got you, look again. It did say.
+# Viewing the Screen
+screen 0
+1 5,4 Hearts: How many knocks you can still take.
+2 5,10 Sparks: The small lights along the road. Pick up all of them for a badge.
+3 5,15 Flare: How much light you have ready. It fills again.
+4 50,4 Clock: Seconds. Hurry a little.
+5 93,5 Embers: Three are hidden in every level. The map keeps count, up to sixty.
+6 44,68 Wick: The one in the hat.
+7 38,56 Lamp: Flare beside it to light it.
+# Using the Controller
+controls
+& Flare: Lights lamps, wakes platforms, frightens things that like the dark.
+& Run: Hold it for long jumps.
+# The Five Lands
+@ leaf Mossglen Meadows: Mushrooms, rickety bridges and a great many springs. Thornback keeps the Green Beacon.
+@ snow Frostmarch Peaks: Ice is slippery, so start stopping early. Icicles fall when you walk under them. Queen Rime keeps the Blue Beacon.
+@ fire Cinder Caverns: It is dark, so light the lamps to see. Geysers warn you before they go. Old Basalt keeps the Red Beacon.
+@ cloud Skyreach Isles: Wind pushes you, and clouds crumble. Do not stand still. Gale keeps the White Beacon.
+@ gears The Hollow Clockworks: Belts, crushers and saws. Wait for the crusher to rise. The Violet Beacon is at the top.
+# Signs Along the Road
+| The sign says | So |
+| Spikes hurt | A short hop is enough |
+| These platforms fall | Keep moving |
+| Low ceiling | Keep your jumps short |
+| Water | Hold Jump to swim, and watch your air |
+| Watch the edge | Something is coming |
+| Mud | It slows you down, and you jump lower |
+## Hints from the lamp-post
+- Missed a long jump? Jump earlier, or hold Run.
+- A flare can block a bolt.
+- There are 99 art styles on the title menu. One of them will be yours.
+- Hard mode opens when you finish. So does a very smug feeling.

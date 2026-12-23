@@ -149,6 +149,7 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `about` | Paragraphs, one per list item |
 | `controls` | Rows of `["Action", "Controller", "Keyboard"]` |
 | `credits` | Credits and licenses |
+| `manual` | Path to the game's instruction book, such as `manuals/books/my-game.txt` |
 | `exit` | `"own"` when the game has its own way back, so the library's Back button stays out of the way |
 | `page` | `"full"` opens the game on a page of its own instead of inside the library, for games that cannot run in a frame |
 | `action` | Button word for something that is not a game, such as `"Open"`; play time is then not shown |
@@ -168,7 +169,12 @@ A game where the mouse is busy can hide the floating Back button while you play,
 parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ```
 
+## Instruction books
+
+Every game has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on a game's page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
+
 ## Credits
+- The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
 
 - Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository. Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.

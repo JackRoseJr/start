@@ -1,0 +1,52 @@
+logo PET / VERSE
+code petv
+band #d99a7a
+frame #6f9a98
+deep #1f5a58
+icon dog
+save Your house, animals and stories are kept in this browser.
+= story The House By the Sea
+The house had been empty for years. It has a porch, a garden, a view of the water and a great many rooms for one person.
+Echo came first. She is an African grey parrot, thirty years old, and she was given up when her owner moved to a care home. Every evening, at the same time, she says: "Goodnight, Harold."
+You did not have the heart to correct her.
+After her came Clover, who had been somebody's idea of an Easter present, and then Mochi, and after that you stopped counting and bought a bigger bag of everything.
+= quest A Tale For Every Kind
+fig 2 right
+Fill the house and its garden with animals, from huskies to deer, and look after them.
+**Story mode** has a different tale for each of twenty-eight kinds of animal. **The sandbox** has unlimited coins, every breed, and the weather is up to you.
+$ Not every animal is meant to stay. Some of the best endings are the ones where you open the gate.
+# Viewing the Screen
+screen 1
+1 33,5 Clock: The day and the time. The buttons beside it make it go faster.
+2 9,22 Your animals: Press one to go to it. The green line is how it is doing.
+3 9,94 Adopt a pet: There is room.
+4 24,72 Who this is: Name, breed and age, and how hard they are to look after.
+5 50,81 Needs: Food, water, energy, play, cleaning and company.
+6 50,88 Care: Feed, water, play, pet, bath, brush and the rest.
+7 95,58 Camera: Turn, zoom and centre.
+# Using the Controller
+controls
+& Choose a pet: Or press its name in the list.
+# Hands-On
++ bowl Feeding: Hold the bag over the bowl, and pour. Fish want a pinch, and no more.
++ water Water: Tip the jug over the bowl.
++ soap Bath: Lather up, then hold the shower over them until the bubbles have gone.
++ question Puzzles: For a clever animal, finding the food is half of the meal.
++ boot Walks: Dogs, mainly. Take a bag.
++ leaf Wild Ones: As little petting as you can manage, and as much health.
+# In the Clinic
+| Step | What you do |
+| Examine | Look and listen. Ask what has changed |
+| Test | Only what will tell you something |
+| Diagnose | Choose what fits everything you have found |
+| Treat | Then see whether you were right |
+## The encyclopedia
+It covers every species: where they come from, what they eat, and which of them ought not to be pets at all.
+# What They Are Telling You
+| You see | It means |
+| A rabbit jumps and twists | A binky. Joy |
+| A guinea pig jumps straight up | Popcorning. Also joy |
+| A fawn, alone in the grass | She is usually not lost. Her mother is feeding, and will be back |
+| A hamster in a cold room, very still | Warm the room |
+! In real life, wild animals need a licensed rehabilitator. This is a game about being kind, not a handbook.
+fig 0

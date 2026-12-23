@@ -1,0 +1,53 @@
+logo THREAD / BARE
+code thrd
+band #a99a86
+frame #5c5670
+deep #362c4c
+icon needle
+save There are three save slots, kept in this browser.
+= story Through the Floorboards
+Patch is a rag rabbit. He belongs to Wren, who is asleep, with one arm out of the covers and the lamp still on.
+In the night he slipped off the bed, rolled across the nursery and fell through a gap in the floorboards. He landed on cold stone, a very long way down, under a ceiling painted with stars.
+Below the nursery there is a kingdom of forgotten toys, built in the cellar, the walls and the attic. They have nobody left to belong to, so each of them has been told to belong to something. There are thirty kingdoms, and each one says that it holds the Long Seam: the single thread that runs up through the house to the nursery.
+They would all like Patch to stay. The lamp will not last for ever.
+= quest Home Before the Lamp Goes Out
+fig 2 right
+Climb the house from the cellar to the nursery. Every kingdom has its own rules about who belongs, and somebody in charge who made them up.
+Find what they have hidden, get past whoever is in charge and take back a piece of the Long Seam.
+$ You do not have to beat everybody. Patch is small, quiet and grey. Use it.
+# Viewing the Screen
+screen 0
+1 5,5 Stitches: Your health. Three hearts to begin with.
+2 5,10 Spools: Thread. It mends you, and it pays for things in the sewing box.
+3 7,14 What you need: The thing this kingdom has hidden.
+4 41,74 Patch: The ears are the easiest bit to see.
+5 52,68 Thread: Pick it up. You will need it.
+6 94,61 This way: An arrow to what you are looking for, and how far it is.
+7 50,97 The way: How far along the kingdom you have come.
+# Using the Controller
+controls
+& Toss: Throws a squeaker. Toys turn to look at the noise.
+& Mend: Hold it. It costs five spools and sews back one stitch.
+& Use: Read it, take it or hide in it.
+# What Patch Learns
+Patch picks up new tricks on the way. Each of them opens places that were out of reach.
++ ball Squeaker Toss: Throw it, and go the other way.
++ spring Spring Stuffing: Jump again in mid-air.
++ wind Loose-Thread Dash: Dart forward through the air.
++ hand Velcro Paws: Cling to a wall, slide down it and spring away.
++ rabbit Ear Glide: Hold Jump while falling, and come down on your floppy ears.
++ heart Heavy Heart: Press Down in mid-air to slam into the ground. It stuns toys nearby, even the heavy ones.
+# The Sewing Box
+| Upgrade | What it is for |
+| Extra Stitching | One more stitch of health |
+| Bouncier Stuffing | Every jump reaches a little higher |
+| Felt Soles | Toys must be closer to spot you |
+| Long Thread | Longer dashes, and ready again sooner |
+| Long Thread | More for each spool |
+| Quick Needle | Mending is faster and costs less thread |
+| Spool Magnet | Thread comes to you |
+## Hints from those who walked away
+- Watch which way a toy faces before you move. They are not clever, but they are patient.
+- In a boss fight, a squeaker stings a foe that has left itself open.
+- Mend before the big door, not behind it.
+- At the top of the attic there is a museum with one long shelf. Take the time to read it.

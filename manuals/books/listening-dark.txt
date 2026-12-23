@@ -1,0 +1,58 @@
+logo THE / LISTENING / DARK
+code list
+band #8f9296
+frame #4a525a
+deep #26303a
+icon bat
+warn Very dark, with sudden sounds. Best with headphones.
+save The story, verses and best descents are kept in this browser.
+= story The Water Came Up
+There was a colony in the roof of a cave, and at dusk all of them used to sing.
+One night the water came up. It was quick, and it was dark, and in the morning there was one small bat holding on to the rock at the mouth of the cave, and no singing at all.
+His name is Quill. He can hear two voices, a long way down, answering one another. They sound too frightened to stop.
+" "If you find them, bring them home, Quill.
+" Every one."
+= quest Call, and Look Quickly
+fig 1 right
+You cannot see in here. You can only call, and the cave appears for a second as the sound goes by.
+Gather the violet shards to open the way down. Find the six who were lost, and send them home.
+$ What you see is where things **were**. They have moved since.
+# Before You Start
+| Way in | What it is |
+| Story | Seven chapters, down to whatever is at the bottom |
+| Descent | One new cave each day, the same for everybody |
+| Endless | As deep as you can go |
+Choose Gentle, Standard or Cruel. Then put your headphones on.
+# Viewing the Screen
+screen 0
+1 4,4 Wings: How many knocks you can take.
+2 3,8 Moths: How many you have eaten. They mend a wing.
+3 93,4 Shards: Found, and still to find.
+4 50,49 Quill: You, and the only thing that you can always see.
+5 72,30 The wall: Drawn by your last call. It fades.
+6 91,36 A glint: Something worth flying to.
+# Using the Controller
+controls
+& Call, hold to call farther: A short chirp is quiet and close. A long call reaches far, and wakes what is listening.
+& Glide silently: Nothing hears you. You do not hear much either.
+& Dart: Quick, and a bit noisy.
+# Listening
+Little arcs around Quill point to every sound that he hears. A friend, a drip and a hunter all sound different. Learn which is which while it is still easy.
++ gem Violet Shards: Song-glass. The elders grew it to hold their voices. The way down opens only to a full chord.
++ moth Moths: Eat one to mend a wing.
++ scroll Lost Verses: Four of them hide in nooks. They are for the patient. Carry all four to the bottom.
++ shadow Hunters: They go to where they last heard something. So make a sound, and be somewhere else.
++ ghost The Mute: It drifts through stone, and swallows every echo that it touches.
+# Places on the Way Down
+| Place | What it is like |
+| The Mouth | Air, and a little light |
+| Dripping Gallery | Never quiet |
+| Root Hollows | Tuned by wings and breath |
+| The Drowned Choir | Water, and something under it |
+| Saltworks | Even your wingbeats come back too loud |
+| Bone Garden | Go through quickly |
+## Hints
+- Call, then move. Never call twice from the same place.
+- Between caves you may choose a gift, such as Far Call, Soft Wings or Moth Lure. Choose for how you fly.
+- When it is truly silent, stay still.
+fig 2

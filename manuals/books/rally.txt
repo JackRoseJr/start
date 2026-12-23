@@ -1,0 +1,56 @@
+logo RALLY!!
+code rally
+band #7fa3c8
+frame #7c8f58
+deep #1b3f86
+icon car
+save Best times, ghosts and options are kept in this browser.
+= story Somebody Lives On This Road
+Every course in Rally!! is a real road. People drive to work on them. There is one in every county of West Virginia, and more in Maine, Montana, Mississippi and the rest, all seventy-eight municipalities of Puerto Rico, and a few places with no address at all.
+You can follow the Hāna Highway round the edge of Maui, climb Mount Washington in the fall, drive under the northern lights in Greenland, or haul coal past the penguins in Antarctica.
+None of it was built for what you are about to do.
+= quest Seven Hundred and Forty Roads
+fig 4
+Pick a road and drive it from one end to the other, faster than last time.
+**Time trial** puts you against your own ghost. **A rally** strings five courses together, and damage carries over from one to the next.
+$ Your co-driver reads every corner before you see it. Drive the road he is describing, not the one you were expecting.
+# Before You Start
+Choose where, then what.
+| Vehicle | What it is good at |
+| Rally car | Everything, if you are |
+| Pickup | Gravel, mud and forgiveness |
+| Coal truck | Eleven tonnes. Going downhill |
+| Family minivan | Surprising people |
+There are twelve in all. Each has its own weight, power and grip.
+## If you use a steering wheel
+Plug it in, click the game once, then press any button on it. Most USB wheels work, and so do the usual controllers.
+# Picking a Road
+| Where | What to expect |
+| West Virginia | Hollows, ridges and bridges, from Clendenin to Cottonhill Mountain |
+| New England | Lakes, mountains and leaves |
+| Nebraska and South Dakota | Sandhills and a lot of sky |
+| Montana and Wyoming | High country, often in snow |
+| Puerto Rico and Hawaii | Green, steep and wet |
+| Greenland and Antarctica | Ice. Bring patience |
+| World stages | Five invented roads, from an Alpine pass to the Soda Plains |
+fig 1
+# Using the Controller
+controls
+& Recover to road: Puts you back on it, pointing the right way.
+& Horn: Somebody lives here.
+# How Each Surface Behaves
++ tire Pavement: The most grip, and the least warning.
++ block Gravel: Turn in early. The car goes where it was pointed a moment ago.
++ water Mud: Keep the wheels turning and your hands quiet.
++ snow Snow: Half the speed, twice the distance.
+## Weather
+Snow, fog, night and storms can come to any of them. In fog, slow down until you believe the notes.
+## Hills
+A heavy truck going down a mountain does not care about your brakes. Use the gears.
+# Hints From the Passenger Seat
+- Brake while the wheels are straight, then turn.
+- In a rally, the third road is where people get tired. Be careful on the third road.
+- Try all seventeen views. The driver's seat is the hardest and the best.
+- A clean run at eight tenths beats a wild one at ten.
+- Watch the replay to see where the time went.
+fig 10

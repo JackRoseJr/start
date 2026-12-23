@@ -1,0 +1,48 @@
+logo DEEP / SIGNAL
+code sgnl
+band #4faf8c
+frame #3a6b58
+deep #0c4a34
+icon ping
+warn Dark, with a hunter and sudden sounds. Best with headphones.
+save The depths you have reached are kept in this browser.
+= story Someone Is Still Transmitting
+The city went under in one night. Nobody has been back, because there is nothing to see. There is no light down there at all.
+There is a signal, however. It comes from the very bottom, and it has not stopped since the water closed over the roofs. Somebody is still sending it.
+You will be able to make a sound and watch where it goes. You will not be the only one listening.
+= quest Five Depths Down
+fig 0 right
+Collect the memory cores at each depth to go down to the next. There are five, and whoever is transmitting is under all of them.
+A ping lights up the streets as the sound passes over them. A few seconds later the picture fades.
+$ It is blind. It swims to the last sound it heard. So ping, move off quietly, and let it find an empty street.
+# Viewing the Screen
+screen 1 The red shape in the middle is not a street lamp.
+1 5,6 Air: Seconds left.
+2 4,16 Signal cores: One mark for each. They fill in as you find them.
+3 16,19 Flares: How many you have left to throw.
+4 6,75 Map: What you have pinged so far.
+5 50,50 The hunter: Red, because it growled back.
+6 77,40 The streets: As they were when the sound went by.
+# Using the Controller
+controls
+& Ping: Cores chime back. The hunter growls back.
+& Throw a flare: It makes a noise where it lands, and not where you are.
+& Kick hard: Fast, loud and hard on your air.
+# What Makes a Noise
+| You do this | It hears |
+| Swim gently | Nothing |
+| Kick hard | You |
+| Ping | You, from a long way off |
+| Throw a flare | The flare |
+# Five Depths
+| Depth | What it used to be |
+| The Promenade | Where people walked in the evening |
+| The Fish Market | Narrow, with a great many corners |
+| Cathedral Row | Tall. Sound carries |
+| The Telephone Exchange | Where all the voices went through |
+| The Bell | The bottom |
+## Hints
+- Ping at a crossroads, not in an alley. You see more, and you have more ways to leave.
+- Throw a flare **behind** the hunter, not at it.
+- A chime you have heard once is still there. You need not ask it again.
+- If the growl is close, do not kick. Drift round a corner.

@@ -1,0 +1,62 @@
+logo DOING / TIME
+code doin
+band #d18a3e
+frame #8a7a5c
+deep #7a3408
+icon soap
+warn Comic violence, escapes and prison food.
+save The game saves every morning, in this browser.
+= story A Year Is Only Fifty-Two Soups
+The judge looks at you, looks at the paper, and gives you a year.
+You will serve it in five jails with ninety-nine other people. All of them have names, tempers and firm opinions about soup. One of them will be your cellmate. One will be your enemy. With bad luck it is the same one.
+The water tower outside the yard says GREYWATER. It has said it all year. You come to respect the commitment.
+Or do not wait. Big Roscoe says that there are bolt cutters under the weights in the gym. He wants one honey bun for telling you. For life.
+= quest Out the Front, or Over the Back
+fig 1 right
+**Serve the year.** Work a job, take classes, trade ramen, play War, write home, go before the parole board, and be in your cell when the doors roll.
+**The Big Night.** Break out in person, one jail at a time. There are five, and each is harder than the last.
+$ Respect is worth more than ramen. Ramen is easier to carry.
+# Life on the Inside
++ clock The Schedule: Doors open, doors close. Be on the right side when they do. The officers keep score.
++ bread Commissary: Soup, coffee and honey buns. Also the local currency.
++ cards War: The card game. Win a soup, win a little respect.
++ ball The Yard: Laps, hoops, pull-ups and actual sky. It is reached through the gym, at rec time.
++ letter Mail and Visits: Write home. People write back.
++ book Classes: The parole board likes a certificate. So might you.
+## Manners
+Mind your space. Walk into people and they take it personally. Run into them and they take it worse.
+# Viewing the Screen
+screen 0 This is The Big Night.
+1 11,6 Where you are: And under it, what to do next.
+2 50,7 The eye: How visible you are. Half shut is good.
+3 91,6 Dawn: When it comes, the night is over.
+4 91,10 Tries and soap: You have some of each. Not many.
+5 31,38 The way: An arrow over the thing you want.
+6 55,34 Officer: A question mark means he has heard something.
+7 89,89 Map: Dots are people. Cones are torches.
+# Using the Controller
+controls
+& Heavy punch, throw soap: In a fight it is a punch. On The Big Night it is soap.
+& Run: The floor squeaks if you run.
+# The Big Night
+fig 0
+- Down the tier, quietly.
+- Through the dayroom to the officers' desk, for the gym keys.
+- Across the gym, for the bolt cutters under the weights on the left.
+- Out of the yard door on the right, and over the yard under two searchlights.
+## Things that help
++ block Tables: Good for hiding under. That is their second job.
++ box Laundry Carts: Climb in with the laundry, and wait.
++ soap Soap: Throw it, and the officers go to where it landed.
+! If you are caught, days are added and good days are lost. But everybody on the tier saw how far you got.
+# Settling a Disagreement
+screen 1 Fights are up close, and officers are already on the way.
+1 13,8 You: When it is gone, you are lying down.
+2 87,8 Them: The same, the other way about.
+3 50,7 Officers: Seconds until they arrive. Be finished, or be innocent.
+4 11,20 Hits: How many in a row.
+| Move | When |
+| Jab | Often. It is quick and it sets up everything else |
+| Heavy punch | When they have just missed |
+| Block | When their shoulder moves |
+| Dodge | When blocking will not be enough |

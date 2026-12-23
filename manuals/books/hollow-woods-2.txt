@@ -1,0 +1,51 @@
+logo HOLLOW / WOODS II
+code hw2
+band #a9a3b8
+frame #59506e
+deep #33254a
+icon scarf
+warn A dark game with things that chase. It has flashes of lightning, which can be turned off in Options.
+save There are three save slots. Options can export them to a file and import them in another browser. The game also works offline.
+= story Halfway Through, the World Tears
+A boy with a scarf is walking home. It is raining a little. There is a wall, and an arch, and beyond the arch there ought to be more wall.
+Instead the air splits from top to bottom, with a white edge like torn paper. On the other side there is an orchard growing out of the sky.
+He could go back. But his scarf has already blown through.
+Every place he comes to has another one folded inside it. A sea of static. A clockwork sky. A country made of paper. None of them seem to know about each other. All of them seem to know about him.
+= quest Through the Tear
+fig 4 right
+There are five dark overworlds and ten levels in each. In the middle of every level, the world tears open, and the rest of it happens somewhere else.
+Get to the doorway of light at the end. How you do it is your own business.
+$ Anything that can hurt you is outlined in white. If it is not outlined, it is only looking.
+# The Ten Places
+| You start in | And come out in |
+| The Forest | The Upside Orchard |
+| The Caves | The Paper Deep |
+| The Ruins | The Clockwork Sky |
+| The Factory | The Static Sea |
+| The Frozen Peaks | The Glass Dream |
+fig 1
+# Using the Controller
+controls
+& Grab, pull, use a lever: Hold it on a crate and walk away to pull.
+& Zoom: Step back and look at the whole puzzle.
+# Moving Things About
++ crate Crates: Walk into one to push it, and hold Grab to pull. They make steps, bridges and weights.
++ gear Levers: Something moves. Go and find out what.
++ ladder Ladders and Ropes: Climb with up and down. Jump to let go.
++ leaf Vines: Run and jump at the glowing knot. Let go at the top of the swing.
++ lantern Lanterns: They light as you pass, and bring you back if you fall.
++ shadow Sleepers: Some of the monsters are asleep. Crouch, and leave it that way.
+# Three Medals for Every Level
+| Medal | How to earn it |
+| Fireflies | Find all four |
+| Swift | Beat the time |
+| Unhurt | Finish without a fall |
+You can earn them on different runs. The ghost of your best run will race you, unless you switch it off.
+## Fireflies and scarves
+There are 200 fireflies. They gather at the campfire on the title screen, so you can see how you are doing. New scarves come at 10, 30, 60, 100, 150 and 200.
+fig 5
+# Endless Runner
+You run on your own. Jump, slide and do not think. You have three lives, and one comes back for every map that you finish. There are twenty-five maps.
+## Hints
+- When the world tears, stop for a second. The rules on the far side may be different.
+- A crate that is stuck can usually be pulled out again. Check before you restart.

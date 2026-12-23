@@ -1,0 +1,59 @@
+logo THE / UNRUNG / BELL
+code bell
+band #b8963f
+frame #6a5a8c
+deep #3c2a66
+icon bell
+save The game saves as you go, in this browser. It also works offline.
+= story Everything Else Had Stopped
+Carrow Vale is a bright autumn valley of cottages, woods and desert. It has a well, an inn, a fiddler who used to play in the evenings and a bell that nobody has ever rung.
+There were seven who knew about the bell. Each was given one note, and told never to play them together.
+Then one morning the sound went out of things. Old Hob Tally thought he had gone deaf. It was only everything else that had stopped.
+There is another valley now, on the far side of this one. It has the same paths and the same houses, with the color and the noise gone out of them. People call it **the Hush**.
+Tam has a tuning fork. Strike it there, and for a moment the color comes back.
+= quest Seven Notes
+fig 1 right
+Cross between the two worlds, clear fourteen levels and learn a melody one note at a time.
+In the first part, find the three Tuning Keys, **Oak**, **Brass** and **Glass**, which hold a fork older than the Keep. In the second, free the seven who are held in seven places in the Hush. Each has one note to give.
+$ A place that is blocked in one valley may be open in the other. When you are stuck, change worlds.
+# Viewing the Screen
+screen 3 This is a level boss. The top bar is the same everywhere.
+1 6,5 Hearts: Your health. Four heart shards make one more.
+2 14,8 Magic: Some tools use it up. A tonic fills it again.
+3 30,3 Purse: Coins, bombs, bolts and keys.
+4 52,6 What to do: The next thing that wants doing.
+5 85,6 Tools: Four of them, one for each tool button.
+6 48,77 You: With the fork.
+7 50,95 Boss: Its name, and how much of it is left.
+# Using the Controller
+controls
+& Strike, hold for a spin: The buckler blocks what you face.
+& Roll, dash: Dash into things to knock them loose.
+& Change art style: Four of them, at any time.
+# Fifteen Tools
+* bell Handbell: Stuns anyone awake. Wakes anyone asleep.
+* target Slingbow: Shoots bolts straight ahead. Some targets open for nothing else.
+* snow Frost Reed: A thin cold note that freezes what it touches.
+* fire Ember Rod: Throws fire. Burns roots, melts ice, lights torches from afar.
+* hammer Mallet: Pounds pegs flat, flips shelled things and cracks casings.
+* rope Line and Hook: Catches iron rings and pulls you across gaps.
+* block Block Reed: One note makes one solid block. Play it again to unmake it.
+* mirror Echo Shell: In the Hush, it sends you back to the same spot in the Vale.
+* leaf Thorn Staff: A ring of thorns guards you while it drinks your magic.
+* note Reed Pipe: Someone in the Hush lost this. It still knows his tune.
+### The Three Chords
+**Fire** burns everything in sight, **Sky** calls down lightning and **Ground** shakes the earth. Some signs want one played to them.
+# Things to Wear
+| Item | What it does |
+| Hauling Gloves | Lift pale stones out of your way |
+| Iron Haulers | Lift even the dark ones |
+| Quickstep Boots | Hold Roll to dash |
+| Swim-fins | Deep water is a road now |
+| Wax Charm | Stops your ears, so the Hush cannot take your shape |
+## People of the Vale
+Talk to everybody. The innkeeper sells flasks, "only been dropped the once". The herbalist fills them. Hob, Merrin and Old Cass know more than they say at first.
+## Hints
+- There are 24 heart shards. Look where a tool you have just found would be useful.
+- Gentle damage is in the options. So is boss practice.
+- Strike the chime, and the colored blocks go up or down.
+- Do not shout into the well.

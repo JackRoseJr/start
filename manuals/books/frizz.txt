@@ -1,0 +1,61 @@
+logo FRIZZ // and the Nine Sunshards
+code frizz
+band #e7b23c
+frame #4c93a0
+deep #1d5866
+icon sun
+save There are three save slots, kept in this browser. Each keeps its own sunshards, prisms, stamps and best times.
+= story Return to Sender
+The Great Lantern on Wobble Atoll had not gone out in nine hundred years.
+Baron Mothsworth III is a moth with expensive taste, and he came to take it home. It broke into nine pieces in his hands.
+Frizz, a frilled lizard, delivers the mail. He once delivered a birthday cake to the sea. He turned up with a parcel at exactly the wrong moment, and that is how the postman got the job.
+" "Ah, the postman.
+" Do you like my collection?"
+= quest The Last Delivery
+fig 5 right
+Nine sunshards are hidden along three mail routes. Take a tube from Lantern Point, bring each shard home and light the Great Lantern again.
+A route runs through three levels and ends with somebody who would rather you did not. No two levels ask for the same thing: you will run, slide, ride, flee and, at the end, fly.
+$ Break every glow jar in a level to earn its prism. Beat the clock and you get a gold stamp.
+# Before You Start
+Choose a save slot and a difficulty. Comfort settings steady the camera, and reading settings enlarge the words or read them aloud.
+| Route | The levels |
+| Wobble Jungle | Return to Sender, Ruin My Day, Mothball Mayhem |
+| Snowglobe Peaks | Cold Call, Capybara Express, Avalanche Alley |
+| Moonwick Works | Gaslight Rooftops, Overtime, Air Mail |
+At Lantern Point, walk up to a mail tube and press the Enter Tube button. The mail map takes you straight to any door you have opened.
+# Viewing the Screen
+screen 0
+1 3,5 Glow: The bits of light you have picked up.
+2 12,5 Glow jars: How many you have broken, and how many there are. Break them all for the prism.
+3 92,5 Lives: Caps, one for each try.
+4 50,68 Frizz: That is you. The frill is meant to do that.
+5 41,48 Glow jar: They hold stolen light. Twirl one, or land on it.
+6 57,55 Trouble: Jump on it or twirl it, but do not walk into it.
+# Using the Controller
+controls
+& Jump, hold to glide: The second jump and the glide both come later in the story.
+& Frill twirl, fire letters: On the ground it spins. In the air on the last delivery, it posts.
+# How a Lizard Travels
+## Double jump
+Learned after the first route. Press Jump again in mid-air.
+## Glide
+Learned after the second. Hold Jump at the top of a flip and the frill becomes a parachute.
+## Slide jump
+Slide, then jump, to leap the widest gaps.
+## Ice
+It is slippery. Steer early, and then have a little faith.
+## Bean the Capybara
+Bean never stops. Steer, jump, and twirl through anything that breaks.
+## Flying
+Fly through rings for a boost. Twirl or jump to fire letters.
+fig 4
+# The Collection
+@ s3:50,38,20 King Gulpington: He can jump. He cannot land. Jump his shockwaves, wait until he sees stars, then twirl him.
+@ bowl Donna Tuskana: She cooks, and she throws what she cooks. Every critic knows: return what you are served.
+@ moth Baron Mothsworth III: Every light on Wobble Atoll, all his, all on. Wait for your moment,.
+## Hints for new postmen
+- Hold your nerve under the presses in Moonwick Works. They always pause before they drop.
+- When the giant mothball rolls, run towards the screen and keep to the middle.
+- Look behind you and above you for jars.
+- Finish a level, then race the ghost of your own best run.
+! Lost a level completely? The pause menu goes back to the checkpoint, or to the start.

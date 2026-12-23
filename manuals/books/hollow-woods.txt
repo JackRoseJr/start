@@ -1,0 +1,53 @@
+logo HOLLOW / WOODS
+code hw3
+band #9aa39a
+frame #56615c
+deep #22302a
+icon lantern
+warn A dark game with a frightening thing in it. Best played with the lights on, or very much off.
+save Progress stays in this browser. Settings, More, Save code moves it to another copy. The game also works offline.
+= story The Only Light He Had
+There was a boy with one small light, and something in the woods that was hungry for it.
+It came in the winter, when the trees were only outlines. It took the light, and it went back the way it had come, through ten dark worlds.
+So the boy went after it. He had no sword and no plan. He had a firefly, which had been asleep in his hood and was not consulted.
+" "It was not cruel.
+" It was only what the night becomes
+" when no one keeps a light."
+= quest Follow It Home
+fig 4 right
+Run, climb, swing and sneak through seventy-five levels, from the winter woods to a sky of floating ruins. Something is usually behind you.
+Each level hides three memories. Find enough of them and you earn new scarves and new fireflies.
+$ If it is quiet, look for a trap. If it is not quiet, run.
+# Before You Start
+| Way to play | What it means |
+| Story | Keep trying as often as you like |
+| Classic | Five lives for each level |
+| The Long Night | One endless chase through every world. It opens after the story |
+The ten worlds are the Woods, the Mines, the Marsh, the Foundry, the Citadel, the Reef, the Dunes, the Glacier, the Cinders and the Void.
+# Viewing the Screen
+screen 1
+1 3,5 Flare: When the ring is full, the firefly is ready.
+2 39,4 The way: Where you are, with a mark for each lantern on the road.
+3 94,5 Memories: Three to a level. They fill as you find them.
+4 46,73 The boy: That is you. Keep him in front of the eyes.
+5 9,33 The shadow: Do not let it catch up.
+6 63,67 Memory: Go and get it, if you think there is time.
+# Using the Controller
+controls
+& Firefly flare: Everything slows to a crawl, and the shadow draws back.
+& Sneak: For things that are asleep, and floors that are not sure.
+# What You Can Do
++ boot Run and Jump: Hold Jump to go higher. Let go to come down sooner.
++ hand Grab: Levers, crates and chains. Hold the button and walk.
++ rope Swing: Let go at the top of the swing, not the bottom.
++ bulb Flare: Saws, traps and boulders all slow down in its light. Pick up glimmers and it is ready again sooner.
++ lantern Lanterns: Light one and you come back to it when you fall.
+# What Is Out There
+@ s1:7,40,16 The Shadow: It follows light, and you are carrying one. The flare hurts it for a moment. Use the moment.
+@ sawblade Saws and Crushers: They keep perfect time. Watch twice, then go.
+@ spikes Thorns: They were here first.
+## Hints whispered by the firefly
+- Before you flare, know where you are going to run.
+- Crates are for standing on as well as for pushing.
+- A memory is often one step past where it is sensible to go.
+- Falling teaches you more than waiting does, and it is quicker.

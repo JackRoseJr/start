@@ -1,0 +1,50 @@
+logo PLAY / SOMETHING!
+code some
+band #4f9a72
+frame #3f6f56
+deep #14462c
+icon cards
+warn Casino games here use pretend chips. There is no real money, no sign-up and no ads.
+save Points, levels and saves stay on your device. The whole page works offline.
+= story The Cupboard
+Every house has one. It is under the stairs, or on top of a wardrobe. It has a chess set with a cork for a bishop, three packs of cards that make two, and a jigsaw of a harbor.
+This one has two hundred and sixty-three games in it, and all of the pieces.
+The trouble with a cupboard like that is that you stand in front of it for twenty minutes and then go and do something else. So this one asks you what sort of mood you are in, and deals you three.
+= quest What Shall We Play?
+fig 1 right
+Whatever you like. If you do not know, press **Deal again**.
+Every win adds points to your level. Three quests a day add more.
+$ Three cards, three games. Pick one before you have time to think. It is nearly always the right one.
+# Viewing the Screen
+screen 0
+1 14,27 Mood: Anything, quick, thinky, lucky, relaxing, action or two players.
+2 15,49 Deal again: Three more.
+3 66,34 Your three: Press a card to play it.
+4 19,68 A classic: Klondike is always waiting.
+5 45,68 Today's game: A new one each day.
+6 70,70 Quests: Three a day, thirty points each.
+7 21,82 Search: All 263, by name.
+8 60,82 Sixteen shelves: Every kind of game, in order.
+9 88,3 Your level: And how far to the next.
+# Using the Controller
+controls
+& Choose a button: Every menu works this way.
+& Search all games: Start typing its name.
+# What Is in the Cupboard
++ cards Cards: Solitaire of every kind, hearts, war, and a house deck with its own faces.
++ chess Boards: Nineteen, in wood, stone and glass. Mancala on carved walnut is a good place to start.
++ dice Dice and Luck: Farkle, roulette, and other ways to lose chips that were never real.
++ pencil Words and Numbers: Sudoku, tiles, spelling and math drills.
++ bulb Brain Teasers: Push boxes, remember things, find the flag.
++ joystick Arcade: Arrow keys to move, Space to fire. You have done this before.
+fig 5
+# Longer Games
+| What | How long |
+| Adventures | 46 of them, with 500 levels in each |
+| The board tour | 432 stops |
+| Daily quests | About ten minutes |
+## House rules
+- Two may play. Look for the Two Players mood.
+- The Cards and Table chooser changes the backs, the faces and the cloth.
+- Put your favorites on your own shelf. The rest will not mind.
+- If a game is going badly, there are two hundred and sixty-two others.

@@ -1,0 +1,50 @@
+logo DEEP / CURRENT
+code curr
+band #58a0b8
+frame #3c6f82
+deep #0f4a60
+icon sub
+save The dives you have finished are kept in this browser.
+= story Something Hunts in Them
+Four dives. Three lost signals on each. Somebody has written it on the back of a tide table, and under that, _Watch the bubbles_.
+The bubbles are the currents. They run through the dark like roads. They will carry a small submarine three times as fast as it can go by itself, if you let them.
+They will also carry whatever else is in them.
+= quest Three Signals, One Gate
+fig 0
+Find three signals to open the gate at the end of the dive. You have only so much air, and there is a cable that will pull you up if it runs out.
+$ A ping shows you the signals and the air. It also shows the leviathan where you are.
+# Viewing the Screen
+screen 0
+1 14,6 The dive: Which of the four.
+2 7,10 Signals: Found, out of three.
+3 50,62 You: Small, yellow and lit up.
+4 41,90 Marker: Something that your last ping found, and how far off it is.
+5 50,95 Air: Seconds of it.
+6 78,70 The floor: Do not meet it at speed.
+# Using the Controller
+controls
+& Ping: Everything useful answers. So does everything else.
+& Lights off: And drift. It forgets you.
+& Rise, sink: Up and down without turning.
+# Getting About
++ wind Currents: Steer into the bubbles and stop fighting. They save time, and time is air.
++ ping Signals: They answer a ping. Three open the gate.
++ bottle Air Tanks: Blue ones. Pick one up **before** you need it.
++ flashlight Lights: You see further with them on. So does it.
+# The Leviathan
+It comes to noise, and it comes to light.
+- If it is far away, stop pinging.
+- If it is near, turn off your lights and let yourself drift.
+- If it is very near, do not boost. It is faster.
+- When it has gone past, count to five. It is long.
+fig 1
+# Four Dives
+| Dive | What to expect |
+| The Sinking Garden | A gentle one |
+| The Glass Trench | Ice-blue spires, and narrow water |
+| The Drowned Archive | Rooms |
+| The Black Tide | The lights off, mostly |
+## Hints
+- One ping at the start, one at each signal. That is often enough.
+- Boost across the gaps between currents, not inside them.
+- The way back to the gate is quicker than the way in. Remember where the bubbles ran.

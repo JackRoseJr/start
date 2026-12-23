@@ -1,0 +1,53 @@
+logo HOLLOW / PAWS
+code hpaw
+band #7f88a8
+frame #4c5270
+deep #2a2c50
+icon moon
+warn A spooky game with ghosts, graveyards and animals that are not quite right.
+save Your animals, chapters and nights are kept in this browser.
+= story You Have Inherited a Hound
+Every heir of Hollow Manor inherits the hound. It has guarded the gate for two hundred years. It still wags its tail.
+You were not expecting a house. You were certainly not expecting this one, which leans, or the churchyard, which is closer to the kitchen than anybody would like.
+Things come out of it. They are ordinary animals, mostly. Something has been robbing graves, but it only takes the snacks that people leave for the dead. You have caught it red-handed. It is very small, and very cute.
+You had better put a bowl out.
+= quest Mostly Ordinary
+fig 0 right
+Adopt the strange, look after the hollow-eyed, and be home by midnight, because that is when the clinic opens.
+There are 443 animals. Each kind has a tale in five chapters, all under the same moon.
+$ They need what any animal needs. Food, water, sleep and company. It is only that some of them glow.
+# Viewing the Screen
+screen 0
+1 28,4 Night: Which night it is, and the hour. Count them.
+2 17,4 Purse: The dead do not carry change.
+3 8,30 Your animals: Press one to go to it.
+4 10,67 Map: The house, the yard and the churchyard.
+5 20,69 Who this is: Name, kind, and how strange. The skulls are how hard.
+6 40,79 Needs: Hunger, thirst, happiness, energy, hygiene and health.
+7 73,79 Bond: Earn it. Some of them have been let down before, for centuries.
+8 50,87 Care: Everything you can do.
+# Using the Controller
+controls
+& Look over the whole yard: A good habit, before bed.
+# What Kind of Strange
+| Kind | What to expect |
+| Hollow-Eyed | It is looking at you. Probably |
+| Gravebound | Do not let it dig near the wall |
+| Nightshade | Sleeps in. Beautiful |
+| Ashen | Leaves gray marks on the sofa |
+| Hexed | Somebody was very cross, once |
+| Wraith | Feed it all the same |
+# The Blood Moon
+It comes every **seventh** night, and the moon turns red.
+- Keep every need above 60, and the curse breaks. Let them drop, and it settles in for good.
+- Keep Calming Herbs handy. Buy them on the sixth night, not the seventh.
+- In the sandbox, you can call one up whenever you like. Nobody can think why.
+# The Midnight Clinic
+At midnight somebody knocks. Open the door. Examine whatever it is, find out what is wrong, and treat it.
++ candle Look: By candlelight, if it is shy.
++ thermo Test: Some of them have no temperature. That may be normal.
++ potion Treat: Then keep it warm, if it likes warm.
+## Hints from the previous heir
+- Every animal has a secret favorite food. Reach a bond of 40, and it is written in the Info book.
+- There is a bestiary. Read it before you go out, not after.
+- If something in the belfry spreads its wings, wave.

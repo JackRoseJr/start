@@ -1,0 +1,48 @@
+logo PRINT / LAB
+code plab
+band #8fae7a
+frame #6b8a6e
+deep #2c5a37
+icon printer
+save Your shelf, settings and models stay on your device. Shapes from the big library need an internet connection.
+= story Ada Would Like a Vase
+It starts with a letter, more or less. Ada wants a sage green ribbed vase for her front window. Uncle Ray wants a rocket. Miss Finch wants something for the classroom, and Marcus wants a part he has already lost twice.
+You have one workshop, one printer and a wall with nothing on it. By the end of the week there ought to be something on it.
+= quest Fill the Shelf
+fig 0
+Customers ask for a model in a color. Set it up, print it, collect it and get paid. Everything you finish lines up on the shelf behind you.
+$ Any print can be filmed as a nine-second time-lapse and saved as a video. Film the good ones.
+# Before You Start
+Put the printer together first. **Guided assembly** shows each part and where it goes. When it says _Ready to print_, it is.
+## Print pace
+Choose **30 seconds** to see a print through while you watch, or **Real time** to find out how long it would truly take.
+## The light
+Day, evening or night. It changes nothing except how good the print looks, which is a reason.
+# Viewing the Screen
+screen 0
+1 90,18 Order: Who wants what, and what they will pay. "Set it up" chooses the model and color for you.
+2 40,52 The print: Growing one layer at a time.
+3 65,14 Time-lapse: Films the print from here.
+4 90,40 Print Studio: Edit, slice and load models. Your SD card and G-code are beside it.
+5 90,61 Models: The ones to hand.
+6 89,81 Temperatures: Nozzle, build plate, and filament left.
+7 90,90 The big button: Start, pause and collect. It says which.
+8 32,87 Progress: How many layers are done.
+# Using the Controller
+controls
+& Start, pause, collect: The same button for all three.
+# Print Studio
++ block Edit: Turn, scale and arrange a model before it is printed. Start from simple shapes or bring your own.
++ computer Slice: Cuts it into layers. If the preview says it is out of date, slice again.
++ page G-code: The instructions the printer follows. Save it to keep, or load one you already have.
++ disk SD Card: Where sliced models wait. If the card is empty, slice something and save it there.
+! You can bring in your own STL and G-code files. They are not sent anywhere.
+## Filament
+There are 650 kinds. PLA is easy to live with. The rest have personalities.
+# Hints for a Tidy Workshop
+- Clean the plate between prints. Most trouble starts at the bottom.
+- Tall thin things wobble. Print them slowly, or fatter.
+- Farm view shows the whole room at once, with its cameras.
+- Turn the printer and zoom right in. That is what it is for.
+- An order's color matters as much as its shape. Ask Ada.
+fig 1

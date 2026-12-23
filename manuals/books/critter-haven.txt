@@ -1,0 +1,54 @@
+logo CRITTER / HAVEN
+code crit
+band #a9c08a
+frame #7a9a5c
+deep #2f5520
+icon paw
+save Your animals, stories and garden are kept in this browser.
+= story A Bowl By the Door
+You put out a bowl of water one hot day. That was how it began.
+First there was a cat, who did not say where she had come from. Then there was a dog called Rusty. At the shelter every other dog was barking, and he only watched, with his tail tucked, and so you signed the papers.
+After that there was a ferret, and all your socks went missing. After that there was a raccoon, who could open the drawer where you had put the rest.
+It is a good garden. There is room.
+= quest Keep Everybody Happy
+fig 0 right
+Adopt an animal, find out what it needs, and see that it gets it.
+There are 23 kinds and 394 breeds. Each one has needs, tastes and moods of its own. Follow the 23 storylines, or play in the sandbox, where everything is unlocked.
+$ A happy animal tells you so. A chinchilla jumps and twists in the air. A cat pretends that nothing has happened.
+# Before You Start
+| Choose | For |
+| Sandbox | Free play. Adopt and care |
+| Story mode | Twenty-three storylines |
+| Vet clinic | Diagnose and treat |
+| Pet parade | Guide the march home |
+| Pet store | Food, toys and adoption |
+| Kitchen | Home-made meals |
+# Viewing the Screen
+screen 1
+1 6,16 Name: Who this is. Press the pencil to change it.
+2 14,38 Needs: Hunger, thirst, energy, fun, hygiene, company and scratching. Short bars first.
+3 14,58 Health: Look after the bars above, and this one looks after itself.
+4 14,62 Bond: How much you are trusted. It grows slowly.
+5 7,79 Traits: Some are squirmy, and some are spotless. It changes how you go about things.
+6 50,93 Care: Everything that you can do for them.
+7 90,40 Daily tasks: Three small jobs.
+# Using the Controller
+controls
+& Pet an animal: Start here. It is the point of the whole thing.
+# Taking Care
++ bowl Feed: Hold to pour. Let go when the bowl is full, and not after.
++ water Water: Tip the jug, and stop before it overflows.
++ ball Play: Drag back and let go to throw. For a tug-of-war, go from side to side and hold on.
++ brush Groom: Head to tail, along the coat.
++ soap Bathe: Lather with the sponge, then rinse. A chinchilla has a bath of dust instead.
++ medal Train: Short lessons, and a treat at the end of each.
+## Personality
+Every animal is a mixture. A timid one needs quiet and time. A goofball needs a ball. A gourmet will look at the bowl, and then look at you.
+# Away From the Garden
+@ medkit The Vet Clinic: Look, listen, test and then treat. Every rescued stray ought to have a check-up.
+@ bread The Kitchen: Cook meals to suit them. The recipe tells you what each animal must never have.
+@ flag The Pet Parade: Lead them all home in one line. It is harder than it sounds.
+## Good to know
+- Hiding places make small animals brave.
+- Ferrets steal. Give her a tunnel and she will steal into that.
+- If you have an animal like one of these at home, ask your own vet and not a game.

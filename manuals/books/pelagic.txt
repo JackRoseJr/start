@@ -1,0 +1,41 @@
+logo PELAGIC
+code pela
+band #6f8fd0
+frame #3a559a
+deep #142c78
+icon wave
+save The seas you have woken are kept in this browser. It is best with headphones.
+= story The Sleeping Sea
+It is quiet down here. It did not use to be.
+There is one light, and it is you. You are not very large. You are about the shape of a thought, with wings.
+When you call, the nearest things wake up and glow, and give you back a little more than you gave them. It has been a long time since anybody called.
+= quest Five Notes in Each Sea
+fig 1
+Five golden notes are hidden in each of three seas. Every one that you find adds a voice to the music. Bring all five to the ring, and the sea opens to the next.
+$ There are no timers. Nothing is chasing you. If you like it here, stay.
+# Viewing the Screen
+screen 0
+1 50,4 Notes: Five rings at the top. They fill in gold.
+2 50,64 You: Steer, and the water does the rest.
+3 72,55 Others: Small lights, mostly asleep. Call to them.
+4 50,96 Your light: It fades slowly. Good company brings it back.
+5 97,4 Menu: Settings, and the way up.
+# Using the Controller
+controls
+& Call: Creatures close by wake, glow and share their light.
+& Rush: A burst of speed. It costs a little light.
+& Steer: That is nearly all there is to it.
+# Company
++ fish Shoals: Hundreds of small ones. Call in the middle of them.
++ star Golden Notes: They answer when you call. Turn towards the sound.
++ note Voices: Each note you carry joins the tune. With five, it is a song.
++ target The Ring: Swim through it with all five.
+# Three Seas
+| Sea | What it is like |
+| Twilight | There is still sun in it |
+| Midnight | Your own light, and theirs |
+| Abyss | Very deep, and not as empty as it looks |
+fig 2
+## Hints
+- If you cannot find the last note, be still and call. Then listen to which side it came from.
+- When your light is low, do not go looking for notes. Go looking for friends.

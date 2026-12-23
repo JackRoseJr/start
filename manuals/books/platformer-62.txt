@@ -1,0 +1,50 @@
+logo ! // Platformer: 62 styles
+code bang
+band #e6c23a
+frame #5a6f8f
+deep #2c3f63
+icon palette
+save Your stars are kept in this browser.
+= story Drawn Sixty-Two Times
+Somebody made a platform game with thirty levels in it. Then they could not decide how it ought to look.
+So they drew it as stained glass. They drew it as a blueprint, and in neon tubes, and on a chalkboard. They drew it at night in a jungle. They drew it on the back of a banknote.
+By the time anybody told them to stop there were sixty-two of them, and not one had been thrown away.
+The levels are the same underneath. It is remarkable how much it matters.
+= quest Get to the End, Twice
+fig 3
+Pick a look, pick a hero and get to the end of the level. There are up to three stars in each one.
+$ If a level is driving you up the wall, change the wall.
+# Viewing the Screen
+screen 0 Every look has its own version of this. The places are the same.
+1 6,6 Level: Its number and its name.
+2 8,11 Stars: Up to three. They light up as you earn them.
+3 50,5 Pause: Change the look or the hero from here.
+4 89,6 Time and oops: How long you have been, and how many times it went wrong.
+5 8,84 You: Waiting to be told.
+6 9,94 Hearts: Three to begin with.
+7 48,68 Collect: Something worth jumping for.
+# Using the Controller
+controls
+& Choose a look: On the picture wall, or from the pause menu.
+# Who You Could Be
+There are twenty-six heroes. They all run and jump alike, so choose with your heart.
++ robot Robot: Never tired. Slightly rusty.
++ ghost Ghost: Still has to jump over things, which seems unfair.
++ pumpkin Pumpkin: In season all year.
++ alien Alien: Visiting.
++ skull Skull: Hops. Do not ask how.
+The rest include a penguin, a ninja, a knight, an octopus, a cactus, a pizza and a cupcake.
+# Some of the Looks
+| Look | How it feels |
+| Stained glass | Quiet, and lit from behind |
+| Blueprint | Measured twice. Marked REV A |
+| Neon tubes | It hums |
+| Chalkboard | Somebody will rub it out |
+| Ukiyo-e | Waves, woodblock and good manners |
+| Banknote | Legal tender for one platformer |
+| Volcano | Warm |
+fig 1
+## Hints
+- Hold Jump a little longer than you think you need to.
+- Some looks are easier to read than others. For a hard level, choose a plain one.
+- Try to finish a level in the look that you like least. You may change your mind.

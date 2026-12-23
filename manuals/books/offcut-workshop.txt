@@ -1,0 +1,55 @@
+logo OFFCUT / WORKSHOP
+code offc
+band #c69a5c
+frame #8a6a45
+deep #5a3410
+icon saw
+save Your builds, streak and settings are kept in this browser.
+= story There Is a Build By the Door
+The shop smells of cedar. The radio is on. Somebody has pinned a plan by the door: red oak monitor riser, twenty inches. It was not there yesterday, and tomorrow there will be another.
+You need not do the one by the door. There are 525 plans in the drawer, and a bin of scraps with a yellow sign, and all evening.
+= quest Measure, Cut, Finish
+fig 0
+Choose a plan and work through it at the bench: mark the line, make the cut, drill, plane, join, sand and finish. Then put it on the show stand and let it turn.
+$ A new build of the day waits by the door. A streak counts the days that you finish it.
+# Before You Start
+Set the light to golden hour, noon or after dark. Turn on the guitar radio. Walk to the bench, or press the Bench button to be there already.
+## Where things are
+- **The bench** is where the work happens.
+- **Scraps** are in the bin with the yellow sign.
+- **Salvage** is in the back corner, if you do not mind pulling nails.
+- **The show stand** is for afterwards.
+# Viewing the Screen
+screen 2
+1 10,16 The build: What you are making. Open it for the cut list.
+2 9,65 In your hand: The tool you are holding, and what it is good for.
+3 60,93 Tool rail: Hand, mark, saw, drill, plane, sand, join, finish and more.
+4 73,5 Undo: Nobody is watching.
+5 84,5 Show it off: To the stand, when it is ready.
+6 94,5 Work at bench: Walk about, or stand at the bench.
+7 60,72 The wood: Parts snap flush at the edges and stack.
+# Using the Controller
+controls
+& Saw, plane, sand: Long, even strokes. The wood can tell.
+& Grab, pry or use: Hold to keep working. Let go to pause.
+# From Plank to Piece
++ pencil Mark: A pencil line is a promise. Measure it twice.
++ saw Saw: Press on the line, then drag in long strokes. A crosscut saw goes across the grain, and a rip saw goes along it.
++ drill Drill: Hold until the bit reaches its depth. Drill from both faces and the back will not tear.
++ axe Plane: Drag along a face, or hold on an edge. It takes off less than you think and more than you meant.
++ hammer Join: A sharper chisel and a better fit make a stronger joint.
++ block Sand: The machine is quick. By hand is quieter.
++ brush Finish: One coat for each click. Let it dry in between. Topcoats go over stain or oil, never under.
+# How Good Is It?
+| Grade | What it means |
+| Rough-sawn | It stands up |
+| Serviceable | It stands up when used |
+| Gift-worthy | You would give it to somebody |
+| Heirloom | They would give it to somebody else |
+## Salvage
+Break down a pallet with a flat pry bar. Pull every nail. Scrub the weathered face lightly, so it keeps its years.
+## Hints from the bench
+- Some pieces are too short to hold safely at the machine. Use a hand saw.
+- Use only food-safe finish on anything that touches food.
+- Save a photo, or record a slow spin. Pick a dull backdrop for bright wood.
+- Undo is not cheating. It is a second board.

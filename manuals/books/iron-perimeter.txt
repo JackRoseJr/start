@@ -1,0 +1,64 @@
+logo IRON / PERIMETER
+code iron
+band #c08a52
+frame #7a5f4a
+deep #6b2410
+icon missile
+save Your missions, scores and settings are kept in this browser.
+= story They Came at Dusk
+They came through the sky at dusk, over a canyon in the desert, where one flak turret stood guard over a radar base.
+By midnight they were over the sea. By morning they were in the cities, in the lava fields and on the floor of the ocean.
+There is a line that has to hold, and you are on it. It runs from Red Canyon to the ice of Europa, and it ends at the edge of a black hole called the Black Sun.
+= quest Hold the Line, Then Push
+Fight through twenty missions in seven different machines. Each has its own orders: destroy, defend, rescue, escort or simply still be there at the end.
+Four missions are on real moons. The last one is not anywhere you would choose to go.
+$ Your Shield comes back when you stop being hit. Your Armour is another matter. Get behind something.
+fig 0
+# Before You Start
+Pick a mission, a mode and a level.
+| Level | What it means |
+| 1 Recruit | The standard fight |
+| 2 Regular | 25% more health, and they hit 30% harder |
+| 3 Veteran | Bigger waves, and your Shield is slower |
+| 4 Elite | Nearly double health, double damage |
+| 5 Nightmare | Two and a half times both, and hardly any Shield recovery |
+Under Settings you can choose how much aim assist you want and how strongly the controller shakes.
+# Viewing the Screen
+screen 7 This is the hovertank on Europa.
+1 3,5 Score: Yours, so far.
+2 50,4 Orders: What to do next.
+3 93,9 Radar: You are in the middle. Everything else is somewhere else.
+4 50,50 Sights: Put these on it.
+5 77,56 Marker: Where you are wanted, and how far it is.
+6 10,86 Shield and Armour: The blue one grows back.
+7 93,91 Speed: The marks underneath are missiles ready to fire.
+# Using the Controller
+controls
+& Homing missiles: They need a moment to come back. Do not spend them all on one.
+& Zoom: Hold it for a precise shot.
+# Seven Machines
++ gun Flak Turret: It does not move. Everything comes to you.
++ copter Gunship: Hovers, climbs and lifts out crews. Keep low over a flare and wait.
++ tank Hovertank: Slides like a boat. Drive one way and aim another.
++ plane Strike Jet: Fast and thin. Make a pass, go away, come back.
++ train Gun Car: On a moving train, on a track you did not choose.
++ sub Submersible: Slow, dark and quiet, until it is not.
++ ufo Alien Raider: Captured. Nobody has found the manual. This is not it.
+# Nine Ways to Fight
+| Mode | The rules |
+| Missions | Twenty, in order |
+| Endless waves | As long as you can. A boss every fifth wave |
+| Boss rush | Only the big ones |
+| Time attack | The clock is the enemy |
+| Bounty hunt | Find the ones with a price on them |
+| Rocket rain | Missiles, and then more missiles |
+| Arsenal | Three minutes. Your weapon changes every fifteen seconds |
+| Glass cannon | Quadruple damage, but three hits and you are done |
+| Mars Outpost | Hold a colony for twelve days |
+## Mars Outpost
+Relief is twelve days out. After each wave, pick one upgrade. Spend every night making yourself harder to kill.
+## Hints from the perimeter
+- Shoot what is shooting at the thing you are guarding.
+- Lead a fast target. Missiles are for the ones that dodge.
+- To take a junction, get inside the marker and stay there.
+- Boost is for leaving.

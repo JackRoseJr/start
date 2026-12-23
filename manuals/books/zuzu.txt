@@ -1,0 +1,89 @@
+logo ZUZU // and the Wind-Up Isles
+code zuzu
+band #e2a33e
+frame #4f8f7c
+deep #1f5a4c
+icon windkey
+save The three games save by themselves as you go: levels, prisms and lives. "Start all three again" on the title screen clears everything and cannot be undone.
+= story The Keys of the Isles
+Professor Thimble came to the Wind-Up Isles by airship, with a chest full of brass keys. He fitted one to every animal, and turned them into toys that do as they are told.
+One night a storm shook a key loose. Zuzu, a honey badger, woke on the beach with sand in her ears, and nobody's toy. Her little brother Pocket was still wound up, on the professor's airship, high above the Grand Mainspring.
+" "Right. Every key on every isle.
+" Starting with that crab."
+-- The Moon Stood Still
+With the Mainspring stopped, the Moon stopped too. Fifteen cogs went missing from its clockwork, and Zuzu went looking for them through snow, sewers and ruins. In the end the Moon ticked once, rolled over, and the tide came back in as if it had only popped out for a minute.
+-- Honey in the Stars
+With the Moon wound, the bees came back. Then one morning the Great Hive was empty. Every last comb of honey was gone. Nobody takes honey from a honey badger. Not even other people's honey.
+= quest Your Job As A Honey Badger
+fig 3 right
+You are Zuzu. She is not afraid of anything with a key in its back.
+Run, jump and twirl to the end of each level, and pop the key out of every wind-up animal you meet. **Nobody gets hurt:** the key flies out and the animal runs home.
+There are three games in this one box, with 68 levels and 14 bosses between them. Find Pocket in the first, wind the Moon in the second and bring home the honey in the third.
+$ Open every parcel in a level to earn its prism. There are 68 prisms, and collecting a whole set changes the ending.
+# Before You Start
+The title screen lists all three games. Under each one you can see how many prisms you have so far. They can be played in any order, but the story runs from first to last.
++ windkey The Wind-Up Isles: The first game. Follow the path across Driftwood Isle, Sunken Isle and Clockwork Isle to the professor's airship. The Lost Islets are off the map until you find the way in. 26 prisms.
++ moon The Moon Stood Still: Collect the cogs of a clockwork Moon. Zuzu learns to slide, high jump and body slam. 15 prisms.
++ honey Honey in the Stars: The biggest one. Five rings of doors under the Great Hive, with 27 levels behind them. 27 prisms.
+## Options worth knowing
+- **Gentle mode** gives you a lantern moth at every start and checkpoint, and slows things down a little.
+- **Count lives** can be switched off, so you can try again as often as you like.
+- **Screen shake**, music and sounds each have their own setting.
+# Viewing the Screen
+screen 2 This is a level in the Remaster look, from Zuzu 2.
+1 3,5 Figs: Every hundred figs you pick up earns an extra life.
+2 3,11 Parcels: How many parcels you have opened, and how many the level holds. Open them all for the prism.
+3 97,5 Lives: Tries you have left. If you run out you are given five more, and carry on from the checkpoint or go back to the map.
+4 55,49 Zuzu: That is you. When she runs away from you, watch the ground ahead of her.
+### Five Ways to See It
+Press [R1], [R2] or {F} at any time to change how the whole world is drawn.
+| Art style | What it looks like |
+| Storybook ink | Thick outlines and flat paint |
+| 32-bit console | Chunky, like an old disc game |
+| Modelling clay | Soft, with thumbprints |
+| Coloured pencil | Shaded by hand on paper |
+| Remaster | Full light and shadow, up to 4K |
+fig 1
+# Using the Controller
+controls
+& Jump, hold for higher: Tap for a hop. Keep holding for a longer jump.
+& Tail twirl: Spins into animals, parcels and boss keys.
+& Crouch, slide, body slam (Zuzu 2 and 3): Press it on the run to slide, and in the air to slam.
+# Zuzu's Moves
+## Jumping
+Jump on an animal to pop its key out and bounce off again. Hold the button for more height.
+In Zuzu 2 and 3, hold Crouch and then jump for a **high jump**. It reaches ledges a normal jump cannot.
+## Tail Twirl
+A quick spin that works on anything beside you. Use it on animals that are awkward to land on, and to send things back where they came from.
+## Sliding
+Zuzu 2 and 3 only. Press Crouch while running to go under low bars and beams.
+## Body Slam
+Zuzu 2 and 3 only. Press Crouch in the air. A slam opens banded parcels, which a plain jump will not.
+! Some old stones do not hold for long. Cross them without stopping.
+# Things You Will Find
++ parcel Parcels: Jump on them or twirl them. Parcels you open stay open if you go back to a checkpoint.
++ box Banded Parcels: These take a second jump, or one body slam.
++ prism Prisms: The prize for opening every parcel in a level.
++ moth Lantern Moth: A moth that flies with you takes the first knock for you. Collect more while you have two, and nothing can touch you for a short time.
++ door Hidden Doors: Some levels hide a way to a bonus round or to a level that is not on the path. Look where the path does not go.
+## Rides
+Some levels are ridden, not run. The Rooster Express will not stop for you, a snow hare carries you in Zuzu 2, and Zuzu 3 sends you down the river on a duck. The Whirlikey is a key that flies: steer it, and do not fly into the scenery.
+## Running Towards the Screen
+When something big is behind you, the view turns round. Keep moving, and do not look back.
+# A Brief List of Troublemakers
+Each boss guards the end of a stretch of levels. Watch for the moment when they stop to wind themselves up.
+@ s11:71,52,34 Drum Major Bertram: Jump the rings he drums up. Twirl the key on his back when he stops to puff.
+@ bomb Jolly Pop: Jump on a firework box as he hops towards it.
+@ pickaxe Grindle the Mole: Twirl the glowing rocks back at him.
+@ mirror Duchess Magpie: Hide behind the furniture. Twirl her while she reloads.
+@ gears Madam Mercury: She bounces off the walls. Twirl her when she wobbles to a stop.
+@ s4:50,42,30 Baron Bullfrog: Zuzu 2. He hops from pad to pad, and the pads sink. Keep moving with him.
+@ lantern Count Umbra: Zuzu 2. Twirl all four lanterns alight, then twirl him while he is dazzled.
+@ bee Empress Vespa: Zuzu 3. Fly after her and dodge what she drops. Twirl her when she tires and drifts back.
+! Bat Professor Thimble's gold keys back with a twirl. Dodge the grey ones.
+# Hints From the Beach
+- Look behind you at the start of a level. Parcels do not only sit on the path.
+- If you miss a jump, let go of the button a little later next time.
+- Count the parcels at each checkpoint, so you know which stretch to search again.
+- Stuck on a boss? Gentle mode can be switched on and off in Options.
+- Finish a set of prisms. The endings are better, and one of them has bees in it.

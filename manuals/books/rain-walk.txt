@@ -1,0 +1,48 @@
+logo RAIN / WALK
+code rain
+band #8aa39a
+frame #587268
+deep #1f463c
+icon umbrella
+save Each place remembers how you left it, in this browser.
+= story It Has Just Started
+It is not heavy yet. You can hear it in the leaves before you feel it.
+There is a signpost at the edge of the trees, with a great many arms. One of them says _River trail_. One says _Rooftops_. One, further up, says _The Moon_, and the paint on it is no fresher than on the others.
+You have good shoes and an umbrella, and there is nobody waiting.
+= quest There Is Nothing to Win
+fig 0
+Pick a place from the signpost and walk. There are 136, and each goes on for as long as you do.
+You walk by yourself and look where you like. Or take over, and steer.
+$ If you came here to relax, press Go and put the controller down.
+# Setting Out
+Choose from the board of pictures, or type a word such as _snow_ or _river_. **Surprise me** picks one for you.
+| Kind of place | A few of them |
+| Woods | Redwoods, red maples, a treehouse village |
+| Water | A river trail, a lagoon pier, an aquarium tunnel |
+| Fields | Tulips, sunflowers, poppies and corn |
+| Towns | Rooftops at dusk, a neon street, a grand station |
+| Stone | A red canyon, a Roman aqueduct, a castle by torchlight |
+| Further off | A lava field, the sea floor, the Moon and Mars |
+# Using the Controller
+controls
+& Go somewhere else: Back to the signpost.
+& Look straight ahead: For when you have been looking up for too long.
+# The Weather Is Yours
++ rain Rain or Snow: From nothing to a downpour. Snow goes from a few flakes to a blizzard.
++ cloud Mist: Brings the edge of the world in closer. Try a lot of it, once.
++ sun Light: Misty morning, day, dusk or night.
++ umbrella Umbrella: Black or yellow. It sounds different underneath.
++ boot Pace: Dawdle, amble, brisk or march.
+## Best with
+Headphones. The rain, thunder, rivers, wind, birds and footsteps are real recordings, matched for the walk.
+# Suggestions
+| If you want | Go to |
+| To sleep | The old library, rain on the skylight |
+| To look at something | Northern lights over a frozen lake |
+| Company | The wet funfair. Nobody is there, but the lights are |
+| Quiet | The Moon |
+## Good to know
+- Put the light at night by a wet street, and look down as well as up.
+- There is a campfire at the night camp, and you can hear it.
+- On the glowing shore, stamp.
+- If the picture runs slowly, turn down the sharpness first.

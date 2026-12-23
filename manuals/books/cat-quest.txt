@@ -1,0 +1,52 @@
+logo CAT / QUEST
+code catq
+band #7fb0d8
+frame #6f9d58
+deep #b04a10
+icon cat
+save Progress, keys and high scores are saved on this device.
+= story All the Fish in the World
+A cat looked out of the window and saw a fish. It was in the garden, in mid-air, turning slowly. Beside it was another fish.
+No cat has ever been able to leave a thing like that alone.
+This is the story of that cat, and of a great many more fish. It is also the story of thirteen other games that were in the same box, because one is never enough and the box was very comfortable.
+= quest Fourteen Games, One Box
+fig 3
+**Cat Quest** is the big one: a long, friendly platform game with a pack of cats to choose from. Round it are thirteen more, for when you have four minutes or a rainy day.
+$ In Cat Quest, some of the things floating about have to be collected and some only want to be. Collect them all. You are a cat.
+# Viewing the Screen
+screen 0 This is Cat Quest.
+1 14,4 Hearts: How much cat you have left.
+2 7,13 Fish: Found, and how many the level holds.
+3 23,13 Tins: Every ten tins give a heart and a power-up.
+4 50,3 The way: How far through the level you are.
+5 92,4 Buttons: Sound, full screen, map and the menu.
+6 40,80 You: This one is Bobby. There are others.
+7 48,78 Boxes: Jump into them from below, or land on top.
+# Using the Controller
+controls
+& Action: Your cat's own special move. Each has a different one.
+# Choose a Cat
+| Who | What they do |
+| Bobby, large tuxedo | Belly Slam. Press Action in the air |
+| Billy, large gray tabby | Shakes off knocks, and stays safe for longer after one |
+| Bubby, medium gray tabby | Double jump |
+| Berry, small tuxedo | The fastest, and floats. Hold Jump |
+| Suzie, tuxedo cousin | Dashes. Press Action |
+| Jewels, a Jack Russell with wings | Not a cat. Hold Jump to fly through the level |
+Boss fights are won by stomping, slamming or dashing, whichever your cat is best at.
+# The Rest of the Box
+| Game | What you do |
+| Cat Run and Temple Dash | Change lanes, jump, and do not look round |
+| Cross Road | Get to the other side. Nobody will say why |
+| Kitty Maze | Hedges, pyramids, ice and a haunted manor |
+| Kitty Pac | Eat every kibble. Catnip lets you chase the dogs |
+| Kitty Tetris | Stack up, dig out, speed up |
+| Cat Jewels | Swap to make three. Or go on for ever |
+| Kitty Pong | Rally, volley, smash |
+Most of them come in a flat version and a 3D one.
+fig 1
+## Hints from the windowsill
+- The bumpers skip ten levels at a time on the level list.
+- Any key can be changed. Tap a key slot, then press the new one.
+- You can redraw the worlds, and copy your changes to all of them.
+- If in doubt, sit down in the middle of it.

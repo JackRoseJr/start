@@ -1,0 +1,55 @@
+logo PAW / PRINT
+code pawp
+band #d9a06a
+frame #7f9f92
+deep #8a3a1c
+icon bone
+save Your pet, its age and its tricks are kept in this browser.
+= story Just the One
+You said that you would only look.
+There was a whole room of them, and they all looked back. One of them did not get up. It only put its chin on its feet, and watched to see what you would do.
+That was some time ago. There is a bowl in the kitchen now, and a blanket that used to be yours. There is mud on things.
+You will have to see to all of it by hand. You will do it every day, from the first bowl of food until it is old and gray and cannot manage the step. It is a long time. It does not seem it.
+= quest One Pet, For Good
+fig 0 right
+Raise one animal properly. Set down the bowl, throw the ball, brush off the dirt, tuck in the blanket.
+Take a job to pay for it. Get through four seasons. There is a story for every species, and a vet mode too.
+$ Harder breeds want more, and forgive less. Look at the badge on the card before you choose.
+# Viewing the Screen
+screen 2
+1 7,7 Name: Who this is, what it is, and how hard to look after.
+2 14,17 Fullness and Hydration: The two that go down fastest.
+3 14,27 Happiness, Hygiene, Energy: The three that go down when you are busy.
+4 14,44 Health: It follows the rest.
+5 10,58 Bond: Out of a hundred. Level by level.
+6 50,92 Care: Each button puts the right tool in your hand.
+7 52,5 The town: Store, kitchen, boutique and more.
+8 96,48 Zoom: Get down to its level.
+# Using the Controller
+controls
+& Photo: You will be glad of these later.
+# Done By Hand
++ bowl Feed: Place the bowl where it can find it.
++ water Water: Hold over the bowl to pour. Do not overfill.
++ ball Play: Throw. Wait. Throw again.
++ hand Pet: Hold the button, and stroke gently. Fast is not the same as fond.
++ brush Groom: Brush the dirt off, then scrub what is left.
++ medal Train: Hold a treat, and circle it round. They will follow it, and that is a trick.
++ bed Sleep: Tuck in the blanket. Then you may go and sit down.
+! If you would sooner press a button, Settings has a Quick mode.
+# Growing Up
+| Age | What it wants |
+| Baby | Little and often. And sleep |
+| Young | To be let out |
+| Adult | A job, a walk, and you home on time |
+| Old | A warm place. No stairs |
+## Seasons and weather
+Heat, cold and rain all change what it needs. Look outside before you go out.
+## Work and cooking
+Jobs pay for the food. Cooking makes it nicer: go round the pot twice, slowly.
+fig 1
+# Did You Know
+- Fawns have almost no scent, so hunters struggle to find them.
+- A sloth climbs down only about once a week.
+- Guinea pigs learn the sound of the fridge.
+- The doctor listens to the heart first. In vet mode, so should you.

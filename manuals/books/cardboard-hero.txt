@@ -1,0 +1,52 @@
+logo CARDBOARD / HERO
+code card
+band #d3a566
+frame #a8794a
+deep #5a3414
+icon box
+save Your levels, stars and tape are kept in this browser.
+= story This Way Up
+The parcel arrived on a Tuesday. On the lid was a stamp that said FRAGILE, and inside, among the paper, was somebody made of card.
+He had a face drawn on in pen. He had creases in all the right places. He had an address label, and it was not this address.
+There was nobody else about to deliver him. So he folded himself flat, slid under the door and set off to do it himself.
+= quest Post Yourself
+fig 0 right
+Cross eight levels, from the unboxing to the final delivery, by way of a recycling plant and a shelf of books.
+There are three stars and some strips of tape to find in every level.
+$ You are one piece of card. You can be four different things.
+# Viewing the Screen
+screen 0
+1 9,4 Level: Where you are.
+2 10,8 Tally: Your time, and the stars and tape you have found.
+3 51,56 You: Unfolded.
+4 60,55 Note: Somebody has left you some advice.
+5 60,83 Mail slot: One tile tall. Think thin.
+6 50,95 Folds: Hero, Flat, Roll and Box. The red one is what you are now.
+# Using the Controller
+controls
+& Fold flat, roll, box: Press the same one again to unfold.
+& Last stamp: Back to the last checkpoint.
+# The Four Folds
++ person Hero: Walks, jumps and stomps. Hold Jump to go higher.
++ letter Flat: Slides through gaps one tile high. In the air it glides, and it rides the draft from a desk fan.
++ spool Roll: Builds up speed and smashes through paper walls. Roll fast, then jump, and you fly a long way.
++ box Box: Heavy. Stand on a red plate to hold a gate open. Only a Box is thick enough to cross thumbtacks.
+## Changing in mid-air
+You can. Jump high as Hero, then fold flat at the very top.
+# In the Post Room
+@ bug Staple Bugs: They bite. Jump on top of them.
+@ spikes Thumbtacks: Sharp for everyone except a Box.
+@ fan Desk Fans: They blow up, along and sometimes at you.
+@ wall Paper Walls: They look solid. Roll at them.
+| Level | What it is about |
+| Unboxing | Walking and jumping |
+| Mail Slot | Being thin |
+| Desk Fan Drafts | Flying |
+| Rolling Out | Speed |
+| Heavy Package | Weight |
+| Recycling Plant | Not being recycled |
+| Night Shift | Every fold you know |
+| Final Delivery | Getting there |
+## Hints
+- If a gap is too wide, you are the wrong shape for it.
+- Tape hides where you would only go by mistake.

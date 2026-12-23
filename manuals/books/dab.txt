@@ -1,0 +1,51 @@
+logo DAB // and the Colourless Book
+code dab
+band #d9a596
+frame #8fa88a
+deep #8c2f22
+icon brush
+save Your pages and settings are kept in this browser.
+= story Somebody Forgot to Colour It In
+It was a lovely book. It had a market, a harbour, a town of rooftops and a frozen fountain, all of it drawn in pencil by somebody with a very good eye and no paints.
+One evening a single drop of red fell off the end of a brush and landed on page one.
+Where it landed, the awning turned red. When it moved, the road went brown behind it. By the end of the first street there were oranges on the fruit stall, and the drop had decided that it had a name and a job.
+The ink did not like this at all.
+= quest Paint It Back In
+fig 0 right
+Run through twenty pages in five worlds. Wherever Dab goes, the colour floods back.
+Reach the end of the page to turn it. To finish it properly, go into the corners too. Paint 70% of a page for a second star, and 90% with every swatch for a third.
+$ Look for the bits that are still pencil. That is where you have not been.
+# Viewing the Map
+screen 1 Every world is a double page. Walk along the line to choose a level.
+1 13,3 World: Where you are. This is the Saturday Market.
+2 10,14 Painted: How much of this page has its colour back.
+3 94,4 Levels: Done, out of twenty.
+4 10,67 Dab: Waiting for you.
+5 27,60 A level: Stop here and press Jump to go in.
+6 77,66 A boss: Somebody has made a mess here.
+7 92,40 Next page: Opens when the boss has gone.
+# Using the Controller
+controls
+& Jump: Hold it for a higher hop.
+& Dash: Across wide gaps, and through ink.
+& Run: Hold it to go faster. Hold Down to go slowly.
+# Drops, Dashes and Smudges
+## Double jump
+From the third world, press Jump again in the air.
+## Awnings
+They only stop you one way. Jump up through them and land on top.
+## Ink
+Ink swallows you whole. Jump early or use the perches. Dash through what you cannot jump.
++ water Droplets: More colour. Pick up all of them if you like a tidy page.
++ palette Swatches: Hidden ones, off the path. Some levels have a secret room.
++ wind Updrafts: Over the chimney pots. They will carry you, so let them.
+# The Five Worlds
+| World | Who is in the way |
+| Saturday Market | Big Smudge |
+| Harbour at Dawn | Captain Smudge |
+| Rooftops | Smoke Blot |
+| Winter Market | Frost Blot |
+| The Margin | The Blot |
+## Another set of paints
+From the cover you can change the whole book to a different drawing style: chalkboard, blueprint, comic, circuit board and many more.
+! Assist options are in the menu. A book is not a test.

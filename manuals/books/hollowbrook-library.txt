@@ -1,0 +1,54 @@
+logo HOLLOW / BROOK // Library
+code holl
+band #b89a62
+frame #5e7a66
+deep #26482f
+icon books
+warn After Hours is dark, and somebody else is in the building. Turn the sound down if you do not like surprises.
+save Your bookmarks and lost pages are kept in this browser.
+= story Nine Floors and No Stairs
+The Hollowbrook Textbook Library has nine floors, an elevator, a planetarium, a cinema, a dinosaur hall and a very firm opinion about talking.
+By day it is full of people who are only pretending to study. There are books at every desk, a typewriter with one sticky key, and an almanac whose margins hold decades of notes on frost dates and one very large cabbage.
+At night the lamps go out. One page of a story is hidden on every floor. Bring back all nine before six o'clock and you may read it through.
+" "If you hear footsteps below the building
+" at night, that is only the boiler.
+" Probably."
+= quest Day Pass or Night Pass
+fig 0
+**By day** there is nothing to win. Read, ride, talk to people, and hunt for glowing brass bookmarks.
+**After Hours** begins at midnight. Find nine lost pages, one to a floor, before six. Your battery is short, and you are not alone.
+**The world tour** visits forty real libraries, drawn as simplified versions.
+$ Going slowly is quiet. Being quiet is most of it.
+# House Rules
+- Quiet voices in the stacks. No running.
+- Check out every book at the desk before the security gates.
+- Loans last fourteen days, or twenty-one in exam week.
+- If you cannot find something, use a catalog terminal or ring the bell.
+- No food near the books. Tea is tolerated.
+! Please do not press the alarm for fun. Tammy has asked nicely.
+# Viewing the Screen
+screen 1 After Hours. In the daytime the page row and the noise meter go away.
+1 8,5 Time and floor: Where you are, and how long until six.
+2 8,13 Noise: How loud you are being. Quiet is best.
+3 47,9 Pages: One box for each floor. A filled box is a page found.
+4 63,9 Battery: Your flashlight. It does not come back.
+5 92,14 Map: This floor from above.
+6 50,81 Prompt: What you can do with whatever is in front of you.
+# Using the Controller
+controls
+& Travel: Straight to any floor you name.
+& Put a book back: On the right shelf, if you would be so kind.
+# What Is on the Shelves
++ book Books: Take one down and read it. A digital wing holds ten full textbooks.
++ star Brass Bookmarks: They glow, and they are hidden all over the building.
++ constellation Planetarium: You recline. Look up.
++ filmcan Cinema: Take a seat. There is always one free.
++ bone Dinosaur Hall: They are not going anywhere either.
++ camera Photo Mode: For the reading room at four in the afternoon.
+# Surviving the Night Shift
+fig 3
+- Learn a floor by day before you search it by night.
+- Turn the flashlight off when you are standing still.
+- If you hear steps, stop. Then decide.
+- Do not forget the computer lab. A lit screen is a good lamp.
+- Do the floor you like least while your battery is full.

@@ -1,0 +1,49 @@
+logo MELODY / STEPS
+code melo
+band #d9a0a8
+frame #6a5aa0
+deep #3c2470
+icon note
+save Your levels and streaks are kept in this browser. Turn the sound on: the floor listens to it.
+= story The Floor Keeps Time
+Somewhere there is a stage with no floor. There is only a beat, and on every beat a bit of floor turns up.
+It does not stay. It comes in on two, slides on three and is gone by four, and the next piece is already on its way.
+A single note is standing on the first key of the piano. It has never been part of a tune before. It has been told that the trick is to listen.
+= quest Join the Tune
+fig 2 right
+Get to the end of eight levels, from first steps to a grand finale. Platforms appear, slide and vanish in time with the music.
+Pick up the notes on the way. Each one joins in, so the tune grows as you go.
+$ Jump **on** the beat and you jump higher. This is not a figure of speech.
+# Viewing the Screen
+screen 0
+1 8,4 Level: The piece you are playing.
+2 8,8 Notes: Your time, and the notes you have found.
+3 50,4 The beat: Four dots. The bright one is now.
+4 50,9 Streak: How many jumps in a row were on the beat.
+5 50,50 You: A quaver, or an eighth note. Opinions differ.
+6 77,56 A note: Pick it up and it plays along.
+7 86,71 Outline: A platform that is not there yet. It will be.
+# Using the Controller
+controls
+& Jump, higher on the beat: Count to four, and jump on the number you need.
+& Last amp: Back to the last checkpoint.
+# Learning to Count
++ clock One, Two, Three, Four: Watch the dots or tap your foot. After a while you will not need to look.
++ block Outlines: A platform shows its outline before it arrives. Jump on beat two, and the next one appears on beat three.
++ drum Drum Pads: They launch you sky-high. On the beat, more so.
++ notes Streaks: A run of good jumps. One bad one ends it, and there is another along in a second.
+# The Program
+| Piece | How it goes |
+| First Steps | Slowly |
+| Off-Beat Avenue | In the gaps |
+| Bass Bounce | Low, then very high |
+| Moving Melody | Sideways |
+| Syncopation Station | Not when you expect |
+| Vertical Verse | Up |
+| Static Storm | Loudly |
+| Grand Finale | All of it |
+fig 1
+## Hints from the orchestra pit
+- If you are lost, stand still for four beats and listen.
+- Headphones help. Wireless ones can lag a little, and a little is a lot.
+- It is better to be late on purpose than early by mistake.
