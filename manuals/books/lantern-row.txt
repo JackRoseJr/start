@@ -1,0 +1,73 @@
+logo LANTERN / ROW
+code lrow
+band #c98a4a
+frame #7a4460
+deep #4a1a3a
+icon lantern
+save Your best score, settings and the stages you have reached are kept in this browser.
+warn Contains bright flashes. If your computer is set to reduce motion, the flashes and screen shake are turned off.
+= story The Night Shift
+Halden Bay runs on lamplight. Every dusk, two lamplighters walk the Row and wake it up.
+Tonight the lamps went out one by one, and the great lens of the lighthouse went dark with them.
+The Clockwright wants a city that runs on time, and light makes people linger. His machines hold every street.
+Nobody told Wren and Tug that the shift was over.
+= quest Bring the Light Home
+fig 0
+Fight through six stages, beat what is waiting at the end of each, and get the lighthouse turning again.
+There are two levels to every stage: the ground, and the walkway above it. Use both.
+$ Hit a dead lamp to light it. Every one gives back a little health and oil, and pays a bonus if you light them all.
+# Before You Start
+| Who | What they are like |
+| Wren | Fast on her feet, quick combos, a long dodge. Refills her oil sooner. |
+| Tug | Slower, hits harder, takes more punishment. |
+Two can play on one screen, sharing a keyboard or with a controller each. On one keyboard, player one uses {W}{A}{S}{D} with {F} hit, {G} jump, {H} flare and {T} dodge. Player two uses the arrow keys with {,} hit, {.} jump, {/} flare and right {Shift} dodge.
+There are three difficulties in Settings. Once you reach a stage, you can start from it.
+# Viewing the Screen
+screen 2
+1 12,7 Health: Runs out, and so do you.
+2 8,9 Lamp oil: When it is half full, you can flare.
+3 50,5 Clock: Reach zero and you lose a life.
+4 50,11 Lamps: Lit, and still to light.
+5 95,17 Score: And your best so far.
+# Using the Controller
+controls
+& Attack: Tap for a combo. The fourth hit is an uppercut.
+& Charged flare punch: Hold until the glove chimes, then let go. It goes through everything in the way.
+& Lamp flare: Costs half a tank of oil. Hits everybody around you.
+& Dodge roll: Nothing can touch you while you roll. Attack out of it for a dash punch.
+# Things to Pick Up
++ bowl Hot soup: Health.
++ clock Pocket watch: Twenty-five more seconds.
++ lantern Oil can: More than half a tank.
++ torch Lamp pole: Long reach, 18 hits.
++ rocket Bottle rockets: Six of them. They go bang.
++ coin Brass coin: A thousand points.
++ heart Box of matches: An extra life.
+# Breaking Things
+fig 0
+Shop windows, doors, signs, stalls, trees, gears, pipes and walls all come apart, and all of it pays.
+- Heavy hits break more than light ones.
+- Knock a machine flying and it may go through the shopfront for you.
+- Things fall. Stand somebody underneath them.
+! Red fuel drums explode. Be the one who is further away.
+# The Machines
+@ person Ticker: Walks up and swings. Watch the eyes brighten.
+@ spring Springer: Its arms are longer than they look. Changes levels.
+@ gear Slinger: Throws cogs. Punch them back.
+@ boat Kettle: Blocks punches from the front. Sweep it, flare it, or get behind.
+@ bug Skitter: Low and quick. Sweep, or jump over.
+@ moth Moth: Hovers, then dives. Meet it with an uppercut.
+# Who Is Waiting
+## The Doorman
+Throws luggage and slams the street. Jump the wave.
+## Madame Trellis
+A whip with a very long reach. Duck the high one, jump the low one.
+## Minute and Hour
+Two at once. One is quick and one is heavy. Do not let them share.
+## The Icebreaker
+Charges from wall to wall. Let it hit one, then help yourself.
+## Old Crucible
+Too hot to hurt much, until it has to vent. Then hit it with everything.
+## The Clockwright
+Comes in a machine. Is not finished when the machine is.
+$ His beam comes at two heights. You have a duck, a jump and a walkway.
