@@ -1,4 +1,5 @@
-/* Matchbox-label covers for every game, drawn in code (no image files). window.__cover(slug) -> SVG markup. */
+/* Covers for every game: a photograph of it being played (real/c/<id>.webp), with the drawn matchbox label
+   behind it for when the photograph cannot be loaded. window.__cover(slug) -> SVG markup. */
 (function(){
 /* ---- printing inks per room: p paper, a ink, b second ink, w light ---- */
 var PAL={
@@ -336,7 +337,7 @@ window.__cover=function(slug){
  var g=bySlug[slug],q=C[slug];c=(g&&inks[g.id])||PAL['Card Games'];Pp=c[0];A=c[1];B=c[2];Wh=c[3];
  var art;try{art=q?q[1]():T(g?g.name[0]:'?',60,60,46,A)}catch(e){art=''}
  if(Array.isArray(art))art=art.join('');
- return cache[slug]='<svg class="pscv" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect width="120" height="90" fill="'+Pp+'"/>'+(BG[q?q[0]:'n']()||'')+art+'<rect x="4" y="4" width="112" height="82" fill="none" stroke="'+A+'" stroke-width="1.3" rx="2.5"/></svg>'};
+ return cache[slug]='<svg class="pscv" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect width="120" height="90" fill="'+Pp+'"/>'+'<g class="pscd">'+(BG[q?q[0]:'n']()||'')+art+'<rect x="4" y="4" width="112" height="82" fill="none" stroke="'+A+'" stroke-width="1.3" rx="2.5"/></g>'+'<image class="pscp" href="real/c/'+slug+'.webp" width="120" height="90" preserveAspectRatio="xMidYMid slice" onload="this.previousSibling.style.display=\'none\'" onerror="this.previousSibling.style.opacity=1;this.remove()"/></svg>'};
 window.__coverInk=function(slug){var g=bySlug[slug];return (g&&inks[g.id])||PAL['Card Games']};
 window.__coverList=Object.keys(C);
 })();
