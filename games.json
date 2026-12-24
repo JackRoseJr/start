@@ -2,6 +2,197 @@
   "library": "J@ck's Projects",
   "games": [
     {
+      "id": "cinderglaze",
+      "title": "Cinderglaze",
+      "path": "games/cinderglaze/index.html",
+      "manual": "manuals/books/cinderglaze.txt",
+      "claude": "https://claude.ai/artifact/TQgSvRscFVq9Jg4LgEgR9f",
+      "exit": "own",
+      "tagline": "The old kilns are lit again, and what walks out of them is made of porcelain. You fix power lines. Tonight that will have to do.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "3D",
+        "shooter",
+        "first person",
+        "fps",
+        "sci-fi",
+        "science fiction",
+        "western",
+        "robots",
+        "porcelain",
+        "pottery",
+        "storm",
+        "weather",
+        "lightning",
+        "rain",
+        "snow",
+        "dust storm",
+        "hail",
+        "grappling hook",
+        "zip line",
+        "vehicle",
+        "boss fights",
+        "speedrun",
+        "time trial",
+        "ghost",
+        "4k",
+        "story",
+        "voice acting",
+        "cutscenes",
+        "makehuman",
+        "offline"
+      ],
+      "genres": [
+        "First-person shooter",
+        "Sci-fi adventure"
+      ],
+      "version": "2.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/cinderglaze/art/cover.jpg",
+      "spine": {"bg": "#7a2f1a", "ink": "#f6e7c8", "font": "games/cinderglaze/fonts/alfa-slab-one-latin-400-normal.woff2", "size": 0.95},
+      "hero": "games/cinderglaze/art/hero.jpg",
+      "shots": [
+        [
+          "games/cinderglaze/art/shot1.jpg",
+          "Teapots with tempers, on the canyon road"
+        ],
+        [
+          "games/cinderglaze/art/shot2.jpg",
+          "The Ewers come closer in the rain at Saint Orla's Reach"
+        ],
+        [
+          "games/cinderglaze/art/shot3.jpg",
+          "Snow settles on the canyon"
+        ],
+        [
+          "games/cinderglaze/art/shot4.jpg",
+          "Sailing the Magpie across the salt flats"
+        ],
+        [
+          "games/cinderglaze/art/shot5.jpg",
+          "The Glazeworks, a thousand years empty and still on shift"
+        ],
+        [
+          "games/cinderglaze/art/shot6.jpg",
+          "Lightning in the Copper Orchard"
+        ],
+        [
+          "games/cinderglaze/art/shot7.jpg",
+          "A blizzard over the Slip Sea"
+        ],
+        [
+          "games/cinderglaze/art/shot8.jpg",
+          "The Long Thunder, at the foot of the mast"
+        ],
+        [
+          "games/cinderglaze/art/shot9.jpg",
+          "A dust storm rolls down the line"
+        ],
+        [
+          "games/cinderglaze/art/shot10.jpg",
+          "Morning, after the storm"
+        ]
+      ],
+      "about": [
+        "Cole Varga mends power lines. One night forty pylons go dark at once, the porcelain insulators are gone, and there are very small footprints under every pole. The old kilns are lit again, and the things walking out of them want every scrap of copper on the plateau.",
+        "Fight through eight missions with rigger's tools: a rivet gun, a storm rifle, a brass scattergun, a hand-cranked lightning fork and a kiln burner. Hook glass rings to swing, ride the power lines from pole to pole, slide, throw a jar of thunder, and drive a three-wheeled land yacht ahead of a storm front.",
+        "The weather changes as you play. Wind picks up dust, rain fills the ruts and shines on the stones, hail bounces, snow settles on the ledges, and lightning can strike close enough to feel. Or choose the weather yourself in Settings. Every mission is timed, with medals to win and a ghost of your best run to race."
+      ],
+      "features": [
+        "8 missions with story and voices",
+        "6 kinds of porcelain soldiers, and 5 big fights",
+        "5 tools, a wrench, a line hook and thunder jars",
+        "Changing weather: dust, rain, thunder, hail, snow and fog",
+        "A land yacht to sail",
+        "Medal times and a ghost of your best run",
+        "4 difficulty levels",
+        "Up to 4K, with automatic detail",
+        "Saves as you go"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Fire",
+          "RT",
+          "Left click"
+        ],
+        [
+          "Aim or scope",
+          "LT",
+          "Right click"
+        ],
+        [
+          "Jump, or let go of a line",
+          "A",
+          "Space"
+        ],
+        [
+          "Hook an anchor, ride a line",
+          "LB",
+          "F"
+        ],
+        [
+          "Sprint, or gust in the Magpie",
+          "L3",
+          "Shift"
+        ],
+        [
+          "Crouch, slide while sprinting",
+          "B",
+          "C"
+        ],
+        [
+          "Reload, use, climb in and out",
+          "X",
+          "R, E"
+        ],
+        [
+          "Wrench",
+          "R3",
+          "Q"
+        ],
+        [
+          "Throw a thunder jar",
+          "RB",
+          "G"
+        ],
+        [
+          "Next tool",
+          "Y",
+          "Wheel, 1 to 5"
+        ],
+        [
+          "Lamp",
+          "D-pad down",
+          "T"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The story, characters, places, score and sounds were made for this game. Ground, stone, metal, cloth and pottery surfaces, skies, and scanned rocks, plants and tools are from Poly Haven and ambientCG (CC0). People are made from MakeHuman bodies, skins, hair and clothes (CC0). Voices are synthetic, made with Kokoro-82M (Apache License 2.0), and the score is played on the Fluid R3 soundfont (MIT). 3D graphics by three.js, with three-mesh-bvh (both MIT). Alfa Slab One and Barlow are under the SIL Open Font License 1.1.",
+      "readme": "A first-person adventure about a power-line rigger against walking porcelain, in eight missions with storms, snow and a land yacht"
+    },
+    {
       "id": "charlie-west",
       "title": "Charlie West",
       "path": "games/charlie-west/index.html",
@@ -5207,6 +5398,44 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Lettering under the SIL Open Font License.",
       "readme": "A drop of paint runs through a picture book and colours it back in"
+    },
+    {
+      "id": "dab-4k",
+      "title": "Dab and the Colourless Book 4K",
+      "path": "games/dab-4k/index.html",
+      "manual": "manuals/books/dab-4k.txt",
+      "tagline": "The pencil book again, but now the drawings turn into a real world wherever Dab runs.",
+      "kind": "game",
+      "categories": ["Platformers"],
+      "keywords": ["4k", "realistic", "3d", "high resolution", "paint", "pencil", "picture book", "colouring", "coloring", "family"],
+      "genres": ["Platformer"],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/dab-4k/art/cover.jpg",
+      "spine": {"bg": "#8f2f1f", "ink": "#f6e9cf", "font": "games/dab-4k/fonts/caveat-latin-700-normal.woff2", "size": 1.2},
+      "hero": "games/dab-4k/art/hero.jpg",
+      "shots": [
+        ["games/dab-4k/art/shot1.jpg", "Pencil turns real where you run"],
+        ["games/dab-4k/art/shot2.jpg", "The first page"],
+        ["games/dab-4k/art/shot3.jpg", "Harbour at Dawn"],
+        ["games/dab-4k/art/shot4.jpg", "Frost Blot in the Winter Market"],
+        ["games/dab-4k/art/shot5.jpg", "The Margin"]
+      ],
+      "about": [
+        "Every page starts as a graphite drawing on paper. Wherever Dab goes, the drawing gives way to a real place: mossy stone, canvas awnings, wet harbour walls, snow under lamplight.",
+        "The levels, bosses and story are the ones from Dab and the Colourless Book. Every character, object, map and backdrop has been modelled again in 3D and drawn for screens up to 4K."
+      ],
+      "features": ["20 levels and 5 bonus pages in 5 worlds", "Pictures drawn for 4K screens", "Moving water, light and weather", "Resolution set by hand or by itself", "Remappable keys and assist options"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "Arrows or A D"],
+        ["Jump", "A", "Space, W or Z"],
+        ["Dash", "X, B or RB", "Shift, X or J"],
+        ["Run", "RT or LB", "C or Ctrl"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Pictures modelled and rendered in Blender. Lettering under the SIL Open Font License.",
+      "readme": "Dab's picture book again, with every page modelled in 3D and drawn for 4K screens"
     },
     {
       "id": "lantern-run",

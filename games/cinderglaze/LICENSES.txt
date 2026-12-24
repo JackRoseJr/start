@@ -1,0 +1,58 @@
+CINDERGLAZE
+Produced by Jack Orville Rose Jr
+
+The story, characters, missions, enemies, score and sound effects were made for this game.
+It also uses the work below. Nothing is loaded from other servers while you play.
+
+======================================================================
+THREE.JS (lib/three.js)
+3D graphics. Copyright three.js authors. MIT License, in lib/LICENSE-three.txt.
+https://threejs.org
+
+THREE-MESH-BVH (js/lib-bvh.js)
+Copyright Garrett Johnson. MIT License, in lib/LICENSE-bvh.txt.
+https://github.com/gkjohnson/three-mesh-bvh
+
+======================================================================
+TYPEFACES (fonts/)
+Alfa Slab One and Barlow (with Barlow Condensed), SIL Open Font License 1.1, in fonts/.
+
+======================================================================
+PHOTOGRAPHED MATERIALS, SKIES AND SCANNED OBJECTS (assets/tex/, assets/models/)
+Released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+POLY HAVEN, https://polyhaven.com
+  Ground, walls, cloth and metal, among them: cracked_red_ground, red_sand, cliff_side,
+  rocky_trail_02, mud_cracked_dry_03, burned_ground_01, brown_mud_leaves_01,
+  monastery_stone_floor, medieval_red_brick, red_plaster_weathered, clay_roof_tiles_02,
+  brown_planks_03, black_walnut_veneer_02, rough_linen, denim_fabric_05, brown_leather,
+  green_metal_rust, rusty_metal_03, rusty_metal_sheet.
+  Skies: kloppenheim_06, table_mountain_1, overcast_soil, belfast_sunset and
+  kloofendal_misty_morning (pure sky versions).
+  Scans: Namaqualand boulders, cliffs, rocks and stones, boulder_01, rock_07, rock_09,
+  rock faces, quiver trees, dead trunks, branches, grasses and bushes, crates, barrels,
+  a compressor, a toolbox, a bolt-action rifle, a service pistol, a brass blowtorch,
+  a hand drill, a pipe wrench and a hand plane.
+
+AMBIENTCG, https://ambientcg.com
+  Metal024, Metal026, Metal033, Metal047B, Metal048C, Metal052C, Leather014 and
+  glazed and ceramic surfaces.
+
+They were retoned, combined, cut down and rebuilt into this game's tools, places and pottery.
+
+======================================================================
+PEOPLE AND HANDS (assets/models/)
+Bodies, hands, faces, skins, eyes, hair and clothes are derived from MakeHuman
+(http://www.makehumancommunity.org), released under CC0 1.0 Universal by Data Collection AB,
+Joel Palmius and Jonas Hauquier, with CC0 community pieces by Margaret Toigo, Elvaerwyn
+and culturalibre. They were reshaped, dressed and repacked for this game.
+
+======================================================================
+VOICES (assets/audio/voice_*.mp3)
+Synthetic voices made with Kokoro-82M (Apache License 2.0).
+https://huggingface.co/hexgrad/Kokoro-82M
+
+======================================================================
+SCORE (assets/audio/m*.mp3, title_a.mp3)
+Written for this game and played on the Fluid R3 General MIDI SoundFont by Frank Wen (MIT License).
