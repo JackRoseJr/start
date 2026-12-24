@@ -4111,7 +4111,7 @@
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
@@ -4119,22 +4119,25 @@
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot11.jpg", "Klondike on the 3D table, with the traditional casino deck"],
+        ["games/play-something/art/shot12.jpg", "Hold'em on red speed cloth, with clay chips in the pot"],
+        ["games/play-something/art/shot13.jpg", "Blackjack, dealt and flipped in 3D"],
+        ["games/play-something/art/shot7.jpg", "Hearts against three tin robots, with a held hand of cards"],
         ["games/play-something/art/shot2.jpg", "Quack Shot, Hop Across and Pipe Hopper 2 in their new realistic look"],
         ["games/play-something/art/shot3.jpg", "Mancala on a carved walnut board, a few turns in"],
         ["games/play-something/art/shot4.jpg", "Glass bulbs in Lights Out, real holes for Whack-a-Mole and typewriter keys for Word Guess"],
         ["games/play-something/art/shot5.jpg", "Roulette, with the ball on its way round"],
         ["games/play-something/art/shot6.jpg", "Brick mazes, glass bubbles and painted brickwork"],
-        ["games/play-something/art/shot7.jpg", "Hearts on green felt, with the illustrated deck"],
         ["games/play-something/art/shot8.jpg", "Star Invaders over a planet, on a computer"],
         ["games/play-something/art/shot9.jpg", "Sky Guard at dusk, Pipe Hopper 3 and Rock Blaster"],
         ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "Realistic look in all 263 games", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with a real casino deck", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],
@@ -4143,7 +4146,7 @@
         ["Pick a quiz answer", "", "1 to 9"],
         ["Search all games", "", "/"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
+      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. The casino deck uses Adrian Kennard's public-domain (CC0) court cards, with numbers in Domine. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
     },
     {
       "id": "hollow-woods-2",
