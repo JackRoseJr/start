@@ -1,0 +1,7 @@
+First Loaf
+Produced by Jack Orville Rose Jr. Its characters, towns, buildings, vehicles, animals, plants, surfaces, skies, music and sounds are original and made in code.
+
+three.js 0.180, MIT License. The license is in lib/LICENSE-three.txt.
+The riders and townspeople are shaped from the MakeHuman base mesh, CC0 1.0 (http://www.makehumancommunity.org).
+Fraunces, SIL Open Font License 1.1. The license is in fonts/OFL-Fraunces.txt.
+Figtree, SIL Open Font License 1.1. The license is in fonts/OFL-Figtree.txt.

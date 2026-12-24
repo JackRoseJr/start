@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../../mobile/inside.js" data-id="pew-pew-4k"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta charset="utf-8">
+<title>Pew!-Pew! 4K</title>
+<meta name="claude:search" content="Pew!-Pew! 4K is a realistic 3D arena shooter for one to four players. Pick one of 106 battle robots and fight in 105 arenas with a tournament, survival, king of the hill, target practice, daily duel and custom matches. Real metal, wet concrete, neon tubes, a crowd in the stands, four cameras and output up to 4K. Works with keyboard and mouse, controllers and touch.">
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="producer" content="Produced by Jack Orville Rose Jr">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pew!-Pew! 4K">
+<meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="pwa-icons/icon-192.png"><link rel="apple-touch-icon" href="pwa-icons/icon-192.png">
+<style>
+@font-face{font-family:PewText;src:url(fonts/text.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:PewDisplay;src:url(fonts/display.woff2) format("woff2");font-weight:100 900;font-display:block}
+html,body{margin:0;padding:0;height:100%;background:#07090c;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:PewText,"Arial Narrow",system-ui,sans-serif;color:#eef1f5}
+canvas{display:block;position:fixed;left:0;top:0;touch-action:none;outline:none}
+#load,#err{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#07090c;z-index:9;transition:opacity .5s;padding:max(20px,env(safe-area-inset-top)) 20px}
+#load b{font:800 clamp(64px,15vw,150px)/.9 PewDisplay,Impact,sans-serif;letter-spacing:.01em}
+#load b i{font-style:normal;color:#4aa8ff}#load b u{text-decoration:none;color:#ff4152}
+#load p{margin:22px 0 10px;font-size:17px;color:#b9c1cc}
+#bar{width:min(340px,70vw);height:6px;border-radius:3px;background:#20242b;overflow:hidden}
+#bar span{display:block;height:100%;width:4%;background:linear-gradient(90deg,#3fa9ff,#fff,#ff3b4a);transition:width .25s}
+#err{display:none;background:rgba(7,9,12,.96);font-size:24px;gap:12px}
+#err small{font-size:16px;color:#b9c1cc;max-width:560px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="c" tabindex="0" aria-label="Pew!-Pew! 4K game"></canvas>
+<div id="load" role="status"><b><i>PEW!</i>-<u>PEW!</u></b><p id="msg">Building the arena</p><div id="bar"><span></span></div></div>
+<div id="err"><span>The arena overheated. Press R to restart.</span><small id="why">Your saved progress is safe.</small></div>
+<script type="module">
+const bar = document.querySelector('#bar span'), load = document.getElementById('load'), err = document.getElementById('err'), why = document.getElementById('why');
+const say = f => { bar.style.width = Math.round(4 + f * 96) + '%'; };
+const fail = (t, w) => { load.style.display = 'none'; err.firstElementChild.textContent = t; why.textContent = w; err.style.display = 'flex'; };
+const t = document.createElement('canvas').getContext('webgl2');
+if (!t) fail('This browser has no 3D graphics', 'Pew!-Pew! 4K needs WebGL 2. Turn on hardware acceleration in the browser settings, or try a newer browser.');
+else try {
+  await Promise.race([Promise.all([document.fonts.load('600 20px PewText'), document.fonts.load('800 20px PewDisplay')]), new Promise(r => setTimeout(r, 2500))]);
+  const [{ World }, { boot }] = await Promise.all([import('./gfx/view.js'), import('./game.js')]); say(0.05);
+  const world = new World(document.getElementById('gl'), './'); await world.init(say); say(1); boot(world);
+  load.style.opacity = 0; setTimeout(() => load.remove(), 550);
+} catch (e) { console.error(e); fail('The game could not start', String(e && e.message || e)); }
+</script><script>
+/* the library's Back button stays out of the way while a match is on */
+addEventListener('pew:play', e => { try { if (parent !== window) parent.postMessage({ type: 'library:back', show: !e.detail }, location.origin); } catch (x) { } });
+try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
+</script>
+</body>
+</html>
