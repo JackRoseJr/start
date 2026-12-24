@@ -2286,7 +2286,7 @@
       "path": "games/dead-mile/index.html",
       "manual": "manuals/books/dead-mile.txt",
       "claude": "https://claude.ai/artifact/8BQebnAWTPACs2QFhakWnY",
-      "tagline": "Outrun a zombie horde through 58 zones, with the pack always in your rear-view mirror.",
+      "tagline": "Outrun a zombie horde through 58 zones, while more of them come at you head-on.",
       "kind": "game",
       "categories": ["Action and strategy"],
       "keywords": ["zombies", "endless runner", "running", "shotgun", "horde", "missions", "city ruins", "realistic", "3d"],
@@ -2294,7 +2294,7 @@
         "Endless runner",
         "Action"
       ],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2307,7 +2307,7 @@
       "shots": [
         [
           "games/dead-mile/art/shot1.jpg",
-          "Downtown, with the horde right behind"
+          "Downtown: a horde behind, and more ahead"
         ],
         [
           "games/dead-mile/art/shot2.jpg",
@@ -2315,7 +2315,7 @@
         ],
         [
           "games/dead-mile/art/shot5.jpg",
-          "Cars left on Harbor Bridge"
+          "A brute on Harbor Bridge"
         ],
         [
           "games/dead-mile/art/shot3.jpg",
@@ -2323,7 +2323,7 @@
         ],
         [
           "games/dead-mile/art/shot10.jpg",
-          "Red Canyon"
+          "Red Canyon: slide under a leaper"
         ],
         [
           "games/dead-mile/art/shot6.jpg",
@@ -2348,15 +2348,16 @@
       ],
       "about": [
         "The horde is right behind you and it does not tire. Sprint, turn, jump and slide through a ruined city, the country around it and fifty more places, from a frozen lake to a casino floor. Stumble once and the pack closes in. Stumble again too soon and they have you.",
-        "A car mirror shows what is chasing you. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
+        "A car mirror shows what is chasing you. The ones ahead are worse. They see you, scream and sprint at you, swerve into your lane and climb over cars to get there. Some leap, so slide under them. Now and then a whole charge comes straight down the road. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
         "Collect serum to buy upgrades and four runners, each with a perk. Finish missions to raise your score multiplier, and start from any zone you have reached."
       ],
       "features": [
         "58 zones, indoors and out",
-        "Live rear-view mirror",
+        "Zombies that charge, leap and swerve at you",
+      "Live rear-view mirror",
         "Shotgun and explosions",
         "4 runners with perks",
-        "40 missions",
+        "43 missions",
         "Up to 4K, adjusts itself to your computer"
       ],
       "controls": [

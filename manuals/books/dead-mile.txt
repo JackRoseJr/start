@@ -35,6 +35,14 @@ controls
 + barrel Barrels: Shoot one and it takes its friends with it.
 + train Trains: On Metro Line 6 they come the other way. Listen.
 + horn The Siren: A surge is coming. Do not be stumbling when it arrives.
+# The Ones in Front
+The horde behind you is only half of it. The rest are up ahead, and they have seen you.
++ boot Runners: They pick your lane. Let them, then leave it.
++ wind Leapers: They scream, then jump at your head. Slide under.
++ hand Crawlers: Slow and low. Jump.
++ shells Brutes: They fill most of the road. Two shells, or go round.
++ warn Dead Ahead: A whole charge, row after row. Every row has one gap.
+$ They cannot change lane at the last moment. You can.
 # Fifty-Eight Zones
 | Zone | Look out for |
 | Downtown | Barriers and buses |
@@ -116,6 +124,6 @@ Reach a zone once, and you may start your next run there.
 | Steady hands | Fills the adrenaline meter with fewer vials |
 | Bandolier | One more shell at the start |
 ## Hints from people still running
-- There are 40 missions, and three at a time are yours. Finish one and your score is worth more for good.
+- There are 43 missions, and three at a time are yours. Finish one and your score is worth more for good.
 - Buy Magnet first. It pays for the rest.
 - Turn early at corners. Late is a wall.

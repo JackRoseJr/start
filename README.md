@@ -45,7 +45,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **Charlie West** An open-world caper through Clendenin and Charleston, West Virginia, in 1986, with 160 story missions, 1,000 side missions and 30 camera views | Action and strategy, Racing | `games/charlie-west/` |
 |  | **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | Pets and animals | `games/critter-haven/` |
 | **D** | **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | Platformers | `games/dab/` |
-|  | **Dead Mile** Outrun a zombie horde through 58 zones, with a shotgun and a rear-view mirror | Action and strategy | `games/dead-mile/` |
+|  | **Dead Mile** Outrun a zombie horde through 58 zones, while more of them charge at you head-on | Action and strategy | `games/dead-mile/` |
 |  | **The Deep Archive** Collect fallen stars in six drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
 |  | **Deep Current** Pilot a small submarine through four dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
 |  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
