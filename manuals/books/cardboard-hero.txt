@@ -4,24 +4,25 @@ band #d3a566
 frame #a8794a
 deep #5a3414
 icon box
-save Your levels, stars and tape are kept in this browser.
+save Your levels, stars, tape, boxes and capes are kept in this browser.
 = story This Way Up
-The parcel arrived on a Tuesday. On the lid was a stamp that said FRAGILE, and inside, among the paper, was somebody made of card.
-He had a face drawn on in pen. He had creases in all the right places. He had an address label, and it was not this address.
-There was nobody else about to deliver him. So he folded himself flat, slid under the door and set off to do it himself.
+The parcel arrived on a Tuesday. It said FRAGILE on the side, and it was not for anybody here.
+Inside, among the paper, was somebody made of card. He had a face drawn on in pen. He had creases in all the right places. He had an address label, and it was not this address.
+There was nobody else about to deliver him. So he put on a cape, folded himself up and set off to do it himself.
 = quest Post Yourself
 fig 0 right
-Cross eight levels, from the unboxing to the final delivery, by way of a recycling plant and a shelf of books.
-There are three stars and some strips of tape to find in every level.
+Cross twenty-four levels in four chapters: off the desk, through the storeroom, out of the recycling plant and home along the street.
+There are three stars and some rolls of tape to find in every level, and something large and cross at the end of every chapter.
 $ You are one piece of card. You can be four different things.
 # Viewing the Screen
-screen 0
-1 9,4 Level: Where you are.
-2 10,8 Tally: Your time, and the stars and tape you have found.
-3 51,56 You: Unfolded.
-4 60,55 Note: Somebody has left you some advice.
-5 60,83 Mail slot: One tile tall. Think thin.
-6 50,95 Folds: Hero, Flat, Roll and Box. The red one is what you are now.
+screen 1
+1 9,5 Level: Where you are, with your time, stars and tape.
+2 50,4 Boss: Three red marks. Take them all away.
+3 50,16 Advice: Somebody has left you a note.
+4 40,63 You: Unfolded, in mid-air and in a hurry.
+5 75,68 Old Chomper: The end of chapter one.
+6 95,73 Mailbox: The way out. It opens when the boss has had enough.
+7 50,95 Folds: Hero, Flat, Roll and Box. The red one is what you are now.
 # Using the Controller
 controls
 & Fold flat, roll, box: Press the same one again to unfold.
@@ -33,20 +34,54 @@ controls
 + box Box: Heavy. Stand on a red plate to hold a gate open. Only a Box is thick enough to cross thumbtacks.
 ## Changing in mid-air
 You can. Jump high as Hero, then fold flat at the very top.
-# In the Post Room
-@ bug Staple Bugs: They bite. Jump on top of them.
+# Things That Bite
+@ bug Staplers: Jump on top of them.
 @ spikes Thumbtacks: Sharp for everyone except a Box.
-@ fan Desk Fans: They blow up, along and sometimes at you.
-@ wall Paper Walls: They look solid. Roll at them.
-| Level | What it is about |
-| Unboxing | Walking and jumping |
-| Mail Slot | Being thin |
-| Desk Fan Drafts | Flying |
-| Rolling Out | Speed |
-| Heavy Package | Weight |
-| Recycling Plant | Not being recycled |
-| Night Shift | Every fold you know |
-| Final Delivery | Getting there |
+@ letter Paper Planes: Land on one from above, or lie flat underneath.
+@ gear Scissors: Only jump on them when they are shut.
+@ spool Tape Guns: Duck flat under the tape, or be a Box and let it stick.
+@ pencil Pencils: They drop when you walk below. A Box is too thick for them.
+@ box Crushers: Be flat before they are.
+# Things That Help
++ fan Desk Fans: They blow up, along and sometimes at you.
++ spring Rubber Bands: Bounce. A Box bounces highest.
++ wall Paper Walls: They look solid. Roll at them.
++ letter Paper Floors: They look solid too. Land on one as a Box.
+! Old card shelves crumble a moment after you step on them. Glue slows everything down.
+# The Four Bosses
+@ bug Old Chomper: He charges. Lie flat to let him pass. When he hits the wall his jaw jams, and then you can jump on his head.
+@ spool The Dispenser: He rides a rail out of reach. Parcels hang above the three red plates. Be a Box on a plate when he is under the parcel.
+@ gear The Shredder: You do not fight The Shredder. You run.
+fig 3
+@ cat The Cat: Watch the shadow, move, and ROLL into the paw while it rests. He is ticklish. After three of those he gets curious, and you will need to be a Box.
+# The Workshop
+Every roll of tape counts once and is yours to keep. Spend it on the title screen, under **Workshop**.
+| For sale | Tape |
+| Blue or moss felt cape | 8 |
+| Bakery white box | 12 |
+| Picnic cloth cape | 16 |
+| Fruit crate box | 18 |
+| Yesterday's news cape | 20 |
+| Birthday wrap box | 24 |
+| Caution tape cape | 26 |
+| Air mail box | 30 |
+| Crayon rainbow cape | 30 |
+| Night sky box | 32 |
+| Blueprint box | 36 |
+$ Two things cannot be bought. The First class cape takes 36 stars. The Gold foil box takes all 72.
+# The Route
+| Chapter | Levels |
+| The Desk | Unboxing, Mail Slot, Desk Fan Drafts, Rolling Out, Paper Planes, Old Chomper |
+| The Storeroom | Heavy Package, Rubber Bands, Pencil Case, Sticky Business, Bargain Basement, The Dispenser |
+| The Recycling Plant | Recycling Plant, Conveyor Belts, The Crushers, Snip Snip, Shelf Life, The Shredder |
+| Home Street | Night Shift, Rooftops, The Long Way Up, Everything Must Go, Final Delivery, The Doormat |
+# After the End
+Finish a level and it opens again in the **Mirror world**, the other way round. The bosses there stay as they are, only quicker. Tape in the mirror counts too.
+A pale ghost runs your best time beside you. You can turn it off in the menu.
+There are badges for all sorts of things, including falling.
 ## Hints
 - If a gap is too wide, you are the wrong shape for it.
 - Tape hides where you would only go by mistake.
+- Beat the par time for an Express medal. Find all three stars as well for First class.
+## A Sharper Picture
+Open the menu and choose **Picture size**. 4K looks best and needs a strong graphics card. If the game slows down, choose 1080 or turn off **Background blur**.
