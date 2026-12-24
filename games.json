@@ -8138,7 +8138,9 @@
       "id": "cafe-corner",
       "title": "Cafe Corner",
       "path": "games/cafe-corner/index.html",
-      "tagline": "Brew, bake and serve in a cozy corner cafe.",
+      "manual": "manuals/books/cafe-corner.txt",
+      "exit": "own",
+      "tagline": "Brew, bake and serve in a corner cafe you can walk around in.",
       "kind": "game",
       "categories": [
         "Life sims"
@@ -8151,60 +8153,136 @@
         "pastries",
         "cozy",
         "management",
-        "restaurant"
+        "restaurant",
+        "3d",
+        "4k",
+        "realistic",
+        "first person",
+        "decorating",
+        "cooking",
+        "offline"
       ],
       "genres": [
         "Management",
         "Cozy"
       ],
-      "version": "2.1.0",
+      "version": "3.0.0",
       "added": "2026-12-24",
       "input": [
+        "Mouse",
         "Keyboard",
         "Controller",
         "Touch"
       ],
       "cover": "games/cafe-corner/art/cover.jpg",
       "spine": {
-        "bg": "#8a4b2d",
-        "ink": "#fbe8cf",
-        "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2"
+        "bg": "#12322c",
+        "ink": "#f5d58c",
+        "font": "games/cafe-corner/fonts/caprasimo.woff2"
       },
       "hero": "games/cafe-corner/art/hero.jpg",
       "shots": [
         [
           "games/cafe-corner/art/shot1.jpg",
-          "Open for business"
+          "A full house, seen from above"
+        ],
+        [
+          "games/cafe-corner/art/shot2.jpg",
+          "The same room through your own eyes"
+        ],
+        [
+          "games/cafe-corner/art/shot3.jpg",
+          "The corner after dark"
+        ],
+        [
+          "games/cafe-corner/art/shot4.jpg",
+          "Choosing decorations while the team waits"
+        ],
+        [
+          "games/cafe-corner/art/shot5.jpg",
+          "Closing time, and nobody wants to leave"
+        ],
+        [
+          "games/cafe-corner/art/shot6.jpg",
+          "A better espresso machine, next to the fire"
+        ],
+        [
+          "games/cafe-corner/art/shot7.jpg",
+          "Walking the floor with a tray"
+        ],
+        [
+          "games/cafe-corner/art/shot8.jpg",
+          "Rain outside keeps guests in their seats"
         ]
       ],
       "about": [
-        "Run a cozy cafe. Set the menu, hire staff, decorate, and keep the guests happy while the coffee and pastries keep coming."
+        "You have the keys to an empty shop, a hundred dollars and three wobbly tables. Set the menu and the prices, open the green door, and take orders, make them and serve them before anybody loses patience. Twenty-four levels lead to Cafe of the Year, and the cafe can stay open after that.",
+        "Version 3 rebuilds the whole cafe in realistic 3D. Light from the street windows crosses the floor as the day goes on, and the lamps take over at dusk. Watch from above, walk behind your barista, or see it all in first person, with pictures up to 4K. The rules and prices are the same as before, so a cafe you started in the 2D game carries over. The original is still there, on the title menu."
       ],
       "features": [
-        "Set the menu",
-        "Hire staff",
-        "Decorate the cafe",
-        "Keyboard, mouse, controller and touch"
+        "24 levels, then endless days",
+        "26 recipes on ten machines",
+        "Seven jobs to hire and train for",
+        "18 decorations, 14 walls and floors",
+        "Whole cafe, behind you, or first person",
+        "Weather, festivals, critics and rushes",
+        "Saves 4K photos",
+        "Includes the original 2D game"
       ],
       "controls": [
         [
-          "Move the highlight",
-          "Left stick or D-pad",
-          "Arrows or WASD"
+          "Go to a table or machine",
+          "D-pad, then A",
+          "Click it, or arrows and Enter"
         ],
         [
-          "Choose",
+          "Go straight to a machine",
+          "",
+          "1 to 9 and 0"
+        ],
+        [
+          "Walk (closer views)",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look around (closer views)",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Do the job in front of you",
           "A",
-          "Enter or Space"
+          "E or click"
+        ],
+        [
+          "Clear your jobs",
+          "X",
+          "X or Delete"
+        ],
+        [
+          "Change the camera",
+          "View",
+          "V"
+        ],
+        [
+          "Change tab or page",
+          "LB and RB",
+          "Q and E"
+        ],
+        [
+          "Take a 4K photo",
+          "",
+          "F"
         ],
         [
           "Pause",
           "Start",
-          "Esc"
+          "Esc or P"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Made with Phaser (MIT).",
-      "readme": "Brew, bake and serve in a cozy corner cafe"
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). People are made from MakeHuman data (CC0). The movement data was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217. Surfaces and plants are from Poly Haven and ambientCG (CC0). Lettering is Caprasimo, Cabin, Cabin Sketch and Courier Prime (SIL Open Font License 1.1). The original 2D game is made with Phaser (MIT). Full notes are in games/cafe-corner/CREDITS.md.",
+      "readme": "Run a corner cafe in realistic 3D: brew, bake, serve and decorate your way to Cafe of the Year"
     },
     {
       "id": "stuffing-showdown",
