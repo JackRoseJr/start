@@ -58,7 +58,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | --- | --- | --- | --- |
 | **A** | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | Action and strategy | `games/acceptable-losses/` |
 |  | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | Racing | `games/apex-rally/` |
-| **B** | **Bedlam '99** Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 98 match types, 29 arenas, 60 backstage rooms and over 500 weapons | Action and strategy | `games/bedlam-99/` |
+| **B** | **Bedlam '99** Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 98 match types, 29 arenas, 60 backstage rooms, over 500 weapons and The Tape, 50 scenes to play move by move | Action and strategy | `games/bedlam-99/` |
 | **C** | **Cafe Corner** Run a corner cafe in realistic 3D: brew, bake, serve and decorate your way to Cafe of the Year | Life sims | `games/cafe-corner/` |
 |  | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
 |  | **Card Arcade** Solitaire, board games, word games and two collectible card games | Arcade and collections | `games/card-arcade/` |

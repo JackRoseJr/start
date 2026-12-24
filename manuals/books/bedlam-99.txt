@@ -23,6 +23,7 @@ $ A brawler who is hurt is easier to counter, easier to throw and easier to pin.
 | Fight card | One match. Pick the brawlers, the rules and the place |
 | Season | Two of them, twelve weeks each, with scenes and choices |
 | Title run | One after another, up to the belt |
+| The Tape | Fifty wild nights, counted down from fifty to one |
 | Challenges | Forty-one of them |
 | Create a brawler | From the mask down to the finisher |
 One or two may play. Player 2 has the arrows and the number pad, or a second controller.
@@ -56,6 +57,10 @@ Some halls have a scaffold or a balcony. Stand at the foot of it and press Pin. 
 Strike to stomp. Add a direction for an elbow, or worse. Grapple picks them up. Standing at the legs, it locks on a hold.
 ## When you are down
 If you are pinned or held, hammer Strike and Grapple. Everybody does. It works.
+# The Tape
+Fifty nights that people still talk about, counted down from fifty to one. Watch one first, or go straight in.
+When it is your turn, a red bar says what comes next and which button does it. Press it, and your brawler walks up and does the rest. Wrong buttons and slow hands cost stars.
+$ Press any button to hurry somebody through a speech.
 # Things to Hit People With
 There are more than five hundred weapons, and a different few are lying around the ring every night. Look behind the steps. Throw people toward tables, desks and cars, and they will find them.
 fig 4
