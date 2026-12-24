@@ -31,6 +31,7 @@ export function initStart(G) {
   const opt = (arr, v) => arr.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${esc(n)}</option>`).join('');
   panel.innerHTML = `
   <h1>${CFG.customTitle || 'Ridgeline Roads'}</h1>
+  <div style="font-size:14px;margin:0 0 8px;opacity:.9">Produced by Jack Orville Rose Jr</div>
   <div class="stepbox"><div class="step"><label for="stMapSel"><b>🗺️</b> Map</label><select id="stMapSel"><option value=""${CFG.customMap ? '' : ' selected'}>All six states (full map)</option><option value="elk"${CFG.customMap === 'elk' ? ' selected' : ''}>Elk River Valley: your OSM files only, extra detail</option></select></div></div>
   <p class="lead">Drive, fly or walk across West Virginia, Kentucky, Maryland, Ohio, Pennsylvania and Virginia. Real roads, buildings and businesses from OpenStreetMap on real elevation.</p>
   <div class="stepbox">

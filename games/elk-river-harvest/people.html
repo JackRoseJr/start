@@ -6,7 +6,7 @@
 <style>body{margin:0;background:#11161b;color:#e8e8e8;font:14px system-ui,sans-serif;overflow:hidden}#ui{position:fixed;left:12px;top:12px;background:rgba(10,14,18,.85);padding:12px;border-radius:10px;max-width:300px;z-index:2}
 #ui select,#ui button{background:#222a32;color:#eee;border:1px solid #445;border-radius:6px;padding:4px 8px;margin:3px 0}#info{position:fixed;right:12px;top:12px;width:300px;max-height:90vh;overflow:auto;background:rgba(10,14,18,.85);padding:12px;border-radius:10px;display:none;z-index:2}
 #info img{width:128px;height:128px;border-radius:10px;background:#2a3440}#info pre{font-size:11px;white-space:pre-wrap}h1{font-size:16px;margin:0 0 6px}</style></head><body>
-<div id="ui"><h1>100 generated townsfolk</h1><div>Same rig, same animation set, different seeded recipes. Drag to orbit, scroll to zoom, click someone for their recipe & portrait.</div>
+<div id="ui"><h1>100 generated townsfolk</h1><div>Same rig, same animation set, different seeded recipes. Drag to orbit, scroll to zoom, click someone for their recipe & portrait. Produced by Jack Orville Rose Jr.</div>
 <label>Where <select id="dk"><option>rural</option><option>downtown</option><option>residential</option><option>industrial</option><option>trail</option><option>waterfront</option><option>wild</option></select></label><br>
 <label>Weather <select id="wx"><option value="60">Mild 60°F</option><option value="85">Hot 85°F</option><option value="30">Cold 30°F</option><option value="r">Rain 55°F</option></select></label><br>
 <label>Animation <select id="an"><option>mixed</option><option>idle</option><option>walk</option><option>run</option><option>talk</option><option>wave</option><option>phone</option><option>text</option><option>sit</option></select></label><br>
@@ -39,6 +39,4 @@ function loop(t){t/=1000;const an=document.getElementById('an').value;
   cam.position.set(focus.x+Math.sin(yaw)*Math.cos(pit)*dist,focus.y+Math.sin(pit)*dist,focus.z+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(focus);rd.render(sc,cam);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 </script>
-<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
-<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
 </body></html>

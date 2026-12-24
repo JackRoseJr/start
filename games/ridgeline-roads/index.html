@@ -97,6 +97,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 
 <div class="ov" id="title"><div class="panel">
 <h1>Ridgeline Roads</h1>
+<div style="font-size:14px;margin:2px 0 8px;opacity:.9">Produced by Jack Orville Rose Jr</div>
 <p>Drive, or get out and walk, across West Virginia, Kentucky, Maryland, Ohio, Pennsylvania and Virginia. The roads, buildings, rivers and businesses come from OpenStreetMap, and the hills are real elevation. There are no edges: keep going and the next town loads in.</p>
 <div class="keys">
 <span><kbd>W A S D</kbd> / <kbd>arrows</kbd></span><span>Drive or walk</span>
@@ -122,7 +123,5 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 <script src="config.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { }); });</script>
 <script type="module" src="js/main.js"></script>
-<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
-<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
 </body>
 </html>

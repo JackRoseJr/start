@@ -26,7 +26,7 @@
     arcade.stopSolitaire();arcade.leave();window.MagicArcade.stop();window.MagicArcade.stopExtra();
     $('#g2').style.display='none';$('#magic').style.display='none';$('#box').classList.add('arcade-box');header();
     const groups=collections(),query=search.trim().toLowerCase();
-    let html='<div class="hub-heading"><h2><span class="brand-mark" aria-hidden="true">♠</span> Card Arcade</h2><input class="hub-search" type="search" aria-label="Search games" placeholder="Search games" value="'+escape(search)+'"></div>';
+    let html='<div class="hub-heading"><h2><span class="brand-mark" aria-hidden="true">♠</span> Card Arcade</h2><small style="font-size:13px;opacity:.8;margin-right:auto;margin-left:12px">Produced by Jack Orville Rose Jr</small><input class="hub-search" type="search" aria-label="Search games" placeholder="Search games" value="'+escape(search)+'"></div>';
     if(view==='shelves')html+='<nav class="category-shelf" aria-label="Game categories">'+groups.map(([name,games])=>'<button class="shelf-category alt" data-a="shelfCategory" data-v="'+name+'" aria-expanded="'+(name===category)+'"><b>'+name+'</b><small>'+games.length+'</small></button>').join('')+'</nav>';
     let shown=0;
     for(const [title,all]of groups){if(view==='shelves'&&!query&&title!==category)continue;const games=all.filter(e=>!query||(e.t+' '+e.d+' '+title).toLowerCase().includes(query));if(!games.length)continue;shown+=games.length;html+='<section class="hub-collection'+(!query&&title==='Solitaire'?' featured-collection':'')+'"><div class="collection-heading"><h3 class="hub-label">'+title+'</h3><span class="collection-count">'+games.length+' games</span></div><div class="arcade-grid">'+games.map(tile).join('')+'</div></section>'}
