@@ -1,3 +1,4 @@
+/* Lantern Lode. Produced by Jack Orville Rose Jr */
 import { World, BoardView, GEM } from './scene.js';
 /* ---------- Game flow, input and screens ---------- */
 const $ = id => document.getElementById(id), KEY = 'lanternlode1';

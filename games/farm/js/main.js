@@ -1,3 +1,4 @@
+/* Farm. Produced by Jack Orville Rose Jr */
 'use strict';
 /* Days and nights, the road map, the title, and the frame loop. */
 let Mode = 'title';

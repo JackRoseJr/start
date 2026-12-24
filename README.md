@@ -1,6 +1,6 @@
-# Game library
+# J@ck's Projects
 
-A launcher for browser apps and games. Open `index.html`, pick one, press Play. Apps come first, then games, each grouped by letter. A leading "The" or "A" is ignored when filing. Search covers names, categories and keywords. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
+A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `index.html`, pick one, press Play. Apps come first, then games, each grouped by letter. A leading "The" or "A" is ignored when filing. Search covers names, categories and keywords. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
 
 ## Apps
 
@@ -273,6 +273,7 @@ On a phone the game fills the screen, with a small controller in the corners: st
 Every game and app has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on its page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
 
 ## Credits
+- Every app and game here, and the library itself, is produced by Jack Orville Rose Jr. What each one borrows, and under which license, is listed below, on its page in the library and in its folder.
 - The surfaces in `games/shared/surf/` are photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0), with a few painted in code; see `LICENSES.txt` there.
 - The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
 

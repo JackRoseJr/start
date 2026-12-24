@@ -1,3 +1,4 @@
+/* Olly Olly Oxen Free. Produced by Jack Orville Rose Jr */
 // game.js: player, input, chapters, cutscenes, interface, main loop
 const $=i=>document.getElementById(i),TOUCH=matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches;
 const KEY='oxenfree.v1';let SAVE={v:2,need:8,ch:-1,draw:[],notes:[],deaths:0,time:0,diff:'standard',ends:[],set:{sens:1,vol:.8,bri:1,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,q:'auto',rum:true,inv:false}};

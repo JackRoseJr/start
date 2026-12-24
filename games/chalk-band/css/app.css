@@ -112,7 +112,7 @@ dialog td{padding:4px 14px 4px 0;vertical-align:top}kbd{background:#0c1711;borde
 .pd{--pd-bg:#14261c;--pd-cell:#22392c;--pd-ink:var(--ink);--pd-mute:var(--dim);--pd-line:var(--line);--pd-hot:var(--acc);--pd-hotink:#1a0f05;--pd-r:8px;--pd-room:#0a140e;border:1px solid var(--line)}
 .stage{padding:14px 16px}.stylepick .lk{flex:none;margin-right:2px}.top{align-items:center}.top h1{font-size:36px}
 .side label,.note,.songs small,.fams legend,.credits{font-size:14px}.songs b{font-size:15px}
-@media (max-width:760px){.top{padding:8px 12px;gap:8px 12px}.top .tag{display:none}.top h1{font-size:28px;flex:1}.stage{padding:8px}.stylepick{flex-wrap:nowrap}}
+@media (max-width:760px){.top{padding:8px 12px;gap:8px 12px}.top .tag span{display:none}.top h1{font-size:28px;flex:1}.stage{padding:8px}.stylepick{flex-wrap:nowrap}}
 
 /* picture and deck fit the window together */
 @media(min-width:981px){.pd-wrap:not(:fullscreen):not(.pd-big){max-width:max(520px,calc((100dvh - var(--pd-h,160px) - 104px)*16/9));margin-inline:auto}}

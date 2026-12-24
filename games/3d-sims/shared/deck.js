@@ -34,7 +34,7 @@ const CSS = `
 #sd table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
 #sd td,#sd th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid rgba(255,255,255,.13);vertical-align:top;background:none;color:inherit}
 #sd th{color:#a9b0b8;font-weight:600}
-#sd .cr{font-size:13px;color:#a9b0b8;margin-top:18px;padding-left:17px}
+#sd .cr{font-size:13px;color:#a9b0b8;margin:-14px 0 16px}
 #sd-cur{position:fixed;left:0;top:0;z-index:2147483600;width:26px;height:26px;margin:-4px 0 0 -4px;pointer-events:none;display:none;filter:drop-shadow(0 1px 3px #000)}
 #sd-tip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;background:rgba(10,12,15,.92);color:#fff;font:600 14px/1.35 system-ui,sans-serif;padding:9px 14px;max-width:min(640px,92vw);pointer-events:none;opacity:0;transition:opacity .25s}
 #sd-tip.on{opacity:1}
@@ -71,7 +71,7 @@ function draw() {
     (O.help || []).forEach(r => { const tr = el('tr'); r.forEach(x => tr.append(el('td', '', x))); t.append(tr); });
     box.append(t, mi('Back', '', () => { page = 'main'; draw(); }, true));
   } else {
-    box.append(el('p', 'v', O.version || ''));
+    box.append(el('p', 'v', O.version || ''), el('p', 'cr', 'Produced by Jack Orville Rose Jr'));
     box.append(mi(O.resume || 'Resume', '', () => D.close(), true));
     (typeof O.items === 'function' ? O.items() : O.items || []).forEach(i => { if (i.seg) seg(i); else box.append(mi(i.label, i.sub, () => { if (!i.stay) D.close(); i.fn(); if (i.stay) draw(); })); });
     if (O.help) box.append(mi('Controls', '', () => { page = 'help'; draw(); }));
@@ -79,7 +79,6 @@ function draw() {
     if (O.quality) seg({ label: 'Picture quality', seg: [['auto', 'Automatic'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']], get: () => D.quality, set: v => D.setQuality(v) });
     if (document.fullscreenEnabled) box.append(mi(document.fullscreenElement ? 'Leave full screen' : 'Full screen', '', () => { D.close(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }));
     box.append(mi('Back to the library', '', D.leave));
-    box.append(el('p', 'cr', 'Produced by Jack Orville Rose Jr'));
   }
   const f = box.querySelector('.mi'); f && f.focus({ preventScroll: true });
 }

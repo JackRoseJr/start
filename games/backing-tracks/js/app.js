@@ -1,3 +1,4 @@
+/* Backing Track Video Studio. Produced by Jack Orville Rose Jr */
 // Backing Track Video Studio: import → analyse → board preview with sound → MP4 export (single or batch).
 import { importFile, canImport, loadAlphaTab } from './importer.js';
 import { Renderer } from './chalk.js';

@@ -1,5 +1,5 @@
 {
-  "library": "Game library",
+  "library": "J@ck's Projects",
   "games": [
     {
       "id": "charlie-west",
@@ -243,7 +243,7 @@
         "Touch"
       ],
       "cover": "games/wanderkith/art/cover.jpg",
-      "spine": {"bg": "#4f6b3f", "ink": "#f7f0d8", "font": "games/wanderkith/fonts/alegreya-latin.woff2", "size": 1.15},
+      "spine": {"bg": "#33582f", "ink": "#e6eae0", "font": "games/wanderkith/fonts/alegreya-latin.woff2", "size": 1.15},
       "hero": "games/wanderkith/art/hero.jpg",
       "shots": [
         [
@@ -272,7 +272,7 @@
         ],
         [
           "games/wanderkith/art/shot7.jpg",
-          "Sailing the skiff, with a neighbor"
+          "Sailing the skiff across the Lantern Sea"
         ],
         [
           "games/wanderkith/art/shot8.jpg",
@@ -382,12 +382,12 @@
         "Touch"
       ],
       "cover": "games/lantern-row/art/cover.jpg",
-      "spine": {"bg": "#6b4566", "ink": "#ffe3a8", "font": "games/lantern-row/fonts/grenze-gotisch-latin-800-normal.woff2", "size": 1.2},
+      "spine": {"bg": "#f2bd41", "ink": "#2c0f2a", "font": "games/lantern-row/fonts/grenze-gotisch-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/lantern-row/art/hero.jpg",
       "shots": [
         [
           "games/lantern-row/art/shot1.jpg",
-          "A lamp flare takes the shopfronts out with the machines"
+          "The shopfronts come down with the machines"
         ],
         [
           "games/lantern-row/art/shot2.jpg",
@@ -1716,7 +1716,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/homefix3d/art/cover.jpg",
-      "spine": {"bg": "#ffc41f", "ink": "#1c1a14", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
+      "spine": {"bg": "#1d4a8f", "ink": "#f7f8f5", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
         ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick a copy of the ticket"],
@@ -3471,7 +3471,7 @@
         ["Shift up, down", "RB, LB", "E, Q"],
         ["Pause", "Start", "Esc"]
       ],
-      "credits": "Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
+      "credits": "Produced by Jack Orville Rose Jr. Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
     },
     {
       "id": "fretlab",
@@ -3947,7 +3947,7 @@
         ["Notes", "D-pad down", "N"],
         ["Settings", "Select", "Esc"]
       ],
-      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
     },
     {
       "id": "oxen-free",
@@ -3991,7 +3991,7 @@
         ["Fly through walls", "R3", "V"],
         ["Pause", "Start", "P"]
       ],
-      "credits": "3D graphics by three.js. Fonts from Google Fonts."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js. Fonts from Google Fonts."
     },
     {
       "id": "freeplay",
@@ -4033,7 +4033,7 @@
         ["Run", "Left stick click", "Shift"],
         ["Menu", "Start", "Menu button"]
       ],
-      "credits": "3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
     },
     {
       "id": "ledgerwell",
@@ -4323,7 +4323,7 @@
         "Controller"
       ],
       "cover": "games/manufacturing-point/art/cover.jpg",
-      "spine": {"bg": "#2c4353", "ink": "#ffd21f", "font": "games/manufacturing-point/offline-fonts/bigshoulders-700.woff2", "size": 1.22},
+      "spine": {"bg": "#e9d8a2", "ink": "#2a2559", "font": "games/manufacturing-point/offline-fonts/bigshoulders-700.woff2", "size": 1.22},
       "hero": "games/manufacturing-point/art/hero.jpg",
       "shots": [
         [
@@ -4952,7 +4952,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-archive/art/cover.jpg",
-      "spine": {"bg": "#3b2d18", "ink": "#ecc77d", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#5f3a24", "ink": "#f3efe0", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
         ["games/deep-archive/art/shot1.jpg", "The Bell Vault"],
@@ -5027,7 +5027,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-signal/art/cover.jpg",
-      "spine": {"bg": "#0c332c", "ink": "#58f0b0", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
+      "spine": {"bg": "#d9d6cb", "ink": "#34221a", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
         ["games/deep-signal/art/shot1.jpg", "The Promenade by lamplight"],
@@ -5515,7 +5515,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/critter-haven/art/cover.jpg",
-      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/shantell-sans-latin-800-normal.woff2"},
+      "spine": {"bg": "#2c6a3a", "ink": "#ffffff", "font": "games/critter-haven/fonts/shantell-sans-latin-800-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
         ["games/critter-haven/art/shot1.jpg", "Every way to play is a label in the flower bed"],
@@ -5552,7 +5552,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/petverse/art/cover.jpg",
-      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/league-gothic-latin-400-normal.woff2", "size": 1.4},
+      "spine": {"bg": "#0f3049", "ink": "#ffffff", "font": "games/petverse/fonts/league-gothic-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
@@ -5627,7 +5627,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pocket-paws/art/cover.jpg",
-      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/bowlby-one-latin-400-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#1b3f91", "ink": "#ffffff", "font": "games/pocket-paws/fonts/bowlby-one-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/pocket-paws/art/hero.jpg",
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
@@ -5664,7 +5664,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pawprint/art/cover.jpg",
-      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/chivo-latin-900-normal.woff2"},
+      "spine": {"bg": "#f5f7f6", "ink": "#2b3136", "font": "games/pawprint/fonts/chivo-latin-900-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
         ["games/pawprint/art/shot1.jpg", "Four marks on the door frame"],
@@ -7263,7 +7263,7 @@
         "Touch"
       ],
       "cover": "games/last-warm-thing/art/cover.jpg",
-      "spine": {"bg": "#c98f90", "ink": "#2b1216", "font": "games/last-warm-thing/fonts/gloock-latin-400-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#c3d5df", "ink": "#152230", "font": "games/last-warm-thing/fonts/gloock-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/last-warm-thing/art/hero.jpg",
       "shots": [
         [
@@ -7580,7 +7580,7 @@
         "Touch"
       ],
       "cover": "games/seven-lanterns/art/cover.jpg",
-      "spine": {"bg": "#5c1410", "ink": "#ffd9b0", "font": "games/seven-lanterns/fonts/im-fell-double-pica-sc-latin-400-normal.woff2", "size": 1.1},
+      "spine": {"bg": "#17120f", "ink": "#ffd58a", "font": "games/seven-lanterns/fonts/im-fell-double-pica-sc-latin-400-normal.woff2", "size": 1.1},
       "hero": "games/seven-lanterns/art/hero.jpg",
       "shots": [
         [

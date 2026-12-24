@@ -474,7 +474,7 @@ function help() {
   open('How it works', `<div class="dl txt"><p>The lit notes always fit. Red is the root of the chord, white notes are the rest of the chord, and the small green ones are the scale around it.</p><p><b>Before each chord change, rings close on the notes that are about to belong.</b> Play one of those as the chord arrives and you have landed the change. Landing changes is what makes a solo sound like it follows the song.</p>
   <h3>Playing</h3><table><tr><td>Tap or drag</td><td>Tap a fret to play it. Drag across strings to run over them, or along a string to slide.</td></tr><tr><td>Strum</td><td>Drag over the end of the neck, past the last fret, to strum the current chord.</td></tr><tr><td>Listen</td><td>Turns on the microphone. Play your own guitar and each note shows on the neck and in the tab. The sound stays on this device.</td></tr><tr><td>A bar</td><td>Choose any bar at the top to hear its chord or start from there.</td></tr></table>
   <h3>Keyboard</h3><table><tr><td>Space</td><td>Start or stop</td></tr><tr><td>1 to 0, Q to P, A to ;, Z to /</td><td>The four highest strings, from the first lit fret up</td></tr><tr><td>=</td><td>Strum the chord</td></tr><tr><td>[ and ]</td><td>Move down or up the neck</td></tr><tr><td>Arrows and Enter</td><td>Pick a fret and play it, with the neck selected</td></tr></table>
-  <h3>Workshop</h3><p>Everything else lives there: scales, chords, lessons, the Jam Band and Jam DAW, tab and notation, the song library, and books to print.</p></div>`);
+  <h3>Workshop</h3><p>Everything else lives there: scales, chords, lessons, the Jam Band and Jam DAW, tab and notation, the song library, and books to print.</p><p>Produced by Jack Orville Rose Jr</p></div>`);
 }
 $('help').onclick = help;
 

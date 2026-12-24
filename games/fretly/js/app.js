@@ -1,3 +1,4 @@
+/* Fretly. Produced by Jack Orville Rose Jr */
 /* App shell: view registry, hash router, storage, header controls */
 (function () {
   // ---- Storage (localStorage with in-memory fallback) ----
