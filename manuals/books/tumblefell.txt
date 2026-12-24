@@ -1,0 +1,94 @@
+logo TUMBLE / FELL
+code fell
+band #3aa6ac
+frame #8a7f5e
+deep #0e2526
+icon map
+save The game saves by itself as you go, and whenever you rest at a fire. It also works offline.
+= story The River Stopped
+For as long as there has been a Saltmouth, the river has come down to it. Nine days ago, it stopped.
+The people of Saltmouth are river stones. They need the water to stay smooth, and they are all too heavy to walk a riverbed and ask it what is wrong.
+All but one. **Shingle** is three stones and a good heart, and light enough to go.
+" Heavy at the bottom, light at the top.
+" That is all the wisdom I have, and it works for most things.
+-- Up the riverbed
+Walk from the sea to the mountain. At the head of every valley is a weir, and beside every weir is a keeper who was asked, very politely, to hold the water back.
+Somebody has been writing letters.
+= quest Bring the River Home
+fig 6 right
+Follow the dry bed through seven regions. Meet the keeper of each weir, and talk them round in the only way that keepers understand.
+When a keeper lets go, the river comes back. You can watch it go by, and everything it passes turns green.
+$ You can walk back to any region from the map. People have new things to say once their river is running.
+# Before You Start
+Choose **Begin** for a new walk, or **Continue** for the one you are on.
+## Settings
+Picture size can go as high as 4K, if your computer has the strength for it. Auto suits most. Battle timing can be Relaxed, Normal or Sharp.
+fig 0
+# Walking About
+controls
+& Talk, open, strike: The words at the bottom of the screen say what it will do.
+& Jump, hold to glide: Gliding needs a friend. You will meet him.
+& Brace high, low: Only in a battle. See chapter 4.
+## Things to look for
++ chest Caches: Little stacks with a blue light on top. There is always something inside.
++ coin Grit: Shiny gravel. Shops take it, and so do polishers.
++ star Keepsakes: Three in every region. Every seven you find makes your heart bigger.
++ fire Fires: Rest here to mend your heart and your friends. The stacks you have beaten will wander back, though.
+# You Are What You Are Stacked From
+fig 8
+Every stone you wear has a **weight**, a number of hits it can take, and often a skill. You choose which ones to wear, and in what order.
+| Stone | Weight | It knows |
+| Chalk | 1 | Mend: puts stones back |
+| Pumice | 1 | Leap: hits the top stone |
+| Slate | 2 | Skim: hits three foes |
+| Amber | 2 | Hold: a foe misses a turn |
+| Flint | 3 | Spark: goes on cracking |
+| Rime | 3 | Slip: makes a stack unsteady |
+| Geode | 3 | Shatter: hits every stone |
+| Granite | 4 | Slam: hits the bottom stone |
+| Iron | 5 | Anvil: the heaviest blow |
+$ A stone topples off any stone that is lighter than it by 2 or more. That goes for you as well.
+# In a Battle
+screen 1 Foes are stacks too. Nobody has ever won an argument with one by hitting the top.
+1 21,32 Heart: If all your stones are down, blows land here.
+2 21,48 Your stack: The number is the weight. The bars are the hits it has left.
+3 13,62 Your friend: Friends take a turn after you.
+4 59,48 Target: The stone you are about to hit.
+5 50,87 What will happen: Read this first. It tells you if anything will topple.
+6 96,5 Auto: Lets the battle play itself.
+## Making things topple
+Knock a light stone out from under a heavy one, and the heavy one comes down with everything above it. Look for the soft stone in the middle.
+## Timing
+Every blow asks for a small test of timing. Get it right and you hit half as hard again.
+| Test | What to do |
+| Plumb bob | Press when it hangs straight |
+| Lifting stone | Hold, then let go inside the mark |
+| Three beats | Press as each ring closes |
+## Bracing
+A ring closes on the top or the foot of your stack. Press **up** for a high blow or **down** for a low one, just as it closes. Do it perfectly and you hit back.
+# The Company You Keep
+@ s0:50,55,16 Shingle: Three stones, a scarf and a leaf. Says very little and means all of it.
+@ bird Wrack: A heron made of driftwood. He can carry you through the air, if you do not talk.
+@ s2:38,69,17 Fenny: A toad made of peat, with a garden on her back. She grows things, quite fast.
+@ s5:39,72,19 Quern: A tortoise with a millstone for a shell. She rolls through rockfalls and most arguments.
+@ s4:39,68,19 Dunstan: A bronze bell with a crab living in it. Standing stones step aside for him.
+# The Seven Regions
+| Region | What it is like |
+| Saltmouth | A beach, and boats with nowhere to go |
+| Reedholm | A marsh with nothing to be a marsh about |
+| Millrace | Gold terraces and a stopped wheel |
+| Underfern | A gorge of very old trees |
+| Glasswater | The town at the bottom of a lake |
+| The Snowline | Ice that will not let go |
+| Fellheart | Inside the mountain |
+## Locks
+Some gates open only when you stack every stone beside them without a topple. If you are stuck, take one off and start with the heaviest.
+fig 7
+# Hints From the Riverbed
+- Spend your grit. A polished stone takes one more hit, up to three times.
+- Try **Stack for me** in the menu if you would sooner be walking.
+- Gather puts two fallen stones back on, and softens the next blow.
+- If a keeper beats you, go back at once. You will know its balance better, and hit a little harder.
+- Long battles make every blow stronger, on both sides.
+- Help people. They keep their best stones for those who do.
+fig 5

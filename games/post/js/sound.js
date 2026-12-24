@@ -2,7 +2,7 @@
 /* The music is recorded: one piece for every room, one for every place a fight happens (score.js says which goes where).
    Behind it sit short tunes that the game writes for itself; they only play if a recording cannot be loaded. */
 const Snd = (() => {
-  let ctx, master, mus, sfx, noiseBuf, song = null, timer = 0, next = 0, step = 0, wanted = null, now = null, cur = '';
+  let halted = false, ctx, master, mus, sfx, noiseBuf, song = null, timer = 0, next = 0, step = 0, wanted = null, now = null, cur = '';
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
   const MODES = { maj: [0, 2, 4, 5, 7, 9, 11], min: [0, 2, 3, 5, 7, 8, 10], dor: [0, 2, 3, 5, 7, 9, 10], lyd: [0, 2, 4, 6, 7, 9, 11], mix: [0, 2, 4, 5, 7, 9, 10], phr: [0, 1, 3, 5, 7, 8, 10] };
   // name: bpm, root, mode, chords (scale degrees), lead voice, feel, seed
@@ -26,7 +26,7 @@ const Snd = (() => {
     mus = ctx.createGain(); sfx = ctx.createGain(); mus.connect(master); sfx.connect(master); levels();
     tape.bus = ctx.createGain(); tape.bus.gain.value = loud(); tape.bus.connect(ctx.destination); noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     timer = setInterval(tick, 70);
-    document.addEventListener('visibilitychange', () => { document.hidden ? ctx.suspend() : ctx.resume(); });
+    document.addEventListener('visibilitychange', () => { document.hidden ? ctx.suspend() : halted || ctx.resume(); });
   }
   /* ---------- the recordings: each is a loop whose last sample runs straight into its first ----------
      An MP3 carries a little silence at both ends, and browsers differ on whether they trim it, so the player reads the true length from the file and loops exactly that. */
@@ -61,7 +61,7 @@ const Snd = (() => {
   const levels = () => { if (thOn) { if (Opt.music) thTry(); else thSay(); } if (ctx) { tape.bus && tape.bus.gain.setTargetAtTime(loud(), ctx.currentTime, .05); if (tape.want && !tape.cur && wanted == null) piece(tape.want, tape.keep, tape.quick); mus.gain.value = [0, .3, .55][Opt.music]; sfx.gain.value = [0, .45, .8][Opt.sfx]; } };
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function osc(type, f, t, a, peak, d, out, det = 0) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; env(g, t, a, peak, d); o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05); return o; }
-  function nz(t, d, peak, freq, q, out, type = 'bandpass') { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q; env(g, t, .003, peak, d); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
+  function nz(t, d, peak, freq, q, out, type = 'bandpass') { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; env(g, t, .003, peak, d); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
   const V = {
     bell(f, t, d, v) { osc('sine', f, t, .004, .2 * v, d * 1.6 + .5, mus); osc('sine', f * 2.76, t, .003, .07 * v, d * .6 + .2, mus); osc('sine', f * 5.4, t, .002, .025 * v, .2, mus); },
     pluck(f, t, d, v) { osc('triangle', f, t, .004, .26 * v, d * .8 + .12, mus); osc('square', f, t, .003, .035 * v, .1, mus); },
@@ -138,13 +138,18 @@ const Snd = (() => {
     const big = (t.r || .6) * (t.sc || 1) * (t.boss ? 1.6 : 1), r = 1 + (Math.random() - .5) * .16;
     if (/wasp|fly|moth|beetle|ant|scorpion|bee/.test(id)) cry(260 * r, 190 * r, .22, .5, [[900, 3, 1.4], [2400, 4, 1]], .04, 'square'); else if (/mouse|rat|crawler|grub/.test(id)) cry(1050 * r, 1500 * r, .11, .5, EE, .04); else if (/wolf|boar|bear|tiger|ram|lizard|panther|hound|snapper|drake/.test(id)) { cry(190 * r / Math.sqrt(big), 95 * r / Math.sqrt(big), .32, .75, OW, .04); nz(T + .05, .22, .25, 480, 1.4, sfx); } else if (/ghost|thing|puff|umbrella|lantern/.test(id)) cry(520 * r, 260 * r, .4, .4, OO, .04, 'triangle'); else if (/blob|blot|bailiff/.test(id)) cry(240 * r, 480 * r, .16, .5, OO, .04, 'triangle'); else cry(330 * r / big, 200 * r / big, .2, .55, Math.random() < .5 ? OW : OO, .04); };
   return {
-    wake() { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); if (thOn && !thOk) thTry(); if (tape.want && !tape.cur && wanted == null) piece(tape.want, tape.keep, tape.quick); }, levels,
+    /* stop time for the sound as well, for games that are played to the music */
+    halt(on) { halted = on; if (ctx) on ? ctx.suspend() : ctx.resume(); },
+    wake() { init(); if (halted) return; if (ctx && ctx.state === 'suspended') ctx.resume(); if (thOn && !thOk) thTry(); if (tape.want && !tape.cur && wanted == null) piece(tape.want, tape.keep, tape.quick); }, levels,
+    /* a bed of rain and wind under everything, moved gently up and down */
+    weather(rain, wind) { if (!ctx) return false; if (!this.wx) { const mk = (type, f, q) => { const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(sfx); s.start(); return [g, b]; }; const a = mk('highpass', 2600, .3), c = mk('bandpass', 900, .5), w = mk('bandpass', 320, 1.6), l = ctx.createOscillator(), d = ctx.createGain(); l.frequency.value = .13; d.gain.value = 150; l.connect(d); d.connect(w[1].frequency); l.start(); this.wx = [a[0], c[0], w[0]]; } const T = ctx.currentTime, [a, c, w] = this.wx; a.gain.setTargetAtTime(rain * .07, T, .5); c.gain.setTargetAtTime(rain * .09, T, .5); w.gain.setTargetAtTime(wind * .22, T, .8); return true; },
+    thunder(dl = .5) { if (!ctx || !Opt.sfx || ctx.state !== 'running') return; const t = ctx.currentTime + dl; nz(t, .16, .5, 1400, .5, sfx); nz(t + .03, 1.1, .9, 130, .5, sfx, 'lowpass'); nz(t + .5, 1.9, .6, 85, .6, sfx, 'lowpass'); nz(t + 1.3, 1.6, .35, 110, .6, sfx, 'lowpass'); },
     smack(src, t, share, i) { if (ctx && Opt.sfx && ctx.state === 'running') try { smack(src, t, share, i); } catch (e) { console.error(e); } },
     play(n) { if (ctx && Opt.sfx && ctx.state === 'running' && FX[n]) FX[n](); },
     /* n: the written tune to fall back on. k: the recording. Handed back what .now gave, it picks the piece up where it stopped. */
     song(n, k, quick) { let keep = false; if (n && n.n) { keep = true; k = n.k; n = n.n; } theme(n === 'title'); tape.alt = n; now = n ? { n, k } : null; wanted = n === 'title' ? thBad ? n : null : k ? null : n; piece(k && n !== 'title' ? k : null, keep, quick); },
     fresh() { tape.pos = {}; }, at, soon(...l) { if (!ctx || !Opt.music || navigator.connection && navigator.connection.saveData) return; const w = tape.want ? ready(tape.want).catch(() => 0) : Promise.resolve(); l.reduce((p, k) => p.then(() => k && grab(k, true).catch(() => 0)), w); }, ready: k => ctx && Opt.music ? ready(k).catch(() => 0) : Promise.resolve(),
-    duck(v) { tape.duck = v; if (tape.bus) tape.bus.gain.setTargetAtTime(loud(), ctx.currentTime, .12); },
+    duck(v) { const was = tape.duck; tape.duck = v; if (tape.bus) tape.bus.gain.setTargetAtTime(loud(), ctx.currentTime, .12); return was; },
     themeTap() { if (thOn && !thOk) thTry(); },
     note(n) { if (ctx && ctx.state === 'running') bellAt(n, 0, .34, 1); },
     voice(w) { if (!ctx || !Opt.sfx || ctx.state !== 'running') return; let h = 0; for (const c of w || 'x') h = h * 31 + c.charCodeAt(0) | 0; const b = 50 + Math.abs(h) % 26; osc(Math.abs(h) % 2 ? 'triangle' : 'square', hz(b + Math.random() * 4), ctx.currentTime, .003, Math.abs(h) % 2 ? .1 : .035, .05, sfx); },

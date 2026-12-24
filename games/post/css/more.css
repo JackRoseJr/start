@@ -30,7 +30,7 @@ body.paused #touch{display:none!important}
 .dot{display:inline-grid;place-items:center;font:400 14px/1 var(--sign);min-width:21px;height:21px;padding:0 5px;margin-left:9px;background:var(--oilskin);color:var(--ink);border-radius:11px;vertical-align:3px}
 /* growth */
 .gwho{display:flex;gap:6px;flex-wrap:wrap}
-.gwho button{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;position:relative;border:1px solid var(--rule)}
+.gwho button{display:flex;align-items:center;gap:8px;padding:4px 24px 4px 6px;position:relative;border:1px solid var(--rule)}
 .gwho img{width:48px;height:46px;object-fit:cover;object-position:50% 0}.gwho small{display:block;font-weight:400;font-size:var(--t1)}
 .gwho .yes{border-color:var(--crayon);box-shadow:inset 0 0 0 2px var(--crayon)}.gwho .on{background:var(--crayon);color:#fff}
 .gwho i{position:absolute;top:-7px;right:-7px;font:400 14px/21px var(--sign);min-width:21px;height:21px;text-align:center;background:var(--oilskin);color:var(--ink);border-radius:11px}
@@ -44,7 +44,7 @@ body.paused #touch{display:none!important}
 .gpaths button{display:block;width:100%;border:1px solid var(--rule);border-left:5px solid var(--rule);padding:9px 12px;margin-bottom:8px;color:var(--faint)}
 .gpaths button small{display:block;font-weight:400;font-size:var(--t1);line-height:1.3;margin:2px 0 4px}.gpaths em{font:700 13.5px/1 var(--read)}
 .gpaths .has{background:var(--c);border-color:var(--c);color:#fff}.gpaths .ok{border-left-color:var(--c);color:var(--ink)}.gpaths .on{outline:3px solid var(--oilskin);outline-offset:1px}
-@media(max-width:760px){.gforms{gap:6px}.gforms div{grid-template-columns:1fr;text-align:center;padding:4px}.gforms img{grid-row:auto;justify-self:center;width:70px;height:66px}.gforms b{font-size:15px}.gpaths{grid-template-columns:1fr}.gwho button{padding-right:8px}.gwho img{width:36px;height:34px}}
+@media(max-width:760px){.gforms{gap:6px}.gforms div{grid-template-columns:1fr;text-align:center;padding:4px}.gforms img{grid-row:auto;justify-self:center;width:70px;height:66px}.gforms b{font-size:15px}.gpaths{grid-template-columns:1fr}.gwho button{padding-right:19px}.gwho img{width:36px;height:34px}}
 /* the change */
 .evo{position:fixed;inset:0;z-index:30;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 50% 44%,#2f7a68,#0c231d 72%);color:var(--form);overflow:hidden;text-align:center;animation:pin .3s;--k:0;transition:opacity .25s}
 .evo.out{opacity:0}
@@ -91,3 +91,6 @@ body.reel #fight,body.reel #hint{display:none!important}
 /* one more line in the title menu than there used to be */
 #titleList button{white-space:nowrap;flex:none}
 @media(min-width:1021px) and (max-width:1560px){#title footer>p{display:none}#titleList{margin:0 auto}}
+
+/* portraits fade at the sides instead of being cut */
+.hp img,.ph img,.mate img,#faceImg,.gwho img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent)}
