@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../../mobile/inside.js" data-id="nuuk-drone"></script>
+<meta charset="utf-8">
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuuk drone sim</title>
+<meta name="claude:search" content="A browser drone flight simulator over real terrain and map data around Nuuk, Greenland. Pick a launch site on a chart, then fly a camera drone or an FPV quad over fjords, mountains and the town with keyboard, gamepad or touch sticks. Low winter sun, snow, sea and icebergs, with renders up to 4K. A flight sim, quadcopter simulator, FPV trainer.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Flight view"></canvas>
+
+<!-- Flight instruments -->
+<div id="hud" hidden>
+  <div id="tape-wrap"><canvas id="tape" aria-label="Heading tape with real peaks"></canvas></div>
+
+  <div id="where">
+    <div id="w-place">Nuuk</div>
+    <div id="w-coord">64.1767° N 51.7361° W</div>
+  </div>
+
+  <div id="map-wrap"><canvas id="mini" width="220" height="220" aria-label="Map around the drone"></canvas></div>
+
+  <div id="band" role="status" aria-live="polite"></div>
+
+  <div id="strip">
+    <div class="cluster" id="c-alt">
+      <div class="ro"><span class="big" id="r-agl">0</span><span class="u">m above ground</span></div>
+      <div class="sub"><span id="r-msl">0</span> m above sea · <span id="r-vs">0.0</span> m/s <span id="r-vsarrow"></span></div>
+    </div>
+    <div class="cluster" id="c-mode">
+      <div class="mode" id="r-mode">Normal</div>
+      <div class="sub" id="r-cam">Chase camera</div>
+      <div class="sub" id="r-thr"></div>
+    </div>
+    <div class="cluster right" id="c-spd">
+      <div class="ro"><span class="big" id="r-spd">0</span><span class="u">km/h</span></div>
+      <div class="sub">Wind <span id="r-wind">0</span> m/s · <span id="r-dist">0</span> m from home</div>
+    </div>
+    <div class="cluster right" id="c-bat">
+      <div class="bat"><div class="bat-fill" id="r-batfill"></div></div>
+      <div class="sub"><span id="r-bat">100</span>% · <span id="r-volt">16.4</span> V · <span id="r-temp">-6</span> °C</div>
+    </div>
+  </div>
+
+  <div id="labels" aria-hidden="true"></div>
+  <div id="sticks" aria-hidden="true">
+    <div class="stick" id="st-l"><div class="knob"></div></div>
+    <div class="stick" id="st-r"><div class="knob"></div></div>
+  </div>
+  <button id="menu-btn" class="quiet" aria-label="Open flight plan (Esc)">Flight plan</button>
+</div>
+
+<!-- Briefing sheet: start, pause, settings -->
+<main id="sheet">
+  <header id="sheet-head">
+    <h1>Nuuk drone sim</h1>
+    <p id="sheet-lede">Real elevation and OpenStreetMap data for 38 km of the Nuuk fjord. Pick where to take off. Produced by Jack Orville Rose Jr.</p>
+  </header>
+
+  <section id="chart" aria-label="Launch sites">
+    <div id="chart-map">
+      <img id="chart-img" alt="Map of the Nuuk area: the town on its peninsula, fjords and islands" src="data/minimap.jpg">
+      <div id="chart-pins"></div>
+      <div id="chart-scale"><span></span>5 km</div>
+      <div id="chart-n" aria-hidden="true">N</div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="field">
+      <div class="lab">Launch site</div>
+      <div id="site-name" class="val">Nuuk Airport, runway 04</div>
+      <div id="site-note" class="note"></div>
+    </div>
+
+    <div class="field">
+      <div class="lab" id="sun-lab">Sun over Nuuk</div>
+      <div id="sun-dial" role="group" aria-label="Date and time of day">
+        <canvas id="sun-arc" aria-hidden="true"></canvas>
+        <input id="tod" type="range" min="0" max="1439" step="5" value="810" aria-label="Local time in Nuuk">
+      </div>
+      <div class="seg" id="date-seg" role="radiogroup" aria-label="Date">
+        <button role="radio" data-date="today" aria-checked="true">Today</button>
+        <button role="radio" data-date="03-20" aria-checked="false">20 March</button>
+        <button role="radio" data-date="06-21" aria-checked="false">21 June</button>
+      </div>
+      <div id="sun-note" class="note"></div>
+    </div>
+
+    <div class="field">
+      <div class="lab">Wind</div>
+      <div class="seg" id="wind-seg" role="radiogroup" aria-label="Wind">
+        <button role="radio" data-wind="0" aria-checked="false">Calm</button>
+        <button role="radio" data-wind="5" aria-checked="true">5 m/s</button>
+        <button role="radio" data-wind="11" aria-checked="false">11 m/s</button>
+        <button role="radio" data-wind="17" aria-checked="false">17 m/s</button>
+      </div>
+      <div class="note">Blowing from the east-northeast, stronger with height, with gusts.</div>
+    </div>
+
+    <div class="field">
+      <div class="lab">Aircraft</div>
+      <div class="seg" id="craft-seg" role="radiogroup" aria-label="Aircraft">
+        <button role="radio" data-craft="cam" aria-checked="true">Camera drone</button>
+        <button role="radio" data-craft="fpv" aria-checked="false">5-inch FPV</button>
+      </div>
+      <div class="note" id="craft-note"></div>
+    </div>
+
+    <div class="field">
+      <div class="lab">Render size</div>
+      <div class="seg" id="res-seg" role="radiogroup" aria-label="Render size">
+        <button role="radio" data-res="auto" aria-checked="true">Screen</button>
+        <button role="radio" data-res="1080" aria-checked="false">1080p</button>
+        <button role="radio" data-res="1440" aria-checked="false">1440p</button>
+        <button role="radio" data-res="2160" aria-checked="false">4K</button>
+      </div>
+      <div class="note" id="res-note"></div>
+    </div>
+
+    <div id="go-row">
+      <button id="go" class="primary" disabled>Loading terrain…</button>
+      <button id="resume" class="quiet" hidden>Back to the flight</button>
+    </div>
+    <div id="load" role="status" aria-live="polite">
+      <div id="load-bar"><div id="load-fill"></div></div>
+      <div id="load-text">Starting…</div>
+    </div>
+  </section>
+
+  <section id="ref" aria-label="Controls">
+    <h2>Controls</h2>
+    <table id="keys">
+      <tbody>
+        <tr><th>W S</th><td>Climb and descend (throttle in Angle and Acro)</td></tr>
+        <tr><th>A D</th><td>Turn left and right</td></tr>
+        <tr><th>↑ ↓ ← →</th><td>Fly forward, back and sideways (I J K L also work)</td></tr>
+        <tr><th>Space</th><td>Take off, or land where you are</td></tr>
+        <tr><th>H</th><td>Fly home and land</td></tr>
+        <tr><th>1 2 3 4</th><td>Normal, Sport, Angle, Acro flight mode</td></tr>
+        <tr><th>C</th><td>Chase, gimbal, pilot's-eye, orbit camera</td></tr>
+        <tr><th>[ ]</th><td>Tilt the gimbal down and up</td></tr>
+        <tr><th>T, Shift T</th><td>Move the time of day on and back</td></tr>
+        <tr><th>P</th><td>Capture a 4K still</td></tr>
+        <tr><th>M  N</th><td>Map, place names</td></tr>
+        <tr><th>R</th><td>Restart from the launch site</td></tr>
+        <tr><th>Esc</th><td>This flight plan</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Gamepad: left stick climbs and turns, right stick flies (Mode 2). A takes off or lands, Y changes camera, bumpers tilt the gimbal. On a touchscreen, two sticks appear.</p>
+    <p class="src" id="src">Elevation: Copernicus GLO-30 and GLO-90 DEM, © DLR e.V. 2010–2014 and © Airbus 2014–2018, provided under COPERNICUS by the European Union and ESA. Map: © OpenStreetMap contributors, ODbL.</p>
+  </section>
+</main>
+
+<!-- 4K still viewer -->
+<div id="still" hidden role="dialog" aria-modal="true" aria-labelledby="still-t">
+  <div id="still-bar">
+    <span id="still-t">4K still, 3840 × 2160</span>
+    <span class="note">Right-click or long-press the picture to save it.</span>
+    <button id="still-close" class="quiet">Close</button>
+  </div>
+  <img id="still-img" alt="Captured 4K frame of the flight">
+</div>
+
+<div id="fatal" hidden role="alert"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
