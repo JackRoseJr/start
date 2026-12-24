@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="pad.js"></script><script>/* Jack's Projects: this app and its games keep their saved data under "play:", so "erase all" can't touch the other apps */
+<head>
+<script src="../../mobile/inside.js" data-id="play-something"></script><script src="pad.js"></script><script>/* Jack's Projects: this app and its games keep their saved data under "play:", so "erase all" can't touch the other apps */
 window.__ns=function(w){try{var real=w.localStorage,P='play:',own=Object.prototype.hasOwnProperty,keys=function(){var r=[];for(var i=0;i<real.length;i++){var k=real.key(i);if(k&&k.indexOf(P)===0)r.push(k.slice(P.length))}return r},
 api={getItem:function(k){return real.getItem(P+k)},setItem:function(k,v){real.setItem(P+k,String(v))},removeItem:function(k){real.removeItem(P+k)},clear:function(){keys().forEach(function(k){real.removeItem(P+k)})},key:function(i){var a=keys();return i<a.length?a[i]:null}},
 px=new Proxy({},{get:function(t,p){if(p==='length')return keys().length;if(typeof p==='symbol')return undefined;if(own.call(api,p))return api[p];var v=real.getItem(P+p);return v===null?undefined:v},set:function(t,p,v){real.setItem(P+p,String(v));return true},deleteProperty:function(t,p){real.removeItem(P+p);return true},has:function(t,p){return typeof p==='string'&&(keys().indexOf(p)>-1||p in api)},ownKeys:function(){return keys()},getOwnPropertyDescriptor:function(t,p){if(typeof p!=='string')return undefined;var v=real.getItem(P+p);return v===null?undefined:{value:v,writable:true,enumerable:true,configurable:true}}});
