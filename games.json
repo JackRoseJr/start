@@ -6298,6 +6298,138 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The animals, machines, places, signs, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Overpass typeface is under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "tumblefell",
+      "title": "Tumblefell",
+      "path": "games/tumblefell/index.html",
+      "manual": "manuals/books/tumblefell.txt",
+      "claude": "https://claude.ai/artifact/W3xWhCZncjTJWajx8fhdbr",
+      "tagline": "Walk a dry riverbed from the sea to the mountain as a small stack of river stones, and bring the water home.",
+      "kind": "game",
+      "categories": [
+        "Adventure"
+      ],
+      "keywords": [
+        "rpg",
+        "role-playing",
+        "turn-based",
+        "river stones",
+        "balance",
+        "stacking",
+        "companions",
+        "story",
+        "bosses",
+        "puzzles",
+        "3d",
+        "4k"
+      ],
+      "genres": [
+        "Role-playing",
+        "Adventure"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Mouse",
+        "Touch"
+      ],
+      "cover": "games/tumblefell/art/cover.jpg",
+      "hero": "games/tumblefell/art/hero.jpg",
+      "shots": [
+        [
+          "games/tumblefell/art/shot1.jpg",
+          "Shingle sets out from Saltmouth, up the dry riverbed"
+        ],
+        [
+          "games/tumblefell/art/shot2.jpg",
+          "Choosing which stone to knock out, on the terraces of Millrace"
+        ],
+        [
+          "games/tumblefell/art/shot3.jpg",
+          "Reedholm, with the river running again"
+        ],
+        [
+          "games/tumblefell/art/shot4.jpg",
+          "The Sexton Oak guards the weir at Underfern"
+        ],
+        [
+          "games/tumblefell/art/shot5.jpg",
+          "Dunstan the bell in Glasswater, the town that was under a lake"
+        ],
+        [
+          "games/tumblefell/art/shot6.jpg",
+          "Quern the millstone tortoise on the Snowline"
+        ],
+        [
+          "games/tumblefell/art/shot7.jpg",
+          "The weir breaks, and the river goes home"
+        ],
+        [
+          "games/tumblefell/art/shot8.jpg",
+          "The map, with four of the seven weirs open"
+        ],
+        [
+          "games/tumblefell/art/shot9.jpg",
+          "Your stack: heavy at the bottom, light at the top"
+        ]
+      ],
+      "about": [
+        "The river has stopped, and everyone in Saltmouth is too heavy to walk its bed and find out why. Everyone but Shingle, who is three stones and a good heart.",
+        "You are what you are stacked from. Every stone in your body has a weight, a toughness and often a skill, and you choose the order. Foes are stacks as well, so battles are about balance: knock out the right stone and everything above it topples.",
+        "Seven regions run from the beach to the inside of a mountain, each with its own people, puzzles and keeper. When a keeper lets go, the river floods back down the valley and the land turns green behind it."
+      ],
+      "features": [
+        "7 regions and a full story",
+        "Turn-based battles about balance",
+        "15 kinds of stone",
+        "4 companions",
+        "7 keepers and 21 other foes",
+        "6 side quests and 21 keepsakes",
+        "Up to 4K picture",
+        "Relaxed, normal or sharp timing",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "WASD or arrows"
+        ],
+        [
+          "Look round",
+          "Right stick",
+          "Drag the mouse"
+        ],
+        [
+          "Talk, open, strike",
+          "X",
+          "E or Enter"
+        ],
+        [
+          "Jump, hold to glide",
+          "A",
+          "Space"
+        ],
+        [
+          "Brace high, low",
+          "D-pad up, down",
+          "Up, Down"
+        ],
+        [
+          "Let a battle play itself",
+          "Y",
+          "Auto button"
+        ],
+        [
+          "Menu",
+          "Start",
+          "M or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The characters, story, places, art, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Young Serif and Alegreya Sans typefaces are under the SIL Open Font License 1.1."
     }
   ]
 }
