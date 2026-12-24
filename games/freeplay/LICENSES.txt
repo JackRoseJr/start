@@ -1,3 +1,5 @@
+The surface textures in tex/ (wood, stone, grass, ice, leaves, clouds and the rest) were made for FreePlay with code. They contain no third-party photographs.
+
 FreePlay uses the work of others under these licenses.
 
 
