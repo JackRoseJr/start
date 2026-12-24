@@ -218,12 +218,14 @@ svg.chord-svg.mini { width: 84px; }
 .prog-card.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--card2)); transform: translateY(-3px); }
 .pc-num { font-family: Georgia, serif; font-weight: 700; color: var(--accent); font-size: 1.1rem; }
 .pc-name { font-weight: 800; }
-.beat-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 12px; }
+.beat-row { display: grid; grid-template-columns: repeat(var(--steps, 8), minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
 .beat { text-align: center; padding: 6px 0 4px; border-radius: 8px; background: var(--card2); border: 1px solid var(--line); font-weight: 700; font-size: .85rem; color: var(--muted); position: relative; }
 .beat::after { display: block; font-size: 1.05rem; color: var(--text); content: '·'; }
 .beat[data-k="D"]::after { content: '↓'; color: var(--accent); }
 .beat[data-k="U"]::after { content: '↑'; color: var(--accent2); }
 .beat[data-k="A"]::after { content: '♪'; color: var(--accent); }
+.beat[data-k="x"]::after { content: '×'; }
+.beat[data-k="B"]::after { content: 'B'; } .beat[data-k="b"]::after { content: 'b'; }
 .beat.now { background: var(--accent); color: var(--on-accent); }
 .beat.now::after { color: var(--on-accent); }
 @media (max-width: 560px) { .prog-row { grid-template-columns: repeat(2, 1fr); } }
@@ -676,6 +678,12 @@ svg.radar { width: 100%; max-width: 340px; height: auto; display: block; margin:
 .beat { background: var(--face-3); border: 1px solid var(--rule); border-radius: var(--r-input); font: 600 14px/1.2 var(--f-label); color: var(--ink-2); }
 .beat[data-k="D"]::after, .beat[data-k="A"]::after { color: var(--ink); }
 .beat[data-k="U"]::after { color: var(--ink-2); }
+.beat-row + .hint { margin: 8px 0 0; }
+.beat-row .beat.on { border-color: var(--ink-2); }
+.beat-row .beat.now { border-color: var(--jewel); }
+/* finer grids: tighter, and split over two rows on phones */
+.beat-row[data-meter$="16"], .beat-row[data-meter="sixteenths"] { gap: 4px; }
+@media (max-width: 600px) { .beat-row { gap: 4px; } .beat-row[data-meter="sixteenths"] { grid-template-columns: repeat(8, minmax(0, 1fr)); } .beat-row[data-meter="triplets"], .beat-row[data-meter="sixeight16"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } .beat-row[data-meter="waltz16"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .beat.now { background: var(--jewel); border-color: var(--jewel); color: #fff; }
 .beat.now::after { color: #fff; }
 
