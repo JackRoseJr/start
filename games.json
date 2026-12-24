@@ -2,6 +2,136 @@
   "library": "Game library",
   "games": [
     {
+      "id": "lantern-row",
+      "title": "Lantern Row",
+      "path": "games/lantern-row/index.html",
+      "manual": "manuals/books/lantern-row.txt",
+      "claude": "https://claude.ai/artifact/GMKJPMsocVqomUsqn716cd",
+      "tagline": "Two lamplighters punch, kick and smash their way through a blacked-out harbour city full of clockwork machines.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "beat em up",
+        "brawler",
+        "fighting",
+        "side-scroller",
+        "arcade",
+        "co-op",
+        "two player",
+        "steampunk",
+        "clockwork",
+        "robots",
+        "destructible",
+        "lamplighter",
+        "lighthouse",
+        "3d",
+        "4k"
+      ],
+      "genres": [
+        "Brawler",
+        "Arcade"
+      ],
+      "version": "1.1",
+      "added": "2026-12-23",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/lantern-row/art/cover.jpg",
+      "hero": "games/lantern-row/art/hero.jpg",
+      "shots": [
+        [
+          "games/lantern-row/art/shot1.jpg",
+          "A lamp flare takes the shopfronts out with the machines"
+        ],
+        [
+          "games/lantern-row/art/shot2.jpg",
+          "Pruning in the Glasshouse"
+        ],
+        [
+          "games/lantern-row/art/shot3.jpg",
+          "Wren and Tug share the ice at the Frost Market"
+        ],
+        [
+          "games/lantern-row/art/shot4.jpg",
+          "Old Crucible serves it hot"
+        ],
+        [
+          "games/lantern-row/art/shot5.jpg",
+          "Minute and Hour, in the Clock Loft"
+        ],
+        [
+          "games/lantern-row/art/shot6.jpg",
+          "The Clockwright’s Walker takes aim at the Lighthouse"
+        ]
+      ],
+      "about": [
+        "The Clockwright has put out every lamp in Halden Bay, and his machines hold the streets. Two lamplighters are still on shift. Wren is quick, with fast combos and a long dodge. Tug is slower and hits like a dock crane.",
+        "Fight across six stages, each on two levels you can jump between, with a boss at the end of every one. Charge your glove for a flare punch, burn lamp oil to clear the street, knock thrown cogs back, and relight the lamps as you go.",
+        "Almost everything on the set breaks. Windows shatter, doors and signs come down, gears fall and fuel drums explode. Launch a machine into a shopfront and it does the smashing for you."
+      ],
+      "features": [
+        "6 stages and 6 boss fights",
+        "Two levels to fight on",
+        "Breakable scenery",
+        "Two players on one screen",
+        "Three difficulties",
+        "Up to 4K, adjusts itself to your computer",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "A / D or Left / Right"
+        ],
+        [
+          "Attack",
+          "X or RT",
+          "J or Z"
+        ],
+        [
+          "Charged flare punch",
+          "Hold X, let go",
+          "Hold J, let go"
+        ],
+        [
+          "Jump",
+          "A",
+          "K, X or Space"
+        ],
+        [
+          "Go up or down a level",
+          "Up or Down + A",
+          "Up or Down + K"
+        ],
+        [
+          "Dodge roll",
+          "B or RB",
+          "Shift or I"
+        ],
+        [
+          "Lamp flare",
+          "Y",
+          "L or C"
+        ],
+        [
+          "Sweep, or uppercut",
+          "Down or Up + X",
+          "Down or Up + J"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The bodies of the three people are shaped from the MakeHuman base mesh (CC0). The clothes, hair, machines, places, music and sounds are made in code. 3D graphics by three.js (MIT), kept in games/lantern-row/vendor/. Lettering is Grenze and Grenze Gotisch (SIL Open Font License 1.1)."
+    },
+    {
       "id": "ember-sky",
       "title": "Ember Sky",
       "path": "games/ember-sky/index.html",
