@@ -1604,6 +1604,7 @@ function frame(ts){const t=ts/1000;let dt=Math.min(.1,t-(last||t));last=t;acc+=d
  updMusic(dt);render(dt);for(const k in P)P[k]=0;requestAnimationFrame(frame);}
 buildFX();requestAnimationFrame(frame);
 </script>
-<script src="../shared/glowfx.js"></script><script>GlowFX.attach(document.getElementById("c"),{bloom:.32,knee:.66,rays:.26,haze:.34,hazeCol:[.03,.045,.09],grain:.035,vig:.42,sat:1.12,sun:()=>[.675,.3]});</script>
+<script src="../shared/glowfx.js"></script>
+<script src="../shared/padkeys.js" data-map='{"0":["Space","Enter"],"1":"KeyC","2":"KeyE","3":"KeyH","5":"ShiftLeft","7":"ShiftLeft","4":"KeyC","8":"KeyU","9":"Escape"}'></script><script>GlowFX.attach(document.getElementById("c"),{bloom:.32,knee:.66,rays:.26,haze:.34,hazeCol:[.03,.045,.09],grain:.035,vig:.42,sat:1.12,relief:.6,depth:.35,sun:()=>[.675,.3]});</script>
 
 </body></html>

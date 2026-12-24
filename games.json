@@ -4536,21 +4536,21 @@
       "categories": ["Adventure"],
       "keywords": ["rowing", "boat", "drowned city", "lantern", "lamps", "shadows", "night", "voices", "3d"],
       "genres": ["Adventure", "3D"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lanternwake/art/cover.jpg",
       "hero": "games/lanternwake/art/hero.jpg",
       "shots": [
-        ["games/lanternwake/art/shot1.jpg", "A lit lamp keeps the shadows out of its street"],
-        ["games/lanternwake/art/shot2.jpg", "The Quiet Shelf, before the lamps"],
-        ["games/lanternwake/art/shot3.jpg", "The north light"]
+        ["games/lanternwake/art/shot1.jpg", "The Quiet Shelf"],
+        ["games/lanternwake/art/shot2.jpg", "The Snow Quarter"],
+        ["games/lanternwake/art/shot3.jpg", "Tidewater Station"]
       ],
       "about": [
         "The sea took the city and kept everything it was saying. Your lantern burns oil, and every street lamp you light fills it again and keeps the shadows off that street.",
-        "Find three voices in green bottles in each of four districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
+        "Find three voices in green bottles in each of eight districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
       ],
-      "features": ["Four drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "Rebuilt in full 3D"],
+      "features": ["Eight drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "The Long Night, an endless row", "12 badges"],
       "controls": [
         ["Row and turn", "Left stick", "W A S D or arrows"],
         ["Look", "Right stick", "Mouse"],
@@ -4683,26 +4683,26 @@
       "title": "The Deep Archive",
       "path": "games/deep-archive/index.html",
       "manual": "manuals/books/deep-archive.txt",
-      "tagline": "The stars came loose and sank. Take a light down through six drowned halls and bring them home.",
+      "tagline": "The stars came loose and sank. Take a light down through twelve drowned halls and bring them home.",
       "kind": "game",
       "categories": ["Adventure"],
       "keywords": ["underwater", "library", "stars", "maze", "light", "wraiths", "constellations", "dark", "3d"],
       "genres": ["Adventure", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-archive/art/cover.jpg",
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
-        ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
-        ["games/deep-archive/art/shot2.jpg", "The Reading Well"],
-        ["games/deep-archive/art/shot3.jpg", "A constellation back on the ceiling"]
+        ["games/deep-archive/art/shot1.jpg", "The Bell Vault"],
+        ["games/deep-archive/art/shot2.jpg", "The Brick Deep"],
+        ["games/deep-archive/art/shot3.jpg", "The Last Shelf"]
       ],
       "about": [
         "Each hall is a maze of shelves in the dark. Gather every star, then find the stairs. Your light pulse dazes the wraiths and lights braziers, and a lit brazier is safe ground.",
         "Finish a hall and its stars go back on the ceiling as a constellation. Get through without a scratch to earn its mark."
       ],
-      "features": ["Six halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "Rebuilt in 3D"],
+      "features": ["Twelve halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "The Stacks, floors without end", "12 badges"],
       "controls": [
         ["Walk", "Left stick or D-pad", "W A S D or arrows"],
         ["Light pulse", "A or X", "Space or click"],
@@ -4717,26 +4717,26 @@
       "title": "Deep Current",
       "path": "games/deep-current/index.html",
       "manual": "manuals/books/deep-current.txt",
-      "tagline": "Four dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
+      "tagline": "Eight dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
       "kind": "game",
       "categories": ["Adventure"],
       "keywords": ["submarine", "underwater", "ocean", "currents", "leviathan", "sonar", "diving", "monster", "3d"],
       "genres": ["Adventure", "3D"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-current/art/cover.jpg",
       "hero": "games/deep-current/art/hero.jpg",
       "shots": [
-        ["games/deep-current/art/shot1.jpg", "The Glass Trench"],
-        ["games/deep-current/art/shot2.jpg", "It comes to your lights"],
-        ["games/deep-current/art/shot3.jpg", "The Black Tide"]
+        ["games/deep-current/art/shot1.jpg", "The Sinking Garden"],
+        ["games/deep-current/art/shot2.jpg", "The Ice Ceiling"],
+        ["games/deep-current/art/shot3.jpg", "The Iron Field, and what is left of a convoy"]
       ],
       "about": [
         "Streams of bubbles are currents. Get inside one and it carries you at three times your speed. A ping shows signals and air, and tells the leviathan where you are.",
         "It also comes to your lights. Switch them off and drift, and it forgets you. Three signals open each gate."
       ],
-      "features": ["Four dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Rebuilt in 3D"],
+      "features": ["Eight dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Open water, an endless dive", "11 badges"],
       "controls": [
         ["Move", "Left stick", "W A S D or arrows"],
         ["Steer", "Right stick", "Mouse"],
@@ -4760,20 +4760,20 @@
       "categories": ["Adventure"],
       "keywords": ["sonar", "underwater", "sunken city", "sound", "stealth", "hunter", "ocean", "headphones"],
       "genres": ["Adventure", "Stealth"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-signal/art/cover.jpg",
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
-        ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
-        ["games/deep-signal/art/shot2.jpg", "Something in the Promenade"]
+        ["games/deep-signal/art/shot1.jpg", "The Promenade by lamplight"],
+        ["games/deep-signal/art/shot2.jpg", "The Tram Depot"]
       ],
       "about": [
         "A ping lights the streets as the sound passes over them, and the picture fades in seconds. Memory cores chime back. The hunter growls back.",
-        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Five depths lead down to whoever is still transmitting."
+        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Nine depths lead down to whoever is still transmitting."
       ],
-      "features": ["Sonar you can watch travel", "Five depths", "A hunter that listens", "Flares and a map", "Best with headphones"],
+      "features": ["Sonar you can watch travel", "Nine depths", "A hunter that listens", "Flares and a map", "Best with headphones", "The Trench, an endless dive", "11 badges"],
       "controls": [
         ["Swim", "Left stick", "W A S D or arrows"],
         ["Look", "Right stick", "Mouse"],
@@ -4797,21 +4797,21 @@
       "categories": ["Adventure"],
       "keywords": ["ocean", "underwater", "sea creatures", "glowing", "relaxing", "no timers", "ambient music", "headphones"],
       "genres": ["Adventure", "Relaxing"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pelagic/art/cover.jpg",
       "hero": "games/pelagic/art/hero.jpg",
       "shots": [
-        ["games/pelagic/art/shot1.jpg", "The first sea, with sun still in it"],
-        ["games/pelagic/art/shot2.jpg", "Call, and the sound runs out ahead"],
-        ["games/pelagic/art/shot3.jpg", "The second sea is darker"]
+        ["games/pelagic/art/shot1.jpg", "The first sea"],
+        ["games/pelagic/art/shot2.jpg", "A jellyfish, awake"],
+        ["games/pelagic/art/shot3.jpg", "Under the Ice"]
       ],
       "about": [
         "Steer, and the water carries you. Call, and creatures nearby wake, glow and share some of their light. Your own light fades slowly.",
-        "Five golden notes are hidden in each of three seas. Each one you find adds a voice to the music. Bring all five to the ring."
+        "Five golden notes are hidden in each of six seas. Each one you find adds a voice to the music. Bring all five to the ring."
       ],
-      "features": ["Three seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones"],
+      "features": ["Six seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones", "Drift, with nothing hunting you", "11 badges"],
       "controls": [
         ["Steer", "Either stick", "Mouse, or W A S D"],
         ["Call", "A or RT", "Click or Space"],
@@ -5087,21 +5087,21 @@
       "categories": ["Platformers"],
       "keywords": ["paint", "bounce", "speed", "climb", "puzzle", "white room", "sandbox", "3d"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/paint-runner/art/cover.jpg",
       "hero": "games/paint-runner/art/hero.jpg",
       "shots": [
-        ["games/paint-runner/art/shot1.jpg", "Two colours to work with"],
-        ["games/paint-runner/art/shot2.jpg", "Green holds you to the wall"],
-        ["games/paint-runner/art/shot3.jpg", "Masterpiece"]
+        ["games/paint-runner/art/shot1.jpg", "Red Line"],
+        ["games/paint-runner/art/shot2.jpg", "Stick Around"],
+        ["games/paint-runner/art/shot3.jpg", "Bounce House, in the mirror"]
       ],
       "about": [
         "Everything is blank until you paint it. Blue throws you up, red makes you fast, and green lets you climb. The levels show you where to go and leave the how to you.",
         "The white room is an open space with nothing to win and all the paint you want."
       ],
-      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Rebuilt in 3D"],
+      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Every level again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Run", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5125,21 +5125,21 @@
       "categories": ["Platformers"],
       "keywords": ["cardboard", "paper", "folding", "puzzle", "shape shifting", "parcel", "3d"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cardboard-hero/art/cover.jpg",
       "hero": "games/cardboard-hero/art/hero.jpg",
       "shots": [
         ["games/cardboard-hero/art/shot1.jpg", "Desk Fan Drafts"],
-        ["games/cardboard-hero/art/shot2.jpg", "Heavy Package"],
-        ["games/cardboard-hero/art/shot3.jpg", "Night Shift"]
+        ["games/cardboard-hero/art/shot2.jpg", "Mail Slot"],
+        ["games/cardboard-hero/art/shot3.jpg", "Heavy Package, in the mirror"]
       ],
       "about": [
         "Fold flat to ride the draft from a desk fan. Roll up to go fast. Box up to be heavy and hold a switch. Unfold to be yourself.",
         "Eight levels run from the unboxing to the final delivery, through a recycling plant and across a shelf of books. Everything is made of card, tape and paper."
       ],
-      "features": ["Four folds", "Eight levels", "Stars and strips of tape to find", "A whole world of cardboard", "Rebuilt in 3D"],
+      "features": ["Four folds", "Eight levels", "Stars and strips of tape to find", "A whole world of cardboard", "Every level again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5162,21 +5162,21 @@
       "categories": ["Platformers"],
       "keywords": ["cat", "yarn", "swinging", "grappling hook", "rooftops", "city", "endless", "night", "3d"],
       "genres": ["Platformer", "Action"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/grapple-cat/art/cover.jpg",
       "hero": "games/grapple-cat/art/hero.jpg",
       "shots": [
-        ["games/grapple-cat/art/shot1.jpg", "Swing, let go, swing again"],
+        ["games/grapple-cat/art/shot1.jpg", "Laundry Lines"],
         ["games/grapple-cat/art/shot2.jpg", "Rooftop Pounce"],
-        ["games/grapple-cat/art/shot3.jpg", "The endless skyline"]
+        ["games/grapple-cat/art/shot3.jpg", "Neon Avenue, in the mirror"]
       ],
       "about": [
         "Throw the yarn at a ring, hold on, and let go at the top of the swing. Reel in to go higher, and leap off to catch the next one.",
         "Six rooftops lead home, and an endless skyline is there when you just want to swing."
       ],
-      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Rebuilt in 3D"],
+      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Every rooftop again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Run", "Left stick or D-pad", "A D or arrows"],
         ["Jump, leap off a swing", "A", "Space"],
@@ -5199,21 +5199,21 @@
       "categories": ["Platformers", "Music"],
       "keywords": ["rhythm", "beat", "music game", "timing", "notes", "tune", "3d"],
       "genres": ["Platformer", "Music"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/melody-steps/art/cover.jpg",
       "hero": "games/melody-steps/art/hero.jpg",
       "shots": [
-        ["games/melody-steps/art/shot1.jpg", "Bass Bounce"],
-        ["games/melody-steps/art/shot2.jpg", "Vertical Verse"],
-        ["games/melody-steps/art/shot3.jpg", "Moving Melody"]
+        ["games/melody-steps/art/shot1.jpg", "Off-Beat Avenue"],
+        ["games/melody-steps/art/shot2.jpg", "Syncopation Station"],
+        ["games/melody-steps/art/shot3.jpg", "Bass Bounce, in the mirror"]
       ],
       "about": [
         "Platforms appear, slide and vanish on the beat. Jump on it and you go higher, and the notes you pick up join the tune.",
         "Eight levels build from first steps to a grand finale, each with its own piece of music made in code."
       ],
-      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Rebuilt in 3D"],
+      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Every song again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump, higher on the beat", "A", "Space"],

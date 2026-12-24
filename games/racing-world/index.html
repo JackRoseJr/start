@@ -184,6 +184,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:30px;margin:0}
 <div id="pbar" hidden><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Replay position"><div class="row"><button class="btn k" id="pplay">Pause</button><button class="btn" id="prate">Director speed</button><button class="btn" id="pcam">Director camera</button><button class="btn" id="pcar">Next car</button><span class="sp"></span><button class="btn" id="pexit">Close</button></div></div>
 <div id="touch" hidden><div id="pad"><div id="stick"></div></div><div id="tb">Brake</div><div class="tt"><button id="tcam">Camera</button><button id="trew">Rewind</button><button id="tpit">Pit</button><button id="tpau">Pause</button></div></div>
 
+<script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.25,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":1.1,"reach":130,"bounce":0.4,"bloom":0.08,"clarity":0.28,"film":0.15,"calm":0.05,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module" src="js/main.js"></script>
 <script>addEventListener('error',e=>{const m=document.getElementById('bootmsg');if(m&&!window.__up)m.textContent='The game could not start in this browser. It needs WebGL 2.'},true)</script>
