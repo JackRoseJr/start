@@ -44,13 +44,15 @@
 
         <div class="card">
           <h2>Strum Timing Trainer</h2>
-          <p>Choose a strumming pattern. After a one-bar count-in, tap the pad (or press <span class="kbd">Space</span>) on every strum arrow. You'll see how close each strum lands to the beat.</p>
+          <p>Choose a style, then a strumming pattern. After a one-bar count-in, tap the pad (or press <span class="kbd">Space</span>) on every strum, muted strum and bass note. You'll see how close each strum lands to the beat.</p>
           <div class="controls">
+            <label>Style <select id="patStyle"></select></label>
             <label>Pattern <select id="pat"></select></label>
             <label>Tempo <input type="range" id="tbpm" min="50" max="140" value="70"> <b id="tbpmVal">70</b></label>
             <label><input type="checkbox" id="guide" checked> Play the pattern as a guide</label>
           </div>
           <div class="beat-row" id="tBeats"></div>
+          <p class="hint" id="patNote"></p>
           <div class="trainer">
             <button class="pad" id="pad">TAP<br><small>or press Space</small></button>
             <div class="score">
@@ -142,24 +144,25 @@
       });
 
       // ---------- trainer ----------
-      const patSel = $('#pat');
+      // the basics and your own patterns are numbered, because saved scores use those numbers
       let custom = Store.get('customPatterns', []);
-      let ALL = [];
-      function fillPatterns(selectIdx) {
-        ALL = PATTERNS.concat(custom.map((c) => ({ name: c.name, steps: c.steps, level: 'Mine' })));
-        patSel.innerHTML = '';
-        ALL.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${p.name} · ${p.level}`; patSel.appendChild(o); });
-        patSel.value = selectIdx == null ? 2 : selectIdx;
+      function patGroups() {
+        const num = (list, from) => list.map((p, i) => ({ id: String(from + i), name: p.name, steps: p.steps, level: p.level }));
+        const out = [{ id: 'basics', name: 'Basics', list: num(PATTERNS, 0) }].concat(StrumPatterns.groups);
+        if (custom.length) out.push({ id: 'mine', name: 'My patterns', list: num(custom, PATTERNS.length) });
+        return out;
       }
+      const picker = StrumPatterns.picker($('#patStyle'), $('#pat'), patGroups(), () => { drawTBeats(); if (mode === 'trainer') startTrainer(); });
+      function fillPatterns(selectIdx) { picker.refill(patGroups(), String(selectIdx == null ? 2 : selectIdx)); }
       fillPatterns();
+      const want = Store.get('strumOpen', null); // chosen in Find
+      if (want) { Store.set('strumOpen', null); picker.set(want); setTimeout(() => $('#patStyle') && $('#patStyle').scrollIntoView({ block: 'center' }), 30); }
       const tbpm = $('#tbpm');
       tbpm.addEventListener('input', () => { $('#tbpmVal').textContent = tbpm.value; if (mode === 'trainer') Audio2.transport.setBpm(+tbpm.value); });
       function drawTBeats() {
-        const row = $('#tBeats'); row.innerHTML = '';
-        const steps = ALL[+patSel.value].steps;
-        for (let i = 0; i < 8; i++) { const b = App.h(`<span class="beat">${i % 2 ? '+' : i / 2 + 1}</span>`); b.dataset.k = steps[i]; row.appendChild(b); }
+        StrumPatterns.drawRow($('#tBeats'), picker.get());
+        $('#patNote').textContent = StrumPatterns.note(picker.get());
       }
-      patSel.addEventListener('change', () => { drawTBeats(); if (mode === 'trainer') startTrainer(); });
 
       const EM = [40, 47, 52, 55, 59, 64]; // E minor for the guide and pad sound
       let expected = [];
@@ -175,7 +178,7 @@
         $('#acc').textContent = tot ? Math.round(((score.P + score.G * 0.7 + score.O * 0.3) / tot) * 100) + '%' : '–';
         if (tot >= 16) {
           const best = Store.get('rhythmBest', {});
-          const k = patSel.value + '@' + tbpm.value;
+          const k = picker.get().id + '@' + tbpm.value;
           const a = Math.round(((score.P + score.G * 0.7 + score.O * 0.3) / tot) * 100);
           if (!best[k] || a > best[k]) { best[k] = a; Store.set('rhythmBest', best); }
         }
@@ -183,19 +186,19 @@
       function judge(text, cls) { const j = $('#judge'); j.textContent = text; j.className = 'judge ' + cls; }
       function startTrainer() {
         stopAll(); resetScore(); mode = 'trainer'; tgo.textContent = '■ Stop trainer';
-        const steps = ALL[+patSel.value].steps;
+        const { steps } = picker.get(), M = StrumPatterns.meterOf(picker.get());
         judge('Count-in…', '');
         Audio2.transport.start({
-          bpm: +tbpm.value, sub: 2,
+          bpm: +tbpm.value, sub: M.sub,
           onStep(step, t) {
-            const st = step % 8;
-            const bar = Math.floor(step / 8);
-            if (st % 2 === 0) Audio2.click(t, st === 0, bar > 0);
+            const bar = Math.floor(step / M.bar), inBar = step % M.bar;
+            const st = bar > 0 ? (step - M.bar) % M.len : inBar; // one bar of count-in, then the pattern
+            if (M.clicks.includes(inBar)) Audio2.click(t, inBar === 0, bar > 0);
             if (bar > 0) {
               const k = steps[st];
               if (k !== '.') {
                 expected.push({ t, hit: false, k });
-                if ($('#guide').checked) Audio2.strum(k === 'D' ? EM : EM.slice(-4), { when: t, dir: k === 'D' ? 'down' : 'up', vel: 0.35 });
+                if ($('#guide').checked) StrumPatterns.sound(k, EM, t, 0.35);
               }
             }
             // mark misses
@@ -203,7 +206,7 @@
             expected.forEach((e) => { if (!e.hit && !e.missed && e.t < c - 0.2) { e.missed = true; score.M++; updScore(); judge('Missed', 'miss'); } });
             setTimeout(() => {
               if (mode !== 'trainer') return;
-              if (bar === 1 && st === 0) judge('Go!', '');
+              if (step === M.bar) judge('Go!', '');
               host.querySelectorAll('#tBeats .beat').forEach((b, i) => b.classList.toggle('now', i === st));
             }, Audio2.transport.delayFor(t));
           },
@@ -218,11 +221,12 @@
         pad.classList.add('down'); setTimeout(() => pad.classList.remove('down'), 90);
         if (mode !== 'trainer') { Audio2.strum(EM, { vel: 0.7 }); return; }
         const now = Audio2.ctx.currentTime;
+        const reach = Math.min(0.2, 60 / +tbpm.value / StrumPatterns.meterOf(picker.get()).sub); // never past the next step
         let best = null;
-        expected.forEach((e) => { if (!e.hit && !e.missed && Math.abs(e.t - now) < 0.2 && (!best || Math.abs(e.t - now) < Math.abs(best.t - now))) best = e; });
+        expected.forEach((e) => { if (!e.hit && !e.missed && Math.abs(e.t - now) < reach && (!best || Math.abs(e.t - now) < Math.abs(best.t - now))) best = e; });
         if (!best) { judge('Extra strum', 'off'); Audio2.strum(EM.slice(-4), { vel: 0.5 }); return; }
         best.hit = true;
-        Audio2.strum(best.k === 'U' ? EM.slice(-4) : EM, { dir: best.k === 'U' ? 'up' : 'down', vel: 0.75 });
+        StrumPatterns.sound(best.k, EM, null, 0.75);
         const err = (now - best.t) * 1000;
         const a = Math.abs(err);
         if (a < 45) { score.P++; judge('Perfect!', 'perfect'); }

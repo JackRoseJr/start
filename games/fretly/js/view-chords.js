@@ -25,12 +25,14 @@ App.register({
           <label>Progression <select id="prog"></select></label>
         </div>
         <div class="controls">
+          <label>Strum style <select id="patStyle"></select></label>
           <label>Strum <select id="pattern"></select></label>
           <label>Tempo <input type="range" id="bpm" min="50" max="150" value="80"> <b id="bpmVal">80</b> BPM</label>
           <button class="btn primary" id="playProg">▶ Play</button>
         </div>
         <div class="prog-row" id="progRow"></div>
         <div class="beat-row" id="beatRow"></div>
+        <p class="hint" id="patNote"></p>
       </div>
     </div>`));
 
@@ -139,9 +141,9 @@ App.register({
     const progSel = host.querySelector('#prog');
     PROGS.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p.name; progSel.appendChild(o); });
     progSel.addEventListener('change', drawProg);
-    const patSel = host.querySelector('#pattern');
-    PATTERNS.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p.name; patSel.appendChild(o); });
-    patSel.value = 2;
+    const basics = { id: 'basics', name: 'Basics', list: PATTERNS.map((p, i) => Object.assign({ id: String(i) }, p)) };
+    const picker = StrumPatterns.picker(host.querySelector('#patStyle'), host.querySelector('#pattern'), [basics].concat(StrumPatterns.groups), () => { if (playing) stop(); else drawProg(); });
+    picker.set('2');
     const bpm = host.querySelector('#bpm');
     bpm.addEventListener('input', () => { host.querySelector('#bpmVal').textContent = bpm.value; Audio2.transport.setBpm(+bpm.value); });
 
@@ -155,9 +157,8 @@ App.register({
         row.appendChild(c);
       });
       const beats = host.querySelector('#beatRow');
-      if (!beats.childElementCount) for (let i = 0; i < 8; i++) beats.appendChild(App.h(`<span class="beat">${i % 2 ? '+' : i / 2 + 1}</span>`));
-      const pat = PATTERNS[+patSel.value].steps;
-      [...beats.children].forEach((b, i) => { b.dataset.k = pat[i]; b.title = pat[i] === 'D' ? 'Down' : pat[i] === 'U' ? 'Up' : ''; });
+      const pat = picker.get();
+      if (beats.dataset.id !== pat.id) { beats.dataset.id = pat.id; StrumPatterns.drawRow(beats, pat); host.querySelector('#patNote').textContent = StrumPatterns.note(pat); }
     }
 
     const playBtn = host.querySelector('#playProg');
@@ -171,18 +172,17 @@ App.register({
       Audio2.ensure();
       playing = true; playBtn.textContent = '■ Stop';
       const chords = progChords();
-      const pat = PATTERNS[+patSel.value].steps;
+      const pat = picker.get().steps, M = StrumPatterns.meterOf(picker.get());
       let arpI = 0;
       Audio2.transport.start({
-        bpm: +bpm.value, sub: 2,
+        bpm: +bpm.value, sub: M.sub,
         onStep(step, t) {
-          const bar = Math.floor(step / 8) % chords.length;
-          const st = step % 8;
+          const bar = Math.floor(step / M.bar) % chords.length;
+          const st = step % M.len, inBar = step % M.bar;
           const ch = chords[bar].ch;
           const m = Chords.midi(ch);
           const k = pat[st];
-          if (k === 'D') Audio2.strum(m, { when: t, vel: st === 0 ? 0.9 : 0.7 });
-          if (k === 'U') Audio2.strum(m.slice(-4), { when: t, dir: 'up', vel: 0.55, spread: 0.018 });
+          if (k !== 'A') StrumPatterns.sound(k, m, t, k === 'U' ? 0.55 : inBar === 0 ? 0.9 : 0.7, 0.018);
           if (k === 'A') {
             const order = [0, 2, 1, 3, 2, 4, 3, 5].map((i) => Math.min(i, m.length - 1));
             if (st === 0) arpI = 0;
@@ -190,13 +190,12 @@ App.register({
           }
           setTimeout(() => {
             if (!playing) return;
-            if (st === 0) drawProg(bar);
+            if (inBar === 0) drawProg(bar);
             host.querySelectorAll('.beat').forEach((b, i) => b.classList.toggle('now', i === st));
           }, Audio2.transport.delayFor(t));
         },
       });
     });
-    patSel.addEventListener('change', () => { if (playing) { stop(); } drawProg(); });
     progSel.addEventListener('change', () => { if (playing) stop(); });
     this._stop = stop;
 
