@@ -654,7 +654,7 @@ body.mobile .fact-line { overflow-wrap: anywhere; }
     <div class="splash-inner">
       <div class="splash-mark"><span>🐾</span></div>
       <p class="splash-kicker">A cozy 3D pet life sim</p>
-      <h1 class="splash-title">Pocket Paws<br>Island</h1>
+      <h1 class="splash-title">Pocket Paws <br>Island</h1>
       <div class="splash-bar"><i id="splashbar"></i></div>
       <p class="splash-state" id="splashstate">Loading the island…</p>
       <button class="btn primary splash-go hidden" id="splashgo">Tap to start</button>
@@ -8276,7 +8276,7 @@ typeof THREE !== 'undefined' && (function () {
     const card = (m, icon, title, desc, n) => `<div class="mode-card"><div class="mc-top"><span class="mc-n">0${n}</span><span class="big">${icon}</span></div><h3>${title}</h3><p>${desc}</p>
       ${G().hasSave(m) ? `<small class="savesum">${saveSum(m)}</small><div class="mc-btns"><button class="btn primary" data-start="${m}">Continue</button><button class="btn ghost" data-new="${m}">New game</button></div>` : `<div class="mc-btns"><button class="btn primary" data-new="${m}">Play</button></div>`}</div>`;
     el.innerHTML = `<div class="menu-inner">
-      <div class="logo"><p class="kicker">A cozy 3D pet life sim</p><h1>Pocket Paws<br>Island</h1>
+      <div class="logo"><p class="kicker">A cozy 3D pet life sim</p><h1>Pocket Paws <br>Island</h1>
         <div class="menu-stats"><span><b>${PS.VARIANT_TOTAL}</b> breeds &amp; kinds</span><span><b>${PS.SPECIES_ORDER.length}</b> animal types</span><span><b>3</b> ways to play</span></div></div>
       <div class="modes">
         ${card('story', '📖', 'Story Mode', 'A unique 3-chapter tale for every animal — rescue a kitten, rehab a raccoon, release a fawn.', 1)}

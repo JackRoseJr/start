@@ -1,26 +1,69 @@
-/* PawPrint: portrait-studio skin. Produced by Jack Orville Rose Jr. */
-:root{--bg:#d5e8e5;--panel:rgba(226,240,238,.95);--panel2:#eff8f6;--line:#abcfca;--line2:#83b3ad;--tx:#0e3034;--mut:#3d6165;--acc:#0f6f6b;--acc2:#b14a12;--warn:#b9741a;--bad:#c23a30;--f:"Hanken Grotesk",system-ui,sans-serif;--h:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
-*{scrollbar-color:#83b3ad transparent}.panel,.modal .box{backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:20px;box-shadow:0 14px 34px rgba(10,50,54,.22)}
-button,select,input,.card{border-radius:12px}button{background:#fbfefd;border-color:var(--line);font-size:14px;font-weight:600}button:hover{background:#c5e2de;border-color:var(--line2)}button.pri{color:#ffffff;border-radius:12px}button.pri:hover{background:#0a5653}select,input{background:#fbfefd}select option,select optgroup{background:#fbfefd}
-.box h1{font-size:32px;font-weight:800;letter-spacing:-.02em}.box h3{text-transform:none;letter-spacing:0;font-size:16px;font-family:var(--h);color:var(--acc2)}.card{background:#fbfefd}.card:hover{background:#dcefec}.card b{font-size:15.5px}.card .m,.m{font-size:13px}
-.bar{height:9px;border-radius:9px;background:#bcd8d4;overflow:hidden}.bar>i{box-shadow:none;border-radius:9px}.srow{font-size:14px}.srow .v{font-size:13px}#hud{width:276px;top:16px;left:16px;padding:18px}#hud h2{font-size:27px;font-weight:800}#hud .sub{font-size:13.5px}#hud2{font-size:13px}
-#top{top:16px;right:16px;border-radius:18px}#top button{border-color:transparent;background:transparent}#top button:hover{background:#c5e2de}#top button .t{font-size:13px;color:var(--tx)}#money{color:#0e3034;font-size:17px}
-#acts{bottom:16px;border-radius:20px;padding:8px}#acts button{border-color:transparent;background:transparent;color:var(--tx);font-size:12.5px;min-width:66px}#acts button:hover{background:#c5e2de}#acts button .i{font-size:23px}
-#zoomc{right:16px;border-radius:18px}#zoomc button{border-color:transparent;background:transparent}#toast{border-left-width:1px;border-radius:14px;font-size:14.5px;font-weight:600;bottom:112px}#story{border-radius:18px;left:308px;top:16px;font-size:14px}#story b{font-size:18px}#alerts div{border-left-width:1px;border-radius:12px;font-size:13px}#ihint{border-top:1px solid var(--line)!important;border-radius:16px;font-size:14.5px!important}
-.modal{background:rgba(31,46,50,.42);backdrop-filter:none;-webkit-backdrop-filter:none}.mclose{border-radius:50%}
-.modal:has(#title){justify-content:flex-start;background:linear-gradient(90deg,rgba(226,240,238,.97) 0,rgba(226,240,238,.93) 34%,rgba(226,240,238,0) 60%)}.modal:has(#title) .box{background:none;border:0;box-shadow:none;width:min(560px,100vw);padding:24px 0 24px 52px}.modal:has(#title) .mclose{display:none}
-#title .big{font-size:clamp(60px,8vw,112px);font-weight:800;line-height:.86;letter-spacing:-.05em;background:none;color:var(--acc);-webkit-text-fill-color:var(--acc)}#title .tag{font-size:17px;margin:14px 0 18px;color:var(--mut)!important}
-#title .modes{grid-template-columns:1fr 1fr;gap:10px}#title .modes button{border:1px solid var(--line);padding:14px 16px;border-radius:18px;background:#fbfefd}#title .modes button:hover{background:#ffe0a8;border-color:var(--acc)}.modes button b{font-size:18px!important}.modes button span{font-size:13px!important;line-height:1.35;color:var(--mut)!important}.modes .ico{font-size:26px!important;margin:0 0 4px!important}.credit{color:var(--mut);font-size:13px;letter-spacing:0}
-.hubg button{border-left-width:1px;border-radius:16px}.hubg b{font-size:17px}.hubg span{font-size:13px}.lgrid{border-radius:16px;overflow:hidden}.lgrid div{font-size:14px}.lgrid div span{text-transform:none;letter-spacing:0;font-size:13px}.diff{text-transform:none;letter-spacing:0;font-size:12px;border-radius:10px}.stat-badge{border-radius:10px;letter-spacing:0}
-canvas.mini{border-radius:14px}#fps{display:none!important}
-#splash{background:#d5e8e5!important}#splash .logo,#splash .go,#splash .by,#splash .sub,#splash>div[style]{display:none!important}#splash h1{color:var(--acc)}#splash .sbar{height:8px;border-radius:8px;background:#b3d2cd}#splash .sbar i{border-radius:8px;transition-duration:.5s}#load{background:#d5e8e5!important;color:var(--tx)}
-body.mobile .modal:has(#title){background:rgba(226,240,238,.93)}body.mobile .modal:has(#title) .box{padding:22px 16px;width:100vw}body.mobile #title .big{font-size:64px}
-@media(max-height:760px) and (min-width:700px){#title .big{font-size:84px}#title .modes button{padding:10px 14px}.modal:has(#title) .box{padding-top:10px;padding-bottom:10px}}
-#top{max-width:none!important;flex-wrap:nowrap!important}
-@media(max-width:1180px){#top button .t{display:none}}
-.modal:has(#adsp,select[onchange*='pick.sp']){justify-content:flex-end;background:none;padding-right:16px}.modal:has(select[onchange*='pick.sp']) .box{width:min(430px,94vw);max-height:calc(100vh - 32px)}
-/* 3.0 look: the engraved tag. A round brass disc hangs from the top of the pet's own card, and nothing else in the game is brass. */
-#hud{border-radius:6px!important;padding-top:30px!important;overflow:visible!important}#hud::before{content:"";position:absolute;left:18px;top:-14px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 24%,#0e3034 0 3px,#0000 3.5px),radial-gradient(circle at 35% 35%,#ffe7a3,#e0a93a 60%,#b67d1c);box-shadow:0 2px 4px #0005}
-.panel,.modal .box,#top,#acts,#story,#zoomc{border-radius:6px!important}#title .modes{grid-template-columns:1fr!important;gap:0!important;border-top:2px solid var(--tx)}#title .modes button{border:0!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;background:none!important;padding:12px 8px!important;min-height:62px;text-align:left}#title .modes button:hover,#title .modes button:focus-visible{background:#ffe0a8!important}.modes button b{font-size:22px!important}.modes button span{font-size:15px!important}
-button,select,input,.card{border-radius:5px}.card{border:0;background:none;border-top:1px solid var(--line2);border-radius:0;padding-left:2px}.card:hover{background:none}.diff{font-size:14px;border:0;padding:0}#title .big{letter-spacing:-.035em}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0e3034;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* PawPrint: the white door frame where somebody pencils how tall you are. Produced by Jack Orville Rose Jr.
+   Colour jobs: --gloss is woodwork you read from, --pencil is all writing, --wall is the main action and what is selected,
+   --crayon is a need running low, --gold is money. Handwriting is only used for things a person would pencil on the frame. */
+:root{
+  --gloss:#f5f7f6;--groove:#cdd6d5;--pencil:#2b3136;--hb:#59646b;--wall:#1f6a68;--wall-dark:#134b4a;--crayon:#c4302b;--gold:#875a00;--ok:#1f6a45;
+  --frame:linear-gradient(90deg,var(--groove) 0 3px,var(--gloss) 3px 12px,var(--groove) 12px 14px,var(--gloss) 14px calc(100% - 14px),var(--groove) calc(100% - 14px) calc(100% - 12px),var(--gloss) calc(100% - 12px) calc(100% - 3px),var(--groove) calc(100% - 3px));
+  --s1:13px;--s2:15px;--s3:17px;--s4:24px;
+  --bg:var(--wall);--panel:var(--gloss);--panel2:var(--gloss);--line:var(--groove);--line2:#93a1a3;--tx:var(--pencil);--mut:var(--hb);--acc:var(--wall);--acc2:var(--wall);--warn:var(--gold);--bad:var(--crayon);
+  --f:"Ink Icons",Chivo,system-ui,sans-serif;--h:"Quiet Emoji",Chivo,system-ui,sans-serif;--hand:"Quiet Emoji","Gochi Hand",cursive
+}
+*{scrollbar-color:#93a1a3 transparent}html,body{font:400 var(--s2)/1.45 var(--f)}
+.panel{background:var(--gloss);border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 20px rgba(14,32,34,.28)}
+
+/* controls */
+button{font:700 var(--s2)/1.15 var(--f);letter-spacing:0;min-height:44px;background:none;border:1.5px solid var(--line2);border-radius:3px;color:var(--pencil)}button:hover{background:#e3eaea;border-color:var(--pencil)}
+button.pri{background:var(--wall);border-color:var(--wall);color:#fff}button.pri:hover{background:var(--wall-dark)}button:disabled{opacity:1;color:#6c777d;border-style:dashed}
+button:focus-visible,select:focus-visible,input:focus-visible,#hud h2:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+select,input{font:400 var(--s2) var(--f);min-height:44px;background:#fff;border:1.5px solid var(--line2);border-radius:3px;color:var(--pencil)}select option,select optgroup{background:#fff}input[type=checkbox]{min-height:0;width:20px;height:20px}input[type=range]{min-height:0}
+.m,.card .m{color:var(--hb);font-size:var(--s1)}
+
+/* title: the frame itself. Each way to play is a mark somebody made */
+.modal{background:rgba(14,32,34,.6);backdrop-filter:none;-webkit-backdrop-filter:none}.modal:has(#title){background:none;justify-content:flex-start;align-items:stretch}
+.modal:has(#title) .box{width:min(540px,100vw);max-height:none;height:100%;margin:0 0 0 max(0px,3vw);padding:34px 44px 24px;border:0;background:var(--frame);box-shadow:10px 0 0 rgba(14,32,34,.16),0 0 40px rgba(14,32,34,.3);animation:none}.modal:has(#title) .mclose{display:none}
+#title{min-height:100%;display:flex;flex-direction:column}#title .big{font:900 clamp(76px,8.4vw,116px)/.8 var(--h);letter-spacing:-.055em;background:none;color:var(--pencil);-webkit-text-fill-color:var(--pencil)}
+#title .tag{font-size:var(--s3);color:var(--hb);margin:18px 0 8px;max-width:340px}
+#title .modes{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:0;margin:0 -30px}
+#title .modes button{position:relative;border:0;border-radius:0;background:none;text-align:left;padding:10px 18px 14px 104px;min-height:74px}#title .modes button::before{content:"";position:absolute;left:0;width:86px;top:29px;height:2.5px;background:var(--pencil)}#title .modes button::after{content:"";position:absolute;left:30px;width:34px;top:35px;height:1.5px;background:var(--line2)}
+#title .modes button b{font:400 34px/1.05 var(--hand);color:var(--pencil)}#title .modes button span{font:400 var(--s2)/1.35 var(--f);color:var(--hb);margin-top:3px}
+#title .modes button:hover,#title .modes button:focus-visible{background:none}#title .modes button:hover b,#title .modes button:focus-visible b{color:var(--wall)}#title .modes button:hover::before,#title .modes button:focus-visible::before{background:var(--wall);width:96px;height:5px;top:28px}
+#title .row{margin:6px 0 0}#title .row button{font-family:var(--h)}.credit{color:var(--hb);font-size:var(--s1);letter-spacing:0;margin-top:10px}
+
+/* your pet: the woodwork on the left of the card carries its marks */
+#hud{top:16px;left:16px;width:346px;padding:18px 18px 16px 112px}#jamb{position:absolute;left:0;top:0;bottom:0;width:96px;background:var(--frame);border-right:1.5px solid var(--groove)}
+#jamb i{position:absolute;left:14px;width:30px;height:2px;background:var(--pencil);font-style:normal}#jamb i b{position:absolute;left:3px;bottom:2px;white-space:nowrap;font:400 17px/1 var(--hand);color:var(--pencil)}#jamb .now{width:68px;height:4px;background:var(--wall)}
+#hud h2{font:400 38px/1 var(--hand);letter-spacing:0}#hud h2:hover{color:var(--wall)}#hud .sub{font-size:var(--s1);color:var(--hb);margin-bottom:8px}
+.srow{grid-template-columns:20px 1fr 32px;font-size:var(--s2);margin:8px 0}.srow .ic{font-size:16px}.srow .v{font-size:var(--s2);font-weight:700;color:var(--pencil)}.bar{height:9px;background:#fff;border:1.5px solid var(--pencil)}.bar>i{background:var(--wall)!important;box-shadow:none}.bar>i[style*="ff3b3b"]{background:var(--crayon)!important;animation:none}
+#hud2{font-size:var(--s1);border-top:1.5px solid var(--groove);color:var(--hb);line-height:1.6}
+
+#top{top:16px;right:16px;padding:0 6px;gap:0;max-width:none!important;flex-wrap:nowrap!important}#top button{border:0;border-radius:0;min-height:50px;min-width:46px;padding:0 10px;font-size:17px;background:none}#top button:hover{background:#e3eaea}#top button .t{font-size:var(--s2);color:var(--pencil);margin-left:6px}#money{color:var(--gold);font:900 var(--s3) var(--f)}
+#acts{bottom:16px;padding:0;gap:0}#acts button{border:0;border-right:1.5px solid var(--groove);border-radius:0;min-width:76px;min-height:68px;font-size:var(--s2);color:var(--pencil);gap:5px}#acts button:last-child{border-right:0}#acts button .i{font-size:24px;color:var(--wall)}#acts button:hover{background:var(--wall);color:#fff}#acts button:hover .i{color:#fff}
+#zoomc{right:16px;padding:0;gap:0}#zoomc button{width:46px;height:46px;border:0;border-radius:0}#zoomc input{width:46px;border:0;background:none}
+
+/* sheets */
+.modal .box{background:var(--gloss);border:0;padding:26px 28px;box-shadow:0 20px 50px rgba(14,32,34,.45)}.box h1{font:900 34px/1.05 var(--h);letter-spacing:-.03em;margin-bottom:16px}.box h3{font:700 var(--s3) var(--h);letter-spacing:0;text-transform:none;color:var(--pencil);margin:22px 0 6px;padding-top:12px;border-top:1.5px solid var(--groove)}
+.mclose{width:44px;height:44px;border:0;top:16px;right:16px;font-size:20px}
+.grid{gap:18px 24px}.card{background:none;border:0;border-top:3px solid var(--groove);border-radius:0;padding:10px 0 0;font-size:var(--s2)}.card:hover{background:none;border-color:var(--groove)}.card[style*="--acc"]{border-top-color:var(--wall)}.card b{font:700 var(--s3)/1.2 var(--f)}.card button{min-height:38px}
+.hubg{gap:0 24px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.hubg button{border:0;border-top:1.5px solid var(--groove);border-radius:0;padding:14px 0;min-height:70px}.hubg button:hover{background:none;border-color:var(--wall)}.hubg button:hover b{color:var(--wall)}.hubg b{font:700 var(--s3) var(--f)}.hubg span{font-size:var(--s1);color:var(--hb)}
+.lgrid{background:none;border:0;gap:0 24px}.lgrid div{background:none;border-top:1.5px solid var(--groove);padding:8px 0;font-size:var(--s2);font-weight:700}.lgrid div span{color:var(--hb);font:400 var(--s1) var(--f);letter-spacing:0;text-transform:none}
+.ltabs{gap:0 16px;border-bottom:1.5px solid var(--groove)}.ltabs button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:0;font-size:var(--s2);color:var(--hb)}.ltabs button:hover{background:none;color:var(--pencil)}.ltabs button.on{color:var(--pencil);border-color:var(--wall)}
+.diff{font:700 var(--s1) var(--f);letter-spacing:0;text-transform:none;border:0;padding:0;color:var(--hb)!important}.stat-badge{border:1.5px solid;border-radius:3px;font-size:var(--s1);letter-spacing:0;color:var(--pencil)!important}.ach{opacity:1;color:var(--hb)}.ach.got{color:var(--pencil);border-top-color:var(--gold)}.facts li{font-size:var(--s2)}canvas.mini{border:0}
+.modal:has(#adsp,select[onchange*='pick.sp']){justify-content:flex-end;background:none;align-items:stretch}.modal:has(select[onchange*='pick.sp']) .box{width:min(440px,100vw);max-height:none;height:100%;background:var(--frame);padding:30px 38px}.modal:has(select[onchange*='pick.sp']) .row select{flex:1 1 100%}
+
+/* messages */
+#toast{border:0;border-radius:0;background:var(--pencil);color:#fff;font:700 var(--s2) var(--f);bottom:104px}#story{left:378px;top:16px;width:330px;padding:16px 18px;font-size:var(--s2)}#story b{font:400 26px/1.1 var(--hand);color:var(--pencil)}#alerts div{border:0;background:var(--crayon);color:#fff;font:700 var(--s1) var(--f);padding:8px 12px;backdrop-filter:none}#ihint{border-top:0!important;font-size:var(--s2)!important;bottom:104px!important}#pausev{font:900 56px var(--h);color:#fff;letter-spacing:0;text-shadow:0 2px 0 var(--pencil)}#fps{display:none!important}
+
+/* loading */
+#splash{background:var(--gloss)!important}#splash .logo,#splash .go,#splash .by,#splash .sub,#splash>div[style]{display:none!important}#splash h1{font:900 clamp(60px,10vw,120px)/.85 var(--h);letter-spacing:-.055em;color:var(--pencil)}#splash .sbar{height:9px;width:240px;background:#fff;border:1.5px solid var(--pencil)}#splash .sbar i{background:var(--wall);transition-duration:.5s}#load{background:var(--gloss)!important;color:var(--pencil)}.lbar{background:#fff;border:1.5px solid var(--pencil);height:9px}.lbar i{background:var(--wall)}
+
+@media(max-width:1280px){#top button .t{display:none}}
+@media(max-height:760px) and (min-width:700px){#title .big{font-size:76px}#title .modes button{min-height:60px;padding-top:4px;padding-bottom:6px}#title .modes button::before{top:21px}#title .modes button::after{top:27px}#title .modes button b{font-size:28px}.modal:has(#title) .box{padding-top:20px;padding-bottom:14px}#title .tag{margin:12px 0 4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* phone */
+body.mobile .modal:has(#title) .box{width:100vw;margin:0;padding:24px 28px 18px}body.mobile #title .big{font-size:84px}body.mobile #title .modes{margin:0 -14px}body.mobile #title .modes button{padding-left:84px;padding-right:6px}body.mobile #title .modes button::before{width:68px}body.mobile #title .modes button b{font-size:30px}
+body.mobile #hud{top:0;left:0;right:0;width:auto;padding:10px 14px 10px 14px}body.mobile #hud:not(.open) #jamb{display:none}body.mobile #hud.open{padding-left:112px}body.mobile #hud h2{font-size:30px}body.mobile #hud .tog{display:grid;place-items:center;min-width:44px;min-height:44px;right:8px;top:6px;border:0;font-size:20px}
+body.mobile #acts{border-top:1.5px solid var(--groove)}body.mobile #money{white-space:nowrap}body.mobile #top{bottom:80px;left:0;right:0;padding:0 4px}body.mobile #zoomc{bottom:146px}body.mobile #story{left:0;right:0;bottom:134px}body.mobile #toast{bottom:150px}
+body .modal .card{border-left:0!important;padding-left:0}
+#story{top:84px}
+body.mobile #story{top:auto}

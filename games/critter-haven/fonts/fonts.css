@@ -1,5 +1,9 @@
-@font-face{font-family:'Fraunces';font-weight:600;font-style:normal;font-display:swap;src:url(fraunces-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Fraunces';font-weight:700;font-style:normal;font-display:swap;src:url(fraunces-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:500;font-style:normal;font-display:swap;src:url(nunito-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:700;font-style:normal;font-display:swap;src:url(nunito-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:800;font-style:normal;font-display:swap;src:url(nunito-latin-800-normal.woff2) format('woff2')}
+/* Lettering for this game. Licences sit beside the files. */
+@font-face{font-family:"Shantell Sans";font-weight:500;font-display:swap;src:url(shantell-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Shantell Sans";font-weight:700;font-display:swap;src:url(shantell-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Shantell Sans";font-weight:800;font-display:swap;src:url(shantell-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Overlock";font-weight:400;font-display:swap;src:url(overlock-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Overlock";font-weight:700;font-display:swap;src:url(overlock-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Overlock";font-weight:900;font-display:swap;src:url(overlock-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Ink Icons";font-display:block;src:url(../../shared/fonts/ink-icons.woff2) format("woff2")}
+@font-face{font-family:"Quiet Emoji";font-display:block;src:url(../../shared/fonts/quiet-emoji.woff2) format("woff2")}

@@ -4344,7 +4344,11 @@
         ],
         [
           "games/manufacturing-point/art/shot5.jpg",
-          "The full simulator, with every plant's quality records"
+          "The full simulator, with every plant on one campus"
+        ],
+        [
+          "games/manufacturing-point/art/shot6.jpg",
+          "The time clock, and a card for every way to play"
         ]
       ],
       "about": [
@@ -4953,7 +4957,8 @@
       "shots": [
         ["games/deep-archive/art/shot1.jpg", "The Bell Vault"],
         ["games/deep-archive/art/shot2.jpg", "The Brick Deep"],
-        ["games/deep-archive/art/shot3.jpg", "The Last Shelf"]
+        ["games/deep-archive/art/shot3.jpg", "The Last Shelf"],
+        ["games/deep-archive/art/shot4.jpg", "A drawer for every hall you have been let into"]
       ],
       "about": [
         "Each hall is a maze of shelves in the dark. Gather every star, then find the stairs. Your light pulse dazes the wraiths and lights braziers, and a lit brazier is safe ground.",
@@ -5026,7 +5031,8 @@
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
         ["games/deep-signal/art/shot1.jpg", "The Promenade by lamplight"],
-        ["games/deep-signal/art/shot2.jpg", "The Tram Depot"]
+        ["games/deep-signal/art/shot2.jpg", "The Tram Depot"],
+        ["games/deep-signal/art/shot3.jpg", "The city, as an echo sounder sees it"]
       ],
       "about": [
         "A ping lights the streets as the sound passes over them, and the picture fades in seconds. Memory cores chime back. The hunter growls back.",
@@ -5509,12 +5515,12 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/critter-haven/art/cover.jpg",
-      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/fraunces-latin-700-normal.woff2"},
+      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/shantell-sans-latin-800-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
-        ["games/critter-haven/art/shot1.jpg", "The garden"],
-        ["games/critter-haven/art/shot2.jpg", "Settling in"],
-        ["games/critter-haven/art/shot3.jpg", "At the door"]
+        ["games/critter-haven/art/shot1.jpg", "Every way to play is a label in the flower bed"],
+        ["games/critter-haven/art/shot2.jpg", "Someone new arrives"],
+        ["games/critter-haven/art/shot3.jpg", "On the table at the vet clinic"]
       ],
       "about": [
         "Adopt from 23 kinds of animal and look after them in a cottage garden. Every one has needs, tastes and moods. There are 23 storylines to follow, or a sandbox with everything unlocked.",
@@ -5546,11 +5552,11 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/petverse/art/cover.jpg",
-      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/baloo-2-latin-800-normal.woff2", "size": 1.1},
+      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/league-gothic-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
-        ["games/petverse/art/shot2.jpg", "Out on the grass"],
+        ["games/petverse/art/shot2.jpg", "Each need is a tide staff: keep the water up"],
         ["games/petverse/art/shot3.jpg", "Room for everyone"]
       ],
       "about": [
@@ -5621,12 +5627,12 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pocket-paws/art/cover.jpg",
-      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/fredoka-latin-600-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/bowlby-one-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/pocket-paws/art/hero.jpg",
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
         ["games/pocket-paws/art/shot2.jpg", "Someone to look after"],
-        ["games/pocket-paws/art/shot3.jpg", "The front garden"]
+        ["games/pocket-paws/art/shot3.jpg", "Pick a stamp to begin"]
       ],
       "about": [
         "Rescue a kitten, nurse a raccoon, let a fawn go free. Every animal on the island has a tale in three parts.",
@@ -5658,12 +5664,12 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pawprint/art/cover.jpg",
-      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/bricolage-grotesque-latin-800-normal.woff2"},
+      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/chivo-latin-900-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
-        ["games/pawprint/art/shot1.jpg", "A yard to run in"],
-        ["games/pawprint/art/shot2.jpg", "A fawn, visiting"],
-        ["games/pawprint/art/shot3.jpg", "Every bar tells you something"]
+        ["games/pawprint/art/shot1.jpg", "Four marks on the door frame"],
+        ["games/pawprint/art/shot2.jpg", "Every level is pencilled on the woodwork"],
+        ["games/pawprint/art/shot3.jpg", "The pet store"]
       ],
       "about": [
         "You do the caring by hand: set down the bowl, throw the ball, brush off the dirt, tuck in the blanket. Harder breeds want more and forgive less.",

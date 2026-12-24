@@ -1,7 +1,8 @@
-@font-face{font-family:'Bricolage Grotesque';font-weight:500;font-style:normal;font-display:swap;src:url(bricolage-grotesque-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-weight:700;font-style:normal;font-display:swap;src:url(bricolage-grotesque-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Bricolage Grotesque';font-weight:800;font-style:normal;font-display:swap;src:url(bricolage-grotesque-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:400;font-style:normal;font-display:swap;src:url(hanken-grotesk-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url(hanken-grotesk-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:600;font-style:normal;font-display:swap;src:url(hanken-grotesk-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url(hanken-grotesk-latin-700-normal.woff2) format('woff2')}
+/* Lettering for this game. Licences sit beside the files. */
+@font-face{font-family:"Chivo";font-weight:400;font-display:swap;src:url(chivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo";font-weight:500;font-display:swap;src:url(chivo-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo";font-weight:700;font-display:swap;src:url(chivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo";font-weight:900;font-display:swap;src:url(chivo-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Gochi Hand";font-weight:400;font-display:swap;src:url(gochi-hand-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Ink Icons";font-display:block;src:url(../../shared/fonts/ink-icons.woff2) format("woff2")}
+@font-face{font-family:"Quiet Emoji";font-display:block;src:url(../../shared/fonts/quiet-emoji.woff2) format("woff2")}

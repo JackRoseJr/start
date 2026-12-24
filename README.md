@@ -120,6 +120,8 @@ The six play-along apps share `games/practice-deck/` (loops, slow-down, listenin
 
 Keep `library/` beside `index.html`: it holds the shelf's lettering. `games/shared/ink-emoji/` prints small pictures in one colour for the games that load it.
 
+The four cosy pet games and Manufacturing Point draw their icons from `games/shared/fonts/` (Noto Emoji, SIL Open Font License 1.1), so keep that folder.
+
 The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day uses the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
