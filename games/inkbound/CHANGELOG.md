@@ -1,5 +1,13 @@
 # Inkbound changelog
 
+## v4.0.1 (Dec 24, 2026)
+
+1. Drawing works on phones: a finger on the picture draws the whole line, also while the other thumb is on the stick
+2. An Eraser key among the phone controls, and hints that say what to press there
+3. The game's own touch buttons no longer show underneath the phone controls
+4. Sideways on a phone, pages start and end clear of the controls, and so does the title menu
+5. A click or a tap turns the story pages and picks a page on the map
+
 ## v4.0.0 (Dec 21, 2026)
 
 ### Moves

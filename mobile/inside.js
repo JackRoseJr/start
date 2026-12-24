@@ -95,9 +95,22 @@ ${conf.css || ''}`;
   const ptr = (type, t, el, up) => (caps.get(t.pid) || el).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, view: window, pointerId: t.pid, pointerType: 'touch', isPrimary: t.first, clientX: t.x, clientY: t.y, screenX: t.x, screenY: t.y, movementX: t.x - t.lx, movementY: t.y - t.ly, button: type === 'pointermove' ? -1 : 0, buttons: up ? 0 : 1, pressure: up ? 0 : .5, width: 20, height: 20 }));
   const tch = (type, t, end) => { if (typeof Touch !== 'function' || typeof TouchEvent !== 'function') return true; try { const mk = q => new Touch({ identifier: q.pid, target: q.el, clientX: q.x, clientY: q.y, pageX: q.x + scrollX, pageY: q.y + scrollY, screenX: q.x, screenY: q.y, radiusX: 10, radiusY: 10, force: .5 }), all = [...live.values()].filter(q => !(end && q === t)).map(mk); return t.el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, composed: true, view: window, touches: all, targetTouches: all.filter(q => q.target === t.el), changedTouches: [mk(t)] })); } catch (e) { return true; } };
   const mse = (type, t, el, b) => el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, composed: true, view: window, clientX: t.x, clientY: t.y, screenX: t.x, screenY: t.y, button: 0, buttons: b, detail: 1 }));
+  // The one finger that is the mouse. A real mouse sends each move twice, as a pointer event and as a mouse event, and engines
+  // differ in which they follow: Godot takes its buttons from one and its moves from the other. iPhones leave out how far it moved.
+  let held = null, hand = null;
+  const act = (what, t, el, b) => {
+    const dx = t.x - t.lx, dy = t.y - t.ly, e = new PointerEvent('pointer' + what, { bubbles: true, cancelable: true, composed: true, view: window, pointerId: 1, pointerType: 'mouse', isPrimary: true, clientX: t.x, clientY: t.y, screenX: t.x, screenY: t.y, movementX: dx, movementY: dy, button: what === 'down' || what === 'up' ? 0 : -1, buttons: b, pressure: b ? .5 : 0 });
+    if (e.movementX !== dx || e.movementY !== dy) try { Object.defineProperty(e, 'movementX', { value: dx }); Object.defineProperty(e, 'movementY', { value: dy }); } catch (x) { /* cannot be told */ }
+    el.dispatchEvent(e); mse('mouse' + what, t, el, b);
+  };
   const rolls = el => { for (; el && el !== document.body; el = el.parentElement) if (el.scrollHeight > el.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return el; return null; };
   host.touch = (kind, n, x, y) => {
-    if (conf.mouse) { const el = at(x, y), t = { x, y }; if (kind === 'down') { mse('mousemove', t, el, 0); mse('mousedown', t, el, 1); } else if (kind === 'move') mse('mousemove', t, el, 1); else { mse('mouseup', t, el, 0); if (kind === 'up') mse('click', t, el, 0); } return; }
+    if (conf.mouse) {
+      if (kind === 'down') { if (held !== null) return; held = n; const t = hand = { x, y, lx: x, ly: y }, el = at(x, y); act('over', t, el, 0); act('move', t, el, 0); act('down', t, el, 1); return; }
+      if (n !== held) return; const t = hand, el = at(x, y); t.lx = t.x; t.ly = t.y; t.x = x; t.y = y;
+      if (kind === 'move') { act('move', t, el, 1); return; }
+      held = null; act('up', t, el, 0); if (kind === 'up') mse('click', t, el, 0); return;
+    }
     if (kind === 'down') {
       const el = at(x, y), t = { pid: 9000 + n, el, x, y, lx: x, ly: y, x0: x, y0: y, t0: performance.now(), first: !live.size, roll: rolls(el) }; live.set(n, t);
       ptr('pointerover', t, el); ptr('pointerdown', t, el); t.ok = tch('touchstart', t); return;

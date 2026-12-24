@@ -100,7 +100,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **HomeFix 3D** Five house calls a day, or 400 jobs at your own pace | Work simulators | `games/3d-sims/homefix3d/` |
 |  | **The Hundred Nodes** A platformer in glowing text, with 100 worlds and 1,000 levels | Platformers | `games/hundred-nodes/` |
 | **I** | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | Platformers | `games/inkbound/` |
-|  | **Inkbound 4K** Inkbound again, with every page, creature and map modelled in 3D and drawn for 4K screens | Platformers | `games/inkbound-4k/` |
+|  | **Inkbound 4K** Inkbound again, with every page, creature and map modelled in 3D and drawn for 4K screens, and a 2D look that brings back the hand-drawn pages | Platformers | `games/inkbound-4k/` |
 |  | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | Action and strategy | `games/iron-perimeter/` |
 | **J** | **Jingle Jungle Jam** A clay Christmas platformer with six heroes and five worlds | Platformers, Christmas | `games/jingle-jungle-jam/` |
 | **K** | **Kart Kingdom** Race, drift and throw things round eight tracks | Racing | `games/kart-kingdom/` |
