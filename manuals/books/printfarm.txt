@@ -15,12 +15,12 @@ Take contracts, start printers, collect the parts and clear the jams, all before
 $ An idle printer earns nothing. A finished one that nobody has emptied earns nothing either.
 # Viewing the Screen
 screen 0 This is the first morning.
-1 8,4 Money: What you have, and parts made today.
-2 17,7 Day: The bar shows how much of it has gone.
-3 42,4 The floor: Printers that are printing, idle, done and jammed. Read this first.
-4 88,6 Contract: The bright one is selected. New prints go to it.
-5 97,8 Deadline: Seconds left, and what it pays.
-6 39,45 A printer: Purple is printing. A finished part waits for you.
+1 11,4 Money: What you have, and parts made today.
+2 24,5 Day: The bar shows how much of it has gone.
+3 43,6 The floor: Printers that are printing, idle, done and jammed. Read this first.
+4 86,5 Contract: The bright one is selected. New prints go to it.
+5 96,8 Deadline: Seconds left, and what it pays.
+6 39,47 A printer: The part grows as it prints. A finished one waits for you.
 7 5,95 Upgrades: Spend it here.
 # Using the Controller
 controls

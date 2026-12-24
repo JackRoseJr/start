@@ -74,7 +74,7 @@ window.PhoneView = (() => {
       const r = el.getBoundingClientRect(); o.kind = 'view'; o.r = r; o.n = view.n = (view.n || 0) % 500 + 1; o.lx = o.x; o.ly = o.y; o.x0 = o.x; o.y0 = o.y; o.t0 = performance.now();
       if (conf.look === 'stick') { o.kind = 'look'; if (!swipe) swipe = o; } else if (view.touch) view.touch('down', o.n, o.x - r.left, o.y - r.top); return;
     }
-    if ('exit' in el.dataset) { o.kind = 'exit'; o.el2 = el; el.classList.add('on'); return; }
+    if ('exit' in el.dataset) { o.kind = 'exit'; o.el2 = el; o.sure = el.classList.contains('sure'); el.classList.add('on'); return; }
     hello(); if (el.classList.contains('p-key')) { o.kind = 'key'; o.group = el.parentElement; keyOn(o, el); return; }
     const stick = el; if (!stick || [...held.values()].some(q => q !== o && q.stick === stick)) return;
     o.kind = 'stick'; o.stick = stick; o.well = stick.querySelector('.p-well'); o.nub = stick.querySelector('.p-nub'); stick.classList.add('on');
@@ -95,7 +95,7 @@ window.PhoneView = (() => {
     if (o.kind === 'stick') stickOff(o); else if (o.kind === 'key') keyOff(o);
     else if (o.kind === 'view') { if (view.touch) view.touch(kind, o.n, o.x - o.r.left, o.y - o.r.top); }
     else if (o.kind === 'look') { if (swipe === o) { swipe = null; state.axes[2] = state.axes[3] = 0; } if (kind === 'up' && view.touch && Math.hypot(o.x - o.x0, o.y - o.y0) < 10 && performance.now() - o.t0 < 500) { view.touch('down', o.n, o.x - o.r.left, o.y - o.r.top); view.touch('up', o.n, o.x - o.r.left, o.y - o.r.top); } }
-    else if (o.kind === 'exit') { o.el2.classList.remove('on'); const r = o.el2.getBoundingClientRect(); if (kind === 'up' && o.x > r.left - 10 && o.x < r.right + 10 && o.y > r.top - 10 && o.y < r.bottom + 10 && exit) { if (box.classList.contains('is-play') && !o.el2.classList.contains('sure')) { const b = o.el2; b.classList.add('sure'); b.innerHTML = '<b>Leave?</b>'; clearTimeout(sure); sure = setTimeout(() => { b.classList.remove('sure'); b.innerHTML = ICON.back; }, 2600); } else exit(); } }
+    else if (o.kind === 'exit') { o.el2.classList.remove('on'); const r = o.el2.getBoundingClientRect(); if (kind === 'up' && o.x > r.left - 10 && o.x < r.right + 10 && o.y > r.top - 10 && o.y < r.bottom + 10 && exit) { if (box.classList.contains('is-play') && !o.sure) { const b = o.el2; b.classList.add('sure'); b.innerHTML = '<b>Leave?</b>'; clearTimeout(sure); sure = setTimeout(() => { b.classList.remove('sure'); b.innerHTML = ICON.back; }, 3500); } else exit(); } }
   }
   function letGo() { for (const [id] of [...held]) { const o = held.get(id); if (o && o.kind !== 'exit') { up({ identifier: id }, 'cancel'); } } state.axes.fill(0); state.buttons.fill(0); if (box) for (const e of box.querySelectorAll('[data-stay].on')) e.classList.remove('on'); }
   // A swipe over the picture turns the camera as far as the finger travels.

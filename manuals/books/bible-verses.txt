@@ -16,14 +16,15 @@ $ There is no right order. If you would like a suggestion, begin with a Psalm.
 fig 1
 # Viewing the Page
 screen 0
-1 14,5 Menu: Everything else is in here.
+1 16.5,5 Menu: Everything else is in here.
 2 38,5 Search: Type the name of a book.
-3 65,5 Show random: Opens the book somewhere, and leaves the rest to you.
-4 78,5 Devotional and survey: Readings, and help with choosing one.
-5 32,25 Book: Which of the sixty-six.
-6 62,25 Chapter: Its number, and what it is about.
-7 50,46 The heading: The star keeps it. The square lets you choose several verses.
+3 62,5 Show random: Opens the book somewhere, and leaves the rest to you.
+4 74.5,5 Devotional and survey: Readings, and help with choosing one.
+5 31,21.5 Book: Which of the sixty-six.
+6 59,21.5 Chapter: Its number, and what it is about.
+7 50,38 The heading: The star keeps it. The square lets you choose several verses.
 8 50,65 Verses: Each number is a verse. Press one to look at it closely.
+9 82,49 Thumb index: Press a part of the Bible to see its books, then press a book.
 # Keeping What You Find
 + star Favorites: Keep a verse or a chapter, and it will be there next time.
 + pencil Notes: Write beside a verse. Only you will see it.

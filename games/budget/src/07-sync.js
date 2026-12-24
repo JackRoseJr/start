@@ -331,14 +331,26 @@ ACT.qa = d => {
 };
 
 /* ================= first run ================= */
+/* the answer first: the canary copy on the left works out safe-to-spend and tears off a stub for every day until payday while you type */
+function setupCopy(v) {
+  const n = v.next ? Math.max(1, Math.min(31, diffDays(today(), v.next))) : 14, know = v.checking !== null && v.checking !== undefined, share = Math.min(1, n / (diffDays(today(), monthEnd(today())) + 1));
+  const needs = sum(DEFAULT_CATS.filter(c => c[1] === 'Needs'), c => Math.round(c[2] * share)); /* the same sum as safeToSpend() on the first day, so the next screen agrees with this one */
+  const safe = know ? v.checking - (v.buffer || 0) - needs : 0, day = Math.floor(safe / n / 100) * 100;
+  return `<div class="live${know && safe < 0 ? ' negv' : ''}${know ? '' : ' blank'}"><div class="lbl">Safe to spend until payday</div><div class="big">${know ? money(safe, { whole: 1 }) : '$0'}</div>
+  <p class="meta">${!know ? 'Put in what is in checking today and this works itself out.' : `${safe < 0 ? 'Short until payday. ' : ''}Keeps back ${money(v.buffer || 0, { whole: 1 })} as your buffer and ${money(needs, { whole: 1 })} for rent, food and gas until ${v.next ? fmtDate(v.next, { weekday: 'long', month: 'short', day: 'numeric' }) : 'payday'}. Those are typical amounts. Put in your own after this.`}</p>
+  <div class="stubs" aria-hidden="true">${Array.from({ length: n }, (_, i) => { const d = addDays(today(), i); return `<div class="stub${i ? '' : ' now'}"><small>${i ? fmtDate(d, { weekday: 'short' }) : 'Today'}</small><b>${pd(d).getDate()}</b><span>${know ? money(Math.max(0, day), { whole: 1 }) : ''}</span></div>`; }).join('')}${v.next ? `<div class="stub pay"><small>${fmtDate(v.next, { weekday: 'short' })}</small><b>${pd(v.next).getDate()}</b><span>${v.pay ? '+' + money(v.pay + (v.ppay || 0), { whole: 1 }) : 'payday'}</span></div>` : ''}</div></div>`;
+}
+document.addEventListener('input', e => { const f = e.target.closest && e.target.closest('#setupf'), c = $('#setupcopy'); if (f && c) c.innerHTML = setupCopy(readFields(f, SETUP_FIELDS)); });
 function setupScreen() {
   if (CLOUD.state === 'connecting' && !settled) return `<div class="lock"><h1>0h $hit</h1><p class="mut">Loading your household…</p></div>`;
-  return `<div class="setup"><button class="ghost leave" data-act="leave">Leave</button><h1>0h $hit</h1><p class="lead">Budget, bills, groceries, cars, utilities and debt in one place, built around one number: what's safe to spend until payday.</p>
-  <p class="mut small">Produced by Jack Orville Rose Jr</p>
-  <form class="form card" id="setupf">
-    ${formBody(SETUP_FIELDS, { hname: 'Our household', freq: 'biweekly', next: nextFriday(), buffer: 10000 })}
-    <div class="actions"><button class="ghost" data-act="setupsample">Explore with sample data</button><span></span><button class="btn" data-act="setupgo">Start</button></div></form>
-  <p class="mut small">${CLOUD.on ? 'Your data will sync privately to every phone where you open this page, and to anyone you share it with.' : 'Data stays on this device. Export a backup from Settings to move it.'}</p></div>`;
+  const v = { hname: 'Our household', freq: 'biweekly', next: nextFriday(), buffer: 10000 };
+  return `<div class="setup"><section class="canary"><h1>0h $hit</h1><p class="lead">Budget, bills, groceries, cars, utilities and debt in one place, built around one number: what's safe to spend until payday.</p><div id="setupcopy" aria-live="polite">${setupCopy({ next: v.next, checking: null, buffer: v.buffer })}</div><button class="ghost inv" data-act="setupsample">Explore with sample data</button><p class="small by">Produced by Jack Orville Rose Jr</p></section>
+  <form class="form" id="setupf"><button class="ghost leave" type="button" data-act="leave">Leave</button>
+    <h2>The bank today</h2>${formBody(SETUP_FIELDS.slice(7), v)}
+    <h2>Payday</h2>${formBody(SETUP_FIELDS.slice(3, 7), v)}
+    <h2>Who this is for</h2>${formBody(SETUP_FIELDS.slice(0, 3), v)}
+    <div class="actions"><button class="btn" data-act="setupgo">Start</button></div>
+  <p class="mut small">${CLOUD.on ? 'Your data will sync privately to every phone where you open this page, and to anyone you share it with.' : 'Data stays on this device. Export a backup from Settings to move it.'}</p></form></div>`;
 }
 const nextFriday = () => { let d = today(); while (pd(d).getDay() !== 5) d = addDays(d, 1); return d; };
 const SETUP_FIELDS = [F('hname', 'Household name', 'text', { req: 1 }), F('you', 'Your name', 'text', { req: 1 }), F('partner', 'Partner\'s name (optional)', 'text'),

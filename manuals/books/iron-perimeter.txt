@@ -15,7 +15,7 @@ Four missions are on real moons. The last one is not anywhere you would choose t
 $ Your Shield comes back when you stop being hit. Your Armour is another matter. Get behind something.
 fig 0
 # Before You Start
-Pick a mission, a mode and a level.
+Pick a mission, a mode and a level. The twenty missions are twenty lengths of your gun barrels. Win one, and the crew paints a ring on it.
 | Level | What it means |
 | 1 Recruit | The standard fight |
 | 2 Regular | 25% more health, and they hit 30% harder |

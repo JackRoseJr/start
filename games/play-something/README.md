@@ -16,6 +16,8 @@ Everything shared by the games and the home screen lives in `src/`:
 | `store.js`, `early.js`, `game.js`, `game.css`, `hub.js` | Accessibility, layout and robustness fixes |
 | `home.js`, `home.css` | Home screen: deal me three, daily quests, levels, shelves, search |
 | `covers.js` | Covers: a picture of the real game from `real/c/<id>.webp`, over a drawn label that shows if the picture is missing. Add one line to `C` and one picture for a new game |
+| `deck3.js`, `index3.json` | The casino deck: faces, engraved backs. Court cards are in `real/courts.json` |
+| `table3d.js` | The 3D card table (WebGL2). It reads where every card, pile and chip sits on the page and draws it as a lit object, so game code and input stay as they are. Without WebGL2 the flat table shows. `window.__t3._()` lists what it sees |
 | `arcade.js`, `atlas.json` | Realistic drawing for the 15 arcade games, using the sprite sheets in `real/` |
 | `real.css`, `real.js` | Realistic materials for every table-top game: slate, felt, wood, steel, paper, dice, bulbs, keys |
 | `fx.js`, `fx.css` | In-game effects: particles, streaks, dice, roulette wheel, desktop sizing, number keys |

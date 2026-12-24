@@ -66,6 +66,7 @@ window.PHONE_DECKS = (() => {
   'frankensteins-monster': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Throw limb'], ['LB', 'Throw head'], ['Y', 'Galvanise']], play: '#hud', menu: '.scr', hide: '#pad,#pbtn', css: '#stage{bottom:0!important}' },
   'last-warm-thing': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Lantern'], ['B', 'Throw'], ['LB', 'Pull']], more: [['SELECT', 'Last lamp']], menu: '.scr', hide: '#touch',
     css: '#hint{bottom:calc(var(--phone-b) + 6px)!important}' },
+  'vesperine': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Bite'], ['Y', 'Tail'], ['RB', 'Creep']], play: (w, d) => d.body.classList.contains('playing') && !d.querySelector('#menu.on'), menu: '#menu.on,#cred.on', hide: '#tc' },
   'tumblewick': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Roll'], ['Y', 'Power']], play: '#hud', menu: '.screen', hide: '#pads,#h-pause', css: '#pick footer span{flex-basis:100%}' },
 
   /* ---------- walking about ---------- */
@@ -173,7 +174,15 @@ window.PHONE_DECKS = (() => {
   /* ---------- pages, pets and boards: the whole screen is the game ---------- */
   'play-something': { noDeck: true }, 'quiet-within': { noDeck: true }, 'critter-haven': { noDeck: true, css: '#picker,#petPanel{bottom:96px!important}' }, 'petverse': { noDeck: true }, 'zoo-garden': { noDeck: true }, 'pocket-paws': { noDeck: true }, 'pawprint': { noDeck: true }, 'hollow-paws': { noDeck: true },
   /* ---------- from the older libraries: pages and tools ---------- */
-  'gran-study': { noDeck: true }, 'cafe-corner': { noDeck: true }, 'pew-pew': { noDeck: true }, 'fretboard': { noDeck: true }, 'guitar-practice': { noDeck: true }, 'string-shapes': { noDeck: true }, 'chord-practice': { noDeck: true }, 'chord-progression-pro': { noDeck: true }, 'training-center': { noDeck: true }, 'multicart': { noDeck: true }, 'chess-coach': { noDeck: true }, 'tidewright': { noDeck: true, css: 'h1{font-size:min(9vw,56px)!important}' }, 'tide-of-cinders': { noDeck: true }, 'verdigris-elsewhere': { noDeck: true }, 'paper-cutout': { noDeck: true }, 'claystudio-max': { noDeck: true }, 'claystudio': { noDeck: true }, 'origami-studio': { noDeck: true }, 'clay-studio': { noDeck: true }, 'paint-3d': { noDeck: true }, 'localtube': { noDeck: true }, 'multipip': { noDeck: true }, 'iso-9001': { noDeck: true }, 'site-ready': { noDeck: true }
+  'gran-study': { noDeck: true }, 'cafe-corner': { noDeck: true }, 'pew-pew': { noDeck: true }, 'fretboard': { noDeck: true }, 'guitar-practice': { noDeck: true }, 'string-shapes': { noDeck: true }, 'chord-practice': { noDeck: true }, 'chord-progression-pro': { noDeck: true }, 'training-center': { noDeck: true }, 'multicart': { noDeck: true }, 'chess-coach': { noDeck: true }, 'tidewright': { noDeck: true, css: 'h1{font-size:min(9vw,56px)!important}' }, 'tide-of-cinders': { noDeck: true }, 'verdigris-elsewhere': { noDeck: true }, 'paper-cutout': { noDeck: true }, 'claystudio-max': { noDeck: true }, 'claystudio': { noDeck: true }, 'origami-studio': { noDeck: true }, 'clay-studio': { noDeck: true }, 'paint-3d': { noDeck: true }, 'localtube': { noDeck: true }, 'multipip': { noDeck: true }, 'iso-9001': { noDeck: true }, 'site-ready': { noDeck: true },
+  /* ---------- the larger games ---------- */
+  'ridgeline-roads': { noDeck: true },
+  'sunday-driver': { noDeck: true },
+  'nobodys-purrfect': { noDeck: true },
+  'elk-river-harvest': { noDeck: true },
+  'desert-drift': { noDeck: true },
+  'neon-borough': { noDeck: true },
+  'card-arcade': { noDeck: true }, 'emulatorjs': { noDeck: true }, 'web-site-studio': { noDeck: true }
   };
   return D;
 })();

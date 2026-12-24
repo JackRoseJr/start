@@ -33,7 +33,7 @@ screen 0
 1 7,4 Next: What to do now.
 2 92,12 Map: You are the arrow. The red dot is where you are going.
 3 92,26 Lanterns: One light for each that is lit.
-4 97,47 Marker: Which way, and how far.
+4 97,38 Marker: Which way, and how far.
 5 57,62 Your Kith: The first in your party walks beside you.
 # Using the Controller
 controls

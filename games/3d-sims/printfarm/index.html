@@ -11,6 +11,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../offline-fonts/fonts.css">
 <link rel="stylesheet" href="farm-boss.css">
+<link rel="stylesheet" href="plate.css">
 </head>
 <body>
 <canvas id="c" aria-label="Your print farm"></canvas>
@@ -25,10 +26,10 @@
 <div id="say" role="status"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div></div></div>
 <main id="title">
-  <h1>PrintFarm</h1>
-  <p>Nine printers, a full order book and one of you. Fill contracts, clear jams, and grow from a shelf to a warehouse.</p>
+  <h1 aria-label="PrintFarm"><span aria-hidden="true">PrintFarm</span><b aria-hidden="true">PrintFarm</b><i aria-hidden="true"><svg viewBox="0 0 44 64"><path d="M10 0h24v26H10z" fill="#b8c4c8"/><path d="M10 6h24M10 12h24M10 18h24" stroke="#6d7c82" stroke-width="2.5"/><path d="M4 26h36v16H4z" fill="#e06a2b"/><path d="M14 42h16l-5 20h-6z" fill="#e8b04a"/></svg></i></h1>
+  <section><p>Nine printers, a full order book and one of you. Fill contracts, clear jams, and grow from a shelf to a warehouse.</p>
   <div><button type="button" id="cont" hidden></button><button type="button" id="new">Open a new farm</button></div>
-  <p style="font-size:14px;margin:16px 0 0;opacity:.8">Produced by Jack Orville Rose Jr</p>
+  <p class="by">Produced by Jack Orville Rose Jr</p></section>
 </main>
 <script src="../../shared/truelight.js" data-look='{"detail":0.9,"scale":0.5,"bump":0.9,"gloss":1,"ao":1,"radius":0.45,"reach":40,"bounce":0.6,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.2,"sharp":0.2,"vig":0.1,"grain":0,"warm":0,"wood":1}'></script>
 <script src="../shared/deck.js"></script>

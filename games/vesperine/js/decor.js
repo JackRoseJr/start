@@ -1,0 +1,19 @@
+// Vesperine — set dressing shared by the chapters
+import {col} from './kit.js';
+export const rr=(r,a,b)=>a+r.r()*(b-a);
+const pick=(r,a)=>a[r.r()*a.length|0];
+export const JARC=[[.9,.45,.12],[.25,.55,.22],[.55,.16,.35],[.75,.72,.30],[.20,.42,.55],[.65,.20,.12]];
+// shelf of jars, pots and books on the back wall
+export function shelf(r,x0,x1,y,z=-4.1,kind='pots',o={}){const b=r.b;b.box(o.m||'plank',(x0+x1)/2,y-.2,z,x1-x0,.2,1.5);for(let x=x0+.6;x<x1;x+=3.4)b.box('iron',x,y-1,z-.55,.14,.8,.2);let x=x0+.7;while(x<x1-.6){const s=rr(r,.35,.62);if(r.r()<.12){x+=.9;continue;}
+    if(kind==='pots'){r.r()<.25?b.lathe('terracotta',x,y,z,[[s*1.05,0],[s*1.08,.3*s],[s*.95,.3*s],[s*.7,1.5*s],[s*.15,1.52*s]],{seg:18}):b.pot(x,y,z,s,s*1.7);const q=r.r();if(q<.22)b.fern(x,y+s*1.4,z,s*.62,7);else if(q<.36)b.tuft(x,y+s*1.4,z,s*1.8,9);else if(q<.44)b.flower(x,y+s*1.4,z,s*.8,pick(r,[[1,.45,.3],[1,.8,.4],[.8,.5,.95]]),6);}
+    else if(kind==='jars'){b.jar(x,y,z,s*.95,s*2.7,pick(r,JARC));}
+    else if(kind==='books'){let h=x;const n=2+r.r()*4|0;for(let k=0;k<n&&h<x1-.4;k++){const w=rr(r,.28,.5),hh=rr(r,1.5,2.1);b.box('linen',h,y,z,w,hh,1.1,{c:col(pick(r,['#5a2a22','#2c4a3e','#6b5426','#39324f','#7a4630','#23384a']),1.2),rz:r.r()<.15?.1:0});b.box('brass',h,y+hh*.75,z+.56,w*.8,.08,.02,{b:.005});h+=w+.03;}x=h-.5;}
+    else if(kind==='wax'){b.box('pine',x,y,z,s*1.8,s*1.5,1.1,{c:[1.1,.9,.6]});b.box('wax',x,y+.05,z+.55,s*1.5,s*1.25,.06);}
+    x+=s*2.2+rr(r,.1,.5);}}
+export function foliage(r,x0,x1,z0,z1,y=0,dens=1,o={}){const b=r.b,n=(x1-x0)*dens*.42*(r.q??1);for(let k=0;k<n;k++){const x=rr(r,x0,x1),z=rr(r,z0,z1),q=r.r(),s=rr(r,.8,1.5)*(o.s||1);if(q<.30)b.fern(x,y,z,s*1.15,11);else if(q<.46)b.monstera(x,y,z,s*1.1,7);else if(q<.56)b.bananaTree(x,y,z,s*.95,7);else if(q<.72)b.bush(x,y,z,s*1.1,34,'leaf_oval',{sq:.8});else if(q<.86)b.tuft(x,y,z,s*2.2,13);else b.flower(x,y,z,s*.85,pick(r,o.fl||[[1,.42,.30],[1,.78,.35],[.95,.55,.8],[1,.95,.85]]),7,{h:s*1.9});}}
+export function fore(r,xs,o={}){for(const x of xs){const q=r.r();const y=o.y??-1.2;q<.5?r.b.fern(x,y,5.6,1.5,9):q<.8?r.b.monstera(x,y-.6,5.8,1.0,5):r.b.tuft(x,y,5.4,3,12);}}
+export function drapes(r,x0,x1,y,z,n,o={}){for(let k=0;k<n;k++)r.b.drape(rr(r,x0,x1),y,z+rr(r,-.4,.4),rr(r,1.6,o.len||4.5),o);}
+export function mossFloor(r,x0,x1,n=10){for(let k=0;k<n;k++){const x=rr(r,x0,x1),z=rr(r,-4.6,3.9);r.r()<.5?r.b.tuft(x,0,z,rr(r,.5,1),6):r.b.ball('moss',x,-.05,z,rr(r,.25,.7),{sq:.28});}}
+export function topiary(r,x,y,z,s,kind){const b=r.b;r.b.box('terracotta',x,y,z,s*2.2,s*1.3,s*2.2,{b:.1});b.box('soil',x,y+s*1.25,z,s*2,.1,s*2);const Y=y+s*1.3;b.cyl('bark',x,Y,z,.16*s,.13*s,s*1.4);const h=(a,c,d,e,f,g)=>b.hedge(x+a*s,Y+c*s,z+d*s,e*s,f*s,g*s,{dens:11,s:1.0});
+  if(kind==='ball'){h(0,2.3,0,1.25,1.25,1.25);h(0,4.1,0,.8,.8,.8);h(0,5.4,0,.45,.45,.45);}else if(kind==='swan'){h(0,2.1,0,1.6,.95,.95);h(1.25,3.1,0,.38,.95,.38);h(1.45,4.2,0,.34,.8,.34);h(1.85,4.9,0,.62,.36,.36);h(-1.7,2.7,0,.6,.45,.4);}else if(kind==='elk'){h(0,2.7,0,1.5,.85,.8);for(const q of[-1,1]){h(q*1.05,1.3,.4,.24,1.1,.24);h(q*1.05,1.3,-.4,.24,1.1,.24);h(1.9,5.2,q*.6,.18,.95,.18);h(2.1,5.7,q*.95,.16,.5,.4);}h(1.45,3.8,0,.42,.95,.4);h(1.95,4.5,0,.66,.4,.36);}else if(kind==='cone'){for(let k=0;k<5;k++)h(0,1.7+k*1.0,0,1.35-k*.25,.62,1.35-k*.25);}else{h(0,1.8,0,1.1,1.0,1.1);h(0,3.3,0,.55,1.2,.55);h(.5,4.3,0,.9,.4,.4);}}
+export function still(r,x,y,z,s=1){const b=r.b;b.lathe('copper',x,y,z,[[0,0],[1.4*s,0],[1.5*s,.2*s],[1.55*s,1.6*s],[1.1*s,2.3*s],[.4*s,2.9*s],[.34*s,3.4*s],[0,3.45*s]],{seg:34});b.lathe('brass',x,y+.95*s,z,[[1.56*s,0],[1.64*s,.08*s],[1.56*s,.16*s]],{seg:34});b.pipe([[x,y+3.3*s,z],[x+.8*s,y+4.0*s,z],[x+2.0*s,y+3.4*s,z],[x+2.6*s,y+1.6*s,z]],.17*s);b.lathe('brass',x+2.6*s,y,z,[[.5*s,0],[.55*s,.1],[.5*s,1.5*s],[.2*s,1.7*s]],{seg:20});b.ball('glow',x,y+.35*s,z+1.45*s,.22*s,{c:[6,2,.4]});}

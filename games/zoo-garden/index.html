@@ -366,7 +366,7 @@ body:not(.mobile) #zoomdock { right: calc(160px + var(--sa-r)); bottom: calc(96p
 .tabs button.on { background: var(--acc); color: var(--acc-ink); }
 
 </style>
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="skin.css"><script src="../shared/truelight.js" data-look='{"detail":0.75,"scale":0.55,"bump":0.9,"gloss":0.8,"post":0}'></script><script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu="#title" data-at=".title-foot"></script><script src="../shared/ink-emoji/ink.js" data-for="Atkinson Hyperlegible, Sansita"></script>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="signs.css"><script src="../shared/truelight.js" data-look='{"detail":0.75,"scale":0.55,"bump":0.9,"gloss":0.8,"post":0}'></script><script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu="#title" data-at=".title-foot"></script><script src="../shared/ink-emoji/ink.js" data-for="Atkinson Hyperlegible, Sansita"></script>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -388,7 +388,7 @@ body:not(.mobile) #zoomdock { right: calc(160px + var(--sa-r)); bottom: calc(96p
 <div id="pausedov" class="hidden">⏸ PAUSED</div>
 <div id="saved" class="hidden">💾 Saved</div>
 <div id="interbar" class="glass hidden"></div>
-<div id="splash"><div class="sx"><div class="logo">Zoo<br>Garden</div><div class="pb"><i></i></div></div></div>
+<div id="splash"><div class="sx"><div class="logo">Zoo <br>Garden</div><div class="pb"><i></i></div></div></div>
 
 <script>
 'use strict';
@@ -3768,7 +3768,7 @@ class Game {
     env.setHour(this.hourNow());
     if (!keepCam) {
       const c = env.cam; this.cam.tDist = this.cam.dist = clamp(c.dist, c.min, c.max); this.cam.tPitch = this.cam.pitch = envType === 'aquarium' ? 0.12 : envType === 'terrarium' ? 0.45 : 0.3; this.cam.tYaw = this.cam.yaw = envType === 'aquarium' || envType === 'terrarium' || envType === 'enclosure' ? PI / 2 + 0.25 : 0.7;
-      if (envType === 'studio') { this.cam.tDist = this.cam.dist = Math.max(Math.max(rig.dims.length * (rig.kind === 'snake' ? 1.4 : 1.95), rig.dims.height * 2.5), 0.12); this.cam.tYaw = this.cam.yaw = PI / 2 - 0.4; this.cam.tPitch = this.cam.pitch = 0.2; }
+      if (envType === 'studio') { this.cam.tDist = this.cam.dist = Math.max(Math.max(rig.dims.length * (rig.kind === 'snake' ? 1.4 : 1.95), rig.dims.height * 2.5), 0.12) * (innerWidth < innerHeight ? (rig.kind === 'snake' ? 3 : 2) : 1); this.cam.tYaw = this.cam.yaw = PI / 2 - 0.4; this.cam.tPitch = this.cam.pitch = 0.2; }
       if (envType === 'clinic') { this.cam.tDist = this.cam.dist = Math.max(Math.max(rig.dims.length * (rig.kind === 'snake' ? 1.4 : 1.8), rig.dims.height * 2.4), 0.3); this.cam.tYaw = this.cam.yaw = PI / 2 - 0.5; this.cam.tPitch = this.cam.pitch = 0.35; }
       this.cam.target = v3.add(actor.pos, rig.center);
     }
@@ -3944,7 +3944,8 @@ class Game {
   /* ---------- camera ---------- */
   updateCamera(dt) {
     const c = this.cam, sc = this.scene; if (!sc) return;
-    const tgt = v3.add(sc.rig.kind === 'snake' ? sc.rig.path[Math.floor(sc.rig.path.length * 0.3)] : sc.actor.pos, sc.rig.kind === 'snake' ? [0, 0, 0] : sc.rig.center);
+    const coil = p => { let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const q of p) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], q[i]); hi[i] = Math.max(hi[i], q[i]); } return lo.map((v, i) => (v + hi[i]) / 2); };
+    const tgt = v3.add(sc.rig.kind === 'snake' ? (sc.env.type === 'studio' ? coil(sc.rig.path) : sc.rig.path[Math.floor(sc.rig.path.length * 0.3)]) : sc.actor.pos, sc.rig.kind === 'snake' ? [0, 0, 0] : sc.rig.center);
     const foc = this.inter && this.inter.focus ? this.inter.focus() : null; const tg2 = foc ? v3.lerp(tgt, foc, 0.65) : tgt;
     if (c.follow || foc) c.target = v3.lerp(c.target, tg2, Math.min(1, dt * 2.5));
     const cs = this.data.settings.reducedMotion ? 1 : Math.min(1, dt * 8); c.yaw = lerp(c.yaw, c.tYaw, cs); c.pitch = lerp(c.pitch, c.tPitch, cs); c.dist = lerp(c.dist, c.tDist, cs);
@@ -6330,7 +6331,7 @@ Object.assign(UI.prototype, {
     const cont = m => d.slots[m] ? `<button data-a="continue" data-v="${m}">Continue</button>` : '';
     const done = Object.keys(d.completed || {}); const achN = Object.keys(d.ach || {}).length;
     $('#title').innerHTML = `<div class="title-card">
-      <div class="logo">Zoo<br>Garden</div>
+      <div class="logo">Zoo <br>Garden</div>
       <div class="subtitle">${ed === 'exotic' ? nEx + ' exotic animals, ' + speciesList('exotic').length + ' species, one keeper.' : nAll + ' animals, with every cat and dog breed let in too.'}</div>
       <div class="modes">
         <div class="mode"><h3>Sandbox</h3><p>Any animal, unlimited coins, your own weather.</p>${info('sandbox')}<div class="row">${cont('sandbox')}<button class="pri" data-a="newmode" data-v="sandbox">New sandbox</button></div></div>
@@ -6343,7 +6344,7 @@ Object.assign(UI.prototype, {
     $('#title').classList.remove('hidden');
     g.mode = null; g.state = null; this.titleBg(); clearInterval(this._titleIv); this._titleIv = setInterval(() => { if (!$('#title').classList.contains('hidden') && !g.state && !this.drawerName) this.titleBg(); else if (g.state) clearInterval(this._titleIv); }, 9000);
   },
-  titleBg() { const T = [['redpanda', 0], ['raccoon', 0], ['fox', 0], ['fennec', 0], ['deer', 2], ['otter', 1], ['wildcat', 0], ['squirrel', 0], ['chinchilla', 0], ['lemur', 0]]; const [a, b] = T[this._tb = this._tb == null ? 0 : (this._tb + 1) % T.length]; this.g.loadScene({ kind: 'studio', sp: a, vi: b }); },
+  titleBg() { const T = [['redpanda', 0], ['raccoon', 0], ['fox', 0], ['fennec', 0], ['deer', 2], ['otter', 1], ['wildcat', 0], ['squirrel', 0], ['chinchilla', 0], ['lemur', 0]]; const [a, b] = T[this._tb = this._tb == null ? 0 : (this._tb + 1) % T.length]; this.g.loadScene({ kind: 'studio', sp: a, vi: b }); const sp = SPECIES_BY_ID[a], v = sp.variants[b]; let s = $('#sign'); if (!s) { s = document.createElement('aside'); s.id = 'sign'; $('#title').append(s); } s.innerHTML = `<h2>${esc(v.name)}</h2><em>${esc(sciOf(sp, v))}</em><p>${esc((SPECIES_INFO[a] || {}).range || '')}</p>${iucnScale(statusOf(sp, v))}`; },
   /* loading overlay (#120) */
   busy(fn, label = 'Generating fur, textures & habitat…') { const L = $('#loading'); L.textContent = '⏳ ' + label; L.classList.remove('hidden'); requestAnimationFrame(() => requestAnimationFrame(() => { try { fn(); } finally { L.classList.add('hidden'); } })); },
   /* picker with random, sort, beginner filter, fun fact, sex, arrow keys (#123-#127 #83) */
@@ -6811,6 +6812,10 @@ function breedInfo(sp, v) {
   return { origin: a[0], sci: a[1], status: a[2] || (SPECIES_INFO[sp.id] ? '' : ''), note: a[3] };
 }
 const iucnBadge = code => { const i = IUCN[code]; return i ? `<span class="iucn" style="color:${i[1]}" title="IUCN Red List / status">${esc(i[0])}</span>` : ''; };
+/* the scale every real enclosure sign carries: where the species stands, from least concern to extinct in the wild */
+const iucnScale = code => { const L = ['LC', 'NT', 'VU', 'EN', 'CR', 'EW']; if (!L.includes(code)) return iucnBadge(code); return `<div class="scale" role="img" aria-label="Conservation status: ${esc(IUCN[code][0])}">${L.map(c => `<i class="${c}${c === code ? ' on' : ''}">${c}</i>`).join('')}<b>${esc(IUCN[code][0])}</b></div>`; };
+const sciOf = (sp, v) => { const b = breedInfo(sp, v), s = SPECIES_INFO[sp.id]; return ((b && b.sci) || (s && s.sci) || '').replace(/\s*\(.*$/, ''); };
+const statusOf = (sp, v) => { const b = breedInfo(sp, v), s = SPECIES_INFO[sp.id]; return (b && b.status) || (s && s.status) || ''; };
 const fmtSize = m => m < 0.1 ? (m * 100).toFixed(1) + ' cm' : m < 1 ? Math.round(m * 100) + ' cm' : m.toFixed(1) + ' m';
 
 /* ---------- splash ---------- */
@@ -6908,8 +6913,9 @@ const _renderPicker13 = UI.prototype.renderPicker;
 UI.prototype.renderPicker = function (reload) {
   _renderPicker13.call(this, reload); const k = this.pk, sp = SPECIES_BY_ID[k.sp], v = sp.variants[k.vi]; const b = breedInfo(sp, v), si = SPECIES_INFO[sp.id]; const col = document.querySelector('#picker .pk-col:last-child'); if (!col) return;
   const code = (b && b.status) || (si && si.status) || ''; const rows = b ? [b.origin && ['Origin', b.origin], b.sci && ['Science', b.sci], b.type && ['Type', b.type], b.temper && ['Temperament', b.temper], b.health && ['Health', b.health]].filter(Boolean) : [];
-  const html = `<div class="pk-about"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px"><b>About this animal</b>${iucnBadge(code)}</div>${rows.map(([a, c]) => `<div style="margin:3px 0"><span class="pc-sub">${a}:</span> ${esc(c)}</div>`).join('')}${b && b.note ? `<p style="margin:6px 0 0">${esc(b.note)}</p>` : ''}${si ? `<p class="pc-sub" style="margin:6px 0 0">${esc(si.keep)}</p>` : ''}<button style="width:100%;margin-top:8px" data-a="encOpen" data-v="${sp.id}:${k.vi}">📚 Full profile</button></div>`;
-  const sec = col.querySelector('.sec'); if (sec) sec.insertAdjacentHTML('afterend', html);
+  const html = `<div class="pk-about"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px"><b>About this animal</b></div>${rows.map(([a, c]) => `<div style="margin:3px 0"><span class="pc-sub">${a}:</span> ${esc(c)}</div>`).join('')}${b && b.note ? `<p style="margin:6px 0 0">${esc(b.note)}</p>` : ''}${si ? `<p class="pc-sub" style="margin:6px 0 0">${esc(si.keep)}</p>` : ''}<button style="width:100%;margin-top:8px" data-a="encOpen" data-v="${sp.id}:${k.vi}">📚 Full profile</button></div>`;
+  const sec = col.querySelector('.sec'); if (sec) sec.insertAdjacentHTML('afterend', html); const h = col.querySelector('h2'); if (h) h.insertAdjacentHTML('afterend', `<div class="sign-head"><b>${esc(v.name)}</b><em>${esc(sciOf(sp, v))}</em>${iucnScale(code)}</div>`);
+  const strip = document.querySelector('body.mobile #picker .pk-col:first-child'), on = strip && strip.querySelector('.sp-btn.on'); if (on) strip.scrollLeft += on.getBoundingClientRect().left - strip.getBoundingClientRect().left - 12;
 };
 
 /* ---------- encyclopedia ---------- */
@@ -6933,7 +6939,7 @@ UI.prototype.encSpecies = function (g, sp, E) {
   const conds = (typeof conditionsFor === 'function' ? conditionsFor(sp) : []).slice(0, 14); const bi = E.br != null ? sp.variants[E.br] : null; const bin = bi ? breedInfo(sp, bi) : null;
   const detail = bi ? this.encBreedDetail(g, sp, bi, E.br, bin) : '';
   const sec = (t, txt) => txt ? `<div class="enc-sec"><h4 class="lbl">${t}</h4><p>${esc(txt)}</p></div>` : '';
-  return `<div class="enc-hero"><div class="em">${sp.emoji}</div><div><h1>${esc(sp.name)}</h1><div class="sci">${esc(si.sci || '')}</div></div>${iucnBadge(si.status)}</div>
+  return `<div class="enc-hero"><div class="em">${sp.emoji}</div><div><h1>${esc(sp.name)}</h1><div class="sci">${esc(si.sci || '')}</div>${iucnScale(si.status)}</div></div>
     <div class="facts">${facts.map(([a, b]) => `<div><b>${a}</b><span>${esc(b)}</span></div>`).join('')}</div>
     ${FUN_FACTS[sp.id] ? `<div class="note-box">💡 ${esc(FUN_FACTS[sp.id])}</div>` : ''}
     ${sec('In the wild', si.wild)}${sec('Social life', si.social)}
@@ -6950,7 +6956,7 @@ UI.prototype.encBreedDetail = function (g, sp, v, i, b) {
   if (b) { b.origin && rows.push(['Origin', b.origin]); b.sci && rows.push([sp.id === 'cat' || sp.id === 'dog' ? 'Species' : 'Scientific / genetics', b.sci]); b.type && rows.push(['Type', b.type]); b.temper && rows.push(['Temperament', b.temper]); b.health && rows.push(['Health & care', b.health]); }
   rows.push(['Care difficulty', '★'.repeat(d) + ' ' + DIFF_NAME[d]]); if (hab.temp) rows.push(['Ideal temperature', tempStr(g, hab.temp[0]) + ' – ' + tempStr(g, hab.temp[1])]); if (hab.humidity) rows.push(['Ideal humidity', hab.humidity[0] + '–' + hab.humidity[1] + '%']);
   try { rows.push(['In-game body length', fmtSize(petSize(sp, v))]); } catch (_) { } if (v.diet) rows.push(['Special diet', v.diet.join(', ')]); 
-  return `<div class="bdet" id="enc-detail"><div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between"><h2>${esc(v.name)}</h2>${iucnBadge(b && b.status)}</div>${b && b.note ? `<p style="line-height:1.6;margin:10px 0">${esc(b.note)}</p>` : ''}<div class="kv">${rows.map(([a, c]) => `<b>${a}</b><span>${esc(c)}</span>`).join('')}</div><div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${g.state ? '' : `<button class="pri" data-a="encView" data-v="${sp.id}:${i}">👁 View in 3D</button>`}<button data-a="encBr" data-v="${i}">Close</button></div></div>`;
+  return `<div class="bdet" id="enc-detail"><div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between"><h2>${esc(v.name)}</h2></div>${iucnScale(b && b.status)}${b && b.note ? `<p style="line-height:1.6;margin:10px 0">${esc(b.note)}</p>` : ''}<div class="kv">${rows.map(([a, c]) => `<b>${a}</b><span>${esc(c)}</span>`).join('')}</div><div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${g.state ? '' : `<button class="pri" data-a="encView" data-v="${sp.id}:${i}">👁 View in 3D</button>`}<button data-a="encBr" data-v="${i}">Close</button></div></div>`;
 };
 const _renderDrawer13b = UI.prototype.renderDrawer; UI.prototype.renderDrawer = function () {
   _renderDrawer13b.call(this); if (this.drawerName !== 'petpedia') return;

@@ -1365,7 +1365,7 @@
       "added": "2026-12-22",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/gatepost-83/art/cover.jpg",
-      "spine": {"bg": "#3f5b74", "ink": "#ffffff", "font": "games/gatepost-83/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.2},
+      "spine": {"bg": "#f4f0e4", "ink": "#17191c", "font": "games/gatepost-83/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/gatepost-83/art/hero.jpg",
       "shots": [
         ["games/gatepost-83/art/shot1.jpg", "Through the first gate at Glen Varrow, 19 cm to spare"],
@@ -1376,7 +1376,7 @@
         ["games/gatepost-83/art/shot6.jpg", "A gate and a crowd at Ponte Vella"],
         ["games/gatepost-83/art/shot7.jpg", "Ballavane Lanes in the wet, from the driver’s seat"],
         ["games/gatepost-83/art/shot8.jpg", "The 1983 tape picture"],
-        ["games/gatepost-83/art/shot9.jpg", "Six regions, five stages each"]
+        ["games/gatepost-83/art/shot9.jpg", "The co-driver’s notes for the stage, and its tightest gate to scale"]
       ],
       "about": [
         "Thirty narrow roads in six regions: walled green lanes, sea cliffs, fir forests, alpine passes, packed snow and dry southern hills. Every one has at least one stone gateway barely wider than the car. Get through and you are told how many centimetres were left, and how fast you were going.",
@@ -1676,12 +1676,12 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printfarm/art/cover.jpg",
-      "spine": {"bg": "#6d3418", "ink": "#ffd7b0", "font": "games/3d-sims/offline-fonts/manrope-latin-700-normal.woff2"},
+      "spine": {"bg": "#18262d", "ink": "#ffc83d", "font": "games/3d-sims/printfarm/fonts/paytone-one-latin-400-normal.woff2", "size": 0.98},
       "hero": "games/3d-sims/printfarm/art/hero.jpg",
       "shots": [
         ["games/3d-sims/printfarm/art/shot1.jpg", "Nine printers and two contracts"],
         ["games/3d-sims/printfarm/art/shot2.jpg", "The 64-printer hall"],
-        ["games/3d-sims/printfarm/art/shot3.jpg", "Spend the day's money on the farm"]
+        ["games/3d-sims/printfarm/art/shot3.jpg", "Upgrades you can afford are on paper, the rest are still outlines"]
       ],
       "about": [
         "Take contracts, then sweep across the racks to start printers, collect parts and clear jams before each deadline. At the end of the day you see what you earned and what it cost.",
@@ -1689,7 +1689,7 @@
         "Version 2.0 is a new game. The earlier farm view, with its cameras and walk-up service, is inside PrintLab."
       ],
       "features": ["Contracts with deadlines", "Four farms, 9 to 64 printers", "Upgrades", "Jams to clear", "Day reports", "Saves by itself"],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT).",
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Paytone One and Barlow, under the SIL Open Font License.",
       "controls": [
         ["Start, collect or clear a printer", "A", "Click, or press and sweep"],
         ["Choose a printer", "D-pad", "Point"],
@@ -1991,12 +1991,12 @@
         "Touch"
       ],
       "cover": "games/bible-verses/art/cover.jpg",
-      "spine": {"bg": "#0c3a47", "ink": "#e9d9ad", "font": "games/hollow-woods/fonts/im-fell-english-latin-400-normal.woff2", "size": 1.12},
+      "spine": {"bg": "#17223d", "ink": "#e0bd6a", "font": "games/bible-verses/offline-fonts/crimsonpro-400.woff", "size": 1.12},
       "hero": "games/bible-verses/art/hero.jpg",
       "shots": [
         [
           "games/bible-verses/art/shot1.jpg",
-          "Psalm 23"
+          "Psalm 23, with a thumb index cut into the edge"
         ],
         [
           "games/bible-verses/art/shot2.jpg",
@@ -2179,7 +2179,7 @@
         "Touch"
       ],
       "cover": "games/iron-perimeter/art/cover.jpg",
-      "spine": {"bg": "#8d4526", "ink": "#ffe9d6", "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
+      "spine": {"bg": "#454b43", "ink": "#fff0dd", "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
       "hero": "games/iron-perimeter/art/hero.jpg",
       "shots": [
         [
@@ -2213,6 +2213,10 @@
         [
           "games/iron-perimeter/art/shot2.jpg",
           "Skitters on the ice of Europa"
+        ],
+        [
+          "games/iron-perimeter/art/shot9.jpg",
+          "Twenty missions on two gun barrels, and a painted ring for each one won"
         ]
       ],
       "about": [
@@ -4107,7 +4111,7 @@
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
@@ -4115,22 +4119,25 @@
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot11.jpg", "Klondike on the 3D table, with the traditional casino deck"],
+        ["games/play-something/art/shot12.jpg", "Hold'em on red speed cloth, with clay chips in the pot"],
+        ["games/play-something/art/shot13.jpg", "Blackjack, dealt and flipped in 3D"],
+        ["games/play-something/art/shot7.jpg", "Hearts against three tin robots, with a held hand of cards"],
         ["games/play-something/art/shot2.jpg", "Quack Shot, Hop Across and Pipe Hopper 2 in their new realistic look"],
         ["games/play-something/art/shot3.jpg", "Mancala on a carved walnut board, a few turns in"],
         ["games/play-something/art/shot4.jpg", "Glass bulbs in Lights Out, real holes for Whack-a-Mole and typewriter keys for Word Guess"],
         ["games/play-something/art/shot5.jpg", "Roulette, with the ball on its way round"],
         ["games/play-something/art/shot6.jpg", "Brick mazes, glass bubbles and painted brickwork"],
-        ["games/play-something/art/shot7.jpg", "Hearts on green felt, with the illustrated deck"],
         ["games/play-something/art/shot8.jpg", "Star Invaders over a planet, on a computer"],
         ["games/play-something/art/shot9.jpg", "Sky Guard at dusk, Pipe Hopper 3 and Rock Blaster"],
         ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "Realistic look in all 263 games", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with a real casino deck", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],
@@ -4139,7 +4146,7 @@
         ["Pick a quiz answer", "", "1 to 9"],
         ["Search all games", "", "/"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
+      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. The casino deck uses Adrian Kennard's public-domain (CC0) court cards, with numbers in Domine. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
     },
     {
       "id": "hollow-woods-2",
@@ -5591,10 +5598,10 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/zoo-garden/art/cover.jpg",
-      "spine": {"bg": "#a9d06a", "ink": "#1f3b12", "font": "games/zoo-garden/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
+      "spine": {"bg": "#143f2f", "ink": "#fff6dc", "font": "games/zoo-garden/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
       "hero": "games/zoo-garden/art/hero.jpg",
       "shots": [
-        ["games/zoo-garden/art/shot1.jpg", "Red panda"],
+        ["games/zoo-garden/art/shot1.jpg", "Every animal has its own sign: a red panda, endangered"],
         ["games/zoo-garden/art/shot2.jpg", "An aquarium to look after"],
         ["games/zoo-garden/art/shot3.jpg", "Hamster bedding, wheel and all"],
         ["games/zoo-garden/art/shot4.jpg", "A ferret indoors"]
@@ -10756,6 +10763,721 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). All sound is made in code.",
       "readme": "You have just moved in. The neighbours are not nice, and not human"
+    },
+    {
+      "id": "ridgeline-roads",
+      "title": "Ridgeline Roads",
+      "path": "games/ridgeline-roads/index.html",
+      "tagline": "Drive, walk or fly across six states on real map data.",
+      "kind": "game",
+      "categories": [
+        "Racing",
+        "Walking and exploring"
+      ],
+      "keywords": [
+        "driving",
+        "open world",
+        "west virginia",
+        "kentucky",
+        "ohio",
+        "pennsylvania",
+        "virginia",
+        "maryland",
+        "real map",
+        "flying"
+      ],
+      "genres": [
+        "Driving",
+        "Open world"
+      ],
+      "version": "5",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/ridgeline-roads/art/cover.jpg",
+      "spine": {
+        "bg": "#123238",
+        "ink": "#ffc94a",
+        "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-800-normal.woff2"
+      },
+      "hero": "games/ridgeline-roads/art/hero.jpg",
+      "shots": [
+        [
+          "games/ridgeline-roads/art/shot1.jpg",
+          "Choose where to start"
+        ]
+      ],
+      "about": [
+        "Start in any town in West Virginia, Kentucky, Maryland, Ohio, Pennsylvania or Virginia, and go. The roads, buildings, rivers and businesses are the real ones."
+      ],
+      "features": [
+        "Six states with no edges",
+        "Driving career",
+        "Police, fire, ambulance and taxi work",
+        "Plane and helicopter",
+        "Real weather and calendar"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License). Elevation from AWS Terrain Tiles. It needs an internet connection.",
+      "readme": "Drive, walk or fly across six states on real map data"
+    },
+    {
+      "id": "sunday-driver",
+      "title": "Sunday Driver",
+      "path": "games/sunday-driver/index.html",
+      "tagline": "An open-world rideshare and racing sandbox in West Virginia.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "driving",
+        "rideshare",
+        "taxi",
+        "open world",
+        "west virginia",
+        "rally",
+        "sandbox"
+      ],
+      "genres": [
+        "Driving",
+        "Open world"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/sunday-driver/art/cover.jpg",
+      "spine": {
+        "bg": "#1a1a1a",
+        "ink": "#ff8a1f",
+        "font": "games/platformer-62/fonts/orbitron-latin-700-normal.woff2"
+      },
+      "hero": "games/sunday-driver/art/hero.jpg",
+      "shots": [
+        [
+          "games/sunday-driver/art/shot1.jpg",
+          "World ready"
+        ],
+        [
+          "games/sunday-driver/art/shot2.jpg",
+          "The garage"
+        ]
+      ],
+      "about": [
+        "Pick up riders, take a job, enter a race, or just drive. The roads come from a real map of West Virginia."
+      ],
+      "features": [
+        "115 vehicles",
+        "Riders, jobs and races",
+        "Rally mode",
+        "A real West Virginia map"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License).",
+      "readme": "An open-world rideshare and racing sandbox in West Virginia"
+    },
+    {
+      "id": "card-arcade",
+      "title": "Card Arcade",
+      "path": "games/card-arcade/index.html",
+      "tagline": "Solitaire, board games, word games and two collectible card games.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "cards",
+        "solitaire",
+        "klondike",
+        "spider",
+        "freecell",
+        "board games",
+        "word games",
+        "puzzles",
+        "mahjong"
+      ],
+      "genres": [
+        "Cards",
+        "Board games"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Touch",
+        "Keyboard",
+        "Controller"
+      ],
+      "cover": "games/card-arcade/art/cover.jpg",
+      "spine": {
+        "bg": "#3a1d6e",
+        "ink": "#e6d4ff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/card-arcade/art/hero.jpg",
+      "shots": [
+        [
+          "games/card-arcade/art/shot1.jpg",
+          "The solitaire shelf"
+        ]
+      ],
+      "about": [
+        "A whole shelf of card and board games, from Klondike to chess, plus two collectible card games with thousands of cards."
+      ],
+      "features": [
+        "33 solitaire games",
+        "Board games and puzzles",
+        "Two collectible card games",
+        "Works offline"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Solitaire, board games, word games and two collectible card games"
+    },
+    {
+      "id": "nobodys-purrfect",
+      "title": "Nobody’s Purrfect",
+      "path": "games/nobodys-purrfect/index.html",
+      "tagline": "A card and board game arcade full of cats, with a plain mode for Dad.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "cards",
+        "cats",
+        "solitaire",
+        "board games",
+        "kittens"
+      ],
+      "genres": [
+        "Cards",
+        "Cats"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Touch",
+        "Keyboard",
+        "Controller"
+      ],
+      "cover": "games/nobodys-purrfect/art/cover.jpg",
+      "spine": {
+        "bg": "#4a1f4d",
+        "ink": "#ffc2dc",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/nobodys-purrfect/art/hero.jpg",
+      "shots": [
+        [
+          "games/nobodys-purrfect/art/shot1.jpg",
+          "Cats, or no cats"
+        ],
+        [
+          "games/nobodys-purrfect/art/shot2.jpg",
+          "Cat mode"
+        ]
+      ],
+      "about": [
+        "Choose Cool Cat & Kitten Mode and every card has a cat on it. Choose Dad Mode and it is just cards."
+      ],
+      "features": [
+        "Cat mode and Dad mode",
+        "Solitaire with cats",
+        "Board and classic games",
+        "A collection of odd cats"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A card and board game arcade full of cats, with a plain mode for Dad"
+    },
+    {
+      "id": "elk-river-harvest",
+      "title": "Elk River Harvest",
+      "path": "games/elk-river-harvest/index.html",
+      "tagline": "Farm and explore a real map of the Elk River Valley.",
+      "kind": "game",
+      "categories": [
+        "Life sims",
+        "Walking and exploring"
+      ],
+      "keywords": [
+        "farming",
+        "west virginia",
+        "clendenin",
+        "open world",
+        "real map",
+        "story",
+        "homestead"
+      ],
+      "genres": [
+        "Farming",
+        "Open world"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/elk-river-harvest/art/cover.jpg",
+      "spine": {
+        "bg": "#3f4a1c",
+        "ink": "#fff0c4",
+        "font": "games/play-along/fonts/alfa-slab-one-400-normal.woff2"
+      },
+      "hero": "games/elk-river-harvest/art/hero.jpg",
+      "shots": [
+        [
+          "games/elk-river-harvest/art/shot1.jpg",
+          "The Elk River valley"
+        ],
+        [
+          "games/elk-river-harvest/art/shot2.jpg",
+          "Uncle Hank’s homestead in spring"
+        ]
+      ],
+      "about": [
+        "Explore Clendenin and the Elk River valley on foot, by car or in the air. Or read Hank’s letter, take on the homestead and start planting."
+      ],
+      "features": [
+        "Real roads, trails and hilltops",
+        "Story mode at Uncle Hank’s homestead",
+        "Farming through the seasons",
+        "On foot, by car or in the air",
+        "3D world and 2D map"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick",
+          "WASD, Shift"
+        ],
+        [
+          "Jump",
+          "",
+          "Space"
+        ],
+        [
+          "Get in or out of a car",
+          "",
+          "E"
+        ],
+        [
+          "Fly on or off",
+          "",
+          "F"
+        ],
+        [
+          "Map and teleport",
+          "",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License).",
+      "readme": "Farm and explore a real map of the Elk River Valley"
+    },
+    {
+      "id": "desert-drift",
+      "title": "Desert Drift",
+      "path": "games/desert-drift/index.html",
+      "tagline": "Slide a car across the dunes and spend the winnings in the garage.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "drifting",
+        "desert",
+        "dunes",
+        "sand",
+        "garage"
+      ],
+      "genres": [
+        "Driving",
+        "Drifting"
+      ],
+      "version": "1.0.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/desert-drift/art/cover.jpg",
+      "spine": {
+        "bg": "#b5651d",
+        "ink": "#ffe7b0",
+        "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2"
+      },
+      "hero": "games/desert-drift/art/hero.jpg",
+      "shots": [
+        [
+          "games/desert-drift/art/shot1.jpg",
+          "The dunes"
+        ]
+      ],
+      "about": [
+        "Slide, slide longer, and get paid in Sand Dollars. Then spend them on something that slides better."
+      ],
+      "features": [
+        "Drift for Sand Dollars",
+        "Upgrades in the garage",
+        "Keyboard, controller and touch"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Godot Engine (MIT).",
+      "readme": "Slide a car across the dunes and spend the winnings in the garage"
+    },
+    {
+      "id": "neon-borough",
+      "title": "Neon Borough",
+      "path": "games/neon-borough/index.html",
+      "tagline": "Taxi jobs and trouble in a neon harbor city, 1993.",
+      "kind": "game",
+      "categories": [
+        "Racing",
+        "Adventure"
+      ],
+      "keywords": [
+        "taxi",
+        "neon",
+        "city",
+        "1990s",
+        "retro",
+        "driving",
+        "friends"
+      ],
+      "genres": [
+        "Driving",
+        "Retro"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/neon-borough/art/cover.jpg",
+      "spine": {
+        "bg": "#1c1440",
+        "ink": "#ff5fa8",
+        "font": "games/play-along/fonts/anton-400-normal.woff2"
+      },
+      "hero": "games/neon-borough/art/hero.jpg",
+      "shots": [
+        [
+          "games/neon-borough/art/shot1.jpg",
+          "A Baybell city story"
+        ]
+      ],
+      "about": [
+        "Welcome to Baybell, 1993. Drive a taxi, make some friends, and get mixed up in a story with one pigeon and twenty-five bad ideas."
+      ],
+      "features": [
+        "Story and taxi modes",
+        "Friends to call",
+        "City activities",
+        "Original soundtrack"
+      ],
+      "controls": [
+        [
+          "Drive",
+          "Left stick",
+          "WASD"
+        ],
+        [
+          "Brake or drift",
+          "",
+          "Shift, held"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Taxi jobs and trouble in a neon harbor city, 1993"
+    },
+    {
+      "id": "emulatorjs",
+      "title": "EmulatorJS",
+      "path": "games/emulatorjs/index.html",
+      "tagline": "A player for your own homemade retro games.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "emulator",
+        "retro",
+        "super nintendo",
+        "game boy advance",
+        "homebrew"
+      ],
+      "genres": [
+        "Retro",
+        "Emulator"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/emulatorjs/art/cover.jpg",
+      "spine": {
+        "bg": "#0f1b2e",
+        "ink": "#59c2ff",
+        "font": "games/chalk-band/fonts/press-start-2p-latin-400-normal.woff2"
+      },
+      "hero": "games/emulatorjs/art/hero.jpg",
+      "shots": [
+        [
+          "games/emulatorjs/art/shot1.jpg",
+          "Choose how to play"
+        ],
+        [
+          "games/emulatorjs/art/shot2.jpg",
+          "Bayside Bandit, a homemade game"
+        ]
+      ],
+      "about": [
+        "Play homemade Super Nintendo and Game Boy Advance games, or open game files that you own. Nothing you open is uploaded."
+      ],
+      "features": [
+        "Super Nintendo and Game Boy Advance",
+        "Opens your own game files",
+        "Seven homemade games to play",
+        "Keeps your saves"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. EmulatorJS (GPL-3.0). The emulator cores keep their own licenses, in games/emulatorjs/THIRD-PARTY-NOTICES.md; some are for non-commercial use only.",
+      "readme": "A player for your own homemade retro games"
+    },
+    {
+      "id": "web-site-studio",
+      "title": "Web Site Studio",
+      "path": "games/web-site-studio/index.html",
+      "tagline": "Build a website by dragging blocks, with a Kids mode and a Pro mode.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Planning and home",
+        "Art and animation"
+      ],
+      "keywords": [
+        "website",
+        "builder",
+        "drag and drop",
+        "kids",
+        "business"
+      ],
+      "genres": [
+        "Websites",
+        "Design"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/web-site-studio/art/cover.jpg",
+      "spine": {
+        "bg": "#1f5fe0",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/web-site-studio/art/hero.jpg",
+      "shots": [
+        [
+          "games/web-site-studio/art/shot1.jpg",
+          "Kids mode"
+        ]
+      ],
+      "about": [
+        "Tap a block, change the words, choose a color, and there is a website. Pro mode has everything a small business needs."
+      ],
+      "features": [
+        "Kids mode and Pro mode",
+        "Over 1,000 blocks",
+        "Ready-made sites",
+        "Saves one file you can put online"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Build a website by dragging blocks, with a Kids mode and a Pro mode"
+    },
+    {
+      "id": "vesperine",
+      "title": "Vesperine",
+      "path": "games/vesperine/index.html",
+      "manual": "manuals/books/vesperine.txt",
+      "claude": "https://claude.ai/artifact/P5G1fzCyJBPA5hXPmhKZxs",
+      "exit": "own",
+      "tagline": "One small gecko. One endless winter. A glasshouse that never lets anything go.",
+      "kind": "game",
+      "categories": [
+        "Platformers",
+        "Survival and horror"
+      ],
+      "keywords": [
+        "fig",
+        "gecko",
+        "lizard",
+        "glasshouse",
+        "greenhouse",
+        "conservatory",
+        "plants",
+        "seeds",
+        "ivy",
+        "winter",
+        "snow",
+        "keepers",
+        "giants",
+        "stealth",
+        "hiding",
+        "sneaking",
+        "climbing",
+        "wall climbing",
+        "puzzle",
+        "chase",
+        "boss",
+        "bees",
+        "honey",
+        "spooky",
+        "creepy",
+        "atmospheric",
+        "3D",
+        "2.5D",
+        "side scroller",
+        "speedrun",
+        "realistic",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Stealth",
+        "Puzzle platformer"
+      ],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/vesperine/art/cover.jpg",
+      "spine": {
+        "bg": "#123129",
+        "ink": "#f8eed6",
+        "font": "games/vesperine/fonts/federo-latin-400-normal.woff2",
+        "size": 1.05
+      },
+      "hero": "games/vesperine/art/hero.jpg",
+      "shots": [
+        [
+          "games/vesperine/art/shot1.jpg",
+          "The Seed Archive: Dibble hears more than he sees"
+        ],
+        [
+          "games/vesperine/art/shot2.jpg",
+          "Fig carries a seed. Match its sparks to a pot of loam"
+        ],
+        [
+          "games/vesperine/art/shot3.jpg",
+          "Upturned pots and sinking lily pads in The Potting Rooms"
+        ],
+        [
+          "games/vesperine/art/shot4.jpg",
+          "Under a bench is the only place he cannot reach"
+        ],
+        [
+          "games/vesperine/art/shot5.jpg",
+          "The Palm Court pond, where nothing floats for long"
+        ],
+        [
+          "games/vesperine/art/shot6.jpg",
+          "The Shearsman strides along beside the falling planks"
+        ],
+        [
+          "games/vesperine/art/shot7.jpg",
+          "Honey is slow, and bees chase anything that runs"
+        ],
+        [
+          "games/vesperine/art/shot8.jpg",
+          "Madam Smoke cannot see through her own smoke"
+        ],
+        [
+          "games/vesperine/art/shot9.jpg",
+          "The flower presses of The Preservery"
+        ],
+        [
+          "games/vesperine/art/shot10.jpg",
+          "Doctor Press, and a key on somebody's desk"
+        ],
+        [
+          "games/vesperine/art/shot11.jpg",
+          "Orsolya, asleep at the roots of The Night Dome"
+        ],
+        [
+          "games/vesperine/art/shot12.jpg",
+          "Climbing the Great Vine with the frost coming up below"
+        ]
+      ],
+      "about": [
+        "Winter came to the valley a hundred years ago and never left. Only Vesperine stayed warm. It is a glasshouse the size of a town, and its keepers save every living thing they find. They press it, they pickle it, and they never let it go.",
+        "You are Fig, a crested gecko, and you have just hatched in the bottom of a seed drawer. You can climb anything green, grow ivy, puffcaps and bridges from the right seeds, and drop your tail to send a keeper the wrong way.",
+        "Six chapters lead from the Seed Archive to the Night Dome, where the spring itself is being kept. Thirty hatchlings are waiting in bell jars along the way, one in every room."
+      ],
+      "features": [
+        "6 chapters and 30 rooms",
+        "Climb walls, and grow your own way up",
+        "A tail you can drop as a decoy",
+        "Five keepers who see, hear and reach",
+        "Chases, puzzles and two boss rooms",
+        "30 hatchlings to free",
+        "Speedrun mode with splits",
+        "An original score that turns when you are hunted",
+        "Up to 4K, with automatic resolution"
+      ],
+      "controls": [
+        [
+          "Move and climb",
+          "Left stick or D-pad",
+          "Arrows or W A S D"
+        ],
+        [
+          "Jump, hold for higher",
+          "A",
+          "Space"
+        ],
+        [
+          "Bite: grab, pull, plant",
+          "X",
+          "E"
+        ],
+        [
+          "Drop your tail",
+          "Y",
+          "Q"
+        ],
+        [
+          "Creep, and cling in the wind",
+          "B or RB",
+          "Shift"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, story, places, levels, creature, plants, surfaces, music and sounds are original and made in code. The keepers' bodies and clothes are shaped from MakeHuman (CC0), and they walk with motion from the CMU Graphics Lab Motion Capture Database. The score is played by GeneralUser GS. 3D graphics by three.js (MIT). The Federo and Alegreya Sans typefaces are under the SIL Open Font License 1.1.",
+      "readme": "Climb, hide and grow your way out of a giant winter glasshouse as a small gecko, across 6 chapters and 30 rooms"
     }
   ]
 }
