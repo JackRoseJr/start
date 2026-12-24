@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cinderglaze</title>
+<meta name="claude:search" content="Cinderglaze is a 3D first-person science fiction shooter you play in the browser. As storm-line rigger Cole Varga you fight walking porcelain soldiers, ride power lines with a hook, drive a land-yacht and climb a lightning mast across eight missions. It has a speedrun clock, medal times, ghost runs, four difficulties, controller and touch support and a 4K picture option. Red clay deserts, copper forests and kiln halls.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<!-- Produced by Jack Orville Rose Jr -->
+<style>
+@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+:root{--ink:#f6f1e4;--clay:#b9532b;--night:#160d0a;--cobalt:#1f4a9e;--glaze:#efe9db;--gold:#e0a63e;--teal:#55e6d4;--f:'Barlow Condensed','Arial Narrow',sans-serif;--b:Barlow,system-ui,sans-serif;--t:'Alfa Slab One',Rockwell,Georgia,serif}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:17px/1.45 var(--b);-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+.playing #c{cursor:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.scr{position:fixed;inset:0;z-index:20;overflow:auto;touch-action:pan-y}
+.btn{display:block;border:0;background:none;text-align:left;font:700 30px/1 var(--f);padding:11px 0;min-height:48px;color:var(--glaze);transition:color .12s,transform .12s;text-shadow:0 2px 14px #000a}
+.btn:hover,.btn:focus-visible{color:var(--gold);transform:translateX(8px)}
+.pri{background:var(--glaze);color:var(--cobalt);padding:14px 26px;border-radius:4px 22px 4px 22px;text-shadow:none;box-shadow:0 8px 30px #0007}
+.pri:hover,.pri:focus-visible{background:#fff;color:var(--clay);transform:none}
+h1,h2{font-family:var(--t);font-weight:400;line-height:1.02;letter-spacing:.005em}
+/* title */
+#title{display:grid;align-content:end;padding:min(7vh,60px) min(6vw,84px);background:linear-gradient(80deg,#160d0ae0 0,#160d0a80 32%,#160d0a00 62%)}
+#title h1{font-size:clamp(52px,10.4vw,148px);color:var(--glaze);text-shadow:0 3px 0 #1f4a9e,0 6px 0 #16357299,0 24px 60px #000c}
+#title p{max-width:34em;margin:14px 0 24px;font-size:19px;text-shadow:0 1px 10px #000}
+#title nav{display:grid;justify-items:start;gap:4px}#title nav .pri{margin-bottom:10px;font-size:32px}
+#by{position:absolute;right:min(4vw,40px);bottom:26px;font:600 16px var(--f);opacity:.86;text-shadow:0 1px 8px #000}
+/* panels */
+.pan{background:#160d0af2}.pan>div{width:min(1080px,100%);margin:0 auto;padding:min(6vh,48px) 22px 60px}.pan h2{font-size:clamp(34px,5vw,56px);color:var(--glaze);margin-bottom:18px}
+#diffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.chip{border:2px solid #f6f1e433;background:none;border-radius:4px 16px;padding:12px 14px;text-align:left;min-height:64px}.chip b{display:block;font:700 23px/1.1 var(--f)}.chip span{font-size:14.5px;opacity:.8}.chip.on{background:var(--glaze);color:var(--cobalt);border-color:var(--glaze)}
+#mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mis{border:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;padding:18px 20px;min-height:104px;border-radius:4px 26px 4px 26px;color:#fff;background:linear-gradient(100deg,var(--c1),var(--c2));transition:transform .12s,filter .12s}.mis:hover:not(:disabled),.mis:focus-visible{transform:translateY(-3px);filter:brightness(1.12)}.mis:disabled{filter:grayscale(.75) brightness(.5);cursor:default}
+.num{font:400 44px/1 var(--t);font-style:normal;opacity:.92}.mt b{display:block;font:700 27px/1.05 var(--f)}.mt span{font-size:15px;line-height:1.3;display:block;margin-top:3px}.mr{text-align:right}.mr b{font:700 22px/1.1 var(--f);display:block;font-variant-numeric:tabular-nums}
+.med{font:600 16px var(--f)}.med.Gold{color:#ffd873}.med.Silver{color:#e4ecf2}.med.Bronze{color:#f0b184}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,20em) 5em;gap:16px;align-items:center;min-height:48px;border-bottom:1px solid #f6f1e41c;font:600 21px var(--f)}
+select{background:#2b1b14;border:1px solid #f6f1e440;border-radius:6px;padding:8px 10px;min-height:40px}input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+#setl{margin-bottom:22px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-bottom:22px}.keys div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;border-bottom:1px solid #f6f1e41c;padding:8px 0;align-items:baseline}.keys b{font:600 20px var(--f);color:var(--gold)}.keys i{font:600 19px var(--f);font-style:normal;color:var(--teal);min-width:4.6em;text-align:right}
+#pause{background:#160d0ab0}#pause>div{padding:min(12vh,110px) min(7vw,90px)}#pause h2{font-size:clamp(44px,7vw,84px)}#pause p{margin:8px 0 22px;font-size:19px}
+#resu{background:linear-gradient(90deg,#160d0aee,#160d0a80)}#resu>div{padding:min(9vh,80px) min(7vw,90px)}#rt{font:400 clamp(60px,12vw,150px)/1 var(--t);color:var(--gold);font-variant-numeric:tabular-nums}#resu .med{font-size:27px}#rstat{display:flex;flex-wrap:wrap;gap:12px 40px;margin:24px 0}#rstat b{display:block;font:700 36px/1 var(--f)}#rstat span{font-size:16px;opacity:.85}.go{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center}
+#cred p{max-width:40em;margin-bottom:14px;font-size:18px}
+/* loading */
+#load,#boot{position:fixed;inset:0;z-index:30;display:grid;align-content:end;padding:min(8vh,70px) min(6vw,84px)}#load{--c1:#7a3018;--c2:#1c0f0b;background:linear-gradient(115deg,var(--c1),var(--c2))}#load h2{font-size:clamp(48px,9vw,120px)}#load p{font-size:21px;max-width:36em;margin-top:8px}#lh{opacity:.85}
+#boot{background:var(--night)}#boot h2{font-size:clamp(48px,9vw,120px);color:var(--glaze);text-shadow:0 3px 0 #1f4a9e}#bar{height:8px;width:min(440px,80vw);background:#f6f1e422;margin-top:22px;border-radius:2px 8px;overflow:hidden}#barf{height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}#bart{font:600 18px var(--f);margin-top:8px;min-height:1.6em}
+/* hud */
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none;font-family:var(--f);text-shadow:0 1px 6px #000c,0 0 2px #0009}.cut #hud>:not(#sub):not(#skip){display:none!important}
+#ret{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%)}
+#vit{position:absolute;left:28px;bottom:26px;width:min(270px,34vw)}.mtr{height:16px;border-radius:2px 9px;background:#0d0705a8;overflow:hidden;margin-top:6px;border:1px solid #f6f1e430}.mtr>i{display:block;height:100%;transform-origin:left;transition:transform .12s}#chf{background:linear-gradient(90deg,#2f9c92,#6ff3e2)}#hpf{background:linear-gradient(90deg,#b9532b,#f0a04c)}#hpw{height:9px}#chw.gone{animation:bl .4s infinite alternate}#hpw.crit>i{background:#ff4322}@keyframes bl{to{border-color:#ff5a26;background:#ff5a2640}}
+#amb{position:absolute;right:30px;bottom:22px;text-align:right}#am{font:700 62px/.9 var(--f);font-variant-numeric:tabular-nums}#am.low{color:#ff8a4a}#ar{font:600 28px var(--f);opacity:.85;margin-left:8px}#an{font:600 21px var(--f)}#pips{display:flex;justify-content:flex-end;gap:6px;margin:5px 0}#pips i{width:22px;height:6px;border-radius:1px 5px;background:#f6f1e455}#pips i.on{background:var(--gold)}#jar{font:600 21px var(--f);color:var(--teal)}
+#veh{position:absolute;right:30px;bottom:24px;text-align:right}#vs{font:700 66px/.9 var(--f)}#veh .mtr{width:200px}#gf{background:linear-gradient(90deg,#5f86ff,#c9e0ff)}
+#goal{position:absolute;left:28px;top:24px;max-width:min(430px,60vw);font:600 24px/1.15 var(--f);padding-left:14px;border-left:4px solid var(--gold)}#goal.in{animation:gi .6s}@keyframes gi{from{opacity:0;transform:translateX(-20px)}}
+#clock{position:absolute;right:30px;top:22px;text-align:right;font:700 34px/1 var(--f);font-variant-numeric:tabular-nums}#cd{font-size:22px}#cd.up{color:#7df2a6}#cd.dn{color:#ff9a70}
+#toast{position:absolute;left:50%;top:21%;transform:translateX(-50%);text-align:center;opacity:0;white-space:nowrap}#toast b{display:block;font:700 38px/1 var(--f)}#toast span{font:600 21px var(--f);color:var(--gold)}#toast.in{animation:to 2.6s}@keyframes to{0%{opacity:0;transform:translate(-50%,14px)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+#pops{position:absolute;left:50%;top:60%;transform:translateX(-50%);text-align:center}.pop{font:700 23px var(--f);color:var(--gold);animation:po 1.4s forwards}@keyframes po{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+#sub{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:min(760px,86vw);text-align:center;font:500 22px/1.35 var(--b);background:#0d0705a6;padding:9px 18px;border-radius:4px 16px}#sub b{margin-right:10px;color:var(--gold);font-weight:600}#sub b.Cole{color:var(--teal)}
+#use{position:absolute;left:50%;top:67%;transform:translateX(-50%);font:600 23px var(--f);white-space:nowrap;background:#0d0705a6;padding:7px 14px;border-radius:4px 14px;overflow:hidden}#uk,#hkk{display:inline-block;background:var(--glaze);color:#1a100c;border-radius:4px;padding:0 9px;margin-right:9px;text-shadow:none;font-weight:700}#uf{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+#clk{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:700 26px var(--f);background:#0d0705b0;padding:8px 18px;border-radius:4px 16px}
+#hk{position:absolute;transform:translate(-50%,-50%);font:700 19px var(--f)}#hk::before{content:'';position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border:3px solid var(--teal);border-radius:50%;box-shadow:0 0 16px #55e6d488}#hkk{position:relative;top:44px;margin:0}
+#mark{position:absolute;transform:translate(-50%,-100%);text-align:center;font:600 18px var(--f)}#mark::before{content:'';display:block;width:17px;height:17px;margin:0 auto 5px;background:var(--gold);transform:rotate(45deg);border:2px solid #1a100c}
+#boss{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:min(560px,46vw);text-align:center;font:700 25px var(--f)}#bossf{background:linear-gradient(90deg,#ff5a1c,#ffc04c)}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#0000 0,#0000 38vh,#050302 38.6vh)}#scope::before,#scope::after{content:'';position:absolute;background:#0a0604cc}#scope::before{left:50%;top:12vh;bottom:12vh;width:2px;margin-left:-1px}#scope::after{top:50%;left:calc(50% - 38vh);width:76vh;height:2px;margin-top:-1px}
+#dead{position:fixed;inset:0;z-index:12;display:grid;place-content:center;background:radial-gradient(#3a0d0600,#1a0502e0);font:400 clamp(30px,5vw,60px)/1.1 var(--t);text-align:center;padding:20px;pointer-events:none}
+#skip{display:none;position:absolute;right:30px;bottom:24px;font:600 18px var(--f)}.cut #skip{display:block}
+/* touch */
+#tc{display:none}.touch.playing #tc{display:block;position:fixed;inset:0;z-index:11;pointer-events:none}#stick{position:absolute;left:36px;bottom:40px;width:120px;height:120px;border:2px solid #f6f1e455;border-radius:50%}#stick i{position:absolute;left:34px;top:34px;width:52px;height:52px;border-radius:50%;background:#f6f1e466}.tb{position:absolute;pointer-events:auto;width:60px;height:60px;border-radius:50%;border:2px solid #f6f1e466;background:#160d0a77;font:700 15px var(--f);color:var(--ink);display:grid;place-items:center;padding:0}.touch #vit{left:50%;bottom:10px;transform:translateX(-50%)}.touch #amb,.touch #veh{bottom:auto;top:66px}
+@media(max-width:760px){#diffs,#mlist,.keys{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row output{display:none}#by{position:static;margin-top:14px}.mis{padding:14px}#am{font-size:44px}#goal{font-size:19px}#sub{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}#toast.in{animation-duration:2.6s!important}.pop{animation-duration:1.4s!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Cinderglaze game view"></canvas>
+<div id="hud" hidden>
+ <canvas id="ret" width="300" height="300"></canvas><div id="scope" hidden></div>
+ <div id="goal" hidden><span id="goalt"></span></div><div id="clock" hidden><div id="ck">0:00.00</div><div id="cd"></div></div>
+ <div id="boss" hidden><span id="bossn"></span><div class="mtr"><i id="bossf"></i></div></div>
+ <div id="toast"></div><div id="pops"></div>
+ <div id="mark" hidden><span id="md"></span></div><div id="hk" hidden><span id="hkk">F</span></div>
+ <div id="use" hidden><span id="uk">E</span><span id="ut"></span><i id="uf"></i></div>
+ <div id="clk" hidden>Click to look around</div>
+ <div id="vit"><div class="mtr" id="chw"><i id="chf"></i></div><div class="mtr" id="hpw"><i id="hpf"></i></div></div>
+ <div id="amb"><div><span id="am">40</span><span id="ar">160</span></div><div id="pips"></div><div id="an">Stitcher</div><div id="jar">Thunder jars: <span id="jn">2</span></div></div>
+ <div id="veh" hidden><span id="vs">0</span> km/h<div class="mtr"><i id="gf"></i></div></div>
+ <div id="sub" hidden></div><div id="skip">Press jump to skip</div>
+</div>
+<div id="dead" hidden><span id="dtext"></span></div>
+<div id="tc"><div id="stick"><i></i></div>
+ <button class="tb" data-b="fire" style="right:34px;bottom:96px;width:84px;height:84px">Fire</button><button class="tb" data-b="jump" style="right:28px;bottom:22px">Jump</button><button class="tb" data-b="aim" style="right:130px;bottom:150px">Aim</button><button class="tb" data-b="hook" style="right:136px;bottom:80px">Hook</button><button class="tb" data-b="crouch" style="right:100px;bottom:16px">Slide</button><button class="tb" data-b="jar" style="right:34px;bottom:196px">Jar</button><button class="tb" data-b="swap" style="right:104px;bottom:220px">Swap</button><button class="tb" data-b="reload" style="right:200px;bottom:120px">Load</button><button class="tb" data-b="melee" style="right:204px;bottom:50px">Hit</button><button class="tb" data-b="use" style="right:34px;bottom:266px">Use</button></div>
+<section class="scr" id="title" hidden><h1>Cinderglaze</h1><p>The old kilns are lit again, and what walks out of them is made of porcelain. You fix power lines. Tonight that will have to do.</p>
+ <nav><button class="btn pri" id="bNew">Play</button><button class="btn" id="bSet">Settings</button><button class="btn" id="bHow">Controls</button><button class="btn" id="bCred">Credits</button><button class="btn lib" hidden>Back to the library</button></nav><div id="by">Produced by Jack Orville Rose Jr</div></section>
+<section class="scr pan" id="mis" hidden><div><h2>Choose a mission</h2><div id="diffs"></div><div id="mlist"></div><button class="btn" id="bMisB">Back</button></div></section>
+<section class="scr pan" id="set" hidden><div><h2>Settings</h2><div id="setl"></div><button class="btn pri" id="bSetB">Done</button></div></section>
+<section class="scr pan" id="how" hidden><div><h2>Controls</h2><div class="keys" id="keys"></div><button class="btn pri" id="bHowB">Done</button></div></section>
+<section class="scr" id="pause" hidden><div><h2>Paused</h2><p><span id="pgoal"></span><br>Run time <span id="ptime"></span></p><button class="btn" id="bRes">Keep going</button><button class="btn" id="bChk">Restart from checkpoint</button><button class="btn" id="bRst">Restart mission</button><button class="btn" id="bPSet">Settings</button><button class="btn" id="bQuit">Leave to title</button><button class="btn lib" hidden>Back to the library</button></div></section>
+<section class="scr" id="resu" hidden><div><h2 id="rn"></h2><div id="rt"></div><div><span class="med" id="rm"></span> <span id="rd"></span></div><div id="rstat"></div><div class="go"><button class="btn pri" id="bNext">Next mission</button><button class="btn" id="bAgain">Run it again</button><button class="btn" id="bMenu">Title</button></div></div></section>
+<section class="scr pan" id="cred" hidden><div><h2>Cinderglaze</h2><p>Produced by Jack Orville Rose Jr</p><p>An original game. Cole Varga, Tobias, the Fired, the Magpie and the storm moon were made for this one, along with its places, story, score and sounds.</p><p>Ground, stone, metal, cloth and pottery surfaces, skies, scanned rocks, plants, tools and crates are from Poly Haven and ambientCG (CC0). People are made from MakeHuman bodies, skins, hair and clothes (CC0), with community pieces by Margaret Toigo, Elvaerwyn and culturalibre.</p><p>Built with three.js and three-mesh-bvh (MIT). Voices are synthetic, spoken by the Kokoro speech model (Apache 2.0). Score played on the Fluid R3 instrument set (MIT). Lettering is Alfa Slab One and Barlow (SIL Open Font License).</p><button class="btn pri" id="bCredB">Title</button></div></section>
+<div id="load" hidden><div><h2 id="lt"></h2><p id="ls"></p><p id="lh"></p></div></div>
+<div id="boot"><div><h2>Cinderglaze</h2><div id="bar"><div id="barf"></div></div><div id="bart">0%</div></div></div>
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
+<script type="module">
+import {Game} from './js/game.js';
+const K=[['Move','WASD','L stick'],['Look','Mouse','R stick'],['Fire','Left click','RT'],['Aim or scope','Right click','LT'],['Jump, or let go of a line','Space','A'],['Hook an anchor, ride a line','F','LB'],['Sprint, or gust in the Magpie','Shift','L3'],['Crouch, slide while sprinting','C','B'],['Reload','R','X'],['Use, climb in and out','E','X'],['Wrench','Q','R3'],['Throw a thunder jar','G','RB'],['Next tool','Wheel, 1 to 5','Y'],['Lamp','T','D-pad down'],['Pause','Esc or P','Start']];
+if(parent!==self&&new URLSearchParams(location.search).has('library'))document.querySelectorAll('.lib').forEach(b=>{b.hidden=false;b.onclick=()=>parent.postMessage({type:'library:exit'},location.origin)});
+document.getElementById('keys').innerHTML=K.map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><i>${k[2]}</i></div>`).join('');
+const G=window.G=new Game();G.manual=!!window.MANUAL;
+G.boot(document.getElementById('c')).then(()=>{document.getElementById('boot').hidden=true;G.ui.wire();const h=window.claude&&window.claude.hot;if(h){h.snapshot&&h.snapshot(()=>({p:G.state==='play'||G.state==='pause'?[G.li,G.si]:null}));const go=d=>{if(d&&d.p&&G.state==='title'){G.ui.hide();G.load(d.p[0],d.p[1])}};h.ready?h.ready(go):go(h.data)}}).catch(e=>{console.error(e.stack||e);document.getElementById('bart').textContent='This browser could not start the game: '+e.message+'. Try Chrome or Edge with graphics acceleration turned on.'});
+</script></body></html>

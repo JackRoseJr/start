@@ -105,6 +105,7 @@ window.PHONE_DECKS = (() => {
   /* ---------- action ---------- */
   'ember-sky': { move: 'stick', aim: ['RT', 'Fire'], keys: [['LT', 'Alt fire'], ['RB', 'Up'], ['LB', 'Down']], menu: '#ui .sheet', hide: '#touch' },
   'iron-perimeter': { view: ['R3', null, 'Zoom'], move: 'stick', aim: ['RT', 'Fire'], keys: [['X', 'Missile'], ['LT', 'Boost'], ['A', 'Up'], ['B', 'Down']], play: '#play', menu: '.dlg,#menu', hide: '#touch' },
+  'cinderglaze': { move: 'stick', look: 'stick', keys: [['RT', 'Fire'], ['A', 'Jump'], ['LB', 'Hook'], ['LT', 'Aim'], ['X', 'Use or load'], ['B', 'Slide']], more: [['Y', 'Swap'], ['RB', 'Jar'], ['R3', 'Hit'], ['L3', 'Sprint']], play: '#hud', menu: '.scr,#load,#boot', hide: '#tc' },
   'dead-mile': { move: 'arrows', keys: [['A', 'Jump'], ['B', 'Slide'], ['RT', 'Shoot'], ['X', 'Adrenaline']], more: [['Y', 'Look back']], play: '#hud', menu: '.scr.on,#load', hide: '#pbtn' },
   'updraft': { view: ['k:KeyC'], move: 'stick', keys: [['A', 'Shoot'], ['B', 'Pass'], ['RT', 'Turbo'], ['LB', 'Spin']], play: '#hud', menu: '.scr', hide: '#pads,#pz' },
   'bedlam-99': { move: 'stick', keys: [['X', 'Strike'], ['B', 'Grapple'], ['A', 'Pin'], ['Y', 'Counter'], ['LB', 'Finisher'], ['RB', 'Run']], more: [['SELECT', 'Taunt']], menu: '.scr.on' },
