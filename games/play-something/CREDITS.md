@@ -9,3 +9,5 @@ Chalk lettering: Patrick Hand, copyright Patrick Wagesreiter, under the SIL Open
 Realistic look: the objects and landscapes in `real/` were modelled and rendered for this game in Blender. Some ground, wood, brick, metal and leaf surfaces are CC0 photographs from Poly Haven (polyhaven.com) and ambientCG (ambientcg.com).
 
 Casino deck: the court cards are Adrian Kennard's (RevK) vector drawings of the traditional English pattern, released into the public domain under CC0 1.0 (me.uk/cards), recoloured here. Card numbers, chips and table lettering are set in Domine, copyright The Domine Project Authors, under the SIL Open Font License 1.1 (real/domine-LICENSE.txt). The leather on the table rails is a CC0 photograph from ambientCG; the felt, walnut, chips, card backs, robots and poker heads were made for the game.
+
+Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.

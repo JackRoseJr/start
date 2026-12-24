@@ -31,6 +31,10 @@ def read(name):
     return text
 
 
+def read_part(name):
+    return (SRC / name).read_text(encoding='utf-8')
+
+
 def as_js(name):
     return json.dumps(read(name)).replace('</', '<\\/')
 
@@ -74,6 +78,17 @@ for ident, (name, kind, body) in blocks.items():
         else:
             at = html.rindex('</body>')
         html = html[:at] + block + html[at:]
+
+# Jewels Game is kept as source in src/jewel and stored in the page like every other game
+jewel = read_part('jewel/page.html')
+for mark, name in (('/*LOOK*/', 'jewel/look.css'), ('/*GEMS3D*/', 'jewel/gems3d.js'), ('/*GAME*/', 'jewel/game.js')):
+    if jewel.count(mark) != 1:
+        raise SystemExit('jewel/page.html: ' + mark + ' missing')
+    jewel = jewel.replace(mark, read(name))
+packed = base64.b64encode(jewel.encode('utf-8')).decode()
+html, n = re.subn(r'(<script type="text/plain" id="gd_jewel">)[^<]*(</script>)', lambda m: m.group(1) + packed + m.group(2), html)
+if n != 1:
+    raise SystemExit('gd_jewel not found')
 
 # the storage repair must run before any other script
 if '<script id="qastore">' in html:

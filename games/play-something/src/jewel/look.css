@@ -1,0 +1,70 @@
+/* 3D stones on: the canvas draws the tray, so the drawn board steps aside */
+#jcv{position:absolute;z-index:1;pointer-events:none;display:block}
+body.j3 #bwrap{position:relative;overflow:visible!important}
+body.j3 #bd{z-index:2;overflow:visible!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;animation:none!important}
+body.j3 #bd:before,body.j3 #bd:after,body.j3 #tiles,body.j3 #pc,body.j3 .g,body.j3 #bwrap::after,body.j3 #bwrap::before,body.j3 .fm,body.j3 #selbar{display:none!important}
+body.j3.cbm .g{display:block!important;filter:none!important}
+body.j3.cbm .g::before,body.j3.cbm .g::after{display:none!important}
+body.j3.cbm .g .gi{animation:none!important;filter:none!important;box-shadow:none!important;transform:none!important}
+body.j3 .cb{font-size:calc(var(--cs)*.32);text-shadow:0 0 3px #000,0 0 5px #000,0 1px 2px #000}
+/* the crystal cave, lit in the color of each world */
+body.j3{--jm:var(--jt,#1f7a5c)}
+@supports (color:color-mix(in srgb,red 50%,blue)){body.j3{--jm:color-mix(in srgb,var(--jt,#1f7a5c) 68%,transparent)}}
+body.j3 #game{background:#04060a!important}
+body.j3 #game::before{content:""!important;inset:0!important;z-index:-2!important;opacity:1!important;animation:none!important;filter:none!important;transform:none!important;background-image:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.10) 0,rgba(0,0,0,.34) 60%,rgba(0,0,0,.66) 100%),linear-gradient(var(--jm,#1f7a5c),var(--jm,#1f7a5c)),url(real/jw-cave.webp)!important;background-size:100% 100%,100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;background-blend-mode:normal,color,normal!important}
+@media (max-aspect-ratio:1/1){body.j3 #game::before{background-image:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.36) 0,rgba(0,0,0,.50) 60%,rgba(0,0,0,.70) 100%),linear-gradient(var(--jm,#1f7a5c),var(--jm,#1f7a5c)),url(real/jw-cave-p.webp)!important}}
+body.j3 #game::after{display:none!important}
+body.j3.jxbg-classic #game::before{background-image:radial-gradient(ellipse at 50% 30%,#1d2430 0,#0b0e14 60%,#040507 100%)!important;background-size:cover!important}
+body.j3 #game.jxhot #bd{box-shadow:none!important}
+.gi2 img,.pv img,#tsx .gal .gi img{width:100%;height:100%;display:block;object-fit:contain}
+.gi2{width:26px!important;height:26px!important}.gi2 svg{width:26px;height:26px}
+#goals .gl{border-radius:99px;font-variant-numeric:tabular-nums}
+.jst{gap:1px!important}.gl.jst i{width:auto;height:auto;font-size:15px;color:rgba(255,255,255,.22)}.gl.jst i.y{color:#ffcf5a;text-shadow:0 0 6px rgba(255,190,60,.55)}
+.cm{position:absolute;inset:4%;border-radius:50%;border:3px solid transparent;border-top-color:#bfe8ff;border-right-color:rgba(160,215,255,.5);filter:drop-shadow(0 0 5px #7cf);animation:gspin 1.6s linear infinite}
+/* score and praise: engraved gold, not neon */
+body.j3 .pt{font-family:'PS Slab',Georgia,serif;font-size:calc(var(--cs)*.42);color:#fff3cf;text-shadow:0 1px 0 #6b4410,0 2px 3px rgba(0,0,0,.85),0 0 12px rgba(255,190,80,.35)}
+body.j3 .pt.big{font-size:min(9.5vw,calc(var(--cs)*.92));color:#ffe3a0;letter-spacing:.01em;text-shadow:0 1px 0 #7a4c10,0 3px 0 #3d2506,0 5px 10px rgba(0,0,0,.85),0 0 26px rgba(255,180,60,.45)}
+body.j3 #game.jxlow::after{display:block!important}
+@media (min-width:900px){body.j3 #boardbar{max-width:640px;margin-left:auto;margin-right:auto;width:100%}body.j3 #jxprog,body.j3 #jxcm,body.j3 #jxfv{max-width:640px;margin-left:auto!important;margin-right:auto!important;width:100%}}
+/* wide screens and phones on their side: facts left, tools right, the board gets the full height */
+@media (min-width:640px) and (min-aspect-ratio:5/4){
+ html body.j3 #game:not(#_){display:grid!important;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);grid-template-rows:auto 1fr auto auto auto auto auto 1.2fr;column-gap:clamp(8px,1.6vw,28px);padding-left:clamp(6px,1.6vw,28px)!important;padding-right:clamp(6px,1.6vw,28px)!important}
+ html body.j3 #homebar:not(#_){grid-column:1/-1;grid-row:1;margin-left:calc(-1*clamp(6px,1.6vw,28px))!important;margin-right:calc(-1*clamp(6px,1.6vw,28px))!important;width:auto!important}
+ html body.j3 #game #bwrap:not(#_){grid-column:2;grid-row:2/9;height:100%!important;width:var(--bw,60vh)!important;min-height:0;margin:0!important}
+ html body.j3 #hud:not(#_),html body.j3 #goals:not(#_),html body.j3 #boardbar:not(#_),html body.j3 #jxprog:not(#_),html body.j3 #jxcm:not(#_),html body.j3 #jxfv:not(#_){grid-column:1;width:100%!important;max-width:300px!important;margin:0 0 0 auto!important;padding-left:0!important;padding-right:0!important}
+ html body.j3 #hud:not(#_){grid-row:3;flex-direction:column!important;gap:8px!important}
+ html body.j3 #hud:not(#_) .cell{flex:none!important;width:100%!important;max-width:none!important}
+ html body.j3 #goals:not(#_){grid-row:4;margin-top:12px!important;gap:8px!important}
+ html body.j3 #jxprog:not(#_){grid-row:5;margin-top:12px!important}
+ html body.j3 #jxcm:not(#_){grid-row:6;margin-top:10px!important}html body.j3 #jxfv:not(#_){grid-row:7;margin-top:6px!important}
+ html body.j3 #boardbar:not(#_){grid-row:8;align-self:end;margin-bottom:14px!important}
+ html body.j3 #bar:not(#_){grid-column:3;grid-row:3/9;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;width:100%!important;max-width:260px!important;height:auto!important;gap:8px!important;padding:0!important;margin:0 auto 0 0!important;background:none!important;border:0!important;box-shadow:none!important}
+ html body.j3 #bar:not(#_) button{flex:none!important;width:100%!important;max-width:none!important;height:clamp(44px,8.2vh,66px)!important;margin:0!important}
+}
+@media (max-height:480px) and (min-width:640px) and (min-aspect-ratio:5/4){
+ html body.j3 #game:not(#_){grid-template-columns:minmax(120px,1fr) auto minmax(120px,1fr)}
+ html body.j3 #hud:not(#_){gap:4px!important}html body.j3 #goals:not(#_){margin-top:6px!important;gap:4px!important}
+ html body.j3 #bar:not(#_){grid-row:2/9;justify-content:center!important;gap:5px!important}html body.j3 #bar:not(#_) button{height:44px!important}
+}
+#boardbar #jbN{min-width:0}
+@media (min-width:640px) and (min-aspect-ratio:5/4){html body.j3 #boardbar:not(#_){flex-wrap:wrap!important;height:auto!important;row-gap:6px!important}html body.j3 #boardbar:not(#_) #jbN{order:-1;flex:1 1 100%!important}html body.j3 #boardbar:not(#_) #jbP,html body.j3 #boardbar:not(#_) #jbX{flex:1 1 40px!important}}
+/* the two sheets match the rest of the table */
+#tsx .sh,#jxx .sh{background:linear-gradient(#2a211c,#171210)!important;border:1px solid #a98549!important;border-radius:16px 16px 0 0!important;box-shadow:0 -10px 40px rgba(0,0,0,.6)!important;font-family:'DM Sans',system-ui,sans-serif}
+@media (min-width:640px){#tsx,#jxx{align-items:center!important}#tsx .sh,#jxx .sh{border-radius:16px!important;max-width:560px!important}}
+#tsx h2,#jxx h2{font-family:'PS Slab',Georgia,serif!important;font-size:24px!important;letter-spacing:0!important;text-transform:none!important;color:#f3e6cf!important}
+#tsx h3,#jxx h3{color:#d9b36a!important;opacity:1!important;font-size:12px!important}
+#tsx .x{border-radius:12px!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.16)!important}
+#tsx .g2 button,#jxx .sg button,#jxx .cl{border-radius:12px!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.14)!important;color:#eadfcd!important}
+#tsx .g2 button.on,#jxx .sg button.sel{background:linear-gradient(#e9c582,#c08f3f)!important;border-color:#f0d39a!important;color:#221504!important}
+#tsx .pv i{width:28px!important;height:28px!important}
+#tsx .sk{display:flex;align-items:center;justify-content:center;gap:8px}#tsx .sk img{width:38px;height:38px}
+#jxx .tq{border-radius:12px!important}#jxx .tq.on{background:rgba(217,179,106,.18)!important;border:1px solid #c79a4e!important}
+#jxe{border-radius:14px!important;background:linear-gradient(#e9c582,#c08f3f)!important;color:#221504!important}
+#tsx img:not([src]){visibility:hidden}
+/* result box */
+html body.j3 #modal:not(#_) .box{background:linear-gradient(#2c231d,#15100e)!important;border:1px solid #b98f4c!important;border-radius:18px!important;box-shadow:0 24px 70px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,235,190,.18)!important;color:#f0e4d0!important}
+html body.j3 #modal:not(#_) .box h2{font-family:'PS Slab',Georgia,serif!important;color:#ffe3a6!important;letter-spacing:0!important}
+html body.j3 #modal:not(#_) .big{color:#ffcf5a!important;text-shadow:0 0 18px rgba(255,180,60,.55),0 2px 0 #6b4410!important}
+html body.j3 #modal:not(#_) .mbtns button{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#efe3cf!important;border-radius:12px!important}
+html body.j3 #modal:not(#_) .mbtns button.pri{background:linear-gradient(#f0cf8d,#c2903f)!important;border-color:#f6dda8!important;color:#231605!important}
+@media (max-height:480px) and (min-width:560px){html body.j3 #modal:not(#_) .box{width:min(560px,92vw)!important;max-width:none!important;padding:14px 18px!important}html body.j3 #modal:not(#_) .mbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}html body.j3 #modal:not(#_) .mbtns button{margin:0!important;height:44px!important}html body.j3 #modal:not(#_) .big{margin:4px 0!important;font-size:34px!important;line-height:1.1!important}}

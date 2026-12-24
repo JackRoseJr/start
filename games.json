@@ -4440,7 +4440,7 @@
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "3.1",
+      "version": "3.2",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
@@ -4448,6 +4448,8 @@
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot14.jpg", "Jewels Game: a rainbow star firing at every ruby on the board"],
+        ["games/play-something/art/shot15.jpg", "Jewels Game on a ring board, with the crystal cave behind"],
         ["games/play-something/art/shot11.jpg", "Klondike on the 3D table, with the traditional casino deck"],
         ["games/play-something/art/shot12.jpg", "Hold'em on red speed cloth, with clay chips in the pot"],
         ["games/play-something/art/shot13.jpg", "Blackjack, dealt and flipped in 3D"],
@@ -4462,11 +4464,11 @@
         ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with a real casino deck", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with a real casino deck", "Jewels Game: 27 cut stones in 3D, 200 levels", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],

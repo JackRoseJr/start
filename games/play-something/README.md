@@ -18,6 +18,7 @@ Everything shared by the games and the home screen lives in `src/`:
 | `covers.js` | Covers: a picture of the real game from `real/c/<id>.webp`, over a drawn label that shows if the picture is missing. Add one line to `C` and one picture for a new game |
 | `deck3.js`, `index3.json` | The casino deck: faces, engraved backs. Court cards are in `real/courts.json` |
 | `table3d.js` | The 3D card table (WebGL2). It reads where every card, pile and chip sits on the page and draws it as a lit object, so game code and input stay as they are. Without WebGL2 the flat table shows. `window.__t3._()` lists what it sees |
+| `jewel/` | Jewels Game, kept as source: `page.html`, `look.css`, `game.js` (rules, levels, controls) and `gems3d.js` (the cut stones, WebGL2). `build.py` packs them into the page. `tune.py` sets goals and moves for the 200 levels by letting a robot play them; run it after changing the rules |
 | `arcade.js`, `atlas.json` | Realistic drawing for the 15 arcade games, using the sprite sheets in `real/` |
 | `real.css`, `real.js` | Realistic materials for every table-top game: slate, felt, wood, steel, paper, dice, bulbs, keys |
 | `fx.js`, `fx.css` | In-game effects: particles, streaks, dice, roulette wheel, desktop sizing, number keys |
@@ -27,6 +28,9 @@ Everything shared by the games and the home screen lives in `src/`:
 | `slab.woff2` | Display font, a subset of Alfa Slab One (SIL Open Font License 1.1), renamed PS Slab |
 
  After editing, run `python3 src/build.py` to write them into `index.html`, then bump the version in `sw.js`.
+
+## How the gems are drawn
+Each cut stone in `src/jewel/gems3d.js` is a list of facet planes. When a level opens, a ray is traced through every pixel of every stone at the size it has on that screen (refraction, total internal reflection, distance travelled) and the result is kept in a texture. Each frame only looks up where the ray leaves the stone in a small lighting studio, so facets flash as the light moves and the picture is sharp on any screen. Polished domes, rocks, ore and dynamite are baked the same way as surfaces. Slow devices drop bloom, then samples, then resolution; without WebGL2, or with "3D gems" off, the drawn gems show. Nothing is downloaded for it except the cave backdrop (`real/jw-cave*.webp`, from `src/blender/cave.py`).
 
 ## Pictures for the realistic look
 `real/` holds the sprite sheets (`a-*`), landscapes (`b-*`), surfaces (`t-*`), single objects (`s-*`) and game covers (`c/`). If they cannot load, each game falls back to its drawn look. The Blender and packing scripts that made them are in `src/blender/`. They read and write a work folder at `/home/claude/work`; change that path to run them elsewhere. A new file in `real/` also needs adding to the offline list in `sw.js`.
