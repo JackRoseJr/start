@@ -1,0 +1,107 @@
+logo FARM
+code tarry
+band #ffbe2e
+frame #2f7d3a
+deep #8f2611
+icon sprout
+save The game saves every night when you go to bed, and whenever you go somewhere. It is kept in this browser. It also works offline.
+= story The Farm at the End of the Lane
+At the end of the lane there is a farm with nobody in it.
+Every spring the postmaster knocks, in case. Every spring he writes the same thing on the envelope, and carries it home again.
+This spring, somebody opened the door. It was you.
+It was a good farm, once. It fed the whole valley, one night every winter, all at one table. Then the roads went, one after another, and people stopped coming.
+" "Whoever you are:
+" I planted things here for forty years, and mostly the birds had them.
+" Best forty years anybody ever had.
+" Back soon."
+= quest Lay the Table
+fig 1 right
+There is a long table in the village square, with ten empty places. Each one asks for something from a different part of the year.
+Lay a place, and a road opens. Lay all ten, and then come to the square on the twenty-fifth of winter.
+$ There is no hurry. There is no last day, and the farm will not be taken away. Grow a pumpkin.
+# Before You Begin
+Pick one of ten people to be, name yourself and your farm, and choose the pet who will turn up on your step one morning.
+### Your First Day
+- Weeds, rocks and twigs come up with whatever tool you are holding.
+- Dig a square with the hoe, plant a seed, and give it a drink.
+- Water every day, unless it rains.
+- Pick what is ready. Put it in the red box by your door. Postmaster Tarry pays by morning.
+- Walk down to the village. They will pretend not to be curious.
+! The bag has a page called To do, with a small present for each thing on it.
+# Viewing the Screen
+screen 0
+1 5,5 Date, time and weather: A festival today is written underneath.
+2 83,5 Purse: What you have.
+3 95,5 Bag: Things, making, plans, people, the almanac and you.
+4 50,89 Energy: Tools use it up. Food and sleep put it back.
+5 50,95 Belt: The first ten pockets. The white one is in your hand.
+6 57,41 What the second button will do here: Pick, talk, open, milk, go in.
+# Using the Controller
+controls
+& Use what you are holding: Hold it down to go on digging, watering or planting.
+& Talk, pick, open, go in: A small label shows what it will do.
+& Eat: Only what you are holding.
+# A Year in the Valley
+Four seasons, twenty-eight days each. When the season turns, whatever is in the ground from the old one goes to sleep for good.
+| Season | Some of what grows |
+| Spring | Turnip, potato, peas, cauliflower, strawberry |
+| Summer | Tomato, corn, melon, blueberry, sunflower |
+| Autumn | Pumpkin, yam, grapes, beetroot, cranberries |
+| Winter | Frost kale, snowdrop, ice radish, winterberries |
+* sun A Day: Six in the morning until two at night. If you are still up at two, somebody will carry you home, and some coins will fall out on the way.
+* rain Weather: Rain waters everything for you, and brings up better fish. The wireless at home knows about tomorrow.
+* flag Festivals: Two in every season. The almanac has them marked, with everybody's birthday.
+# Animals
+fig 5 right
+The Stagehand builds coops and barns. Mother Haggle does not sell animals. She introduces them.
+- Pet them once a day. They add it up.
+- They go out to grass when it is dry, and stay in when it is wet or white. Then they need hay.
+- A silo turns cut grass into hay.
+- Buy a pail for milk and shears for wool.
+- A friendly animal gives better things.
+! Build a stable, and there is a pony in it.
+# Making Things
+The bag has a page for things you can make and put down: chests, fences, furnaces, sprinklers, bee boxes, presses, looms and more. You learn new ones as you get better at growing, tending, gathering, fishing and digging.
+Hold something a machine can use, face it, and press Use. Five ore and a piece of coal make a bar.
+Forewoman Dell turns bars into better tools. A copper hoe digs two squares at once. A star one digs nine.
+$ A kitchen needs a bigger house. Friends teach you recipes, and food made in a kitchen does more than fill you up.
+# Going Places
+screen 3 The road out of the farm leads to the map.
+1 50,30 You: Where you are standing.
+2 45,88 The place: What it is called, and how long the walk is.
+3 63,90 Go in: Or press Confirm.
+4 25,24 Home: It is always that way.
+There are eighteen places. Some of the roads are shut, and the sign at the end of each one says what would open it.
+## Under the Hill
+The mine at Kilnhollow is forty floors deep. Break every rock on a floor, and you will always find the way down. The lift stops at every fifth floor you have reached. Somebody large is waiting on every tenth.
+## On the Water
+fig 4 right
+Face the water, throw the line, and wait for the tug. Press at once. Then press each time the ring closes. Every place, season, hour and kind of weather has its own fish.
+# How to Win an Argument
+screen 2 Not everything in the valley is friendly. Fights take turns, but your hands stay busy.
+1 54,6 Stamps: A big foe's strength. When every one is cancelled, it is beaten.
+2 14,78 Your side: You, and up to two friends who came along.
+3 14,93 Breath: Specials use it. Guarding gets some back.
+4 86,77 Your turn: Attack, Special, Item or Guard.
+A ring closes on the target. Press as it touches the white circle, and the hit lands properly. Do the same when **they** attack, and you block.
+Timing can be set to relaxed, normal or strict.
+$ Ask a friend to come with you for the day. You need two hearts with them, and they go home at bedtime.
+# Everybody
+fig 6
+Fifty-one people live in the valley, and every one of them has a birthday, a favourite thing, and something they would rather not be given.
+- Talk to them once a day.
+- Two presents a week is friendly. Three is peculiar.
+- A present on a birthday counts four times.
+- The board in the square has requests on it. Keep your word.
+## Someone in Particular
+Some of them are single. When one of them has eight hearts, a bouquet says what you mean. When there are ten, and there is room in the house for two, a ring says the rest.
+fig 7
+# Hints
+- Quick feed makes a crop a quarter faster. Dig it in before you plant.
+- Scarecrows see off crows and mice. For the rest, use a stick.
+- A fruit tree wants a clear square all round it until it is grown.
+- Put bee boxes near flowers.
+- Do not sell the first of anything. The table may want it, and so may the Cabinet in Fennwick.
+- Five of your smaller friends will work on the farm, if you ask them and they like you.
+- The old bell in the wood likes a present now and then.
+- Days too short? Settings can make them longer.
