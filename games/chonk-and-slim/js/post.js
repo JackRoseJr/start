@@ -16,7 +16,7 @@ export class Post {
       vec3 tone(vec3 c){ float x=min(c.r,min(c.g,c.b)); float o=x<.08?x-6.25*x*x:.04; c-=o; float p=max(c.r,max(c.g,c.b)); if(p<.72) return c; float d=1.-.72; float n=1.-d*d/(p+d-.72); c*=n/p; float g=1.-1./(.18*(p-n)+1.); return mix(c,vec3(n),g); }
       void main(){ vec2 p=v; for(int i=0;i<2;i++) if(sh[i].w>.001){ vec2 q=(v-sh[i].xy)*vec2(asp,1.); float d=length(q); float k=exp(-pow((d-sh[i].z)*13.,2.))*sh[i].w; p-=q/(d+1e-3)*k*vec2(1./asp,1.)*.07; }
         vec2 e=v-.5; vec3 c; if(rad>.01){ c=vec3(0.); for(int i=0;i<6;i++) c+=texture2D(t,p-e*float(i)*rad*.022*dot(e,e)*4.).rgb; c/=6.; } else c=texture2D(t,p).rgb;
-        c+=texture2D(b1,p).rgb*.45+texture2D(b2,p).rgb*.55; c*=ex; float r=dot(e,e); c*=1.-r*.75; c=mix(c,c*vec3(.55,.62,1.05),dream*.5); c=tone(c); float l=dot(c,vec3(.25,.62,.13)); c=mix(vec3(l),c,1.02); c=mix(c,vec3(.75,.04,.06),hurt*smoothstep(.1,.5,r)*.85);
+        c+=texture2D(b1,p).rgb*.45+texture2D(b2,p).rgb*.55; c*=ex; float r=dot(e,e); c*=1.-r*.75; c=mix(c,c*vec3(.55,.62,1.05),dream*.5); c=tone(c); float l=dot(c,vec3(.25,.62,.13)); c=mix(vec3(l),c,1.05); c=mix(c,c*c*(3.-2.*c),.22); c*=mix(vec3(.94,.99,1.09),vec3(1.05,1.01,.94),smoothstep(.05,.7,l)); c=mix(c,vec3(.75,.04,.06),hurt*smoothstep(.1,.5,r)*.85);
         c=clamp(c,0.,1.); c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5); gl_FragColor=vec4(c+(g-.5)/255.,1.); }`);
     this.shocks = [{ t: 9 }, { t: 9 }]; this.glow = true;
   }
