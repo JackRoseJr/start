@@ -1,0 +1,100 @@
+logo WANDER / KITH
+code wander
+band #8a6a3a
+frame #56704a
+deep #26391f
+icon lantern
+save The game saves by itself in this browser. You can also choose Save now under Settings.
+warn Contains flashes of light during battles.
+= story Eight Dark Lamps
+Eight Lanterns once lit this country, one above each hall. On a clear night you could walk from the sea to the snow by them. Then, one by one, they went out.
+Nobody knows quite why. The people who buy songs in Highmarket know, but they never say what the songs are for. They call themselves **the Hush**.
+Kith can wake the Lanterns. A Kith is an animal, more or less. Some have fur and some have feathers, and some are three stones that agreed on something long ago. They only need somebody to walk with.
+" "Three of them want to meet you, dear.
+" Take your time. They have been practicing looking casual."
+Grandmother Osier lit her first Lantern a long time ago. She is waiting for you in the house with the glass dome.
+= quest Light All Eight
+fig 1 right
+Walk from town to town, make friends with wild Kith, and win a battle against the Keeper of each Lantern Hall. When a Keeper loses, the Lantern above the hall is lit.
+Light all eight and the Crown Road opens. At the top of it are four Wardens, a Champion, and something that sings.
+$ The **Next** box at the top left always tells you what to do, and the marker shows which way to go.
+# Before You Start
++ house Begin: In Fernhollow. Go to the house with the glass dome.
++ bottle The lamp oil: Fetch it from the Hearth house in Millbrook and bring it back. You get the whistle and the journal for it.
++ paw Your first Kith: Thistlet is Bloom, Kindlet is Ember and Dabblet is Tide. Your rival, Juno, takes the one that beats yours.
+## Settings worth knowing
+| Setting | What it does |
+| Detail | Lower it if the game runs slowly |
+| Always run | Run without holding the button |
+| Timed hits | Switch it off to play battles without the closing rings |
+| Battle pace | Relaxed, Normal or Fast |
+# Viewing the Screen
+screen 0
+1 7,4 Next: What to do now.
+2 92,12 Map: You are the arrow. The red dot is where you are going.
+3 92,26 Lanterns: One light for each that is lit.
+4 97,47 Marker: Which way, and how far.
+5 57,62 Your Kith: The first in your party walks beside you.
+# Using the Controller
+controls
+& Move: You walk in towns and indoors, and ease into a jog on the open road.
+& Run: Hold it down. There is a setting to run all the time.
+# Making Friends
+fig 3
+Wild Kith live in the tall grass, in caves and out at sea. You can see them before you meet them. Walk into one and it looks up.
+Tire it out first, but leave it standing. Then choose **Befriend**, hold out a treat, and press [A] or {E} each time a closing ring meets the circle. The Kith decides for itself.
++ bread Oat cake: Plain, and cheap.
++ honey Honey cake: Wild Kith trust you sooner.
++ star Star cake: For the wary ones.
++ moon Moon cake: There is only one. No Kith has ever refused it.
+! A Kith that is asleep, burnt, chilled or shocked is easier to befriend.
+# Battle
+fig 2
+You and your foe take turns. Bigger moves cost **Breath**, shown as drops beside your health. It comes back a little every turn, and many small moves are free.
+### What beats what
+| Kind | Strong against |
+| Ember | Bloom, Frost |
+| Tide | Ember, Stone |
+| Bloom | Tide, Stone |
+| Spark | Tide, Gale |
+| Stone | Ember, Spark, Gale |
+| Gale | Bloom, Gloom |
+| Frost | Bloom, Gale |
+| Gloom | Lumen, Wild |
+| Lumen | Gloom, Frost |
+Wild is strong against nothing, and does not mind.
+### In a bad way
+- **Burnt:** loses a little health each turn, and hits less hard.
+- **Chilled:** slowed down.
+- **Shocked:** sometimes cannot move.
+- **Asleep:** misses turns.
+# The Eight Halls
+fig 7
+Every hall is a puzzle with a Keeper at the end of it. The acolytes in between would like a word as well.
+@ hammer Mason Grett: Stone, in Cragfoot. He once waited nine days for a rock to say hello.
+@ wave Nerys Vale: Tide, in Rillhaven. Walk on the currents and they carry you.
+@ bolt Captain Tamsin Bolt: Spark, in Gullwharf. Ring the bells to open the gates.
+@ leaf Old Fennimore: Bloom, in Highmarket. He talks to his hedges.
+@ snow Ilse Rime: Frost, in Frostmere. On ice you slide until something stops you.
+@ wind Corwin Aloft: Gale, in Windspire. Mind the draught.
+@ fire Dame Kiln: Ember, on Cinder Key. Step on a colored ring to jump to its twin.
+@ moon The eighth Keeper: The dark hall in Millbrook. Nobody has seen its Keeper in years.
+# Places to Stop
++ bed Hearth house: Your Kith rest for nothing. There is a shop, and a barn for the ones you are not walking with.
++ lantern Lantern light: Once a Lantern is lit, choose a town you have visited on the map to travel there.
++ boat The skiff: Later on, walk into deep water and you sail.
+# Some Kith You May Meet
+- **Pipkite** hops everywhere, having decided that flying is showing off.
+- **Dimwing** is afraid of the dark, so it stays up to keep an eye on it.
+- **Fizzle** steals spoons to wind around its tail. Copper is best.
+- **Cairnhulk** stands at crossroads. If it points, it is right.
+- **Pinchle** waves at everybody. It is not waving.
+- **Slumbergarth** slept through three kingdoms, and is now on the road north of Palewick.
+There are forty in all. The journal fills itself in as you meet them.
+## Hints
+- Many Kith grow into something larger at the right level. The Kith page says when.
+- Put the Kith you want to train at the front.
+- A Keeper usually has one weak side. Look at the hall and guess.
+- Knock on doors. Hardly anybody answers, but it is worth it for what they say.
+- After the Champion, listen. Something is still singing above Crownlight.
+- The volcano is called Gerald.
