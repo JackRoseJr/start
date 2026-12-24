@@ -36,7 +36,7 @@ window.PhoneView = (() => {
   function build(title) {
     const { face, bump, over } = places(), more = [...over.map(k => [k.b, k.name]), ...(conf.more || [])], out = '<button type="button" tabindex="-1" class="p-key p-dot" data-exit aria-label="Back to the library">' + ICON.back + '</button>', pause = conf.pause === null ? '' : small(conf.pause || 'START', 'Pause', ICON.pause);
     const v = conf.view, view = v ? (v[1] && v[2] ? small(v[1], v[2] + ' out', ICON.minus) : '') + (v[2] && v[1] ? small(v[0], v[2], ICON.plus) : v[2] ? small(v[0], v[2]) : small(v[0], 'Next view', ICON.view)) : '';
-    const half = Math.ceil((more.length - (v ? v[1] ? 2 : 1 : 0) + (conf.look2 ? 1 : 0)) / 2), pills = l => l.map(k => small(k[0], k[1])).join('');
+    const half = Math.min(bump.LT || bump.LB ? 2 : 9, Math.ceil((more.length - (v ? v[1] ? 2 : 1 : 0) + (conf.look2 ? 1 : 0)) / 2)), pills = l => l.map(k => small(k[0], k[1])).join('');
     const faces = FACE.filter(f => face[f]).map(f => { const k = face[f], g = /^[A-Z0-9]{1,2}$/.test(k.b) && !/^UP$/.test(k.b) ? k.b : f; return btn(k.b, 'p-round p-at-' + f.toLowerCase(), `<i>${esc(g)}</i><b>${esc(k.name)}</b>`, k.name, k.stay); }).join('');
     const bumps = l => { const h = l.filter(b => bump[b]).map(b => btn(b, 'p-bump', `<i>${b}</i><b>${esc(bump[b].name)}</b>`, bump[b].name, bump[b].stay)).join(''); return h ? `<div class="p-bumps">${h}</div>` : ''; };
     const left = !conf.move ? '' : conf.move === 'arrows' || conf.move === 'four' ? cross : stick(conf.move === 'steer' ? 'x' : 'xy');
