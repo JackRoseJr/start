@@ -1,4 +1,4 @@
-/* Find anything: sections, lessons, songs, chords, scales, exercises and jam tracks from one box (Ctrl+K or /) */
+/* Find anything: sections, lessons, songs, chords, scales, exercises, jam tracks and strums from one box (Ctrl+K or /) */
 (function () {
   let ov = null;
   function items() {
@@ -10,6 +10,7 @@
     const st = Store.get('scaleState', {}); (window.SCALES || []).forEach((s) => ['C', 'D', 'E', 'G', 'A'].forEach((k) => add('Scale', `${k} ${s.name}`, s.use, () => { Store.set('scaleState', Object.assign({ labels: 'notes' }, st, { scale: s.id, root: Theory.pcFromName(k), pos: 0 })); again('scales'); })));
     (window.TAB_EX || []).forEach((t) => add('Exercise', t.title, t.level, () => { Store.set('tabEx', t.id); again('tabs'); }));
     (window.JAM_SONGS || []).forEach((j) => add('Jam', j.title, Band.STYLES[j.style].name, () => { Store.set('jamDraft', j); again('jam'); }));
+    StrumPatterns.groups.forEach((g) => g.list.forEach((p) => add('Strum', p.name, `${g.name}, ${p.level.toLowerCase()}`, () => { Store.set('strumOpen', p.id); again('rhythm'); }, `${g.name} strumming pattern ${p.steps.replace(/\./g, '')}`)));
     return out;
   }
   const again = (id) => { if (App.current && App.current.id === id) App.show(id); else App.go(id); };
