@@ -99,6 +99,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **HomeFix 3D** Five house calls a day, or 400 jobs at your own pace | Work simulators | `games/3d-sims/homefix3d/` |
 |  | **The Hundred Nodes** A platformer in glowing text, with 100 worlds and 1,000 levels | Platformers | `games/hundred-nodes/` |
 | **I** | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | Platformers | `games/inkbound/` |
+|  | **Inkbound 4K** Inkbound again, with every page, creature and map modelled in 3D and drawn for 4K screens | Platformers | `games/inkbound-4k/` |
 |  | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | Action and strategy | `games/iron-perimeter/` |
 | **J** | **Jingle Jungle Jam** A clay Christmas platformer with six heroes and five worlds | Platformers, Christmas | `games/jingle-jungle-jam/` |
 | **K** | **Kart Kingdom** Race, drift and throw things round eight tracks | Racing | `games/kart-kingdom/` |
@@ -183,7 +184,7 @@ Keep `library/` beside `index.html`: it holds the shelf's lettering. `games/shar
 
 The four cosy pet games and Manufacturing Point draw their icons from `games/shared/fonts/` (Noto Emoji, SIL Open Font License 1.1), so keep that folder.
 
-The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day uses the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
+The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day and Inkbound 4K use the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
 
@@ -304,7 +305,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 - Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It carries its own copy of three.js (MIT, `games/apex-rally/vendor/three/`).
 - Time Served is produced by Jack Orville Rose Jr. Its copy of three.js and its license are in `games/time-served/vendor/`. Its lettering is Public Sans, under the SIL Open Font License 1.1, in `games/time-served/fonts/`. Its characters are fictional, and its state rules and facility details are approximations.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. A Walk in the Woods carries its own copy inside `living.js`, with the source and license in `games/walk-in-the-woods/source/`. Rally!! keeps a copy in its `vendor/` folder as backup; FreePlay runs entirely from the copy in its own; Wild and Olly Olly Oxen Free load their copies first and only fall back to the CDN. Olly Olly Oxen Free also carries its own fonts, with licenses, in `games/oxen-free/fonts/`. When the browser refuses 3D graphics it draws itself on the processor instead (`js/soft.js` and `js/paint.js`, sharing the work between processor cores); add `?soft` to its address to see that picture.
-- Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
+- Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License. Inkbound 4K uses the same engine file and lettering; its pictures were modelled and rendered in Blender.
 - Living Rough is produced by Jack Orville Rose Jr and built with [Three.js](https://threejs.org) (MIT, `games/living-rough/vendor/`). Its lettering is Barlow, Barlow Condensed and Kalam, under the SIL Open Font License.
 - FreePlay's star data is adapted from [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD), and its lettering is Bungee and Familjen Grotesk, under the SIL Open Font License. Full texts are in `games/freeplay/LICENSES.txt`. Its surface textures in `games/freeplay/tex/` were made for it in code. It does its own surfaces and light, so it does not load Truelight.
 - Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.

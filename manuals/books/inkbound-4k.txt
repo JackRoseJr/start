@@ -1,0 +1,70 @@
+logo INK / BOUND 4K
+code inkbound-4k
+band #1c3c9c
+frame #6a4a2e
+deep #14225c
+icon pencil
+save Your pages, brushes and grades are kept in this browser, apart from the first Inkbound.
+= story The Page Behind the Page
+A writer left a notebook shut on a desk, with the pen beside it and one drop of ink still in the nib.
+The drop fell. It landed on paper, or that was what it looked like. When it opened its eyes there was grass, and a wall of wet blue stone, and an orchard going back as far as anybody could see. The writer had only sketched it. The story had gone on without him.
+The drop decided to be called Naught.
+Then the edge of the orchard went soft and pink, and began to come off in crumbs.
+" "WHAT a lovely clean margin," said the Smudge.
+" "It isn't a margin. It's a tree."
+" "Not for long."
+= quest Draw Your Own Way Across
+fig 5 right
+Run, jump and draw. Every line is solid until it drips away. There are 42 pages in seven chapters, and somebody large at the end of each one.
+The trees, houses and windmills on your way are still pencil. Walk past, and they turn real.
+$ Draw in mid-air and time slows down. You nearly always have longer than you think.
+# Viewing the Screen
+screen 0
+1 13,6 The pen: How much ink you have left. It fills up again.
+2 31,7 Golden drops: Three are hidden on every page.
+3 38,6 Beads: Picked up on this page, and how many there are.
+4 67,6 Time: For your grade.
+5 80,6 Brush: The one you are holding.
+6 90,6 Eraser: Rubs out your own lines.
+7 47,68 Naught: Halfway over, on a bridge he drew himself.
+# Using the Controller
+controls
+& Draw: Hold it and aim. Let go when the line is long enough.
+& Ink dash: You learn it after the first boss. It goes straight through enemies.
+& Throw a doodle: For things that are too spiky to stomp.
+# Twelve Ways to Draw a Line
+Two new brushes come with every chapter. Each one is made of something different.
++ pencil Pencil and Chalk: Cheap and dusty. Chalk crumbles once you have stood on it.
++ brush Marker: Fat, slow to fade, and thirsty.
++ spring Crayon: Waxy. You bounce off it.
++ star Glitter Pen: Stand on it and golden drops come to you.
++ flag Highlighter: You can jump up through it and land on top.
+Your line has colours and patterns too. Look in the pen case.
+# Creatures of the Margin
+@ block Crosshatch: A crate of wire and tape. Takes two hits.
+@ gear Burnisher: A steel ball, so stomps slide right off. Three doodles.
+@ bird Featherlings: Pink fluff on wings. There is never only one.
+@ bug Scumbler: Hangs from the ceiling and waits for you to walk under it.
+@ s2:23,64,18 The Smudge: Teeth, now. It did not have those before.
+# The Seven Chapters
+| Chapter | What is waiting |
+| The Margins | The Big Smudge, in a crown |
+| Thorny Footnotes | Thorn Quill |
+| The Smudged Pages | The Featherstorm |
+| Chapter Break | The Hatch General |
+| Tight Lines | Crosshatch Colossus |
+| Mixed Media | The Scribble Storm |
+| The Final Draft | The Smudge |
+fig 1
+# Other Pages
+| Mode | What it is |
+| Runaway | The Smudge is right behind you, for ever |
+| Daily run | The same pages for everybody that day |
+| Ghosts | Your best run, beside you |
+# How Sharp Is Your Screen?
+Picture size in Settings can be 720p, 1080p, 1440p or 4K (3840 by 2160). Auto uses the size of your own screen, and steps down by itself if the computer cannot keep up.
+## Hints from the margin
+- Run along a downhill line and you go faster than you can run.
+- A line over your head stops what is falling on it. It will not stop it for long.
+- If you are falling, draw first and think afterwards.
+! A page can be started again at any moment. Nobody saw.
