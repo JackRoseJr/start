@@ -6180,13 +6180,17 @@
         "realistic",
         "endless",
         "arcade",
-        "offline"
+        "offline",
+        "snow",
+        "tulips",
+        "windmill",
+        "rocket"
       ],
       "genres": [
         "Arcade",
         "Crossing"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-23",
       "input": [
         "Controller",
@@ -6238,20 +6242,44 @@
         ],
         [
           "games/first-warm-rain/art/shot11.jpg",
-          "Barns and a green ditch in Stubble Fields"
+          "The Drive-in, with a film playing to a field of empty cars"
         ],
         [
           "games/first-warm-rain/art/shot12.jpg",
+          "Rafts and canal boats in the Tulip Fields"
+        ],
+        [
+          "games/first-warm-rain/art/shot13.jpg",
+          "Snowcats and meltwater on Glacier Road"
+        ],
+        [
+          "games/first-warm-rain/art/shot14.jpg",
+          "The big tree at the Winter Market"
+        ],
+        [
+          "games/first-warm-rain/art/shot15.jpg",
+          "Great dishes turning on Listening Hill"
+        ],
+        [
+          "games/first-warm-rain/art/shot16.jpg",
+          "The lit window at Old Chapel"
+        ],
+        [
+          "games/first-warm-rain/art/shot17.jpg",
+          "Sunrise at Birch Lake, where the walk ends"
+        ],
+        [
+          "games/first-warm-rain/art/shot18.jpg",
           "The valley, and the rings earned so far"
         ]
       ],
       "about": [
         "On the first warm, rainy night of spring, salamanders walk to the pools where they were born. Tonight the chemical works up the valley has burst, the swamp is burning green, and there are roads in the way.",
         "You lead the line. Lie flat and a car passes right over you, because only the tyres can hurt. If the leader is lost, the next one takes over. Wake the sleepers beside the pale foxfire and bring as many home as you can.",
-        "Cross country blacktop, conveyor belts, rail lines, a quarry, a container port, an airfield and a snowy pass. Every place has its own machines and its own spill, and clean rain puddles are the only thing that heals your skin."
+        "Country blacktop, conveyor belts, a quarry, a container port, an airfield, a drowned village, tulip fields, a glacier road, a rocket pad and a winter market. Every place has its own machines and its own spill, and clean rain puddles are the only thing that heals your skin."
       ],
       "features": [
-        "64 crossings in 16 places",
+        "164 crossings in 41 places",
         "Long Night endless mode",
         "Five salamanders to lead with",
         "Lie flat under cars and trains",

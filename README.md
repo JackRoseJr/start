@@ -50,7 +50,7 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
 |  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
 | **E** | **Ember Sky** Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens | Action and strategy | `games/ember-sky/` |
-| **F** | **First Warm Rain** Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean pool: 64 crossings in 16 places | Arcade and collections | `games/first-warm-rain/` |
+| **F** | **First Warm Rain** Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean lake: 164 crossings in 41 places | Arcade and collections | `games/first-warm-rain/` |
 |  | **FreePlay** A 28-floor arcade tower with a kart track out front | Arcade and collections, Walking and exploring | `games/freeplay/` |
 |  | **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | Platformers | `games/frizz/` |
 | **G** | **Gatepost 83** Squeeze a 1983 rally coupe through stone gates on thirty stages of tarmac, gravel and snow | Racing | `games/gatepost-83/` |

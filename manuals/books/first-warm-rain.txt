@@ -21,7 +21,7 @@ $ The line is your lives. If the leader is lost, the next one leads from where i
 # Before You Start
 | Choose | For |
 | Start walking | The next crossing you have not finished |
-| The valley | Any place, and the rings you have earned |
+| The valley | Any of the 41 places, and the rings you have earned |
 | Long Night | One crossing after another until the line is gone |
 | Who leads | Which salamander goes first |
 The first crossing in every place is open from the start. Finish one to open the next.
@@ -47,6 +47,8 @@ Only the tyres are deadly. The dark bands on the road show where they run, so st
 + train Trains: A horn, three seconds, then steel. Flat, between the rails, is safe.
 + plane Planes: Mind the nose wheel. It runs down the middle.
 + brush Sweepers and ploughs: They clear the whole lane. Do not be in it.
++ car Race cars: Too low to lie under. Wait for the gap behind the pack.
++ cart Scooters: One line of tyre, not two. Step to the side of it.
 # The Spill
 + bottle Sludge: Burns skin fast. Lunge from log to log and mound to mound.
 + wind Vents: They hiss first, then they blow. Count it out.
@@ -80,11 +82,40 @@ Owls and herons see movement. Lie flat until they lose interest. An owl also los
 | Tram City | Low taxis, quiet trams |
 | Lighthouse Fen | Herons in the fog |
 | High Pass | Snow ploughs and loose ice |
+# Past Cold Spring
+The young ones stay at Cold Spring. The rest of the line walks on, through twenty-five more places, to the lake.
+| Place | Look out for |
+| Ferry Landing | Fuel on the slip, and wide slow barges |
+| Drowned Village | Loose doors. They float |
+| Salt Pans | Pink brine and no cover |
+| Wind Ridge | A turbine blade on a very long truck |
+| Solar Field | Low, quick service carts |
+| Glasshouse Row | Feed in the drains |
+| Scrapyard | Car carriers and loaders |
+| Dam Road | Logs coming over the spillway |
+| Power Station | Coal trains and ash belts |
+| The Drive-in | Everyone leaving at once |
+| Truck Stop | Three lanes of semis |
+| Stadium Night | Long, low buses |
+| Mill Canal | Scooters, and dye in the canal |
+| Covered Bridge | A river full of logs |
+| Tea Hills | Scooters in the mist |
+| Tulip Fields | Canals between the rows |
+| Hot Springs | Vents, everywhere |
+| Glacier Road | Snowcats |
+| Listening Hill | Owls, and carts all night |
+| Launch Site | The crawler |
+| Dry Dock | Carriers that are all legs |
+| Old Chapel | Headlights through the stones |
+| Speedway | Race cars |
+| Winter Market | Ploughs and trams |
+| Birch Lake | Nothing you have not met before |
 fig 4
 # Hints From the Night Walk
 - Read the headlights, not the cars. They reach you first.
 - Cross behind a truck. The road is empty there.
 - Wake sleepers early. A long line is a lot of second chances.
+- Listen at the Speedway. You hear a race car well before you see it.
 - Stop at every clean puddle. The next one may be a long way off.
 - The line waits at the kerb by itself. Do not rush them.
 fig 7
