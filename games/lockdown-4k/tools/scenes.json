@@ -1,0 +1,503 @@
+{
+ "title": {
+  "js": "__ashen.Game.switchTo('Title',{})",
+  "n": 200
+ },
+ "home_day": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw'])A.Run.add(run,k,6);run.day=3;A.Game.switchTo('HomeDay',{})",
+  "n": 200
+ },
+ "home_night": {
+  "js": "const A=__ashen;A.Flow.start('door')",
+  "n": 160
+ },
+ "pharmacy": {
+  "js": "const A=__ashen;A.FREE.d().site='pharmacy';A.FREE.sortie()",
+  "n": 160
+ },
+ "market": {
+  "js": "const A=__ashen;A.FREE.d().site='market';A.FREE.sortie()",
+  "n": 160
+ },
+ "metro": {
+  "js": "const A=__ashen;A.FREE.d().site='metro';A.FREE.sortie()",
+  "n": 160
+ },
+ "bridge": {
+  "js": "const A=__ashen;A.FREE.d().site='bridge';A.FREE.sortie()",
+  "n": 160
+ },
+ "church": {
+  "js": "const A=__ashen;A.FREE.d().site='church';A.FREE.sortie()",
+  "n": 160
+ },
+ "walk0": {
+  "js": "__ashen.Game.switchTo('Walk',{lvl:0,free:true})",
+  "n": 20,
+  "js2": "const s=__ashen.Game.scene;s.P.x=s.L.solids[1]?Math.max(420,s.L.solids[0].x+300):420;s.P.y=300;s.P.vx=90;",
+  "n2": 70
+ },
+ "walk12": {
+  "js": "__ashen.Game.switchTo('Walk',{lvl:12,free:true})",
+  "n": 20,
+  "js2": "const s=__ashen.Game.scene;s.P.x=s.L.solids[1]?Math.max(420,s.L.solids[0].x+300):420;s.P.y=300;s.P.vx=90;",
+  "n2": 70
+ },
+ "walk23": {
+  "js": "__ashen.Game.switchTo('Walk',{lvl:23,free:true})",
+  "n": 20,
+  "js2": "const s=__ashen.Game.scene;s.P.x=s.L.solids[1]?Math.max(420,s.L.solids[0].x+300):420;s.P.y=300;s.P.vx=90;",
+  "n2": 70
+ },
+ "walk34": {
+  "js": "__ashen.Game.switchTo('Walk',{lvl:34,free:true})",
+  "n": 20,
+  "js2": "const s=__ashen.Game.scene;s.P.x=s.L.solids[1]?Math.max(420,s.L.solids[0].x+300):420;s.P.y=300;s.P.vx=90;",
+  "n2": 70
+ },
+ "walk45": {
+  "js": "__ashen.Game.switchTo('Walk',{lvl:45,free:true})",
+  "n": 20,
+  "js2": "const s=__ashen.Game.scene;s.P.x=s.L.solids[1]?Math.max(420,s.L.solids[0].x+300):420;s.P.y=300;s.P.vx=90;",
+  "n2": 70
+ },
+ "marketmode": {
+  "js": "const A=__ashen;A.Game.run=A.FREE.run('endless','marta',{});A.Game.switchTo('Market',{mode:'market'})",
+  "n": 120
+ },
+ "cut": {
+  "js": "const A=__ashen;A.Game.switchTo('Cutscene',{script:A.CUTS.intro,title:'LockDown',next:()=>{}})",
+  "n": 240
+ },
+ "prep": {
+  "js": "__ashen.Game.switchTo('CharacterPrep',{})",
+  "n": 60
+ },
+ "modes": {
+  "js": "__ashen.Game.switchTo('ModeSelect',{})",
+  "n": 60
+ },
+ "profile": {
+  "js": "__ashen.Game.switchTo('Profile',{})",
+  "n": 60
+ },
+ "wardrobe": {
+  "js": "__ashen.Game.switchTo('Wardrobe',{})",
+  "n": 60
+ },
+ "jail_county": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jail_riverside": {
+  "js": "const A=__ashen;A.Save.s.podFac='riverside';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jail_armoury": {
+  "js": "const A=__ashen;A.Save.s.podFac='armoury';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jail_northgate": {
+  "js": "const A=__ashen;A.Save.s.podFac='northgate';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jail_harbour": {
+  "js": "const A=__ashen;A.Save.s.podFac='harbour';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "dawn": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;for(const s of run.surv)s.present=s.present;A.Game.switchTo('DawnReport',{rep:{day:3,phase:run.phase||0,diary:'We kept the stove alive with a chair leg and a bad novel. Nobody asked which one was missed more.',lines:['Marta came home with cold hands.','WARNING: water is low.'],loot:{can:2,cloth:1},awards:[],embers:4,night:3}})",
+  "n": 120
+ },
+ "storymap": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;A.Game.switchTo('StoryMap',{})",
+  "n": 120
+ },
+ "field": {
+  "js": "__ashen.Game.switchTo('FieldGuide',{})",
+  "n": 120
+ },
+ "credits": {
+  "js": "__ashen.Game.switchTo('Credits',{next:()=>{}})",
+  "n": 300
+ },
+ "settings": {
+  "js": "__ashen.Game.switchTo('Settings',{})",
+  "n": 60
+ },
+ "panel": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;A.Game.switchTo('Panel',{next:()=>{}})",
+  "n": 120
+ },
+ "walkmenu": {
+  "js": "__ashen.Game.switchTo('WalkMenu',{})",
+  "n": 120
+ },
+ "unlocked": {
+  "js": "__ashen.Game.switchTo('Unlocked',{})",
+  "n": 60
+ },
+ "nightdoor": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;A.Game.switchTo('NightHome',{rules:'raid1',onDone:()=>{}})",
+  "n": 160
+ },
+ "walkint": {
+  "js": "__ashen.Game.switchTo('WalkInterlude',{lvl:3,free:true})",
+  "n": 160
+ },
+ "ending": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;A.Game.switchTo('Ending',{ending:Object.keys({everyone:1})[0],win:true,next:()=>{}})",
+  "n": 160
+ },
+ "interlude": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;A.Game.switchTo('Interlude',{title:'Course 1 cleared',lines:['Tries left: 2'],opts:[{l:'Next course',fn:()=>{}}]})",
+  "n": 160
+ },
+ "results": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw','bread','candle','bandage','book'])A.Run.add(run,k,4);run.day=3;A.Game.switchTo('Results',{win:true,mode:'endless',score:100,lines:['ok'],surv:run.surv})",
+  "n": 160
+ },
+ "cut1": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=0",
+  "n": 60
+ },
+ "cut2": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=1",
+  "n": 60
+ },
+ "cut3": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=2",
+  "n": 60
+ },
+ "cut4": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=3",
+  "n": 60
+ },
+ "cut5": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=4",
+  "n": 60
+ },
+ "cut6": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=5",
+  "n": 60
+ },
+ "cut7": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=6",
+  "n": 60
+ },
+ "cut8": {
+  "js": "const A=__ashen;const ks=['river','coats','list','magpies','building','candle','snow','thaw','landing'];A.Game.switchTo('Cutscene',{script:ks.map(k=>['narr','A panel.',k]),title:'LockDown',next:()=>{}});A.Game.scene.i=7",
+  "n": 60
+ },
+ "wi0": {
+  "js": "__ashen.Game.switchTo('WalkInterlude',{lvl:1,free:true})",
+  "n": 150
+ },
+ "wi1": {
+  "js": "__ashen.Game.switchTo('WalkInterlude',{lvl:12,free:true})",
+  "n": 150
+ },
+ "wi2": {
+  "js": "__ashen.Game.switchTo('WalkInterlude',{lvl:25,free:true})",
+  "n": 150
+ },
+ "wi3": {
+  "js": "__ashen.Game.switchTo('WalkInterlude',{lvl:37,free:true})",
+  "n": 150
+ },
+ "jt2": {
+  "js": "const A=__ashen;A.Save.s.podFac='riverside';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=2;s.st.me.x=430;s.st.me.y=170;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jt5": {
+  "js": "const A=__ashen;A.Save.s.podFac='riverside';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=5;s.st.me.x=430;s.st.me.y=170;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jt6": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=6;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jt7": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=7;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jt8": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=8;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jt9": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=9;s.st.me.x=600;s.st.me.y=380;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jcell": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=2;s.st.me.x=420;s.st.me.y=60;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jarm2": {
+  "js": "const A=__ashen;A.Save.s.podFac='armoury';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=1180;s.st.me.y=470;",
+  "n2": 200,
+  "ms": 900
+ },
+ "jt9b": {
+  "js": "const A=__ashen;A.Save.s.podFac='county';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=9;s.st.me.x=1200;s.st.me.y=400;",
+  "n2": 200,
+  "ms": 900
+ },
+ "s_pharmacy": {
+  "js": "const A=__ashen;A.FREE.d().site='pharmacy';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_market": {
+  "js": "const A=__ashen;A.FREE.d().site='market';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_metro": {
+  "js": "const A=__ashen;A.FREE.d().site='metro';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_school": {
+  "js": "const A=__ashen;A.FREE.d().site='school';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_apartments": {
+  "js": "const A=__ashen;A.FREE.d().site='apartments';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_hospital": {
+  "js": "const A=__ashen;A.FREE.d().site='hospital';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_church": {
+  "js": "const A=__ashen;A.FREE.d().site='church';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_bridge": {
+  "js": "const A=__ashen;A.FREE.d().site='bridge';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_lockup": {
+  "js": "const A=__ashen;A.FREE.d().site='lockup';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_bakery": {
+  "js": "const A=__ashen;A.FREE.d().site='bakery';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_laundromat": {
+  "js": "const A=__ashen;A.FREE.d().site='laundromat';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_library": {
+  "js": "const A=__ashen;A.FREE.d().site='library';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_garage": {
+  "js": "const A=__ashen;A.FREE.d().site='garage';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_clinic": {
+  "js": "const A=__ashen;A.FREE.d().site='clinic';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_hotel": {
+  "js": "const A=__ashen;A.FREE.d().site='hotel';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_warehouse": {
+  "js": "const A=__ashen;A.FREE.d().site='warehouse';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_cinema": {
+  "js": "const A=__ashen;A.FREE.d().site='cinema';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_firehouse": {
+  "js": "const A=__ashen;A.FREE.d().site='firehouse';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_glasshouse": {
+  "js": "const A=__ashen;A.FREE.d().site='glasshouse';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_tramdepot": {
+  "js": "const A=__ashen;A.FREE.d().site='tramdepot';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_bookshop": {
+  "js": "const A=__ashen;A.FREE.d().site='bookshop';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_florist": {
+  "js": "const A=__ashen;A.FREE.d().site='florist';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_tailor": {
+  "js": "const A=__ashen;A.FREE.d().site='tailor';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_pub": {
+  "js": "const A=__ashen;A.FREE.d().site='pub';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_barber": {
+  "js": "const A=__ashen;A.FREE.d().site='barber';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_gym": {
+  "js": "const A=__ashen;A.FREE.d().site='gym';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_pool": {
+  "js": "const A=__ashen;A.FREE.d().site='pool';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_observatory": {
+  "js": "const A=__ashen;A.FREE.d().site='observatory';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_lighthouse": {
+  "js": "const A=__ashen;A.FREE.d().site='lighthouse';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_ferry": {
+  "js": "const A=__ashen;A.FREE.d().site='ferry';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_ropeworks": {
+  "js": "const A=__ashen;A.FREE.d().site='ropeworks';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_brewery": {
+  "js": "const A=__ashen;A.FREE.d().site='brewery';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_cannery": {
+  "js": "const A=__ashen;A.FREE.d().site='cannery';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_theatre": {
+  "js": "const A=__ashen;A.FREE.d().site='theatre';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_courthouse": {
+  "js": "const A=__ashen;A.FREE.d().site='courthouse';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_crypt": {
+  "js": "const A=__ashen;A.FREE.d().site='crypt';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_roofgardens": {
+  "js": "const A=__ashen;A.FREE.d().site='roofgardens';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_signalbox": {
+  "js": "const A=__ashen;A.FREE.d().site='signalbox';A.FREE.sortie()",
+  "n": 160
+ },
+ "s_bunkerhall": {
+  "js": "const A=__ashen;A.FREE.d().site='bunkerhall';A.FREE.sortie()",
+  "n": 160
+ },
+ "a_title": {
+  "js": "const A=__ashen;A.Game.ov.length=0;A.Game.switchTo('Title',{});",
+  "n": 400,
+  "js2": "const A=__ashen;const s=A.Game.scene;if(s.menu)s.menu.render=()=>{};s.tip='';for(let i=0;i<14;i++){A.Game.update(1/60);A.Game.render();}",
+  "n2": 90
+ },
+ "a_pharmacy": {
+  "js": "const A=__ashen;A.FREE.d().site='pharmacy';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+190;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_hotel": {
+  "js": "const A=__ashen;A.FREE.d().site='hotel';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+230;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_church": {
+  "js": "const A=__ashen;A.FREE.d().site='church';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+190;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_theatre": {
+  "js": "const A=__ashen;A.FREE.d().site='theatre';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+190;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_metro": {
+  "js": "const A=__ashen;A.FREE.d().site='metro';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+190;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_bakery": {
+  "js": "const A=__ashen;A.FREE.d().site='bakery';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+190;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_glasshouse": {
+  "js": "const A=__ashen;A.FREE.d().site='glasshouse';A.FREE.sortie()",
+  "n": 120,
+  "js2": "const A=__ashen;const w=A.Game.scene.w,m=w.surv[0];m.x=m.x;const L=w.L.lights.filter(l=>l.f===m.f&&l.on!==false).sort((a,b)=>Math.abs(a.x-700)-Math.abs(b.x-700))[0]; if(L)m.x=L.x-40; const n=(w.npcs||[]).find(q=>!q.dead); if(n){n.x=m.x+190;n.f=m.f;n.y=m.y;n.face=1;} A.Game.ov.length=0;",
+  "n2": 70
+ },
+ "a_home": {
+  "js": "const A=__ashen;const run=A.Game.run=A.FREE.run('endless','marta',{});for(const id in A.UPGRADES)run.up[id]=1;for(const k of ['can','water','wood','parts','cloth','fuel','raw'])A.Run.add(run,k,6);run.day=3;A.Game.switchTo('HomeDay',{})",
+  "n": 60,
+  "js2": "const A=__ashen;const w=A.Game.scene.w;A.Game.ov.length=0;w.surv[0].x=330;",
+  "n2": 40
+ },
+ "a_jail": {
+  "js": "const A=__ashen;A.Save.s.podFac='riverside';A.Save.s.podWho='marta';A.Game.ov.length=0;A.Game.switchTo('Pod',{kind:'mode',who:'marta'})",
+  "n": 60,
+  "js2": "const A=__ashen;A.Game.ov.length=0;const s=A.Game.scene;s.picked=true;s.st.me.t=1;s.st.me.x=700;s.st.me.y=300;const T=[[560,250,1.4],[840,250,1.7],[600,420,-1.2],[960,330,3]];s.st.people.filter(n=>n.t===1).slice(0,4).forEach((n,i)=>{n.x=T[i][0];n.y=T[i][1];});",
+  "n2": 200,
+  "ms": 900
+ }
+}

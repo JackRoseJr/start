@@ -1,0 +1,68 @@
+logo LOCK / DOWN // The 4K edition
+code lock4k
+band #a88f62
+frame #5c6a72
+deep #2d3b45
+icon candle
+warn This game is about a city under siege. It has hunger, loss, prison and danger in the dark.
+save The game is saved at every dawn, in this browser, apart from the original LockDown. Settings can save everything to a file, so you can carry it to another computer.
+= story One Landing, One Pot of Soup
+The river city of Greywater is under siege, and the winter has only just started. In a lopsided apartment block, the people of one landing have knocked on each other's doors and decided to share their soup.
+There is Marta, who still keeps the list of names from the school. There is Dov, who built the stairs. Ines was a courier and knows which fences have holes. Toby draws everyone, in colour. Granny has a notebook with every soup she has named this winter, and a star rating for each. Most have one star.
+" "Honesty," she says,
+" "is the last spice."
+By day they cook, mend and answer the door. By night one of them puts on the soft shoes and goes out.
+= quest Keep the Candle Lit
+fig 5 right
+Bring your landing through the winter, one day at a time.
+**By day** you run the flat. Cook, repair, comfort the sad ones and decide who gets let in.
+**By night** one neighbour slips out to search dark buildings for food, water, fuel and medicine, and tries to be home before dawn.
+$ People matter more than things. A cold, frightened neighbour is no use to anyone, and that includes the one you send out.
+# Before You Start
+Choose **Story** for the thirty days, or open **Modes** for other ways to spend a winter. There are 24 in all.
+| Mode | What it is |
+| Story | Five chapters, thirty days |
+| The Long Walk | Fifty platforming levels through the drowned streets |
+| Hold the Door | Keep them on the other side of it |
+| Lights Out | Five streets, and every lamp a witness |
+| Jail | Forty-eight hours, or a whole year |
+| Quiet winter | Keep the candle lit, with less to fear |
+Up to four can play on one screen. Settings has pages for sound, controls, comfort and accessibility.
+# Viewing the Screen
+screen 0 This is a night out. The day screen shows the whole flat instead.
+1 12,8 Who is out: Health, and small marks for hunger, thirst, cold and mood.
+2 50,13 Your task: What you are trying to do.
+3 27,90 Wanted: Something a neighbour at home would love to have.
+4 48,67 A lamp: It lights you up too. Throw something to put it out.
+5 58,70 Patrol: The cone is what they can see. Stay out of it.
+6 8,89 Noise and Seen: How loud you are, and how visible.
+7 8,95 Lamp and Pack: Battery left, and how full your bag is.
+## Picture settings
+Settings has **Visual style** and **Resolution**. Automatic starts at 4K on a computer and steps down by itself if the machine is struggling. If you would rather set it, 1440p and 1080p are the next steps down.
+# Using the Controller
+controls
+& Put out a lamp: Crouch, aim, then throw. The dark is yours.
+& Throw or swing: A thrown thing bangs, and sends every guard running to look.
+# A Night Out
+## Light
+Floors, walls and closed doors stop light. Open doors and hatches let it through. A lamp you put out stays out, and what they cannot see they cannot chase.
+## Noise
+Walking is louder than creeping, and running is louder than both. If you must make a noise, make it somewhere you are not.
+## Ladders and ledges
+In high wind, hold still on a ladder until the gust has gone. Broken glass and wire are for jumping over, never through.
+! If you are caught you can end up in jail. You can serve the forty-eight hours, take the whole year, or try the door.
+@ s0:58,70,12 Grey Coats: They walk a round and carry a torch. One blows a whistle when alarmed, and every Grey Coat nearby comes.
+@ dog Dogs: Faster than you, but they cannot climb. Get up high.
+@ eye Snipers: They need to see you first. Keep to the dark.
+@ people Gangs: Some can be talked to. Look at what they are carrying before you try.
+# Keeping House
++ bowl Food and Water: Everyone eats, every day. A cooked meal goes further than a tin.
++ fire Heater: It eats fuel, or wood, each night.
++ medkit Care: Bandages and painkillers. Treat a wound early.
++ bed Rest: Whoever was out last night should sleep today.
++ book Comforts: Books, oranges, a harmonica. They fill no stomachs, and you will be glad of them.
++ door The Door: Not everyone who knocks means harm, and not everyone who smiles means well.
+## Hints from the landing
+- Plan the night at dusk. Take an empty bag and one light.
+- Leave heavy things for the second trip.
+- Send the same person twice in a row only if you must.
