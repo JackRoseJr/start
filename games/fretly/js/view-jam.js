@@ -20,6 +20,8 @@
     { id: 'b15', title: 'Slow Burn Blues', style: 'blues', bpm: 66, level: 'Intermediate', chart: '# A slow 12-bar in E\nBlues: E7 A7 E7 E7\nBlues: A7 A7 E7 E7\nBlues: B7 A7 E7 B7' },
     { id: 'b16', title: 'Night Shift', style: 'funk', bpm: 104, level: 'Intermediate', chart: 'Groove: Am7 Am7 D9 D9 x2\nBridge: Fmaj7 E7 Am7 Am7' },
   ];
+  const STARTERS = SONGS.length;
+  SONGS.push(...(window.JAM_MORE || [])); // jam-tracks.js
   window.JAM_SONGS = SONGS;
   const SHARP = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 
@@ -56,7 +58,7 @@
 
   App.register({
     id: 'jam', title: 'Jam', icon: '', order: 4.5,
-    blurb: 'Play along with drum, bass and guitar backing tracks in twelve styles.',
+    blurb: `Play along with ${SONGS.length} drum, bass and guitar backing tracks in twelve styles.`,
     mount(host) {
       Theory.setTuning('standard');
       const progress = Store.get('progress', {}); progress.jam = true; Store.set('progress', progress);
@@ -71,6 +73,7 @@
           <h2>Jam Station</h2>
           <p>Pick a song or write your own chord chart, then play along with a backing band. Mute the guitar track to play the chords yourself, or mute everything but the drums to practice your strumming.</p>
           <div class="controls">
+            <label>Browse <select id="shelf"></select></label>
             <label>Song <select id="songSel"></select></label>
             <button class="btn sm" id="newSong">+ New song</button>
           </div>
@@ -115,10 +118,18 @@
       const $ = (s) => host.querySelector(s);
 
       // ---------- song list ----------
+      const shelves = [['start', 'Starter songs', SONGS.slice(0, STARTERS)]].concat([...new Set(SONGS.slice(STARTERS).map((s) => s.style))].map((k) => [k, STYLES[k].name, SONGS.slice(STARTERS).filter((s) => s.style === k)]));
+      const shelfOf = (id) => (shelves.find((x) => x[2].some((s) => s.id === id)) || shelves[0])[0];
+      let shelf = shelfOf(cur.id);
+      shelves.forEach(([id, name, list]) => { const o = document.createElement('option'); o.value = id; o.textContent = `${name} (${list.length})`; $('#shelf').appendChild(o); });
+      $('#shelf').addEventListener('change', (e) => { shelf = e.target.value; pickSong(shelves.find((x) => x[0] === shelf)[2][0]); });
       function drawSongSel() {
         const sel = $('#songSel'); sel.innerHTML = '';
-        const g1 = document.createElement('optgroup'); g1.label = 'Practice songs (original)';
-        SONGS.forEach((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = `${s.title} · ${STYLES[s.style].name} · ${s.level}`; g1.appendChild(o); });
+        if (SONGS.some((s) => s.id === cur.id)) shelf = shelfOf(cur.id);
+        $('#shelf').value = shelf;
+        const [, shelfName, list] = shelves.find((x) => x[0] === shelf);
+        const g1 = document.createElement('optgroup'); g1.label = shelf === 'start' ? 'Practice songs (original)' : shelfName;
+        list.forEach((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = shelf === 'start' ? `${s.title} · ${STYLES[s.style].name} · ${s.level}` : `${s.title} · ${s.level}`; g1.appendChild(o); });
         sel.appendChild(g1);
         if (mine.length) {
           const g2 = document.createElement('optgroup'); g2.label = 'My songs';
@@ -130,9 +141,11 @@
         $('#del').disabled = !mine.some((s) => s.id === cur.id);
       }
       $('#songSel').addEventListener('change', (e) => {
-        const s = SONGS.concat(mine).find((x) => x.id === e.target.value); if (!s) return;
-        stop(); cur = Object.assign({}, s); transpose = 0; startBar = 0; opts.loop = 'all'; loadSong();
+        const s = SONGS.concat(mine).find((x) => x.id === e.target.value); if (s) pickSong(s);
       });
+      function pickSong(s) {
+        stop(); cur = Object.assign({}, s); transpose = 0; startBar = 0; opts.loop = 'all'; loadSong();
+      }
       $('#newSong').addEventListener('click', () => {
         stop(); cur = { id: 'u' + Date.now(), title: 'My new song', style: 'pop', bpm: 90, chart: 'Verse: G C G D\nChorus: C D G G' }; transpose = 0; startBar = 0; loadSong();
         $('#title').focus(); $('#title').select();

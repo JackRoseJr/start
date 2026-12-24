@@ -6,10 +6,11 @@
     App.views.forEach((v) => add('Section', App.label(v), v.blurb || '', () => App.go(v.id), v.title));
     (window.Songs ? Songs.all : []).forEach((s) => add('Song', s.title, s.by, () => { Store.set('songOpen', { id: s.id }); again('songs'); }));
     (window.LESSONS || []).forEach((l, i) => add('Lesson', l.title, `Lesson ${i + 1}, ${l.course}`, () => { Store.set('lessonCur', i); again('lessons'); }, 'lesson ' + (i + 1)));
-    Chords.all.forEach((c) => add('Chord', c.name, c.type, () => { Store.set('lastChord', c.name); again('chords'); }, c.type));
+    Chords.all.concat(Chords.more).forEach((c) => add('Chord', c.name, c.type, () => { Store.set('lastChord', c.name); again('chords'); }, c.type));
     const st = Store.get('scaleState', {}); (window.SCALES || []).forEach((s) => ['C', 'D', 'E', 'G', 'A'].forEach((k) => add('Scale', `${k} ${s.name}`, s.use, () => { Store.set('scaleState', Object.assign({ labels: 'notes' }, st, { scale: s.id, root: Theory.pcFromName(k), pos: 0 })); again('scales'); })));
-    (window.TAB_EX || []).forEach((t) => add('Exercise', t.title, t.level, () => { Store.set('tabEx', t.id); again('tabs'); }));
-    (window.JAM_SONGS || []).forEach((j) => add('Jam', j.title, Band.STYLES[j.style].name, () => { Store.set('jamDraft', j); again('jam'); }));
+    (window.TAB_EX || []).forEach((t) => add('Exercise', t.title, t.set === 'Starters' ? t.level : `${t.set}, ${t.level.toLowerCase()}`, () => { Store.set('tabEx', t.id); again('tabs'); }, `${t.cat} ${t.set}`));
+    (window.JAM_SONGS || []).forEach((j) => add('Jam', j.title, Band.STYLES[j.style].name, () => { Store.set('jamDraft', j); again('jam'); }, Band.STYLES[j.style].name));
+    Progressions.groups.forEach((g) => g.list.forEach((p) => add('Progression', p.name, g.name, () => { Store.set('progOpen', p.id); again('chords'); }, `${g.name} ${p.bars.join(' ')}`)));
     StrumPatterns.groups.forEach((g) => g.list.forEach((p) => add('Strum', p.name, `${g.name}, ${p.level.toLowerCase()}`, () => { Store.set('strumOpen', p.id); again('rhythm'); }, `${g.name} strumming pattern ${p.steps.replace(/\./g, '')}`)));
     return out;
   }

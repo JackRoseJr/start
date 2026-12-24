@@ -1,19 +1,20 @@
 /* Chord library + progression player */
 App.register({
   id: 'chords', title: 'Chords', icon: '', order: 2,
-  blurb: '40 chord shapes with diagrams, sound and a progression player.',
+  blurb: `${Chords.all.length + Chords.more.length} chord shapes with diagrams and sound, and a player with ${Progressions.all.length + 6} progressions.`,
   mount(host) {
     Theory.setTuning('standard');
     const progress = Store.get('progress', {}); progress.chords = true; Store.set('progress', progress);
     let learned = new Set(Store.get('learnedChords', []));
-    let cat = 'Open';
+    let fam = ''; // one of the bigger families in chord-shapes.js, or '' for the starter categories
     let current = Chords.byName(Store.get('lastChord', 'G')) || Chords.byName('G');
+    let cat = current.fam ? '' : current.cat; if (current.fam) fam = current.fam;
 
     host.appendChild(App.h(`<div>
       <div class="card">
         <h2>Chord Library</h2>
         <p>Pick a chord to see where your fingers go. Tap a string on the diagram to hear it on its own, or strum the whole chord. Numbers are fingers: 1 index, 2 middle, 3 ring, 4 pinky. <b>×</b> means don't play that string, <b>○</b> means play it open.</p>
-        <div class="controls"><span id="catSeg"></span><span class="hint" id="learnCount"></span></div>
+        <div class="controls"><span id="catSeg"></span><label>More shapes <select id="famSel"></select></label><span class="hint" id="learnCount"></span></div>
         <div class="chord-grid" id="grid"></div>
       </div>
       <div class="card chord-detail" id="detail"></div>
@@ -22,6 +23,7 @@ App.register({
         <p>Most songs are built from a handful of chords in a key. Pick a key and a progression, then play along. The roman numerals show each chord's place in the key.</p>
         <div class="controls">
           <label>Key <span id="keySeg"></span></label>
+          <label>Progression style <select id="progStyle"></select></label>
           <label>Progression <select id="prog"></select></label>
         </div>
         <div class="controls">
@@ -30,6 +32,7 @@ App.register({
           <label>Tempo <input type="range" id="bpm" min="50" max="150" value="80"> <b id="bpmVal">80</b> BPM</label>
           <button class="btn primary" id="playProg">▶ Play</button>
         </div>
+        <p class="hint" id="progNote"></p>
         <div class="prog-row" id="progRow"></div>
         <div class="beat-row" id="beatRow"></div>
         <p class="hint" id="patNote"></p>
@@ -38,13 +41,17 @@ App.register({
 
     // ---------- library ----------
     function drawCount() {
-      host.querySelector('#learnCount').textContent = `${learned.size} of ${Chords.all.length} chords marked as learned`;
+      host.querySelector('#learnCount').textContent = `${learned.size} of ${Chords.all.length + Chords.more.length} chords marked as learned`;
     }
-    App.seg(host.querySelector('#catSeg'), Chords.cats.map((c) => ({ label: c, value: c })), cat, (v) => { cat = v; drawGrid(); });
+    App.seg(host.querySelector('#catSeg'), Chords.cats.map((c) => ({ label: c, value: c })), cat, (v) => { cat = v; fam = famSel.value = ''; drawGrid(); });
+    const famSel = host.querySelector('#famSel');
+    famSel.innerHTML = '<option value="">Choose a family</option>' + Chords.moreGroups.map((g) => `<option value="${g.id}">${g.name} (${g.list.length})</option>`).join('');
+    famSel.value = fam;
+    famSel.addEventListener('change', () => { fam = famSel.value; cat = fam ? '' : 'Open'; host.querySelectorAll('#catSeg button').forEach((b) => b.classList.toggle('active', b.dataset.v === cat)); drawGrid(); });
 
     function drawGrid() {
       const grid = host.querySelector('#grid'); grid.innerHTML = '';
-      Chords.all.filter((c) => c.cat === cat).forEach((ch) => {
+      (fam ? Chords.moreGroups.find((g) => g.id === fam).list : Chords.all.filter((c) => c.cat === cat)).forEach((ch) => {
         const b = document.createElement('button');
         b.className = 'chord-tile' + (ch === current ? ' active' : '');
         b.appendChild(Chords.diagram(ch, { mini: true }));
@@ -108,7 +115,7 @@ App.register({
       fb = new Fretboard(fbBox, { frets: Math.max(7, maxF + 2), compact: true });
       fb.setMarks(ch.frets.map((f, s) => f < 0 ? null : {
         s, f, cls: Theory.pitchClass(Theory.midiAt(s, f)) === ch.root ? 'root' : 'on',
-        label: Theory.noteName(Theory.midiAt(s, f), /b/.test(ch.name)),
+        label: Theory.noteName(Theory.midiAt(s, f), ch.flats == null ? /b/.test(ch.name) : ch.flats),
       }).filter(Boolean));
       d.appendChild(App.h('<p class="hint" style="margin:8px 0 0">The orange-red dots are the root note: the note the chord is named after.</p>'));
     }
@@ -136,20 +143,30 @@ App.register({
       { name: 'Eighths (DUDUDUDU)', steps: 'DUDUDUDU' },
       { name: 'Arpeggio (picked)', steps: 'AAAAAAAA' },
     ];
-    let key = 'G';
-    App.seg(host.querySelector('#keySeg'), Object.keys(KEYS).map((k) => ({ label: k, value: k })), key, (v) => { key = v; drawProg(); });
+    let key = 'G', playing = false;
+    App.seg(host.querySelector('#keySeg'), Object.keys(KEYS).concat('E', 'F', 'Bb').map((k) => ({ label: k, value: k })), key, (v) => { if (playing) stop(); key = v; drawProg(); });
     const progSel = host.querySelector('#prog');
-    PROGS.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p.name; progSel.appendChild(o); });
-    progSel.addEventListener('change', drawProg);
+    // the starter progressions are written as scale steps; turn them into the same shape as progressions.js
+    const progBasics = { id: 'basics', name: 'Basics', list: PROGS.map((p, i) => ({ id: String(i), name: p.name, bars: p.deg.map((d) => NUM[d]) })) };
+    const progPick = StrumPatterns.picker(host.querySelector('#progStyle'), progSel, [progBasics].concat(Progressions.groups), () => { if (playing) stop(); else drawProg(); });
+    const wantProg = Store.get('progOpen', null); // chosen in Find
+    if (wantProg) { Store.set('progOpen', null); progPick.set(wantProg); setTimeout(() => host.querySelector('#progStyle') && host.querySelector('#progStyle').scrollIntoView({ block: 'center' }), 30); }
     const basics = { id: 'basics', name: 'Basics', list: PATTERNS.map((p, i) => Object.assign({ id: String(i) }, p)) };
     const picker = StrumPatterns.picker(host.querySelector('#patStyle'), host.querySelector('#pattern'), [basics].concat(StrumPatterns.groups), () => { if (playing) stop(); else drawProg(); });
     picker.set('2');
     const bpm = host.querySelector('#bpm');
     bpm.addEventListener('input', () => { host.querySelector('#bpmVal').textContent = bpm.value; Audio2.transport.setBpm(+bpm.value); });
 
-    function progChords() { return PROGS[+progSel.value].deg.map((d) => ({ num: NUM[d], ch: Chords.byName(KEYS[key][d]) })); }
+    function progChords() {
+      const p = progPick.get(), root = ChordGen.SPELL.indexOf(key), easy = KEYS[key];
+      return p.bars.map((n) => {
+        const at = NUM.indexOf(n); if (easy && !p.minor && at >= 0) return { num: n, ch: Chords.byName(easy[at]) }; // the beginner-friendly shape
+        const x = Progressions.numeral(n); return { num: Progressions.show(n), ch: ChordGen.best((root + x.off) % 12, x.qid) };
+      });
+    }
     function drawProg(activeBar) {
-      const row = host.querySelector('#progRow'); row.innerHTML = '';
+      const row = host.querySelector('#progRow'); row.innerHTML = ''; row.classList.toggle('long', progPick.get().bars.length > 4);
+      host.querySelector('#progNote').textContent = progPick.get().minor ? `Key of ${key} minor.` : '';
       progChords().forEach((p, i) => {
         const c = App.h(`<button class="prog-card${i === activeBar ? ' active' : ''}"><div class="pc-num">${p.num}</div><div class="pc-name">${p.ch.name}</div></button>`);
         c.insertBefore(Chords.diagram(p.ch, { mini: true }), c.lastChild);
@@ -162,7 +179,6 @@ App.register({
     }
 
     const playBtn = host.querySelector('#playProg');
-    let playing = false;
     function stop() {
       Audio2.transport.stop(); playing = false; playBtn.textContent = '▶ Play';
       drawProg(); host.querySelectorAll('.beat').forEach((b) => b.classList.remove('now'));
@@ -196,7 +212,6 @@ App.register({
         },
       });
     });
-    progSel.addEventListener('change', () => { if (playing) stop(); });
     this._stop = stop;
 
     drawGrid(); drawDetail(); drawProg();
