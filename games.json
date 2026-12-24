@@ -11910,6 +11910,130 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, story, places, levels, creature, plants, surfaces, music and sounds are original and made in code. The keepers' bodies and clothes are shaped from MakeHuman (CC0), and they walk with motion from the CMU Graphics Lab Motion Capture Database. The score is played by GeneralUser GS. 3D graphics by three.js (MIT). The Federo and Alegreya Sans typefaces are under the SIL Open Font License 1.1.",
       "readme": "Climb, hide and grow your way out of a giant winter glasshouse as a small gecko, across 6 chapters and 30 rooms"
+    },
+    {
+      "id": "nuuk-drone",
+      "title": "Nuuk Drone Sim",
+      "path": "games/nuuk-drone/index.html",
+      "tagline": "Fly a drone over the real Nuuk fjord in Greenland.",
+      "kind": "game",
+      "categories": [
+        "Walking and exploring"
+      ],
+      "keywords": [
+        "drone",
+        "flight simulator",
+        "fpv",
+        "quadcopter",
+        "greenland",
+        "nuuk",
+        "fjord",
+        "snow",
+        "icebergs",
+        "flying",
+        "real map",
+        "4k"
+      ],
+      "genres": [
+        "Flight sim",
+        "Exploring"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/nuuk-drone/art/cover.jpg",
+      "spine": {
+        "bg": "#14303f",
+        "ink": "#eef2ec",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/nuuk-drone/art/hero.jpg",
+      "shots": [
+        [
+          "games/nuuk-drone/art/shot1.jpg",
+          "Nuuk from the top of Ukkusissat"
+        ],
+        [
+          "games/nuuk-drone/art/shot2.jpg",
+          "Over the old town in June"
+        ],
+        [
+          "games/nuuk-drone/art/shot3.jpg",
+          "The flight plan"
+        ],
+        [
+          "games/nuuk-drone/art/shot4.jpg",
+          "Off the runway in December"
+        ]
+      ],
+      "about": [
+        "Pick a launch site on the chart, set the wind and the time of day, and take off. The mountains, the town and the runway are where they really are.",
+        "The camera drone holds still when you let go. The FPV quad does not."
+      ],
+      "features": [
+        "A camera drone or a 5-inch FPV quad",
+        "Real terrain, roads and buildings",
+        "Six launch sites",
+        "The real sun for the date and time",
+        "Stills in 4K"
+      ],
+      "controls": [
+        [
+          "Climb, turn",
+          "Left stick",
+          "W S, A D"
+        ],
+        [
+          "Fly",
+          "Right stick",
+          "Arrows or I J K L"
+        ],
+        [
+          "Take off or land",
+          "A",
+          "Space"
+        ],
+        [
+          "Fly home",
+          "B",
+          "H"
+        ],
+        [
+          "Flight mode",
+          "X",
+          "1 to 4"
+        ],
+        [
+          "Camera",
+          "Y",
+          "C"
+        ],
+        [
+          "Tilt the camera",
+          "LB, RB",
+          "[ ]"
+        ],
+        [
+          "Place names",
+          "Back",
+          "N"
+        ],
+        [
+          "Time of day, 4K still, map",
+          "",
+          "T, P, M"
+        ],
+        [
+          "Flight plan",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Elevation: Copernicus GLO-30 and GLO-90 DEM, © DLR e.V. 2010–2014 and © Airbus 2014–2018, provided under COPERNICUS by the European Union and ESA. Map data © OpenStreetMap contributors (Open Database License). 3D graphics by three.js (MIT). Lettering is Barlow (SIL Open Font License 1.1).",
+      "readme": "Fly a drone over the real Nuuk fjord in Greenland"
     }
   ]
 }
