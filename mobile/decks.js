@@ -22,6 +22,7 @@
    play    shown only while playing; menu, shown only in menus; touch, the game's own buttons, which are up while playing
            (selectors, or play can be a function of window, document and any(selector))
    hide    the game's own on-screen buttons, no longer needed. hidePlay goes only while playing
+   shy     true for a game that paints its display into the corners of the picture: sideways, the picture stays between the small keys
    safe    true for a game that already keeps clear of the notch by itself, without saying so in its styles
    lift    how many pixels the controls move up, for games with something of their own along the bottom.
            [upright, sideways] when the two differ
@@ -36,7 +37,7 @@ window.PHONE_DECKS = (() => {
   'gatepost-83': { view: ['SELECT'], move: 'steer', keys: [['RT', 'Go'], ['LT', 'Brake'], ['A', 'Handbrake']], more: [['Y', 'Reset']], play: '#hud', menu: '.ov,#menu', hide: '#touch' },
   'racing-world': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['X', 'Rewind']], more: [['RB', 'Behind'], ['LB', 'Pit']], play: '#hud', menu: '.scr', hide: '#touch',
     css: '#dash{bottom:var(--phone-b)!important;right:var(--phone-r)!important}#radio{bottom:var(--phone-b)!important;left:var(--phone-l)!important}' },
-  'street-illegal-rally': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide'], ['L3', 'Boost']], more: [['RB', 'Lights'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen,#load', hide: '#touch,#atr-vb,.h-bc' },
+  'street-illegal-rally': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide'], ['L3', 'Boost']], more: [['RB', 'Lights'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen,#load', hide: '#touch,#atr-vb,#rkHow,.h-bc' },
   'wild-and-wonderful': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide']], more: [['L3', 'Horn'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen.show,#loading,#boot,#replay', hide: '#touch,#atr-vb' },
   'apex-rally': { view: ['UP', 'DOWN'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Handbrake']], more: [['RB', 'Lights'], ['L3', 'Reset']], play: '#hud', menu: '.modal,#menu,#gen', hide: '#touch,#hBtns',
     css: '#hSpeedo{bottom:var(--phone-b)!important}@media(orientation:landscape){#hSpeedo{right:var(--phone-r)!important}#hMini{right:calc(var(--phone-right) + 6px)!important}}#hStage{font-size:10px!important;letter-spacing:.04em!important;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hTime{font-size:28px!important}' },
@@ -63,7 +64,8 @@ window.PHONE_DECKS = (() => {
   'melody-steps': { ...KIT, move: 'stick', keys: [['A', 'Jump']], more: [['SELECT', 'Last amp']] },
   'zuzu': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide']], more: [['RB', 'Art style']], play: '#hud,#node', menu: '.panel', hide: '#touch' },
   'frankensteins-monster': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Throw limb'], ['LB', 'Throw head'], ['Y', 'Galvanise']], play: '#hud', menu: '.scr', hide: '#pad,#pbtn', css: '#stage{bottom:0!important}' },
-  'last-warm-thing': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Lantern'], ['B', 'Throw'], ['LB', 'Pull']], more: [['SELECT', 'Last lamp']], menu: '.scr', hide: '#touch' },
+  'last-warm-thing': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Lantern'], ['B', 'Throw'], ['LB', 'Pull']], more: [['SELECT', 'Last lamp']], menu: '.scr', hide: '#touch',
+    css: '#hint{bottom:calc(var(--phone-b) + 6px)!important}' },
   'tumblewick': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Roll'], ['Y', 'Power']], play: '#hud', menu: '.screen', hide: '#pads,#h-pause', css: '#pick footer span{flex-basis:100%}' },
 
   /* ---------- walking about ---------- */
@@ -133,10 +135,41 @@ window.PHONE_DECKS = (() => {
   'manufacturing-point': { noDeck: true },
   'acceptable-losses': { noDeck: true },
 
+  /* ---------- from the older libraries ---------- */
+  'elk-river-bandit': { noPad: true, keys: [['k:Space', 'Jump'], ['k:ArrowDown', 'Slide']], pause: 'k:Escape', hide: '#rotate' },
+  'stuffing-showdown': { wide: true, move: 'stick', dpad: true, keys: [['A', 'Bonk']], hide: MM + ',#rotate' },
+  'plush-valley': { wide: true, move: 'stick', keys: [['A', 'Use tool'], ['B', 'Back'], ['X', 'Talk']], hide: MM },
+  'turf-war-rally': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['A', 'Handbrake']], play: '#hud', menu: '.screen.show,#screen,#boot,#loading', hide: '#touch,#atr-vb,#atr-reset,#atr-lite' },
+  'off-course-rally': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['A', 'Handbrake']], menu: '#ui .menu,.overlay,.loader,.title-screen', hide: '#touch,.touch,#atr-vb,#atr-reset,#atr-lite,#rkHow' },
+  'omni-race': { view: ['k:KeyC'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['k:Space', 'Drift'], ['k:ShiftLeft', 'Boost']], more: [['k:KeyF', 'Fire'], ['k:KeyG', 'Item']], pause: 'k:Escape', menu: '#menu,#results,#pause,#dlg', hide: '#touch',
+    css: '#stamp{font-size:8px!important;white-space:nowrap;bottom:0!important;height:auto!important;padding:1px 6px!important}' },
+  'splitline-rally': { view: ['k:KeyC'], wide: true, move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['A', 'Handbrake']], more: [['k:KeyR', 'Reset']] },
+  'kart-kingdom': { noPad: true, moveKeys: true, move: 'steer', keys: [['k:Space', 'Drift']], pause: 'k:Escape' },
+  'frostbound': { move: 'stick', keys: [['A', 'Jump'], ['k:KeyE', 'Use'], ['k:ShiftLeft', 'Run', true]], hide: '.touch,#rotate' },
+  'frostbite-frenzy': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Spin'], ['B', 'Roll']], play: '#hud', menu: '#overlay,#msg,#loading,#fatal', hide: '#touch,#rotate,#claybtn',
+    css: '#coach{bottom:var(--phone-b)!important}' },
+  'jingle-jungle-jam': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Roll'], ['B', 'Special'], ['Y', 'Swap']], play: '#hud', menu: '#ui .screen,#overlay', hide: '#touch,#rotate' },
+  'jollywobble-hollow': { noPad: true, moveKeys: ['KeyA', 'KeyD', 'KeyW', 'KeyS'], view: ['k:KeyZ', 'k:KeyQ', 'Turn'], move: 'stick', keys: [['k:Space', 'Jump'], ['k:KeyE', 'Use'], ['k:ShiftLeft', 'Run', true]], more: [['k:KeyM', 'Map'], ['k:KeyP', 'Photo']], pause: 'k:Escape', menu: '#title,#dialog,#loading,#mg', hide: '#mobile-ui,#rotate,#help' },
+  'tis-the-season': { noPad: true, moveKeys: ['KeyA', 'KeyD', 'KeyW', 'KeyS'], view: ['c:#tView'], move: 'stick', keys: [['k:Space', 'Jump'], ['c:#tAct', 'Act'], ['k:ShiftLeft', 'Run', true]], more: [['c:#tGames', 'Games'], ['k:KeyF', 'Photo'], ['k:KeyT', 'Tour']], pause: 'k:KeyP', play: '#hud', menu: '#overlay,#menu,#sheet,#tourui,#alert,#scrim', hide: '#stick,.tbtn,#helpBtn',
+    css: '@media(orientation:portrait){#compass{display:none!important}}' },
+  'one-shot-e': { noPad: true, moveKeys: ['KeyA', 'KeyD', 'KeyW', 'KeyS'], move: 'stick', keys: [['k:Space', 'Dash'], ['k:KeyE', 'Talk'], ['k:ShiftLeft', 'Run', true]], more: [['k:KeyJ', 'Journal']], pause: 'k:Escape', play: '#quest', menu: '.overlay,#panel', hide: '#joy,#bar,#dash,#talk,#run' },
+  'hawaii-trails': { view: ['k:KeyC'], move: 'stick', keys: [['k:Space', 'Jump'], ['k:KeyE', 'Use'], ['k:KeyF', 'Lamp'], ['k:ShiftLeft', 'Run', true]], more: [['k:KeyQ', 'Drink'], ['k:KeyG', 'Eat'], ['k:KeyR', 'Rest'], ['k:KeyM', 'Map']], pause: 'k:Escape', play: '#stats', menu: '.overlay.on,#loading', safe: true, hide: '#touch',
+    css: '#compassWrap{top:calc(var(--phone-top) + 6px)!important;width:min(420px,calc(100vw - 24px))!important}#compass{height:26px!important}#tl{top:calc(var(--phone-top) + 74px)!important;left:10px!important;padding:6px 9px!important;background:none!important;backdrop-filter:none!important}#tl .clock{font-size:16px!important}#tl .sub,#tl .date,#tl .wind{font-size:11px!important}#mini{top:calc(var(--phone-top) + 78px)!important;bottom:auto!important;right:10px!important;width:92px!important;height:92px!important}#toasts{top:calc(var(--phone-top) + 178px)!important;right:10px!important}#stats{left:10px!important;right:10px!important;width:auto!important;bottom:calc(var(--phone-b) + 6px)!important;padding:5px 9px!important;display:flex!important;flex-wrap:wrap!important;gap:0 10px!important}#stats .bar{flex:1!important;display:block!important;font-size:10px!important;margin:2px 0!important}#stats .bar span:last-child{display:none!important}#stats .bar .t{display:block!important;height:5px!important;margin-top:3px!important}#stats #inv{flex-basis:100%!important;margin:3px 0 0!important;padding:0!important;border:0!important;font-size:10px!important;gap:0 9px!important}#obj{bottom:calc(var(--phone-b) + 62px)!important;min-width:0!important;width:min(420px,calc(100vw - 48px))!important;box-sizing:border-box!important}#prompt{bottom:calc(var(--phone-b) + 136px)!important;white-space:normal!important;width:max-content!important;max-width:calc(100vw - 48px)!important}@media(orientation:landscape){#tl{top:8px!important;left:calc(var(--phone-left) + 22px)!important}#mini{top:12px!important;right:calc(var(--phone-right) + 34px)!important}#toasts{top:112px!important;right:calc(var(--phone-right) + 34px)!important}#stats{left:var(--phone-l)!important;right:var(--phone-r)!important;bottom:8px!important}#obj{bottom:66px!important;width:auto!important;max-width:44vw!important}#prompt{bottom:136px!important}}' },
+  'glimmer-tide': { shy: true, lift: 40, move: 'stick', keys: [['A', 'Light']], menu: '#ui .panel', hide: '#lightBtn,#padHint' },
+  'verdigris': { move: 'stick', keys: [['A', 'Scrub'], ['k:KeyF', 'Plant']], menu: '#ov .it',
+    css: '@media(orientation:portrait){#ov{position:fixed!important;inset:0!important;overflow:auto!important;height:auto!important}#w{transform:none!important}}' },
+  'lantern-woods': { shy: true, wide: true, move: 'stick', keys: [['A', 'Use'], ['k:KeyB', 'Build'], ['k:KeyI', 'Bag'], ['k:KeyX', 'Eat']], more: [['k:KeyM', 'Map']], hide: '.lwtc,#h' },
+  'wildroot': { lift: [84, 0], move: 'stick', keys: [['A', 'Interact'], ['k:Space', 'Use tool'], ['k:ShiftLeft', 'Run', true]], more: [['k:KeyI', 'Pack'], ['k:KeyJ', 'Journal'], ['k:KeyM', 'Map']], pause: 'k:Escape', play: '#hud', menu: '.screen', hide: '#touch,#menubtns',
+    css: '#po416{display:none!important}@media(orientation:landscape){#log{bottom:auto!important;top:190px!important}}' },
+  'liberty-95': { noPad: true, moveKeys: true, move: 'four', keys: [['k:KeyE', 'Car'], ['k:Space', 'Talk']], menu: '.overlay', hide: '.touch-controls', hidePlay: '.topbar', safe: true,
+    css: '.game-shell{position:fixed!important;inset:0!important;width:auto!important;max-width:none!important;padding:0!important;display:flex!important;flex-direction:column!important;filter:none!important}.screen-wrap{flex:1!important;aspect-ratio:auto!important;border:0!important;min-height:0!important}.hudbar{order:-1;margin:0!important;padding:var(--phone-top) var(--phone-right) 0 var(--phone-left)!important}' },
+  'resident-not-nice': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Doors'], ['X', 'Light'], ['RT', 'Run', true]], more: [['SELECT', 'Strobes']], play: '#hud', hide: '#touch',
+    css: '#bars{bottom:var(--phone-b)!important;left:var(--phone-l)!important}' },
+
   /* ---------- pages, pets and boards: the whole screen is the game ---------- */
   'play-something': { noDeck: true }, 'quiet-within': { noDeck: true }, 'critter-haven': { noDeck: true }, 'petverse': { noDeck: true }, 'zoo-garden': { noDeck: true }, 'pocket-paws': { noDeck: true }, 'pawprint': { noDeck: true }, 'hollow-paws': { noDeck: true },
-  /* ---------- from the older library: they bring their own touch controls ---------- */
-  'gran-study': { noDeck: true }, 'elk-river-bandit': { noDeck: true }, 'cafe-corner': { noDeck: true }, 'stuffing-showdown': { noDeck: true }, 'plush-valley': { noDeck: true }, 'pew-pew': { noDeck: true }, 'fretboard': { noDeck: true }, 'guitar-practice': { noDeck: true }, 'string-shapes': { noDeck: true }, 'chord-practice': { noDeck: true }, 'chord-progression-pro': { noDeck: true }, 'training-center': { noDeck: true }, 'multicart': { noDeck: true }, 'turf-war-rally': { noDeck: true }, 'off-course-rally': { noDeck: true }, 'omni-race': { noDeck: true }, 'splitline-rally': { noDeck: true }, 'kart-kingdom': { noDeck: true }, 'frostbound': { noDeck: true }, 'frostbite-frenzy': { noDeck: true }, 'jingle-jungle-jam': { noDeck: true }, 'jollywobble-hollow': { noDeck: true }, 'tis-the-season': { noDeck: true }, 'one-shot-e': { noDeck: true }, 'chess-coach': { noDeck: true }, 'hawaii-trails': { noDeck: true }, 'glimmer-tide': { noDeck: true }, 'tidewright': { noDeck: true }, 'tide-of-cinders': { noDeck: true }, 'verdigris': { noDeck: true }, 'verdigris-elsewhere': { noDeck: true }, 'lantern-woods': { noDeck: true }, 'wildroot': { noDeck: true }, 'liberty-95': { noDeck: true }, 'paper-cutout': { noDeck: true }, 'claystudio-max': { noDeck: true }, 'claystudio': { noDeck: true }, 'origami-studio': { noDeck: true }, 'clay-studio': { noDeck: true }, 'paint-3d': { noDeck: true }, 'localtube': { noDeck: true }, 'multipip': { noDeck: true }, 'iso-9001': { noDeck: true }, 'site-ready': { noDeck: true }, 'resident-not-nice': { noDeck: true }
+  /* ---------- from the older libraries: pages and tools ---------- */
+  'gran-study': { noDeck: true }, 'cafe-corner': { noDeck: true }, 'pew-pew': { noDeck: true }, 'fretboard': { noDeck: true }, 'guitar-practice': { noDeck: true }, 'string-shapes': { noDeck: true }, 'chord-practice': { noDeck: true }, 'chord-progression-pro': { noDeck: true }, 'training-center': { noDeck: true }, 'multicart': { noDeck: true }, 'chess-coach': { noDeck: true }, 'tidewright': { noDeck: true }, 'tide-of-cinders': { noDeck: true }, 'verdigris-elsewhere': { noDeck: true }, 'paper-cutout': { noDeck: true }, 'claystudio-max': { noDeck: true }, 'claystudio': { noDeck: true }, 'origami-studio': { noDeck: true }, 'clay-studio': { noDeck: true }, 'paint-3d': { noDeck: true }, 'localtube': { noDeck: true }, 'multipip': { noDeck: true }, 'iso-9001': { noDeck: true }, 'site-ready': { noDeck: true }
   };
   return D;
 })();

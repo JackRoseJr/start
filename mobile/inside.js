@@ -56,7 +56,7 @@ ${conf.css || ''}`;
     if (!knows && !hud && typeof conf.play === 'string') for (const e of document.querySelectorAll(conf.play)) { const c = getComputedStyle(e), r = e.getBoundingClientRect(); if (/fixed|absolute/.test(c.position) && r.width >= innerWidth * .97 && r.height >= innerHeight * .9 && ![...e.children].some(x => getComputedStyle(x).position === 'fixed')) { hud = e; e.classList.add('phone-hud'); } }
     host.shy(!knows && !hud);
   };
-  const flat = rules => { for (const r of rules) { if (r.style && r.style.cssText.includes('safe-area-inset')) { if (!/#sd|\.phone/.test(r.selectorText || '')) knows = true; r.style.cssText = r.style.cssText.replace(ENV, 'var(--phone-$1,0px)'); } if (r.cssRules && r.cssRules.length) flat(r.cssRules); } };
+  const flat = rules => { for (const r of rules) { if (r.style && r.style.cssText.includes('safe-area-inset')) { if (!conf.shy && !/#sd|\.phone/.test(r.selectorText || '')) knows = true; r.style.cssText = r.style.cssText.replace(ENV, 'var(--phone-$1,0px)'); } if (r.cssRules && r.cssRules.length) flat(r.cssRules); } };
   const sweep = () => { for (const s of document.styleSheets) { if (done.has(s)) continue; try { const r = s.cssRules; if (!r.length) continue; done.add(s); flat(r); } catch (e) { done.add(s); } } };
   let due = 0; const later = () => { if (!due) due = setTimeout(() => { due = 0; sweep(); }, 30); };
   new MutationObserver(m => { for (const x of m) for (const n of x.addedNodes) if (n.nodeName === 'STYLE' || n.nodeName === 'LINK') { later(); n.addEventListener('load', later); return; } }).observe(document.documentElement, { childList: true, subtree: true });
@@ -120,7 +120,7 @@ ${conf.css || ''}`;
   };
 
   /* ---------- playing, or in a menu? ---------- */
-  const seenEl = e => { if (!e.isConnected) return false; const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return false; for (let q = e; q && q !== document; q = q.parentElement) { const s = getComputedStyle(q); if (s.display === 'none' || s.opacity < .05) return false; if (q === e && s.visibility === 'hidden') return false; } return true; };
+  const seenEl = e => { if (!e.isConnected) return false; const r = e.getBoundingClientRect(); if ((r.width < 2 || r.height < 2) && getComputedStyle(e).display !== 'none') return [...e.children].some(seenEl); if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return false; for (let q = e; q && q !== document; q = q.parentElement) { const s = getComputedStyle(q); if (s.display === 'none' || s.opacity < .05) return false; if (q === e && s.visibility === 'hidden') return false; } return true; };
   const laid = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).display !== 'none'; };
   const any = sel => { for (const e of document.querySelectorAll(sel)) if (seenEl(e)) return true; return false; };
   const stage = e => { if (!e) return false; if (e === document.body || e === document.documentElement || e.nodeName === 'CANVAS') return true; const r = e.getBoundingClientRect(); if (r.width * r.height < innerWidth * innerHeight * .8) return false; if (e.querySelector('canvas')) return true; const s = getComputedStyle(e); return s.backgroundImage === 'none' && /^rgba\(.*, 0(\.0\d*)?\)$|^transparent$/.test(s.backgroundColor) && ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()); };
