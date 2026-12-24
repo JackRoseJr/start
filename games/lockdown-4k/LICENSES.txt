@@ -1,0 +1,34 @@
+LOCKDOWN 4K
+Produced by Jack Orville Rose Jr
+
+The game, story, characters, places, music and sounds were made for this game. Its rooms, objects,
+items, animals, landscapes and jail furniture were modelled for it in Blender by the scripts in tools/.
+It also uses the work below. Nothing is loaded from other servers while you play.
+
+======================================================================
+TYPEFACES (inside index.html, licenses in fonts/)
+Sofia Sans and Sofia Sans Extra Condensed, by Lettersoup.
+Vollkorn, by Friedrich Althausen.
+SIL Open Font License 1.1.
+
+======================================================================
+PEOPLE (gfx/p/)
+Bodies, faces, skins, hair and clothes are derived from MakeHuman
+(http://www.makehumancommunity.org), released under CC0 1.0 Universal.
+They were reshaped, dressed, coloured and repacked for this game.
+
+======================================================================
+PHOTOGRAPHED MATERIALS, SCANS AND FURNITURE (gfx/)
+Released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Poly Haven, https://polyhaven.com
+  Stone, brick, wood, metal, soil and cloth surfaces, and the skies.
+  Some chairs, sofas, tables, frames, lamps and house plants, by way of the fitout-assets
+  package on npm (version 1.2.0).
+  Lantern_01, gothic_statue, fern_02, nettle_plant, shrub_04 and weed_plant_02.
+ambientCG, https://ambientcg.com, by Lennart Demes
+  Wood, metal, leather and fabric surfaces.
+Most of these were already in this library, in Dead Mile, Seven Lanterns, Bedlam '99, Wanderkith
+and Cardboard Hero, whose own license files name each one. They were relit, recoloured and
+photographed again in the scenes built for this game.
