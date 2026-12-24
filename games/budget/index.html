@@ -2372,6 +2372,7 @@ ACT.qa = d => {
 function setupScreen() {
   if (CLOUD.state === 'connecting' && !settled) return `<div class="lock"><h1>0h $hit</h1><p class="mut">Loading your household…</p></div>`;
   return `<div class="setup"><button class="ghost leave" data-act="leave">Leave</button><h1>0h $hit</h1><p class="lead">Budget, bills, groceries, cars, utilities and debt in one place, built around one number: what's safe to spend until payday.</p>
+  <p class="mut small">Produced by Jack Orville Rose Jr</p>
   <form class="form card" id="setupf">
     ${formBody(SETUP_FIELDS, { hname: 'Our household', freq: 'biweekly', next: nextFriday(), buffer: 10000 })}
     <div class="actions"><button class="ghost" data-act="setupsample">Explore with sample data</button><span></span><button class="btn" data-act="setupgo">Start</button></div></form>

@@ -1,3 +1,4 @@
+/* Bedlam '99. Produced by Jack Orville Rose Jr */
 /* The match: brawlers, moves in play, computer opponents, referee, camera. */
 'use strict';
 const KEYS={};addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea,select'))return;if(!KEYS[e.code])Game.press?.(e.code);KEYS[e.code]=1;if(/^(Arrow|Space|Tab|Numpad)/.test(e.code)&&Game.live)e.preventDefault()});addEventListener('keyup',e=>{KEYS[e.code]=0});addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=0});

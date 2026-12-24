@@ -1,3 +1,4 @@
+/* Chord Chart Studio. Produced by Jack Orville Rose Jr */
 import { OPUSCAR_STYLES } from './styles.js';
 import { CATALOG, makeSong, makeCustom, diatonic, transposeChord, BAND_LIST } from './library.js';
 // ============================================================== libraries

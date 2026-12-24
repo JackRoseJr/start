@@ -1971,6 +1971,7 @@ function drawIntroGate(){
   // title
   drawWavy('CAT QUEST',VW/2,128,68,tick);
   ctx.textAlign='center';ctx.strokeStyle=OL;ctx.lineJoin='round';
+  ctx.font='700 15px system-ui';ctx.lineWidth=4;ctx.strokeText('Produced by Jack Orville Rose Jr',VW/2,176);ctx.fillStyle='#fff';ctx.fillText('Produced by Jack Orville Rose Jr',VW/2,176);
   ctx.font='900 22px system-ui';
   if(Math.floor(tick/30)%2){ctx.lineWidth=5;ctx.strokeText('▶ Tap / press any key',VW/2,VH-22);ctx.fillStyle='#ffd84a';ctx.fillText('▶ Tap / press any key',VW/2,VH-22);}
 }

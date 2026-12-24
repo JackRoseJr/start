@@ -1,3 +1,4 @@
+/* Rain Walk. Produced by Jack Orville Rose Jr */
 {
 const $=i=>document.getElementById(i),cv=$('view'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fail=(m,fix)=>{const n=$('note'),d=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p'),b=document.createElement('button');h.textContent=m;p.textContent=fix;b.className='arm';b.textContent='Load it again';b.onclick=()=>location.reload();d.append(h,p,b);n.replaceChildren(d);n.hidden=false;$('start').hidden=true;$('hud').hidden=true;b.focus()};

@@ -1,3 +1,4 @@
+/* Patch and the Broken Moon. Produced by Jack Orville Rose Jr */
 // Patch and the Broken Moon. Everything this game is made of gets handed to the Twirl engine here.
 import { defineGame } from '../../twirl-engine/game.js';
 import { start } from '../../twirl-engine/main.js';

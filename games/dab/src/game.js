@@ -647,7 +647,8 @@ function drawTitle() {
   ctx.fillStyle = 'rgba(243,235,218,.93)'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5; const gap = items.length > 5 ? 34 : items.length > 4 ? 38 : 46; ctx.beginPath(); ctx.roundRect(VW / 2 - 200, 408, 400, 24 + items.length * gap, 16); ctx.fill(); ctx.stroke();
   items.forEach((t, i) => { const sel = i === titleSel; text(ctx, (sel ? '→ ' : '') + t, VW / 2, 446 + i * gap, sel ? (gap < 46 ? 36 : 44) : (gap < 46 ? 30 : 36), sel ? '#B04A33' : INK, 'center'); });
   if (SAVE.seen.prologue) { const st = SAVE.stats || { deaths: 0, t: 0 }; let dr = 0; for (const id in SAVE.done) dr += SAVE.done[id].drops || 0; const sec = Math.floor(st.t / 60); text(ctx, `page ${pagePct()}% painted  \u00B7  ${dr} drops  \u00B7  ${st.deaths} tumbles  \u00B7  ${Math.floor(sec / 3600)}h ${Math.floor(sec / 60) % 60}m played`, VW / 2, VH - 76, 22, '#F3EBDA', 'center'); }
-  text(ctx, 'Arrows / WASD move · Space jump · Shift or X dash · Esc pause · H help · M sound', VW / 2, VH - 20, 24, '#6E6256', 'center');
+  text(ctx, 'Arrows / WASD move · Space jump · Shift or X dash · Esc pause · H help · M sound', VW / 2, VH - 32, 22, '#6E6256', 'center');
+  text(ctx, 'Produced by Jack Orville Rose Jr', VW / 2, VH - 8, 19, '#6E6256', 'center');
 }
 function titleUpdate() {
   const items = SAVE.seen.prologue ? 6 : 3; if (edge.dn || edge.r) { titleSel = (titleSel + 1) % items; Aud.sfx('ui'); } if (edge.up || (keys.l && edge.l)) { titleSel = (titleSel + items - 1) % items; Aud.sfx('ui'); }

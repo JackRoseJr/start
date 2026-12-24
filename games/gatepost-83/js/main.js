@@ -1,3 +1,4 @@
+/* Gatepost 83. Produced by Jack Orville Rose Jr */
 import * as THREE from 'three';
 import {STAGES,REGIONS,WORKS,stageLength,setSurface,buildTrack,clamp,lerp,smooth,noise} from './track.js';
 import {bakeMaterials,paintFoliage} from './tex.js';

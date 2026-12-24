@@ -1459,8 +1459,8 @@ function title(dt){const TX=W*.3;drawMenuBG();titleScene(dt);ctx.drawImage(VIG,0
  const opts=[stitches(SAVE)?'Continue':'Enter the House','Save Slots & Backup','Options'];if(rushOK)opts.push('Boss Rush');opts.push(SAVE.unlockAll?'All Factions Unlocked':'Unlock All Factions',game.eraseT>0?'Press again to erase this slot':'Erase Progress');
  const n=opts.length;if(P.up||P.up2&&!P.jump)game.sel=(game.sel+n-1)%n;if(P.down)game.sel=(game.sel+1)%n;if(game.sel>=n)game.sel=0;
  let pick=-1;opts.forEach((o,i)=>{if(menuItem(o,TX,262+i*38,i,game.sel))pick=i;});if(P.enter||P.jump||P.act)pick=game.sel;
- ctx.font='12px Almendra, Georgia';ctx.fillStyle='rgba(240,226,200,.8)';ctx.fillText('Slot '+(SLOT+1)+'  ·  Stitch '+stitches(SAVE)+' of 30  ·  '+SAVE.threads+' spools',TX,H-52);
- ctx.fillStyle='rgba(240,226,200,.8)';ctx.fillText('Move WASD · Jump Space · Hide S · Use E · Toss F · Dash Shift · Mend H',TX,H-30);
+ ctx.font='12px Almendra, Georgia';ctx.fillStyle='rgba(240,226,200,.8)';ctx.fillText('Slot '+(SLOT+1)+'  ·  Stitch '+stitches(SAVE)+' of 30  ·  '+SAVE.threads+' spools',TX,H-66);
+ ctx.fillStyle='rgba(240,226,200,.8)';ctx.fillText('Move WASD · Jump Space · Hide S · Use E · Toss F · Dash Shift · Mend H',TX,H-44);ctx.fillText('Produced by Jack Orville Rose Jr',TX,H-22);
  if(game.eraseT>0)game.eraseT-=dt;
  const lab=pick>=0?opts[pick]:'';if(lab)sfx('ui');
  if(lab==='Continue'||lab==='Enter the House'){if(!SAVE.seenPrologue){SAVE.seenPrologue=true;save();showStory(PROLOGUE,()=>{game.state='map';},'The Fall');}else game.state='map';}
