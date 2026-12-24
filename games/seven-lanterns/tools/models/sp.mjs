@@ -1,0 +1,3 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {weld,simplifyPrimitive,prune} from '@gltf-transform/functions';import {MeshoptSimplifier} from 'meshoptimizer';await MeshoptSimplifier.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),d=await io.read('./spider0.glb');await d.transform(weld());for(const m of d.getRoot().listMeshes())if(m.getName()==='chitin')for(const p of m.listPrimitives()){for(let k=0;k<4&&p.getIndices().getCount()/3>13000;k++)simplifyPrimitive(p,{simplifier:MeshoptSimplifier,ratio:13000/(p.getIndices().getCount()/3),error:.004*2**k});console.log(p.getIndices().getCount()/3)}
+await d.transform(prune());await io.write('../../assets/spider.glb',d)

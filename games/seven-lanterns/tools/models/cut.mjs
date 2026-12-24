@@ -1,0 +1,4 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {dequantize,prune,quantize} from '@gltf-transform/functions';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),A='../../assets/m/';const d=await io.read(A+'lion_head.glb');await d.transform(dequantize());const p=d.getRoot().listMeshes()[0].listPrimitives()[0],P=p.getAttribute('POSITION'),I=p.getIndices(),a=I.getArray(),o=[];const v=[];const ys=[];for(let i=0;i<P.getCount();i++){P.getElement(i,v);ys.push(v[1])}
+// drop the display plinth
+const cut=.078;for(let i=0;i<a.length;i+=3)if(ys[a[i]]>cut&&ys[a[i+1]]>cut&&ys[a[i+2]]>cut)o.push(a[i],a[i+1],a[i+2]);I.setArray(new Uint16Array(o));await d.transform(prune(),quantize());await io.write(A+'lion.glb',d);console.log(a.length/3,o.length/3)

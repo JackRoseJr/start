@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seven Lanterns</title>
+<meta name="description" content="A torchlit 3D tomb adventure. Wren Tully, the last lamplighter, climbs, swims and fights his way down through seven chapters to relight the lanterns under Mount Keld.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IM Fell Double Pica SC';font-weight:400;font-display:swap;src:url(fonts/im-fell-double-pica-sc-latin-400-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#120d0b;--ink:#f6ead2;--dim:#cbb999;--gold:#f0a12b;--teal:#3fb5ad;--red:#e2483a;--panel:rgba(20,14,11,.88);--disp:"IM Fell Double Pica SC",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;touch-action:none}canvas#c{width:100%;height:100%;display:block}
+.screen{position:fixed;inset:0;display:flex;overflow:auto;z-index:5}
+.btn{min-height:46px;padding:8px 20px;border:0;border-radius:3px;background:var(--gold);color:#1d1006;font-weight:700;text-align:left}.btn:hover{background:#ffb84a}
+.btn.q{background:rgba(246,234,210,.12);color:var(--ink);font-weight:500}.btn.q:hover{background:rgba(246,234,210,.22)}
+#title{background:linear-gradient(90deg,rgba(14,9,7,.92) 0,rgba(14,9,7,.62) 38%,rgba(14,9,7,0) 72%)}
+#title .in{margin:auto 0;padding:28px clamp(18px,5vw,72px);width:min(520px,100%)}
+#title h1{font-size:clamp(46px,8vw,92px);text-shadow:0 2px 30px rgba(0,0,0,.6)}#title p{margin:12px 0 22px;max-width:36ch;font-size:18px}
+#menu{display:grid;gap:9px;width:min(300px,100%)}
+@media(max-width:620px){#title{background:linear-gradient(0deg,rgba(14,9,7,.95) 30%,rgba(14,9,7,.1) 80%)}#title .in{margin:auto 0 0}}
+#load{position:fixed;inset:0;background:#0d0907;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:16px}#load h2{font-size:clamp(34px,6vw,60px)}#load p{max-width:46ch;margin:0;color:var(--dim);font-size:18px}
+#lamps{display:flex;gap:14px}#lamps i{width:14px;height:22px;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;background:#3a2b20}#lamps i.on{background:var(--gold);box-shadow:0 0 18px var(--gold)}#bar{width:min(320px,70vw);height:4px;background:#3a2b20}#bar b{display:block;height:100%;width:0;background:var(--gold)}
+</style>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="load"><h2 id="lname">Seven Lanterns</h2><div id="lamps"></div><p id="ltext">Seven lanterns burned under Mount Keld for nine hundred years. Last night all seven went out.</p><div id="bar"><b></b></div><button class="btn" id="go" hidden>Enter</button></div>
+<div class="screen" id="title" hidden><div class="in"><h1>Seven Lanterns</h1><p>The lights under the mountain have gone out. Wren Tully is the last lamplighter, and it is a long way down.</p><div id="menu"></div></div></div>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3;padding:16px clamp(14px,2vw,28px);text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.6)}
+#vit{position:absolute;left:clamp(14px,2vw,28px);top:16px;width:min(240px,44vw)}.meter{height:12px;background:rgba(10,6,4,.7);border:2px solid #7c5a2c;border-radius:2px;margin-bottom:6px}.meter b{display:block;height:100%;background:linear-gradient(#ff7a5c,#c62f22);transition:width .15s}#air b{background:linear-gradient(#9deaff,#2f9fc4)}
+#inv{display:flex;gap:16px;font-weight:700;align-items:center;flex-wrap:wrap}#inv span{display:flex;gap:6px;align-items:center}#inv svg{width:18px;height:20px}
+#obj{position:absolute;right:clamp(14px,2vw,28px);top:14px;text-align:right;max-width:min(330px,44vw);font-size:16px;line-height:1.35}#obj b{font:400 22px/1.1 var(--disp);display:block}
+#prompt,#msg{position:absolute;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:88vw}#prompt{bottom:19%;font-size:19px;font-weight:500}#prompt kbd{background:var(--ink);color:#1d1006;padding:1px 9px;border-radius:3px;font:700 16px "Alegreya Sans",sans-serif;text-shadow:none;margin-right:6px}
+#msg{top:20%;font:400 clamp(22px,3vw,32px)/1.2 var(--disp);opacity:0;transition:opacity .35s}#msg.on{opacity:1}
+#boss{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:min(560px,80vw);text-align:center;font:400 22px/1.2 var(--disp)}#boss .meter{margin-top:6px}#ret{position:absolute;width:34px;height:34px;margin:-17px;border:2px solid var(--gold);border-radius:50%;opacity:0}
+#touch button{position:absolute;pointer-events:auto;width:62px;height:62px;border-radius:50%;border:2px solid rgba(246,234,210,.5);background:rgba(20,14,11,.45);font-size:14px;font-weight:700;padding:0;touch-action:none}#touch #stick{position:absolute;left:26px;bottom:34px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(246,234,210,.35);background:rgba(20,14,11,.3)}#stick i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:rgba(246,234,210,.55)}
+</style>
+<div id="hud" hidden>
+  <div id="vit"><div class="meter" id="hp" role="img" aria-label="Health"><b></b></div><div class="meter" id="air" role="img" aria-label="Breath" hidden><b></b></div><div id="inv"></div></div>
+  <div id="obj"></div><div id="msg" role="status"></div><div id="prompt"></div><i id="ret"></i>
+  <div id="boss" hidden>The Snuffer<div class="meter"><b></b></div></div>
+  <div id="touch" hidden><div id="stick"><i></i></div><button data-k="jump" style="right:22px;bottom:40px">Jump</button><button data-k="fire" style="right:96px;bottom:26px">Fire</button><button data-k="use" style="right:26px;bottom:116px">Use</button><button data-k="roll" style="right:100px;bottom:100px">Roll</button><button data-k="pause" style="right:14px;top:92px;width:48px;height:48px">Menu</button></div>
+</div>
+
+<style>
+#pane{background:rgba(8,5,4,.62);z-index:10}#pane .card{margin:auto;width:min(660px,calc(100vw - 28px));background:var(--panel);border:2px solid #7c5a2c;border-radius:4px;padding:clamp(18px,3vw,34px)}#pane h2{font-size:clamp(32px,5vw,46px);margin-bottom:14px}#pane .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}#pane p{white-space:pre-line;margin:0 0 12px;font-size:18px}
+.chs{display:grid;gap:8px}.chs button{display:grid;grid-template-columns:1fr auto;gap:12px;width:100%;align-items:center}.chs button:disabled{opacity:.4;cursor:default}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 26px}.keys div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(246,234,210,.16);padding:5px 0}.keys b{color:var(--gold)}
+.set{display:grid;gap:12px}.set label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center}.set select,.set input[type=range]{width:100%;min-height:44px;font-size:16px}.set select{background:#2a1e17;border:1px solid #7c5a2c;border-radius:3px;padding:0 10px}.set input{accent-color:var(--gold)}.set input[type=checkbox]{width:24px;height:24px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.res div{font-size:15px;color:var(--dim)}.res b{display:block;font:400 clamp(26px,5vw,40px)/1.1 var(--disp);color:var(--ink)}#map{width:100%;max-height:60vh;display:block;object-fit:contain}@media(max-width:480px){.res{grid-template-columns:1fr 1fr}}
+</style>
+<div class="screen" id="pane" hidden><div class="card" role="dialog" aria-modal="true"></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+window.MODELS = 'glb'; window.THREE = { ...T, GLTFLoader, SkeletonUtils };
+for (const f of ['engine', 'levels', 'audio', 'surfaces', 'actors', 'view', 'main']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/' + f + '.js'; s.onload = ok; s.onerror = no; document.body.append(s); });
+</script>
+<script>setTimeout(() => { if (!window.THREE) document.querySelector('#ltext').textContent = 'The 3D library has not loaded yet. Reload the page to try again.'; }, 15000);</script>
+</body>
+</html>
