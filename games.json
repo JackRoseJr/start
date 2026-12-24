@@ -2067,15 +2067,15 @@
       "path": "games/dead-mile/index.html",
       "manual": "manuals/books/dead-mile.txt",
       "claude": "https://claude.ai/artifact/8BQebnAWTPACs2QFhakWnY",
-      "tagline": "Outrun a zombie horde through eight zones, with the pack always in your rear-view mirror.",
+      "tagline": "Outrun a zombie horde through 58 zones, with the pack always in your rear-view mirror.",
       "kind": "game",
       "categories": ["Action and strategy"],
-      "keywords": ["zombies", "endless runner", "running", "shotgun", "horde", "missions", "city ruins", "3d"],
+      "keywords": ["zombies", "endless runner", "running", "shotgun", "horde", "missions", "city ruins", "realistic", "3d"],
       "genres": [
         "Endless runner",
         "Action"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2086,45 +2086,57 @@
       "hero": "games/dead-mile/art/hero.jpg",
       "shots": [
         [
-          "games/dead-mile/art/shot7.jpg",
-          "The County Fair, closed until further notice"
-        ],
-        [
-          "games/dead-mile/art/shot3.jpg",
-          "Snow on Maple Street"
-        ],
-        [
-          "games/dead-mile/art/shot4.jpg",
-          "A train coming the other way on Metro Line 6"
-        ],
-        [
           "games/dead-mile/art/shot1.jpg",
           "Downtown, with the horde right behind"
         ],
         [
-          "games/dead-mile/art/shot6.jpg",
-          "The corridors of St. Agnes Hospital"
+          "games/dead-mile/art/shot2.jpg",
+          "Autumn Woods"
         ],
         [
           "games/dead-mile/art/shot5.jpg",
-          "Shooting a barrel on Interstate 13"
+          "Cars left on Harbor Bridge"
         ],
         [
-          "games/dead-mile/art/shot2.jpg",
-          "Route 9, through the corn"
+          "games/dead-mile/art/shot3.jpg",
+          "The Neon Strip after rain"
+        ],
+        [
+          "games/dead-mile/art/shot10.jpg",
+          "Red Canyon"
+        ],
+        [
+          "games/dead-mile/art/shot6.jpg",
+          "The Supermarket, reduced to clear"
+        ],
+        [
+          "games/dead-mile/art/shot7.jpg",
+          "Seaside Boardwalk"
+        ],
+        [
+          "games/dead-mile/art/shot8.jpg",
+          "Volcano Road"
+        ],
+        [
+          "games/dead-mile/art/shot9.jpg",
+          "Snow on Maple Street"
+        ],
+        [
+          "games/dead-mile/art/shot4.jpg",
+          "Metro Line 6"
         ]
       ],
       "about": [
-        "The horde is right behind you and it does not tire. Sprint, turn, jump and slide through a ruined city and the country around it. Stumble once and the pack closes in. Stumble again too soon and they have you.",
+        "The horde is right behind you and it does not tire. Sprint, turn, jump and slide through a ruined city, the country around it and fifty more places, from a frozen lake to a casino floor. Stumble once and the pack closes in. Stumble again too soon and they have you.",
         "A car mirror shows what is chasing you. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
         "Collect serum to buy upgrades and four runners, each with a perk. Finish missions to raise your score multiplier, and start from any zone you have reached."
       ],
       "features": [
-        "8 zones",
+        "58 zones, indoors and out",
         "Live rear-view mirror",
         "Shotgun and explosions",
         "4 runners with perks",
-        "37 missions",
+        "40 missions",
         "Up to 4K, adjusts itself to your computer"
       ],
       "controls": [
@@ -2164,7 +2176,7 @@
           "Esc"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/dead-mile/vendor/. Lettering is Overpass (SIL Open Font License 1.1). The characters, places, music and sounds are made in code by the game."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT), kept in games/dead-mile/vendor/. Lettering is Overpass (SIL Open Font License 1.1). Its runners and zombies are shaped, dressed and given skin and hair from MakeHuman (CC0 1.0). Its ground and walls use photographs from Poly Haven and ambientCG (CC0 1.0). The places, props, music and sounds are made in code by the game."
     },
     {
       "id": "play-along-2",

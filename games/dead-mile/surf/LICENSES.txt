@@ -1,0 +1,3 @@
+Dead Mile surfaces
+
+Colour, normal and roughness maps in this folder are photographs and scans released under CC0 1.0 (public domain) by Poly Haven (https://polyhaven.com) and ambientCG (https://ambientcg.com), shared with Bedlam '99, together with surfaces painted in code for First Warm Rain and for this game (sand, ice, salt, hedge, plants, fence and wire). All were resized and evened out here.
