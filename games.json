@@ -5515,7 +5515,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/critter-haven/art/cover.jpg",
-      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/fraunces-latin-700-normal.woff2"},
+      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/shantell-sans-latin-800-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
         ["games/critter-haven/art/shot1.jpg", "Every way to play is a label in the flower bed"],
@@ -5552,7 +5552,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/petverse/art/cover.jpg",
-      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/baloo-2-latin-800-normal.woff2", "size": 1.1},
+      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/league-gothic-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
@@ -5627,7 +5627,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pocket-paws/art/cover.jpg",
-      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/fredoka-latin-600-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/bowlby-one-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/pocket-paws/art/hero.jpg",
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
@@ -5664,7 +5664,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pawprint/art/cover.jpg",
-      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/bricolage-grotesque-latin-800-normal.woff2"},
+      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/chivo-latin-900-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
         ["games/pawprint/art/shot1.jpg", "Four marks on the door frame"],
