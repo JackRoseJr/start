@@ -21,6 +21,12 @@ function eye(B, bone, p, r, iris, dir = [.8, .1, .6], { white = '#fbf6ea', slit 
 }
 const eyes = (B, p, r, iris, dir, o) => { eye(B, 'eyeL', p, r, iris, dir, o); eye(B, 'eyeR', [-p[0], p[1], p[2]], r, iris, [-dir[0], dir[1], dir[2]], o); };
 
+// A six-sided armour plate with a raised keel; painted from rim to tip
+const plateG = (() => { const g = new THREE.LatheGeometry([[1, -.1], [1.02, .1], [.86, .24], [.5, .36], [.14, .62], [0, .72]].map(p => new THREE.Vector2(...p)), 6).toNonIndexed(); g.computeVertexNormals(); return g; })();
+function plate(B, bone, p, n, r, h, stretch, base, mid, tip) {
+  const N = new THREE.Vector3(...n).normalize(), z = new THREE.Vector3(0, 0, -1).addScaledVector(N, N.z).normalize(), x = new THREE.Vector3().crossVectors(N, z), m = new THREE.Matrix4().makeBasis(x.multiplyScalar(r), N.clone().multiplyScalar(h), z.multiplyScalar(r * stretch)).setPosition(...p), P = plateG.attributes.position;
+  B.hard(bone, plateG, mid, { m, rough: .42, kind: 1, paint(c, X, Y, Z, a, b, d, mt, i) { const y = P.getY(i); if (y < .15) mix(c, base, .85); else if (y > .5) mix(c, tip, .95); else mix(c, tip, smooth(.28, .5, y) * .45); mul(c, .88 + noise(X * 9, Z * 9) * .26); } });
+}
 // ---- CHONK: the fat armoured dinosaur -------------------------------------------------
 export function chonk() {
   const T = '#3f7a74', T2 = '#2f5f5e', Y = '#d3b22a', Y2 = '#b8921c';
@@ -28,19 +34,13 @@ export function chonk() {
     ['tail1', 'hips', [0, 1.0, -1.05]], ['tail2', 'tail1', [0, 1.0, -1.5]], ['tail3', 'tail2', [0, 1.04, -1.9]],
     ['legFL', 'chest', [.56, .72, .58]], ['footFL', 'legFL', [.64, .3, .62]], ['legFR', 'chest', [-.56, .72, .58]], ['footFR', 'legFR', [-.64, .3, .62]],
     ['legBL', 'hips', [.58, .74, -.6]], ['footBL', 'legBL', [.66, .3, -.6]], ['legBR', 'hips', [-.58, .74, -.6]], ['footBR', 'legBR', [-.66, .3, -.6]]]);
-  const shell = [], S = { c: [0, 1.02, -.02], r: [.92, .68, 1.16] };
-  for (let i = 0; i < 6; i++) for (const x of [0, .34, .64]) {
-    const z = -.92 + i * .36 + (x === .34 ? .1 : 0), q = 1 - (x / S.r[0]) ** 2 - ((z - S.c[2]) / S.r[2]) ** 2; if (q < .03) continue;
-    const y = S.c[1] + S.r[1] * Math.sqrt(q), rz = -Math.atan2(x * .9, .85) * 57; const e = ell(z > 0 ? 'chest' : 'hips', i % 2 ? T : '#478a82', [x, y - .03, z], [x ? .155 : .175, .12, .17], { rot: [z * 22, 0, rz], k: .035 });
-    x ? shell.push(...mir([{ ...e, bone: e.bone }])) : shell.push(e);
-  }
   B.blob({ kind: 1, cell: .058, soft: .13, prims: [
-    ell('hips', T, [0, 1.03, -.42], [.86, .66, .8], { k: .2 }), ell('chest', T, [0, 1.02, .34], [.84, .64, .82], { k: .3 }), ell('chest', Y, [0, .82, .3], [.76, .54, .78], { k: .1 }), ell('hips', Y, [0, .82, -.4], [.78, .54, .76], { k: .1 }), ...shell,
+    ell('hips', T, [0, 1.03, -.42], [.86, .66, .8], { k: .2 }), ell('chest', T, [0, 1.02, .34], [.84, .64, .82], { k: .3 }), ell('chest', Y, [0, .82, .3], [.76, .54, .78], { k: .1 }), ell('hips', Y, [0, .82, -.4], [.78, .54, .76], { k: .1 }),
     cap('chest', T, [0, 1.02, .8], [0, 1.05, 1.1], .42, .34, { k: .12 }), cap('hips', T, [0, 1.0, -.95], [0, 1.0, -1.3], .4, .27, { k: .2 }), cap('tail1', T, [0, 1.0, -1.1], [0, 1.0, -1.5], .3, .19, { k: .1 }), cap('tail2', T2, [0, 1.0, -1.5], [0, 1.03, -1.9], .19, .14, { k: .06 }),
     cap('tail3', T2, [0, 1.03, -1.88], [0, 1.05, -2.1], .15, .15, { k: .05 }), ...mir([ell('tail3', T, [.17, 1.06, -2.2], [.24, .22, .3], { k: .05 })]),
     ...mir([cap('legFL', Y, [.5, .78, .56], [.62, .36, .6], .29, .22, { k: .14 }), cap('footFL', Y, [.63, .36, .6], [.66, .14, .64], .21, .2, { k: .08 }), ell('footFL', Y, [.67, .12, .72], [.23, .13, .27], { k: .06 }),
       cap('legBL', Y, [.52, .8, -.58], [.64, .36, -.6], .33, .23, { k: .14 }), cap('footBL', Y, [.65, .36, -.6], [.68, .14, -.58], .21, .2, { k: .08 }), ell('footBL', Y, [.69, .12, -.5], [.23, .13, .27], { k: .06 })])],
-    paint(c, x, y, z, X, Y_, Z, m) { mul(c, .86 + noise(x * 7 + 9, z * 7 + y * 5) * .3); if (c[2] > c[0]) { mix(c, '#79b3a6', smooth(1.35, 1.8, y) * .4); m[0] = .6; } else if (y < .2) mix(c, Y2, .5); } });
+    paint(c, x, y, z, X, Y_, Z, m) { mul(c, .86 + noise(x * 7 + 9, z * 7 + y * 5) * .3); if (c[2] > c[0]) { mul(c, .62); mix(c, '#79b3a6', smooth(1.4, 1.8, y) * .2); m[0] = .55; } else if (y < .2) mix(c, Y2, .5); } });
   B.blob({ kind: 1, cell: .036, soft: .05, prims: [
     ell('head', T, [0, 1.1, 1.24], [.4, .31, .42], { k: .1 }), ell('head', T2, [0, 1.02, 1.6], [.27, .21, .3], { k: .16 }), ell('head', T2, [0, 1.0, 1.8], [.19, .16, .14], { k: .1 }), ell('head', Y, [0, .94, 1.42], [.29, .1, .36], { k: .04 }),
     ...mir([cap('head', T, [.16, 1.29, 1.5], [.37, 1.27, 1.3], .075, .085, { k: .05 }), ell('head', T, [.33, 1.02, 1.12], [.12, .12, .15], { k: .06 }), ell('head', '#2a5150', [.1, 1.12, 1.86], [.05, .035, .05], { k: .04 })]), ell('head', '#478a82', [0, 1.38, 1.25], [.14, .07, .17], { k: .05 }), ...mir([ell('head', '#478a82', [.2, 1.36, 1.08], [.12, .07, .13], { k: .05 })])],
@@ -48,8 +48,14 @@ export function chonk() {
   B.blob({ kind: 1, cell: .036, soft: .05, prims: [ell('jaw', Y, [0, .86, 1.38], [.26, .11, .4], { k: .06 }), ell('jaw', Y, [0, .85, 1.68], [.17, .08, .14], { k: .08 }), cap('jaw', Y, [0, .88, 1.05], [0, .86, 1.25], .2, .16, { k: .08 })],
     paint(c, x, y, z, X, Y_, Z, m) { if (Y_ > .55) mix(c, '#c23a4a', .9); } });
   B.blob({ cell: .04, prims: [ell('jaw', '#e2566a', [0, .94, 1.42], [.13, .04, .3], { k: .02 })], rough: .25 });
-  spike2(B, 'head', '#e9dfc0', [.27, 1.3, 1.02], [.5, 1.52, .78], .1); spike2(B, 'head', '#e9dfc0', [.38, 1.02, 1.12], [.62, .96, .98], .08);
-  for (const [x, z] of [[.8, .72], [.93, .4], [.97, .05], [.96, -.3], [.88, -.64], [.7, -.94]]) spike2(B, z > 0 ? 'chest' : 'hips', '#e9dfc0', [x - .1, .96, z], [x + .2, 1.04, z - .12], .1);
+  for (let i = 0; i < 7; i++) for (let j = -3; j <= 3; j++) { // overlapping rows of armour
+    const z = -1.0 + i * .315 + (j % 2 ? .155 : 0), a = j * .37, k = 1 - ((z + .02) / 1.24) ** 2; if (k < .08) continue; const q = Math.sqrt(k), x = Math.sin(a) * .87 * q, y = 1.03 + Math.cos(a) * .66 * q, big = j === 0 ? 1.12 : 1;
+    plate(B, z > 0 ? 'chest' : 'hips', [x, y - .025, z], [Math.sin(a) / .87, Math.cos(a) / .66, (z + .02) / 1.4], .205 * big * (.72 + .28 * q), .17 * big, 1.12, '#17403f', i % 2 ? '#3f9187' : '#357c77', '#e8dcb4'); }
+  for (const [z, y, r, b] of [[-1.22, 1.3, .15, 'tail1'], [-1.46, 1.21, .12, 'tail1'], [-1.68, 1.17, .1, 'tail2'], [-1.88, 1.16, .085, 'tail3']]) plate(B, b, [0, y - .03, z], [0, 1, -.1], r, .16, 1.2, '#17403f', '#3f9187', '#e8dcb4');
+  for (const [x, y, z, r] of [[0, 1.4, 1.3, .12], [0, 1.31, 1.52, .085], [.2, 1.36, 1.16, .1], [-.2, 1.36, 1.16, .1], [.15, 1.33, 1.42, .075], [-.15, 1.33, 1.42, .075]]) plate(B, 'head', [x, y - .02, z], [x * 2.2, 1, (z - 1.24) * 1.4], r, .1, 1.1, '#17403f', '#3f9187', '#e8dcb4');
+  for (const s of [1, -1]) for (const [z, o] of [[-2.05, .3], [-2.25, .38], [-2.42, .24]]) spike(B, 'tail3', '#e8dcb4', [s * o * .85, 1.08, z], [s * (o + .2), 1.16, z - .08], .07);
+  spike2(B, 'head', '#e9dfc0', [.27, 1.3, 1.02], [.58, 1.62, .7], .12); spike2(B, 'head', '#e9dfc0', [.38, 1.02, 1.12], [.62, .96, .98], .08);
+  for (const [x, z] of [[.8, .72], [.93, .4], [.97, .05], [.96, -.3], [.88, -.64], [.7, -.94]]) spike2(B, z > 0 ? 'chest' : 'hips', '#e9dfc0', [x - .12, .97, z], [x + .32, 1.05, z - .2], .115);
   for (const [z, x] of [[-1.2, .27], [-1.5, .19], [-1.78, .14]]) spike2(B, z < -1.45 ? 'tail2' : 'tail1', '#e9dfc0', [x - .04, 1.02, z], [x + .13, 1.08, z - .08], .06);
   for (const [b, x, z] of [['footFL', .67, .97], ['footBL', .69, -.25]]) for (const k of [-.13, 0, .13]) B.hard2(b, sph, '#5a4a22', { p: [x + k, .07, z - Math.abs(k) * .35], s: [.055, .06, .07], rough: .35 });
   eyes(B, [.29, 1.15, 1.44], .1, '#e98a1c', [.75, .12, .62]); return B.done();
@@ -75,6 +81,7 @@ export function slim() {
   for (const k of [-.09, 0, .09]) spike2(B, 'footBL', '#f0e6cc', [.27 + k * 1.3, .055, .27 - Math.abs(k)], [.27 + k * 1.4, .02, .38 - Math.abs(k)], .03);
   spike2(B, 'footBL', '#f0e6cc', [.2, .1, .08], [.19, .24, .2], .03);
   for (let i = 0; i < 9; i++) { const z = .5 - i * .2; spike(B, z > 0 ? 'chest' : z > -.4 ? 'hips' : z > -.9 ? 'tail1' : 'tail2', O, [0, z > 0 ? 1.42 : z > -.4 ? 1.42 : 1.36 - (z + .4) * -.03, z], [0, (z > -.4 ? 1.58 : 1.48), z - .1], .035); }
+  for (let i = 0; i < 7; i++) for (const q of [-1, 0, 1]) { const t = i / 6, y = 1.92 - t * .46, z = .9 - t * .42; spike(B, t < .4 ? 'head' : 'neck', q ? '#ff9a3a' : O, [q * .035, y - .05, z], [q * (.1 + t * .05), y + .17 - t * .04, z - .16], .026); }
   eyes(B, [.125, 1.78, 1.12], .058, '#ffd23a', [.8, .1, .6], { slit: .22, white: '#ffe98a' }); return B.done();
 }
 // ---- HORNLINGS and the RED DRAGON ---------------------------------------------------
@@ -110,6 +117,44 @@ export function dragon({ body = '#ee5a1b', belly = '#f4dfae', horn = '#6d2c22', 
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
       B.hard('wing1' + s, g, belly, { rough: .6, glow: .12, paint(c, x, y, z) { mix(c, body, .45 + .4 * smooth(-.9, .1, z)); }, weights: (x) => { x = Math.abs(x); if (x < .75) return [['wing1' + s, 1 - smooth(.6, .9, x) * .5], ['wing2' + s, smooth(.6, .9, x) * .5]]; if (x < 1.5) { const t = smooth(.6, .9, x) * .5 + .5, q = smooth(1.35, 1.65, x) * .5; return [['wing1' + s, 1 - t], ['wing2' + s, t - q], ['wing3' + s, q]]; } const q = smooth(1.35, 1.65, x) * .5 + .5; return [['wing2' + s, 1 - q], ['wing3' + s, q]]; } });
     }
+  }
+  return B.done();
+}
+// ---- CINDER: long neck, gold belly plates, great veined wings ------------------------------
+export function cinder() {
+  const R = '#b3141a', R2 = '#6d0c14', G = '#e9ae45', K = '#1f1216', H = '#2c1a1c', p2 = a => [-a[0], a[1], a[2]];
+  const W = [[.24, 1.18, .12], [1.0, 1.78, .02], [2.05, 1.72, -.16], [3.05, 1.2, -.55]], bones = [['hips', 0, [0, .82, -.42]], ['chest', 'hips', [0, .95, .22]], ['head', 'chest', [0, 1.68, .86]], ['jaw', 'head', [0, 1.66, 1.0]], ['eyeL', 'head', [.17, 1.86, 1.16]], ['eyeR', 'head', [-.17, 1.86, 1.16]], ['tail1', 'hips', [0, .82, -.82]], ['tail2', 'tail1', [0, .72, -1.4]], ['tail3', 'tail2', [0, .74, -1.95]]];
+  for (const [n, b, y, z] of [['F', 'chest', .82, .36], ['B', 'hips', .82, -.5]]) for (const [s, f] of [['L', 1], ['R', -1]]) bones.push(['leg' + n + s, b, [.32 * f, y, z]], ['foot' + n + s, 'leg' + n + s, [.4 * f, .36, z + (n === 'F' ? .02 : -.1)]]);
+  for (const [s, f] of [['L', 1], ['R', -1]]) bones.push(['wing1' + s, 'chest', [W[0][0] * f, W[0][1], W[0][2]]], ['wing2' + s, 'wing1' + s, [W[1][0] * f, W[1][1], W[1][2]]], ['wing3' + s, 'wing2' + s, [W[2][0] * f, W[2][1], W[2][2]]]);
+  const B = new Builder(bones), skin = (c, x, y, z, X, Y, Z, m) => { const n = noise(x * 5 + 3, z * 5 + y * 4); mix(c, R2, smooth(.45, .75, n) * .6 + smooth(.2, .9, Y) * .3); mul(c, .85 + noise(x * 13, z * 13 + y * 9) * .35); m[0] = .42; };
+  B.blob({ kind: 1, cell: .046, soft: .11, prims: [
+    ell('hips', R, [0, .84, -.42], [.38, .36, .5], { k: .12 }), ell('chest', R, [0, .98, .2], [.42, .42, .5], { k: .2 }), ell('chest', R, [0, 1.16, .34], [.33, .28, .34], { k: .14 }), cap('chest', R, [0, 1.12, .5], [0, 1.42, .78], .27, .2, { k: .16 }), cap('head', R, [0, 1.42, .78], [0, 1.76, .92], .2, .16, { k: .08 }),
+    cap('tail1', R, [0, .84, -.8], [0, .72, -1.4], .28, .185, { k: .14 }), cap('tail2', R, [0, .72, -1.4], [0, .74, -1.95], .185, .11, { k: .05 }), cap('tail3', R, [0, .74, -1.95], [0, .92, -2.5], .11, .045, { k: .04 }),
+    ...mir([ell('chest', R, [.27, 1.0, .34], [.2, .28, .24], { k: .12 }), cap('legFL', R, [.32, .84, .36], [.41, .4, .36], .19, .12, { k: .1 }), cap('footFL', R, [.41, .4, .36], [.42, .13, .46], .12, .1, { k: .05 }), ell('footFL', R2, [.42, .09, .54], [.15, .09, .17], { k: .05 }), ell('hips', R, [.3, .74, -.5], [.21, .32, .3], { k: .12 }), cap('legBL', R, [.36, .68, -.44], [.42, .38, -.66], .2, .12, { k: .08 }), cap('footBL', R, [.42, .38, -.66], [.42, .13, -.5], .115, .1, { k: .05 }), ell('footBL', R2, [.42, .09, -.4], [.15, .09, .18], { k: .05 })])], paint: skin });
+  // gold plates down the throat, chest and belly
+  const L = []; for (let i = 0; i < 13; i++) { const t = i / 12, y = t < .5 ? 1.6 - t * 1.62 : .79 - (t - .5) * .42, z = t < .3 ? 1.02 - t * .62 : t < .5 ? .83 - (t - .3) * .5 : .73 - (t - .5) * 2.35, w = .13 + .17 * Math.sin(Math.min(1, t * 1.25) * 2.5); L.push(ell(t < .22 ? 'head' : t < .7 ? 'chest' : 'hips', i % 2 ? G : '#d5942f', [0, y - (t > .5 ? .1 : 0), z], [w, .085, .1], { rot: [t < .5 ? 52 - t * 10 : 0, 0, 0], k: .012 })); }
+  B.blob({ kind: 1, cell: .034, soft: .05, rough: .34, prims: L });
+  // head
+  B.blob({ kind: 1, cell: .03, soft: .05, prims: [ell('head', R, [0, 1.84, 1.02], [.22, .19, .26], { k: .08 }), cap('head', R, [0, 1.82, 1.16], [0, 1.75, 1.62], .165, .115, { k: .1 }), ell('head', R2, [0, 1.92, 1.36], [.07, .05, .28], { k: .06 }), ...mir([cap('head', R2, [.1, 1.99, 1.28], [.22, 1.98, .98], .05, .07, { k: .05 }), ell('head', R, [.2, 1.74, .98], [.1, .11, .16], { k: .08 }), ell('head', R2, [.07, 1.86, 1.63], [.05, .04, .06], { k: .04 })])], paint(c, x, y, z, X, Y, Z, m) { skin(c, x, y, z, X, Y, Z, m); if (Y < -.55 && z > 1.05 && y < 1.74) { mix(c, '#ff5a1a', .85); m[1] = .5; } const a = Math.abs(x) - .06, b = y - 1.86, d = z - 1.7; if (a * a + b * b + d * d < .0011) { mix(c, '#ff8a2a', .9); m[1] = 1.2; } } });
+  B.blob({ kind: 1, cell: .03, prims: [cap('jaw', R, [0, 1.63, 1.04], [0, 1.6, 1.56], .125, .08, { k: .05 }), ell('jaw', R, [0, 1.64, .98], [.17, .1, .13], { k: .06 })], paint(c, x, y, z, X, Y, Z, m) { if (Y > .45 && z > 1.0) { mix(c, '#ff6a1e', .9); m[1] = .7; } else skin(c, x, y, z, X, Y, Z, m); } });
+  for (let i = 0; i < 8; i++) { const z = 1.22 + i * .055, x = .125 - i * .008, l = i % 3 === 1 ? .13 : .08; spike2(B, 'head', '#fff4dc', [x, 1.73 - i * .006, z], [x + .006, 1.73 - i * .006 - l, z + .01], .021); if (i < 7) spike2(B, 'jaw', '#fff4dc', [x - .035, 1.655 - i * .004, z - .02], [x - .03, 1.74 - i * .004, z - .01], .017); }
+  // swept horns with rings, cheek frill, chin spikes
+  B.blob({ cell: .032, rough: .32, prims: mir([cap('head', H, [.13, 1.99, .96], [.25, 2.2, .78], .075, .068, { k: .03 }), cap('head', H, [.25, 2.2, .78], [.36, 2.34, .5], .066, .05, { k: .02 }), cap('head', H, [.36, 2.34, .5], [.4, 2.44, .2], .048, .014, { k: .02 })]), paint(c, x, y, z) { mul(c, .75 + .6 * Math.abs(Math.sin((z - y * .5) * 36))); mix(c, G, smooth(.42, .2, z) * .6); } });
+  for (const [a, b, r] of [[[.24, 1.82, .92], [.48, 1.94, .66], .05], [[.24, 1.74, .9], [.5, 1.74, .68], .05], [[.21, 1.66, .92], [.42, 1.56, .72], .042], [[.06, 1.56, 1.5], [.08, 1.44, 1.54], .028]]) spike2(B, 'head', H, a, b, r); spike(B, 'head', H, [0, 1.83, 1.6], [0, 2.02, 1.72], .045);
+  // back sail: tall blades that shrink toward the tail
+  const back = [[1.84, .8, 'head'], [1.68, .66, 'head'], [1.54, .52, 'chest'], [1.44, .34, 'chest'], [1.4, .14, 'chest'], [1.36, -.06, 'chest'], [1.27, -.26, 'hips'], [1.2, -.46, 'hips'], [1.15, -.66, 'hips'], [1.07, -.86, 'tail1'], [1.0, -1.06, 'tail1'], [.94, -1.26, 'tail1'], [.89, -1.48, 'tail2'], [.86, -1.7, 'tail2'], [.84, -1.92, 'tail2'], [.86, -2.12, 'tail3']]; back.forEach(([y, z, b], i) => { const h = .13 + .17 * Math.sin((i + 1) / 17 * Math.PI); spike(B, b, i % 2 ? H : K, [0, y - .06, z], [0, y + h, z - h * .75], .062); if (i > 2 && i < 13) spike2(B, b, H, [.12, y - .08, z - .1], [.2, y + h * .35, z - .2], .038); });
+  for (const s of [1, -1]) { spike(B, 'tail3', H, [0, .9, -2.4], [s * .22, .98, -2.62], .06); spike(B, 'tail3', H, [0, .84, -2.28], [s * .2, .86, -2.42], .045); } spike(B, 'tail3', H, [0, .92, -2.44], [0, 1.08, -2.86], .07);
+  for (const [b, z] of [['footFL', .66], ['footBL', -.26]]) for (const k of [-.09, 0, .09]) spike2(B, b, '#f3e4c4', [.42 + k, .09, z - Math.abs(k) * .5], [.42 + k * 1.3, .015, z + .16 - Math.abs(k) * .5], .038);
+  eyes(B, [.155, 1.87, 1.17], .062, '#ffb81f', [.8, .14, .58], { slit: .2, white: '#ffcf4a' });
+  for (const s of ['L', 'R']) {
+    const f = s === 'L' ? 1 : -1, P = a => [a[0] * f, a[1], a[2]], F = [[1.15, 1.15, -1.25], [2.0, 1.0, -1.35], [2.65, 1.0, -1.05]];
+    B.blob({ kind: 1, cell: .036, soft: .05, prims: [cap('wing1' + s, R2, P(W[0]), P(W[1]), .1, .066, { k: .05 }), cap('wing2' + s, R2, P(W[1]), P(W[2]), .066, .046, { k: .04 }), cap('wing3' + s, R2, P(W[2]), P(W[3]), .044, .02, { k: .03 }), cap('wing2' + s, R2, P(W[1]), P(F[0]), .044, .02, { k: .03 }), cap('wing3' + s, R2, P(W[2]), P(F[1]), .04, .018, { k: .03 }), cap('wing3' + s, R2, P(W[2]), P(F[2]), .036, .016, { k: .03 })] });
+    for (const [q, b] of [[W[1], 'wing2'], [W[2], 'wing3']]) spike(B, b + s, '#f3e4c4', P([q[0], q[1] + .02, q[2]]), P([q[0] + .07, q[1] + .28, q[2] + .12]), .05);
+    const top = [W[0], W[1], W[2], W[2], W[3]].map(a => [...a]), bot = [[.2, .9, -.75], F[0], F[1], F[2], [3.05, 1.2, -.56]], S = 4, N = 44, M = 12, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= N; i++) { const u = i / N * S, k = Math.min(S - 1, u | 0), t = u - k, Lp = (a, j) => a[k][j] + (a[k + 1][j] - a[k][j]) * t; for (let j = 0; j <= M; j++) { const v = j / M * (1 - .24 * Math.sin(Math.PI * t) - .035 * Math.abs(Math.sin(t * 21))); pos.push((Lp(top, 0) + (Lp(bot, 0) - Lp(top, 0)) * v) * f, Lp(top, 1) + (Lp(bot, 1) - Lp(top, 1)) * v - Math.sin(v * 3) * .09 * Math.sin(Math.PI * t), Lp(top, 2) + (Lp(bot, 2) - Lp(top, 2)) * v); uv.push(t, v); } }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1, a, a + 1, b, b, a + 1, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? .96 : .2), 3));
+    B.hard('wing1' + s, g, '#e2571c', { rough: .5, glow: .16, paint(c, x, y, z, X, Y, Z, m, i) { const t = uv[i * 2], v = uv[i * 2 + 1], vein = Math.min(Math.abs(Math.sin(t * 9 + v * 2.5 + noise(x * 3, z * 3) * 2)), Math.abs(Math.sin(v * 8 + t * 3))); mix(c, '#7a1016', smooth(.75, 0, v) * .75 + smooth(.16, 0, Math.min(t, 1 - t)) * .4); mix(c, '#5a0c12', smooth(.22, .05, vein) * .55); mix(c, '#ffb04a', smooth(.7, 1, v) * .35); }, weights: x => { x = Math.abs(x); if (x < 1) { const q = smooth(.8, 1.15, x) * .5; return [['wing1' + s, 1 - q], ['wing2' + s, q]]; } const t = smooth(.8, 1.15, x) * .5 + .5; if (x < 2.05) { const q = smooth(1.85, 2.2, x) * .5; return [['wing1' + s, 1 - t], ['wing2' + s, Math.max(0, t - q)], ['wing3' + s, q]]; } const q = smooth(1.85, 2.2, x) * .5 + .5; return [['wing2' + s, 1 - q], ['wing3' + s, q]]; } });
   }
   return B.done();
 }

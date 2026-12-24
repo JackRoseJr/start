@@ -128,8 +128,8 @@ export function detailTex() {
   const px = [], py = []; for (let i = 0; i < G * G; i++) { px.push(.5 + (R(i + 1) - .5) * .75); py.push(.5 + (R(i + 999) - .5) * .75); }
   const vn = (x, y, f, seed) => { x = x / S * f; y = y / S * f; const i = Math.floor(x), j = Math.floor(y), h = (a, b) => R(((a % f) + f) % f * 13.7 + ((b % f) + f) % f * 91.3 + seed); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); const a = h(i, j), b = h(i + 1, j), c = h(i, j + 1), e = h(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v; };
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const gx = x / S * G, gy = y / S * G, ci = Math.floor(gx), cj = Math.floor(gy); let f1 = 9, f2 = 9; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const k = ((cj + b + G) % G) * G + (ci + a + G) % G, dx = ci + a + px[k] - gx, dy = cj + b + py[k] - gy, q = dx * dx + dy * dy; if (q < f1) { f2 = f1; f1 = q; } else if (q < f2) f2 = q; }
-    const e = Math.min(1, (Math.sqrt(f2) - Math.sqrt(f1)) * 2.6), o = (y * S + x) * 4, T = Math.PI * 2 / S; d[o] = 255 * (Math.sqrt(e) * .82 + .18 * vn(x, y, 64, 3));
+    const gx = x / S * G, gy = y / S * G, ci = Math.floor(gx), cj = Math.floor(gy); let f1 = 9, f2 = 9, cell = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const k = ((cj + b + G) % G) * G + (ci + a + G) % G, dx = ci + a + px[k] - gx, dy = cj + b + py[k] - gy, q = dx * dx + dy * dy; if (q < f1) { f2 = f1; f1 = q; cell = k; } else if (q < f2) f2 = q; }
+    const e = Math.min(1, (Math.sqrt(f2) - Math.sqrt(f1)) * 2.6), o = (y * S + x) * 4, T = Math.PI * 2 / S; d[o] = 255 * Math.min(1, Math.min(1, e * 2.2) * (.5 + .3 * Math.sqrt(e) + .2 * R(cell + 77)) + .06 * vn(x, y, 128, 3));
     d[o + 1] = 255 * (.5 + .25 * Math.sin(x * T * 48) * Math.sin(y * T * 48 + (Math.floor(x / S * 48) & 1) * Math.PI) + .25 * (vn(x, y, 128, 5) - .5) + .3 * (vn(x, y, 16, 6) - .5));
     const w = vn(x + 40 * vn(x, y, 4, 8), y, 36, 9), z = 1 - Math.abs(2 * (w * .7 + .3 * vn(x, y, 96, 2)) - 1); d[o + 2] = 255 * Math.pow(1 - z, .7);
     const c = Math.abs(vn(x, y, 7, 21) * .6 + vn(x, y, 19, 22) * .4 - .5) * 9; d[o + 3] = 255 * (Math.min(1, c) * .45 + .55 * (vn(x, y, 24, 31) * .45 + vn(x, y, 60, 32) * .3 + vn(x, y, 140, 33) * .25));
@@ -143,12 +143,12 @@ export function toyMat(opts = {}) {
   m.onBeforeCompile = s => {
     s.uniforms.uFlash = m.userData.flash; s.uniforms.uTint = m.userData.tint; s.uniforms.uRim = m.userData.rim; s.uniforms.uD = { value: detailTex() };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMat; varying vec2 vMat; varying vec3 vObj,vNo; varying vec4 vK; varying vec2 vF;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMat=aMat.xy; vObj=position; vNo=normal; float kd=floor(aMat.z+.5); vK=vec4(kd==1.,kd==2.,kd==3.,kd==4.); vF=vec2(dot(vK,vec4(1.05,8.,.42,.36)),dot(vK,vec4(.011,.0012,.05,.06)));');
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMat=aMat.xy; vObj=position; vNo=normal; float kd=floor(aMat.z+.5); vK=vec4(kd==1.,kd==2.,kd==3.,kd==4.); vF=vec2(dot(vK,vec4(1.35,8.,.42,.36)),dot(vK,vec4(.015,.0012,.05,.06)));');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec2 vMat; varying vec3 vObj,vNo; varying vec4 vK; varying vec2 vF; uniform sampler2D uD; uniform float uFlash,uRim; uniform vec3 uTint; float dH=0.;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       if(vF.y>.0001){ vec3 bw=pow(abs(vNo),vec3(4.)); bw/=dot(bw,vec3(1.)); vec3 q=vObj*vF.x; vec4 k=texture2D(uD,q.zy)*bw.x+texture2D(uD,q.xz)*bw.y+texture2D(uD,q.xy)*bw.z; dH=dot(k,vK); diffuseColor.rgb*=mix(1.,.5+dH*.85,dot(vK,vec4(.75,.4,.95,.9))); }`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vMat.x+(vF.y>.0001?(.5-dH)*.22:0.),.05,1.);')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vMat.x+(vF.y>.0001?(.55-dH)*.5:0.),.05,1.);')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       if(vF.y>.0001){ vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1)*faceDirection; float hh=dH*vF.y; vec3 gr=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-gr); }`)
       .replace('#include <emissivemap_fragment>', 'float rm=pow(1.-saturate(dot(normalize(vViewPosition),normal)),3.); totalEmissiveRadiance+=diffuseColor.rgb*vMat.y+(diffuseColor.rgb*.9+.06)*rm*.55*uRim*(.35+.65*saturate(normal.y+.3))+uTint*(.25+rm); totalEmissiveRadiance=mix(totalEmissiveRadiance,vec3(1.5),uFlash);');
