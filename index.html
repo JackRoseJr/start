@@ -3,111 +3,135 @@
 <head>
 <meta charset="utf-8">
 <title>Game library</title>
-<meta name="claude:search" content="A Steam-style library and launcher for browser apps and games. Apps come first, then games, each grouped A to Z, with categories and keywords to search. Browse by cover art, open a page with its banner, screenshots, controls and play time, mark favorites, filter and sort, then press Play. Dark graphite with large game art. Works with a controller, keyboard, mouse or touch, and new games are added through one small file.">
+<meta name="claude:search" content="A shelf and launcher for browser apps and games. Every one is a box standing in a pile, spine out, in its own colour and lettering. Apps come first, then games, each A to Z, with categories and keywords to search. Point at a spine to see the front of the box, open its page for screenshots, controls and play time, mark favorites, filter and sort, then press Play. Works with a controller, keyboard, mouse or touch, and new games are added through one small file.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="library/spines.css">
 <style>
-:root{color-scheme:dark;--bg:#1d1c21;--rail:#151418;--card:#2a292f;--line:#3a3940;--ink:#f4f1ea;--mute:#b0adb6;--hot:#ff5a3c;--hotink:#1b0c08}
+@font-face{font-family:'Radio Canada';src:url(library/fonts/radio-canada.woff2) format('woff2');font-weight:300 700;font-stretch:75% 100%;font-display:swap}
+/* A painted wall, a white shelf, ink, and one yellow shop sticker. The boxes bring the rest of the colour. */
+:root{color-scheme:light dark;
+  --wall:#c3d0d3;--board:#f4f7f7;--edge:#9fb0b5;--ink:#14232a;--quiet:#40545d;--field:#e4ebec;--sticker:#ffd02e;--on-sticker:#1d1a08;
+  --s1:4px;--s2:8px;--s3:16px;--s4:28px;--s5:52px;
+  --t-small:14px;--t-body:16px;--t-lead:19px;--t-head:24px;--t-name:clamp(38px,5.4vw,76px);
+  --spine:44px;--print:2px;--key:6px}
+@media (prefers-color-scheme:dark){:root{--wall:#22343c;--board:#40565f;--edge:#16242a;--ink:#eef4f4;--quiet:#afc0c6;--field:#314650}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;display:grid;grid-template-columns:264px minmax(0,1fr);overflow:hidden}
-h1,h2,h3{margin:0;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+body{background:var(--wall);color:var(--ink);font:var(--t-body)/1.5 'Radio Canada',system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 a{color:inherit}img{display:block;max-width:100%}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1640px;margin:0 auto;padding-inline:clamp(16px,3vw,44px)}
+.small{font-size:var(--t-small);color:var(--quiet)}
 
-/* Rail */
-#rail{background:var(--rail);display:flex;flex-direction:column;padding:18px 12px;gap:12px;overflow:hidden}
-#home{background:none;border:0;text-align:left;font-weight:800;font-stretch:112%;font-size:22px;line-height:1.1;padding:6px 8px}
-#find{width:100%;height:44px;border:0;background:var(--card);padding:0 12px;border-radius:4px}#find::placeholder{color:var(--mute)}
-#list{overflow-y:auto;flex:1;margin:0;padding:2px;list-style:none}
-#list button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:5px 8px;background:none;border:0;border-radius:4px;text-align:left;font-weight:600}
-#list button:hover{background:#26252b}#list button.on{background:var(--ink);color:#17161a}
-#list .ic{width:34px;height:34px;border-radius:3px;flex:none}#list span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#list .k{font-weight:800;font-stretch:112%;font-size:17px;padding:14px 8px 4px}#list .k:first-child{padding-top:2px}#list .l{font-size:14px;font-weight:700;color:var(--mute);padding:8px 8px 2px}
-#pad{font-size:14px;color:var(--mute);padding:0 8px}
-
-/* Main */
+/* Counter: name and search */
+#rail{display:flex;align-items:center;gap:var(--s3);padding:10px clamp(16px,3vw,44px);background:var(--board);border-bottom:1px solid var(--edge)}
+#home{background:none;border:0;font-weight:700;font-size:20px;min-height:44px;padding:0 var(--s2) 0 0;flex:none}
+#find{width:min(420px,100%);height:44px;border:0;border-bottom:2px solid var(--ink);background:var(--field);padding:0 12px;border-radius:0}#find::placeholder{color:var(--quiet)}
+#books{display:flex;align-items:center;gap:var(--s2);flex:none;min-height:44px;padding:0 var(--s2);border:0;background:none;font-weight:600}#books:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}#books svg{width:22px;height:22px;flex:none}
+#pad{font-size:var(--t-small);color:var(--quiet);margin-left:auto}
 main{overflow-y:auto;overflow-x:hidden}
-.wrap{padding:0 clamp(16px,3.2vw,44px);max-width:1360px}
-.hero{position:relative;min-height:clamp(300px,52vh,560px);display:flex;align-items:flex-end;background:var(--card)}
-.hero>img,.hero>.gen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#1d1c21d9 16%,#1d1c2100 58%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:22px}
-.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;text-shadow:0 2px 24px #0009}
-.hero p{margin:10px 0 0;font-size:18px;max-width:56ch;text-shadow:0 1px 10px #000c}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;padding-block:18px 26px}
-.play{background:var(--hot);color:var(--hotink);border:0;border-radius:4px;font-weight:800;font-stretch:112%;font-size:22px;min-height:58px;padding:0 44px;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
-.play:hover{background:#ff7459}.play svg{width:18px;height:20px}
-.read{background:var(--card);color:var(--ink);border:0;border-radius:4px;font-weight:700;min-height:58px;padding:0 20px;display:inline-flex;align-items:center;gap:12px}.read:hover{background:var(--ink);color:#17161a}.read svg{width:24px;height:24px}
-.stat{line-height:1.25}.stat b{display:block;font-size:18px}.stat span{font-size:14px;color:var(--mute)}
-#books{width:100%;min-height:44px;padding:0 12px;border:0;border-radius:4px;background:var(--card);font-weight:700;text-align:left;display:flex;align-items:center;gap:10px;flex:none}#books:hover{background:var(--ink);color:#17161a}#books svg{width:22px;height:22px;flex:none}
-.fav{background:var(--card);border:0;border-radius:4px;min-height:44px;padding:0 16px;font-weight:600;margin-left:auto}.fav+.fav{margin-left:0}.fav[aria-pressed=true]{background:var(--ink);color:#17161a}
-section{padding-block:14px 26px}section h2{font-size:24px;margin-bottom:14px}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;margin:-4px}
-.shots button{flex:none;width:min(440px,78vw);padding:0;border:0;background:none;scroll-snap-align:start;text-align:left;font-size:14px;color:var(--mute)}
-.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:6px}
-.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
-.cols p{margin:0 0 14px;max-width:66ch}
-.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:14px 20px;align-items:start}
-.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;display:block}
-.film ol{list-style:none;margin:0;padding:2px;overflow-y:auto;max-height:min(56vh,480px)}.film li{margin:0}
-.film li button{display:flex;gap:12px;width:100%;min-height:40px;align-items:center;padding:4px 10px;border:0;border-radius:4px;background:none;text-align:left;font-size:15px;line-height:1.25}.film li button:hover{background:#26252b}.film li button.on{background:var(--ink);color:#17161a}
-.film time{flex:none;min-width:52px;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}.film .on time{color:inherit}.film+p{margin:12px 0 0;max-width:80ch}
-ul.feat{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 24px}ul.feat li{padding:9px 0;border-top:1px solid var(--line);font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15.5px}td,th{padding:8px 10px 8px 0;border-top:1px solid var(--line);text-align:left}thead th{border:0;font-weight:500;color:var(--mute);font-size:14px;padding-top:0}
-.small{font-size:14px;color:var(--mute)}
 
-/* Shelf */
-.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}.tools h2{margin:0;margin-right:auto}
-select{height:44px;border:0;border-radius:4px;background:var(--card);padding:0 12px}
-#shelf{container-type:inline-size}
-/* --n covers fit across; letter groups sit side by side while they fit on a row */
-.kind{--n:6;--w:calc((100cqw - (var(--n) - 1)*16px)/var(--n) - .1px);padding-block:10px 34px}
-@container (max-width:1080px){.kind{--n:5}}@container (max-width:880px){.kind{--n:4}}@container (max-width:680px){.kind{--n:3}}@container (max-width:460px){.kind{--n:2}}
-.kind>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:18px}
-.kind h3{font-size:34px}.kind h3 span{font-size:16px;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--mute);margin-left:10px}
-.az{display:flex;flex-wrap:wrap;gap:4px}.az button{min-width:36px;height:36px;padding:0 8px;border:0;border-radius:4px;background:var(--card);font-weight:700}.az button:hover{background:var(--ink);color:#17161a}
-.groups{display:flex;flex-wrap:wrap;gap:26px 16px}.groups>section{padding:0;max-width:100%;scroll-margin-top:14px}
-.groups h4{margin:0 0 12px;font-size:20px;font-weight:800;font-stretch:112%;line-height:1;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.shelf{display:flex;flex-wrap:wrap;gap:20px 16px;margin:0;padding:0;list-style:none}
-.shelf li{width:var(--w)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}.tags button{min-height:36px;padding:0 12px;border:0;border-radius:4px;background:var(--card);font-size:15px;font-weight:600}.tags button:hover{background:var(--ink);color:#17161a}
-.none{padding:20px 0 40px}
-.cover{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
-.cover .art{position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;box-shadow:0 10px 24px #0006;transition:transform .16s}
-.cover:hover .art,.cover:focus-visible .art{transform:translateY(-5px)}
-.cover img,.cover .gen{width:100%;height:100%;object-fit:cover}
-.cover b{display:block;margin-top:10px;line-height:1.2}.cover small{color:var(--mute);font-size:14px}
-.gen{display:grid;align-content:end;padding:8%;font-weight:900;font-stretch:112%;font-size:clamp(20px,2.4vw,34px);line-height:.98;color:#fff;overflow:hidden;overflow-wrap:anywhere}
-.hero .gen{color:#fff0;}
-.slot{border:2px dashed #55535d;border-radius:4px;aspect-ratio:2/3;display:grid;align-content:center;justify-items:center;text-align:center;gap:8px;padding:14px;color:var(--mute);width:100%;background:none}.slot:hover{border-color:var(--ink);color:var(--ink)}
-.slot i{font:300 58px/1 Archivo;font-style:normal}
-pre{background:var(--rail);padding:14px 16px;border-radius:4px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 12px}
+/* The room: one box in hand, the shelves beside it */
+.room{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,72px);padding-block:var(--s4) var(--s5);align-items:start}
+#top{position:sticky;top:var(--s4)}
+.box{position:relative;aspect-ratio:2.09/3;padding-left:12px;background:var(--c);border-radius:var(--print);box-shadow:0 1px 0 #0003,0 14px 18px -12px #0008;overflow:hidden}
+.box::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:1px;background:#0004}
+.box img,.box .gen{width:100%;height:100%;object-fit:cover}
+.gen{display:grid;align-content:end;padding:8%;font-weight:700;font-size:28px;line-height:1.02;color:#fff;overflow:hidden;overflow-wrap:anywhere}
+.said{padding-top:var(--s3)}.said h2{font-size:var(--t-head);text-wrap:balance}.said p{margin:6px 0 0}
+.said .acts{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3)}
+.play{background:var(--sticker);color:var(--on-sticker);border:0;border-radius:var(--key);font-weight:700;font-size:20px;min-height:52px;padding:0 30px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:inset 0 -3px 0 #0003}
+.play:hover{background:#ffdd66}.play:active{box-shadow:none;transform:translateY(1px)}.play svg{width:14px;height:16px}
+.btn{background:none;border:2px solid var(--ink);border-radius:var(--key);min-height:44px;padding:0 16px;font-weight:600}.btn:hover{background:var(--ink);color:var(--wall)}
+
+/* Shelves */
+.tools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s4)}
+select{height:44px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:var(--field);padding:0 10px}
+.view{display:flex;margin-left:auto}.view button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:none;font-weight:600}
+.view button:first-child{border-radius:var(--key) 0 0 var(--key);border-right:0}.view button:last-child{border-radius:0 var(--key) var(--key) 0}.view [aria-pressed=true]{background:var(--ink);color:var(--wall)}
+.kind{margin-bottom:var(--s5)}
+.kind>header{display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s3);margin-bottom:var(--s3)}
+.kind h2{font-size:var(--t-head)}.kind h2 span{font-weight:400;color:var(--quiet);margin-left:6px}
+.az{display:flex;flex-wrap:wrap}.az button{min-width:32px;height:44px;padding:0 6px;border:0;background:none;font-weight:600;color:var(--quiet)}.az button:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+/* Piles stand on the board, so they fill from the bottom like real ones */
+.unit{display:grid;grid-template-columns:repeat(var(--piles,1),minmax(0,1fr));align-items:end;column-gap:var(--s3);position:relative;border-bottom:14px solid var(--board);padding:0 var(--s2)}
+.unit::after,.near::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 14px);height:9px;background:linear-gradient(#0003,#0000);pointer-events:none}
+.pile{list-style:none;margin:0;padding:0 0 0 22px;display:grid;gap:2px}
+.pile li{position:relative;scroll-margin:80px}
+.pile .l{position:absolute;left:-22px;top:0;width:20px;line-height:var(--spine);font-weight:700;text-align:center;font-size:var(--t-small)}
+.spine{display:flex;align-items:center;gap:10px;width:100%;height:var(--spine);padding:0 10px 0 14px;border:0;border-radius:var(--print);text-align:left;background:var(--c);color:var(--k);box-shadow:inset 0 1px 0 #fff3,inset 0 -2px 0 #0003;transition:transform .14s}
+.spine .t{flex:1;font-family:var(--f),'Radio Canada',sans-serif;font-size:calc(20px*var(--z,1)*var(--fit,1));line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spine:hover,.spine:focus-visible,.spine.on{transform:translateX(12px)}
+.star{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sticker);color:var(--on-sticker);display:grid;place-items:center;font:700 15px/1 system-ui;box-shadow:0 0 0 1px #0004}
+.gap{display:flex;align-items:center;width:100%;height:var(--spine);padding:0 14px;border:2px dashed var(--quiet);border-radius:var(--print);background:none;font-weight:600;color:var(--quiet)}.gap:hover{color:var(--ink);border-color:var(--ink)}
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:var(--s4) var(--s3)}
+.faces li{scroll-margin:80px}.face{display:block;width:100%;padding:0;border:0;background:none;text-align:left}.face b{display:flex;gap:6px;align-items:center;margin-top:var(--s2);line-height:1.2}.face .star{width:20px;height:20px;font-size:12px}
+.faces .gap{height:auto;aspect-ratio:2.09/3;text-align:left}
+.none p{font-size:var(--t-lead);margin:0 0 var(--s3)}
+
+/* One game's page: the picture, then the box set down in front of it */
+.scene{position:relative;height:clamp(220px,46vh,480px);background:var(--c)}.scene img{width:100%;height:100%;object-fit:cover}
+.scene .btn{position:absolute;left:clamp(16px,3vw,44px);top:var(--s3);background:var(--board);border-color:var(--board)}.scene .btn:hover{background:var(--ink);border-color:var(--ink)}
+.sheet{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:clamp(20px,3.4vw,52px);align-items:start}
+.sheet>.box{margin-top:-150px}
+.name{padding-top:var(--s4)}.name h1{font-family:var(--f),'Radio Canada',sans-serif;font-size:calc(var(--t-name)*var(--z,1));font-weight:400;line-height:1.02;text-wrap:balance;overflow-wrap:anywhere}
+.name>p{font-size:var(--t-lead);max-width:56ch;margin:var(--s2) 0 0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s3)}.bar .small{flex:1 1 160px}
+.fav[aria-pressed=true]{background:var(--sticker);border-color:var(--sticker);color:var(--on-sticker)}
+.part{margin-top:var(--s5)}.part h2{font-size:var(--t-head);margin-bottom:var(--s3)}
+.shots{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 12px;margin:-4px}
+.shots button{flex:none;width:min(420px,78vw);padding:0;border:0;background:none;scroll-snap-align:start;text-align:left;font-size:var(--t-small);color:var(--quiet)}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}
+.back{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(28px,5vw,80px)}
+.back p{margin:0 0 14px;max-width:66ch}
+.read{display:inline-flex;align-items:center;gap:var(--s2)}.read svg{width:20px;height:20px}
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:var(--s3) var(--s4);align-items:start}
+.film video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.film ol{list-style:none;margin:0;padding:2px;overflow-y:auto;max-height:min(56vh,480px)}.film li{margin:0}
+.film li button{display:flex;gap:12px;width:100%;min-height:44px;align-items:center;padding:4px 10px;border:0;background:none;text-align:left;line-height:1.25}.film li button:hover{background:var(--field)}.film li button.on{background:var(--ink);color:var(--wall)}
+.film time{flex:none;min-width:52px;font-variant-numeric:tabular-nums;color:var(--quiet);font-size:var(--t-small)}.film .on time{color:inherit}.film+p{margin:12px 0 0;max-width:80ch}.part h2 .small{font-weight:400;margin-left:6px}
+ul.feat{margin:var(--s3) 0 0;padding-left:18px;columns:2 220px;column-gap:var(--s4)}ul.feat li{padding:3px 0;break-inside:avoid}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 12px 9px 0;border-top:1px solid var(--edge);text-align:left;vertical-align:top}th[scope=row]{font-weight:600}thead th{border:0;font-weight:400;color:var(--quiet);font-size:var(--t-small);padding-top:0}
+.words{margin:0;line-height:44px}.words button{border:0;background:none;padding:0;min-height:44px;margin-right:var(--s3);text-decoration:underline;text-decoration-color:var(--quiet);text-underline-offset:4px}.words button:hover{text-decoration-thickness:3px}
+.near{position:relative;max-width:420px;border-bottom:14px solid var(--board);padding:0 var(--s2)}
+.end{height:var(--s5)}
+pre{background:var(--field);padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 12px}
 ol{padding-left:22px;margin:0 0 14px}ol li{margin-bottom:6px}
 
-dialog{border:0;border-radius:6px;background:var(--card);color:var(--ink);padding:22px;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 40px)}dialog::backdrop{background:#000b}
-dialog h2{font-size:28px;margin-bottom:12px}dialog.pic{padding:0;background:none;width:min(1280px,calc(100vw - 32px))}dialog.pic img{width:100%;border-radius:4px}dialog.pic p{margin:8px 2px}
-.btn{background:var(--ink);color:#17161a;border:0;border-radius:4px;min-height:44px;padding:0 20px;font-weight:700}
+dialog{border:0;border-radius:var(--print);background:var(--board);color:var(--ink);padding:24px;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 40px)}dialog::backdrop{background:#0b161bcc}
+dialog h2{font-size:var(--t-head);margin-bottom:12px}dialog.pic{padding:10px;width:min(1280px,calc(100vw - 32px),calc((100vh - 150px)*16/9))}dialog.pic img{width:100%}dialog.pic p{display:inline-block;margin:10px 16px 0 4px}
 
 /* A game in play */
-#stage{position:fixed;inset:0;z-index:10;background:#000}#stage iframe{border:0;width:100%;height:100%;display:block}
-#leave{position:absolute;left:14px;bottom:14px;z-index:2;background:#151418e6;color:#fff;border:0;border-radius:4px;min-height:44px;padding:0 16px;font-weight:700;transition:opacity .3s}#leave.dim{opacity:0;pointer-events:none}
+#stage{position:fixed;inset:0;z-index:10;background:#000;color:#fff}#stage iframe{border:0;width:100%;height:100%;display:block}
+#leave{position:absolute;left:14px;bottom:14px;z-index:2;background:#f4f7f7;color:#14232a;border:0;border-radius:var(--key);min-height:44px;padding:0 16px;font-weight:700;transition:opacity .3s}#leave.dim{opacity:0;pointer-events:none}
 #stage p{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-size:20px;pointer-events:none}
 
 @media (max-width:1240px){.film{grid-template-columns:minmax(0,1fr)}.film ol{max-height:260px}}
-@media (max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#rail{flex-direction:row;align-items:center;padding:10px 12px}#home{font-size:18px;flex:none}#list,#pad{display:none}#books{width:44px;padding:0;justify-content:center}#books span{display:none}.cols,.film{grid-template-columns:minmax(0,1fr)}.film ol{max-height:260px}.tools h2{flex-basis:100%}.tools select{flex:1 1 0}.fav{margin-left:0}.play{padding:0 32px}}
+@media (max-width:900px){
+  #books{width:44px;padding:0;justify-content:center}#books span{display:none}#rail{gap:var(--s2)}
+  .room{grid-template-columns:minmax(0,1fr);gap:var(--s4);padding-top:var(--s3)}#top{position:static}#top.busy{display:none}
+  #top .hand{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s3);align-items:center}.said{padding:0}.said h2{font-size:22px}.said p:first-of-type{font-size:15px;line-height:1.35}
+  .tools{margin-bottom:var(--s3)}.tools select{flex:1 1 130px}.view{margin:0;flex:1 1 100%}.view button{flex:1}
+  .az{flex-wrap:nowrap;overflow-x:auto;flex-basis:100%;margin-inline:-6px}.az button{flex:none;min-width:40px}
+  .back{grid-template-columns:minmax(0,1fr)}.back>*+*{margin-top:var(--s4)}
+  .sheet{grid-template-columns:112px minmax(0,1fr);column-gap:var(--s3)}.sheet>.box{margin-top:-56px}.name{padding-top:var(--s3)}.name h1{font-size:calc(32px*var(--z,1))}.name>p,.name .bar{font-size:var(--t-body)}
+  .scene{height:210px}.part{margin-top:36px}.near{max-width:none}
+  #home{font-size:17px}#pad{display:none}.faces{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .spine:hover{transform:none}.spine:focus-visible,.spine.on{transform:translateX(8px)}
+}
+@media (max-width:560px){.sheet{grid-template-columns:96px minmax(0,1fr)}.name{display:contents}.name h1{align-self:center;padding-top:var(--s2)}.name>p,.name .bar{grid-column:1/-1;margin-top:0}.sheet{row-gap:var(--s3)}}
 </style>
 </head>
 <body>
 <nav id="rail" aria-label="Library">
   <button id="home">Game library</button>
-  <input id="find" type="search" placeholder="Search the library" aria-label="Search apps and games by name, category or keyword" autocomplete="off">
+  <input id="find" type="search" placeholder="Find a game or app" aria-label="Search apps and games by name, category or keyword" autocomplete="off">
   <button id="books" hidden aria-label="Instruction books"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4c4-1.500 7-1 9 .8V21c-2-1.700-5-2.200-9-.8zM22 4c-4-1.500-7-1-9 .8V21c2-1.700 5-2.200 9-.8z"/></svg><span>Instruction books</span></button>
-  <ul id="list"></ul>
-  <div id="pad"></div>
+  <div id="pad" role="status"></div>
 </nav>
 <main id="main" tabindex="-1"><div class="wrap" style="padding-top:40px">Opening the library</div></main>
 <div id="stage" hidden><p id="wait">Starting</p><button id="leave">Back to library</button></div>
@@ -117,18 +141,21 @@ dialog h2{font-size:28px;margin-bottom:12px}dialog.pic{padding:0;background:none
 {
 const $ = id => document.getElementById(id), main = $('main'), dlg = $('dlg');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEY = 'game-library', state = { games: [], name: 'Game library', q: '', cat: '', sort: 'name', cur: '' };
+const KEY = 'game-library', state = { games: [], name: 'Game library', q: '', cat: '', sort: 'name', cur: '', view: 'spines' };
 let log = {}; try { log = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* starts empty */ }
+const VIEW = KEY + '-view'; try { if (localStorage.getItem(VIEW) === 'covers') state.view = 'covers'; } catch (e) { /* starts with spines */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) { /* not kept */ } };
 const rec = id => log[id] || (log[id] = { secs: 0, runs: 0, last: 0, fav: false });
 // On claude.ai each game is its own page, so Play opens that page instead of a frame.
 const HOSTED = !!window.claude || /claude/.test(location.hostname);
 
-const played = (s, runs) => s < 60 ? (runs ? 'Under a minute' : 'Not yet') : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' hours';
-const when = t => { if (!t) return 'Never'; const d = new Date(t), n = new Date(), day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()), k = Math.round((day(n) - day(d)) / 864e5); return k === 0 ? 'Today' : k === 1 ? 'Yesterday' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: d.getFullYear() === n.getFullYear() ? undefined : 'numeric' }); };
-// Games without artwork get a flat cover in a colour of their own.
+const played = s => s < 60 ? 'under a minute' : s < 5400 ? Math.round(s / 60) + ' minutes' : (s / 3600).toFixed(1) + ' hours';
+const when = t => { const d = new Date(t), n = new Date(), day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()), k = Math.round((day(n) - day(d)) / 864e5); return k === 0 ? 'today' : k === 1 ? 'yesterday' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: d.getFullYear() === n.getFullYear() ? undefined : 'numeric' }); };
+// Games without artwork, or without a spine in games.json, get a flat colour of their own.
 const FLAT = ['#c8452b', '#1f6f78', '#7a4fb0', '#b5832a', '#2f6db3', '#a83a63', '#4c7a3a', '#5b5f6b'], tone = id => FLAT[[...id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % FLAT.length];
 const art = (g, k, alt = '') => g[k] ? `<img src="${esc(g[k])}" alt="${esc(alt)}">` : `<div class="gen" style="background:${tone(g.id)}">${esc(g.title)}</div>`;
+const paint = g => { const s = g.spine || {}; return `--c:${esc(s.bg || tone(g.id))};--k:${esc(s.ink || '#fff')};--f:'spine-${esc(g.id)}';--z:${+s.size || 1}`; };
+const STAR = '<span class="star" role="img" aria-label="Favorite">★</span>', box = g => `<div class="box" style="${paint(g)}">${art(g, 'cover')}</div>`;
 const ICON = '<svg viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M0 0l18 10L0 20z"/></svg>';
 
 // An entry says whether it is an app or a game; without that, one with its own button word counts as an app.
@@ -150,21 +177,37 @@ function sections() {
   return KINDS.map(([k, name]) => { const l = all.filter(g => kindOf(g) === k).sort(state.sort === 'name' ? byName : (a, b) => rec(b.id).fav - rec(a.id).fav || ORDER[state.sort](a, b)), groups = []; for (const g of l) { const t = state.sort === 'name' ? letter(g) : ''; if (!groups.length || groups[groups.length - 1][0] !== t) groups.push([t, []]); groups[groups.length - 1][1].push(g); } return { k, name, n: l.length, groups }; }).filter(s => s.n);
 }
 
-function rail() {
-  const row = g => `<li><button data-open="${esc(g.id)}" class="${g.id === state.cur ? 'on' : ''}">${g.cover ? `<img class="ic" style="object-fit:cover" src="${esc(g.cover)}" alt="" loading="lazy">` : `<div class="ic" style="background:${tone(g.id)}"></div>`}<span>${esc(g.title)}</span>${rec(g.id).fav ? '<b aria-label="Favorite">★</b>' : ''}</button></li>`;
-  $('home').textContent = state.name; $('list').innerHTML = sections().map(s => `<li class="k">${s.name}</li>` + s.groups.map(([t, l]) => (t ? `<li class="l">${t}</li>` : '') + l.map(row).join('')).join('')).join('') || '<li class="small" style="padding:8px">Nothing matches.</li>';
-}
-const playBtn = g => HOSTED && g.claude ? `<a class="play" data-ext="${esc(g.id)}" href="${esc(g.claude)}" target="_blank" rel="noopener">${ICON}${esc(g.action || 'Play')}</a>` : HOSTED ? '<p class="small">This game runs from the repository copy of the library.</p>' : `<button class="play" data-play="${esc(g.id)}">${ICON}${esc(g.action || 'Play')}</button>`;
+const playBtn = g => HOSTED && g.claude ? `<a class="play" data-ext="${esc(g.id)}" href="${esc(g.claude)}" target="_blank" rel="noopener">${ICON}${esc(g.action || 'Play')}</a>` : HOSTED ? '<p class="small">This one only runs from the repository copy of the library.</p>' : `<button class="play" data-play="${esc(g.id)}">${ICON}${esc(g.action || 'Play')}</button>`;
 // Each game's instruction book opens over the library, like a game does.
-const BOOK = $('books').querySelector('svg').outerHTML, bookBtn = g => g.manual && !HOSTED ? `<button class="read" data-book="${esc(g.id)}">${BOOK}Instruction book</button>` : '';
-const stats = g => { const r = rec(g.id); return `${HOSTED || g.action ? '' : `<div class="stat"><b>${played(r.secs, r.runs)}</b><span>Play time</span></div>`}<div class="stat"><b>${when(r.last)}</b><span>${g.action ? 'Last opened' : 'Last played'}</span></div>`; };
+const BOOK = $('books').querySelector('svg').outerHTML, bookBtn = g => g.manual && !HOSTED ? `<button class="btn read" data-book="${esc(g.id)}">${BOOK}Instruction book</button>` : '';
+const history = g => { const r = rec(g.id); if (!r.last) return g.action ? 'Not opened yet' : 'Not played yet'; return `Last ${g.action ? 'opened' : 'played'} ${when(r.last)}${HOSTED || g.action ? '' : `, ${played(r.secs)} in all`}`; };
 
-const tile = g => `<li><button class="cover" data-open="${esc(g.id)}"><div class="art">${art(g, 'cover').replace('<img ', '<img loading="lazy" ')}</div><b>${rec(g.id).fav ? '<span aria-label="Favorite">★</span> ' : ''}${esc(g.title)}</b><small>${esc(cats(g).join(', '))}</small></button></li>`;
+/* ---------- the shelves ---------- */
+const spine = (g, on) => `<button class="spine${on ? ' on' : ''}" ${on ? 'aria-current="page" ' : ''}data-open="${esc(g.id)}" style="${paint(g)}"><span class="t">${esc(g.title)}</span>${rec(g.id).fav ? STAR : ''}</button>`;
+const face = g => `<button class="face" data-open="${esc(g.id)}">${box(g).replace('<img ', '<img loading="lazy" ')}<b>${rec(g.id).fav ? STAR : ''}${esc(g.title)}</b></button>`;
 function shelf() {
-  const all = sections(), slot = '<section><ul class="shelf"><li><button class="slot" data-add><i>+</i><b>Add an app or game</b><span class="small">One folder and one entry</span></button></li></ul></section>';
-  if (!all.length) return `<div class="none"><p>${state.cat === '*fav' && !state.q ? 'No favorites yet. Open an app or game and choose Add to favorites.' : 'Nothing matches. Try another word or category.'}</p><button class="btn" data-clear>Show everything</button></div>`;
-  return all.map(s => `<section class="kind" aria-label="${s.name}"><header><h3>${s.name}<span>${s.n}</span></h3>${s.groups.length > 1 ? `<div class="az" role="group" aria-label="${s.name} by letter">${s.groups.map(([t]) => `<button data-jump="${s.k}-${t}" aria-label="${s.name}, ${t}">${t}</button>`).join('')}</div>` : ''}</header><div class="groups">${s.groups.map(([t, l]) => `<section${t ? ` id="${s.k}-${t}"><h4>${t}</h4>` : '>'}<ul class="shelf">${l.map(tile).join('')}</ul></section>`).join('')}</div></section>`).join('') + (state.q || state.cat ? '' : slot);
+  const all = sections(), whole = !state.q && !state.cat, covers = state.view === 'covers';
+  if (!all.length) return `<div class="none"><p>${state.cat === '*fav' && !state.q ? 'No favorites yet. Open a game and press Add to favorites, and it will be kept here.' : `Nothing on the shelf matches${state.q ? ` “${esc(state.q)}”` : ''}. Try a shorter word, or another category.`}</p><button class="btn" data-clear>Show everything</button></div>`;
+  return all.map((s, i) => {
+    const li = s.groups.flatMap(([t, l]) => l.map((g, n) => `<li${t && !n ? ` id="${s.k}-${t}"` : ''}>${t && !n && !covers ? `<span class="l" aria-hidden="true">${t === '0–9' ? '#' : t}</span>` : ''}${covers ? face(g) : spine(g)}</li>`));
+    if (whole && i === all.length - 1) li.push('<li><button class="gap" data-add>Room for one more</button></li>');
+    return `<section class="kind" aria-label="${s.name}"><header><h2>${s.name}<span>${s.n}</span></h2>${s.groups.length > 2 ? `<div class="az" role="group" aria-label="${s.name} by letter">${s.groups.map(([t]) => `<button data-jump="${s.k}-${t}" aria-label="${s.name}, ${t}">${t}</button>`).join('')}</div>` : ''}</header>${covers ? `<ul class="faces">${li.join('')}</ul>` : `<div class="unit"><ul class="pile">${li.join('')}</ul></div>`}</section>`;
+  }).join('');
 }
+// Shares each shelf out into as many piles as fit, and never leaves a pile of one or two.
+function stack() {
+  for (const u of main.querySelectorAll('.unit')) {
+    const li = [...u.querySelectorAll('li')], n = Math.max(1, Math.min(5, Math.floor(u.clientWidth / 236), Math.ceil(li.length / 5))); if (+u.dataset.n === n) continue;
+    const f = document.activeElement; u.dataset.n = n; u.style.setProperty('--piles', Math.max(n, Math.min(3, Math.floor(u.clientWidth / 236)))); let at = 0;
+    u.replaceChildren(...Array.from({ length: n }, (_, i) => { const p = document.createElement('ul'), k = Math.ceil((li.length - at) / (n - i)); p.className = 'pile'; p.append(...li.slice(at, at += k)); return p; })); if (f && f !== document.activeElement && u.contains(f)) f.focus({ preventScroll: true });
+  }
+  fit();
+}
+// A long name is set smaller until it fits its spine.
+function fit() { const t = [...main.querySelectorAll('.spine .t')]; for (const e of t) e.style.removeProperty('--fit'); const w = t.map(e => e.clientWidth / e.scrollWidth); t.forEach((e, i) => { if (w[i] < 1) e.style.setProperty('--fit', Math.max(.62, w[i] * .98).toFixed(3)); }); }
+let wide = 0; new ResizeObserver(() => { if (main.clientWidth !== wide) { wide = main.clientWidth; stack(); } }).observe(main);
+if (document.fonts) document.fonts.addEventListener('loadingdone', fit);
+
 const filtering = () => !!(state.q.trim() || state.cat);
 function catMenu() {
   const n = {}, first = {}; for (const [k] of KINDS) for (const g of state.games) if (kindOf(g) === k) for (const c of cats(g)) { n[c] = (n[c] || 0) + 1; }
@@ -172,13 +215,17 @@ function catMenu() {
   const opt = (v, t) => `<option value="${esc(v)}" ${v === state.cat ? 'selected' : ''}>${esc(t)}</option>`, names = Object.keys(n).sort((a, b) => a.localeCompare(b));
   return `<select id="cat" aria-label="Category">${opt('', 'All categories')}${opt('*fav', '★ Favorites')}${state.games.some(g => g.playthrough) ? opt('*film', `▶ With a playthrough (${state.games.filter(g => g.playthrough).length})`) : ''}${KINDS.map(([k, name]) => { const l = names.filter(c => (first[c] || 'game') === k); return l.length ? `<optgroup label="${name}">${l.map(c => opt(c, `${c} (${n[c]})`)).join('')}</optgroup>` : ''; }).join('')}</select>`;
 }
-// The banner makes way for results, so they are at the top.
-function refresh() { const s = $('shelf'); if (s) { s.innerHTML = shelf(); $('top').hidden = filtering(); $('lib').style.paddingTop = filtering() ? '26px' : ''; } rail(); }
+const refresh = () => { const s = $('shelf'); if (!s) return; s.innerHTML = shelf(); $('top').classList.toggle('busy', filtering()); stack(); };
+// The box in hand: the last one played, or the front of whichever spine is being pointed at.
+let ready = null;
+const hold = (g, look) => { const h = $('top'); if (h && g) h.innerHTML = `<div class="hand">${box(g)}<div class="said"><h2>${esc(g.title)}</h2><p>${esc(g.tagline)}</p>${look ? `<p class="small">${esc(cats(g).join(', '))}. ${history(g)}.</p>` : `<div class="acts">${playBtn(g)}<button class="btn" data-open="${esc(g.id)}">Details</button></div><p class="small">${rec(g.id).last ? history(g) : 'Newest on the shelf'}</p>`}</div></div>`; };
+const look = e => { const b = e.target.closest && e.target.closest('.spine'); if (b && $('top') && main.clientWidth > 900) hold(state.games.find(g => g.id === b.dataset.open), true); };
+main.addEventListener('mouseover', look); main.addEventListener('focusin', e => { if (e.target.matches('.spine') ) look(e); else if ($('top') && !e.target.closest('#top')) hold(ready); });
+main.addEventListener('mouseout', e => { if ($('top') && e.target.closest('.unit') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.unit'))) hold(ready); });
 function home() {
-  state.cur = ''; const used = [...state.games].sort((a, b) => rec(b.id).last - rec(a.id).last)[0], g = used && rec(used.id).last ? used : [...state.games].reverse().sort((a, b) => (kindOf(b) === 'app') - (kindOf(a) === 'app') || newest(a, b))[0];
-  main.innerHTML = `<div id="top">${g ? `<div class="hero">${art(g, 'hero')}<div class="wrap"><h1>${esc(g.title)}</h1><p>${esc(g.tagline)}</p></div></div><div class="wrap bar">${playBtn(g)}${bookBtn(g)}${stats(g)}<button class="fav" data-open="${esc(g.id)}">Details</button></div>` : ''}</div>
-    <div class="wrap" id="lib"><section><div class="tools"><h2>Library</h2>${catMenu()}<select id="sort" aria-label="Sort">${[['name', 'A to Z'], ['recent', 'Recently used'], ['time', 'Most played'], ['added', 'Newest']].map(([v, n]) => `<option value="${v}" ${v === state.sort ? 'selected' : ''}>${n}</option>`).join('')}</select></div><div id="shelf"></div></section></div>`;
-  refresh();
+  state.cur = ''; const used = [...state.games].sort((a, b) => rec(b.id).last - rec(a.id).last)[0]; ready = used && rec(used.id).last ? used : [...state.games].reverse().sort((a, b) => (kindOf(b) === 'app') - (kindOf(a) === 'app') || newest(a, b))[0];
+  main.innerHTML = `<div class="wrap room"><aside id="top" aria-label="In hand"></aside><div id="lib"><div class="tools">${catMenu()}<select id="sort" aria-label="Sort">${[['name', 'A to Z'], ['recent', 'Recently used'], ['time', 'Most played'], ['added', 'Newest']].map(([v, n]) => `<option value="${v}" ${v === state.sort ? 'selected' : ''}>${n}</option>`).join('')}</select><div class="view" role="group" aria-label="Show">${[['spines', 'Spines'], ['covers', 'Covers']].map(([v, n]) => `<button data-view="${v}" aria-pressed="${v === state.view}">${n}</button>`).join('')}</div></div><div id="shelf"></div></div></div>`;
+  hold(ready); refresh();
 }
 // A playthrough is one or more films shown as one, with chapters. Times in the list count from the start of the first film.
 const clock = s => { s = Math.floor(s); const h = s / 3600 | 0, m = (s / 60 | 0) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
@@ -186,7 +233,7 @@ const long = s => { const m = Math.max(1, Math.round(s / 60)), h = m / 60 | 0; r
 const film = p => { const at = []; let t = 0; for (const [, len] of p.films) { at.push(t); t += len; } return { at, total: t }; };
 function filmHtml(g) {
   const p = g.playthrough; if (!p) return ''; const f = film(p);
-  return `<section id="film"><h2>${esc(p.label || 'Full playthrough')} <span class="small">${long(f.total)}</span></h2>${HOSTED ? `<p><a href="${esc(p.films[0][0])}" target="_blank" rel="noopener">Open the video</a></p>` : `<div class="film"><video controls playsinline preload="none" poster="${esc(p.poster || g.hero || '')}" src="${esc(p.films[0][0])}" aria-label="Playthrough of ${esc(g.title)}"></video>
+  return `<section id="film" class="part"><h2>${esc(p.label || 'Full playthrough')} <span class="small">${long(f.total)}</span></h2>${HOSTED ? `<p><a href="${esc(p.films[0][0])}" target="_blank" rel="noopener">Open the video</a></p>` : `<div class="film"><video controls playsinline preload="none" poster="${esc(p.poster || g.hero || '')}" src="${esc(p.films[0][0])}" aria-label="Playthrough of ${esc(g.title)}"></video>
     <ol aria-label="Chapters">${p.chapters.map(([n, s, t], i) => `<li><button data-chap="${i}"><time>${clock(f.at[n] + s)}</time><span>${esc(t)}</span></button></li>`).join('')}</ol></div>`}${p.note ? `<p class="small">${esc(p.note)}</p>` : ''}</section>`;
 }
 function filmStart(g) {
@@ -209,14 +256,16 @@ function filmStart(g) {
 }
 function page(id) {
   const g = state.games.find(x => x.id === id); if (!g) return home(); state.cur = id; const r = rec(id);
-  main.innerHTML = `<div class="hero">${art(g, 'hero')}<div class="wrap"><h1>${esc(g.title)}</h1><p>${esc(g.tagline)}</p></div></div>
-    <div class="wrap bar">${playBtn(g)}${bookBtn(g)}${stats(g)}${g.playthrough && !HOSTED ? '<button class="fav" data-watch>Watch the playthrough</button>' : ''}<button class="fav" data-fav="${esc(id)}" aria-pressed="${!!r.fav}">${r.fav ? '★ Favorite' : '☆ Add to favorites'}</button></div>
-    <div class="wrap">${filmHtml(g)}${(g.shots || []).length ? `<section><h2>Screenshots</h2><div class="shots">${g.shots.map(([s, c], i) => `<button data-shot="${i}"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy">${esc(c)}</button>`).join('')}</div></section>` : ''}
-    <div class="cols"><section><h2>About</h2>${(g.about || []).map(p => `<p>${esc(p)}</p>`).join('')}${(g.features || []).length ? `<ul class="feat">${g.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
+  const row = state.games.filter(x => kindOf(x) === kindOf(g)).sort(byName), at = row.indexOf(g), from = Math.max(0, Math.min(at - 3, row.length - 7));
+  main.innerHTML = `<div class="scene" style="${paint(g)}">${g.hero ? art(g, 'hero') : ''}<button class="btn" data-open="">Back to the shelf</button></div>
+    <div class="wrap"><div class="sheet" style="${paint(g)}">${box(g)}<div class="name"><h1>${esc(g.title)}</h1><p>${esc(g.tagline)}</p><div class="bar">${playBtn(g)}${bookBtn(g)}${g.playthrough && !HOSTED ? '<button class="btn" data-watch>Watch the playthrough</button>' : ''}<button class="btn fav" data-fav="${esc(id)}" aria-pressed="${!!r.fav}">${r.fav ? '★ Favorite' : '☆ Add to favorites'}</button><span class="small">${history(g)}</span></div></div></div>
+    ${filmHtml(g)}${(g.shots || []).length ? `<section class="part"><h2>Screenshots</h2><div class="shots">${g.shots.map(([s, c], i) => `<button data-shot="${i}"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy">${esc(c)}</button>`).join('')}</div></section>` : ''}
+    <div class="part back"><section>${(g.about || []).length || (g.features || []).length ? '<h2>About</h2>' : ''}${(g.about || []).map(p => `<p>${esc(p)}</p>`).join('')}${(g.features || []).length ? `<ul class="feat">${g.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
     <section>${(g.controls || []).length ? `<h2>Controls</h2><table><thead><tr><th></th><th>Controller</th><th>Keyboard</th></tr></thead><tbody>${g.controls.map(c => `<tr>${c.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</section></div>
-    ${(g.keywords || []).length || (g.categories || []).length ? `<section><h2>Categories and keywords</h2><div class="tags">${(g.categories || []).map(c => `<button data-cat="${esc(c)}">${esc(c)}</button>`).join('')}${(g.keywords || []).map(k => `<button data-word="${esc(k)}">${esc(k)}</button>`).join('')}</div></section>` : ''}
-    <section><h2>Details</h2><table><tbody>${[['Type', kindOf(g) === 'app' ? 'App' : 'Game'], ['Genre', (g.genres || []).join(', ')], ['Works with', (g.input || []).join(', ')], ['Version', g.version], ['Added', g.added && new Date(g.added + 'T12:00').toLocaleDateString(undefined, { dateStyle: 'long' })], ['Credits', g.credits]].filter(x => x[1]).map(([a, b]) => `<tr><th scope="row" style="width:130px">${a}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></section></div>`;
-  main.scrollTop = 0; rail(); filmStart(g);
+    <div class="part back"><section><h2>Details</h2><table><tbody>${[['Type', kindOf(g) === 'app' ? 'App' : 'Game'], ['Genre', (g.genres || []).join(', ')], ['Works with', (g.input || []).join(', ')], ['Version', g.version], ['Added', g.added && new Date(g.added + 'T12:00').toLocaleDateString(undefined, { dateStyle: 'long' })], ['Credits', g.credits]].filter(x => x[1]).map(([a, b]) => `<tr><th scope="row" style="width:130px">${a}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
+    ${(g.keywords || []).length || (g.categories || []).length ? `<h2 style="margin-top:28px">More like this</h2><p class="words">${(g.categories || []).map(c => `<button data-cat="${esc(c)}">${esc(c)}</button> `).join('')}${(g.keywords || []).map(k => `<button data-word="${esc(k)}">${esc(k)}</button> `).join('')}</p>` : ''}</section>
+    <section><h2>Next to it on the shelf</h2><div class="near"><ul class="pile">${row.slice(from, from + 7).map(x => `<li>${spine(x, x === g)}</li>`).join('')}</ul></div></section></div><div class="end"></div></div>`;
+  main.scrollTop = 0; fit(); filmStart(g);
 }
 const route = () => { let h = location.hash.slice(1); if (h === 'blackdamp') h = 'wild'; h && h !== 'library' ? page(h) : home(); };
 const go = id => { location.hash = id || 'library'; };
@@ -243,24 +292,25 @@ addEventListener('pagehide', count);
 
 /* ---------- clicks ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-play],[data-book],[data-fav],[data-shot],[data-add],[data-ext],[data-close],[data-jump],[data-cat],[data-word],[data-clear],[data-chap]'); if (!t) return; const d = t.dataset;
-  if (d.jump !== undefined) { const s = document.getElementById(d.jump); s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); s.querySelector('.cover').focus({ preventScroll: true }); }
+  const t = e.target.closest('[data-open],[data-play],[data-book],[data-fav],[data-shot],[data-add],[data-ext],[data-close],[data-jump],[data-cat],[data-word],[data-clear],[data-view],[data-chap]'); if (!t) return; const d = t.dataset;
+  if (d.view !== undefined) { state.view = d.view; try { localStorage.setItem(VIEW, d.view); } catch (x) { /* not kept */ } for (const b of main.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === d.view); refresh(); }
   else if (d.chap !== undefined) t.closest('.film').chap(+d.chap);
+  else if (d.jump !== undefined) { const s = document.getElementById(d.jump); s.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); s.querySelector('.spine,.face').focus({ preventScroll: true }); }
   else if (d.cat !== undefined || d.word !== undefined || d.clear !== undefined) { state.cat = d.cat || ''; state.q = $('find').value = d.word || ''; main.scrollTop = 0; if (state.cur) go(''); else home(); }
   else if (d.open !== undefined) go(d.open); else if (d.play !== undefined) play(d.play); else if (d.book !== undefined) book(d.book); else if (d.ext !== undefined) { const r = rec(d.ext); r.runs++; r.last = Date.now(); save(); }
-  else if (d.fav !== undefined) { const r = rec(d.fav); r.fav = !r.fav; save(); t.setAttribute('aria-pressed', r.fav); t.textContent = r.fav ? '★ Favorite' : '☆ Add to favorites'; rail(); }
+  else if (d.fav !== undefined) { const r = rec(d.fav); r.fav = !r.fav; save(); t.setAttribute('aria-pressed', r.fav); t.textContent = r.fav ? '★ Favorite' : '☆ Add to favorites'; const n = main.querySelector('.spine.on'); if (n) n.outerHTML = spine(state.games.find(g => g.id === d.fav), true); fit(); }
   else if (d.shot !== undefined) { const [s, c] = state.games.find(g => g.id === state.cur).shots[d.shot]; dlg.className = 'pic'; dlg.innerHTML = `<img src="${esc(s)}" alt="${esc(c)}"><p>${esc(c)}</p><button class="btn" data-close>Close</button>`; dlg.showModal(); }
   else if (d.add !== undefined) { dlg.className = ''; dlg.innerHTML = `<h2>Add an app or game</h2><ol><li>Put it in its own folder, such as <code>games/my-game/</code>, with an <code>index.html</code> inside.</li><li>Add an entry to <code>games.json</code>. This is enough:</li></ol><pre>{ "id": "my-game",
   "title": "My game",
   "path": "games/my-game/index.html",
   "kind": "game",
   "categories": ["Adventure"],
-  "keywords": ["cave", "treasure"] }</pre><p>Use <code>"app"</code> for something that is not a game. It files itself under its letter. Cover art, screenshots, controls and the rest are optional. The README lists every field.</p><button class="btn" data-close>Got it</button>`; dlg.showModal(); }
+  "keywords": ["cave", "treasure"] }</pre><p>Use <code>"app"</code> for something that is not a game. It files itself under its letter. Cover art, a spine, screenshots, controls and the rest are optional. The README lists every field.</p><button class="btn" data-close>Got it</button>`; dlg.showModal(); }
   else if (d.close !== undefined) dlg.close();
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $('home').addEventListener('click', () => go('')); $('books').addEventListener('click', () => book('')); addEventListener('hashchange', route);
-$('find').addEventListener('input', e => { state.q = e.target.value; if (state.cur) { rail(); return go(''); } refresh(); });
+$('find').addEventListener('input', e => { state.q = e.target.value; if (state.cur) return go(''); refresh(); });
 main.addEventListener('input', e => { if (e.target.id === 'sort') { state.sort = e.target.value; refresh(); } else if (e.target.id === 'cat') { state.cat = e.target.value; refresh(); } });
 
 /* ---------- controller ---------- */

@@ -68,7 +68,7 @@ G.steps=()=>S.ender?LS.ENDER_STEPS:(LS.COMMISSION[S.mc.eng]||[]);
 G.cur=function(){const st=G.steps();for(let si=0;si<st.length;si++)for(let ai=0;ai<st[si].acts.length;ai++)if(!S.done[si+'.'+ai])return{si,ai,step:st[si],act:st[si].acts[ai]};return null};
 G.commissioned=()=>S.fast||!G.cur();
 G.isDone=(si,ai)=>!!S.done[si+'.'+ai];
-G.complete=function(si,ai){S.done[si+'.'+ai]=1;G.save();LS.UI.refreshTask();if(!G.cur()&&!S.fast){G.toast('🎉 '+S.mc.name+' commissioned! You are free to print anything.','good');if(W.ctl()&&W.ctl().revealAll)W.ctl().revealAll()}};
+G.complete=function(si,ai){S.done[si+'.'+ai]=1;G.save();LS.UI.refreshTask();if(!G.cur()&&!S.fast){G.toast(''+S.mc.name+' commissioned! You are free to print anything.','good');if(W.ctl()&&W.ctl().revealAll)W.ctl().revealAll()}};
 G._revT=0;G.reveal=function(vis){G._revT=Date.now();const c=W.ctl();(vis||[]).forEach(id=>{c.reveal(id);if(!S.built.includes(id))S.built.push(id)});G.save()};
 G.unreveal=id=>{S.built=S.built.filter(x=>x!==id);W.ctl().hide(id)};
 /* may a program with this model start now? */

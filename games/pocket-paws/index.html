@@ -39,7 +39,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #8fd3ff; fon
 button { font-family: inherit; color: inherit; cursor: pointer; font-weight: 600; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 4px var(--accent); }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; margin: .4em 0; letter-spacing: -.02em; }
-h4 { margin-top: 1.2em; color: var(--ink2); text-transform: uppercase; font-family: var(--font); font-size: 11px; letter-spacing: .12em; font-weight: 700; }
+h4 { margin-top: 1.2em; color: var(--ink2); font-family: var(--font);  font-size:13.5px; letter-spacing:0; font-weight: 700; }
 .muted { color: var(--ink2); } .small, small { font-size: 12px; }
 .diff { color: #e08a00; letter-spacing: 1px; font-size: 12px; }
 s { opacity: .6; } .center { text-align: center; }
@@ -227,7 +227,7 @@ button.card:hover { background: var(--paper2); box-shadow: inset 0 -3px 0 var(--
 .pedia-nav { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; background: var(--white); }
 .pedia-nav .input { margin: 10px; width: auto; }
 .pedia-list { overflow-y: auto; flex: 1; padding-bottom: 10px; }
-.pn-g { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); font-weight: 700; padding: 12px 14px 4px; }
+.pn-g {  font-size:13.5px; letter-spacing:0; color: var(--ink3); font-weight: 700; padding: 12px 14px 4px; }
 .pn { width: 100%; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 8px 14px; text-align: left; font-size: 13px; font-weight: 500; }
 .pn span { font-size: 18px; } .pn small { margin-left: auto; color: var(--ink3); font-variant-numeric: tabular-nums; }
 .pn:hover { background: var(--paper2); } .pn.on { background: var(--ink); color: #fff; box-shadow: inset 4px 0 0 var(--accent); } .pn.on small { color: var(--accent); }
@@ -236,7 +236,7 @@ button.card:hover { background: var(--paper2); box-shadow: inset 0 -3px 0 var(--
 .pedia-hero .big { font-size: 46px; width: 72px; height: 72px; display: grid; place-items: center; background: var(--accent); border: 1px solid var(--accent-d); }
 .pedia-hero h3 { font-size: 26px; margin: 0; } .sci { color: var(--ink2); font-family: Georgia, serif; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 8px 0; }
-.fact { background: var(--white); padding: 10px 12px; } .fact dt { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink3); font-weight: 700; margin-bottom: 3px; } .fact dd { margin: 0; font-size: 13px; line-height: 1.45; }
+.fact { background: var(--white); padding: 10px 12px; } .fact dt {  font-size:13.5px; letter-spacing:0; color: var(--ink3); font-weight: 700; margin-bottom: 3px; } .fact dd { margin: 0; font-size: 13px; line-height: 1.45; }
 .checks, .dyk { margin: 4px 0; padding: 0; list-style: none; } .checks li, .dyk li { padding: 7px 0 7px 26px; position: relative; border-bottom: 1px solid var(--line2); line-height: 1.45; }
 .checks li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 10px; height: 10px; background: var(--teal); }
 .dyk li::before { content: '!'; position: absolute; left: 2px; top: 7px; width: 16px; height: 16px; background: var(--accent); font-weight: 800; font-size: 11px; display: grid; place-items: center; }
@@ -327,7 +327,7 @@ body.touch #toolcursor { display: none; }
 #menu { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: linear-gradient(115deg, rgba(14, 17, 22, .72), rgba(14, 17, 22, .25) 60%, rgba(14, 17, 22, .05)); overflow-y: auto; padding: calc(28px + var(--sa-t)) 24px calc(28px + var(--sa-b)); zoom: var(--ui); }
 .menu-inner { width: min(1060px, 100%); color: #fff; }
 .logo { margin-bottom: 26px; }
-.logo .kicker { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; margin: 0 0 14px; }
+.logo .kicker { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 700;  font-size:13.5px; letter-spacing:0; padding: 4px 8px; margin: 0 0 14px; }
 .logo h1 { font-size: clamp(44px, 8vw, 96px); line-height: .92; margin: 0; letter-spacing: -.045em; color: #fff; }
 .menu-stats { display: flex; gap: 0; margin-top: 18px; flex-wrap: wrap; } .menu-stats span { border-left: 2px solid var(--accent); padding: 2px 16px 2px 10px; font-size: 13px; color: #d9dde5; } .menu-stats b { color: #fff; font-family: var(--display); font-size: 18px; margin-right: 4px; }
 .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(14, 17, 22, .9); border: 1px solid var(--ink); margin: 0 0 18px; box-shadow: 10px 10px 0 rgba(198, 244, 50, .9); }
@@ -339,7 +339,7 @@ body.touch #toolcursor { display: none; }
 .mode-card .btn.ghost { border-color: var(--line); }
 .savesum { color: var(--ink2); font-size: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 .menu-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-.menu-gfx { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; color: #fff; font-size: 12px; } .menu-gfx > span { margin-right: 8px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: #c9cdd6; font-size: 11px; }
+.menu-gfx { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; color: #fff; font-size: 12px; } .menu-gfx > span { margin-right: 8px; letter-spacing:0; font-weight: 700; color: #c9cdd6;  font-size:13.5px; }
 .tipline { color: #fff; font-size: 14px; min-height: 20px; margin-top: 18px; }
 .fine { color: #d0d4dc; font-size: 12px; margin-top: 10px; }
 #menu .credit { color: rgba(255, 255, 255, .55); }
@@ -356,7 +356,7 @@ body.paused #fps::after { content: ' · ⏸ paused'; }
 .splash-mark { width: 84px; height: 84px; background: var(--accent); display: grid; place-items: center; font-size: 46px; margin-bottom: 22px; box-shadow: 8px 8px 0 rgba(255, 255, 255, .12); animation: markin .7s var(--ease) both; }
 .splash-mark span { animation: bob 1.4s ease-in-out infinite; }
 @keyframes markin { from { transform: translateY(16px) rotate(-8deg); opacity: 0; } }
-.splash-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+.splash-kicker { letter-spacing:0;  font-size:13.5px; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
 .splash-title { font-size: clamp(44px, 11vw, 92px); line-height: .9; margin: 0 0 28px; letter-spacing: -.05em; }
 .splash-bar { height: 3px; background: rgba(255, 255, 255, .14); } .splash-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
 .splash-state { font-size: 13px; color: #a8aebb; margin: 12px 0 18px; min-height: 18px; }
@@ -574,7 +574,8 @@ body.mobile .sortbtn { display: none; }
 body.mobile .fact-line { overflow-wrap: anywhere; }
 
 </style>
-<link rel="stylesheet" href="skin.css"><script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu="#menu .menu-row" data-cls="btn"></script></head>
+<link rel="stylesheet" href="skin.css"><script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu="#menu .menu-row" data-cls="btn"></script><script src="../shared/ink-emoji/ink.js" data-for="Nunito, Fredoka"></script>
+</head>
 <body>
 <!-- line icon set (square caps, mitred joins: no rounded edges) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

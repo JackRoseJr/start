@@ -3,7 +3,7 @@ const A=window.PFCare;
 const care=[];                                   // per-machine upkeep state
 const C=i=>care[i]||(care[i]={nozzle:100-((i*37)%40),bed:+(((i*53)%9-4)/20).toFixed(2),temp:210,flow:100,speed:100,fault:null,clean:80,log:[]});
 const $=(s,r=document)=>r.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
-const STATE={ready:'READY',printing:'PRINTING',paused:'PAUSED',complete:'DONE',empty:'READY'};
+const STATE={ready:'Ready',printing:'Printing',paused:'Paused',complete:'Done',empty:'Ready'};
 const vp=$('#viewport');
 const css=document.createElement('style');css.textContent=`
 #pf-prompt{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#101a1ddd;color:#e8f2c8;border:1px solid #bbd87a;border-radius:10px;padding:8px 14px;font:700 12px monospace;letter-spacing:.06em;z-index:30;cursor:pointer}
@@ -59,8 +59,8 @@ function drawPanel(soft){
   if(soft&&panel.contains(document.activeElement)&&document.activeElement.type==='range')return;
   const i=panelI,s=A.snap(i),c=C(i),job=A.job(i),ft=A.type(i),spool=A.spool(i),st=s.state,busy=st==='printing'||st==='paused';if(c.ftid!==ft.id){c.ftid=ft.id;c.temp=ft.nozzle}
   const jobOpts=A.jobs.map((j,k)=>j.kind==='lib'?'':`<option value="${k}" ${j===job?'selected':''}>${j.name}</option>`).join('');
-  panel.innerHTML=`<div class="row"><h3>MACHINE ${String(i+1).padStart(2,'0')}${i===0?' · YOURS':''}</h3><span style="flex:1"></span><button data-a="prev">◂</button><button data-a="next">▸</button><button data-a="close">✕</button></div>
-  <small>${STATE[st]||'READY'} · ${job.name}${busy?' · '+Math.floor(s.progress*100)+'%':''}</small>
+  panel.innerHTML=`<div class="row"><h3>Machine ${String(i+1).padStart(2,'0')}${i===0?' · YOURS':''}</h3><span style="flex:1"></span><button data-a="prev">◂</button><button data-a="next">▸</button><button data-a="close">✕</button></div>
+  <small>${STATE[st]||'Ready'} · ${job.name}${busy?' · '+Math.floor(s.progress*100)+'%':''}</small>
   ${c.fault?`<div class="fault"><b>⚠ ${faultName(c.fault)}</b><div class="row"><button class="p" data-a="fix">🔧 Fix it</button></div></div>`:''}
   <div class="sec">JOB</div>
   <div class="row"><select data-a="job" ${busy?'disabled':''}>${jobOpts}</select></div>
@@ -68,7 +68,7 @@ function drawPanel(soft){
    ${st==='printing'?'<button data-a="pause">❚❚ Pause</button>':''}${st==='paused'?`<button class="p" data-a="resume" ${c.fault?'disabled':''}>▶ Resume</button>`:''}
    ${busy?'<button data-a="cancel">✕ Cancel job</button>':''}${st==='complete'?'<button class="p" data-a="collect">✓ Collect print (+42 CR)</button>':''}</div>
   <div class="row"><div class="bar"><i style="width:${Math.floor(s.progress*100)}%"></i></div><small>${Math.floor(s.progress*100)}%</small></div>
-  <div class="sec">SUPPLIES</div>
+  <div class="sec">Supplies</div>
   <div class="row"><small style="width:70px">Filament</small><small>${ft.name}</small></div><div class="row"><small style="width:70px"></small>${bar(spool/2.5)}<small>${Math.round(spool)} g</small></div>
   <div class="row"><button data-a="spool">＋ New spool 250 g · 30 CR</button><button data-a="spool2">＋ 1 kg · 100 CR</button></div>
   <div class="row"><button data-a="fil">🎨 Filament library (650 types, 1,000 colours)</button><button data-a="tools">🧰 Toolbox (500)</button></div>
@@ -76,10 +76,10 @@ function drawPanel(soft){
   <div class="row"><small style="width:70px">Nozzle</small>${bar(c.nozzle)}<small>${Math.round(c.nozzle)}%</small></div>
   <div class="row"><button data-a="nozzle">Replace nozzle · 15 CR</button><button data-a="clean">Clean &amp; lube (free)</button></div>
   <div class="row"><small style="width:70px">Cleanliness</small>${bar(c.clean)}<small>${Math.round(c.clean)}%</small></div>
-  <div class="sec">CALIBRATE</div>
+  <div class="sec">Calibrate</div>
   <div class="row"><small style="width:70px">Bed offset</small>${bar(100-Math.abs(c.bed)*250)}<small>${c.bed>0?'+':''}${c.bed.toFixed(2)} mm</small></div>
   <div class="row"><button data-a="lvl-">−0.05</button><button class="p" data-a="level">Auto-level bed</button><button data-a="lvl+">+0.05</button></div>
-  <div class="sec">ADJUST</div>
+  <div class="sec">Adjust</div>
   <div class="row"><small style="width:70px">Speed</small><input type="range" min="50" max="200" step="10" value="${A.mul(i)*100}" data-a="speed"><small>${Math.round(A.mul(i)*100)}%</small></div>
   <div class="row"><small style="width:70px">Nozzle °C</small><input type="range" min="150" max="420" step="5" value="${c.temp}" data-a="temp"><small>${c.temp}°</small></div>
   <div class="row"><small style="width:70px">Flow</small><input type="range" min="90" max="110" step="1" value="${c.flow}" data-a="flow"><small>${c.flow}%</small></div>
@@ -118,7 +118,7 @@ setInterval(()=>{
     const t=A.target();let best=1.6;
     for(let i=0;i<A.count;i++){const p=A.farm.slotPos(i);if(!p)continue;const d=Math.hypot(p.x-t.x,p.z-t.z)+Math.abs(p.y+.5-t.y)*.4;if(d<best){best=d;near=i}}
   }
-  if(near>=0&&panelI<0){prompt.hidden=false;const s=A.snap(near);prompt.textContent='E · Service machine '+String(near+1).padStart(2,'0')+' — '+(STATE[s.state]||'READY')+(C(near).fault?' ⚠ '+faultName(C(near).fault):'')}
+  if(near>=0&&panelI<0){prompt.hidden=false;const s=A.snap(near);prompt.textContent='E · Service machine '+String(near+1).padStart(2,'0')+' — '+(STATE[s.state]||'Ready')+(C(near).fault?' ⚠ '+faultName(C(near).fault):'')}
   else prompt.hidden=true;
 },200);
 prompt.onclick=()=>near>=0&&openPanel(near);
@@ -141,7 +141,7 @@ function openMulti(){
   if(A.view!=='farm')A.setView('farm');
   if(!mc){mc=el('div');mc.id='pf-mc';vp.appendChild(mc)}
   mc.hidden=false;
-  mc.innerHTML='<div class="top"><b>🎥 MULTICAM — ALL MACHINES</b><button data-m="start">▶ Start all ready</button><button data-m="collect">✓ Collect all</button><button class="p" data-m="close">Close (V)</button></div><div class="grid"></div>';
+  mc.innerHTML='<div class="top"><b>All machines</b><button data-m="start">▶ Start all ready</button><button data-m="collect">✓ Collect all</button><button class="p" data-m="close">Close (V)</button></div><div class="grid"></div>';
   const g=$('.grid',mc);tiles=[];
   for(let i=0;i<A.count;i++){const t=el('div','tile','<canvas width="320" height="180"></canvas><div class="cap"><span></span><span></span></div><div class="pb"></div>');t.dataset.i=i;g.appendChild(t);tiles.push(t)}
   mc.onclick=e=>{
@@ -160,7 +160,7 @@ function loopMulti(){
     const s=A.snap(i),c=C(i),job=A.job(i);
     t.querySelector('.cap').className='cap'+(c.fault?' f':'');
     const sp=t.querySelectorAll('.cap span');sp[0].textContent='#'+String(i+1).padStart(2,'0')+' '+job.short;
-    sp[1].textContent=c.fault?'⚠ '+faultName(c.fault):(STATE[s.state]||'READY')+(s.state==='printing'?' '+Math.floor(s.progress*100)+'%':'');
+    sp[1].textContent=c.fault?'⚠ '+faultName(c.fault):(STATE[s.state]||'Ready')+(s.state==='printing'?' '+Math.floor(s.progress*100)+'%':'');
     t.querySelector('.pb').style.width=Math.floor((s.progress||0)*100)+'%';
     if(tr.bottom>=gr.top&&tr.top<=gr.bottom)snapTile(t.querySelector('canvas'),i);
   }
