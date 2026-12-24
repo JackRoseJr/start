@@ -1,3 +1,4 @@
+/* Frankenstein's Monster. Produced by Jack Orville Rose Jr */
 // The game: rules, foes, bosses, camera, menus and the loop. Positions are stage px, y down.
 {
 const T=THREE,U=G.U,$=id=>document.getElementById(id),clamp=G.clamp,lerp=G.lerp,A=G.audio,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="../../mobile/inside.js" data-id="tumblefell"></script>
 <title>Tumblefell</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="description" content="Walk a dry riverbed from the sea to the mountain as a small stack of river stones, in a 3D adventure RPG where every battle is about balance.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="icon" href="icon.svg">
@@ -32,7 +34,7 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.0
 @media (max-width:640px){#title{background:linear-gradient(0deg,rgba(8,24,25,.86),rgba(8,24,25,0) 70%)}}
 </style>
 <div id="load" class="scr"><h1>Tumblefell</h1><div id="bar"><i></i></div><p id="loadt">Waking the stones</p></div>
-<section id="title" class="scr" hidden><div><h1>Tumblefell</h1><p>The river has stopped. You are three stones and a good heart. Go and ask it why.</p><div class="row"><button class="btn hot" id="bCont" hidden>Continue</button><button class="btn hot" id="bNew">Begin</button><button class="btn" id="bOpt">Settings</button><button class="btn" id="bLib" hidden>Back to the game library</button></div></div></section>
+<section id="title" class="scr" hidden><div><h1>Tumblefell</h1><p>The river has stopped. You are three stones and a good heart. Go and ask it why.</p><div class="row"><button class="btn hot" id="bCont" hidden>Continue</button><button class="btn hot" id="bNew">Begin</button><button class="btn" id="bOpt">Settings</button><button class="btn" id="bLib" hidden>Back to the game library</button></div><p style="font-size:15px;margin:16px 0 0">Produced by Jack Orville Rose Jr</p></div></section>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:2}#place{position:absolute;left:0;right:0;top:20%;text-align:center;opacity:0;text-shadow:0 2px 24px rgba(0,0,0,.8)}#place h2{font-size:clamp(38px,7vw,72px)}#place.on{animation:pl 4.2s both}@keyframes pl{0%{opacity:0;transform:translateY(12px)}18%,72%{opacity:1;transform:none}100%{opacity:0}}
@@ -81,6 +83,7 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.0
 <section id="menu" class="scr" hidden></section>
 <style>body:has(#menu:not([hidden])) #toast{top:auto!important;bottom:calc(18px + var(--sb))}</style>
 <div id="fade"><p></p></div>
+<script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.5,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script src="js/core.js"></script>
 <script src="js/data.js"></script>

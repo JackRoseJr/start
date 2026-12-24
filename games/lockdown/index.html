@@ -5129,7 +5129,7 @@ class EndingScene {
   }
 }
 
-const CREDITS = ['JORJ', 'presents', '', 'LOCKDOWN', '', 'a quiet winter in Greywater', '', 'Everything here is drawn and sounded in code:', 'the city, the people, the music box.', '', 'The survivors', 'Marta, Dov, Ines, Toby, Granny Beatrix,', 'Ravi, Yara, Pavel, and one Lamplighter', '', 'Also appearing', 'Mr. Halloran of 5B (weather)', 'the neighbor from 6A', 'a grey cat (unpaid)', 'a mouse (signage)', '', 'No dogs, cats, pigeons or mice were harmed.', 'The Grey Coats, the Magpies and the long guns are invented.', 'No real places, people or conflicts are depicted.', '', 'For everyone who kept a small light going', 'for somebody else.', '', 'Release ' + VERSION, 'Free to play in any browser, offline too.'];
+const CREDITS = ['JORJ', 'presents', '', 'LOCKDOWN', '', 'a quiet winter in Greywater', '', 'Produced by Jack Orville Rose Jr', '', 'Everything here is drawn and sounded in code:', 'the city, the people, the music box.', '', 'The survivors', 'Marta, Dov, Ines, Toby, Granny Beatrix,', 'Ravi, Yara, Pavel, and one Lamplighter', '', 'Also appearing', 'Mr. Halloran of 5B (weather)', 'the neighbor from 6A', 'a grey cat (unpaid)', 'a mouse (signage)', '', 'No dogs, cats, pigeons or mice were harmed.', 'The Grey Coats, the Magpies and the long guns are invented.', 'No real places, people or conflicts are depicted.', '', 'For everyone who kept a small light going', 'for somebody else.', '', 'Release ' + VERSION, 'Free to play in any browser, offline too.'];
 class CreditsScene {
   enter(p) { this.p = p; this.t = 0; Snd.setTrack('ending'); Snd.tension = 0; }
   update(dt) { this.t += dt; if (!this.done && this.t > 0.6 && (Input.menu.ok || Input.menu.back || Input.ptr.click)) { this.done = true; this.p.next(); } }   // 1.2: waits for the player at the end
@@ -5200,6 +5200,7 @@ class SplashScene {
     if (ga > 0) { const b = SPLASH_GUIDE; ctx.globalAlpha = ga; ctx.strokeStyle = this.hov ? grey(230) : grey(120); ctx.lineWidth = 1; rrect(ctx, b.x, b.y, b.w, b.h, 6); ctx.stroke(); if (this.hov) { ctx.fillStyle = grey(255, 0.08); ctx.fill(); }
       txt(ctx, "Player's Guide (PDF)", b.x + b.w / 2, b.y + 17, 11, this.hov ? G.paper : G.bone, 'center', { outline: false }); ctx.globalAlpha = 1; }
     if (t > 0.8) { ctx.globalAlpha = 0.35 + 0.25 * Math.sin(t * 3); txt(ctx, Input.last === 'touch' ? 'tap to skip' : 'press any key', W - 20, H - 18, 9, G.dust, 'right', { outline: false }); ctx.globalAlpha = 1; }
+    ctx.globalAlpha = clamp((t - 0.8) / 0.8, 0, 1); txt(ctx, 'Produced by Jack Orville Rose Jr', cx, H - 18, 11, G.bone, 'center', { outline: false, normal: true }); ctx.globalAlpha = 1;
     Render.post(ctx, {});
   }
 }
@@ -16745,5 +16746,6 @@ MobileMode.init({
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
 </script>
+<script src="../shared/glowfx.js" data-for="#c" data-look='{"relief":0.6,"depth":0.4,"bloom":0.5,"knee":0.5,"haze":0.16,"hazeCol":[0.02,0.022,0.05],"grain":0.025,"vig":0.25,"sat":1.05,"warm":0.15}'></script>
 </body>
 </html>

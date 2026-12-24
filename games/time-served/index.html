@@ -3,6 +3,7 @@
 <!-- TIME SERVED 3.0 — Produced by Jack Orville Rose Jr --><meta charset="utf-8">
 <script src="../../mobile/inside.js" data-id="time-served"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0f12">
 <title>Time Served</title>
+<meta name="author" content="Jack Orville Rose Jr">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0d0f12;color:#e8e6e1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:1rem}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -275,6 +276,7 @@ body.touchUI #timebar{top:auto;bottom:0;left:0;max-width:none}body.touchUI #time
   <footer><button type="button" id="tback">Back</button><button type="submit" id="go">Go to court</button></footer></form>
  <p class="disc">Produced by Jack Orville Rose Jr. The characters are fictional adults. Most rules and prices are approximations, and none of this is legal advice.</p></div></div>
 <div id="court"><div class="cbox"><div id="ctext"></div><div style="text-align:right"><button id="cskip">Skip</button> <button id="cnext">Next ▸</button></div></div></div>
+<script src="../shared/truelight.js" data-look='{"detail":0.9,"scale":0.4,"bump":0.8,"gloss":0.6,"ao":0.9,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.25,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script>
 (function(G){
 'use strict';
@@ -2250,7 +2252,7 @@ let padPrev=[],padIdx=null;const padMove={x:0,y:0};let padSprint=false,padCrouch
 addEventListener('gamepadconnected',e=>{padIdx=e.gamepad.index;toast('🎮 Controller connected: '+e.gamepad.id.slice(0,40))});
 addEventListener('gamepaddisconnected',()=>{padIdx=null;toast('Controller disconnected')});
 function rumble(a){if(padIdx==null)return;const p=navigator.getGamepads()[padIdx];p?.vibrationActuator?.playEffect?.('dual-rumble',{duration:180,strongMagnitude:Math.min(1,a),weakMagnitude:Math.min(1,a*0.6)}).catch?.(()=>{})}
-function pollPad(dt){if(padIdx==null)return;const p=navigator.getGamepads()[padIdx];if(!p)return;const dz=CFG.deadzone;const ax=v=>Math.abs(v)<dz?0:(v-Math.sign(v)*dz)/(1-dz);
+function pollPad(dt){if(padIdx==null){const q=navigator.getGamepads?[...navigator.getGamepads()].find(Boolean):null;if(!q)return;padIdx=q.index}const p=navigator.getGamepads()[padIdx];if(!p)return;const dz=CFG.deadzone;const ax=v=>Math.abs(v)<dz?0:(v-Math.sign(v)*dz)/(1-dz);
   padMove.x=ax(p.axes[0]||0);padMove.y=ax(p.axes[1]||0);const rx=ax(p.axes[2]||0),ry=ax(p.axes[3]||0);
   if(padMove.x||padMove.y||rx||ry)lastInput='pad';if((rx||ry)&&!modalOpen()){pendX+=rx*CFG.padSens*dt*400;pendY+=ry*CFG.padSens*dt*400}
   const b=p.buttons.map(x=>x.pressed);const hit=i=>b[i]&&!padPrev[i];if(b.some(x=>x))lastInput='pad';

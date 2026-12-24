@@ -4,6 +4,7 @@ body{font:300 18px/1.55 Jost,system-ui,sans-serif;color:#e4eeff;background:#0204
 .card h1{font-weight:300;font-size:clamp(52px,14vw,190px);letter-spacing:.06em;margin:clamp(20px,7vh,70px) 0 0 .06em;line-height:1}
 .card h2{font-weight:300;font-size:clamp(34px,6vw,72px);letter-spacing:.01em;margin:clamp(20px,12vh,120px) 0 0;line-height:1.08}
 .card p{max-width:34em;margin:0 auto;padding:0 20px;font-size:clamp(17px,2vw,21px);text-wrap:balance}
+.card .kit-by{position:absolute;left:0;right:0;bottom:12px;max-width:none}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;margin:0 0 clamp(24px,8vh,80px);padding:0 16px}
 .links button{background:none;border:0;border-bottom:1px solid #ffffff55;color:#fff;padding:12px 4px;min-height:48px;font-weight:500;font-size:19px}
 .links button.main{border-bottom:3px solid #9fd0ff;font-size:26px}

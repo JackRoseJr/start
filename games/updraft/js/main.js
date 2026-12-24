@@ -1,3 +1,4 @@
+/* Updraft. Produced by Jack Orville Rose Jr */
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';

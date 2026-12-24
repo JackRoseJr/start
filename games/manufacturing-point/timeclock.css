@@ -1,0 +1,56 @@
+/* Manufacturing Point: the wall by the time clock. A dial, a rack of punch cards, green machine enamel.
+   Colour jobs: --enamel is the wall and every panel, --card is a punch card you read from, --ribbon is the clock's violet ink,
+   --yel (safety yellow) is the one thing to press next, red and amber are only ever faults.
+   Linked just before the start screen, after every other style, so the bundle does not need rebuilding. Produced by Jack Orville Rose Jr. */
+:root{
+  --enamel:#24403a;--enamel-2:#1b312c;--enamel-3:#315249;--steel:#b9c3bd;--card:#e9d8a2;--card-2:#d6c385;--ribbon:#2a2559;--late:#a8231c;
+  --bg:#13211e;--pan:#1b312cf5;--pan2:#24403a;--line:#3f6157;--ink:#f1f4ee;--mute:#b3c4bb;--ok:#8fc7a4;--rad:3px;--mpx-r:3px;
+  --shout:'Barlow Condensed',Impact,sans-serif
+}
+/* one-colour icons for every pictogram in the game, in whatever ink the text is using */
+@font-face{font-family:Barlow;src:url(../shared/fonts/ink-icons.woff2) format('woff2');unicode-range:U+2139,U+200D,U+20E3,U+231A-23FA,U+2600-27BF,U+2B00-2BFF,U+FE0F,U+1F000-1FAFF}
+@font-face{font-family:'Barlow Condensed';src:url(../shared/fonts/ink-icons.woff2) format('woff2');unicode-range:U+2139,U+200D,U+20E3,U+231A-23FA,U+2600-27BF,U+2B00-2BFF,U+FE0F,U+1F000-1FAFF}
+/* ---- start screen ---- */
+#kp-start{background:var(--enamel);color:var(--ink)}#kp-start #mp-bg,#kp-start #mp-gear{display:none}
+#kp-start #kp-splash{width:min(1360px,100%);min-height:100%;padding:34px 44px 18px;margin:0 auto;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto;column-gap:52px;text-align:left}
+#mp-clock{grid-column:1;grid-row:2/5;align-self:start;width:300px;margin-top:20px;display:block}
+#kp-start h1{grid-column:1/3;grid-row:1;justify-content:flex-start;font-size:clamp(54px,8.6vw,128px);line-height:.82;letter-spacing:-.005em;color:var(--ink);text-shadow:none}#kp-start h1 span{animation:none}
+#kp-start .sub{grid-column:2;grid-row:2;margin:16px 0 20px!important;font-size:19px!important;color:var(--ink)!important;animation:none}
+#kp-start .key{top:26px;right:30px;font:700 18px/1 var(--shout);background:none;border:1.5px solid var(--steel);border-radius:3px;min-height:44px;color:var(--ink);padding:8px 14px}
+/* the rack: cards stand in steel slots; reach for one and it lifts */
+#kp-start #mp-cards{grid-column:2;grid-row:3;order:0;display:grid;grid-template-columns:1.5fr repeat(4,1fr);grid-template-rows:auto;gap:0 12px;align-items:end;margin:0;padding:0 14px;position:relative;border-bottom:18px solid var(--steel);box-shadow:0 5px 0 #8c9891}
+#kp-start #mp-cards button.big,#kp-start #mp-cards #kp-sb{grid-row:auto;border:0!important;border-radius:0;animation:none;backdrop-filter:none;background:var(--card)!important;color:var(--ribbon)!important;height:auto;min-height:312px;margin-bottom:-6px!important;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px);transition:transform .16s;overflow:visible}
+#kp-start #mp-cards button.big:hover,#kp-start #mp-cards button.big:focus-visible{transform:translateY(-16px);box-shadow:none;background:#f3e4b4!important}#kp-start #mp-cards button.big:focus-visible{outline:4px solid var(--yel);outline-offset:-8px}
+#kp-start #mp-cards #kp-sb{min-height:372px}#kp-start #mp-cards button.big .pv{display:none}
+#kp-start #mp-cards .tx{display:flex;flex-direction:column;flex:1;padding:22px 16px 26px}#kp-start #mp-cards .tx b{font-size:29px;line-height:.95;color:var(--ribbon);padding-bottom:10px;border-bottom:3px solid var(--ribbon)}
+#kp-start #mp-cards .tx span{color:#2b2846;font-size:15px;line-height:1.38;margin-top:0;padding-top:10px;flex:1}
+#kp-start #mp-cards .tx em{font-size:15px;font-weight:700;color:var(--ribbon);margin-top:10px;padding-top:10px;border-top:1.5px solid var(--ribbon)}#kp-start #mp-cards .tx em:after{content:''}
+#kp-start #mp-cards #kp-sb .tx b{font-size:52px}#kp-start #mp-cards #kp-sb .tx span{color:#2b2846;font-size:18px}#kp-start #mp-cards #kp-sb .tx em{background:var(--yel);color:#17150a;border:0;border-radius:3px;font:700 26px/1 var(--shout);padding:14px}
+#kp-start #kp-campbox{grid-column:2;grid-row:4;align-self:start;order:0;margin:30px 0 0;padding:0;background:none;border:0;border-radius:0;grid-template-columns:auto minmax(150px,.7fr) minmax(200px,1.3fr)}#kp-start #kp-campbox label b{font-size:16px;color:var(--ink)}#kp-start #kp-campbox small,#kp-start #kp-campinfo{color:var(--mute);font-size:14px}
+#kp-start #kp-campbox input,#kp-start #kp-campbox select{background:var(--enamel-2);border:1.5px solid var(--steel);border-radius:3px;color:var(--ink)}
+#kp-start #mp-setupbtn{grid-column:1;grid-row:5;align-self:end;justify-self:start;margin:18px 0 0;order:0;background:none;border:1.5px solid var(--steel);border-radius:3px;min-height:44px}#kp-start #mp-foot{grid-column:2;grid-row:5;align-self:end;margin:18px 0 0;color:var(--mute);font-size:13px;animation:none}
+#kp-start #mp-updated{background:none;color:var(--mute);font-size:12px;position:static!important;text-align:right;padding:0 44px 12px}#kp-start button:hover{border-color:var(--yel)}
+#mp-clock .f{fill:#f4f2e6}#mp-clock .r{fill:none;stroke:var(--steel);stroke-width:9}#mp-clock .t{stroke:#1c2422;stroke-width:3}#mp-clock .t.q{stroke-width:6}#mp-clock .h{stroke:#1c2422;stroke-linecap:butt}#mp-clock .s{stroke:var(--late);stroke-width:2}#mp-clock text{font:700 21px var(--shout);fill:#1c2422;text-anchor:middle}#mp-clock .on{fill:var(--card)}#mp-clock .on+text{fill:var(--ribbon);font-size:27px}
+@media(max-width:1120px){#kp-start #kp-splash{grid-template-columns:1fr;grid-template-rows:none;padding:26px 22px 12px;display:flex;flex-direction:column}#mp-clock{display:none}#kp-start #mp-cards{grid-template-columns:repeat(4,1fr);order:2;gap:12px}#kp-start #mp-cards #kp-sb{grid-column:1/-1;min-height:0;margin-bottom:0!important}#kp-start #mp-cards button.big{min-height:230px}#kp-start #kp-campbox{order:3}#kp-start #mp-foot,#kp-start #mp-setupbtn{order:4}}
+@media(max-width:860px){#kp-start .sc{flex:none}}
+@media(max-width:700px){#kp-start h1{font-size:min(56px,14.2vw);padding-right:0}#kp-start .key{position:static;align-self:flex-end;margin:12px 16px 0}#kp-start #kp-splash{padding:8px 16px 12px;min-height:0;margin:0}#kp-start .sub{margin:10px 0 16px!important;font-size:17px!important}#kp-start #mp-cards{grid-template-columns:1fr 1fr;padding:0 8px;gap:10px 8px}#kp-start #mp-cards button.big:not(#kp-sb){min-height:0;margin-bottom:0!important}#kp-start #mp-cards button.big:nth-last-child(-n+2):not(#kp-sb){margin-bottom:-6px!important}#kp-start #mp-cards #kp-sb .tx b{font-size:46px}#kp-start #mp-cards .tx{padding:18px 13px 18px}#kp-start #mp-cards .tx b{font-size:25px}#kp-start #kp-campbox{grid-template-columns:1fr}#kp-start #mp-updated{padding:0 16px 14px;margin:0;align-self:flex-start;text-align:left}}
+
+/* ---- Shift Boss roster: the same card stock, one line per shift ---- */
+#sb-pick{--ink:var(--ribbon);--mut:#4b4668;--ln:#2a255944;--y:#ffcf1f;--g:#1f6a45;background:#13211eeb}
+.sb-sheet{background:var(--card);border:0;border-radius:0;clip-path:polygon(26px 0,100% 0,100% 100%,0 100%,0 26px)}.sb-sheet>header{padding:24px 20px 6px 32px}.sb-sheet h2{color:var(--ribbon);font-size:52px;line-height:.9}.sb-stars .sbi{color:#8d7f4c}
+.sb-sheet nav{padding:0 32px;gap:22px;border-bottom:3px solid var(--ribbon)}.sb-sheet nav button{padding:0;border-bottom-width:5px}.sb-sheet nav .on{color:var(--ribbon)!important;border-color:var(--ribbon)}.sb-sheet .bd{padding:0 32px 28px}
+.sb-list{gap:0 34px}.sb-row{background:none;border:0;border-bottom:1.5px solid var(--ln);border-radius:0;padding:8px 0;min-height:62px}.sb-row>i{color:var(--ribbon);font-size:34px;min-width:44px;text-align:left}button.sb-row:hover:not(:disabled){background:#f3e4b4}.sb-row.lk{opacity:1;color:#6a6170!important}.sb-row.lk>i,.sb-row.lk small{color:#6a6170}
+#sb-pick .sb-x{background:none;border:1.5px solid var(--ribbon);border-radius:3px}#sb-pick button:focus-visible,body.sb-pad #sb-pick button:focus,#sb-pick input:focus-visible{outline:3px solid var(--ribbon);outline-offset:-1px}.sb-row .lv button,#sb-pick .ups button{background:none;border:1.5px solid var(--ribbon);border-radius:3px}#sb-pick .ups button:disabled{opacity:1;border-style:dashed;color:#6a6170!important}.sb-q input{background:#f8f0d2;border:1.5px solid var(--ribbon);border-radius:3px}.sb-note{color:#2b2846}
+/* on shift: enamel instrument panel, square corners, colour only when something is wrong */
+#sb,#sb-ov{--bg:#1b312cf7;--ln:#4f7468;--mut:#c0d0c7}#sb-top{background:var(--enamel-2);border-bottom:4px solid var(--steel)}#sb-top .bar,#sb-fill,#sb-mark{border-radius:0}#sb-top .bar{background:#0f1c19}#sb-p,#sb .sb-x,#sb-calls button{border-radius:3px;background:var(--enamel-2)}#sb-calls i,#sb-calls u{border-radius:0}.sb-card{border-radius:3px}
+
+/* ---- control room: neutral green panels; a running line is quiet, a fault is loud ---- */
+#top,#nav,#panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#top{border-bottom:4px solid var(--steel)}
+#top button,#nav button,#panel button,#alarmBar button,#top select,.seg,.card,.kpi{border-radius:3px!important}
+@media(prefers-reduced-motion:reduce){#kp-start #mp-cards button.big{transition:none}}
+body .pill,body .badge,body .tag,#panel .st,#panel [class*=pill],#nav [class*=pill]{border-radius:3px!important}
+@media(pointer:coarse){#top button,#top select{min-height:44px;min-width:44px}}
+/* opened from the library there is a Library button in the top corner: it gets its own strip above the name */
+#kp-start:has(#v2-lib) #kp-splash{padding-top:72px}#kp-start:has(#v2-lib) .key{top:20px}#kp-start #v2-lib{top:20px;font:700 18px/1 var(--shout)}
+@media(max-width:700px){#kp-start:has(#v2-lib) #kp-splash{padding-top:22px}#kp-start:has(#v2-lib) .key{margin-top:14px}#kp-start #v2-lib{top:14px}}
+@media(orientation:landscape){.phone-view #kp-start #v2-lib{left:64px;top:12px}.phone-view #kp-start .key{top:12px}}

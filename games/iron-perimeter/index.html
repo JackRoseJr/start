@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="../../mobile/inside.js" data-id="iron-perimeter"></script>
 <title>Iron Perimeter</title>
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="claude:search" content="A 3D arcade vehicle shooter played in the browser at up to 4K. The player defends human bases from an alien invasion across twenty missions, from desert canyons to Europa, Enceladus, Titan and Ganymede, plus a Mars outpost mode, with gun turrets, an armoured train, a gunship, a hovertank, a submersible, jets and a captured alien raider. Nine modes, five difficulty levels. It supports game controllers, mouse and keyboard, and touch, in the spirit of late-1990s graphics-card showcase games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -64,7 +66,7 @@ button.go:hover{background:#ff7a52}
 @media(max-height:640px){#lead{font-size:15px;margin:4px 0 8px}#menu h1{font-size:42px}#cards button{min-height:48px;padding-block:5px}}
 </style>
 <main id="menu">
-  <header><button id="b-lib" hidden>Back to library</button><button id="b-help">Controls</button><button id="b-set">Settings</button><button id="b-full">Full screen</button></header>
+  <header><span style="margin-right:auto;font-size:15px;color:#fff;text-shadow:0 1px 5px #1f1016">Produced by Jack Orville Rose Jr</span><button id="b-lib" hidden>Back to library</button><button id="b-help">Controls</button><button id="b-set">Settings</button><button id="b-full">Full screen</button></header>
   <div>
     <h1>Iron Perimeter</h1>
     <p id="lead">They came through the sky at dusk. Take the guns, the train, the gunship and the jet, and push them all the way back to their own world.</p>
@@ -165,6 +167,7 @@ button.go:hover{background:#ff7a52}
 <section class="dlg" id="d-end" hidden><div><span id="rank"></span><h2 id="e-t"></h2><p id="e-p"></p><dl id="e-dl" style="margin-top:16px"></dl><div class="row"><button class="go" id="e-next"></button><button id="e-re">Play again</button><button id="e-menu">Main menu</button></div></div></section>
 <div id="bar"></div>
 
+<script src="../shared/truelight.js" data-look='{"detail":0.6,"scale":0.2,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":1.2,"reach":140,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
 const $=id=>document.getElementById(id);

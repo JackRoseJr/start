@@ -5,6 +5,8 @@
 <script src="../../mobile/inside.js" data-id="wick"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wick and the Long Dusk</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="claude:search" content="A comic role-playing game in the browser. Walk and jump through isometric 3D towns, marshes and a lighthouse as a lantern-headed lamplighter, fight turn-based battles with timed button presses, travel on a world map and finish side missions. Everything looks sculpted from clay, in coral, teal and plum. Also called an isometric RPG, timed-hit RPG or adventure game.">
 <style>
 @font-face{font-family:"Londrina Solid";font-weight:900;font-display:swap;src:url(fonts/londrina-solid-latin-900-normal.woff2)}
@@ -28,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #title h1{margin:0;font:900 clamp(52px,10vw,124px)/.86 var(--show);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 7px 0 var(--ink))}
 #title p{margin:22px 0 0;width:fit-content;max-width:32ch;font-size:18px;background:var(--ink);padding:8px 14px;border-radius:12px}
 </style>
-<header id="title" hidden><h1>Wick and<br>the Long<br>Dusk</h1><p>Someone turned off the lighthouse. You are the nearest lamp.</p></header>
+<header id="title" hidden><h1>Wick and<br>the Long<br>Dusk</h1><p>Someone turned off the lighthouse. You are the nearest lamp.<br><small>Produced by Jack Orville Rose Jr</small></p></header>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none}
@@ -171,6 +173,7 @@ kbd{font:800 13px/1.5 Nunito,sans-serif;background:var(--cream);color:var(--ink)
 <div id="iris" hidden></div>
 <div id="live" aria-live="polite"></div>
 
+<script src="../shared/truelight.js" data-look='{"detail":0.7,"scale":0.6,"bump":0.9,"gloss":1,"ao":1,"radius":0.5,"reach":80,"bounce":0.8,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.15,"sharp":0.2,"vig":0,"grain":0,"warm":0.05}'></script>
 <script src="vendor/three.min.js"></script>
 <script src="art.js"></script>
 <script src="audio.js"></script>

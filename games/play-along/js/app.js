@@ -1,3 +1,4 @@
+/* Play-Along Studio. Produced by Jack Orville Rose Jr */
 /* Play-Along Studio: UI wiring (import, batch, song settings, preview, layout editor, export). */
 (function () {
   'use strict';

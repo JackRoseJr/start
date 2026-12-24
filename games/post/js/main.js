@@ -1,3 +1,4 @@
+/* Post. Produced by Jack Orville Rose Jr */
 'use strict';
 /* Title, world map, moving between levels, and the frame loop. */
 let Mode = 'title';

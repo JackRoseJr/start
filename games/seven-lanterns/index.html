@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="../../mobile/inside.js" data-id="seven-lanterns"></script>
 <title>Seven Lanterns</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="description" content="A torchlit 3D tomb adventure. Wren Tully, the last lamplighter, climbs, swims and fights his way down through seven chapters to relight the lanterns under Mount Keld.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="icon.svg">
@@ -36,7 +38,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}[hidd
 </style>
 <div id="stage"><canvas id="c"></canvas></div>
 <div id="load"><h2 id="lname">Seven Lanterns</h2><div id="lamps"></div><p id="ltext">Seven lanterns burned under Mount Keld for nine hundred years. Last night all seven went out.</p><div id="bar"><b></b></div><button class="btn" id="go" hidden>Enter</button></div>
-<div class="screen" id="title" hidden><div id="rope" role="group" aria-label="Chapters"></div><div class="in"><h1>Seven Lanterns</h1><p>The lights under the mountain have gone out. Wren Tully is the last lamplighter, and it is a long way down.</p><div id="menu"></div></div></div>
+<div class="screen" id="title" hidden><div id="rope" role="group" aria-label="Chapters"></div><div class="in"><h1>Seven Lanterns</h1><p>The lights under the mountain have gone out. Wren Tully is the last lamplighter, and it is a long way down.</p><div id="menu"></div><p style="font-size:15px;margin:16px 0 0">Produced by Jack Orville Rose Jr</p></div></div>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3;padding:16px clamp(14px,2vw,28px);text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.6)}
@@ -64,6 +66,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}[hidd
 </style>
 <div class="screen" id="pane" hidden><div class="card" role="dialog" aria-modal="true"></div></div>
 <link rel="stylesheet" href="ui.css">
+<script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module">
 import * as T from 'three';

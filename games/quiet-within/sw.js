@@ -5,7 +5,7 @@ keys:function(){return own().then(function(k){return k.map(function(x){return x.
 match:function(r,o){if(o&&o.cacheName){o=Object.assign({},o);o.cacheName=NS+o.cacheName;return R.match(r,o)}
 return own().then(function(ks){var i=0;function next(){if(i>=ks.length)return undefined;return R.open(ks[i++]).then(function(c){return c.match(r,o)}).then(function(h){return h||next()})}return next()})}};
 Object.defineProperty(self,'caches',{value:api,configurable:true})})();
-const CACHE='quiet-within-shell-v8';
+const CACHE='quiet-within-shell-v9';
 const CORE=['./','./index.html','./styles.css','./game.js','./story.js','./chapter-arcs.js','./campaign.js','./storage.js','./offline.js','./meditations.js','./sky.js','./scenery.js','./road.js','./road.css','./fonts/fonts.css','./fonts/newsreader-latin-400-normal.woff2','./fonts/newsreader-latin-400-italic.woff2','./fonts/newsreader-latin-500-normal.woff2','./fonts/newsreader-latin-600-normal.woff2','../shared/leave.js','../shared/ambience.js','./read-aloud.js','./manifest.webmanifest','./favicon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(CORE.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));await self.skipWaiting();}catch(error){await caches.delete(CACHE);throw error;}})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{await self.clients.claim();const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('quiet-within-shell-')&&key!==CACHE).map(key=>caches.delete(key)));})()));

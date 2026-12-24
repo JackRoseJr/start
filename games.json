@@ -1,5 +1,5 @@
 {
-  "library": "Game library",
+  "library": "J@ck's Projects",
   "games": [
     {
       "id": "charlie-west",
@@ -243,7 +243,7 @@
         "Touch"
       ],
       "cover": "games/wanderkith/art/cover.jpg",
-      "spine": {"bg": "#4f6b3f", "ink": "#f7f0d8", "font": "games/wanderkith/fonts/alegreya-latin.woff2", "size": 1.15},
+      "spine": {"bg": "#33582f", "ink": "#e6eae0", "font": "games/wanderkith/fonts/alegreya-latin.woff2", "size": 1.15},
       "hero": "games/wanderkith/art/hero.jpg",
       "shots": [
         [
@@ -272,7 +272,7 @@
         ],
         [
           "games/wanderkith/art/shot7.jpg",
-          "Sailing the skiff, with a neighbor"
+          "Sailing the skiff across the Lantern Sea"
         ],
         [
           "games/wanderkith/art/shot8.jpg",
@@ -382,12 +382,12 @@
         "Touch"
       ],
       "cover": "games/lantern-row/art/cover.jpg",
-      "spine": {"bg": "#6b4566", "ink": "#ffe3a8", "font": "games/lantern-row/fonts/grenze-gotisch-latin-800-normal.woff2", "size": 1.2},
+      "spine": {"bg": "#f2bd41", "ink": "#2c0f2a", "font": "games/lantern-row/fonts/grenze-gotisch-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/lantern-row/art/hero.jpg",
       "shots": [
         [
           "games/lantern-row/art/shot1.jpg",
-          "A lamp flare takes the shopfronts out with the machines"
+          "The shopfronts come down with the machines"
         ],
         [
           "games/lantern-row/art/shot2.jpg",
@@ -1716,7 +1716,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/homefix3d/art/cover.jpg",
-      "spine": {"bg": "#ffc41f", "ink": "#1c1a14", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
+      "spine": {"bg": "#1d4a8f", "ink": "#f7f8f5", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
         ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick a copy of the ticket"],
@@ -3471,7 +3471,7 @@
         ["Shift up, down", "RB, LB", "E, Q"],
         ["Pause", "Start", "Esc"]
       ],
-      "credits": "Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
+      "credits": "Produced by Jack Orville Rose Jr. Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
     },
     {
       "id": "fretlab",
@@ -3947,7 +3947,7 @@
         ["Notes", "D-pad down", "N"],
         ["Settings", "Select", "Esc"]
       ],
-      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
     },
     {
       "id": "oxen-free",
@@ -3991,7 +3991,7 @@
         ["Fly through walls", "R3", "V"],
         ["Pause", "Start", "P"]
       ],
-      "credits": "3D graphics by three.js. Fonts from Google Fonts."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js. Fonts from Google Fonts."
     },
     {
       "id": "freeplay",
@@ -4033,7 +4033,7 @@
         ["Run", "Left stick click", "Shift"],
         ["Menu", "Start", "Menu button"]
       ],
-      "credits": "3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
     },
     {
       "id": "ledgerwell",
@@ -4102,33 +4102,35 @@
       "path": "games/play-something/index.html",
       "manual": "manuals/books/play-something.txt",
       "claude": "https://claude.ai/artifact/KHwhqhUCNLZhTvAPwJzLHT",
-      "tagline": "263 games in one cupboard. Pick a mood and get dealt three.",
+      "tagline": "263 games in one cupboard, on real-looking tables. Pick a mood and get dealt three.",
       "kind": "game",
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "2.2",
+      "version": "3.0",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
       "spine": {"bg": "#0d5a3f", "ink": "#ffeec2", "font": "games/play-something/src/slab.woff2"},
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
-        ["games/play-something/art/shot1.jpg", "Three games dealt, with today's quests underneath"],
-        ["games/play-something/art/shot8.jpg", "Hearts, played with the illustrated deck"],
-        ["games/play-something/art/shot7.jpg", "Mancala on a carved walnut board, mid-sow"],
-        ["games/play-something/art/shot2.jpg", "Roulette, with the ball on its way round"],
-        ["games/play-something/art/shot4.jpg", "Flag Finder, five right in a row"],
-        ["games/play-something/art/shot3.jpg", "Winning at Klondike"],
-        ["games/play-something/art/shot5.jpg", "Six dice down in Farkle"],
-        ["games/play-something/art/shot6.jpg", "Star Invaders on a computer, with the touch pad put away"]
+        ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot2.jpg", "Quack Shot, Hop Across and Pipe Hopper 2 in their new realistic look"],
+        ["games/play-something/art/shot3.jpg", "Mancala on a carved walnut board, a few turns in"],
+        ["games/play-something/art/shot4.jpg", "Glass bulbs in Lights Out, real holes for Whack-a-Mole and typewriter keys for Word Guess"],
+        ["games/play-something/art/shot5.jpg", "Roulette, with the ball on its way round"],
+        ["games/play-something/art/shot6.jpg", "Brick mazes, glass bubbles and painted brickwork"],
+        ["games/play-something/art/shot7.jpg", "Hearts on green felt, with the illustrated deck"],
+        ["games/play-something/art/shot8.jpg", "Star Invaders over a planet, on a computer"],
+        ["games/play-something/art/shot9.jpg", "Sky Guard at dusk, Pipe Hopper 3 and Rock Blaster"],
+        ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "19 board games in wood, stone and glass", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "Realistic look in all 263 games", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],
@@ -4137,7 +4139,7 @@
         ["Pick a quiz answer", "", "1 to 9"],
         ["Search all games", "", "/"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One, under the SIL Open Font License."
+      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
     },
     {
       "id": "hollow-woods-2",
@@ -4321,7 +4323,7 @@
         "Controller"
       ],
       "cover": "games/manufacturing-point/art/cover.jpg",
-      "spine": {"bg": "#2c4353", "ink": "#ffd21f", "font": "games/manufacturing-point/offline-fonts/bigshoulders-700.woff2", "size": 1.22},
+      "spine": {"bg": "#e9d8a2", "ink": "#2a2559", "font": "games/manufacturing-point/offline-fonts/bigshoulders-700.woff2", "size": 1.22},
       "hero": "games/manufacturing-point/art/hero.jpg",
       "shots": [
         [
@@ -4342,7 +4344,11 @@
         ],
         [
           "games/manufacturing-point/art/shot5.jpg",
-          "The full simulator, with every plant's quality records"
+          "The full simulator, with every plant on one campus"
+        ],
+        [
+          "games/manufacturing-point/art/shot6.jpg",
+          "The time clock, and a card for every way to play"
         ]
       ],
       "about": [
@@ -4786,22 +4792,22 @@
       "categories": ["Adventure"],
       "keywords": ["rowing", "boat", "drowned city", "lantern", "lamps", "shadows", "night", "voices", "3d"],
       "genres": ["Adventure", "3D"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lanternwake/art/cover.jpg",
       "spine": {"bg": "#6e3812", "ink": "#ffcf7a", "font": "games/lanternwake/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/lanternwake/art/hero.jpg",
       "shots": [
-        ["games/lanternwake/art/shot1.jpg", "A lit lamp keeps the shadows out of its street"],
-        ["games/lanternwake/art/shot2.jpg", "The Quiet Shelf, before the lamps"],
-        ["games/lanternwake/art/shot3.jpg", "The north light"]
+        ["games/lanternwake/art/shot1.jpg", "The Quiet Shelf"],
+        ["games/lanternwake/art/shot2.jpg", "The Snow Quarter"],
+        ["games/lanternwake/art/shot3.jpg", "Tidewater Station"]
       ],
       "about": [
         "The sea took the city and kept everything it was saying. Your lantern burns oil, and every street lamp you light fills it again and keeps the shadows off that street.",
-        "Find three voices in green bottles in each of four districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
+        "Find three voices in green bottles in each of eight districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
       ],
-      "features": ["Four drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "Rebuilt in full 3D"],
+      "features": ["Eight drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "The Long Night, an endless row", "12 badges"],
       "controls": [
         ["Row and turn", "Left stick", "W A S D or arrows"],
         ["Look", "Right stick", "Mouse"],
@@ -4937,27 +4943,28 @@
       "title": "The Deep Archive",
       "path": "games/deep-archive/index.html",
       "manual": "manuals/books/deep-archive.txt",
-      "tagline": "The stars came loose and sank. Take a light down through six drowned halls and bring them home.",
+      "tagline": "The stars came loose and sank. Take a light down through twelve drowned halls and bring them home.",
       "kind": "game",
       "categories": ["Adventure"],
       "keywords": ["underwater", "library", "stars", "maze", "light", "wraiths", "constellations", "dark", "3d"],
       "genres": ["Adventure", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-archive/art/cover.jpg",
-      "spine": {"bg": "#3b2d18", "ink": "#ecc77d", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#5f3a24", "ink": "#f3efe0", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
-        ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
-        ["games/deep-archive/art/shot2.jpg", "The Reading Well"],
-        ["games/deep-archive/art/shot3.jpg", "A constellation back on the ceiling"]
+        ["games/deep-archive/art/shot1.jpg", "The Bell Vault"],
+        ["games/deep-archive/art/shot2.jpg", "The Brick Deep"],
+        ["games/deep-archive/art/shot3.jpg", "The Last Shelf"],
+        ["games/deep-archive/art/shot4.jpg", "A drawer for every hall you have been let into"]
       ],
       "about": [
         "Each hall is a maze of shelves in the dark. Gather every star, then find the stairs. Your light pulse dazes the wraiths and lights braziers, and a lit brazier is safe ground.",
         "Finish a hall and its stars go back on the ceiling as a constellation. Get through without a scratch to earn its mark."
       ],
-      "features": ["Six halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "Rebuilt in 3D"],
+      "features": ["Twelve halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "The Stacks, floors without end", "12 badges"],
       "controls": [
         ["Walk", "Left stick or D-pad", "W A S D or arrows"],
         ["Light pulse", "A or X", "Space or click"],
@@ -4972,27 +4979,27 @@
       "title": "Deep Current",
       "path": "games/deep-current/index.html",
       "manual": "manuals/books/deep-current.txt",
-      "tagline": "Four dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
+      "tagline": "Eight dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
       "kind": "game",
       "categories": ["Adventure"],
       "keywords": ["submarine", "underwater", "ocean", "currents", "leviathan", "sonar", "diving", "monster", "3d"],
       "genres": ["Adventure", "3D"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-current/art/cover.jpg",
       "spine": {"bg": "#11616a", "ink": "#e4fff4", "font": "games/deep-current/fonts/syne-latin-800-normal.woff2"},
       "hero": "games/deep-current/art/hero.jpg",
       "shots": [
-        ["games/deep-current/art/shot1.jpg", "The Glass Trench"],
-        ["games/deep-current/art/shot2.jpg", "It comes to your lights"],
-        ["games/deep-current/art/shot3.jpg", "The Black Tide"]
+        ["games/deep-current/art/shot1.jpg", "The Sinking Garden"],
+        ["games/deep-current/art/shot2.jpg", "The Ice Ceiling"],
+        ["games/deep-current/art/shot3.jpg", "The Iron Field, and what is left of a convoy"]
       ],
       "about": [
         "Streams of bubbles are currents. Get inside one and it carries you at three times your speed. A ping shows signals and air, and tells the leviathan where you are.",
         "It also comes to your lights. Switch them off and drift, and it forgets you. Three signals open each gate."
       ],
-      "features": ["Four dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Rebuilt in 3D"],
+      "features": ["Eight dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Open water, an endless dive", "11 badges"],
       "controls": [
         ["Move", "Left stick", "W A S D or arrows"],
         ["Steer", "Right stick", "Mouse"],
@@ -5016,21 +5023,22 @@
       "categories": ["Adventure"],
       "keywords": ["sonar", "underwater", "sunken city", "sound", "stealth", "hunter", "ocean", "headphones"],
       "genres": ["Adventure", "Stealth"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-signal/art/cover.jpg",
-      "spine": {"bg": "#0c332c", "ink": "#58f0b0", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
+      "spine": {"bg": "#d9d6cb", "ink": "#34221a", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
-        ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
-        ["games/deep-signal/art/shot2.jpg", "Something in the Promenade"]
+        ["games/deep-signal/art/shot1.jpg", "The Promenade by lamplight"],
+        ["games/deep-signal/art/shot2.jpg", "The Tram Depot"],
+        ["games/deep-signal/art/shot3.jpg", "The city, as an echo sounder sees it"]
       ],
       "about": [
         "A ping lights the streets as the sound passes over them, and the picture fades in seconds. Memory cores chime back. The hunter growls back.",
-        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Five depths lead down to whoever is still transmitting."
+        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Nine depths lead down to whoever is still transmitting."
       ],
-      "features": ["Sonar you can watch travel", "Five depths", "A hunter that listens", "Flares and a map", "Best with headphones"],
+      "features": ["Sonar you can watch travel", "Nine depths", "A hunter that listens", "Flares and a map", "Best with headphones", "The Trench, an endless dive", "11 badges"],
       "controls": [
         ["Swim", "Left stick", "W A S D or arrows"],
         ["Look", "Right stick", "Mouse"],
@@ -5054,22 +5062,22 @@
       "categories": ["Adventure"],
       "keywords": ["ocean", "underwater", "sea creatures", "glowing", "relaxing", "no timers", "ambient music", "headphones"],
       "genres": ["Adventure", "Relaxing"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pelagic/art/cover.jpg",
       "spine": {"bg": "#123a78", "ink": "#e6f2ff", "font": "games/pelagic/fonts/jost-latin-500-normal.woff2", "size": 1.12},
       "hero": "games/pelagic/art/hero.jpg",
       "shots": [
-        ["games/pelagic/art/shot1.jpg", "The first sea, with sun still in it"],
-        ["games/pelagic/art/shot2.jpg", "Call, and the sound runs out ahead"],
-        ["games/pelagic/art/shot3.jpg", "The second sea is darker"]
+        ["games/pelagic/art/shot1.jpg", "The first sea"],
+        ["games/pelagic/art/shot2.jpg", "A jellyfish, awake"],
+        ["games/pelagic/art/shot3.jpg", "Under the Ice"]
       ],
       "about": [
         "Steer, and the water carries you. Call, and creatures nearby wake, glow and share some of their light. Your own light fades slowly.",
-        "Five golden notes are hidden in each of three seas. Each one you find adds a voice to the music. Bring all five to the ring."
+        "Five golden notes are hidden in each of six seas. Each one you find adds a voice to the music. Bring all five to the ring."
       ],
-      "features": ["Three seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones"],
+      "features": ["Six seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones", "Drift, with nothing hunting you", "11 badges"],
       "controls": [
         ["Steer", "Either stick", "Mouse, or W A S D"],
         ["Call", "A or RT", "Click or Space"],
@@ -5352,22 +5360,22 @@
       "categories": ["Platformers"],
       "keywords": ["paint", "bounce", "speed", "climb", "puzzle", "white room", "sandbox", "3d"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/paint-runner/art/cover.jpg",
       "spine": {"bg": "#f4f4f6", "ink": "#1f49e0", "font": "games/paint-runner/fonts/unbounded-latin-800-normal.woff2", "size": 0.88},
       "hero": "games/paint-runner/art/hero.jpg",
       "shots": [
-        ["games/paint-runner/art/shot1.jpg", "Two colours to work with"],
-        ["games/paint-runner/art/shot2.jpg", "Green holds you to the wall"],
-        ["games/paint-runner/art/shot3.jpg", "Masterpiece"]
+        ["games/paint-runner/art/shot1.jpg", "Red Line"],
+        ["games/paint-runner/art/shot2.jpg", "Stick Around"],
+        ["games/paint-runner/art/shot3.jpg", "Bounce House, in the mirror"]
       ],
       "about": [
         "Everything is blank until you paint it. Blue throws you up, red makes you fast, and green lets you climb. The levels show you where to go and leave the how to you.",
         "The white room is an open space with nothing to win and all the paint you want."
       ],
-      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Rebuilt in 3D"],
+      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Every level again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Run", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5391,7 +5399,7 @@
       "categories": ["Platformers"],
       "keywords": ["cardboard", "paper", "folding", "puzzle", "shape shifting", "parcel", "3d"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cardboard-hero/art/cover.jpg",
@@ -5399,14 +5407,14 @@
       "hero": "games/cardboard-hero/art/hero.jpg",
       "shots": [
         ["games/cardboard-hero/art/shot1.jpg", "Desk Fan Drafts"],
-        ["games/cardboard-hero/art/shot2.jpg", "Heavy Package"],
-        ["games/cardboard-hero/art/shot3.jpg", "Night Shift"]
+        ["games/cardboard-hero/art/shot2.jpg", "Mail Slot"],
+        ["games/cardboard-hero/art/shot3.jpg", "Heavy Package, in the mirror"]
       ],
       "about": [
         "Fold flat to ride the draft from a desk fan. Roll up to go fast. Box up to be heavy and hold a switch. Unfold to be yourself.",
         "Eight levels run from the unboxing to the final delivery, through a recycling plant and across a shelf of books. Everything is made of card, tape and paper."
       ],
-      "features": ["Four folds", "Eight levels", "Stars and strips of tape to find", "A whole world of cardboard", "Rebuilt in 3D"],
+      "features": ["Four folds", "Eight levels", "Stars and strips of tape to find", "A whole world of cardboard", "Every level again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5429,22 +5437,22 @@
       "categories": ["Platformers"],
       "keywords": ["cat", "yarn", "swinging", "grappling hook", "rooftops", "city", "endless", "night", "3d"],
       "genres": ["Platformer", "Action"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/grapple-cat/art/cover.jpg",
       "spine": {"bg": "#46286f", "ink": "#ffb62e", "font": "games/grapple-cat/fonts/bungee-latin-400-normal.woff2", "size": 0.88},
       "hero": "games/grapple-cat/art/hero.jpg",
       "shots": [
-        ["games/grapple-cat/art/shot1.jpg", "Swing, let go, swing again"],
+        ["games/grapple-cat/art/shot1.jpg", "Laundry Lines"],
         ["games/grapple-cat/art/shot2.jpg", "Rooftop Pounce"],
-        ["games/grapple-cat/art/shot3.jpg", "The endless skyline"]
+        ["games/grapple-cat/art/shot3.jpg", "Neon Avenue, in the mirror"]
       ],
       "about": [
         "Throw the yarn at a ring, hold on, and let go at the top of the swing. Reel in to go higher, and leap off to catch the next one.",
         "Six rooftops lead home, and an endless skyline is there when you just want to swing."
       ],
-      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Rebuilt in 3D"],
+      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Every rooftop again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Run", "Left stick or D-pad", "A D or arrows"],
         ["Jump, leap off a swing", "A", "Space"],
@@ -5467,22 +5475,22 @@
       "categories": ["Platformers", "Music"],
       "keywords": ["rhythm", "beat", "music game", "timing", "notes", "tune", "3d"],
       "genres": ["Platformer", "Music"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/melody-steps/art/cover.jpg",
       "spine": {"bg": "#b0206f", "ink": "#ffffff", "font": "games/melody-steps/fonts/comfortaa-latin-700-normal.woff2"},
       "hero": "games/melody-steps/art/hero.jpg",
       "shots": [
-        ["games/melody-steps/art/shot1.jpg", "Bass Bounce"],
-        ["games/melody-steps/art/shot2.jpg", "Vertical Verse"],
-        ["games/melody-steps/art/shot3.jpg", "Moving Melody"]
+        ["games/melody-steps/art/shot1.jpg", "Off-Beat Avenue"],
+        ["games/melody-steps/art/shot2.jpg", "Syncopation Station"],
+        ["games/melody-steps/art/shot3.jpg", "Bass Bounce, in the mirror"]
       ],
       "about": [
         "Platforms appear, slide and vanish on the beat. Jump on it and you go higher, and the notes you pick up join the tune.",
         "Eight levels build from first steps to a grand finale, each with its own piece of music made in code."
       ],
-      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Rebuilt in 3D"],
+      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Every song again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump, higher on the beat", "A", "Space"],
@@ -5507,12 +5515,12 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/critter-haven/art/cover.jpg",
-      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/fraunces-latin-700-normal.woff2"},
+      "spine": {"bg": "#2c6a3a", "ink": "#ffffff", "font": "games/critter-haven/fonts/shantell-sans-latin-800-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
-        ["games/critter-haven/art/shot1.jpg", "The garden"],
-        ["games/critter-haven/art/shot2.jpg", "Settling in"],
-        ["games/critter-haven/art/shot3.jpg", "At the door"]
+        ["games/critter-haven/art/shot1.jpg", "Every way to play is a label in the flower bed"],
+        ["games/critter-haven/art/shot2.jpg", "Someone new arrives"],
+        ["games/critter-haven/art/shot3.jpg", "On the table at the vet clinic"]
       ],
       "about": [
         "Adopt from 23 kinds of animal and look after them in a cottage garden. Every one has needs, tastes and moods. There are 23 storylines to follow, or a sandbox with everything unlocked.",
@@ -5544,11 +5552,11 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/petverse/art/cover.jpg",
-      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/baloo-2-latin-800-normal.woff2", "size": 1.1},
+      "spine": {"bg": "#0f3049", "ink": "#ffffff", "font": "games/petverse/fonts/league-gothic-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
-        ["games/petverse/art/shot2.jpg", "Out on the grass"],
+        ["games/petverse/art/shot2.jpg", "Each need is a tide staff: keep the water up"],
         ["games/petverse/art/shot3.jpg", "Room for everyone"]
       ],
       "about": [
@@ -5619,12 +5627,12 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pocket-paws/art/cover.jpg",
-      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/fredoka-latin-600-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#1b3f91", "ink": "#ffffff", "font": "games/pocket-paws/fonts/bowlby-one-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/pocket-paws/art/hero.jpg",
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
         ["games/pocket-paws/art/shot2.jpg", "Someone to look after"],
-        ["games/pocket-paws/art/shot3.jpg", "The front garden"]
+        ["games/pocket-paws/art/shot3.jpg", "Pick a stamp to begin"]
       ],
       "about": [
         "Rescue a kitten, nurse a raccoon, let a fawn go free. Every animal on the island has a tale in three parts.",
@@ -5656,12 +5664,12 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pawprint/art/cover.jpg",
-      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/bricolage-grotesque-latin-800-normal.woff2"},
+      "spine": {"bg": "#f5f7f6", "ink": "#2b3136", "font": "games/pawprint/fonts/chivo-latin-900-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
-        ["games/pawprint/art/shot1.jpg", "A yard to run in"],
-        ["games/pawprint/art/shot2.jpg", "A fawn, visiting"],
-        ["games/pawprint/art/shot3.jpg", "Every bar tells you something"]
+        ["games/pawprint/art/shot1.jpg", "Four marks on the door frame"],
+        ["games/pawprint/art/shot2.jpg", "Every level is pencilled on the woodwork"],
+        ["games/pawprint/art/shot3.jpg", "The pet store"]
       ],
       "about": [
         "You do the caring by hand: set down the bowl, throw the ball, brush off the dirt, tuck in the blanket. Harder breeds want more and forgive less.",
@@ -7255,7 +7263,7 @@
         "Touch"
       ],
       "cover": "games/last-warm-thing/art/cover.jpg",
-      "spine": {"bg": "#c98f90", "ink": "#2b1216", "font": "games/last-warm-thing/fonts/gloock-latin-400-normal.woff2", "size": 1.05},
+      "spine": {"bg": "#c3d5df", "ink": "#152230", "font": "games/last-warm-thing/fonts/gloock-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/last-warm-thing/art/hero.jpg",
       "shots": [
         [
@@ -7572,7 +7580,7 @@
         "Touch"
       ],
       "cover": "games/seven-lanterns/art/cover.jpg",
-      "spine": {"bg": "#5c1410", "ink": "#ffd9b0", "font": "games/seven-lanterns/fonts/im-fell-double-pica-sc-latin-400-normal.woff2", "size": 1.1},
+      "spine": {"bg": "#17120f", "ink": "#ffd58a", "font": "games/seven-lanterns/fonts/im-fell-double-pica-sc-latin-400-normal.woff2", "size": 1.1},
       "hero": "games/seven-lanterns/art/hero.jpg",
       "shots": [
         [
@@ -7756,6 +7764,2996 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. It shares its cast, creatures, engine and recorded music with Post, and needs the games/post folder beside it. 3D drawing uses three.js (MIT). The Shrikhand, Cabin, Hammersmith One and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
       "readme": "A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, festivals, 51 neighbours and a table to fill"
+    },
+    {
+      "id": "gran-study",
+      "title": "Gran’s Study Time",
+      "path": "games/gran-study/index.html",
+      "tagline": "Math and spelling practice with Gran, with Elk River Bandit as the reward.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Learning and reference"
+      ],
+      "keywords": [
+        "kids",
+        "math",
+        "spelling",
+        "typing",
+        "duck",
+        "school",
+        "practice"
+      ],
+      "genres": [
+        "Learning",
+        "Kids"
+      ],
+      "version": "1.1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/gran-study/art/cover.jpg",
+      "spine": {
+        "bg": "#3f7fd0",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/gran-study/art/hero.jpg",
+      "shots": [
+        [
+          "games/gran-study/art/shot1.jpg",
+          "Pick math, practice or the game"
+        ]
+      ],
+      "about": [
+        "Gran helps with math and spelling, a few minutes at a time. When the work is done, Elk River Bandit is waiting.",
+        "It keeps track of study time, has a daily goal, and saves everything on your own device."
+      ],
+      "features": [
+        "Math tutor",
+        "Spelling and word practice",
+        "Elk River Bandit built in",
+        "Daily goal and streak",
+        "Works offline"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Math and spelling practice with Gran, with Elk River Bandit as the reward"
+    },
+    {
+      "id": "elk-river-bandit",
+      "title": "Elk River Bandit",
+      "path": "games/elk-river-bandit/index.html",
+      "tagline": "Run, jump and spell your way down the river as a trash-loving raccoon.",
+      "kind": "game",
+      "categories": [
+        "Platformers",
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "raccoon",
+        "runner",
+        "endless runner",
+        "spelling",
+        "west virginia",
+        "trash"
+      ],
+      "genres": [
+        "Runner",
+        "Arcade"
+      ],
+      "version": "1.0.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/elk-river-bandit/art/cover.jpg",
+      "spine": {
+        "bg": "#1f3b2d",
+        "ink": "#ffd35a",
+        "font": "games/patch/fonts/ranchers.woff2"
+      },
+      "hero": "games/elk-river-bandit/art/hero.jpg",
+      "shots": [
+        [
+          "games/elk-river-bandit/art/shot1.jpg",
+          "The bandits get the band together"
+        ]
+      ],
+      "about": [
+        "A raccoon, a river and a great deal of trash. Run, jump, slide and spin through the valley.",
+        "The spelling mode turns any word list into a game."
+      ],
+      "features": [
+        "Runner, platformer and spelling modes",
+        "60 maps",
+        "10 bandit animals",
+        "A 21-song soundtrack",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Jump",
+          "A",
+          "Space, W or Up"
+        ],
+        [
+          "Slide",
+          "B or D-pad down",
+          "S or Down"
+        ],
+        [
+          "Sound on or off",
+          "",
+          "M"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Run, jump and spell your way down the river as a trash-loving raccoon"
+    },
+    {
+      "id": "cafe-corner",
+      "title": "Cafe Corner",
+      "path": "games/cafe-corner/index.html",
+      "tagline": "Brew, bake and serve in a cozy corner cafe.",
+      "kind": "game",
+      "categories": [
+        "Life sims"
+      ],
+      "keywords": [
+        "bakery",
+        "cafe",
+        "baking",
+        "coffee",
+        "pastries",
+        "cozy",
+        "management",
+        "restaurant"
+      ],
+      "genres": [
+        "Management",
+        "Cozy"
+      ],
+      "version": "2.1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/cafe-corner/art/cover.jpg",
+      "spine": {
+        "bg": "#8a4b2d",
+        "ink": "#fbe8cf",
+        "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2"
+      },
+      "hero": "games/cafe-corner/art/hero.jpg",
+      "shots": [
+        [
+          "games/cafe-corner/art/shot1.jpg",
+          "Open for business"
+        ]
+      ],
+      "about": [
+        "Run a cozy cafe. Set the menu, hire staff, decorate, and keep the guests happy while the coffee and pastries keep coming."
+      ],
+      "features": [
+        "Set the menu",
+        "Hire staff",
+        "Decorate the cafe",
+        "Keyboard, mouse, controller and touch"
+      ],
+      "controls": [
+        [
+          "Move the highlight",
+          "Left stick or D-pad",
+          "Arrows or WASD"
+        ],
+        [
+          "Choose",
+          "A",
+          "Enter or Space"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with Phaser (MIT).",
+      "readme": "Brew, bake and serve in a cozy corner cafe"
+    },
+    {
+      "id": "stuffing-showdown",
+      "title": "Stuffing Showdown",
+      "path": "games/stuffing-showdown/index.html",
+      "tagline": "Chaos in the kitchen: a cartoon cooking party game.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "cooking",
+        "kitchen",
+        "party",
+        "multiplayer",
+        "cartoon",
+        "food",
+        "thanksgiving"
+      ],
+      "genres": [
+        "Party",
+        "Cooking"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/stuffing-showdown/art/cover.jpg",
+      "spine": {
+        "bg": "#17776f",
+        "ink": "#ffc94d",
+        "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2"
+      },
+      "hero": "games/stuffing-showdown/art/hero.jpg",
+      "shots": [
+        [
+          "games/stuffing-showdown/art/shot1.jpg",
+          "The whole cast in the kitchen"
+        ]
+      ],
+      "about": [
+        "Grab ingredients, race round the kitchen and bonk whoever is in the way. Play the story, a quick match, or go to cooking school first."
+      ],
+      "features": [
+        "Story mode and quick play",
+        "Cooking school",
+        "Wardrobe and stickers",
+        "Keyboard, controller and touch"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Bonk",
+          "A",
+          "Space"
+        ],
+        [
+          "Sound on or off",
+          "",
+          "M"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Chaos in the kitchen: a cartoon cooking party game"
+    },
+    {
+      "id": "plush-valley",
+      "title": "Plush Valley",
+      "path": "games/plush-valley/index.html",
+      "tagline": "A cozy farming story made of felt and thread.",
+      "kind": "game",
+      "categories": [
+        "Life sims"
+      ],
+      "keywords": [
+        "farming",
+        "cozy",
+        "felt",
+        "sewing",
+        "animals",
+        "crops",
+        "story"
+      ],
+      "genres": [
+        "Farming",
+        "Cozy"
+      ],
+      "version": "1.2.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/plush-valley/art/cover.jpg",
+      "spine": {
+        "bg": "#d8544f",
+        "ink": "#fff4df",
+        "font": "games/plush-valley/fonts/gluten-800.woff2"
+      },
+      "hero": "games/plush-valley/art/hero.jpg",
+      "shots": [
+        [
+          "games/plush-valley/art/shot1.jpg",
+          "The farm and everyone on it"
+        ]
+      ],
+      "about": [
+        "Your new farm needs love. Pick up a hoe, plant the turnips, and get to know the stitched-together neighbours."
+      ],
+      "features": [
+        "Story and other play modes",
+        "Farm School tutorial",
+        "Characters and wardrobe",
+        "Keyboard, controller and touch"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "WASD or arrows"
+        ],
+        [
+          "Use a tool",
+          "A",
+          "Space or Z"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A cozy farming story made of felt and thread"
+    },
+    {
+      "id": "pew-pew",
+      "title": "Pew!-Pew!",
+      "path": "games/pew-pew/index.html",
+      "tagline": "A neon arena shooter for one or two players.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy",
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "shooter",
+        "arena",
+        "neon",
+        "two player",
+        "tournament",
+        "multiplayer"
+      ],
+      "genres": [
+        "Shooter",
+        "Arena"
+      ],
+      "version": "4.0.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/pew-pew/art/cover.jpg",
+      "spine": {
+        "bg": "#1b2a6b",
+        "ink": "#6ff0ff",
+        "font": "games/play-along/fonts/bungee-400-normal.woff2"
+      },
+      "hero": "games/pew-pew/art/hero.jpg",
+      "shots": [
+        [
+          "games/pew-pew/art/shot1.jpg",
+          "The main menu"
+        ]
+      ],
+      "about": [
+        "Pick a battler and get in the ring. Play a quick match, a tournament or a run of levels, or plug in two controllers and settle it."
+      ],
+      "features": [
+        "Quick matches and tournaments",
+        "Training and levels",
+        "Battlers and a wardrobe",
+        "Two players with two controllers"
+      ],
+      "controls": [
+        [
+          "Special move",
+          "Y or RB",
+          "E"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A neon arena shooter for one or two players"
+    },
+    {
+      "id": "fretboard",
+      "title": "Fretboard",
+      "path": "games/fretboard/index.html",
+      "tagline": "A quiet, dark fretboard explorer with fifty guided lessons.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music"
+      ],
+      "keywords": [
+        "guitar",
+        "scales",
+        "chords",
+        "intervals",
+        "lessons",
+        "drills"
+      ],
+      "genres": [
+        "Music",
+        "Guitar"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/fretboard/art/cover.jpg",
+      "spine": {
+        "bg": "#1b1a17",
+        "ink": "#e7c06a",
+        "font": "games/chalk-band/fonts/josefin-sans-latin-600-normal.woff2"
+      },
+      "hero": "games/fretboard/art/hero.jpg",
+      "shots": [
+        [
+          "games/fretboard/art/shot1.jpg",
+          "Explore the neck, or go straight to drills"
+        ],
+        [
+          "games/fretboard/art/shot2.jpg",
+          "The neck, with a scale on it"
+        ],
+        [
+          "games/fretboard/art/shot3.jpg",
+          "String shape drills"
+        ],
+        [
+          "games/fretboard/art/shot4.jpg",
+          "The chord explorer"
+        ]
+      ],
+      "about": [
+        "See any scale or chord across the whole neck, then learn it with guided lessons, drills and quizzes."
+      ],
+      "features": [
+        "Scales, chords and intervals",
+        "Fifty guided lessons",
+        "Drills and quizzes",
+        "Many instruments and tunings"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A quiet, dark fretboard explorer with fifty guided lessons"
+    },
+    {
+      "id": "guitar-practice",
+      "title": "Guitar Practice Suite",
+      "path": "games/guitar-practice/index.html",
+      "tagline": "Ten practice tools in one place, from finger drills to a fretboard trainer.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music"
+      ],
+      "keywords": [
+        "guitar",
+        "finger drills",
+        "patterns",
+        "fretboard trainer",
+        "song generator"
+      ],
+      "genres": [
+        "Music",
+        "Guitar"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/guitar-practice/art/cover.jpg",
+      "spine": {
+        "bg": "#3a2a14",
+        "ink": "#f2c27f",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/guitar-practice/art/hero.jpg",
+      "shots": [
+        [
+          "games/guitar-practice/art/shot1.jpg",
+          "Ten tools, one menu"
+        ],
+        [
+          "games/guitar-practice/art/shot2.jpg",
+          "The fretboard trainer"
+        ],
+        [
+          "games/guitar-practice/art/shot3.jpg",
+          "The song generator"
+        ]
+      ],
+      "about": [
+        "Pick a tool and practice. There are finger drills, pattern generators, a fretboard trainer that can quiz you, and a song generator for something new to play over."
+      ],
+      "features": [
+        "Finger drills and drill pro",
+        "Fretboard trainer with a quiz",
+        "Pattern generators",
+        "Song generator"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Ten practice tools in one place, from finger drills to a fretboard trainer"
+    },
+    {
+      "id": "string-shapes",
+      "title": "String Shapes",
+      "path": "games/string-shapes/index.html",
+      "tagline": "One finger pattern at a time, on every string.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music"
+      ],
+      "keywords": [
+        "guitar",
+        "finger exercises",
+        "warm up",
+        "patterns",
+        "drills"
+      ],
+      "genres": [
+        "Music",
+        "Guitar"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/string-shapes/art/cover.jpg",
+      "spine": {
+        "bg": "#16241d",
+        "ink": "#c9ef6a",
+        "font": "games/chalk-band/fonts/josefin-sans-latin-600-normal.woff2"
+      },
+      "hero": "games/string-shapes/art/hero.jpg",
+      "shots": [
+        [
+          "games/string-shapes/art/shot1.jpg",
+          "The next pattern to play"
+        ]
+      ],
+      "about": [
+        "A new finger pattern, shown on every string. Play it, go to the next one, and your hands wake up."
+      ],
+      "features": [
+        "One pattern at a time",
+        "Any number of strings",
+        "Works on a phone on a music stand"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "One finger pattern at a time, on every string"
+    },
+    {
+      "id": "chord-practice",
+      "title": "Chord Progression Practice",
+      "path": "games/chord-practice/index.html",
+      "tagline": "A searchable set of chord progressions to play along with.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music"
+      ],
+      "keywords": [
+        "guitar",
+        "piano",
+        "chords",
+        "progressions",
+        "songs"
+      ],
+      "genres": [
+        "Music",
+        "Chords"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/chord-practice/art/cover.jpg",
+      "spine": {
+        "bg": "#2a1f45",
+        "ink": "#c9a2ff",
+        "font": "games/chalk-band/fonts/josefin-sans-latin-600-normal.woff2"
+      },
+      "hero": "games/chord-practice/art/hero.jpg",
+      "shots": [
+        [
+          "games/chord-practice/art/shot1.jpg",
+          "Search the progressions"
+        ]
+      ],
+      "about": [
+        "Look up a progression by style, see its chords and Roman numerals, and play it."
+      ],
+      "features": [
+        "Search by name or style",
+        "Sorted into categories",
+        "What makes each one work"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A searchable set of chord progressions to play along with"
+    },
+    {
+      "id": "chord-progression-pro",
+      "title": "Chord Progression Pro",
+      "path": "games/chord-progression-pro/index.html",
+      "tagline": "Type a progression to hear it, see its key and get variations.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music"
+      ],
+      "keywords": [
+        "chords",
+        "key finder",
+        "roman numerals",
+        "songwriting",
+        "theory"
+      ],
+      "genres": [
+        "Music",
+        "Chords"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/chord-progression-pro/art/cover.jpg",
+      "spine": {
+        "bg": "#20323f",
+        "ink": "#7fe0ff",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/chord-progression-pro/art/hero.jpg",
+      "shots": [
+        [
+          "games/chord-progression-pro/art/shot1.jpg",
+          "Chords in, analysis out"
+        ]
+      ],
+      "about": [
+        "Type some chords. It plays them, tells you the key and the Roman numerals, and suggests other ways to go."
+      ],
+      "features": [
+        "Finds the key",
+        "Roman numerals",
+        "Suggests variations",
+        "Song builder"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Type a progression to hear it, see its key and get variations"
+    },
+    {
+      "id": "training-center",
+      "title": "Musician Training Center",
+      "path": "games/training-center/index.html",
+      "tagline": "Ten music courses, from first chords to advanced harmony.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music",
+        "Learning and reference"
+      ],
+      "keywords": [
+        "courses",
+        "lessons",
+        "theory",
+        "piano",
+        "guitar",
+        "ear training"
+      ],
+      "genres": [
+        "Music",
+        "Courses"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/training-center/art/cover.jpg",
+      "spine": {
+        "bg": "#123a63",
+        "ink": "#ffffff",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/training-center/art/hero.jpg",
+      "shots": [
+        [
+          "games/training-center/art/shot1.jpg",
+          "The course list"
+        ],
+        [
+          "games/training-center/art/shot2.jpg",
+          "Inside a course"
+        ]
+      ],
+      "about": [
+        "Work through ten courses covering theory, piano, guitar, rhythm, ear training and more, at your own speed."
+      ],
+      "features": [
+        "Ten courses",
+        "Beginner to advanced",
+        "Theory, piano, guitar and rhythm"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Ten music courses, from first chords to advanced harmony"
+    },
+    {
+      "id": "multicart",
+      "title": "Multicart",
+      "path": "games/multicart/index.html",
+      "tagline": "Piano pieces as falling notes over a full 88-key keyboard.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Music"
+      ],
+      "keywords": [
+        "piano",
+        "midi",
+        "classical",
+        "falling notes",
+        "visualizer",
+        "nocturne"
+      ],
+      "genres": [
+        "Music",
+        "Piano"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/multicart/art/cover.jpg",
+      "spine": {
+        "bg": "#3b49c4",
+        "ink": "#ffffff",
+        "font": "games/chalk-band/fonts/josefin-sans-latin-600-normal.woff2"
+      },
+      "hero": "games/multicart/art/hero.jpg",
+      "shots": [
+        [
+          "games/multicart/art/shot1.jpg",
+          "The library and the keyboard"
+        ]
+      ],
+      "about": [
+        "Choose a piece and watch it fall onto the keys. It comes with nocturnes, études, waltzes and more, and it opens your own MIDI files too."
+      ],
+      "features": [
+        "Classical pieces included",
+        "Import your own MIDI files",
+        "Change key and speed",
+        "Both hands in color"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Piano pieces as falling notes over a full 88-key keyboard"
+    },
+    {
+      "id": "turf-war-rally",
+      "title": "TurfWarRally",
+      "path": "games/turf-war-rally/index.html",
+      "tagline": "Rally golf carts, tanks and hoverboards round the world.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "rally",
+        "golf cart",
+        "tank",
+        "hoverboard",
+        "championship",
+        "off road"
+      ],
+      "genres": [
+        "Racing",
+        "Rally"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/turf-war-rally/art/cover.jpg",
+      "spine": {
+        "bg": "#1f5c33",
+        "ink": "#ffe14a",
+        "font": "games/play-along/fonts/alfa-slab-one-400-normal.woff2"
+      },
+      "hero": "games/turf-war-rally/art/hero.jpg",
+      "shots": [
+        [
+          "games/turf-war-rally/art/shot1.jpg",
+          "Pick a vehicle and a map"
+        ],
+        [
+          "games/turf-war-rally/art/shot2.jpg",
+          "The start line at Rally Fin Lawn"
+        ]
+      ],
+      "about": [
+        "A rally championship across the world, in anything from a golf cart or a 1900s car to a tank."
+      ],
+      "features": [
+        "400 vehicles",
+        "190 maps in 20 countries and off-road",
+        "Championship",
+        "Garage and team",
+        "TV drone camera"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick or D-pad",
+          "Arrows or A, D"
+        ],
+        [
+          "Handbrake",
+          "A",
+          "Space"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Shares its vehicles with Street Illegal Rally. 3D graphics by three.js (MIT).",
+      "readme": "Rally golf carts, tanks and hoverboards round the world"
+    },
+    {
+      "id": "off-course-rally",
+      "title": "OffCourseRally",
+      "path": "games/off-course-rally/index.html",
+      "tagline": "Off-road rallying over moors, forests and fantasy land.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "rally",
+        "golf cart",
+        "off road",
+        "moor",
+        "forest",
+        "fantasy"
+      ],
+      "genres": [
+        "Racing",
+        "Rally"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/off-course-rally/art/cover.jpg",
+      "spine": {
+        "bg": "#24401f",
+        "ink": "#cdf24a",
+        "font": "games/play-along/fonts/anton-400-normal.woff2"
+      },
+      "hero": "games/off-course-rally/art/hero.jpg",
+      "shots": [
+        [
+          "games/off-course-rally/art/shot1.jpg",
+          "The garage"
+        ],
+        [
+          "games/off-course-rally/art/shot2.jpg",
+          "Morris Creek Drive in the fall"
+        ]
+      ],
+      "about": [
+        "Leave the tarmac behind. Take a golf cart, or something stranger, over moors and through forests with a co-driver calling the bends."
+      ],
+      "features": [
+        "400 vehicles",
+        "190 maps in 15 countries, off-road and fantasy",
+        "Championship",
+        "Garage and parts",
+        "TV drone camera"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick or D-pad",
+          "Arrows or A, D"
+        ],
+        [
+          "Handbrake",
+          "A",
+          "Space"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Shares its vehicles with Street Illegal Rally. 3D graphics by three.js (MIT).",
+      "readme": "Off-road rallying over moors, forests and fantasy land"
+    },
+    {
+      "id": "omni-race",
+      "title": "Omni Race",
+      "path": "games/omni-race/index.html",
+      "tagline": "Every kind of race in one game, from karts to horses.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "circuit",
+        "drift",
+        "drag",
+        "karts",
+        "boats",
+        "planes",
+        "horses",
+        "split screen",
+        "track builder"
+      ],
+      "genres": [
+        "Racing",
+        "3D"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/omni-race/art/cover.jpg",
+      "spine": {
+        "bg": "#c4161c",
+        "ink": "#ffffff",
+        "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-800-normal.woff2"
+      },
+      "hero": "games/omni-race/art/hero.jpg",
+      "shots": [
+        [
+          "games/omni-race/art/shot1.jpg",
+          "Build a race"
+        ],
+        [
+          "games/omni-race/art/shot2.jpg",
+          "A circuit race"
+        ],
+        [
+          "games/omni-race/art/shot3.jpg",
+          "Monster trucks in the desert"
+        ]
+      ],
+      "about": [
+        "Choose a style, a track and something to drive. There are cars, bikes, karts, trucks, boats, planes and horses, with a career, a story and a track builder."
+      ],
+      "features": [
+        "Circuits, rally, drift, drag, karts, boats, planes and horses",
+        "Career and story modes",
+        "Track builder",
+        "Split-screen for two"
+      ],
+      "controls": [
+        [
+          "Drive, player 1",
+          "Left stick, RT, LT",
+          "WASD"
+        ],
+        [
+          "Drift",
+          "",
+          "Space"
+        ],
+        [
+          "Boost",
+          "",
+          "Left Shift"
+        ],
+        [
+          "Fire, use item",
+          "",
+          "F, G"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT).",
+      "readme": "Every kind of race in one game, from karts to horses"
+    },
+    {
+      "id": "splitline-rally",
+      "title": "Splitline Rally",
+      "path": "games/splitline-rally/index.html",
+      "tagline": "Real West Virginia roads, with a co-driver calling every bend.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "rally",
+        "west virginia",
+        "co-driver",
+        "pace notes",
+        "real roads",
+        "motorhome"
+      ],
+      "genres": [
+        "Racing",
+        "Rally"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/splitline-rally/art/cover.jpg",
+      "spine": {
+        "bg": "#111111",
+        "ink": "#ffc400",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/splitline-rally/art/hero.jpg",
+      "shots": [
+        [
+          "games/splitline-rally/art/shot1.jpg",
+          "The rally hatch and three stages"
+        ],
+        [
+          "games/splitline-rally/art/shot2.jpg",
+          "Stage one, Cottonhill Mountain Road"
+        ]
+      ],
+      "about": [
+        "Three stages against the clock on real West Virginia roads. Your co-driver calls every bend before you see it.",
+        "It asks for its PIN when it opens."
+      ],
+      "features": [
+        "Over 1,000 real roads",
+        "Up to 18 roads in every county",
+        "21 interstate runs",
+        "Rally hatch or a 1980s motorhome"
+      ],
+      "controls": [
+        [
+          "Accelerate, brake",
+          "RT, LT",
+          "Up, Down"
+        ],
+        [
+          "Steer",
+          "Left stick",
+          "Left, Right"
+        ],
+        [
+          "Handbrake",
+          "A",
+          "Space"
+        ],
+        [
+          "Back to the road",
+          "",
+          "R"
+        ],
+        [
+          "Camera",
+          "",
+          "C"
+        ],
+        [
+          "Pause",
+          "Start",
+          "P or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License). 3D graphics by three.js (MIT).",
+      "readme": "Real West Virginia roads, with a co-driver calling every bend"
+    },
+    {
+      "id": "kart-kingdom",
+      "title": "Kart Kingdom",
+      "path": "games/kart-kingdom/index.html",
+      "tagline": "Race, drift and throw things round eight tracks.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "karts",
+        "items",
+        "drifting",
+        "arcade"
+      ],
+      "genres": [
+        "Racing",
+        "Karts"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/kart-kingdom/art/cover.jpg",
+      "spine": {
+        "bg": "#2d2a86",
+        "ink": "#ffd21f",
+        "font": "games/play-along/fonts/bungee-400-normal.woff2"
+      },
+      "hero": "games/kart-kingdom/art/hero.jpg",
+      "shots": [
+        [
+          "games/kart-kingdom/art/shot1.jpg",
+          "Press start"
+        ],
+        [
+          "games/kart-kingdom/art/shot2.jpg",
+          "Lap one, in eighth"
+        ]
+      ],
+      "about": [
+        "A top-down kart racer. Drift the corners, use your items at the right moment and rule the kingdom."
+      ],
+      "features": [
+        "Eight tracks",
+        "Items and drifting",
+        "Keyboard, controller and touch"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick or D-pad",
+          "Arrows"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Race, drift and throw things round eight tracks"
+    },
+    {
+      "id": "frostbound",
+      "title": "Frostbound",
+      "path": "games/frostbound/index.html",
+      "tagline": "Five Christmas games starring one determined snowman.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections",
+        "Christmas"
+      ],
+      "keywords": [
+        "christmas",
+        "snowman",
+        "snowball fight",
+        "tower defense",
+        "sleigh",
+        "platformer"
+      ],
+      "genres": [
+        "Collection",
+        "Christmas"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/frostbound/art/cover.jpg",
+      "spine": {
+        "bg": "#123a7a",
+        "ink": "#dff1ff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/frostbound/art/hero.jpg",
+      "shots": [
+        [
+          "games/frostbound/art/shot1.jpg",
+          "The hub"
+        ]
+      ],
+      "about": [
+        "Snowball battles, snowman building, a precision platformer, a tower defense and a midnight sleigh ride. Each one has a classic 2D version and a 3D open world."
+      ],
+      "features": [
+        "Five games, each in 2D and 3D",
+        "48-level platformer",
+        "Tower defense with 30 waves",
+        "Sleigh flights",
+        "Snowman building"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "WASD"
+        ],
+        [
+          "Jump or drop a gift",
+          "A",
+          "Space"
+        ],
+        [
+          "Sprint or boost",
+          "",
+          "Shift"
+        ],
+        [
+          "Use",
+          "",
+          "E"
+        ],
+        [
+          "Menu",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Five Christmas games starring one determined snowman"
+    },
+    {
+      "id": "frostbite-frenzy",
+      "title": "Frostbite Frenzy",
+      "path": "games/frostbite-frenzy/index.html",
+      "tagline": "A 3D corridor platformer with a snowman who wants Christmas back.",
+      "kind": "game",
+      "categories": [
+        "Platformers",
+        "Christmas"
+      ],
+      "keywords": [
+        "christmas",
+        "snowman",
+        "3d platformer",
+        "corridor",
+        "retro"
+      ],
+      "genres": [
+        "Platformer",
+        "3D"
+      ],
+      "version": "1.1",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/frostbite-frenzy/art/cover.jpg",
+      "spine": {
+        "bg": "#1d5fa8",
+        "ink": "#ffffff",
+        "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2"
+      },
+      "hero": "games/frostbite-frenzy/art/hero.jpg",
+      "shots": [
+        [
+          "games/frostbite-frenzy/art/shot1.jpg",
+          "The start of the first level"
+        ]
+      ],
+      "about": [
+        "The Frost Baron has stolen the Christmas lights. Sir Flurry, a snowman with a top hat and a very long scarf, spins, rolls and jumps to get them back."
+      ],
+      "features": [
+        "Double jump, spin and roll",
+        "Your hat is your health",
+        "Boss fights",
+        "Golden stars to find"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Jump, double jump",
+          "A",
+          "Space or Z"
+        ],
+        [
+          "Spin",
+          "X or Y",
+          "J, Shift or X"
+        ],
+        [
+          "Roll, ground pound",
+          "B, bumpers or RT",
+          "K, C or Ctrl"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A 3D corridor platformer with a snowman who wants Christmas back"
+    },
+    {
+      "id": "jingle-jungle-jam",
+      "title": "Jingle Jungle Jam",
+      "path": "games/jingle-jungle-jam/index.html",
+      "tagline": "A clay Christmas platformer with six heroes and five worlds.",
+      "kind": "game",
+      "categories": [
+        "Platformers",
+        "Christmas"
+      ],
+      "keywords": [
+        "christmas",
+        "claymation",
+        "3d platformer",
+        "side-scroller",
+        "snowman",
+        "jungle"
+      ],
+      "genres": [
+        "Platformer",
+        "3D"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/jingle-jungle-jam/art/cover.jpg",
+      "spine": {
+        "bg": "#1f7a3d",
+        "ink": "#ffd21f",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/jingle-jungle-jam/art/hero.jpg",
+      "shots": [
+        [
+          "games/jingle-jungle-jam/art/shot1.jpg",
+          "The title, in clay"
+        ]
+      ],
+      "about": [
+        "Pick a hero and a partner, then run, roll and bounce through five worlds to win back the stolen Golden Sleigh Bells."
+      ],
+      "features": [
+        "Six heroes with their own moves",
+        "A partner with a perk",
+        "Five worlds",
+        "Claymation look on or off"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Stick or D-pad",
+          "Arrows or WASD"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space or Z"
+        ],
+        [
+          "Roll",
+          "X or RB",
+          "Shift or X"
+        ],
+        [
+          "Hero special",
+          "B or RT",
+          "C or E"
+        ],
+        [
+          "Swap with partner",
+          "Y or LB",
+          "Tab or Q"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A clay Christmas platformer with six heroes and five worlds"
+    },
+    {
+      "id": "jollywobble-hollow",
+      "title": "The Grumble of Jollywobble Hollow",
+      "path": "games/jollywobble-hollow/index.html",
+      "tagline": "A grumpy green recluse sets out to ruin Christmas, and does not manage it.",
+      "kind": "game",
+      "categories": [
+        "Adventure",
+        "Christmas"
+      ],
+      "keywords": [
+        "christmas",
+        "open world",
+        "grumpy",
+        "snow",
+        "minigames",
+        "story"
+      ],
+      "genres": [
+        "Adventure",
+        "Open world"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/jollywobble-hollow/art/cover.jpg",
+      "spine": {
+        "bg": "#1c2b7d",
+        "ink": "#b9e04a",
+        "font": "games/patch/fonts/ranchers.woff2"
+      },
+      "hero": "games/jollywobble-hollow/art/hero.jpg",
+      "shots": [
+        [
+          "games/jollywobble-hollow/art/shot1.jpg",
+          "Grumble steps outside"
+        ]
+      ],
+      "about": [
+        "You are Grumble Grizzlethorpe, and you are not in the mood. Glide, throw snowballs and grumble across an open world on the night before Glimmermas."
+      ],
+      "features": [
+        "100 scenes in 10 regions",
+        "300 Glimmer Stars",
+        "A story with 4 endings",
+        "10 minigames",
+        "Photo mode"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "",
+          "WASD, Shift"
+        ],
+        [
+          "Jump, glide",
+          "",
+          "Space, hold"
+        ],
+        [
+          "Use",
+          "",
+          "E"
+        ],
+        [
+          "Turn the camera",
+          "",
+          "Q, Z or drag"
+        ],
+        [
+          "Map",
+          "",
+          "M"
+        ],
+        [
+          "Photo mode",
+          "",
+          "P"
+        ],
+        [
+          "Pause",
+          "",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A grumpy green recluse sets out to ruin Christmas, and does not manage it"
+    },
+    {
+      "id": "tis-the-season",
+      "title": "Tis the Season",
+      "path": "games/tis-the-season/index.html",
+      "tagline": "Walk through 101 Christmas light displays.",
+      "kind": "game",
+      "categories": [
+        "Walking and exploring",
+        "Christmas"
+      ],
+      "keywords": [
+        "christmas",
+        "lights",
+        "light show",
+        "displays",
+        "tour",
+        "snow"
+      ],
+      "genres": [
+        "Exploring",
+        "Christmas"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/tis-the-season/art/cover.jpg",
+      "spine": {
+        "bg": "#5b1220",
+        "ink": "#ffd98a",
+        "font": "games/platformer-62/fonts/playfair-display-latin-700-normal.woff2"
+      },
+      "hero": "games/tis-the-season/art/hero.jpg",
+      "shots": [
+        [
+          "games/tis-the-season/art/shot1.jpg",
+          "The Christmas farm"
+        ]
+      ],
+      "about": [
+        "Stroll through one light display after another, play the little games, and stay for the finale show. The first is a Christmas farm."
+      ],
+      "features": [
+        "101 light displays",
+        "Mini-games in each scene",
+        "Stars and a finale show",
+        "Automatic tour"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "",
+          "WASD, Shift"
+        ],
+        [
+          "Jump",
+          "",
+          "Space"
+        ],
+        [
+          "Start a mini-game",
+          "",
+          "1 to 5"
+        ],
+        [
+          "Photo",
+          "",
+          "F"
+        ],
+        [
+          "Automatic tour",
+          "",
+          "T"
+        ],
+        [
+          "Menu",
+          "",
+          "P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Displays are inspired by real ones, with stylized layouts. Music is in the public domain.",
+      "readme": "Walk through 101 Christmas light displays"
+    },
+    {
+      "id": "one-shot-e",
+      "title": "OneShotE",
+      "path": "games/one-shot-e/index.html",
+      "tagline": "Santa’s sleigh is grounded and twelve gifts are scattered across the land.",
+      "kind": "game",
+      "categories": [
+        "Adventure",
+        "Christmas"
+      ],
+      "keywords": [
+        "christmas",
+        "santa",
+        "gifts",
+        "exploring",
+        "quests"
+      ],
+      "genres": [
+        "Adventure",
+        "Christmas"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/one-shot-e/art/cover.jpg",
+      "spine": {
+        "bg": "#0f5a3a",
+        "ink": "#ffe9b0",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/one-shot-e/art/hero.jpg",
+      "shots": [
+        [
+          "games/one-shot-e/art/shot1.jpg",
+          "A river in the woods"
+        ],
+        [
+          "games/one-shot-e/art/shot2.jpg",
+          "The first gift is close"
+        ]
+      ],
+      "about": [
+        "It is Christmas Eve and the sleigh is not going anywhere. Follow the golden arrow, talk to everyone, and find all twelve gifts."
+      ],
+      "features": [
+        "12 gifts to find",
+        "6 landmarks",
+        "Quest chains and characters",
+        "Storms"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick",
+          "WASD, Shift"
+        ],
+        [
+          "Dash",
+          "",
+          "Space"
+        ],
+        [
+          "Talk",
+          "",
+          "E"
+        ],
+        [
+          "Journal",
+          "",
+          "J"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Santa’s sleigh is grounded and twelve gifts are scattered across the land"
+    },
+    {
+      "id": "chess-coach",
+      "title": "Chess Coach",
+      "path": "games/chess-coach/index.html",
+      "tagline": "Play the computer, ask for hints and learn from every move.",
+      "kind": "game",
+      "categories": [
+        "Learning and reference",
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "chess",
+        "board game",
+        "hints",
+        "learning",
+        "strategy"
+      ],
+      "genres": [
+        "Chess",
+        "Learning"
+      ],
+      "version": "1.0.0",
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Touch",
+        "Keyboard",
+        "Controller"
+      ],
+      "cover": "games/chess-coach/art/cover.jpg",
+      "spine": {
+        "bg": "#2c2017",
+        "ink": "#f0b45a",
+        "font": "games/platformer-62/fonts/playfair-display-latin-700-normal.woff2"
+      },
+      "hero": "games/chess-coach/art/hero.jpg",
+      "shots": [
+        [
+          "games/chess-coach/art/shot1.jpg",
+          "A new game"
+        ]
+      ],
+      "about": [
+        "A chess board with a patient coach beside it. Play the engine, ask for a hint when you are stuck, and find out why a move was good or bad."
+      ],
+      "features": [
+        "Play the computer",
+        "Ask for a hint",
+        "Learn from each move",
+        "High scores"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Play the computer, ask for hints and learn from every move"
+    },
+    {
+      "id": "hawaii-trails",
+      "title": "Hawaiʻi Trails",
+      "path": "games/hawaii-trails/index.html",
+      "tagline": "A survival hike across every main Hawaiian island.",
+      "kind": "game",
+      "categories": [
+        "Walking and exploring",
+        "Survival and horror"
+      ],
+      "keywords": [
+        "hiking",
+        "survival",
+        "hawaii",
+        "trails",
+        "island",
+        "weather",
+        "real map"
+      ],
+      "genres": [
+        "Hiking",
+        "Survival"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/hawaii-trails/art/cover.jpg",
+      "spine": {
+        "bg": "#0f6b5c",
+        "ink": "#ffe3a8",
+        "font": "library/fonts/source-serif-4-latin-700-normal.woff2"
+      },
+      "hero": "games/hawaii-trails/art/hero.jpg",
+      "shots": [
+        [
+          "games/hawaii-trails/art/shot1.jpg",
+          "Choose an expedition"
+        ],
+        [
+          "games/hawaii-trails/art/shot2.jpg",
+          "On the Nakea Trail"
+        ]
+      ],
+      "about": [
+        "Pick a trailhead. Keep your water up, eat before you run out, and do not get caught on a high summit after dark.",
+        "Find springs, camps, waterfalls and peaks to fill your journal."
+      ],
+      "features": [
+        "3,234 expeditions",
+        "650 named trails",
+        "About 3,000 real places",
+        "Weather, water and food",
+        "Works from real map data"
+      ],
+      "controls": [
+        [
+          "Walk, run",
+          "Left stick",
+          "WASD, Shift"
+        ],
+        [
+          "Jump",
+          "",
+          "Space"
+        ],
+        [
+          "Use",
+          "",
+          "E"
+        ],
+        [
+          "Drink, eat",
+          "",
+          "Q, G"
+        ],
+        [
+          "Headlamp",
+          "",
+          "F"
+        ],
+        [
+          "Rest",
+          "",
+          "R"
+        ],
+        [
+          "Map, journal",
+          "",
+          "M, J"
+        ],
+        [
+          "Change view",
+          "",
+          "C"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License). Elevation bands from the State of Hawaiʻi.",
+      "readme": "A survival hike across every main Hawaiian island"
+    },
+    {
+      "id": "glimmer-tide",
+      "title": "Glimmer Tide",
+      "path": "games/glimmer-tide/index.html",
+      "tagline": "Carry a lantern over a dark sea.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "lantern",
+        "sea",
+        "night",
+        "oil",
+        "dark"
+      ],
+      "genres": [
+        "Arcade"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/glimmer-tide/art/cover.jpg",
+      "spine": {
+        "bg": "#0b2740",
+        "ink": "#cfe6ff",
+        "font": "library/fonts/spectral-latin-600-normal.woff2"
+      },
+      "hero": "games/glimmer-tide/art/hero.jpg",
+      "shots": [
+        [
+          "games/glimmer-tide/art/shot1.jpg",
+          "Moonrise"
+        ],
+        [
+          "games/glimmer-tide/art/shot2.jpg",
+          "Small lights on the water"
+        ]
+      ],
+      "about": [
+        "Your light draws in the good things and burns your oil. Hold it bright, let it go dim, and get across."
+      ],
+      "features": [
+        "One light to look after",
+        "Levels and high scores",
+        "Keyboard, controller and touch"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "Arrows or WASD"
+        ],
+        [
+          "Light",
+          "A or RT",
+          "Space or Shift, held"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Carry a lantern over a dark sea"
+    },
+    {
+      "id": "tidewright",
+      "title": "Tidewright",
+      "path": "games/tidewright/index.html",
+      "tagline": "Keep a lighthouse lamp burning through the night.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "lighthouse",
+        "lamp",
+        "waves",
+        "night",
+        "storm"
+      ],
+      "genres": [
+        "Arcade"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/tidewright/art/cover.jpg",
+      "spine": {
+        "bg": "#10233d",
+        "ink": "#f0a24a",
+        "font": "library/fonts/spectral-latin-600-normal.woff2"
+      },
+      "hero": "games/tidewright/art/hero.jpg",
+      "shots": [
+        [
+          "games/tidewright/art/shot1.jpg",
+          "Light the lamp"
+        ],
+        [
+          "games/tidewright/art/shot2.jpg",
+          "The beam, on wave one"
+        ]
+      ],
+      "about": [
+        "The lamp has to stay lit until morning, and the night keeps sending more. Turn the beam on it."
+      ],
+      "features": [
+        "Wave after wave",
+        "One lamp to keep lit",
+        "Best with headphones"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Keep a lighthouse lamp burning through the night"
+    },
+    {
+      "id": "tide-of-cinders",
+      "title": "Tide of Cinders",
+      "path": "games/tide-of-cinders/index.html",
+      "tagline": "Lead stranded colonists on an ocean with no shore.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "strategy",
+        "turn-based",
+        "colony",
+        "ocean",
+        "sci-fi",
+        "survival"
+      ],
+      "genres": [
+        "Strategy",
+        "Turn-based"
+      ],
+      "version": "1.0.0",
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/tide-of-cinders/art/cover.jpg",
+      "spine": {
+        "bg": "#1c1e22",
+        "ink": "#e9d3a4",
+        "font": "games/play-along/fonts/anton-400-normal.woff2"
+      },
+      "hero": "games/tide-of-cinders/art/hero.jpg",
+      "shots": [
+        [
+          "games/tide-of-cinders/art/shot1.jpg",
+          "Colony expedition 01"
+        ]
+      ],
+      "about": [
+        "The Asterion came apart above an ocean world. Keep the people you brought alive, build the routes you need, and decide what kind of home this will be."
+      ],
+      "features": [
+        "Plan expeditions",
+        "Turn-based operations",
+        "Three difficulty levels",
+        "Original ocean soundscape"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Lead stranded colonists on an ocean with no shore"
+    },
+    {
+      "id": "verdigris",
+      "title": "Verdigris",
+      "path": "games/verdigris/index.html",
+      "tagline": "Restore a soot-covered valley, one planting at a time.",
+      "kind": "game",
+      "categories": [
+        "Adventure"
+      ],
+      "keywords": [
+        "puzzle",
+        "restoration",
+        "plants",
+        "1894",
+        "valley",
+        "soot"
+      ],
+      "genres": [
+        "Puzzle",
+        "Restoration"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/verdigris/art/cover.jpg",
+      "spine": {
+        "bg": "#143f38",
+        "ink": "#7fd8b8",
+        "font": "games/play-along/fonts/cinzel-700-normal.woff2"
+      },
+      "hero": "games/verdigris/art/hero.jpg",
+      "shots": [
+        [
+          "games/verdigris/art/shot1.jpg",
+          "A Restoration Office field survey"
+        ]
+      ],
+      "about": [
+        "It is 1894 and you work for the Restoration Office. The valley is black with soot. Scrub it, plant it and bring it back."
+      ],
+      "features": [
+        "Plant and scrub",
+        "A field survey set in 1894",
+        "Keyboard, controller and touch"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "WASD or arrows"
+        ],
+        [
+          "Plant",
+          "",
+          "F"
+        ],
+        [
+          "Scrub",
+          "A",
+          "Space, held"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Restore a soot-covered valley, one planting at a time"
+    },
+    {
+      "id": "verdigris-elsewhere",
+      "title": "Verdigris Elsewhere",
+      "path": "games/verdigris-elsewhere/index.html",
+      "tagline": "Run a frontier field office and decide what the colony passes on.",
+      "kind": "game",
+      "categories": [
+        "Adventure",
+        "Action and strategy"
+      ],
+      "keywords": [
+        "strategy",
+        "story",
+        "colony",
+        "evidence",
+        "decisions"
+      ],
+      "genres": [
+        "Strategy",
+        "Story"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/verdigris-elsewhere/art/cover.jpg",
+      "spine": {
+        "bg": "#1d4a42",
+        "ink": "#e3c98a",
+        "font": "games/platformer-62/fonts/playfair-display-latin-700-normal.woff2"
+      },
+      "hero": "games/verdigris-elsewhere/art/hero.jpg",
+      "shots": [
+        [
+          "games/verdigris-elsewhere/art/shot1.jpg",
+          "A frontier inheritance"
+        ],
+        [
+          "games/verdigris-elsewhere/art/shot2.jpg",
+          "The living map"
+        ]
+      ],
+      "about": [
+        "The colonies inherited a world that remembers. Follow the traces, weigh the evidence, and find out what it wants."
+      ],
+      "features": [
+        "Follow traces and weigh the evidence",
+        "Decisions with consequences",
+        "Three expedition profiles"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Run a frontier field office and decide what the colony passes on"
+    },
+    {
+      "id": "lantern-woods",
+      "title": "Lantern Woods",
+      "path": "games/lantern-woods/index.html",
+      "tagline": "A farm sim about having too many jobs.",
+      "kind": "game",
+      "categories": [
+        "Life sims"
+      ],
+      "keywords": [
+        "farming",
+        "story",
+        "missions",
+        "maze",
+        "almanac",
+        "pixel",
+        "jobs"
+      ],
+      "genres": [
+        "Farming",
+        "Adventure"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/lantern-woods/art/cover.jpg",
+      "spine": {
+        "bg": "#3a2508",
+        "ink": "#ffb84a",
+        "font": "library/fonts/pixelify-sans-latin-700-normal.woff2"
+      },
+      "hero": "games/lantern-woods/art/hero.jpg",
+      "shots": [
+        [
+          "games/lantern-woods/art/shot1.jpg",
+          "The village"
+        ]
+      ],
+      "about": [
+        "There is a farm, and also a great many other people who would like something done. Play the whole story, or try Missions Mode for 50 quick levels."
+      ],
+      "features": [
+        "A two-and-a-half-year story",
+        "50 quick missions",
+        "Mazes and an almanac",
+        "Keyboard, controller and touch"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick",
+          "WASD or arrows, Shift"
+        ],
+        [
+          "Use",
+          "A",
+          "E"
+        ],
+        [
+          "Build",
+          "",
+          "B"
+        ],
+        [
+          "Bag",
+          "",
+          "I"
+        ],
+        [
+          "Eat",
+          "",
+          "X"
+        ],
+        [
+          "Menu",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A farm sim about having too many jobs"
+    },
+    {
+      "id": "wildroot",
+      "title": "Wildroot",
+      "path": "games/wildroot/index.html",
+      "tagline": "2D survival with a long story, a sandbox and a quiet farming mode.",
+      "kind": "game",
+      "categories": [
+        "Survival and horror"
+      ],
+      "keywords": [
+        "survival",
+        "crafting",
+        "story",
+        "sandbox",
+        "farming",
+        "jungle",
+        "island"
+      ],
+      "genres": [
+        "Survival",
+        "Crafting"
+      ],
+      "version": "4.10",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/wildroot/art/cover.jpg",
+      "spine": {
+        "bg": "#22350f",
+        "ink": "#e3c25a",
+        "font": "games/patch/fonts/ranchers.woff2"
+      },
+      "hero": "games/wildroot/art/hero.jpg",
+      "shots": [
+        [
+          "games/wildroot/art/shot1.jpg",
+          "Choose a mode"
+        ]
+      ],
+      "about": [
+        "Washed ashore after a storm, you follow the story from first fire to rescue. Or skip the story and survive, build freely, or just farm."
+      ],
+      "features": [
+        "27-chapter story",
+        "Survival, sandbox and farming modes",
+        "Crafting",
+        "Easy guided mode",
+        "Save files you can keep"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick",
+          "WASD, Shift"
+        ],
+        [
+          "Use what you hold",
+          "",
+          "Click or Space"
+        ],
+        [
+          "Interact",
+          "A",
+          "E"
+        ],
+        [
+          "Pack",
+          "",
+          "I"
+        ],
+        [
+          "Journal, map",
+          "",
+          "J, M"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "2D survival with a long story, a sandbox and a quiet farming mode"
+    },
+    {
+      "id": "liberty-95",
+      "title": "Liberty ’95",
+      "path": "games/liberty-95/index.html",
+      "tagline": "Taxi and delivery jobs around Charleston, West Virginia, in 1995.",
+      "kind": "game",
+      "categories": [
+        "Racing",
+        "Action and strategy"
+      ],
+      "keywords": [
+        "taxi",
+        "delivery",
+        "west virginia",
+        "charleston",
+        "1990s",
+        "retro",
+        "police"
+      ],
+      "genres": [
+        "Driving",
+        "Retro"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/liberty-95/art/cover.jpg",
+      "spine": {
+        "bg": "#0f2f3a",
+        "ink": "#d6f24a",
+        "font": "games/chalk-band/fonts/press-start-2p-latin-400-normal.woff2"
+      },
+      "hero": "games/liberty-95/art/hero.jpg",
+      "shots": [
+        [
+          "games/liberty-95/art/shot1.jpg",
+          "The capitol by the river"
+        ]
+      ],
+      "about": [
+        "The city is yours. The parking is not. Take fares and parcels round the Kanawha Valley and try not to attract attention."
+      ],
+      "features": [
+        "Story, taxi and quick modes",
+        "25 jobs in 5 districts",
+        "Police heat",
+        "16-bit look"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Taxi and delivery jobs around Charleston, West Virginia, in 1995"
+    },
+    {
+      "id": "paper-cutout",
+      "title": "Paper Cutout Cartoon Studio",
+      "path": "games/paper-cutout/index.html",
+      "tagline": "Make a paper-cutout cartoon, with voices, and save it as video.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Art and animation"
+      ],
+      "keywords": [
+        "cartoon",
+        "animation",
+        "paper",
+        "voices",
+        "video maker",
+        "characters"
+      ],
+      "genres": [
+        "Animation",
+        "Video"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/paper-cutout/art/cover.jpg",
+      "spine": {
+        "bg": "#5a3517",
+        "ink": "#ffcf6b",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/paper-cutout/art/hero.jpg",
+      "shots": [
+        [
+          "games/paper-cutout/art/shot1.jpg",
+          "Two characters ready to act"
+        ]
+      ],
+      "about": [
+        "Build characters, choose a backdrop, act out the scene and record it. Then edit your takes together and save the video.",
+        "It comes with 27 finished pilots to watch or borrow from."
+      ],
+      "features": [
+        "Build characters part by part",
+        "27 pilots to watch",
+        "Voices, music and effects",
+        "Saves video files"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Make a paper-cutout cartoon, with voices, and save it as video"
+    },
+    {
+      "id": "claystudio-max",
+      "title": "ClayStudioMax",
+      "path": "games/claystudio-max/index.html",
+      "tagline": "A 3D claymation studio with props, places and stop motion.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Art and animation"
+      ],
+      "keywords": [
+        "claymation",
+        "stop motion",
+        "clay",
+        "3d",
+        "movie maker",
+        "puppets"
+      ],
+      "genres": [
+        "Animation",
+        "Stop motion"
+      ],
+      "version": "5",
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/claystudio-max/art/cover.jpg",
+      "spine": {
+        "bg": "#2f6fd6",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/claystudio-max/art/hero.jpg",
+      "shots": [
+        [
+          "games/claystudio-max/art/shot1.jpg",
+          "Start a movie"
+        ],
+        [
+          "games/claystudio-max/art/shot2.jpg",
+          "A pirate looks for his treasure"
+        ]
+      ],
+      "about": [
+        "Pick clay models or sculpt your own, choose a place, move things a little, and snap. Do it again a few hundred times and you have a movie.",
+        "There are 100 demo movies to start from."
+      ],
+      "features": [
+        "Clay, gothic and felt models",
+        "50 places you can edit",
+        "Build mode with 500 props",
+        "2D Studio for stick figures",
+        "Saves movies"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A 3D claymation studio with props, places and stop motion"
+    },
+    {
+      "id": "claystudio",
+      "title": "ClayStudio",
+      "path": "games/claystudio/index.html",
+      "tagline": "Claymation made simple enough for a phone.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Art and animation"
+      ],
+      "keywords": [
+        "claymation",
+        "stop motion",
+        "clay",
+        "kids",
+        "movie maker",
+        "phone"
+      ],
+      "genres": [
+        "Animation",
+        "Stop motion"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/claystudio/art/cover.jpg",
+      "spine": {
+        "bg": "#d86aa8",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/claystudio/art/hero.jpg",
+      "shots": [
+        [
+          "games/claystudio/art/shot1.jpg",
+          "Make a movie"
+        ],
+        [
+          "games/claystudio/art/shot2.jpg",
+          "Pose, then tap Snap"
+        ]
+      ],
+      "about": [
+        "Build clay friends, pick a world, pose them and tap Snap. Add sounds and save the video."
+      ],
+      "features": [
+        "Big buttons",
+        "Clay animals and people",
+        "100 demos",
+        "Sounds and music",
+        "Saves a video"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Claymation made simple enough for a phone"
+    },
+    {
+      "id": "origami-studio",
+      "title": "OrigamiStudio",
+      "path": "games/origami-studio/index.html",
+      "tagline": "Fold paper friends and make a stop-motion movie with them.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Art and animation"
+      ],
+      "keywords": [
+        "origami",
+        "paper",
+        "stop motion",
+        "folding",
+        "kids",
+        "movie maker"
+      ],
+      "genres": [
+        "Animation",
+        "Stop motion"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/origami-studio/art/cover.jpg",
+      "spine": {
+        "bg": "#2f8f6a",
+        "ink": "#fff1c9",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/origami-studio/art/hero.jpg",
+      "shots": [
+        [
+          "games/origami-studio/art/shot1.jpg",
+          "The paper garden"
+        ],
+        [
+          "games/origami-studio/art/shot2.jpg",
+          "A paper dog, dancing"
+        ]
+      ],
+      "about": [
+        "Fold it, pose it, snap it. Fold paper into animals and people, choose a world, and share the movie."
+      ],
+      "features": [
+        "Paper people and animals",
+        "100 3D demo movies",
+        "2D studio",
+        "Saves a movie"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Fold paper friends and make a stop-motion movie with them"
+    },
+    {
+      "id": "clay-studio",
+      "title": "Clay Studio",
+      "path": "games/clay-studio/index.html",
+      "tagline": "Shape clay models and save a stop-motion movie.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Art and animation"
+      ],
+      "keywords": [
+        "claymation",
+        "stop motion",
+        "clay",
+        "blender",
+        "movie maker"
+      ],
+      "genres": [
+        "Animation",
+        "Stop motion"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/clay-studio/art/cover.jpg",
+      "spine": {
+        "bg": "#6a4fd0",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/clay-studio/art/hero.jpg",
+      "shots": [
+        [
+          "games/clay-studio/art/shot1.jpg",
+          "The start page"
+        ]
+      ],
+      "about": [
+        "Pick a clay model or shape one, choose a place and film it frame by frame. Models can go to Blender and come back."
+      ],
+      "features": [
+        "Models to use or shape",
+        "2D Studio with 1,000 items",
+        "Models to and from Blender",
+        "A five-step lesson"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Shape clay models and save a stop-motion movie"
+    },
+    {
+      "id": "paint-3d",
+      "title": "Paint 3D",
+      "path": "games/paint-3d/index.html",
+      "tagline": "Draw with brushes, shapes and text, flat or in 3D.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Art and animation"
+      ],
+      "keywords": [
+        "drawing",
+        "painting",
+        "brushes",
+        "3d",
+        "canvas"
+      ],
+      "genres": [
+        "Drawing",
+        "3D"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/paint-3d/art/cover.jpg",
+      "spine": {
+        "bg": "#1473c8",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/paint-3d/art/hero.jpg",
+      "shots": [
+        [
+          "games/paint-3d/art/shot1.jpg",
+          "The brushes"
+        ]
+      ],
+      "about": [
+        "Open a picture or start a new one, and paint. There are ten brushes, shapes, text and a 3D canvas."
+      ],
+      "features": [
+        "Pencils, markers, oils and spray",
+        "Shapes and text",
+        "Flat and 3D canvases"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Draw with brushes, shapes and text, flat or in 3D"
+    },
+    {
+      "id": "localtube",
+      "title": "locatube",
+      "path": "games/localtube/index.html",
+      "tagline": "Your own videos and music, arranged like a TV guide.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Planning and home"
+      ],
+      "keywords": [
+        "video",
+        "music",
+        "player",
+        "tv guide",
+        "playlist",
+        "offline"
+      ],
+      "genres": [
+        "Video",
+        "Player"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/localtube/art/cover.jpg",
+      "spine": {
+        "bg": "#151515",
+        "ink": "#f2f2f2",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/localtube/art/hero.jpg",
+      "shots": [
+        [
+          "games/localtube/art/shot1.jpg",
+          "Your screen, your collection"
+        ]
+      ],
+      "about": [
+        "Add a folder of videos and music and it makes a channel guide out of them. Everything stays on your device."
+      ],
+      "features": [
+        "TV guide from your own files",
+        "On-demand and favorites",
+        "Nothing is uploaded"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Your own videos and music, arranged like a TV guide"
+    },
+    {
+      "id": "multipip",
+      "title": "MultiPiP",
+      "path": "games/multipip/index.html",
+      "tagline": "Watch several of your own videos in one floating window.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Planning and home"
+      ],
+      "keywords": [
+        "video",
+        "picture in picture",
+        "player",
+        "multitask"
+      ],
+      "genres": [
+        "Video",
+        "Player"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/multipip/art/cover.jpg",
+      "spine": {
+        "bg": "#11150f",
+        "ink": "#c9f24a",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/multipip/art/hero.jpg",
+      "shots": [
+        [
+          "games/multipip/art/shot1.jpg",
+          "Drop in your videos"
+        ]
+      ],
+      "about": [
+        "Drop in some video files and play them together in one picture-in-picture window that stays on top."
+      ],
+      "features": [
+        "Several videos at once",
+        "One floating window",
+        "Nothing is uploaded"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Watch several of your own videos in one floating window"
+    },
+    {
+      "id": "iso-9001",
+      "title": "ISO 9001 Audit Kit",
+      "path": "games/iso-9001/index.html",
+      "tagline": "Internal audits, checklists and dashboards for ISO 9001:2026.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Money and business"
+      ],
+      "keywords": [
+        "iso",
+        "quality",
+        "audit",
+        "checklist",
+        "inspection",
+        "compliance"
+      ],
+      "genres": [
+        "Quality",
+        "Audits"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/iso-9001/art/cover.jpg",
+      "spine": {
+        "bg": "#2b2f36",
+        "ink": "#ffffff",
+        "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2"
+      },
+      "hero": "games/iso-9001/art/hero.jpg",
+      "shots": [
+        [
+          "games/iso-9001/art/shot1.jpg",
+          "The clause list"
+        ]
+      ],
+      "about": [
+        "Plan and carry out internal audits, fill in checklists, and see where things stand. The text of the standard is not included; you can buy it from ISO."
+      ],
+      "features": [
+        "Internal and custom audits",
+        "Checklists",
+        "Dashboards",
+        "Material inspections",
+        "Exports to files"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Internal audits, checklists and dashboards for ISO 9001:2026"
+    },
+    {
+      "id": "site-ready",
+      "title": "Site Ready",
+      "path": "games/site-ready/index.html",
+      "tagline": "See whether a new location is ready for your quality system.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Money and business"
+      ],
+      "keywords": [
+        "audit",
+        "readiness",
+        "location",
+        "evidence",
+        "iso",
+        "quality"
+      ],
+      "genres": [
+        "Quality",
+        "Audits"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/site-ready/art/cover.jpg",
+      "spine": {
+        "bg": "#16483d",
+        "ink": "#ffffff",
+        "font": "library/fonts/source-serif-4-latin-700-normal.woff2"
+      },
+      "hero": "games/site-ready/art/hero.jpg",
+      "shots": [
+        [
+          "games/site-ready/art/shot1.jpg",
+          "A location review"
+        ]
+      ],
+      "about": [
+        "Assess a new location, record the evidence, and plan what is still missing before the certification body visits."
+      ],
+      "features": [
+        "Readiness score",
+        "Evidence and gaps",
+        "Internal audit",
+        "Works offline"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "See whether a new location is ready for your quality system"
+    },
+    {
+      "id": "resident-not-nice",
+      "title": "Resident Not Nice",
+      "path": "games/resident-not-nice/index.html",
+      "tagline": "You have just moved in. The neighbours are not nice, and not human.",
+      "kind": "game",
+      "categories": [
+        "Survival and horror"
+      ],
+      "keywords": [
+        "horror",
+        "first person",
+        "haunted house",
+        "manor",
+        "dark",
+        "flashlight",
+        "3d"
+      ],
+      "genres": [
+        "Horror",
+        "First person"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/resident-not-nice/art/cover.jpg",
+      "spine": {
+        "bg": "#120606",
+        "ink": "#e0342c",
+        "font": "library/fonts/spectral-latin-600-normal.woff2"
+      },
+      "hero": "games/resident-not-nice/art/hero.jpg",
+      "shots": [
+        [
+          "games/resident-not-nice/art/shot1.jpg",
+          "Hollowgate Manor"
+        ]
+      ],
+      "about": [
+        "By default this is a single dark room to walk around in, with nothing chasing you. It is not relaxing.",
+        "Manor mode is the whole game: find three brass keys, stay out of the dark and reach the front gate. The link is on the title screen.",
+        "Contains flashing lights and sudden loud noises. T turns the strobes off."
+      ],
+      "features": [
+        "One very creepy room to explore",
+        "Manor mode: three keys, one gate",
+        "Sound placed in 3D around you",
+        "Found-footage camera",
+        "Look and filter settings"
+      ],
+      "controls": [
+        [
+          "Move, look",
+          "Sticks",
+          "WASD, mouse"
+        ],
+        [
+          "Run",
+          "RT or B",
+          "Shift"
+        ],
+        [
+          "Doors",
+          "A or RB",
+          "E"
+        ],
+        [
+          "Flashlight",
+          "X or Y",
+          "F"
+        ],
+        [
+          "Strobes on or off",
+          "Select",
+          "T"
+        ],
+        [
+          "Sound on or off",
+          "",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). All sound is made in code.",
+      "readme": "You have just moved in. The neighbours are not nice, and not human"
     }
   ]
 }

@@ -293,6 +293,7 @@ body.mobile.landscape #toasts { bottom: 120px; }
 </head><body>
 <div id="app"><div id="labels"></div><div id="fx"><div id="vignette"></div><div id="grain"></div><div id="flash"></div></div><div id="ui"></div></div>
 <div id="loading">🕯️ Summoning Hollow Manor…<small>Loading the 3D engine</small></div>
+<script src="../shared/truelight.js" data-look='{"detail":0.9,"scale":0.55,"bump":0.9,"gloss":0.8,"post":0}'></script>
 <script src="../pets-shared/vendor/three.min.js"></script><script src="../pets-shared/deluxe.js"></script><script src="../pets-shared/beast.js"></script><script src="../pets-shared/beast-z.js"></script><script src="../pets-shared/scenery.js"></script><script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu="#menu .mfoot" data-cls="btn ghost"></script><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="skin.css">
 <script>window.THREE||document.write('<script src="../pets-shared/vendor/three.min.js"><\/script>')</script>
 <script>
@@ -5267,7 +5268,7 @@ vec3 rotY(vec3 p, float a){ float c = cos(a), s = sin(a); return vec3(p.x * c + 
           ${card('sandbox', 'Sandbox', 'Adopt anything, set the weather, call up a Blood Moon.')}
           ${card('vet', 'Midnight clinic', 'Examine, test, diagnose and treat whatever comes to the door.')}
         </div>
-        <div class="mfoot"><button class="btn ghost" data-a="settings">Graphics & Settings</button><button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="achievements">Achievements</button><button class="btn ghost" data-a="bestiary">Bestiary</button><button class="btn ghost" data-a="about">About</button></div>`;
+        <div class="mfoot"><button class="btn ghost" data-a="settings">Graphics & Settings</button><button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="achievements">Achievements</button><button class="btn ghost" data-a="bestiary">Bestiary</button><button class="btn ghost" data-a="about">About</button></div><div class="by" style="margin-top:10px;font-size:14px;color:var(--dim)">Produced by Jack Orville Rose Jr</div>`;
     },
     enterGame() {
       $('#menu').hidden = true; $('#hud').hidden = false;

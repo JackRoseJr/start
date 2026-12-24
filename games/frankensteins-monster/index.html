@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <script src="../../mobile/inside.js" data-id="frankensteins-monster"></script>
 <title>Frankenstein's Monster</title>
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="description" content="Frankenstein's monster throws his own arms, legs and head to win back the friend a storm blew to pieces, in a 3D clay-puppet platformer with twelve stages and four bosses.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="icon.svg">
@@ -96,7 +98,7 @@ button:disabled{opacity:.45;cursor:default}
 @media (max-width:640px){#title{align-content:end;background:linear-gradient(#170e2200 30%,#170e22e8 72%)}#title p{margin:12px 0 18px;font-size:18px}#route li{padding:12px}#route li>div{grid-template-columns:minmax(0,1fr)}#route button{min-height:54px;padding:9px 14px}.opt,#keys{grid-template-columns:minmax(0,1fr);gap:5px}h1,h2{font-size:38px}}
 @media (max-height:480px){#title h1{font-size:54px}#title p{margin:8px 0 14px;font-size:17px}.panel{padding:20px 26px}.panel p{margin:8px 0 14px}}
 </style>
-<section class="scr" id="title" hidden><h1>Frankenstein's<br>Monster</h1><p>A storm has blown his friend to pieces across the north of Europe. He can spare an arm, a leg, even his head to get her back.</p><div class="row"><button class="go" id="play" data-first>Play</button><button id="mapb">Stages</button><button id="setb">Settings</button><button id="libb" hidden>Library</button></div></section>
+<section class="scr" id="title" hidden><h1>Frankenstein's<br>Monster</h1><p>A storm has blown his friend to pieces across the north of Europe. He can spare an arm, a leg, even his head to get her back.</p><div class="row"><button class="go" id="play" data-first>Play</button><button id="mapb">Stages</button><button id="setb">Settings</button><button id="libb" hidden>Library</button></div><p style="font-size:15px;margin:14px 0 0">Produced by Jack Orville Rose Jr</p></section>
 <section class="scr veil" id="story" hidden><div class="panel"><h2>The night it blew in</h2><p>He had almost finished sewing her together when the roof came off the laboratory. The wind took her voice, her hands, her eyes and her heart, and dropped each one somewhere worse than the last.</p><p>He packed a needle, a great deal of red thread, and himself, loosely.</p><button class="go" id="storygo" data-first>Go after her</button></div></section>
 <section class="scr" id="map" hidden><header><h2>The road north</h2><button id="mback">Title</button></header><ul id="route"></ul></section>
 <section class="scr veil" id="pause" hidden><div class="panel"><h2>Paused</h2><p>He is holding still. It does not come naturally.</p><div class="row"><button class="go" id="resume" data-first>Resume</button><button id="again">Restart stage</button><button id="pset">Settings</button><button id="pmap">Stages</button><button id="plib" hidden>Library</button></div></div></section>
@@ -111,6 +113,7 @@ button:disabled{opacity:.45;cursor:default}
  <div class="row"><button class="go" id="sback" data-first>Done</button><button id="full">Full screen</button></div></div></section>
 <section class="scr" id="end" hidden><div><h2>All of her</h2><p>Voice, hands, eyes, heart. She sat up, looked at the thread, looked at him, and asked whose arm that was. They are both still working it out.</p><button class="go" id="endb" data-first>The end</button></div></section>
 <div id="wait">Threading the needle</div>
+<script src="../shared/truelight.js" data-look='{"detail":0.4,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script src="vendor/three.min.js"></script>
 <script>addEventListener('error',()=>{const w=document.getElementById('wait');if(!w.hidden)w.innerHTML='<p style="max-width:22em;padding:20px;text-align:center;font:500 20px/1.4 Grenze,serif">The 3D view could not start. Check that hardware acceleration is on in your browser, then reload the page.</p>'})</script>
 <script src="js/levels.js"></script><script src="js/people.js"></script><script src="js/kit.js"></script><script src="js/world.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script>

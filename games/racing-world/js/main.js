@@ -1,3 +1,4 @@
+/* Racing World - The Big One. Produced by Jack Orville Rose Jr */
 // Racing World - The Big One: game flow, menus, HUD, input and replays.
 import * as THREE from 'three';
 import { DRIVERS, TRACKS, TRACK_ORDER, CLIPS } from './data.js';

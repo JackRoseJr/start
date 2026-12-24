@@ -17,11 +17,12 @@ body{background:#f5ecd8;overflow:hidden;touch-action:none;height:100vh}
 #bar{width:min(420px,76vw);height:26px;border:3px solid #1b2238;background:#fff;box-shadow:5px 5px 0 #1b2238}
 #fill{height:100%;width:0;background:#17338c}
 </style>
+<script src="../shared/truelight.js" data-look='{"detail":0,"ao":0,"bounce":0,"grain":0,"warm":0.05,"aa":0,"relief":0.45,"bloom":0.05,"clarity":0.25,"film":0.15,"calm":0.08,"sharp":0.25,"vig":0.1}'></script>
 <script src="boost.js"></script>
 </head>
 <body>
 <canvas id="canvas">Your browser does not support the canvas tag.</canvas>
-<div id="status"><div id="msg">Filling the pen…</div><div id="bar"><div id="fill"></div></div></div>
+<div id="status"><div id="msg">Filling the pen…</div><div id="bar"><div id="fill"></div></div><div style="font-size:16px">Produced by Jack Orville Rose Jr</div></div>
 <script>
 // The engine (Godot 4.7.2, MIT) is stored gzip-compressed in engine.bin and unpacked here.
 const SIZE = { 'index.wasm': ['engine.bin', 10084298], 'index.pck': ['index.pck', 6836992] }, got = {};

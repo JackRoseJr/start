@@ -1,5 +1,5 @@
 /* Keeps a copy of Fretly for offline use. Online, the newest files always win. */
-const CACHE = 'fretly-2';
+const CACHE = 'fretly-3';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(async (c) => {
   const html = await (await fetch('./', { cache: 'no-cache' })).text(), files = ['./', 'css/app.css', 'icon.svg', 'manifest.webmanifest', ...[...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])];
   const css = await (await fetch('css/app.css')).text(); for (const m of css.matchAll(/url\('\.\.\/(fonts\/[^']+)'\)/g)) files.push(m[1]);

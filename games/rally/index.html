@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="../../mobile/inside.js" data-id="rally"></script>
 <title>Rally!!</title>
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="claude:search" content="Rally!! is a 3D rally driving game in the browser, in the style of WRC rally racing games, with 156 courses on real West Virginia roads covering all 55 counties, plus 584 more: every county of Hawaii, Delaware, Maine, Mississippi, Montana, Nebraska, New Hampshire, Rhode Island, South Dakota, Vermont and Wyoming, every municipality of Puerto Rico, and roads across Greenland and Antarctica, and five invented world stages. Drive a rally car, pickup, coal truck, delivery truck, 4x4, sedan, wagon, SUV, minivan or muscle coupe with spoken pace notes. Works with a gamepad, wheel, keyboard or touch, and has a county map, regional rallies, ghosts, replays, seasons, damage and 17 camera views.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800;900&family=Saira:wght@400;500;600&display=swap">
@@ -133,6 +135,7 @@ body[data-device=touch] #dial{bottom:176px;transform:scale(.72);transform-origin
   <div class="btns" style="padding:18px 0 0"><button class="btn" id="retry" hidden>Try again</button><button class="btn alt" id="quitLoad" hidden>Exit to library</button></div>
 </div>
 
+<script src="../shared/truelight.js" data-look='{"detail":0.45,"scale":0.25,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":1.1,"reach":130,"bounce":0.4,"bloom":0.08,"clarity":0.28,"film":0.15,"calm":0.2,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script>
 /* three.js comes from a CDN, with the copy in vendor/ as backup. */
 window.addEventListener('error', e => { const p = document.getElementById('loadStep'); if (p && !document.getElementById('load').hidden && e.message) p.textContent = 'Something went wrong: ' + e.message; });

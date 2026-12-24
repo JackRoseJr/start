@@ -9,6 +9,8 @@ Run:  python3 src/build.py      then bump the cache version in sw.js.
   boards.js                                   board games in wood, stone, glass, chalk and paper
   deck.js glyphs.json                         the illustrated deck, card backs and robot opponents
   cards.js cards.css                          solitaire, card and casino-card tables
+  real.js real.css                            wood, slate, felt, paper and rendered objects for the rest
+  arcade.js atlas.json                        realistic pictures for the arcade games (files in ../real)
 """
 import base64
 import datetime
@@ -40,7 +42,9 @@ blocks = {  # id: (tag, type, body)
                + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))
                 + '\n' + read('boards.js')
                 + '\n' + read('deck.js').replace('__GLYPHS__', read('glyphs.json').strip())
-                + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))),
+                + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))
+                + '\n' + read('real.js').replace('__REALCSS__', as_js('real.css'))),
+    'gd__qr': ('script', 'text/plain', read('arcade.js').replace('__ATLAS__', read('atlas.json').strip())),
     'psslab': ('style', None, slab),
     'pshome': ('style', None, read('home.css')),
     'qahub': ('script', None, read('hub.js')),
@@ -112,6 +116,13 @@ card = (r"""if(t.indexOf("className='card")>=0){t=t.replace(/,(104|96)\);/,',win
 html = re.sub(r'if\(t\.indexOf\("className=\'card"\)>=0\)\{.*?\}(?=var qe=)', '', html, flags=re.S)
 if card not in html:
     html = html.replace(hook, card + hook, 1)
+
+# arcade games: hand the canvas, the sparks and the final grade over to arcade.js
+arcade = (r"""/*real>*/if(t.indexOf('/* ---------- arcade framework')>=0){t=t.replace('function drawFx(c,dt){','function drawFx(c,dt){if(window.__fx2)return window.__fx2(c,dt);')"""
+          r""".replace('function postFx(c,dt){if(ST.fx===false)return;','function postFx(c,dt){if(ST.fx===false)return;if(window.__post2)return window.__post2(c,dt);').replace(/\bX=\{/g,'X=window.__X={');"""
+          r"""var qr=document.getElementById('gd__qr');if(qr){var rs='<script>'+qr.textContent+'<\/script>',ri=t.lastIndexOf('</body>');t=ri>=0?t.slice(0,ri)+rs+t.slice(ri):t+rs}}/*<real*/""")
+html = re.sub(r'/\*real>\*/.*?/\*<real\*/', '', html, flags=re.S)
+html = html.replace(hook, arcade + hook, 1)
 
 today = datetime.datetime.now().strftime('%Y-%m-%d')
 html = re.sub(r'Last updated: \d{4}-\d\d-\d\d[^<]*', 'Last updated: ' + today, html, count=1)

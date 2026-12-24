@@ -30,3 +30,18 @@
   function terrarium() { const A = new S.Pile, r = S.rng(6); A.box(0, -.0, 0, 2.8, .05, 1.8, '#4a3020'); for (const y of [.03, 1.02]) for (const s of [-1, 1]) { A.box(0, y, s * .84, 2.7, .05, .05, '#2a2420'); A.box(s * 1.33, y, 0, .05, .05, 1.72, '#2a2420'); } for (let i = 0; i < 300; i++) A.at(G.leaf, (r() - .5) * 2.5, .035, (r() - .5) * 1.6, ['#8a5f38', '#6e4728', '#a87c4c'][i % 3], { sx: .06, sy: .008, sz: .03, ry: r() * 6 }); A.at(G.cyl, -.1, .13, -.6, '#6b4a30', { sx: .13, sy: 1.6, sz: .13, rz: Math.PI / 2 }); A.at(G.cyl, .5, .4, -.62, '#6b4a30', { sx: .05, sy: .9, sz: .05, rz: .7 }); A.at(G.rock[1], -1, .1, -.5, '#7a746a', { sx: .26, sy: .16, sz: .22, to: '#b0a898' }); for (const [x, z] of [[1.05, -.55], [-1.1, .5], [.95, .55]]) for (let i = 0; i < 9; i++) { const a = i * .7; A.at(G.leaf, x + Math.cos(a) * .1, .16 + r() * .16, z + Math.sin(a) * .1, '#2c6b3a', { sx: .17, sy: .008, sz: .05, ry: -a, rz: .6, order: 'YZX', to: '#78b45c' }); } envGroup.add(A.mesh()); const g = M(new T.BoxGeometry(2.66, 1, 1.7), glassM(), 0, .53, 0, envGroup); g.castShadow = g.receiveShadow = false; g.renderOrder = 6; }
   Home.tick = (t, day) => { if (Home.view) Home.view.color.setScalar(.08 + .95 * Math.min(1, day * 1.4)); if (Home.beam) Home.beam.opacity = .15 * Math.min(1, day * 1.5); if (Home.w) Home.w.t.value = t; };
 })();
+
+/* The door frame: every level a pet reaches is pencilled on the woodwork beside its name, and a moving mark shows how far it is to the next. */
+(() => {
+  const jamb = document.createElement('div'); jamb.id = 'jamb'; jamb.setAttribute('aria-hidden', 'true');
+  let last = '';
+  const draw = () => {
+    const p = window.Game ? Game.cur() : typeof Game !== 'undefined' && Game.cur(); if (!p) return;
+    const L = lvl(p), a = L * L * 12, b = (L + 1) * (L + 1) * 12, now = L + Math.max(0, Math.min(.92, ((p.xp || 0) - a) / (b - a)));
+    const lo = Math.max(0, L - 4), hi = lo + 6, y = v => 5 + (v - lo) / (hi - lo) * 88, k = p.name + '|' + now.toFixed(2); if (k === last) return; last = k;
+    let h = ''; for (let i = lo; i <= L; i++) h += `<i style="bottom:${y(i)}%"><b>${i ? 'level ' + i : 'home'}</b></i>`;
+    jamb.innerHTML = h + `<i class="now" style="bottom:${y(now)}%"></i>`;
+  };
+  /* the game's own script loads after this file, so hook in once the page is ready */
+  addEventListener('load', () => { document.getElementById('hud').prepend(jamb); const base = window.hud2; window.hud2 = function () { base.apply(this, arguments); try { draw(); } catch (e) { /* no pet yet */ } }; if (Game.cur()) hud2(); });
+})();

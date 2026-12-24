@@ -10,9 +10,9 @@ save The depths you have reached are kept in this browser.
 The city went under in one night. Nobody has been back, because there is nothing to see. There is no light down there at all.
 There is a signal, however. It comes from the very bottom, and it has not stopped since the water closed over the roofs. Somebody is still sending it.
 You will be able to make a sound and watch where it goes. You will not be the only one listening.
-= quest Five Depths Down
+= quest Nine Depths Down
 fig 0 right
-Collect the memory cores at each depth to go down to the next. There are five, and whoever is transmitting is under all of them.
+Collect the memory cores at each depth to go down to the next. There are nine. Whoever is transmitting is at the fifth.
 A ping lights up the streets as the sound passes over them. A few seconds later the picture fades.
 $ It is blind. It swims to the last sound it heard. So ping, move off quietly, and let it find an empty street.
 # Viewing the Screen
@@ -34,7 +34,7 @@ controls
 | Kick hard | You |
 | Ping | You, from a long way off |
 | Throw a flare | The flare |
-# Five Depths
+# The First Five Depths
 | Depth | What it used to be |
 | The Promenade | Where people walked in the evening |
 | The Fish Market | Narrow, with a great many corners |
