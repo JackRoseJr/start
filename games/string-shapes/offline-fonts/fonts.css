@@ -1,0 +1,5 @@
+/* Offline fonts: bundled so nothing loads from the internet. Families marked "stand-in" use a close open-licence match. */
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:100 1000;font-display:swap;src:url(dmmono-400.woff) format('woff')}
+/* Manrope: stand-in Outfit */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:100 550;font-display:swap;src:url(outfit-400.woff) format('woff')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:551 1000;font-display:swap;src:url(outfit-700.woff) format('woff')}

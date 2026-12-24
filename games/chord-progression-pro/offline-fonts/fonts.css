@@ -1,0 +1,6 @@
+/* Offline fonts: bundled so nothing loads from the internet. Families marked "stand-in" use a close open-licence match. */
+/* Roboto Mono: stand-in DM Mono */
+@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:100 1000;font-display:swap;src:url(dmmono-400.woff) format('woff')}
+/* Rubik: stand-in DM Sans */
+@font-face{font-family:'Rubik';font-style:normal;font-weight:100 1000;font-display:swap;src:url(dmsans-var.woff) format('woff')}
+@font-face{font-family:'Rubik';font-style:italic;font-weight:100 1000;font-display:swap;src:url(dmsans-var-italic.woff) format('woff')}

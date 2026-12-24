@@ -12,15 +12,31 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | **C** | **Chalk Band** Every instrument of the band drawn in chalk and played note by note | Music | `games/chalk-band/` |
 |  | **ChalkTab** Scrolling guitar and bass tab on a blackboard | Music | `games/chalktab/` |
 |  | **Chord Chart Studio** Bar-by-bar chord charts on a 1920s newsreel | Music | `games/chord-charts/` |
+|  | **Chord Progression Practice** A searchable set of chord progressions to play along with | Music | `games/chord-practice/` |
+|  | **Chord Progression Pro** Type a progression to hear it, see its key and get variations | Music | `games/chord-progression-pro/` |
+|  | **Clay Studio** Shape clay models and save a stop-motion movie | Art and animation | `games/clay-studio/` |
+|  | **ClayStudio** Claymation made simple enough for a phone | Art and animation | `games/claystudio/` |
+|  | **ClayStudioMax** A 3D claymation studio with props, places and stop motion | Art and animation | `games/claystudio-max/` |
 | **E** | **EasyMix Studio** Audio editor and mixer that splits songs into parts | Music | `games/easymix/` |
-| **F** | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | Music, Learning and reference | `games/fretly/` |
+| **F** | **Fretboard** A quiet, dark fretboard explorer with fifty guided lessons | Music | `games/fretboard/` |
+|  | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | Music, Learning and reference | `games/fretly/` |
 | **G** | **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | Planning and home | `games/gsd/` |
+|  | **Gran’s Study Time** Math and spelling practice with Gran, with Elk River Bandit as the reward | Learning and reference | `games/gran-study/` |
+|  | **Guitar Practice Suite** Ten practice tools in one place, from finger drills to a fretboard trainer | Music | `games/guitar-practice/` |
+| **I** | **ISO 9001 Audit Kit** Internal audits, checklists and dashboards for ISO 9001:2026 | Money and business | `games/iso-9001/` |
 | **L** | **LabSim** One hundred and twenty 3D labs, 1,266 topics and a timed field test | Learning and reference | `games/biosim-3d/` |
 |  | **Ledgerwell** Small business books: bills, invoices, stock, customers and quality | Money and business | `games/ledgerwell/` |
+|  | **locatube** Your own videos and music, arranged like a TV guide | Planning and home | `games/localtube/` |
 | **M** | **ManicRulesGuitar** Play guitar along with a band and see which notes to land on | Music | `games/fretlab/` |
+|  | **Multicart** Piano pieces as falling notes over a full 88-key keyboard | Music | `games/multicart/` |
+|  | **MultiPiP** Watch several of your own videos in one floating window | Planning and home | `games/multipip/` |
 |  | **Music Toolkit** 157 music tools and a band that plays along | Music | `games/music-toolkit/` |
+|  | **Musician Training Center** Ten music courses, from first chords to advanced harmony | Music, Learning and reference | `games/training-center/` |
 | **N** | **NewStart** A daily planner for starting over, with a valley that grows as you go | Planning and home | `games/newstart/` |
-| **P** | **Play-Along Studio** The melody on one big fretboard, and a band that waits for you | Music | `games/play-along/` |
+| **O** | **OrigamiStudio** Fold paper friends and make a stop-motion movie with them | Art and animation | `games/origami-studio/` |
+| **P** | **Paint 3D** Draw with brushes, shapes and text, flat or in 3D | Art and animation | `games/paint-3d/` |
+|  | **Paper Cutout Cartoon Studio** Make a paper-cutout cartoon, with voices, and save it as video | Art and animation | `games/paper-cutout/` |
+|  | **Play-Along Studio** The melody on one big fretboard, and a band that waits for you | Music | `games/play-along/` |
 |  | **Play-Along Studio 2** The chord now and next on the neck, song writing on a timeline, 5,650 songs and lessons | Music | `games/play-along-2/` |
 |  | **Pocket Ref** A trades and science handbook with instant answers and 637 calculators | Learning and reference | `games/pocket-ref/` |
 |  | **Polyglot** Six languages side by side, with 50 lessons and 20 games | Learning and reference | `games/polyglot/` |
@@ -29,6 +45,8 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **PopStudio05** 200 bedtime pop-up books under a warm lamp | Books and stories | `games/popstudio-5/` |
 | **Q** | **Quiet Corner** A rainy window seat with three guided notebooks and somewhere to write | Planning and home | `games/quiet-corner/` |
 | **R** | **Recipe Book** Recipes with painted pictures, a cook mode with timers, a week planner and a shopping list | Planning and home | `games/recipe-book/` |
+| **S** | **Site Ready** See whether a new location is ready for your quality system | Money and business | `games/site-ready/` |
+|  | **String Shapes** One finger pattern at a time, on every string | Music | `games/string-shapes/` |
 | **T** | **TabForge X** Guitar tab editor, player and play-along stage | Music | `games/tabforge/` |
 |  | **Tidewatch** Market signals as buoys on a night sea, with backtests, a trading game and a 500-lesson course | Money and business | `games/tidewatch/` |
 
@@ -39,10 +57,12 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | **A** | **Acceptable Losses** A sarcastic real-time strategy game across Earth, the Moon, Mars and four worlds further out | Action and strategy | `games/acceptable-losses/` |
 |  | **Apex Rally** A rally championship against eleven rivals, in 135 vehicles | Racing | `games/apex-rally/` |
 | **B** | **Bedlam '99** Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 98 match types, 29 arenas, 60 backstage rooms and over 500 weapons | Action and strategy | `games/bedlam-99/` |
-| **C** | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
+| **C** | **Cafe Corner** Brew, bake and serve in a cozy corner cafe | Life sims | `games/cafe-corner/` |
+|  | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
 |  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
 |  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |
 |  | **Charlie West** An open-world caper through Clendenin and Charleston, West Virginia, in 1986, with 160 story missions, 1,000 side missions and 30 camera views | Action and strategy, Racing | `games/charlie-west/` |
+|  | **Chess Coach** Play the computer, ask for hints and learn from every move | Learning and reference, Arcade and collections | `games/chess-coach/` |
 |  | **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | Pets and animals | `games/critter-haven/` |
 | **D** | **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | Platformers | `games/dab/` |
 |  | **Dead Mile** Outrun a zombie horde through 58 zones, while more of them charge at you head-on | Action and strategy | `games/dead-mile/` |
@@ -50,15 +70,21 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **Deep Current** Pilot a small submarine through eight dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
 |  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
 |  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
-| **E** | **Ember Sky** Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens | Action and strategy | `games/ember-sky/` |
+| **E** | **Elk River Bandit** Run, jump and spell your way down the river as a trash-loving raccoon | Platformers, Arcade and collections | `games/elk-river-bandit/` |
+|  | **Ember Sky** Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens | Action and strategy | `games/ember-sky/` |
 | **F** | **Farm** A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, eight festivals, 51 neighbours and one long table to fill | Life sims | `games/farm/` |
 |  | **First Warm Rain** Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean lake: 164 crossings in 41 places | Arcade and collections | `games/first-warm-rain/` |
 |  | **Frankenstein's Monster** A clay-puppet platformer about a creature who throws his own arms, legs and head, in 12 stages with 4 bosses | Platformers | `games/frankensteins-monster/` |
 |  | **FreePlay** A 28-floor arcade tower with a kart track out front | Arcade and collections, Walking and exploring | `games/freeplay/` |
 |  | **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | Platformers | `games/frizz/` |
+|  | **Frostbite Frenzy** A 3D corridor platformer with a snowman who wants Christmas back | Platformers, Christmas | `games/frostbite-frenzy/` |
+|  | **Frostbound** Five Christmas games starring one determined snowman | Arcade and collections, Christmas | `games/frostbound/` |
 | **G** | **Gatepost 83** Squeeze a 1983 rally coupe through stone gates on thirty stages of tarmac, gravel and snow | Racing | `games/gatepost-83/` |
+|  | **Glimmer Tide** Carry a lantern over a dark sea | Arcade and collections | `games/glimmer-tide/` |
 |  | **Grapple Cat** Swing across city rooftops on a ball of yarn, home by dawn | Platformers | `games/grapple-cat/` |
-| **H** | **Hollow Paws** Adopt 443 strange animals at a crooked house beside a graveyard | Pets and animals, Survival and horror | `games/hollow-paws/` |
+|  | **The Grumble of Jollywobble Hollow** A grumpy green recluse sets out to ruin Christmas, and does not manage it | Adventure, Christmas | `games/jollywobble-hollow/` |
+| **H** | **Hawaiʻi Trails** A survival hike across every main Hawaiian island | Walking and exploring, Survival and horror | `games/hawaii-trails/` |
+|  | **Hollow Paws** Adopt 443 strange animals at a crooked house beside a graveyard | Pets and animals, Survival and horror | `games/hollow-paws/` |
 |  | **Hollow Woods** A boy and his firefly cross ten dark worlds in 75 levels | Platformers | `games/hollow-woods/` |
 |  | **Hollow Woods II** A puzzle platformer where every level tears open into a second world | Platformers | `games/hollow-woods-2/` |
 |  | **Hollowbrook Library** A nine-floor library by day, lost pages by flashlight at night | Walking and exploring, Survival and horror | `games/hollowbrook-library/` |
@@ -66,13 +92,17 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **The Hundred Nodes** A platformer in glowing text, with 100 worlds and 1,000 levels | Platformers | `games/hundred-nodes/` |
 | **I** | **Inkbound** A platformer where you draw the platforms, in 42 painted pages | Platformers | `games/inkbound/` |
 |  | **Iron Perimeter** Defend twenty worlds from an alien invasion, in seven vehicles and nine modes | Action and strategy | `games/iron-perimeter/` |
-| **K** | **KEPT** An old house, 459 animals to keep, and something that dislikes the light | Pets and animals, Survival and horror | `games/kept/` |
+| **J** | **Jingle Jungle Jam** A clay Christmas platformer with six heroes and five worlds | Platformers, Christmas | `games/jingle-jungle-jam/` |
+| **K** | **Kart Kingdom** Race, drift and throw things round eight tracks | Racing | `games/kart-kingdom/` |
+|  | **KEPT** An old house, 459 animals to keep, and something that dislikes the light | Pets and animals, Survival and horror | `games/kept/` |
 | **L** | **Lantern Lode** Drop clasped gems down a lamplit mine and match four to free the critters, in 30 levels | Arcade and collections | `games/lantern-lode/` |
 |  | **Lantern Row** A 3D brawler about two lamplighters and a city of clockwork machines, with six stages, six bosses and scenery that breaks | Action and strategy | `games/lantern-row/` |
 |  | **Lantern Run** A 16-bit platformer about a lamplighter relighting five beacons | Platformers | `games/lantern-run/` |
+|  | **Lantern Woods** A farm sim about having too many jobs | Life sims | `games/lantern-woods/` |
 |  | **Lanternwake** Row through a drowned city at night, lighting lamps and carrying lost voices home | Adventure | `games/lanternwake/` |
 |  | **The Last Warm Thing** Carry the last lantern through 15 frozen chapters, where warmth melts, grows and wakes whatever it touches | Platformers | `games/last-warm-thing/` |
 |  | **Layer Shift** A 3D print shop with 155 machines and five-minute Rush Hour shifts | Work simulators | `games/3d-sims/layershift/` |
+|  | **Liberty ’95** Taxi and delivery jobs around Charleston, West Virginia, in 1995 | Racing, Action and strategy | `games/liberty-95/` |
 |  | **The Listening Dark** A bat finds its lost colony by echo, in caves where every sound is heard | Adventure | `games/listening-dark/` |
 |  | **Living Rough** A survival and life sim about being homeless in a modern city, with 6 towns | Survival and horror, Life sims | `games/living-rough/` |
 |  | **LockDown** Keep a landing of neighbours alive through a siege winter, by lamplight, in 24 modes | Survival and horror | `games/lockdown/` |
@@ -80,15 +110,20 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **Melody Steps** A platformer where the floor moves to the beat and landing on it counts | Platformers, Music | `games/melody-steps/` |
 | **N** | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | Platformers | `games/night-and-day/` |
 |  | **Night Keeper** Look after animals in a dark lodge by flashlight, in first person | Pets and animals, Survival and horror | `games/night-keeper/` |
-| **O** | **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | Work simulators | `games/3d-sims/offcut-workshop/` |
+| **O** | **OffCourseRally** Off-road rallying over moors, forests and fantasy land | Racing | `games/off-course-rally/` |
+|  | **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | Work simulators | `games/3d-sims/offcut-workshop/` |
 |  | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | Survival and horror | `games/oxen-free/` |
+|  | **Omni Race** Every kind of race in one game, from karts to horses | Racing | `games/omni-race/` |
+|  | **OneShotE** Santa’s sleigh is grounded and twelve gifts are scattered across the land | Adventure, Christmas | `games/one-shot-e/` |
 | **P** | **Paint Runner** Paint the floor to bounce, run and climb through a white world | Platformers | `games/paint-runner/` |
 |  | **Patch and the Broken Moon** A Halloween platformer: a pumpkin kid and a ghost win back a moon made of candy, in 36 levels and 6 boss fights. 4.0 adds 100 quality of life changes and a new look, and 5.0 adds 100 more | Platformers | `games/patch/` |
 |  | **PawPrint** Raise one pet by hand, from the first bowl of food to old age | Pets and animals | `games/pawprint/` |
 |  | **Pelagic** A creature made of light wakes the sleeping sea, one call at a time | Adventure | `games/pelagic/` |
 |  | **PetVerse** A seaside house with room for 28 kinds of animal, each with a story | Pets and animals | `games/petverse/` |
+|  | **Pew!-Pew!** A neon arena shooter for one or two players | Action and strategy, Arcade and collections | `games/pew-pew/` |
 |  | **! platformer: 62 styles** Thirty levels drawn in 62 looks, with 26 characters to play | Platformers | `games/platformer-62/` |
 |  | **PlaySomething!** 263 card, puzzle, casino, word and arcade games | Arcade and collections | `games/play-something/` |
+|  | **Plush Valley** A cozy farming story made of felt and thread | Life sims | `games/plush-valley/` |
 |  | **Pocket Paws Island** A cozy island for pets, with three-part tales and a vet clinic | Pets and animals | `games/pocket-paws/` |
 |  | **PrintFarm** Grow a print farm from nine printers to 64 | Work simulators | `games/3d-sims/printfarm/` |
 |  | **PrintLab** Build a 3D printer, take orders for it and film the prints | Work simulators | `games/3d-sims/printlab/` |
@@ -96,23 +131,33 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | **R** | **Racing World - The Big One** Stock car racing on 54 ovals, with 24-car draft packs, pit stops, long careers and huge wrecks | Racing | `games/racing-world/` |
 |  | **Rain Walk** A quiet first-person walk through 272 places in up to 4K, from a rainy jungle river to a giant’s garden, a palace of ice and the edge of a black hole | Walking and exploring | `games/rain-walk/` |
 |  | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | Racing | `games/rally/` |
-| **S** | **Post** A storybook role-playing adventure about a postwoman, 38 levels, evolving heroes and one very late letter | Adventure | `games/post/` |
-|  | **Seven Lanterns** A torchlit tomb adventure: climb, swim and fight down through seven chapters to relight the lanterns under a mountain | Adventure | `games/seven-lanterns/` |
+| **P** | **Post** A storybook role-playing adventure about a postwoman, 38 levels, evolving heroes and one very late letter | Adventure | `games/post/` |
+| **R** | **Resident Not Nice** You have just moved in. The neighbours are not nice, and not human | Survival and horror | `games/resident-not-nice/` |
+| **S** | **Seven Lanterns** A torchlit tomb adventure: climb, swim and fight down through seven chapters to relight the lanterns under a mountain | Adventure | `games/seven-lanterns/` |
+|  | **Splitline Rally** Real West Virginia roads, with a co-driver calling every bend | Racing | `games/splitline-rally/` |
 |  | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
 |  | **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | Racing | `games/street-illegal-rally/` |
+|  | **Stuffing Showdown** Chaos in the kitchen: a cartoon cooking party game | Arcade and collections | `games/stuffing-showdown/` |
 | **T** | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | Life sims | `games/tansy-hollow/` |
 |  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
+|  | **Tide of Cinders** Lead stranded colonists on an ocean with no shore | Action and strategy | `games/tide-of-cinders/` |
+|  | **Tidewright** Keep a lighthouse lamp burning through the night | Arcade and collections | `games/tidewright/` |
 |  | **Time Served** Life inside the US justice system, as a prisoner or as an officer | Life sims | `games/time-served/` |
+|  | **Tis the Season** Walk through 101 Christmas light displays | Walking and exploring, Christmas | `games/tis-the-season/` |
 |  | **Tumblefell** Walk a dry riverbed from the sea to the mountain as a small stack of river stones, and bring the water home | Adventure | `games/tumblefell/` |
 |  | **Tumblewick, Rainhare and Hourmouse** Three platformers in one box: a pangolin with the post, a hare with a watering can and a dormouse who can stop the clock, in 72 stages with 18 bosses | Platformers | `games/tumblewick/` |
+|  | **TurfWarRally** Rally golf carts, tanks and hoverboards round the world | Racing | `games/turf-war-rally/` |
 | **U** | **The Unrung Bell** A cozy 16-bit adventure across a valley and its silent twin, with 14 levels and four art styles | Adventure | `games/unrung-bell/` |
 |  | **Updraft** Two-on-two rooftop basketball, where floor vents throw you at the rim and rivals learn how you play | Arcade and collections | `games/updraft/` |
+| **V** | **Verdigris** Restore a soot-covered valley, one planting at a time | Adventure | `games/verdigris/` |
+|  | **Verdigris Elsewhere** Run a frontier field office and decide what the colony passes on | Adventure, Action and strategy | `games/verdigris-elsewhere/` |
 | **W** | **A Walk in the Woods** A stroll through 500 places in living light or 355 painted styles, with furnished houses, a camera and field notes | Walking and exploring | `games/walk-in-the-woods/` |
 |  | **Wanderkith** A creature-befriending adventure across a photo-real country, with 40 Kith, 11 towns and eight Lanterns to light | Adventure | `games/wanderkith/` |
 |  | **Where the River Turns** A gentle adventure up a changing river, with 162 places and seasons | Adventure | `games/river-turns/` |
 |  | **Wick and the Long Dusk** A comic role-playing game sculpted in clay: a walking lantern, timed battles, sixteen places, 24 side missions and a story in three acts | Adventure | `games/wick/` |
 |  | **Wild** (was Blackdamp) Survival above a gas that rises every night. A story in West Virginia, and endless Survival in 1,566 real places on 16 maps. Patch 1.0 adds 100 first-person upgrades, and 1.1, 1.2 and 1.3 each add 100 quality of life changes | Survival and horror | `games/wild/` |
 |  | **Wild & Wonderful!** Race golf carts down 196 real West Virginia roads and sew all 55 counties into a quilt | Racing | `games/wild-and-wonderful/` |
+|  | **Wildroot** 2D survival with a long story, a sandbox and a quiet farming mode | Survival and horror | `games/wildroot/` |
 | **Z** | **Zoo Garden** Keep 301 exotic animals of 36 species in habitats that suit them | Pets and animals | `games/zoo-garden/` |
 |  | **Zuzu and the Wind-Up Isles** A cozy 3D platformer trilogy starring a honey badger: 68 levels, 14 bosses and five art styles | Platformers | `games/zuzu/` |
 
@@ -225,6 +270,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 
 - The library's lettering is Radio Canada, and each spine borrows its own game's typeface, cut down to one title. All are under the SIL Open Font License; the ones not already in a game's folder are in `library/fonts/`. One-colour pictures are Noto Emoji (SIL Open Font License, `games/shared/ink-emoji/`).
 - Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from [JackRoseJr/start-add](https://github.com/JackRoseJr/start-add/tree/main/shape-models). Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
+- Gran’s Study Time, Elk River Bandit, Cafe Corner, Stuffing Showdown, the guitar trainers, the animation studios and the other games and apps added on 24 December 2026 are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk), and Resident Not Nice is in [JackRoseJr/rs](https://github.com/JackRoseJr/rs). Bundled libraries and fonts keep their own licenses, in each folder. TurfWarRally and OffCourseRally use the vehicles in `games/street-illegal-rally/`, so keep it beside them. `games/shared/hubpad.js` gives these games a controller, and `games/shared/hubfonts/` holds lettering that several of them share.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
 - DoingTime is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/doing-time); the files added or changed since 3.0 are in `games/doing-time/src/`. It carries its own copy of three.js (MIT) and the Barlow Semi Condensed and Saira Stencil One typefaces (SIL Open Font License 1.1), with licenses in `games/doing-time/licenses/`.

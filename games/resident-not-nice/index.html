@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../../mobile/inside.js" data-id="resident-not-nice"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>Resident Not Nice</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050507'/%3E%3Cpath d='M8 26V10l8-6 8 6v16z' fill='%23b3261e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.webgpu.js",
+    "three/webgpu": "./vendor/three.webgpu.js",
+    "three/tsl": "./vendor/three.tsl.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="grain"></div>
+<div id="vignette"></div>
+<div id="cam" class="hidden">
+  <i class="cb tl"></i><i class="cb tr"></i><i class="cb bl"></i><i class="cb br"></i>
+  <div id="cam-rec"><i></i>REC</div>
+  <div id="cam-bat"><b></b><b></b><b></b></div>
+  <div id="cam-label">CAM 1</div>
+  <div id="cam-tc">00:00:00:00</div>
+  <div id="cam-date">SP &nbsp;03 NOV 1998</div>
+  <div id="cam-focus"></div>
+  <div id="cam-skip">SPACE to skip</div>
+  <div id="cam-track"></div>
+</div>
+<div id="hurt"></div>
+<div id="flash"></div>
+
+<div id="hud" class="hidden">
+  <div id="objective"></div>
+  <div id="badge"></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="bars">
+    <div class="bar"><span>HEALTH</span><i><b id="b-health"></b></i></div>
+    <div class="bar"><span>STAMINA</span><i><b id="b-stamina"></b></i></div>
+    <div class="bar"><span>LIGHT</span><i><b id="b-battery"></b></i></div>
+    <div id="keys"></div>
+  </div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="stick"><div id="nub"></div></div>
+  <div id="look"></div>
+  <button id="t-use">USE</button>
+  <button id="t-light">LIGHT</button>
+  <button id="t-run">RUN</button>
+</div>
+
+<div id="screen" class="overlay">
+  <div class="card">
+    <h1>RESIDENT<br><em>NOT NICE</em></h1>
+    <p class="tag">Welcome to Hollowgate Manor. Your new neighbours have been expecting you.</p>
+    <p class="story">The front gate is locked and the three brass keys are scattered across the house. The other residents stopped being people a long time ago. They skitter through the dark, they hate light, they love noise, and they are definitely not going to help you move in.</p>
+    <ul class="controls" id="controls-desktop">
+      <li><b>WASD</b> move</li>
+      <li><b>MOUSE</b> look</li>
+      <li><b>SHIFT</b> run (loud!)</li>
+      <li><b>E</b> open doors</li>
+      <li><b>F</b> flashlight</li>
+      <li><b>M</b> mute</li>
+      <li><b>V</b> found footage</li>
+      <li><b>C</b> watch the room</li>
+      <li><b>ESC</b> pause</li>
+    </ul>
+    <ul class="controls hidden" id="controls-touch">
+      <li><b>Left stick</b> move</li>
+      <li><b>Drag right side</b> look</li>
+      <li><b>USE</b> open doors</li>
+      <li><b>LIGHT</b> flashlight</li>
+      <li><b>RUN</b> hold to sprint</li>
+    </ul>
+    <p class="small pad">Controller: <b>L-stick</b> move &middot; <b>R-stick</b> look &middot; <b>A / RB</b> use &middot; <b>X / Y</b> light &middot; <b>RT / B</b> run &middot; <b>Start</b> pause</p>
+    <p class="warn hidden" id="warn"></p>
+    <p class="small">Headphones recommended: sounds are placed in 3D around you. Contains sudden loud noises; <b>M</b> mutes.</p>
+    <details class="fx" id="campanel"><summary>Camera: what moves</summary><div id="camlist"></div></details>
+    <details class="fx" id="sndpanel"><summary>Sound: what you will hear</summary><div id="sndlist"></div></details>
+    <details class="fx hidden" id="fxpanel"><summary>Look: colour &amp; filters</summary><div id="fxlist"></div></details>
+    <p class="small" id="padstatus"></p>
+    <button id="go" disabled>Loading...</button>
+    <p class="small"><a id="othermode" href="#" style="color:#d9a29a">Play the full manor game</a></p>
+    <script>
+    (() => { const manor = new URLSearchParams(location.search).get('mode') === 'manor', a = document.getElementById('othermode');
+      a.href = manor ? '?library' : '?library&mode=manor'; a.textContent = manor ? 'Back to the single room' : 'Play the full manor game: three keys, one gate'; })();
+    </script>
+    <p class="small" id="status">Starting renderer...</p>
+    <p class="small" style="font-size:13px;color:#d8c8c4;opacity:1">Produced by Jack Orville Rose Jr</p>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
