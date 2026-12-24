@@ -66,7 +66,7 @@ button.go:hover{background:#ff7a52}
 @media(max-height:640px){#lead{font-size:15px;margin:4px 0 8px}#menu h1{font-size:42px}#cards button{min-height:48px;padding-block:5px}}
 </style>
 <main id="menu">
-  <header><span style="margin-right:auto;font-size:15px;color:#fff;text-shadow:0 1px 5px #1f1016">Produced by Jack Orville Rose Jr</span><button id="b-lib" hidden>Back to library</button><button id="b-help">Controls</button><button id="b-set">Settings</button><button id="b-full">Full screen</button></header>
+  <header><span class="by">Produced by Jack Orville Rose Jr</span><button id="b-lib" hidden>Back to library</button><button id="b-help">Controls</button><button id="b-set">Settings</button><button id="b-full">Full screen</button></header>
   <div>
     <h1>Iron Perimeter</h1>
     <p id="lead">They came through the sky at dusk. Take the guns, the train, the gunship and the jet, and push them all the way back to their own world.</p>
@@ -163,6 +163,7 @@ button.go:hover{background:#ff7a52}
 <p id="res"></p><div class="row"><button class="go" data-close>Done</button></div></div></section>
 <section class="dlg" id="d-pause" hidden><div><h2>Paused</h2><p id="p-why">The invasion will wait.</p><div class="row"><button class="go" id="p-go">Resume</button><button id="p-re">Restart</button><button id="p-set">Settings</button><button id="p-menu">Leave mission</button></div></div></section>
 <style>#sh-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}#sh-l button{padding:16px 14px;text-align:left;line-height:1.3;min-height:130px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;border-top:3px solid var(--ember)}#sh-l b{font:800 25px/1 "Big Shoulders Display","Impact",sans-serif}#sh-l span{font-size:15px;color:var(--dim)}#sh-l button:focus{outline:3px solid var(--teal);outline-offset:2px}@media(max-width:560px){#sh-l{grid-template-columns:1fr}#sh-l button{min-height:0}}</style>
+<link rel="stylesheet" href="barrel.css">
 <section class="dlg" id="d-shop" hidden><div><h2 id="sh-t"></h2><p id="sh-p"></p><div id="sh-l"></div></div></section>
 <section class="dlg" id="d-end" hidden><div><span id="rank"></span><h2 id="e-t"></h2><p id="e-p"></p><dl id="e-dl" style="margin-top:16px"></dl><div class="row"><button class="go" id="e-next"></button><button id="e-re">Play again</button><button id="e-menu">Main menu</button></div></div></section>
 <div id="bar"></div>
@@ -1368,9 +1369,11 @@ function flow(dt){
   else if(!M.tick&&!timers.length&&!count())win();
   M.tick?.(dt)}
 const best=()=>{try{return JSON.parse(localStorage.getItem('ip-best')||'{}')}catch{return{}}};
+// a ring is painted on the barrel for a mission that was won; scores from before the rings are taken as wins
+const rings=b=>{if(!b.rings){for(const q of Object.keys(b))b['w'+q]=1;b.rings=1}return b};
 function finish(ok,why){if(G.state!=='play')return;G.over=true;G.state='end';unlock();document.body.classList.remove('playing');SFX.engine(G.p.kind,0);
   const acc=G.shots?Math.min(1,G.hits/G.shots):0,saved=objs.filter(o=>!o.dead).length;if(ok)G.score+=Math.round(G.p.hp*20)+(G.mode==='m'?saved*1000:0)+Math.round(acc*2000);
-  const k=G.mode+(G.mode==='z'?G.mv:G.mi),b=best(),rec=G.score>(b[k]||0);if(rec){b[k]=G.score;try{localStorage.setItem('ip-best',JSON.stringify(b))}catch{}}
+  const k=G.mode+(G.mode==='z'?G.mv:G.mi),b=best(),rec=G.score>(b[k]||0);rings(b);if(rec)b[k]=G.score;if(ok)b['w'+k]=1;if(rec||ok)try{localStorage.setItem('ip-best',JSON.stringify(b))}catch{}
   const q=(ok?1:0)+(acc>.35)+(G.p.hp>G.p.v.hp*.5)+(!objs.length||saved===objs.length);$('rank').textContent=G.mode!=='m'?'':ok?['C','C','B','A','S'][q]:'';
   $('e-t').textContent=G.endless?`Wave ${G.wave}`:G.mode==='z'?(ok?'The outpost held':`Lost on day ${G.wave}`):G.mode==='h'?(ok?`Hunt over at target ${G.round}`:'Shot down'):'tra'.includes(G.mode)?(ok?'Time is up':'Shot down'):G.mode==='b'?(ok?'Boss rush complete':`Fell to boss ${G.stage}`):ok?'Mission complete':'Mission failed';$('e-p').textContent=why||'';
   const m=G.time/60|0;$('e-dl').innerHTML=[['Score',G.score.toLocaleString()+(rec?', a new best':'')],['Aliens destroyed',G.kills],['Hit rate',Math.round(acc*100)+'%'],['Difficulty',`Level ${set.lvl}, ${G.lv.name}`],...(objs.length&&'mez'.includes(G.mode)?[['Bases saved',`${saved} of ${objs.length}`]]:[]),['Time',`${m}:${String(G.time%60|0).padStart(2,'0')}`]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
@@ -1479,8 +1482,8 @@ function padNote(){$('padnote').textContent=PAD.on?`Connected: ${PAD.id.replace(
 addEventListener('gamepadconnected',()=>{if(window.__test)return;pollPad(.016)});
 
 /* ---------- menus ---------- */
-function drawCards(){const b=best(),f=document.activeElement?.id,z=G.mode==='z',m=MISSIONS[z?16:G.sel],sc=b[G.mode+(z?G.mv:G.sel)],B=(id,at,on,n,sub)=>`<button id="${id}" ${at} aria-pressed="${on}"><b>${n}</b><span>${sub}</span></button>`,bs=(k,d)=>b[k]?'Best '+b[k].toLocaleString():d;
-  $('cards').className=z?'four':'';$('cards').innerHTML=z?Object.entries(MARSV).map(([k,n])=>B('v-'+k,`data-v="${k}"`,k===G.mv,n,bs('z'+k,'Take this to Mars'))).join(''):LIST.map(i=>[MISSIONS[i],i]).map(([q,i])=>B('c-'+i,`data-i="${i}"`,i===G.sel,q.name,bs(G.mode+i,VEH[q.kind].name))).join('');
+function drawCards(){const b=rings(best()),f=document.activeElement?.id,z=G.mode==='z',m=MISSIONS[z?16:G.sel],sc=b[G.mode+(z?G.mv:G.sel)],B=(id,at,on,n,sub,k)=>`<button id="${id}" ${at} aria-pressed="${on}"${b['w'+k]?' class="won"':''}><b>${n}</b><span>${sub}</span></button>`,bs=(k,d)=>b[k]?'Best '+b[k].toLocaleString():d;
+  $('cards').className=z?'four':'';$('cards').innerHTML=z?Object.entries(MARSV).map(([k,n])=>B('v-'+k,`data-v="${k}"`,k===G.mv,n,bs('z'+k,'Take this to Mars'),'z'+k)).join(''):LIST.map(i=>[MISSIONS[i],i]).map(([q,i])=>B('c-'+i,`data-i="${i}"`,i===G.sel,q.name,bs(G.mode+i,VEH[q.kind].name),G.mode+i)).join('');
   $('lead').textContent=(z?`Mars outpost. ${MODETIP.z}`:`${m.name}. ${m.by}. ${G.mode==='m'?m.goal+'.':MODES[G.mode]+': '+MODETIP[G.mode]}`)+(sc?` Your best is ${sc.toLocaleString()}.`:'');
   for(let i=1;i<6;i++)$('l-'+i).setAttribute('aria-pressed',i===set.lvl);$('lvtip').textContent=`${LEVELS[set.lvl].name}. ${LEVELS[set.lvl].tip}`;if(/^[cv]-/.test(f||''))$(f)?.focus()}
 const save=()=>{try{localStorage.setItem('ip-set',JSON.stringify(set))}catch{}};

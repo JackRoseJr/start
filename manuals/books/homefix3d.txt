@@ -23,13 +23,13 @@ fig 0
 | Sandbox | Break things and see |
 In the workshop there are nine working fixtures and 400 jobs to try on them, from a wheel to a water heater.
 # Viewing the Screen
-screen 1 This is a call. Everything you need to decide with is on one card.
-1 45,4 The call: Which one of five, who it is, minutes used and money spent on parts.
-2 50,32 Complaint: What the customer noticed. It is a clue, not a diagnosis.
-3 43,46 Tests: Each shows how long it takes. A gray one has been done.
-4 40,68 Results: What your tests have told you.
-5 38,79 Possible causes: They come off the list as you rule them out.
-6 22,96 Repair: Choose one when only one cause makes sense.
+screen 2 This is a call. Everything you need to decide with is on one card.
+1 62,3 The call: Which one of five, who it is, minutes used and money spent on parts.
+2 57,29 Complaint: What the customer noticed. It is a clue, not a diagnosis.
+3 30,32.5 Tests: Each shows how long it takes. A gray one has been done.
+4 30,53.5 Results: What your tests have told you.
+5 36,60.5 Possible causes: They come off the list as you rule them out.
+6 30,76.5 Repair: Choose one when only one cause makes sense.
 # Using the Controller
 controls
 & Turn a fastener: Drag right to tighten and left to loosen.

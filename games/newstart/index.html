@@ -2806,11 +2806,16 @@ const WHY_IDEAS = ['For my kids', 'To feel free', 'To prove to myself I can', 'F
 function onbShow() { const el = $('#onb'); if (el.hidden) { el.hidden = false; document.body.classList.add('modal'); } onbPaint(); }
 function onbHide() { const el = $('#onb'); el.hidden = true; el.innerHTML = ''; if (sheetEl.hidden) document.body.classList.remove('modal'); }
 function habitSuggest() { return HABIT_IDEAS.filter(([, , f]) => f === 'all' || f.split(' ').some(r => O.reasons.includes(r))).slice(0, 9); }
+/* one valley behind the whole first run: before dawn on the first screen, and the sun comes up a little with every question */
+function onbSet(html, step) {
+  const el = $('#onb'); let sky = el.querySelector('.onb-sky');
+  if (!sky) { el.innerHTML = `<div class="onb-sky">${scene()}</div><div class="onb-body"></div>`; sky = el.firstElementChild; }
+  sky.style.setProperty('--p', step / 7); const b = el.lastElementChild; b.className = 'onb-body' + (step ? '' : ' first'); b.innerHTML = html; el.scrollTop = 0;
+}
 function onbPaint() {
   const el = $('#onb'), s = O.step;
   if (s === 0) {
-    el.innerHTML = `<div class="onb-hero" style="--p:.62">${scene()}</div><div class="onb-in"><h1>Welcome to NewStart</h1><p class="lead">A place to rebuild your life one day at a time: your mind, body, money, work, relationships, home, habits and purpose.</p><p class="muted" style="margin-bottom:24px">Whatever brought you here, you can begin again today. What you write here is private to you.</p><div class="row"><button type="button" class="btn" data-act="onbNext">Begin my new start ${ic('right')}</button><button type="button" class="btn ghost" data-act="bkRestore">${ic('ul')} Restore a backup</button></div><p class="credit mt2">Produced by Jack Orville Rose Jr</p></div>`;
-    el.scrollTop = 0; return;
+    onbSet(`<h1>NewStart</h1><p class="lead">A place to rebuild your life one day at a time: your mind, body, money, work, relationships, home, habits and purpose.</p><p>Whatever brought you here, you can begin again today. Six short questions, and the sun comes up. What you write here is private to you.</p><div class="row"><button type="button" class="btn" data-act="onbNext">Begin my new start ${ic('right')}</button><button type="button" class="btn ghost" data-act="bkRestore">${ic('ul')} Restore a backup</button></div><p class="credit mt2">Produced by Jack Orville Rose Jr</p>`, 0); return;
   }
   const top = `<div class="onb-top"><button type="button" class="icon-btn" data-act="onbBack" aria-label="Back">${ic('back')}</button><div class="prog" aria-label="Step ${s} of ${ONB_N - 1}">${Array.from({ length: ONB_N - 1 }, (_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('')}</div></div>`;
   const nav = (label, skip) => `<div class="row between mt2">${skip ? `<button type="button" class="btn ghost" data-act="onbNext" data-skip="1">Skip</button>` : '<span></span>'}<button type="button" class="btn" data-act="onbNext">${label || 'Next'} ${ic('right')}</button></div>`;
@@ -2829,10 +2834,9 @@ function onbPaint() {
   }
   if (s === 7) {
     const n = diffDays(O.start, today()) + 1;
-    b = `<div class="onb-hero" style="--p:.9;margin:12px 0 18px;height:180px">${scene()}</div><h1>${O.name ? esc(O.name) + ', day ' : 'Day '}${n.toLocaleString()} starts now</h1><p class="lead">Each morning, check in, tick off your habits and pick your top three. The sun climbs as you go. When things get hard, the red Get help button is always at the top.</p><div class="row mt2"><button type="button" class="btn" data-act="onbFinish">${ic('sun')} Open my Today</button></div>`;
+    b = `<h1>${O.name ? esc(O.name) + ', day ' : 'Day '}${n.toLocaleString()} starts now</h1><p class="lead">Each morning, check in, tick off your habits and pick your top three. The sun climbs as you go. When things get hard, the red Get help button is always at the top.</p><div class="row mt2"><button type="button" class="btn" data-act="onbFinish">${ic('sun')} Open my Today</button></div>`;
   }
-  el.innerHTML = `<div class="onb-in">${s < 7 ? top : ''}${b}</div>`;
-  el.scrollTop = 0;
+  onbSet(`<div class="onb-in">${s < 7 ? top : ''}${b}</div>`, s);
 }
 function onbRead() {
   const v = id => { const e = document.getElementById(id); return e ? e.value : null; };

@@ -1,0 +1,36 @@
+/* Gatepost 83: the co-driver's notebook, the same one that lies open in the cab.
+   Colour jobs: --pad is the page, --print is what was printed or typed, --pen is what somebody wrote, --redp is the red pencil:
+   gates, the thing you have chosen, and Drive. Nothing else is red. Produced by Jack Orville Rose Jr. */
+:root{--pad:#f4f2ea;--pad2:#e5e4da;--rule:#a9bdcf;--print:#1b1e19;--grey:#565b52;--pen:#1f3f8f;--redp:#c62a1c;--t1:15px;--t2:17px;--t3:23px}
+#menu{background:none;padding:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#8f9a92 transparent}
+#menu>div{width:min(560px,100%);min-height:100%;margin:0;padding:calc(20px + var(--st)) 30px calc(16px + var(--sb)) calc(66px + var(--sl));align-content:start;gap:14px;background:radial-gradient(circle at 24px 22px,#20251d 7px,#0000 7.6px) 0 0/48px 44px repeat-y,linear-gradient(90deg,#0000 47px,#d98f8a 47px 49px,#0000 49px) var(--pad);background-clip:padding-box;color:var(--print);box-shadow:0 0 30px #0009}
+#menu h1{font-size:clamp(52px,6.4vw,78px);margin-bottom:-4px}#menu p{color:var(--grey);font-size:var(--t2);max-width:none}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}#touch :focus-visible{outline-color:#fff}
+/* regions: the picked one is ringed by hand */
+#regs{gap:0 2px;margin:0 -8px 0 -16px}.rg{background:none;border:3px solid #0000;border-radius:52% 48% 46% 54%/62% 58% 42% 38%;padding:7px 10px 8px 20px;min-height:54px}.rg b{font-size:22px}.rg span{font-size:var(--t1);color:var(--grey)}.rg:hover{background:none}.rg:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.rg[aria-pressed=true]{background:none;border-color:var(--redp)}
+#rline{margin:0 0 -8px!important}
+/* stages: one ruled line each */
+#stages{gap:0;margin:0 -30px 0 -16px;border-top:1.5px solid var(--rule)}.stg{background:none;border-radius:0;border-bottom:1.5px solid var(--rule);padding:6px 30px 7px 16px;min-height:52px;color:var(--print);gap:0 14px}.stg b{font-size:26px}.stg span{font-size:var(--t1);color:var(--grey)}.stg em{font-size:var(--t1);color:var(--grey);align-self:baseline}.stg .mine{font:700 25px/.9 Caveat,cursive;color:var(--pen)}
+.stg:hover{background:#0000000a}.stg[aria-pressed=true],.stg[aria-pressed=true]:hover{background:var(--print);color:#fff}.stg[aria-pressed=true] span,.stg[aria-pressed=true] em{color:#d5d8cd}.stg[aria-pressed=true] .mine{color:#ffe14d}
+/* what the co-driver has written about it */
+#book{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:16px;align-items:center}.pen{font:700 25px/30px Caveat,"Segoe Print",cursive!important;color:var(--pen)!important;margin:0}.pen u{text-decoration:none;display:inline-block;margin-right:11px}.pen b{color:var(--redp);border-bottom:3px solid}.pen span{opacity:.75;white-space:nowrap}
+#book figure{margin:0}#book svg{display:block;width:100%}#book .ink,#book .red{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#book .red{stroke:var(--redp);stroke-width:4}#book figcaption{font:500 var(--t1)/1.25 Barlow,sans-serif;color:var(--print);margin-top:4px}#book figcaption b{color:var(--redp);font-weight:600}
+#go,.big{background:var(--redp);color:#fff;border-radius:2px;font-size:34px;min-height:64px}#go{box-shadow:0 0 0 8px var(--pad)}#go:hover,.big:hover{background:#a81f13}
+.opts{gap:0 22px}.opt{background:none;border-radius:0;border-bottom:1.5px solid var(--rule);padding:0;font-size:var(--t2);color:var(--print)}.opt span{color:var(--grey)}.opt:hover{background:none}.opt:hover b{text-decoration:underline;text-underline-offset:3px}#menu .keys{font-size:var(--t1)}#menu .by{font-size:14px}
+#menu #lib{border:0;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start!important;font-weight:600}
+/* on the road: the same slips of paper, read at a glance */
+.nt{background:var(--pad);text-shadow:none;color:var(--print);border-radius:2px}.nt svg g{stroke:var(--print)}.nt.gate{background:var(--redp);color:#fff}.nt.gate svg g{stroke:#fff}.nt i{color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000a}
+/* paused, and the result: a page torn off and left on the screen */
+.ov,#pause.ov{inset:auto auto 0 0;width:min(620px,100%);max-height:100%;overflow:auto;background:linear-gradient(90deg,#0000 47px,#d98f8a 47px 49px,#0000 49px) var(--pad)!important;color:var(--print);padding:30px calc(30px + var(--sr)) calc(26px + var(--sb)) calc(66px + var(--sl));clip-path:polygon(0 9px,4% 3px,9% 10px,15% 4px,22% 11px,28% 4px,35% 9px,42% 2px,49% 10px,56% 4px,63% 11px,70% 3px,77% 9px,84% 3px,91% 10px,96% 4px,100% 9px,100% 100%,0 100%)}
+#pause.ov{top:0;align-content:center!important;clip-path:none}.ov h2{font-size:clamp(54px,8vw,92px)}.ov p{color:var(--print);font-size:var(--t2)}
+.row button{background:none;border:2.5px solid var(--print);border-radius:2px}.row button:hover{background:var(--pad2)}.row .p{background:var(--redp);border-color:var(--redp);color:#fff}.row .p:hover{background:#a81f13}
+#gl{font:700 27px/1.1 Caveat,cursive;color:var(--pen);display:grid;gap:2px}#gl b{color:var(--redp)}#pause .opts{margin-top:10px}
+@media(max-width:560px){#menu>div,.ov,#pause.ov{padding-left:calc(20px + var(--sl));padding-right:calc(16px + var(--sr))}#menu>div,.ov,#pause.ov{background:var(--pad)!important}#regs{margin:0 -6px}.rg{padding:5px 9px 6px}.rg b{font-size:20px}.rg span{font-size:14px}#stages{margin:0 -16px 0 -20px}.stg{padding:6px 16px 7px 20px}#book{grid-template-columns:1fr}#book figure{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center}.opts{gap:0 16px}.opt{font-size:var(--t1)}#menu h1{font-size:60px}}
+@media(max-height:560px) and (min-width:561px){#menu>div{width:min(620px,74%)}}
+/* wide screens: the notes are the facing page, lying over the bottom of the picture */
+@media(min-width:1100px) and (min-height:620px){#book{position:fixed;left:560px;bottom:0;width:430px;display:block;padding:30px 30px 22px;background:linear-gradient(90deg,#0002,#0000 26px) var(--pad);clip-path:polygon(0 9px,7% 3px,15% 10px,23% 4px,31% 11px,40% 3px,48% 10px,57% 4px,66% 9px,74% 2px,83% 10px,92% 4px,100% 9px,100% 100%,0 100%)}#book svg{width:330px;margin:14px auto 0}#book figcaption{font-size:var(--t2);text-align:center}}
+/* narrow: only the stage you have picked says what it is like, so its notes fit on the page */
+@media(max-width:1099px),(max-height:619px){.stg[aria-pressed=false]{min-height:48px;align-items:center;grid-template-columns:minmax(0,1fr) auto auto}.stg[aria-pressed=false] span{display:none}}
+@media(max-width:560px){.stg[aria-pressed=false]{grid-template-columns:minmax(0,1fr) auto}.stg[aria-pressed=false] .not{display:none}#rline{display:none}}
+/* the library's Back key on a phone sits in this corner */
+@media(orientation:portrait){.phone-view #go{width:calc(100% - 42px);margin-left:42px}}

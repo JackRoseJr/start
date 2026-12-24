@@ -1365,7 +1365,7 @@
       "added": "2026-12-22",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/gatepost-83/art/cover.jpg",
-      "spine": {"bg": "#3f5b74", "ink": "#ffffff", "font": "games/gatepost-83/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.2},
+      "spine": {"bg": "#f4f0e4", "ink": "#17191c", "font": "games/gatepost-83/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/gatepost-83/art/hero.jpg",
       "shots": [
         ["games/gatepost-83/art/shot1.jpg", "Through the first gate at Glen Varrow, 19 cm to spare"],
@@ -1376,7 +1376,7 @@
         ["games/gatepost-83/art/shot6.jpg", "A gate and a crowd at Ponte Vella"],
         ["games/gatepost-83/art/shot7.jpg", "Ballavane Lanes in the wet, from the driver’s seat"],
         ["games/gatepost-83/art/shot8.jpg", "The 1983 tape picture"],
-        ["games/gatepost-83/art/shot9.jpg", "Six regions, five stages each"]
+        ["games/gatepost-83/art/shot9.jpg", "The co-driver’s notes for the stage, and its tightest gate to scale"]
       ],
       "about": [
         "Thirty narrow roads in six regions: walled green lanes, sea cliffs, fir forests, alpine passes, packed snow and dry southern hills. Every one has at least one stone gateway barely wider than the car. Get through and you are told how many centimetres were left, and how fast you were going.",
@@ -1676,12 +1676,12 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printfarm/art/cover.jpg",
-      "spine": {"bg": "#6d3418", "ink": "#ffd7b0", "font": "games/3d-sims/offline-fonts/manrope-latin-700-normal.woff2"},
+      "spine": {"bg": "#18262d", "ink": "#ffc83d", "font": "games/3d-sims/printfarm/fonts/paytone-one-latin-400-normal.woff2", "size": 0.98},
       "hero": "games/3d-sims/printfarm/art/hero.jpg",
       "shots": [
         ["games/3d-sims/printfarm/art/shot1.jpg", "Nine printers and two contracts"],
         ["games/3d-sims/printfarm/art/shot2.jpg", "The 64-printer hall"],
-        ["games/3d-sims/printfarm/art/shot3.jpg", "Spend the day's money on the farm"]
+        ["games/3d-sims/printfarm/art/shot3.jpg", "Upgrades you can afford are on paper, the rest are still outlines"]
       ],
       "about": [
         "Take contracts, then sweep across the racks to start printers, collect parts and clear jams before each deadline. At the end of the day you see what you earned and what it cost.",
@@ -1689,7 +1689,7 @@
         "Version 2.0 is a new game. The earlier farm view, with its cameras and walk-up service, is inside PrintLab."
       ],
       "features": ["Contracts with deadlines", "Four farms, 9 to 64 printers", "Upgrades", "Jams to clear", "Day reports", "Saves by itself"],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT).",
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering is Paytone One and Barlow, under the SIL Open Font License.",
       "controls": [
         ["Start, collect or clear a printer", "A", "Click, or press and sweep"],
         ["Choose a printer", "D-pad", "Point"],
@@ -1991,12 +1991,12 @@
         "Touch"
       ],
       "cover": "games/bible-verses/art/cover.jpg",
-      "spine": {"bg": "#0c3a47", "ink": "#e9d9ad", "font": "games/hollow-woods/fonts/im-fell-english-latin-400-normal.woff2", "size": 1.12},
+      "spine": {"bg": "#17223d", "ink": "#e0bd6a", "font": "games/bible-verses/offline-fonts/crimsonpro-400.woff", "size": 1.12},
       "hero": "games/bible-verses/art/hero.jpg",
       "shots": [
         [
           "games/bible-verses/art/shot1.jpg",
-          "Psalm 23"
+          "Psalm 23, with a thumb index cut into the edge"
         ],
         [
           "games/bible-verses/art/shot2.jpg",
@@ -2179,7 +2179,7 @@
         "Touch"
       ],
       "cover": "games/iron-perimeter/art/cover.jpg",
-      "spine": {"bg": "#8d4526", "ink": "#ffe9d6", "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
+      "spine": {"bg": "#454b43", "ink": "#fff0dd", "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
       "hero": "games/iron-perimeter/art/hero.jpg",
       "shots": [
         [
@@ -2213,6 +2213,10 @@
         [
           "games/iron-perimeter/art/shot2.jpg",
           "Skitters on the ice of Europa"
+        ],
+        [
+          "games/iron-perimeter/art/shot9.jpg",
+          "Twenty missions on two gun barrels, and a painted ring for each one won"
         ]
       ],
       "about": [
@@ -5591,10 +5595,10 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/zoo-garden/art/cover.jpg",
-      "spine": {"bg": "#a9d06a", "ink": "#1f3b12", "font": "games/zoo-garden/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
+      "spine": {"bg": "#143f2f", "ink": "#fff6dc", "font": "games/zoo-garden/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
       "hero": "games/zoo-garden/art/hero.jpg",
       "shots": [
-        ["games/zoo-garden/art/shot1.jpg", "Red panda"],
+        ["games/zoo-garden/art/shot1.jpg", "Every animal has its own sign: a red panda, endangered"],
         ["games/zoo-garden/art/shot2.jpg", "An aquarium to look after"],
         ["games/zoo-garden/art/shot3.jpg", "Hamster bedding, wheel and all"],
         ["games/zoo-garden/art/shot4.jpg", "A ferret indoors"]

@@ -27,9 +27,9 @@ $ A happy animal tells you so. A chinchilla jumps and twists in the air. A cat p
 screen 1
 1 6,16 Name: Who this is. Press the pencil to change it.
 2 14,38 Needs: Hunger, thirst, energy, fun, hygiene, company and scratching. Short bars first.
-3 14,58 Health: Look after the bars above, and this one looks after itself.
-4 14,62 Bond: How much you are trusted. It grows slowly.
-5 7,79 Traits: Some are squirmy, and some are spotless. It changes how you go about things.
+3 13,48 Health: Look after the bars above, and this one looks after itself.
+4 13,51.5 Bond: How much you are trusted. It grows slowly.
+5 7,59 Traits: Some are squirmy, and some are spotless. It changes how you go about things.
 6 50,93 Care: Everything that you can do for them.
 7 90,40 Daily tasks: Three small jobs.
 # Using the Controller

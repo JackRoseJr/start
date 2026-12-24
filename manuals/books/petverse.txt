@@ -19,10 +19,10 @@ $ Not every animal is meant to stay. Some of the best endings are the ones where
 screen 1
 1 33,5 Clock: The day and the time. The buttons beside it make it go faster.
 2 9,22 Your animals: Press one to go to it. The green line is how it is doing.
-3 9,94 Adopt a pet: There is room.
-4 24,72 Who this is: Name, breed and age, and how hard they are to look after.
-5 50,81 Needs: Food, water, energy, play, cleaning and company.
-6 50,88 Care: Feed, water, play, pet, bath, brush and the rest.
+3 9,74 Adopt a pet: There is room.
+4 19,77 Who this is: Name, breed and age, and how hard they are to look after.
+5 30,86 Needs: Food, water, energy, play, cleaning and company.
+6 50,95 Care: Feed, water, play, pet, bath, brush and the rest.
 7 95,58 Camera: Turn, zoom and centre.
 # Using the Controller
 controls
