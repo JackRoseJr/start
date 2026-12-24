@@ -115,11 +115,11 @@ function install(keys) {
 
 function refreshAction() {
   const s = STEPS[cur], last = cur === STEPS.length - 1;
-  if (finished) { ui.action.textContent = 'START PRINTING'; ui.action.disabled = false; return }
+  if (finished) { ui.action.textContent = 'Start printing'; ui.action.disabled = false; return }
   let label;
-  if (!answered) label = s.parts.length ? 'INSTALL' : last ? 'FINISH' : 'NEXT';
-  else if (s.parts.length && !installed) label = 'INSTALL';
-  else label = last ? 'FINISH' : 'NEXT';
+  if (!answered) label = s.parts.length ? 'Fit it' : last ? 'Finish' : 'NEXT';
+  else if (s.parts.length && !installed) label = 'Fit it';
+  else label = last ? 'Finish' : 'NEXT';
   ui.action.textContent = label; ui.action.disabled = !answered;
 }
 
@@ -134,7 +134,7 @@ function showStep(i) {
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'asm-choice' + (k === s.correct ? ' is-correct' : '');
     const span = document.createElement('span'); span.textContent = c; b.append(span);
-    if (k === s.correct) { const tag = document.createElement('i'); tag.textContent = '✓ CORRECT'; b.append(tag) }
+    if (k === s.correct) { const tag = document.createElement('i'); tag.textContent = 'That is the one'; b.append(tag) }
     b.addEventListener('click', () => pick(k));
     ui.choices.append(b);
   });
@@ -156,7 +156,7 @@ async function onAction() {
   if (!answered) return;
   const s = STEPS[cur];
   if (s.parts.length && !installed) {
-    ui.action.disabled = true; ui.action.textContent = 'INSTALLING…';
+    ui.action.disabled = true; ui.action.textContent = 'Fitting it';
     await install(s.parts);
     installed = true; refreshAction(); return;
   }

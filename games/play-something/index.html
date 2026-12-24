@@ -541,6 +541,9 @@ input[type=search],input[type=text]#q,.sbox input{border-radius:16px!important}
 .g.xtg{background:linear-gradient(160deg,hsl(203,55%,44%),hsl(203,58%,20%))}
 .g.xdc{background:linear-gradient(160deg,hsl(217,55%,44%),hsl(217,58%,20%))}
 .g.xfr{background:linear-gradient(160deg,hsl(231,55%,44%),hsl(231,58%,20%))}
+
+/* the setup page before each game: green baize, one brass button, plain rows */
+html.gxm #menu em.new{display:none!important}html.gxm #menu [class*=mode] button,html.gxm #menu .howbtn{border-radius:4px!important;box-shadow:none!important}
 </style>
 </head>
 <body><div id="implod" role="status" aria-live="polite" aria-label="Loading PlaySomething!">
@@ -2536,10 +2539,10 @@ mk('xtrab','⚙️','Extras & stats',function(){draw();pn.classList.add('on')});
 tools.appendChild(hsB);
 [].forEach.call(tools.querySelectorAll('button'),function(b){var T={musen:'Music on/off',deckbtn:'Card deck',hsbtn:'High scores',rand:'Random game',newg:'New game',tutb:'Tutorial',nextl:'Next level',magicb:'Magic trick',erase:'Reset all',rdeck:'Random deck',rbg:'Random background',musb:'Music on/off',songb:'Pick a song',xtrab:'Extras & stats'};if(!b.title||T[b.id]){b.title=T[b.id]||b.title||'Option';b.setAttribute('aria-label',b.title)}});
 var tdd=document.createElement('div');tdd.id='tdd';tdd.appendChild(tools);document.body.appendChild(tdd);
-var tbtn=document.createElement('button');tbtn.id='toolsb';tbtn.type='button';tbtn.title='Tools';tbtn.setAttribute('aria-label','Tools menu');tbtn.innerHTML='⚙️';
+var tbtn=document.createElement('button');tbtn.id='toolsb';tbtn.type='button';tbtn.title='Tools';tbtn.setAttribute('aria-label','Tools menu');tbtn.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>';
 var hbar=null;
 if(hb){var hnav=hb.querySelector('.nav');if(hnav){hnav.appendChild(tbtn);hbar=hnav}else{hb.appendChild(tbtn);hbar=hb}}
-else{hbar=document.createElement('div');hbar.id='hubbar';hbar.innerHTML='<span class="ttl">🎲 PlaySomething!</span>';hbar.appendChild(tbtn);document.body.appendChild(hbar);try{document.body.style.paddingTop='calc(env(safe-area-inset-top) + 52px)'}catch(e){}}
+else{hbar=document.createElement('div');hbar.id='hubbar';hbar.innerHTML='<span class="ttl">PlaySomething!</span>';hbar.appendChild(tbtn);document.body.appendChild(hbar);try{document.body.style.paddingTop='calc(env(safe-area-inset-top) + 52px)'}catch(e){}}
 function tclose(){tdd.classList.remove('on');tbtn.classList.remove('on')}
 tbtn.addEventListener('click',function(e){e.stopPropagation();var on=!tdd.classList.contains('on');if(on){var r=hbar.getBoundingClientRect();tdd.style.top=r.bottom+'px'}tdd.classList.toggle('on',on);tbtn.classList.toggle('on',on)});
 tdd.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&b.id!=='musb'&&b.id!=='songb'&&b.id!=='xtrab'){setTimeout(tclose,60)}else if(b){setTimeout(tclose,60)}},true);
@@ -4961,8 +4964,8 @@ function menus(){
   [].forEach.call(D.querySelectorAll('#menu em.new'),function(e){if(e.textContent==='NEW')e.textContent='New'});
   [].forEach.call(D.querySelectorAll('#menu .howbtn'),function(b){
     if(b.__gx)return;b.__gx=1;var t=b.textContent;
-    if(/How to play\s*[—-]\s*Ace shows you/.test(t))b.textContent='🎓 Guided tutorial';
-    else if(/Board Tour\s*[—-]/.test(t))b.textContent='🧭 Board tour: every board in order'});
+    if(/How to play\s*[—-]\s*Ace shows you/.test(t))b.textContent='Guided tutorial';
+    else if(/Board Tour\s*[—-]/.test(t))b.textContent='Board tour: every board in order'});
   /* casino "Table look": the first swatch is now the house felt */
   if(fam==='pkr'||fam==='bj'){var t0=D.querySelector('#menu .tblg .tbl[data-table="0"]');
     if(t0&&!t0.__gx){t0.__gx=1;t0.style.setProperty('background',FELT[fam],'important');t0.textContent=fam==='bj'?'House green':'House oxblood'}}

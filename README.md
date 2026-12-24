@@ -117,6 +117,8 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
+Keep `library/` beside `index.html`: it holds the shelf's lettering. `games/shared/ink-emoji/` prints small pictures in one colour for the games that load it.
+
 The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day uses the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
@@ -155,6 +157,7 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `keywords` | Words people might search for, in lower case |
 | `genres`, `input`, `features` | Lists of short words |
 | `version`, `added` | Version, and the date as `2026-12-31` |
+| `spine` | How the box looks on the shelf: `{ "bg": "#12345a", "ink": "#ffffff", "font": "games/my-game/fonts/title.woff2", "size": 1 }`. Run `python3 library/make-spines.py` after adding one. Without it the spine is plain |
 | `cover` | Portrait art, 600 × 900 |
 | `hero` | Wide banner, about 1920 × 880 |
 | `shots` | Screenshots, each `["picture.jpg", "Caption"]` |
@@ -203,6 +206,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 ## Credits
 - The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
 
+- The library's lettering is Radio Canada, and each spine borrows its own game's typeface, cut down to one title. All are under the SIL Open Font License; the ones not already in a game's folder are in `library/fonts/`. One-colour pictures are Noto Emoji (SIL Open Font License, `games/shared/ink-emoji/`).
 - Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository. Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).

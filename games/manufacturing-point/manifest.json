@@ -1,7 +1,7 @@
 {
  "name": "Manufacturing Point Plant Simulator",
  "short_name": "Manufacturing Point",
- "version": "2.1.0",
+ "version": "2.2.0",
  "description": "A 3D industrial campus simulator with quality and safety training. Produced by Jack Orville Rose Jr.",
  "start_url": "./index.html",
  "scope": "./",

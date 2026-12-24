@@ -7,3 +7,4 @@ body{font-family:"Patrick Hand",system-ui,sans-serif;color:#3a2412;background:#8
 .folds{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}.folds button{font:400 19px "Patrick Hand";background:#e2bd86;color:#3a2412;border:0;padding:5px 15px;min-height:42px;cursor:pointer;box-shadow:0 3px 10px rgba(50,25,5,.35)}.folds button.on{background:#c8371f;color:#fff}
 .say{position:absolute;left:50%;top:13%;transform:translateX(-50%) rotate(-.6deg);max-width:min(560px,86vw);background:#fff6b8;color:#3a2412;padding:12px 20px;font-size:clamp(18px,2.6vh,23px);line-height:1.25;box-shadow:0 8px 20px rgba(50,25,5,.3);opacity:0;transition:opacity .25s}.say.on{opacity:1}
 @media(max-width:640px){.folds{bottom:auto;top:86px;left:16px;transform:none}.folds button{padding:4px 10px;font-size:17px}.say{top:19%}}
+:root{--sd-btn:#e2bd86;--sd-btn-ink:#3a2412}

@@ -80,8 +80,8 @@ function menus(){
   [].forEach.call(D.querySelectorAll('#menu em.new'),function(e){if(e.textContent==='NEW')e.textContent='New'});
   [].forEach.call(D.querySelectorAll('#menu .howbtn'),function(b){
     if(b.__gx)return;b.__gx=1;var t=b.textContent;
-    if(/How to play\s*[—-]\s*Ace shows you/.test(t))b.textContent='🎓 Guided tutorial';
-    else if(/Board Tour\s*[—-]/.test(t))b.textContent='🧭 Board tour: every board in order'});
+    if(/How to play\s*[—-]\s*Ace shows you/.test(t))b.textContent='Guided tutorial';
+    else if(/Board Tour\s*[—-]/.test(t))b.textContent='Board tour: every board in order'});
   /* casino "Table look": the first swatch is now the house felt */
   if(fam==='pkr'||fam==='bj'){var t0=D.querySelector('#menu .tblg .tbl[data-table="0"]');
     if(t0&&!t0.__gx){t0.__gx=1;t0.style.setProperty('background',FELT[fam],'important');t0.textContent=fam==='bj'?'House green':'House oxblood'}}

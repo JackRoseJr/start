@@ -3,7 +3,7 @@
 (function(){'use strict';
 const S=window.SIM,$=q=>document.querySelector(q);if(!S)return;
 let lib=/[?&]library\b/.test(location.search);try{if(lib)sessionStorage.setItem('mp.lib','1');else lib=sessionStorage.getItem('mp.lib')==='1';}catch(e){}
-if(lib){const st=$('#kp-start');if(st){const inFrame=parent!==window,a=document.createElement('a');a.id='v2-lib';a.href='../../';a.textContent='← Library';a.onclick=e=>{if(inFrame){e.preventDefault();parent.postMessage({type:'library:exit'},location.origin);}};st.appendChild(a);}
+if(lib){const st=$('#kp-start');if(st){const inFrame=parent!==window,a=document.createElement('a');a.id='v2-lib';a.href='../../';a.textContent='Library';a.onclick=e=>{if(inFrame){e.preventDefault();parent.postMessage({type:'library:exit'},location.origin);}};st.appendChild(a);}
  /* the library's own floating Back button would sit on top of the game's menus */
  if(parent!==window)try{parent.postMessage({type:'library:back',show:false},location.origin);}catch(e){}}
 function fold(){const nav=$('#nav');if(!nav||$('#v2-view'))return;const h=[...nav.querySelectorAll('h5')].find(x=>x.textContent.trim()==='Plants');if(!h)return;const d=document.createElement('details');d.id='v2-view';d.innerHTML='<summary>View and tools</summary>';let o=false;try{o=localStorage.getItem('mp.v2.view')==='1';}catch(e){}d.open=o;d.ontoggle=()=>{try{localStorage.setItem('mp.v2.view',d.open?'1':'0');}catch(e){}};

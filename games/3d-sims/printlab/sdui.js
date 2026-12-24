@@ -13,7 +13,7 @@ export function openSd({onLoad,toast}){
  const list=modal.querySelector('.sd-list');
  const render=()=>{
   list.replaceChildren();const files=listSd();
-  if(!files.length){list.innerHTML='<p class="st-none">The card is empty. Slice something in Print Studio and press SAVE G-CODE.</p>';return}
+  if(!files.length){list.innerHTML='<p class="st-none">The card is empty. Slice something in Print Studio and press Save G-code.</p>';return}
   for(const f of files){
    const row=document.createElement('div');row.className='sd-row';
    const img=document.createElement('img');img.alt='';if(f.thumb)img.src=f.thumb;
@@ -21,7 +21,7 @@ export function openSd({onLoad,toast}){
    const kb=Math.max(1,Math.round((f.size||0)/1024));
    info.innerHTML='<b></b><span></span>';info.querySelector('b').textContent=f.name;
    info.querySelector('span').textContent=[f.machine,f.layers?f.layers+' layers':'',f.seconds?fmtDuration(f.seconds):'',kb>1023?(kb/1024).toFixed(1)+' MB':kb+' KB'].filter(Boolean).join(' · ');
-   const load=document.createElement('button');load.className='st-btn st-primary';load.textContent='LOAD';
+   const load=document.createElement('button');load.className='st-btn st-primary';load.textContent='Load';
    load.addEventListener('click',()=>{const text=getSdFile(f.id);if(!text){toast('That file could not be read from the card.');return}modal.hidden=true;onLoad(f,text)});
    const dl=document.createElement('button');dl.className='st-btn';dl.textContent='⇩';dl.title='Download .gcode';dl.setAttribute('aria-label','Download '+f.name);
    dl.addEventListener('click',()=>{const text=getSdFile(f.id);if(text)downloadText(f.file||safeName(f.name)+'.gcode',text)});
