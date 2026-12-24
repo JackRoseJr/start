@@ -15,6 +15,7 @@ App.register({
         <h2>Tuner</h2>
         <p>Turn on the microphone and play one string at a time. Turn the peg until the needle stands straight up.</p>
         <div class="controls"><label>Tuning <select id="tsel"></select></label></div>
+        <p class="hint" id="tNote"></p>
         <div class="tuner-live">
           <div class="vu" id="vu"><svg viewBox="0 0 400 236" role="img" aria-label="Tuning meter">
             <path d="${arc(-50, 50, 178)}" class="vu-arc"/><path d="${arc(-5, 5, 178)}" class="vu-arc ok"/>${face}
@@ -55,7 +56,7 @@ App.register({
         </div>
       </div>
     </div>`));
-    const $ = (s) => host.querySelector(s), flats = () => /halfdown/.test(tuningKey), midiOf = (s) => Theory.TUNINGS[tuningKey].midi[s];
+    const $ = (s) => host.querySelector(s), flats = () => !!Theory.TUNINGS[tuningKey].flats, midiOf = (s) => Theory.TUNINGS[tuningKey].midi[s];
 
     // ---------- listening ----------
     let shown = 0, target = 0, hold = 0, quiet = 0, raf = 0; const done = new Set(), recent = [];
@@ -77,7 +78,7 @@ App.register({
 
     // ---------- reference notes ----------
     const sel = $('#tsel');
-    Object.keys(Theory.TUNINGS).forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = Theory.TUNINGS[k].name; sel.appendChild(o); });
+    Theory.tuningMenu(sel);
     sel.value = tuningKey;
     sel.addEventListener('change', () => { tuningKey = sel.value; Store.set('tuning', tuningKey); stop(); done.clear(); draw(); pegs(); });
     App.seg($('#modeSeg'), [{ label: 'Plucked (repeats)', value: 'pluck' }, { label: 'Steady tone', value: 'tone' }], mode, (v) => { mode = v; const a = active; stop(); if (a >= 0) start(a); });
@@ -88,6 +89,7 @@ App.register({
       host.querySelectorAll('.tstr')[5 - s].classList.add('on');
     }
     function draw() {
+      $('#tNote').textContent = Theory.TUNINGS[tuningKey].up ? 'Some strings go higher than standard tuning, which adds tension. Tune up slowly, or use lighter strings.' : '';
       const box = $('#strs'); box.innerHTML = '';
       for (let s = 5; s >= 0; s--) {
         const m = midiOf(s), b = App.h(`<button class="tstr"><span class="tnum">${6 - s}</span><span class="tnote">${Theory.noteWithOctave(m, flats())}</span><span class="thz">${Theory.freq(m).toFixed(1)} Hz</span><span class="tline" style="height:${1 + (5 - s) * 0.6}px"></span></button>`);

@@ -9,6 +9,13 @@
     { id: 'degree', label: 'Scale degrees', desc: 'A short chord sequence sets the key, then one note plays. Which step of the scale is it? (Do re mi…)' },
     { id: 'prog', label: 'Progressions', desc: 'Four chords play. Which progression is it? The key is shown and the first chord is always played on beat one.' },
     { id: 'echo', label: 'Melody echo', desc: 'Listen to a short melody, then play it back on the fretboard. The first note is given. Any position works, as long as the pitch is right.' },
+    { id: 'ctype', label: 'Chord types', desc: 'One chord plays. Is it plain, a seventh, suspended or something stranger?' },
+    { id: 'scaleear', label: 'Scales by ear', desc: 'A scale plays, up and then down. Pick its name from the mood and the steps.' },
+    { id: 'ivneck', label: 'Intervals on the neck', desc: 'Two dots light up. How far apart are the notes? Learn the shapes and you can find any harmony.' },
+    { id: 'staff', label: 'Read the staff', desc: 'A note is written in standard guitar notation. Pick its name.' },
+    { id: 'spell', label: 'Notes in a chord', desc: 'Which notes make up the chord? No diagram, just theory.' },
+    { id: 'numbers', label: 'Chords by number', desc: 'Musicians call chords by number: “go to the IV”. Work out which chord that is.' },
+    { id: 'sig', label: 'Sharps and flats', desc: 'How many sharps or flats does the key have?' },
     { id: 'daily', label: 'Daily challenge', desc: '10 mixed questions from every drill. Your best score for each day is saved.' },
   ];
   const SOLFEGE = ['1 · Do', '2 · Re', '3 · Mi', '4 · Fa', '5 · Sol', '6 · La', '7 · Ti'];
@@ -18,6 +25,21 @@
     { name: 'I – vi – IV – V', deg: [0, 5, 3, 4] }, { name: 'ii – V – I – I', deg: [1, 4, 0, 0] }, { name: 'I – IV – vi – V', deg: [0, 3, 5, 4] },
     { name: 'I – iii – IV – V', deg: [0, 2, 3, 4] }, { name: 'I – V – IV – I', deg: [0, 4, 3, 0] },
   ];
+  const MORE_PROGS = [[0, 3, 0, 4], [0, 4, 0, 3], [0, 4, 3, 4], [0, 3, 1, 4], [0, 5, 1, 4], [0, 1, 3, 4], [0, 1, 4, 0], [0, 2, 5, 3], [0, 4, 5, 2], [0, 5, 4, 3], [3, 0, 4, 5], [3, 4, 0, 5], [3, 4, 2, 5], [5, 4, 3, 4], [5, 3, 4, 0], [5, 1, 4, 0], [1, 3, 0, 4], [2, 5, 1, 4], [4, 3, 0, 0], [0, 0, 3, 4]]
+    .map((deg) => ({ name: deg.map((d) => ['I', 'ii', 'iii', 'IV', 'V', 'vi'][d]).join(' – '), deg }));
+  const CTYPES = { easy: ['maj', 'min', '7', 'maj7'], medium: ['maj', 'min', '7', 'maj7', 'm7', 'sus4'], hard: ['maj', 'min', '7', 'maj7', 'm7', 'sus2', 'sus4', 'dim', 'aug', 'm7b5', '9', '6'] };
+  const CHINT = { maj: 'Bright and settled.', min: 'Darker, still settled.', 7: 'Bluesy. It wants to move.', maj7: 'Soft and dreamy.', m7: 'Mellow and smooth.', sus2: 'Open and airy.', sus4: 'It leans, waiting to fall back to major.', dim: 'Tense and creepy.', aug: 'Stretched, as if it could go anywhere.', m7b5: 'Uneasy, half way to diminished.', 9: 'Funky and full.', 6: 'Sweet and old-fashioned.' };
+  const SCALE_SETS = { easy: ['major', 'minor', 'majpent', 'minpent'], medium: ['major', 'minor', 'minpent', 'blues', 'harmmin', 'dorian'], hard: ['major', 'minor', 'harmmin', 'dorian', 'mixo', 'lydian', 'phrygian', 'phrdom', 'melmin', 'whole'] };
+  const KEYSIG = [['C', 0], ['G', 1], ['D', 2], ['A', 3], ['E', 4], ['B', 5], ['F#', 6], ['F', -1], ['Bb', -2], ['Eb', -3], ['Ab', -4], ['Db', -5]];
+  const MINKEY = [['A', 0], ['E', 1], ['B', 2], ['F#', 3], ['C#', 4], ['D', -1], ['G', -2], ['C', -3], ['F', -4]];
+  const sigText = (n) => (n === 0 ? 'None' : `${Math.abs(n)} ${n > 0 ? 'sharp' : 'flat'}${Math.abs(n) > 1 ? 's' : ''}`);
+  /** spell a note a given number of letters above another: C up a third is E or Eb, never D# */
+  const LETTERS = 'CDEFGAB', LPC = [0, 2, 4, 5, 7, 9, 11];
+  function spellUp(rootName, semis, letters) {
+    const li = LETTERS.indexOf(rootName[0]), base = LPC[li] + (rootName[1] === '#' ? 1 : rootName[1] === 'b' ? -1 : 0), l = (li + letters) % 7;
+    const diff = (((base + semis - LPC[l]) % 12) + 18) % 12 - 6; return LETTERS[l] + (diff > 0 ? '#'.repeat(diff) : 'b'.repeat(-diff));
+  }
+  const DEG_LETTERS = { 0: 0, 2: 1, 3: 2, 4: 2, 5: 3, 6: 4, 7: 4, 8: 4, 9: 5, 10: 6, 11: 6 };
   const TRIQ = ['maj', 'min', 'min', 'maj', 'maj', 'min', 'dim'];
   const DAILY_SUBS = ['find', 'name', 'chord', 'quality', 'interval', 'degree', 'prog', 'echo', 'name', 'quality'];
   const dayKey = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -31,6 +53,7 @@
   ];
   const LEVELS = { easy: [4, 7, 12], medium: [2, 3, 4, 5, 7, 12], hard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
   const NATURAL = [0, 2, 4, 5, 7, 9, 11];
+  const STD6 = [40, 45, 50, 55, 59, 64];
   const rnd = (n) => Math.floor(Math.random() * n);
   const pick = (a) => a[rnd(a.length)];
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -43,7 +66,7 @@
       const progress = Store.get('progress', {}); progress.train = true; Store.set('progress', progress);
       const stats = Store.get('quiz', {});
       let mode = Store.get('trainMode', 'find');
-      let opts = Object.assign({ naturals: true, level: 'easy', degLevel: 'easy', echoLen: 3, echoScale: 'pent' }, Store.get('trainOpts', {}));
+      let opts = Object.assign({ naturals: true, level: 'easy', degLevel: 'easy', echoLen: 3, echoScale: 'pent', ctype: 'easy', scaleear: 'easy', progs: 'easy', ivdir: 'up', keys: 'major' }, Store.get('trainOpts', {}));
       let daily = { n: 0, right: 0 };
       let streak = 0; let q = null; let locked = false; let timer = null;
 
@@ -147,6 +170,14 @@
         if (mode === 'interval') {
           const span = document.createElement('span'); qo.appendChild(App.h('<label>Level</label>')); qo.appendChild(span);
           App.seg(span, [{ label: 'Easy', value: 'easy' }, { label: 'Medium', value: 'medium' }, { label: 'Hard', value: 'hard' }], opts.level, (v) => { opts.level = v; Store.set('trainOpts', opts); ask(); });
+          choice('Play them', 'ivdir', [['Going up', 'up'], ['Going down', 'down'], ['Together', 'both']]);
+        }
+        if (mode === 'ctype' || mode === 'scaleear') choice('Level', mode, [['Easy', 'easy'], ['Medium', 'medium'], ['Hard', 'hard']]);
+        if (mode === 'prog') choice('Progressions', 'progs', [['Eight favorites', 'easy'], [`All ${PROGS.length + MORE_PROGS.length}`, 'all']]);
+        if (mode === 'sig') choice('Keys', 'keys', [['Major', 'major'], ['Minor', 'minor'], ['Both', 'both']]);
+        function choice(label, key, list) {
+          const span = document.createElement('span'); qo.appendChild(App.h(`<label>${label}</label>`)); qo.appendChild(span);
+          App.seg(span, list.map(([l, value]) => ({ label: l, value })), opts[key], (v) => { opts[key] = v; Store.set('trainOpts', opts); ask(); });
         }
         drawStats();
         ask();
@@ -236,11 +267,11 @@
         if (m === 'interval') {
           const set = LEVELS[opts.level];
           const n = pick(set);
-          const root = 45 + rnd(14);
+          const dir = mode === 'daily' ? 'up' : opts.ivdir, root = 45 + rnd(14);
           const info = IV.find((i) => i.n === n);
           q = { answer: n };
           prompt.innerHTML = 'Listen to the two notes. What is the interval?';
-          const play = () => Audio2.sequence([root, root + n], 0.6);
+          const play = () => (dir === 'both' ? together() : Audio2.sequence(dir === 'down' ? [root + n, root] : [root, root + n], 0.6));
           const together = () => { Audio2.pluck(root); Audio2.pluck(root + n); };
           const row = App.h('<div class="btn-row" style="justify-content:center"></div>');
           const b1 = App.h('<button class="btn primary">▶ Play again</button>'); b1.addEventListener('click', play);
@@ -249,7 +280,7 @@
           setTimeout(play, 250);
           options(IV.filter((i) => set.includes(i.n)).map((i) => ({ label: i.name, value: i.n })), (v) => {
             const ok = +v === n; record(ok);
-            feedback(ok, `${ok ? '✓ Correct' : 'It was a ' + info.name}. Memory trick: ${info.hint}. That's ${n} fret${n > 1 ? 's' : ''} apart on one string.`);
+            feedback(ok, `${ok ? '✓ Correct' : 'It was a ' + info.name}. ${dir === 'up' ? `Memory trick: ${info.hint}. ` : ''}That's ${n} fret${n > 1 ? 's' : ''} apart on one string.`);
             next(ok ? 1800 : 3200); return ok;
           });
         }
@@ -282,8 +313,8 @@
 
         if (m === 'prog') {
           const keyPc = pick([0, 7, 2, 9]);
-          const P = pick(PROGS);
-          const wrong = shuffle(PROGS.filter((x) => x !== P)).slice(0, 3);
+          const pool = opts.progs === 'all' && mode !== 'daily' ? PROGS.concat(MORE_PROGS) : PROGS, P = pick(pool);
+          const wrong = shuffle(pool.filter((x) => x !== P)).slice(0, 3);
           q = { answer: P.name };
           prompt.innerHTML = `Key of <b>${Theory.NOTE_NAMES[keyPc]}</b> major. Which progression is this?`;
           const voic = P.deg.map((dg) => ChordGen.best((keyPc + MAJ[dg]) % 12, TRIQ[dg]));
@@ -296,6 +327,104 @@
             const names = P.deg.map((dg) => ChordGen.name((keyPc + MAJ[dg]) % 12, TRIQ[dg])).join(' – ');
             feedback(ok, `${ok ? '✓ Correct' : 'It was ' + P.name}: <b>${names}</b> in ${Theory.NOTE_NAMES[keyPc]}.`);
             next(ok ? 1800 : 3600); return ok;
+          });
+        }
+
+        if (m === 'ctype') {
+          const set = CTYPES[opts.ctype], qid = pick(set), rootPc = pick([0, 2, 4, 5, 7, 9, 10]), v = ChordGen.best(rootPc, qid), Q = ChordGen.q(qid);
+          q = { answer: qid };
+          prompt.innerHTML = 'What type of chord is this?';
+          const mid = Chords.midi(v), play = () => Audio2.strum(mid, { spread: 0.04 });
+          const row = App.h('<div class="btn-row" style="justify-content:center"></div>'), b1 = App.h('<button class="btn primary">▶ Play again</button>'), b2 = App.h('<button class="btn">One note at a time</button>');
+          b1.addEventListener('click', play); b2.addEventListener('click', () => Audio2.sequence(mid, 0.32)); row.append(b1, b2); stage.appendChild(row); setTimeout(play, 250);
+          options(set.map((id) => ({ label: ChordGen.q(id).name, value: id })), (x) => {
+            const ok = x === qid; record(ok); play();
+            feedback(ok, `${ok ? '✓ Yes' : 'No'}, that was <b>${ChordGen.name(rootPc, qid)}</b>, ${Q.name.toLowerCase()}. ${CHINT[qid]}`);
+            next(ok ? 1700 : 3200); return ok;
+          });
+        }
+
+        if (m === 'scaleear') {
+          const set = SCALE_SETS[opts.scaleear], id = pick(set), S = SCALES.find((x) => x.id === id), root = 48 + rnd(8);
+          q = { answer: id };
+          prompt.innerHTML = 'Which scale is this?';
+          const up = S.iv.concat(12).map((i) => root + i), play = () => Audio2.sequence(up.concat(up.slice(0, -1).reverse()), 0.24);
+          const b = App.h('<button class="btn primary big-play">▶ Play again</button>'); b.addEventListener('click', play); stage.appendChild(b); setTimeout(play, 250);
+          options(set.map((x) => ({ label: SCALES.find((s) => s.id === x).name, value: x })), (x) => {
+            const ok = x === id; record(ok);
+            feedback(ok, `${ok ? '✓ Yes' : 'It was'} <b>${S.name}</b>. ${S.mood}`);
+            next(ok ? 2200 : 4200); return ok;
+          });
+        }
+
+        if (m === 'ivneck') {
+          let a, b2, n; do { const s = rnd(5), f = 1 + rnd(9); a = { s, f }; b2 = { s: Math.min(5, s + 1 + rnd(2)), f: Math.max(0, Math.min(12, f - 3 + rnd(7))) }; n = Theory.midiAt(b2.s, b2.f) - Theory.midiAt(a.s, a.f); } while (n < 1 || n > 12);
+          q = { answer: n };
+          prompt.innerHTML = 'How far is it from <b>R</b> up to the other note?';
+          const box = App.h('<div class="fb-wrap"></div>'); stage.appendChild(box);
+          fb = new Fretboard(box, { frets: 12, compact: true, interactive: false });
+          fb.setMarks([{ s: a.s, f: a.f, cls: 'root', label: 'R' }, { s: b2.s, f: b2.f, cls: 'on', label: '?' }]);
+          const name = IV.find((i) => i.n === n).name, near = shuffle(IV.filter((i) => i.n !== n).sort((x, y) => Math.abs(x.n - n) - Math.abs(y.n - n)).slice(0, 5)).slice(0, 3);
+          options(near.concat(IV.find((i) => i.n === n)).sort((x, y) => x.n - y.n).map((i) => ({ label: i.name, value: i.n })), (v) => {
+            const ok = +v === n; record(ok); Audio2.sequence([Theory.midiAt(a.s, a.f), Theory.midiAt(b2.s, b2.f)], 0.4);
+            fb.setMarks([{ s: a.s, f: a.f, cls: 'root', label: 'R' }, { s: b2.s, f: b2.f, cls: ok ? 'ok' : 'bad', label: Theory.intervalNames[n % 12] }]);
+            feedback(ok, `${ok ? '✓ Correct' : 'It is a ' + name.toLowerCase()}: ${Theory.noteName(Theory.midiAt(a.s, a.f))} up to ${Theory.noteName(Theory.midiAt(b2.s, b2.f))}, ${n} half step${n > 1 ? 's' : ''}.`);
+            next(ok ? 1400 : 3000); return ok;
+          });
+        }
+
+        if (m === 'staff') {
+          // steps from middle C as written; guitar music is written an octave higher than it sounds
+          const step = -5 + rnd(20), li = ((step % 7) + 7) % 7, name = LETTERS[li], midi = 48 + 12 * Math.floor(step / 7) + LPC[li];
+          q = { answer: name };
+          prompt.innerHTML = 'What note is this?';
+          const y = (st0) => 90 - st0 * 6, L = (yy, x1, x2) => `<line x1="${x1}" x2="${x2}" y1="${yy}" y2="${yy}"/>`;
+          let s = ''; [2, 4, 6, 8, 10].forEach((k) => { s += L(y(k), 14, 226); }); // E G B D F
+          for (let k = 0; k >= step; k -= 2) s += L(y(k), 134, 166); for (let k = 12; k <= step; k += 2) s += L(y(k), 134, 166);
+          s += `<ellipse cx="150" cy="${y(step)}" rx="8" ry="5.6" transform="rotate(-18 150 ${y(step)})"/><line x1="${step < 6 ? 157.4 : 142.6}" x2="${step < 6 ? 157.4 : 142.6}" y1="${y(step)}" y2="${y(step) + (step < 6 ? -40 : 40)}"/>`;
+          s += '<path d="M44 99 q-9 3 -9 -4 M46 97 q3 -6 0 -20 L39 30 q-1 -14 7 -18 q7 8 -2 20 q-18 16 -18 34 q2 14 20 14 q14 -2 13 -14 q-3 -10 -14 -9 q-9 2 -8 11 q1 5 6 6"/>';
+          stage.appendChild(App.h(`<svg class="staff-svg" viewBox="0 -14 240 146" role="img" aria-label="One note on a treble staff">${s}</svg>`));
+          options(LETTERS.split('').map((x) => ({ label: x, value: x })), (v) => {
+            const ok = v === name; record(ok); Audio2.pluck(midi); const at = [5, 4, 3, 2, 1, 0].map((st1) => ({ s: st1, f: midi - STD6[st1] })).find((x) => x.f >= 0);
+            feedback(ok, `${ok ? '✓ Yes' : 'It is'} <b>${name}</b>${at ? `: string ${6 - at.s}, ${at.f ? 'fret ' + at.f : 'open'}` : ''}. ${step % 2 === 0 ? (step >= 2 && step <= 10 ? 'Lines, bottom to top: E G B D F.' : 'It sits on an extra line outside the staff.') : step >= 3 && step <= 9 ? 'Spaces, bottom to top: F A C E.' : 'Count steps from the nearest line.'}`);
+            next(ok ? 1500 : 3400); return ok;
+          }, 'notes');
+        }
+
+        if (m === 'spell') {
+          const qid = pick(['maj', 'maj', 'min', 'min', '7', 'maj7', 'm7', 'sus4', 'dim']), rn = pick(['C', 'D', 'E', 'F', 'G', 'A', 'B', 'Bb', 'Eb', 'F#']);
+          const spell = (id) => ChordGen.q(id).iv.map((i) => spellUp(rn, i, DEG_LETTERS[i])).join(' '), right = spell(qid);
+          const wrong = shuffle([...new Set(['maj', 'min', 'sus4', 'dim', 'aug', '7', 'maj7', 'm7', '6', 'm7b5'].filter((x) => ChordGen.q(x).iv.length === ChordGen.q(qid).iv.length).map(spell))].filter((x) => x !== right)).slice(0, 3);
+          q = { answer: right };
+          prompt.innerHTML = `Which notes are in <b class="big">${rn}${ChordGen.q(qid).sym}</b>?`;
+          options(shuffle([right, ...wrong]).map((x) => ({ label: x.replace(/ /g, ' · '), value: x })), (v) => {
+            const ok = v === right; record(ok); const rp = (LPC[LETTERS.indexOf(rn[0])] + (rn[1] === '#' ? 1 : rn[1] === 'b' ? -1 : 0) + 12) % 12, vo = ChordGen.best(rp, qid); if (vo) Audio2.strum(Chords.midi(vo));
+            feedback(ok, `${ok ? '✓ Correct' : 'Not quite'}. ${rn}${ChordGen.q(qid).sym} is <b>${right.replace(/ /g, ' · ')}</b>: ${ChordGen.q(qid).iv.map((i) => (i ? Theory.intervalNames[i] : 'root')).join(', ')}.`);
+            next(ok ? 1500 : 3600); return ok;
+          }, 'two');
+        }
+
+        if (m === 'numbers') {
+          const [kn] = pick(KEYSIG.slice(0, 10)), d = rnd(6), RN = ['I', 'ii', 'iii', 'IV', 'V', 'vi'], nm = (i) => spellUp(kn, MAJ[i], i) + (TRIQ[i] === 'min' ? 'm' : '');
+          const right = nm(d), wrong = shuffle([0, 1, 2, 3, 4, 5].filter((i) => i !== d).map(nm)).slice(0, 3);
+          q = { answer: right };
+          prompt.innerHTML = `In the key of <b>${kn}</b>, which chord is the <b class="big">${RN[d]}</b>?`;
+          options(shuffle([right, ...wrong]).map((x) => ({ label: x, value: x })), (v) => {
+            const ok = v === right; record(ok); const p = ChordGen.parse(right), vo = p && ChordGen.best(p.root, p.qid); if (vo) Audio2.strum(Chords.midi(vo));
+            feedback(ok, `${ok ? '✓ Right' : 'It is <b>' + right + '</b>'}. The key of ${kn}: ${[0, 1, 2, 3, 4, 5].map((i) => (i === d ? `<b>${nm(i)}</b>` : nm(i))).join(' ')}.`);
+            next(ok ? 1400 : 3400); return ok;
+          });
+        }
+
+        if (m === 'sig') {
+          const minor = opts.keys === 'minor' || (opts.keys === 'both' && rnd(2) === 1), list = minor ? MINKEY : KEYSIG, [kn, n] = pick(list);
+          q = { answer: n };
+          prompt.innerHTML = `How many sharps or flats are in <b class="big">${kn} ${minor ? 'minor' : 'major'}</b>?`;
+          const near = [n, -n, n + 1, n - 1, n + 2, n - 2].filter((x, i, a) => Math.abs(x) <= 6 && a.indexOf(x) === i), opt4 = [n].concat(shuffle(near.filter((x) => x !== n)).slice(0, 3)).sort((a, b) => a - b);
+          options(opt4.map((x) => ({ label: sigText(x), value: x })), (v) => {
+            const ok = +v === n; record(ok); const which = n > 0 ? 'F# C# G# D# A# E#'.split(' ').slice(0, n) : 'Bb Eb Ab Db Gb'.split(' ').slice(0, -n);
+            feedback(ok, `${ok ? '✓ Correct' : 'It has'} ${n ? `<b>${sigText(n)}</b>: ${which.join(', ')}.` : ok ? 'No sharps, no flats.' : 'none: only natural notes.'}${n > 0 ? ' Sharps always arrive in the order F C G D A E.' : n < 0 ? ' Flats always arrive in the order B E A D G.' : ''}`);
+            next(ok ? 1500 : 3600); return ok;
           });
         }
 

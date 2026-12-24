@@ -31,7 +31,7 @@ App.register({
           <li><button class="linkish" data-go="tuner">Tune up</button><span>A needle that hears your guitar</span></li>
           <li><button class="linkish" data-go="tabs" data-ex="chromatic">Warm up your fingers</button><span>Chromatic 1-2-3-4, slow and clean</span></li>
           <li><button class="linkish" data-go="songs">Play a song</button><span id="hSong"></span></li>
-          <li><button class="linkish" data-go="jam">Jam with the band</button><span>Backing tracks in twelve styles</span></li>
+          <li><button class="linkish" data-go="jam">Jam with the band</button><span>${(window.JAM_SONGS || []).length} backing tracks, or write your own</span></li>
         </ol>
       </section>
       <section class="today-index" id="index"><h3>Everything in Fretly</h3></section>

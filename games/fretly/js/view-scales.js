@@ -12,11 +12,12 @@
     { id: 'lydian', name: 'Lydian mode', iv: [0, 2, 4, 6, 7, 9, 11], mood: 'Dreamy and floating, from the raised 4th.', use: 'Film music, prog, ambient.' },
     { id: 'phrygian', name: 'Phrygian mode', iv: [0, 1, 3, 5, 7, 8, 10], mood: 'Dark and Spanish-sounding, from the flat 2nd.', use: 'Metal, flamenco.' },
   ];
+  (window.SCALE_GROUPS || []).forEach(([group, list]) => list.forEach(([id, name, iv, mood, use]) => SCALES.push({ id, name, iv, mood, use, group }))); // scales-more.js
   window.SCALES = SCALES;
 
   App.register({
     id: 'scales', title: 'Scales', icon: '', order: 3,
-    blurb: 'Pentatonic, blues, major, minor and modes across the whole neck.',
+    blurb: `${SCALES.length} scales across the whole neck, from pentatonics and blues to modes and beyond.`,
     mount(host) {
       Theory.setTuning('standard');
       const progress = Store.get('progress', {}); progress.scales = true; Store.set('progress', progress);
@@ -57,7 +58,10 @@
       Theory.NOTE_NAMES.forEach((n, i) => { const o = document.createElement('option'); o.value = i; o.textContent = n + (Theory.FLAT_NAMES[i] !== n ? ' / ' + Theory.FLAT_NAMES[i] : ''); rootSel.appendChild(o); });
       rootSel.value = st.root;
       const scSel = host.querySelector('#scale');
-      SCALES.forEach((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; scSel.appendChild(o); });
+      [...new Set(SCALES.map((s) => s.group))].forEach((g) => {
+        const og = document.createElement('optgroup'); og.label = g || 'Start here'; scSel.appendChild(og);
+        SCALES.filter((s) => s.group === g).forEach((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; og.appendChild(o); });
+      });
       scSel.value = st.scale;
       rootSel.addEventListener('change', () => { st.root = +rootSel.value; st.pos = 0; draw(); });
       scSel.addEventListener('change', () => { st.scale = scSel.value; st.pos = 0; draw(); });

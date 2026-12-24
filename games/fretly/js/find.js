@@ -12,6 +12,7 @@
     (window.JAM_SONGS || []).forEach((j) => add('Jam', j.title, Band.STYLES[j.style].name, () => { Store.set('jamDraft', j); again('jam'); }, Band.STYLES[j.style].name));
     Progressions.groups.forEach((g) => g.list.forEach((p) => add('Progression', p.name, g.name, () => { Store.set('progOpen', p.id); again('chords'); }, `${g.name} ${p.bars.join(' ')}`)));
     StrumPatterns.groups.forEach((g) => g.list.forEach((p) => add('Strum', p.name, `${g.name}, ${p.level.toLowerCase()}`, () => { Store.set('strumOpen', p.id); again('rhythm'); }, `${g.name} strumming pattern ${p.steps.replace(/\./g, '')}`)));
+    ChordGen.Q.slice(15).forEach((q) => ChordGen.SPELL.forEach((n, pc) => { if (!Chords.byName(n + q.sym)) add('Chord finder', n + q.sym, q.name, () => { Store.set('finder', Object.assign(Store.get('finder', {}), { root: pc, q: q.id, vi: 0 })); again('finder'); }, q.name); }));
     return out;
   }
   const again = (id) => { if (App.current && App.current.id === id) App.show(id); else App.go(id); };

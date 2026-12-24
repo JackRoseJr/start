@@ -10,12 +10,29 @@
     ear: { label: 'Ear training', icon: '', go: 'train', setup: () => Store.set('trainMode', 'interval'), tip: 'Intervals or major-vs-minor.' },
     song: { label: 'Play songs', icon: '', go: 'songs', tip: 'One song from the Songbook, or one you love.' },
     reading: { label: 'Rhythm reading', icon: '', go: 'reading', tip: 'Read, count and tap one level of rhythms.' },
+    finger: { label: 'Fingerpicking', icon: '', go: 'tabs', setup: () => Store.set('tabEx', 'arp-pimamimi'), tip: 'One picking pattern, slowly, through all four chords.' },
+    licks: { label: 'Learn a lick', icon: '', go: 'tabs', setup: () => Store.set('tabEx', 'minor-pentatonic-licks-in-a-falling-leaf'), tip: 'One lick only. Get it into your hands, then into a jam.' },
+    jam: { label: 'Jam', icon: '', go: 'jam', tip: 'Pick a track, mute the guitar and play along.' },
+    theory: { label: 'Theory', icon: '', go: 'train', setup: () => Store.set('trainMode', 'numbers'), tip: 'Chords by number, notes in a chord, or sharps and flats.' },
+    staff: { label: 'Reading notes', icon: '', go: 'train', setup: () => Store.set('trainMode', 'staff'), tip: 'Name notes on the staff, then find them on the neck.' },
     free: { label: 'Free play', icon: '', go: null, tip: 'Play anything you enjoy. This matters too!' },
   };
   const PRESETS = {
     quick: { label: 'Quick 10', blocks: [['warmup', 2], ['chords', 3], ['song', 5]] },
     beginner: { label: 'Beginner 20', blocks: [['warmup', 3], ['chords', 5], ['rhythm', 5], ['song', 5], ['ear', 2]] },
     balanced: { label: 'Balanced 30', blocks: [['warmup', 5], ['chords', 5], ['technique', 5], ['scales', 5], ['rhythm', 5], ['ear', 5]] },
+    five: { label: 'Five-minute rescue', blocks: [['warmup', 1], ['chords', 2], ['song', 2]] },
+    first: { label: 'First week 15', blocks: [['warmup', 3], ['chords', 5], ['rhythm', 4], ['free', 3]] },
+    changes: { label: 'Chord changes 15', blocks: [['warmup', 2], ['chords', 8], ['song', 5]] },
+    strum: { label: 'Rhythm guitar 25', blocks: [['warmup', 3], ['reading', 5], ['rhythm', 9], ['jam', 8]] },
+    fingers: { label: 'Fingerstyle 25', blocks: [['warmup', 3], ['finger', 12], ['chords', 3], ['song', 7]] },
+    blues: { label: 'Blues 30', blocks: [['warmup', 3], ['scales', 7], ['licks', 8], ['jam', 12]] },
+    songs: { label: 'Song day 30', blocks: [['warmup', 3], ['song', 20], ['jam', 7]] },
+    ears: { label: 'Ears and theory 20', blocks: [['ear', 8], ['theory', 5], ['fretboard', 4], ['free', 3]] },
+    reader: { label: 'Note reader 20', blocks: [['staff', 6], ['reading', 7], ['fretboard', 4], ['song', 3]] },
+    speed: { label: 'Speed and technique 30', blocks: [['warmup', 6], ['technique', 10], ['scales', 8], ['licks', 6]] },
+    weekend: { label: 'Weekend hour', blocks: [['warmup', 5], ['chords', 8], ['technique', 8], ['scales', 8], ['ear', 5], ['jam', 11], ['song', 15]] },
+    nights: { label: 'Quiet evening 15', blocks: [['fretboard', 4], ['theory', 4], ['finger', 7]] },
     lead: { label: 'Lead 30', blocks: [['warmup', 5], ['technique', 8], ['scales', 8], ['fretboard', 4], ['free', 5]] },
   };
   const fmt = (s) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -105,7 +122,7 @@
         <div class="card" id="builder">
           <h2>Practice routine</h2>
           <p>Short, focused blocks beat long, aimless sessions. Pick a preset or build your own. The timer keeps running while you jump to each tool, and the button at the top brings you back.</p>
-          <div class="controls"><label>Presets</label><span id="presetSeg"></span></div>
+          <div class="controls"><label>Presets <select id="presetSel"></select></label></div>
           <div class="blocks" id="blocks"></div>
           <div class="controls" style="margin-top:12px">
             <label>Add <select id="addType"></select></label>
@@ -146,7 +163,9 @@
       const $ = (s) => host.querySelector(s);
 
       // ---- builder ----
-      App.seg($('#presetSeg'), Object.keys(PRESETS).map((k) => ({ label: PRESETS[k].label, value: k })), null, (k) => {
+      const pre = $('#presetSel'), PO = ['five', 'quick', 'first', 'beginner', 'balanced', 'changes', 'strum', 'fingers', 'blues', 'lead', 'speed', 'songs', 'ears', 'reader', 'nights', 'weekend'];
+      pre.innerHTML = '<option value="">Choose a routine</option>' + PO.map((k) => `<option value="${k}">${PRESETS[k].label.replace(/ \d+$/, '')} (${PRESETS[k].blocks.reduce((a, b) => a + b[1], 0)} min)</option>`).join('');
+      pre.addEventListener('change', () => { const k = pre.value; if (!k) return;
         routine = PRESETS[k].blocks.map(([type, mins]) => ({ type, mins })); saveR(); drawBlocks();
       });
       const add = $('#addType');
@@ -244,7 +263,8 @@
         sel.value = id === 'chA' ? cfg.a : cfg.b;
         sel.addEventListener('change', () => { cfg.a = $('#chA').value; cfg.b = $('#chB').value; Store.set('changesPair', cfg); drawPair(); });
       });
-      [['G', 'C'], ['C', 'D'], ['G', 'D'], ['Em', 'C'], ['Am', 'E'], ['D', 'A'], ['Am', 'Dm'], ['C', 'F (mini)'], ['F', 'C'], ['Bm', 'G']].forEach(([a, b]) => {
+      [['G', 'C'], ['C', 'D'], ['G', 'D'], ['Em', 'C'], ['Am', 'E'], ['D', 'A'], ['Am', 'Dm'], ['C', 'F (mini)'], ['F', 'C'], ['Bm', 'G'],
+        ['E', 'A'], ['A', 'E7'], ['G', 'Em'], ['Dm', 'Am'], ['D', 'Bm'], ['E7', 'Am'], ['G7', 'C'], ['A7', 'D'], ['B7', 'Em'], ['Cadd9', 'G'], ['Dsus4', 'D'], ['F', 'Am'], ['F#m', 'D'], ['C#m', 'A'], ['F', 'Bb'], ['Fm', 'C']].forEach(([a, b]) => {
         const chip = App.h(`<button class="chip">${a} ↔ ${b}</button>`);
         chip.addEventListener('click', () => { if (cs.state !== 'idle') return; cfg.a = a; cfg.b = b; $('#chA').value = a; $('#chB').value = b; Store.set('changesPair', cfg); drawPair(); });
         $('#pairs').appendChild(chip);

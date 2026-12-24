@@ -53,9 +53,7 @@ App.register({
       state.frets, (v) => { state.frets = +v; refresh(); });
 
     const sel = host.querySelector('#tuning');
-    Object.keys(Theory.TUNINGS).forEach((k) => {
-      const o = document.createElement('option'); o.value = k; o.textContent = Theory.TUNINGS[k].name; sel.appendChild(o);
-    });
+    Theory.tuningMenu(sel);
     sel.value = state.tuning;
     sel.addEventListener('change', () => {
       state.tuning = sel.value; Store.set('tuning', state.tuning); Theory.setTuning(state.tuning); refresh();

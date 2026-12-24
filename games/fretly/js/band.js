@@ -16,6 +16,20 @@
     soul: { name: 'Soul', sub: 4, kick: 'x......xx.x.....', snare: '....x.......x..g', hat: 'x.x.x.x.x.x.x.O.', bass: B('R . . R . . 3 . 5 . . 5 . . 6 .'), gtr: '....u..u....u...', voice: 'clean', keys: 'x.......x.......', chop: 1 },
     lofi: { name: 'Lo-fi', sub: 4, kick: 'x......x..x.....', snare: '....b.......b...', hat: 'x.o.x.oox.o.x.o.', bass: B('R . . . . . . . . . 5 . . . . .'), gtr: 'A..A..A...A..A..', voice: 'nylon', keys: 'x...............', soft: true },
     metal: { name: 'Heavy', sub: 4, kick: 'x.xxx.xxx.xxx.xx', snare: '....x.......x...', hat: 'r...r...r...r...', bass: B('R . R R R . R R R . R R R . R R'), gtr: 'd.ddd.ddd.ddD...', power: true, voice: 'crunch', keys: '................' },
+    disco: { name: 'Disco', sub: 4, kick: 'x...x...x...x...', snare: '....x.......x...', hat: 'x.O.x.O.x.O.x.O.', bass: B('R . 8 . R . 8 . R . 8 . R . 8 .'), gtr: '..uu..uu..uu..uu', voice: 'clean', keys: 'x.....x...x.....', chop: 0.12 },
+    house: { name: 'House', sub: 4, kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..O...O...O...O.', bass: B('. . R . . . R . . . R . . R . .'), gtr: '....u.......u...', voice: 'clean', keys: 'x..x..x...x.x...', organ: true, chop: 0.16 },
+    hiphop: { name: 'Hip-hop', sub: 4, kick: 'x.....x..x......', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.xo', bass: B('R . . . . . R . . 5 . . . . . .'), gtr: '....u.......u...', voice: 'jazz', keys: 'x.........x.....', chop: 0.3 },
+    punk: { name: 'Punk', sub: 4, kick: 'x.x.....x.x.....', snare: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', bass: B('R . R . R . R . R . R . R . R .'), gtr: 'D.D.D.D.D.D.D.D.', power: true, voice: 'crunch', keys: '................' },
+    altrock: { name: 'Alternative rock', sub: 4, kick: 'x.....x.x.......', snare: '....x.......x...', hat: 'O...O...O...O...', bass: B('R . . R . . R . R . . R . . 5 .'), gtr: 'D..D..D.D..D..D.', power: true, voice: 'crunch', keys: '................' },
+    surf: { name: 'Surf', sub: 4, kick: 'x.......x.x.....', snare: '....x.x.....x...', hat: 'r.r.r.r.r.r.r.r.', bass: B('R . . . 3 . . . 5 . . . 3 . . .'), gtr: 'd.dud.dud.dud.du', voice: 'clean', keys: '................' },
+    ska: { name: 'Ska', sub: 4, kick: '....x.......x...', snare: '....r.......r...', hat: 'x.o.x.o.x.o.x.o.', bass: B('R . . . 3 . . . 5 . . . 6 . . .'), gtr: '..u...u...u...u.', voice: 'clean', keys: '..x...x...x...x.', organ: true, chop: 0.1 },
+    salsa: { name: 'Salsa', sub: 4, kick: '......o.......o.', snare: 'r..r..r...r.r...', hat: 's.sss.sss.sss.ss', bass: B('R . . . . . 5 . . . . . 8 . . .'), gtr: '................', voice: 'nylon', keys: 'x..x..x.x..x..x.', chop: 0.2 },
+    cumbia: { name: 'Cumbia', sub: 4, kick: 'x...x...x...x...', snare: '......r.......r.', hat: 's.sss.sss.sss.ss', bass: B('R . . . 3 . 5 . R . . . 3 . 5 .'), gtr: '..u...u...u...u.', voice: 'nylon', keys: '..x...x...x...x.', organ: true, chop: 0.12 },
+    bluegrass: { name: 'Bluegrass', sub: 4, kick: '................', snare: '....b.......b...', hat: '................', bass: B('R . . . . . . . 5 . . . . . . .'), gtr: 'B...D.DUB...D.DU', voice: 'steel', keys: '................' },
+    slowblues: { name: 'Slow blues, 12/8', sub: 3, kick: 'x....xx.....', snare: '...x.....x..', hat: 'xoxxoxxoxxox', bass: B('R . . R . 3 5 . . 6 . 5'), gtr: 'd..d..d..d..', voice: 'clean', keys: 'x.....x.....', organ: true, chop: 0.4 },
+    gospel: { name: 'Gospel, 12/8', sub: 3, kick: 'x.....x..x..', snare: '...x.....x..', hat: 'r.rr.rr.rr.r', bass: B('R . . 3 . . 5 . . 6 . 5'), gtr: '...u.....u..', voice: 'clean', keys: 'x..x.xx..x.x', organ: true, chop: 0.3 },
+    doowop: { name: 'Doo-wop, 12/8', sub: 3, kick: 'x.....x.....', snare: '...r.....r..', hat: 'xxxxxxxxxxxx', bass: B('R . . . . . 5 . . . . R'), gtr: 'A.AA.AA.AA.A', keys: 'x..x..x..x..', soft: true },
+    jamwaltz: { name: 'Waltz, 3/4', beats: 3, sub: 2, kick: 'x.....', snare: '..b.b.', hat: 's.s.s.', bass: B('R . . . . .'), gtr: 'B.D.D.', keys: 'x.....', soft: true },
     // feels used by the Songbook
     folk: { hidden: true, sub: 2, kick: 'x...x...', snare: '..b...b.', hat: 'ssssssss', bass: B('R . . . 5 . . .'), gtr: 'D.DU.UDU', keys: '........' },
     march: { hidden: true, sub: 2, kick: 'x...x...', snare: '..x...xg', hat: '........', bass: B('R . 5 . R . 5 .'), gtr: 'D...D...', keys: 'x...x...', soft: true },
@@ -33,8 +47,8 @@
     voicing(name) { const p = ChordGen.parse(name); return p && p.qid ? ChordGen.best(p.root, p.qid) : null; },
     bassMidi(name, tok) {
       const p = ChordGen.parse(name); if (!p) return null;
-      const root = 28 + (((p.bass != null && tok === 'R' ? p.bass : p.root) - 4 + 12) % 12), minor = /^(min|m7|m6|m7b5|dim)$/.test(p.qid);
-      return root + { R: 0, 3: minor ? 3 : p.qid === 'sus4' ? 5 : p.qid === '5' ? 7 : 4, 5: p.qid === 'dim' || p.qid === 'm7b5' ? 6 : 7, 6: minor ? 10 : 9, b7: 10, 8: 12 }[tok];
+      const root = 28 + (((p.bass != null && tok === 'R' ? p.bass : p.root) - 4 + 12) % 12), minor = /^(min|m7|m6|m7b5|dim|dim7|mmaj7|madd9|m9|m11)$/.test(p.qid);
+      return root + { R: 0, 3: minor ? 3 : p.qid === 'sus4' || p.qid === '7sus4' ? 5 : p.qid === '5' ? 7 : 4, 5: /^(dim|dim7|m7b5)$/.test(p.qid) ? 6 : /^(aug|7s5)$/.test(p.qid) ? 8 : 7, 6: minor ? 10 : 9, b7: 10, 8: 12 }[tok];
     },
     /** keyboard voicing around middle C */
     keysMidi(name) { const p = ChordGen.parse(name); if (!p || !p.qid) return []; return ChordGen.q(p.qid).iv.map((i) => { let m = 48 + ((p.root + i) % 12); while (m < 55) m += 12; return m; }).sort((a, b) => a - b); },

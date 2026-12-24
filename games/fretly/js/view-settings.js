@@ -70,7 +70,7 @@
       // custom tuning
       let cur = (Theory.TUNINGS.custom.midi || STD).slice();
       const preset = $('#preset');
-      Object.keys(Theory.TUNINGS).filter((k) => k !== 'custom').forEach((k) => { const o = document.createElement('option'); o.value = k; o.textContent = Theory.TUNINGS[k].name; preset.appendChild(o); });
+      Theory.tuningMenu(preset, 'custom');
       preset.value = '';
       preset.addEventListener('change', () => { cur = Theory.TUNINGS[preset.value].midi.slice(); drawT(); });
       function drawT() {

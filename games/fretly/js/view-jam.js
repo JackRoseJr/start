@@ -58,7 +58,7 @@
 
   App.register({
     id: 'jam', title: 'Jam', icon: '', order: 4.5,
-    blurb: `Play along with ${SONGS.length} drum, bass and guitar backing tracks in twelve styles.`,
+    blurb: `Play along with ${SONGS.length} drum, bass and guitar backing tracks in ${Object.keys(STYLES).filter((k) => !STYLES[k].hidden).length} styles.`,
     mount(host) {
       Theory.setTuning('standard');
       const progress = Store.get('progress', {}); progress.jam = true; Store.set('progress', progress);
@@ -189,7 +189,7 @@
       });
 
       function loadSong() {
-        styleSel.value = cur.style; bpm.value = cur.bpm; $('#bpmVal').textContent = cur.bpm;
+        drawBeatDots(); styleSel.value = cur.style; bpm.value = cur.bpm; $('#bpmVal').textContent = cur.bpm;
         $('#title').value = cur.title; $('#chartTxt').value = cur.chart;
         Store.set('jamDraft', cur);
         drawSongSel(); drawAll();
@@ -286,7 +286,7 @@
         if (!bars.length) return;
         Audio2.ensure();
         const S = STYLES[cur.style];
-        const spb = S.sub * 4;
+        const spb = S.sub * (S.beats || 4);
         const [lo, hi] = loopRange();
         let bar = startBar >= lo && startBar <= hi ? startBar : lo;
         const ci = opts.countIn ? spb : 0;
@@ -323,7 +323,7 @@
           },
         });
       }
-      function drawBeatDots() { const b = $('#beats'); b.innerHTML = ''; for (let i = 0; i < 4; i++) b.appendChild(App.h(`<span class="mb${i === 0 ? ' acc' : ''}">${i + 1}</span>`)); }
+      function drawBeatDots() { const b = $('#beats'), n = STYLES[cur.style].beats || 4; b.innerHTML = ''; for (let i = 0; i < n; i++) b.appendChild(App.h(`<span class="mb${i === 0 ? ' acc' : ''}">${i + 1}</span>`)); }
       function showBeat(beat, _t, label) {
         host.querySelectorAll('#beats .mb').forEach((e, i) => e.classList.toggle('now', i === beat));
         if (label === 'Count-in') { $('#nowSec').textContent = 'Count-in…'; }
