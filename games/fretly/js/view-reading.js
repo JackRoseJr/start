@@ -7,6 +7,13 @@
     ee: [N(6), N(6)], er_e: [R(6), N(6)], e_er: [N(6), R(6)],
     ssss: [N(3), N(3), N(3), N(3)], ess: [N(6), N(3), N(3)], sse: [N(3), N(3), N(6)],
     dq_e: [N(18), N(6)], de_s: [N(9), N(3)], trip: [N(4), N(4), N(4)],
+    e_q_e: [N(6), N(12), N(6)], ses: [N(3), N(6), N(3)], s_de: [N(3), N(9)],
+    rsss: [R(3), N(3), N(3), N(3)], ssrs: [N(3), N(3), R(3), N(3)], er_ss: [R(6), N(3), N(3)], ss_er: [N(3), N(3), R(6)],
+    shuf: [N(8), N(4)], rtt: [R(4), N(4), N(4)], trt: [N(4), R(4), N(4)],
+    qtrip: [Object.assign(N(8), { c: '1' }), Object.assign(N(8), { c: '2' }), Object.assign(N(8), { c: '3' })],
+    dh: [N(36)], e_e_q: [N(6), N(6), N(12)],
+    // six-eight: a big beat is three eighths
+    dq: [N(18)], dqr: [R(18)], eee: [N(6), N(6), N(6)], q_e: [N(12), N(6)], e_q: [N(6), N(12)], ree: [R(6), N(6), N(6)], essee: [N(6), N(3), N(3), N(6)], ssee: [N(3), N(3), N(6), N(6)], de_s_e: [N(9), N(3), N(6)],
   };
   const LEVELS = [
     { id: 1, title: 'Quarter notes & rests', blocks: ['q', 'q', 'q', 'qr'], learn: [['q', 'Quarter note', '1 beat'], ['qr', 'Quarter rest', '1 beat of silence']],
@@ -23,50 +30,80 @@
       text: 'A <b>dot</b> adds half the note\'s value. A dotted quarter lasts 1½ beats, so the next note lands on a "+". Very common in pop and rock.' },
     { id: 7, title: 'Triplets', blocks: ['q', 'ee', 'trip', 'trip', 'qr'], learn: [['trip', 'Eighth-note triplet', '3 even notes in 1 beat']],
       text: 'A <b>triplet</b> squeezes three even notes into one beat. Count "<b>1-trip-let, 2-trip-let</b>". It feels rounder and rolling compared to straight eighths.' },
+    { id: 8, title: 'Offbeat quarters', blocks: ['q', 'ee', 'e_q_e', 'e_q_e', 'qr'], learn: [['e_q_e', 'Eighth, quarter, eighth', '"1 +  (2)  +"']],
+      text: 'An eighth, then a quarter that starts on the "+" and rings <b>across</b> the next beat. Tap your foot on the 2 even though nothing is played there. This is the heartbeat of pop and Latin rhythm guitar.' },
+    { id: 9, title: 'Sixteenth syncopation', blocks: ['q', 'ee', 'ses', 'ses', 'ssss'], learn: [['ses', 'Sixteenth, eighth, sixteenth', '"1 e . a"']],
+      text: 'Short, long, short, all inside one beat. Count "<b>1 e (+) a</b>" and leave the "+" silent. Funk and samba are full of it.' },
+    { id: 10, title: 'The snap', blocks: ['q', 'ee', 's_de', 's_de', 'de_s'], learn: [['s_de', 'Sixteenth + dotted eighth', '"1 e" (short-long)'], ['de_s', 'Dotted eighth + sixteenth', '"1 . . a" (long-short)']],
+      text: 'Turn long-short round and you get <b>short-long</b>, known as the Scotch snap. The first note is on the beat, but only just.' },
+    { id: 11, title: 'Sixteenth rests', blocks: ['q', 'ee', 'rsss', 'er_ss', 'ss_er', 'ssrs'], learn: [['rsss', 'Rest, then three', '"(1) e + a"'], ['er_ss', 'Eighth rest + two', '"(1) + a"'], ['ss_er', 'Two, then rest', '"1 e"'], ['ssrs', 'Gap on the "+"', '"1 e a"']],
+      text: 'Now the sixteenths have holes in them. Keep all four syllables going in your head and only play the ones with a note.' },
+    { id: 12, title: 'Shuffle and broken triplets', blocks: ['q', 'trip', 'shuf', 'shuf', 'trt', 'rtt'], learn: [['shuf', 'Quarter + eighth in a triplet', '"1 . let" (the shuffle)'], ['trt', 'Triplet with a gap', '"1 . let", but short'], ['rtt', 'Rest, then two', '"(1) trip let"']],
+      text: 'Take a triplet and leave out the middle, and you have the <b>shuffle</b>. Blues, swing and early rock and roll all live here.' },
+    { id: 13, title: 'Quarter-note triplets', blocks: ['q', 'ee', 'qtrip', 'qtrip', 'h'], learn: [['qtrip', 'Quarter-note triplet', '3 even notes across 2 beats']],
+      text: 'Three even notes spread over <b>two</b> beats. Only the first one lands on a beat, so it feels as if the song slows down. Listen first, then join in.' },
+    { id: 14, title: 'Three-four time', bar: 36, blocks: ['q', 'q', 'h', 'ee', 'dh', 'qr'], learn: [['dh', 'Dotted half note', '3 beats: a full bar'], ['h', 'Half note', '2 beats']],
+      text: 'In <b>3/4</b> every bar has three beats: <b>one</b>-two-three, <b>one</b>-two-three. It is the time of waltzes and many folk songs. Lean on the one.' },
+    { id: 15, title: 'Busy three-four', bar: 36, blocks: ['q', 'ee', 'ee', 'dq_e', 'de_s', 'ess'], learn: [['dq_e', 'Dotted quarter + eighth', '1½ beats + ½ beat'], ['ess', 'Eighth + two sixteenths', '"1 + a"']],
+      text: 'The same three beats with eighths, sixteenths and dots. Keep the one strong so you never lose the bar.' },
+    { id: 16, title: 'Six-eight time', bar: 36, beat: 18, blocks: ['dq', 'eee', 'eee', 'q_e', 'dqr'], learn: [['dq', 'Dotted quarter', '1 big beat'], ['eee', 'Three eighths', '1 big beat'], ['q_e', 'Quarter + eighth', 'long-short']],
+      text: 'Count six quick eighths but feel <b>two big beats</b>: <b>1</b> 2 3 <b>4</b> 5 6. The click and the tempo follow the big beats. Jigs, lullabies and slow rock ballads use it.' },
+    { id: 17, title: 'Busy six-eight', bar: 36, beat: 18, blocks: ['q_e', 'eee', 'e_q', 'ree', 'essee', 'ssee', 'de_s_e'], learn: [['de_s_e', 'Dotted eighth, sixteenth, eighth', 'the lilt of a slow jig'], ['e_q', 'Eighth + quarter', 'short-long'], ['essee', 'Sixteenths in the middle', '"1 2 + 3"']],
+      text: 'Sixteenths and turned-round rhythms inside the rolling two. If you get lost, listen for the big beats and jump back in.' },
+    { id: 18, title: 'Five-four time', bar: 60, blocks: ['q', 'ee', 'ee', 'h', 'dq_e', 'qr'], learn: [['q', 'Quarter note', '1 of 5 beats'], ['ee', 'Two eighths', '½ beat each']],
+      text: 'Five beats in a bar. Most tunes in <b>5/4</b> feel like a three and a two stuck together: <b>1</b> 2 3 <b>4</b> 5. Count out loud until it stops feeling lopsided.' },
+    { id: 19, title: 'Everything in four', blocks: ['q', 'ee', 'er_e', 'ssss', 'ess', 'sse', 'dq_e', 'de_s', 'trip', 'e_q_e', 'ses', 'qr'], learn: [['e_q_e', 'Offbeat quarter', '"1 + (2) +"'], ['ses', 'Sixteenth syncopation', '"1 e . a"'], ['trip', 'Triplet', '3 in 1 beat']],
+      text: 'All the rhythms so far, shuffled together. Look one beat ahead of where you are playing.' },
+    { id: 20, title: 'Sight-reading test', bars: 4, blocks: ['q', 'ee', 'er_e', 'ssss', 'ess', 'sse', 'dq_e', 'de_s', 'trip', 'e_q_e', 'ses', 'rsss', 's_de', 'h', 'qr'], learn: [['dq_e', 'Dotted quarter + eighth', '1½ + ½'], ['s_de', 'The snap', 'short-long'], ['rsss', 'Rest, then three', '"(1) e + a"']],
+      text: 'Four bars instead of two, with everything in play. Read it through once in silence, pick a tempo you can hold to the end, and go.' },
   ];
+  const SIG = (L) => (L.beat === 18 ? '6/8' : `${(L.bar || 48) / 12}/4`);
 
   function generate(level) {
     const L = LEVELS[level - 1];
     for (let tries = 0; tries < 200; tries++) {
-      const bars = [];
-      for (let b = 0; b < 2; b++) {
-        const ev = []; let beat = 0;
-        while (beat < 4) {
+      const bars = [], full = L.bar || 48, unit = L.beat || 12;
+      for (let b = 0; b < (L.bars || 2); b++) {
+        const ev = []; let at = 0;
+        while (at < full) {
           const key = L.blocks[Math.floor(Math.random() * L.blocks.length)];
-          const blk = B[key]; const len = blk.reduce((a, e) => a + e.d, 0) / 12;
-          if (beat + len > 4) continue;
-          if (len === 2 && beat % 2) continue; // half notes / dotted quarters start on beats 1 or 3
-          if (len === 4 && beat !== 0) continue;
+          const blk = B[key]; const len = blk.reduce((a, e) => a + e.d, 0) / unit, beat = at / unit;
+          if (at + len * unit > full) continue;
+          if (len === 2 && full === 48 && beat % 2) continue; // half notes / dotted quarters start on beats 1 or 3
+          if (len >= 3 && beat !== 0) continue;
           blk.forEach((e) => ev.push(Object.assign({}, e)));
-          beat += len;
+          at += len * unit;
         }
         bars.push(ev);
       }
       const notes = bars.flat().filter((e) => !e.rest).length;
-      const usesNew = level === 1 || bars.flat().length !== notes || bars.some((bar) => bar.some((e) => e.d % 12 || e.d > 12));
+      const usesNew = level === 1 || L.bar || bars.flat().length !== notes || bars.some((bar) => bar.some((e) => e.d % 12 || e.d > 12));
       if (notes >= 3 && usesNew && !bars.some((bar) => bar.every((e) => e.rest))) return bars;
     }
-    return [[N(12), N(12), N(12), N(12)], [N(12), N(12), N(12), N(12)]];
+    return [0, 1].map(() => Array.from({ length: (L.bar || 48) / (L.beat || 12) }, () => N(L.beat || 12)));
   }
 
   // ---- notation drawing ----
   const NS = 'http://www.w3.org/2000/svg';
   const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-  const COUNT = (tick) => { const b = Math.floor(tick / 12) + 1, r = tick % 12; return r === 0 ? String(b) : r === 3 ? 'e' : r === 6 ? '+' : r === 9 ? 'a' : r === 4 ? 'trip' : r === 8 ? 'let' : '·'; };
+  const COUNT = (tick, beat) => {
+    if (beat === 18) return tick % 6 ? (tick % 6 === 3 ? '+' : '·') : String(tick / 6 + 1);
+    const b = Math.floor(tick / 12) + 1, r = tick % 12; return r === 0 ? String(b) : r === 3 ? 'e' : r === 6 ? '+' : r === 9 ? 'a' : r === 4 ? 'trip' : r === 8 ? 'let' : '·'; };
   /** draws one bar; returns array of {x, tick} for each event (for highlighting) */
   function drawBar(svg, ev, x0, w, opts) {
-    const LINE = 62, HEAD = 62, STEM = 28;
+    const LINE = 62, HEAD = 62, STEM = 28, full = opts.bar || 48, unit = opts.beat || 12;
+    if (opts.sig) opts.sig.split('/').forEach((n, i) => { const t = mk('text', { x: x0 + 10, y: LINE - 4 + i * 20, 'text-anchor': 'middle', class: 'rn-sig' }, svg); t.textContent = n; });
     mk('line', { x1: x0, x2: x0 + w, y1: LINE, y2: LINE, class: 'rn-line' }, svg);
     mk('line', { x1: x0 + w, x2: x0 + w, y1: LINE - 24, y2: LINE + 24, class: 'rn-bar' }, svg);
-    const pad = 22, usable = w - pad * 2;
+    const pad = 22, left = opts.sig ? 38 : pad, usable = w - pad - left;
     const xs = []; let tick = 0;
-    ev.forEach((e) => { xs.push({ x: x0 + pad + (tick / 48) * usable, tick, e }); tick += e.d; });
+    ev.forEach((e) => { xs.push({ x: x0 + left + (tick / full) * usable, tick, e }); tick += e.d; });
     // beam groups: consecutive non-rest notes shorter than a beat inside the same beat (or dotted pairs)
     const groups = []; let cur = [];
     xs.forEach((p, i) => {
-      const beam = !p.e.rest && p.e.d < 12;
-      const beatOf = Math.floor(p.tick / 12);
-      if (beam && cur.length && Math.floor(cur[0].tick / 12) === beatOf) cur.push(p);
+      const beam = !p.e.rest && p.e.d < 12 && p.e.d !== 8; // 8 = a quarter note inside a triplet
+      const beatOf = Math.floor(p.tick / unit);
+      if (beam && cur.length && Math.floor(cur[0].tick / unit) === beatOf) cur.push(p);
       else { if (cur.length) groups.push(cur); cur = beam ? [p] : []; }
       if (!beam && cur.length) { groups.push(cur); cur = []; }
       if (i === xs.length - 1 && cur.length) groups.push(cur);
@@ -78,21 +115,23 @@
       const { e, x } = p;
       if (e.rest) {
         if (e.d === 12) mk('path', { d: `M${x - 3},${LINE - 16} l7,8 l-6,6 l7,8 c-6,-3 -9,1 -5,7`, class: 'rn-rest' }, g);
-        else if (e.d === 6) { mk('circle', { cx: x - 2, cy: LINE - 6, r: 3, class: 'rn-fill' }, g); mk('path', { d: `M${x - 2},${LINE - 5} q5,2 7,-3 l-6,18`, class: 'rn-rest' }, g); }
+        else if (e.d === 18) { mk('path', { d: `M${x - 3},${LINE - 16} l7,8 l-6,6 l7,8 c-6,-3 -9,1 -5,7`, class: 'rn-rest' }, g); mk('circle', { cx: x + 11, cy: LINE - 4, r: 2.2, class: 'rn-fill' }, g); }
+        else if (e.d === 3) { mk('path', { d: `M${x - 2},${LINE - 8} q5,2 8,-3 l-8,26 M${x - 4},${LINE + 1} q5,2 7,-3`, class: 'rn-rest' }, g); [[x - 2, LINE - 9], [x - 4, LINE]].forEach(([a, b]) => mk('circle', { cx: a, cy: b, r: 2.8, class: 'rn-fill' }, g)); }
+        else if (e.d === 6 || e.d === 4) { mk('circle', { cx: x - 2, cy: LINE - 6, r: 3, class: 'rn-fill' }, g); mk('path', { d: `M${x - 2},${LINE - 5} q5,2 7,-3 l-6,18`, class: 'rn-rest' }, g); }
         else if (e.d === 24) mk('rect', { x: x - 7, y: LINE - 6, width: 14, height: 6, class: 'rn-fill' }, g);
         else mk('rect', { x: x - 7, y: LINE, width: 14, height: 6, class: 'rn-fill' }, g);
       } else {
         const hollow = e.d >= 24;
         mk('ellipse', { cx: x, cy: HEAD, rx: 7, ry: 5, transform: `rotate(-20 ${x} ${HEAD})`, class: hollow ? 'rn-hollow' : 'rn-fill' }, g);
-        if (e.d === 18 || e.d === 9) mk('circle', { cx: x + 12, cy: HEAD - 2, r: 2.2, class: 'rn-fill' }, g);
+        if (e.d === 18 || e.d === 9 || e.d === 36) mk('circle', { cx: x + 12, cy: HEAD - 2, r: 2.2, class: 'rn-fill' }, g);
         if (e.d < 48) mk('line', { x1: x + 6, x2: x + 6, y1: HEAD - 2, y2: HEAD - STEM - 6, class: 'rn-stem' }, g);
-        if (!beamed.has(p) && e.d < 12) {
+        if (!beamed.has(p) && e.d < 12 && e.d !== 8) {
           const flags = e.d <= 3 ? 2 : 1;
           for (let f = 0; f < flags; f++) mk('path', { d: `M${x + 6},${HEAD - STEM - 6 + f * 7} q9,6 5,16`, class: 'rn-flag' }, g);
         }
       }
-      const t = mk('text', { x, y: LINE + 36, 'text-anchor': 'middle', class: 'rn-count' + (p.tick % 12 === 0 ? ' beat' : '') }, g);
-      t.textContent = opts.counts ? COUNT(p.tick) : '';
+      const t = mk('text', { x, y: LINE + 36, 'text-anchor': 'middle', class: 'rn-count' + (p.tick % unit === 0 ? ' beat' : '') }, g);
+      t.textContent = opts.counts ? (e.rest && e.d < 12 ? `(${COUNT(p.tick, unit)})` : e.c || COUNT(p.tick, unit)) : '';
     });
     groups.filter((g) => g.length > 1).forEach((gp) => {
       const y = HEAD - STEM - 6, xa = gp[0].x + 6, xb = gp[gp.length - 1].x + 6;
@@ -107,17 +146,28 @@
       });
       if (gp.every((p) => p.e.d === 4)) { const tt = mk('text', { x: (xa + xb) / 2, y: y - 6, 'text-anchor': 'middle', class: 'rn-trip' }, svg); tt.textContent = '3'; }
     });
+    // broken and quarter-note triplets get a bracket with a 3 instead of a beam
+    for (let i = 0; i < xs.length; i++) {
+      const p = xs[i]; if (![4, 8].includes(p.e.d)) continue;
+      const wide = p.e.d === 8 && xs[i + 1] && xs[i + 1].e.d === 8, span = wide ? 24 : 12, g = xs.filter((q) => q.tick >= p.tick && q.tick < p.tick + span);
+      i += g.length - 1; if (g.every((q) => beamed.has(q))) continue;
+      const a = g[0].x - 4, b = g[g.length - 1].x + 12, y = HEAD - STEM - 14, m = (a + b) / 2;
+      mk('path', { d: `M${a},${y + 5} V${y} H${m - 7} M${m + 7},${y} H${b} V${y + 5}`, class: 'rn-brk' }, svg);
+      const t3 = mk('text', { x: m, y: y + 4, 'text-anchor': 'middle', class: 'rn-trip' }, svg); t3.textContent = '3';
+    }
     return xs;
   }
 
   App.register({
     id: 'reading', title: 'Read Rhythm', icon: '', order: 4.2,
-    blurb: 'Learn to read and count rhythms: quarters to triplets, with tap-along drills.',
+    blurb: `Learn to read and count rhythms in ${LEVELS.length} levels, from quarter notes to 5/4, with tap-along drills.`,
     mount(host) {
       const progress = Store.get('progress', {}); progress.reading = true; Store.set('progress', progress);
       const best = Store.get('readingBest', {});
       const st = Object.assign({ level: 1, bpm: 70, counts: true, swing: false, guide: true }, Store.get('readingOpts', {}));
       const save = () => Store.set('readingOpts', { level: st.level, bpm: st.bpm, counts: st.counts, swing: st.swing, guide: st.guide });
+      if (!LEVELS[st.level - 1]) st.level = 1;
+      const lvl = () => LEVELS[st.level - 1];
       let bars = generate(st.level), marks = [], mode = null, expected = [], score = null;
 
       host.appendChild(App.h(`<div>
@@ -165,23 +215,23 @@
       function drawLesson() {
         const L = LEVELS[st.level - 1];
         const el = $('#lesson');
-        el.innerHTML = `<div class="tag">Level ${L.id} of ${LEVELS.length}</div><h2 style="margin-top:.4em">${L.title}</h2><p class="lt" style="color:var(--text);opacity:.9">${L.text}</p><div class="legend" id="legend"></div>`;
+        el.innerHTML = `<div class="tag">Level ${L.id} of ${LEVELS.length}${L.bar ? ` · ${SIG(L)}` : ''}</div><h2 style="margin-top:.4em">${L.title}</h2><p class="lt" style="color:var(--text);opacity:.9">${L.text}</p><div class="legend" id="legend"></div>`;
         L.learn.forEach(([key, name, desc]) => {
           const card = App.h(`<button class="legend-item"><div class="lg-svg"></div><b>${name}</b><span>${desc}</span></button>`);
           const svg = mk('svg', { viewBox: '0 0 150 110', class: 'rn-svg mini' }, card.querySelector('.lg-svg'));
           const ev = B[key].map((e) => Object.assign({}, e));
           const len = ev.reduce((a, e) => a + e.d, 0);
-          drawBar(svg, ev, 0, 44 + (110 * 48) / len, { counts: true });
+          drawBar(svg, ev, 0, 44 + (110 * 48) / len, { counts: true, beat: L.beat });
           card.addEventListener('click', () => playEvents([ev], false, true));
           el.querySelector('#legend').appendChild(card);
         });
-        $('#swingL').hidden = st.level < 3;
+        $('#swingL').hidden = !canSwing();
       }
       function drawNotation() {
         const box = $('#notation'); box.innerHTML = ''; marks = [];
-        bars.forEach((ev) => {
-          const svg = mk('svg', { viewBox: '0 0 360 110', class: 'rn-svg', role: 'img', 'aria-label': 'Rhythm notation' }, box);
-          marks.push(...drawBar(svg, ev, 6, 348, { counts: st.counts }));
+        bars.forEach((ev, i) => {
+          const L = lvl(), svg = mk('svg', { viewBox: '0 0 360 110', class: 'rn-svg', role: 'img', 'aria-label': 'Rhythm notation' }, box);
+          marks.push(...drawBar(svg, ev, 6, 348, { counts: st.counts, bar: L.bar, beat: L.beat, sig: i === 0 ? SIG(L) : '' }));
         });
         const r = best[st.level];
         $('#rStats').innerHTML = `<span>Level best <b>${r != null ? r + '%' : '–'}</b></span><span>Pass mark <b>80%</b></span>`;
@@ -189,11 +239,12 @@
       function drawAll() { drawLevels(); drawLesson(); drawNotation(); }
 
       // ---- timing ----
+      const canSwing = () => st.level >= 3 && st.level <= 7;
       function onsets(barsList) {
         const out = []; let t = 0;
-        barsList.forEach((ev) => ev.forEach((e, i) => {
+        barsList.forEach((ev) => ev.forEach((e) => {
           let at = t;
-          if (st.swing && st.level >= 3 && at % 12 === 6 && e.d === 6 && (i === 0 || true)) at += 2;
+          if (st.swing && canSwing() && at % 12 === 6 && e.d === 6) at += 2;
           if (!e.rest) out.push({ tick: at, idx: out.length, mark: null });
           t += e.d;
         }));
@@ -208,20 +259,21 @@
       function playEvents(barsList, tap, short) {
         Audio2.ensure(); stop();
         const ons = onsets(barsList);
-        const total = barsList.length * 48;
-        const ci = short ? 0 : 48;
+        const full = lvl().bar || 48, unit = lvl().beat || 12;
+        const total = short ? barsList[0].reduce((a, e) => a + e.d, 0) : barsList.length * full;
+        const ci = short ? 0 : full;
         // map onset ticks -> mark index (one mark per event)
         let ei = 0, tt = 0; const evStart = [];
         barsList.forEach((ev) => ev.forEach((e) => { evStart.push({ tick: tt, rest: e.rest, i: ei++ }); tt += e.d; }));
         mode = tap ? 'tap' : 'listen';
         if (tap) { expected = []; score = { P: 0, G: 0, O: 0, M: 0, X: 0 }; $('#rTl').querySelectorAll('.tl-dot').forEach((d) => d.remove()); tally(); judge(st.level ? 'Count-in…' : '', ''); }
         (tap ? $('#tapGo') : $('#listen')).textContent = '■ Stop';
-        const sub = 12;
+        const sub = unit; // the tempo counts beats: quarters, or dotted quarters in 6/8
         Audio2.transport.start({
           bpm: st.bpm, sub,
           onStep(step, t) {
             if (step < ci) {
-              if (step % 12 === 0) Audio2.click(t, step === 0);
+              if (step % unit === 0) Audio2.click(t, step === 0);
               return;
             }
             const k = step - ci;
@@ -229,7 +281,7 @@
               if (k === total) setTimeout(() => { if (mode) finish(tap); }, Audio2.transport.delayFor(t) + 250);
               return;
             }
-            if (k % 12 === 0 && !short) Audio2.click(t, k % 48 === 0, true);
+            if (k % unit === 0 && !short) Audio2.click(t, k % full === 0, true);
             if (tap && k === 0) setTimeout(() => judge('Go!', ''), Audio2.transport.delayFor(t));
             const on = ons.find((o) => o.tick === k);
             if (on) {
@@ -237,7 +289,7 @@
               if (!tap || st.guide) Audio2.pluck(52, t, tap ? 0.25 : 0.5);
               if (tap) expected.push({ t, hit: false });
             }
-            const ev = evStart.find((e) => e.tick === k || (st.swing && st.level >= 3 && e.tick + 2 === k && e.tick % 12 === 6));
+            const ev = evStart.find((e) => e.tick === k || (st.swing && canSwing() && e.tick + 2 === k && e.tick % 12 === 6));
             if (ev && !short) setTimeout(() => { if (mode) highlight(ev.i); }, Audio2.transport.delayFor(t));
             if (tap) {
               const c = Audio2.ctx.currentTime;

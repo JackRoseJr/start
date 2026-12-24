@@ -7,10 +7,12 @@
   const KEYS = {
     major: { deg: [0, 2, 4, 5, 7, 9, 11], tri: ['maj', 'min', 'min', 'maj', 'maj', 'min', 'dim'], sev: ['maj7', 'm7', 'm7', 'maj7', '7', 'm7', 'm7b5'],
       rn: ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], rn7: ['Imaj7', 'ii7', 'iii7', 'IVmaj7', 'V7', 'vi7', 'viiø7'],
-      progs: [['I – IV – V', [0, 3, 4, 0]], ['I – V – vi – IV', [0, 4, 5, 3]], ['ii – V – I', [1, 4, 0, 0]], ['vi – IV – I – V', [5, 3, 0, 4]]] },
+      progs: [['I – IV – V', [0, 3, 4, 0]], ['I – V – vi – IV', [0, 4, 5, 3]], ['ii – V – I', [1, 4, 0, 0]], ['vi – IV – I – V', [5, 3, 0, 4]],
+        ['I – vi – IV – V', [0, 5, 3, 4]], ['I – IV – vi – V', [0, 3, 5, 4]], ['I – iii – IV – V', [0, 2, 3, 4]], ['IV – I – V – vi', [3, 0, 4, 5]], ['IV – V – iii – vi', [3, 4, 2, 5]], ['I – ii – IV – V', [0, 1, 3, 4]], ['iii – vi – ii – V', [2, 5, 1, 4]], ['I – V – vi – iii – IV – I – IV – V', [0, 4, 5, 2, 3, 0, 3, 4]]] },
     minor: { deg: [0, 2, 3, 5, 7, 8, 10], tri: ['min', 'dim', 'maj', 'min', 'min', 'maj', 'maj'], sev: ['m7', 'm7b5', 'maj7', 'm7', 'm7', 'maj7', '7'],
       rn: ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'], rn7: ['i7', 'iiø7', 'IIImaj7', 'iv7', 'v7', 'VImaj7', 'VII7'],
-      progs: [['i – iv – v', [0, 3, 4, 0]], ['i – VI – III – VII', [0, 5, 2, 6]], ['i – VII – VI – VII', [0, 6, 5, 6]], ['i – iv – VII – III', [0, 3, 6, 2]]] },
+      progs: [['i – iv – v', [0, 3, 4, 0]], ['i – VI – III – VII', [0, 5, 2, 6]], ['i – VII – VI – VII', [0, 6, 5, 6]], ['i – iv – VII – III', [0, 3, 6, 2]],
+        ['i – VI – VII – i', [0, 5, 6, 0]], ['i – III – VII – VI', [0, 2, 6, 5]], ['i – v – VI – iv', [0, 4, 5, 3]], ['i – VII – VI – v', [0, 6, 5, 4]], ['VI – VII – i – III', [5, 6, 0, 2]], ['iv – VII – III – VI', [3, 6, 2, 5]], ['i – iv – VI – VII', [0, 3, 5, 6]], ['i – iv – VII – III – VI – iv – v – i', [0, 3, 6, 2, 5, 3, 4, 0]]] },
   };
   const midiOf = (v, capo) => Chords.midi(v).map((m) => m + (capo || 0));
 

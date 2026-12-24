@@ -1,4 +1,4 @@
-/* 500 more backing tracks for the Jam station, all original.
+/* More backing tracks for the Jam station, all original.
  * "# style" starts a style (names from band.js). Then one track per line: title | tempo | level (B, I, A) | chart, with " / " between the chart's lines. */
 (function () {
   const TEXT = `
@@ -513,7 +513,189 @@ Doomsday Clock | 166 | A | Riff: F#5 A5 E5 B5 x2 / Chorus: F#5 E5 G5 F#5 x2 / Br
 Black Banner | 152 | I | Riff: C5 C5 F5 F5 x2 / Chorus: C5 F5 Bb5 Eb5 x2
 Undertow King | 116 | B | Riff: A5 D5 G5 C5 x2 / Chorus: A5 G5 A5 E5 x2
 Skull Island Ferry | 138 | I | Riff: A5 C5 D5 E5 x2 / Chorus: A5 A5 G5 F5 x2 / Bridge: A5 E5 D5 E5
-Last Fortress | 136 | I | Riff: B5 D5 E5 G5 x2 / Chorus: B5 G5 D5 F#5 x2`;
+Last Fortress | 136 | I | Riff: B5 D5 E5 G5 x2 / Chorus: B5 G5 D5 F#5 x2
+# disco
+Mirror Tiles | 122 | I | Verse: Dm C Gm Dm x2 / Chorus: Dm Gm Am Dm x2 / Bridge: Dm Gm C Dm
+Saturday Sequins | 116 | A | Verse: Gmaj7 Gm F#m7 Bm7 x2 / Chorus: D Bm F#m A x2
+Roller Rink | 114 | B | Verse: Am Em D C x2 / Chorus: G C Am C x2
+White Suit | 120 | I | Verse: Em Em Am B x2 / Chorus: Em C D D x2 / Bridge: Em C D Em
+Glitter Shoes | 126 | I | Verse: F Gm Dm Bb x2 / Chorus: Dm C Gm Bb x2
+Light-Up Floor | 114 | B | Verse: C Em G Am x2 / Chorus: C F G F x2
+Coat Check | 116 | I | Verse: Em D C B x2 / Chorus: Em G C D x2 / Bridge: Em D C D
+Last Bus Home | 120 | I | Verse: Em Bm Em D x2 / Chorus: Em C D D x2
+Velvet Jumpsuit | 114 | I | Verse: Em Bm F# Bm x2 / Chorus: Bm F# Em F# x2
+Midnight Fountain | 118 | I | Verse: Bm D Em F# x2 / Chorus: Bm Bm G A x2 / Bridge: Bm A Em Bm
+Champagne Socks | 116 | B | Verse: C Em D Am x2 / Chorus: C D Em G x2
+Neon Staircase | 112 | I | Verse: G F#m Em D x2 / Chorus: D Em G A x2
+# house
+Warehouse Dawn | 128 | I | Loop: Eb Cm Gm D x2 / Lift: Gm Cm Bb F x2 / Break: Gm Dm Eb Cm
+Filter Sweep | 118 | I | Loop: Em7 A7 Dmaj7 Gmaj7 x2 / Lift: D G D7 G x2
+Sunrise Set | 120 | I | Loop: Dm7 Am7 Dm7 Am7 x2 / Lift: Bb Gm Dm A x2
+Basement Fog | 124 | I | Loop: D Em G A x2 / Lift: D G A Em x2 / Break: D G Bm F#m
+Strobe | 122 | I | Loop: Em7 Ebmaj7 Dm7 G7 x2 / Lift: C F Em G x2
+Piano Loop | 126 | I | Loop: Cm7 Cm7 Abmaj7 Abmaj7 x2 / Lift: Cm Ab Eb G x2
+Night Shift Nine | 126 | I | Loop: Eb F Gm Bb x2 / Lift: Gm F Cm Eb x2 / Break: Gm F Cm Gm
+Elevator Up | 128 | I | Loop: Em Am B B x2 / Lift: Em C G D x2
+Open Air | 118 | I | Loop: Gm F Eb D x2 / Lift: Gm Cm Bb F x2
+Second Room | 124 | I | Loop: Cm Bb Eb Ab x2 / Lift: Eb Bb Cm Ab x2 / Break: Cm Fm Ab Bb
+Afterparty Toast | 118 | I | Loop: Dm7 Am7 Bbmaj7 C7 x2 / Lift: F F C Bb x2
+Glow Stick | 124 | I | Loop: F F C C x2 / Lift: F Gm Dm Bb x2
+# hiphop
+Corner Bodega | 90 | I | Loop: Em Am D Em x2 / Hook: Em D G Am x2 / Break: Am Em B Em
+Dusty Crate | 84 | I | Loop: F#m7b5 B7 Em7 Em7 x2 / Hook: Em Em6 Em Em6 x2
+Boombox | 94 | A | Loop: Ab7 G7 Cm7 Fm7 x2 / Hook: Cm Gm Bb Fm x2
+Stoop Talk | 88 | B | Loop: Am Dm F E x2 / Hook: Am F G Am x2 / Break: F Dm Am E
+Subway Tile | 88 | I | Loop: Em B Em D x2 / Hook: Em Em Am Am x2
+Chalk Hopscotch | 84 | I | Loop: Cm Cm Bb Ab x2 / Hook: Cm Cm G G x2
+Fresh Laces | 92 | I | Loop: Gm7 C7 Am7 D7 / Loop: Gm7 C7 F6 F6 / Hook: Gm7 C9 Fmaj7 D7 x2 / Break: Gm7 C7 Fmaj7 D7
+Rooftop Pigeons | 98 | I | Loop: Gm7 Gm7 C7 C7 x2 / Hook: Gm F Cm Gm x2
+Summer Hydrant | 86 | I | Loop: Cm7 Cm7 F7 F7 x2 / Hook: Cm G Cm Bb x2
+Block Party | 84 | I | Loop: Cmaj7 G7 Am7 Fmaj7 x2 / Hook: Fmaj7 Bb7 Cmaj7 Cmaj7 x2 / Break: Cmaj7 Bbmaj7 Fmaj7 Cmaj7
+Notebook Rhymes | 94 | I | Loop: C D Em G x2 / Hook: Em C G B x2
+Late Train | 88 | I | Loop: Am7 Am7 Bm7 Bm7 x2 / Hook: Am Em Am G x2
+# punk
+Safety Pin | 164 | A | Verse: C5 E5 F5 F5 x2 / Chorus: Eb5 Bb5 F5 C5 x2 / Bridge: C5 C5 F5 G5
+Detention | 158 | A | Verse: A5 G5 F5 F5 x2 / Chorus: F5 G5 A5 A5 x2
+No Refunds | 164 | A | Verse: C#5 B5 A5 A5 x2 / Chorus: E5 B5 F#5 A5 x2
+Skate Lot | 152 | I | Verse: A5 F#5 C#5 E5 x2 / Chorus: A5 C5 F5 G5 x2 / Bridge: A5 C5 E5 D5
+Broken String | 154 | I | Verse: D5 D5 G5 G5 x2 / Chorus: E5 B5 G5 A5 x2
+Spilled Soda | 164 | A | Verse: C5 E5 G5 A5 x2 / Chorus: C5 G5 D5 F5 x2
+Loud Neighbors | 168 | A | Verse: A5 E5 F#5 C#5 x2 / Chorus: A5 A5 D5 D5 x2 / Bridge: B5 E5 F#5 D5
+Two Minute Warning | 154 | I | Verse: D5 A5 G5 A5 x2 / Chorus: E5 F#5 G5 A5 x2
+Ripped Jeans | 168 | A | Verse: Ab5 Eb5 Bb5 C5 x2 / Chorus: C5 F5 E5 G5 x2
+Bad Haircut | 156 | A | Verse: B5 F#5 E5 A5 x2 / Chorus: B5 A5 B5 F#5 x2 / Bridge: B5 A5 E5 B5
+Mosh Etiquette | 156 | A | Verse: E5 G5 D5 C5 x2 / Chorus: E5 D5 C5 D5 x2
+Garage Sale | 162 | A | Verse: G5 Eb5 F5 D5 x2 / Chorus: G5 C5 G5 D5 x2
+# altrock
+Flannel Weather | 106 | I | Verse: C5 Eb5 Ab5 Bb5 x2 / Chorus: F5 C5 E5 A5 x2 / Bridge: F5 A5 C5 G5
+Grey Couch | 120 | B | Verse: B5 G5 D5 A5 x2 / Chorus: B5 E5 A5 B5 x2
+Static Channel | 100 | I | Verse: C5 F5 Ab5 Bb5 x2 / Chorus: Bb5 C5 F5 C5 x2
+Thrift Store Coat | 120 | I | Verse: B5 D5 E5 F#5 x2 / Chorus: F#5 F#5 D5 C#5 x2 / Bridge: D5 F#5 E5 B5
+Overcast | 122 | B | Verse: E5 D5 C5 C5 x2 / Chorus: C5 D5 G5 G5 x2
+Cold Pizza | 94 | I | Verse: C5 D5 E5 G5 x2 / Chorus: G5 F5 Bb5 C5 x2
+Parking Structure | 102 | I | Verse: B5 F#5 G5 A5 x2 / Chorus: D5 D5 C5 C5 x2 / Bridge: D5 D5 C5 G5
+Slow Leak | 124 | I | Verse: E5 C5 A5 D5 x2 / Chorus: E5 G5 C5 B5 x2
+Loose Thread | 104 | I | Verse: G5 Eb5 Bb5 F5 x2 / Chorus: E5 D5 A5 C5 x2
+Faded Poster | 100 | B | Verse: B5 F#5 B5 A5 x2 / Chorus: B5 E5 B5 F#5 x2 / Bridge: B5 B5 G5 A5
+Quiet Loud Quiet | 88 | I | Verse: D5 F5 G5 G5 x2 / Chorus: G5 D5 F#5 B5 x2
+Attic Window | 114 | B | Verse: A5 E5 F5 D5 x2 / Chorus: A5 E5 A5 G5 x2
+# surf
+Tide Runner | 168 | A | Theme: D F G A x2 / Chorus: D Bb C A x2 / Bridge: D A C G
+Board Wax | 146 | I | Theme: Am F Dm E x2 / Chorus: F G Am Am x2
+Pier Pressure | 150 | I | Theme: A C D G x2 / Chorus: A D G D x2
+Wipeout Proof | 160 | A | Theme: F G Em Am x2 / Chorus: Am G Dm E x2 / Bridge: Am G F E
+Sandy Amp | 166 | A | Theme: Am E F Dm x2 / Chorus: Am G F E x2
+Longboard Lullaby | 144 | I | Theme: Bm D A Em x2 / Chorus: Bm A Em Bm x2
+Shark Report | 142 | I | Theme: G D A Bm x2 / Chorus: Em Bm F# Bm x2 / Bridge: Bm F#m Em F#
+Wet Suit and Tie | 164 | A | Theme: Em D C B x2 / Chorus: Em Em C D x2
+Reverb Tank | 144 | I | Theme: D C G D x2 / Chorus: Bb C D D x2
+Low Tide Chase | 166 | A | Theme: Bm A D Em x2 / Chorus: Bm F#m A Em x2 / Bridge: Bm G A A
+Foam and Fury | 154 | I | Theme: Em Bm Am B x2 / Chorus: Em C Bm D x2
+Sunset Point | 156 | A | Theme: Em D G C x2 / Chorus: Em C G B x2
+# ska
+Checkerboard | 150 | I | Verse: Am Dm F E x2 / Chorus: Am F G E x2 / Bridge: Am Em Am G
+Pork Pie Hat | 140 | I | Verse: A A D A / Verse: D A E A / Chorus: A Bm D E x2
+Trombone Case | 134 | I | Verse: D D A G x2 / Chorus: D G F#m A x2
+Two-Tone Tuesday | 156 | A | Verse: Bm G A A x2 / Chorus: D D D A / Chorus: A A A D / Bridge: G D Em A
+Upstroke Avenue | 140 | I | Verse: F G F C x2 / Chorus: C F G C / Chorus: F C G C
+Platform Nine | 130 | B | Verse: Am Dm G C x2 / Chorus: Am Em Am G x2
+Sunny Side Street | 148 | I | Verse: F C G Am x2 / Chorus: Am Em F C x2 / Bridge: Am F G G
+Rude Awakening | 140 | I | Verse: C C Am F x2 / Chorus: C G Am Dm x2
+Braces | 156 | A | Verse: A F#m A D x2 / Chorus: A A A E / Chorus: E E E A
+Pick It Up Off the Floor | 134 | I | Verse: Bm D E A x2 / Chorus: F#m D E A x2 / Bridge: A Bm C#m D
+Seaside Special | 134 | I | Verse: C G F C x2 / Chorus: Am F C C x2
+Scooter | 152 | I | Verse: G Em C G x2 / Chorus: G D G D / Chorus: G D D G
+# salsa
+Hot Pavement | 104 | I | Verse: Cm7 Bb7 Abmaj7 G7 x2 / Montuno: Cm G7 Cm G7 / Montuno: Fm Cm G7 Cm / Bridge: Cm G7 G7 Cm
+Red Skirt | 100 | I | Verse: F#m7b5 B7 Em7 Em7 x2 / Montuno: Em D7 G B7 x2
+Plaza Midnight | 90 | A | Verse: Cm Cm G7 G7 x2 / Montuno: Cm7 Fm7 Bb7 Ebmaj7 / Montuno: Abmaj7 Dm7b5 G7 Cm7
+Conga Line | 92 | I | Verse: Dm C7 F A7 x2 / Montuno: Dm7 Bbmaj7 Em7b5 A7 x2 / Bridge: Gm Dm A7 Dm
+Sugar Mill | 104 | I | Verse: Fm G7 Cm Ab x2 / Montuno: Fm Eb C# C x2
+Dance Shoes | 94 | I | Verse: Am7 Dm7 G7 Cmaj7 x2 / Montuno: Am Dm Am E7 x2
+Mango Stand | 102 | I | Verse: Dm Gm A7 Dm x2 / Montuno: Dm7 Gm7 C7 Fmaj7 x2 / Bridge: Dm7 Bb7 Em7b5 A7
+Open Windows | 94 | I | Verse: Dm7 Gm7 A7 A7 x2 / Montuno: Dm Dm A7 A7 x2
+Brass and Fire | 96 | I | Verse: Am7 Dm7 G7 Cmaj7 / Verse: Fmaj7 Bm7b5 E7 Am7 / Montuno: Bm7b5 E7 Am7 F7 x2
+Corner Cafe | 104 | I | Verse: Fmaj7 Fm Bb7 Cmaj7 x2 / Montuno: Dm7 G7 Em7 A7 x2 / Bridge: Fmaj7 F7 Em7 A7
+Spin Twice | 100 | I | Verse: Dm Gm C7 F x2 / Montuno: Dm7 Gm7 Em7b5 A7 x2
+Late Dinner | 96 | I | Verse: Gm7 C9 Fmaj7 D7 x2 / Montuno: Fmaj7 Fmaj7 Ebmaj7 Ebmaj7 x2
+# cumbia
+Paper Flowers | 96 | I | Verse: D E D E x2 / Chorus: D D G G x2 / Bridge: D F#m G A
+River Dance | 98 | B | Verse: Am C G Dm x2 / Chorus: Am E Am E x2
+Dusty Plaza | 100 | I | Verse: Em Bm Am D x2 / Chorus: G D Em C x2
+Accordion Dream | 92 | I | Verse: D D Bb Bb x2 / Chorus: D D G A x2 / Bridge: D Em G D
+Straw Broom | 94 | I | Verse: Dm Dm Bb A x2 / Chorus: Dm F C Bb x2
+Market Day | 90 | B | Verse: Am Am F G x2 / Chorus: Am G Em F x2
+Candle Circle | 94 | B | Verse: Am Dm Em Am x2 / Chorus: Dm F G Am x2 / Bridge: Am G F F
+Long Table | 88 | B | Verse: Dm F E Am x2 / Chorus: Am C Dm E x2
+Festival Lights | 92 | B | Verse: C G Am F x2 / Chorus: Am Dm C G x2
+Mountain Road | 84 | I | Verse: Em D C B x2 / Chorus: Em G Am B x2 / Bridge: Em C Bm D
+Clay Pots | 94 | I | Verse: Em G Am C x2 / Chorus: Em Bm C D x2
+Harvest Moon Steps | 92 | B | Verse: C G Am Dm x2 / Chorus: C F G F x2
+# bluegrass
+Foggy Hollow | 150 | I | Verse: D D7 G G / Verse: D A D D / Chorus: D D G A7 x2 / Bridge: D Em A7 D
+Banjo Strap | 164 | A | Verse: D Bm G A7 x2 / Chorus: D D G G / Chorus: A A D D
+Creek Stone | 150 | I | Verse: C E7 A7 D7 / Verse: G7 G7 C C / Chorus: C A7 D7 G7 x2
+Coal Car | 148 | I | Verse: D A D A / Verse: D A A D / Chorus: D G D A7 x2 / Bridge: D Bm E7 A7
+Rail Fence | 152 | I | Verse: A D B7 E7 x2 / Chorus: A A D A / Chorus: E D A A
+Cabin Smoke | 160 | A | Verse: C F C G / Verse: G F C C / Chorus: G7 G7 C C x2
+Possum Trot Road | 160 | A | Verse: D7 D7 G G x2 / Chorus: G C D7 G x2 / Bridge: G D7 D7 G
+Fiddle Contest | 134 | I | Verse: F C G C / Verse: F G C C / Chorus: C F C C / Chorus: C G G C
+Back Roads Home | 146 | I | Verse: G G D D / Verse: D D G G / Chorus: B7 E7 A7 D7 x2
+Blue Ridge Rain | 148 | I | Verse: C Am D7 G7 x2 / Chorus: C F G7 C x2 / Bridge: C G7 G7 C
+Kindling | 130 | I | Verse: A A D A / Verse: D A E A / Chorus: A E F#m D / Chorus: A E E A
+Sawmill | 156 | A | Verse: D D D A / Verse: A A A D / Chorus: G D A D / Chorus: G A D D
+# slowblues
+Three in the Morning | 52 | B | Blues: D7 B7 E7 A7 / Blues: D7 G7 D7 A7
+Wrong Number Again | 56 | B | Blues: G7 D7 C7 C7 / Blues: G7 D7 G7 D7
+Cold Side of the Bed | 56 | B | Blues: A7 A7 A7 A7 / Blues: D7 Dm A7 A7 / Blues: E7 D7 A7 E7
+Last Dollar | 52 | I | Blues: Gm Gm Gm Gm / Blues: Cm Cm Gm Gm / Blues: D Cm Gm D
+Rain on a Tin Cup | 64 | B | Blues: C C C C7 / Blues: F F C C / Blues: G F C C
+Nobody's Porch | 72 | B | Blues: E7 E7 E7 E7 / Blues: A7 A7 E7 E7 / Blues: C7 B7 E7 E7
+Empty Glass | 60 | I | Blues: Am7 Am7 Am7 Am7 / Blues: Dm7 Dm7 Am7 Am7 / Blues: F7 E7 Am7 E7
+Long Night Shift | 66 | I | Blues: B7 B7 B7 B7 / Blues: E7 E7 B7 B7 / Blues: F#7 F#7 B7 F#7
+Low Battery | 62 | I | Blues: B7 B7 B7 B7 / Blues: E7 E7 B7 B7 / Blues: G7 F#7 B7 B7
+Heavy Coat | 66 | I | Blues: C7 F7 C7 C7 / Blues: F7 F7 C7 C7 / Blues: G7 G7 C7 C7
+Stood Up | 70 | I | Blues: Cm7 Cm7 Cm7 Cm7 / Blues: Fm7 Fm7 Cm7 Cm7 / Blues: Gm7 Fm7 Cm7 Cm7
+Burnt Supper | 58 | B | Blues: A A7 D7 Dm / Blues: A7 E7 A7 E7
+# gospel
+Sunday Best | 66 | I | Verse: F Dm Am E x2 / Chorus: Am Dm E Am x2 / Bridge: Am C Em Dm
+Raise the Roof | 82 | I | Verse: Em Am B B x2 / Chorus: C G D Em x2
+Morning Choir | 62 | I | Verse: G B7 E7 A7 / Verse: D7 D7 G G / Chorus: G G7 C D7 x2
+River Bend | 72 | I | Verse: G Am C G x2 / Chorus: G Bm C Cm x2 / Bridge: G C Em C
+Hand Fans | 84 | B | Verse: G Em A7 D7 x2 / Chorus: G G A7 A7 / Chorus: D7 D7 G G
+Good Tidings | 62 | I | Verse: C Em Am G x2 / Chorus: Cmaj7 G7 Am7 Fmaj7 x2
+Lift It Up | 62 | I | Verse: A7 A7 D D x2 / Chorus: G D A7 D x2 / Bridge: D D Bm G
+Old Wooden Pew | 70 | B | Verse: C Am Dm F x2 / Chorus: C F Am Dm x2
+Potluck | 72 | I | Verse: Em7 D7 Cmaj7 Bm7 x2 / Chorus: Gmaj7 B7 Em7 G7 x2
+Every Voice | 66 | I | Verse: Cmaj7 Cm Bm7 Em7 x2 / Chorus: G D Em D x2 / Bridge: G D7 G C
+Stained Glass | 68 | I | Verse: G Am D C x2 / Chorus: B7 E7 A7 D7 x2
+Tambourine | 84 | B | Verse: A D E A / Verse: D A E A / Chorus: A A A D / Chorus: D A E A
+# doowop
+Soda Counter | 74 | I | Verse: C Em Dm G x2 / Chorus: C Am Em F x2 / Bridge: C F F G
+Streetlight Serenade | 78 | B | Verse: C C G F x2 / Chorus: C Dm G F x2
+Class Ring | 74 | B | Verse: C Am G F x2 / Chorus: C C G G x2
+Varsity Jacket | 72 | I | Verse: D F#m A G x2 / Chorus: D G F#m A x2 / Bridge: D Bm D A
+Slow Dance in Socks | 74 | B | Verse: D G D A x2 / Chorus: D D A A x2
+Jukebox Nickel | 80 | I | Verse: A D E E x2 / Chorus: A A F#m D x2
+Malt Shop | 78 | I | Verse: G Bm C D x2 / Chorus: G C D D x2 / Bridge: G G Em C
+Letterman | 82 | B | Verse: G D Em C / Verse: G D C C / Chorus: G Am C G x2
+Prom Corsage | 78 | B | Verse: Am C G Dm x2 / Chorus: Am Am Dm Dm x2
+Bobby Pins | 78 | I | Verse: C F Am F x2 / Chorus: C Dm Em F / Chorus: C Dm F G / Bridge: C C Am G
+Lamp Post | 76 | B | Verse: C G F C x2 / Chorus: C Am F C x2
+Drive-In Moon | 82 | B | Verse: D D G G x2 / Chorus: D G A A x2
+# jamwaltz
+Music Box | 146 | I | Verse: F C G G x2 / Chorus: F G Em Am x2 / Bridge: F C G Am
+Snow Globe | 106 | B | Verse: G D Em C x2 / Chorus: Em Am D G x2
+Ballroom Floor | 108 | B | Verse: F G F C x2 / Chorus: C G Em Am x2
+Merry-Go-Round | 94 | B | Verse: G G C G / Verse: D C G G / Chorus: Am Em D C x2 / Bridge: G C C D
+Old Clock | 124 | I | Verse: D F#m G G x2 / Chorus: G A F#m Bm x2
+Teacups | 126 | B | Verse: C Dm Am G x2 / Chorus: F G F C x2
+Lace Curtains | 146 | I | Verse: F G Am C x2 / Chorus: C F Dm E x2 / Bridge: Am E F Dm
+Gondola | 148 | I | Verse: Em G Bm Am x2 / Chorus: Em Em D C x2
+Garden Party | 94 | I | Verse: Dm C Gm Bb x2 / Chorus: Dm Am Bb Gm x2
+Wedding Cake | 98 | I | Verse: Dm C F Gm x2 / Chorus: Gm Dm Bb A x2 / Bridge: Dm Gm C Dm
+Ice Skates | 90 | I | Verse: Am Am F E x2 / Chorus: Am Em G Dm x2
+Grandmother's Locket | 98 | B | Verse: G C Am D x2 / Chorus: G G C D x2`;
   const LV = { B: 'Beginner', I: 'Intermediate', A: 'Advanced' }, out = []; let style = 'pop';
   TEXT.trim().split('\n').forEach((line) => {
     if (line.startsWith('# ')) { style = line.slice(2); return; }
