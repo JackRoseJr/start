@@ -29,6 +29,8 @@
       };
     }
 
+    frame() { return [340, 10, 600, 780]; }
+
     enter() {
       this.t = 0;
       this.buttons.clear();
@@ -105,7 +107,7 @@
       const best = this.app.highScores[0];
       const footer = best ? `Best score: ${best.score.toLocaleString()}  ·  v1.0.0` : 'v1.0.0';
       ui.text(ctx, footer, 640, 772, { size: 13, align: 'center', color: COLORS.textDim });
-      ui.text(ctx, 'F11 fullscreen', 1260, 772, { size: 12, align: 'right', color: 'rgba(168,154,135,0.6)' });
+      if (!this.app.touch) ui.text(ctx, 'F11 fullscreen', 1260, 772, { size: 12, align: 'right', color: 'rgba(168,154,135,0.6)' });
     }
 
     mouseMove(x, y) { return this.buttons.mouseMove(x, y); }
