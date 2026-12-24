@@ -18,6 +18,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **ClayStudio** Claymation made simple enough for a phone | Art and animation | `games/claystudio/` |
 |  | **ClayStudioMax** A 3D claymation studio with props, places and stop motion | Art and animation | `games/claystudio-max/` |
 | **E** | **EasyMix Studio** Audio editor and mixer that splits songs into parts | Music | `games/easymix/` |
+|  | **EmulatorJS** A player for your own homemade retro games | Arcade and collections | `games/emulatorjs/` |
 | **F** | **Fretboard** A quiet, dark fretboard explorer with fifty guided lessons | Music | `games/fretboard/` |
 |  | **Fretly** Guitar course with 24 songs to play on stage, and a tuner that hears you | Music, Learning and reference | `games/fretly/` |
 | **G** | **Get Stuff Done!** Tasks, docs, sheets, slides, calendar and 200 apps in one browser tab | Planning and home | `games/gsd/` |
@@ -49,6 +50,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **String Shapes** One finger pattern at a time, on every string | Music | `games/string-shapes/` |
 | **T** | **TabForge X** Guitar tab editor, player and play-along stage | Music | `games/tabforge/` |
 |  | **Tidewatch** Market signals as buoys on a night sea, with backtests, a trading game and a 500-lesson course | Money and business | `games/tidewatch/` |
+| **W** | **Web Site Studio** Build a website by dragging blocks, with a Kids mode and a Pro mode | Planning and home, Art and animation | `games/web-site-studio/` |
 
 ## Games
 
@@ -59,6 +61,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | **B** | **Bedlam '99** Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 98 match types, 29 arenas, 60 backstage rooms and over 500 weapons | Action and strategy | `games/bedlam-99/` |
 | **C** | **Cafe Corner** Brew, bake and serve in a cozy corner cafe | Life sims | `games/cafe-corner/` |
 |  | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
+|  | **Card Arcade** Solitaire, board games, word games and two collectible card games | Arcade and collections | `games/card-arcade/` |
 |  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
 |  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |
 |  | **Charlie West** An open-world caper through Clendenin and Charleston, West Virginia, in 1986, with 160 story missions, 1,000 side missions and 30 camera views | Action and strategy, Racing | `games/charlie-west/` |
@@ -69,8 +72,10 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **The Deep Archive** Collect fallen stars in twelve drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
 |  | **Deep Current** Pilot a small submarine through eight dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
 |  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
+|  | **Desert Drift** Slide a car across the dunes and spend the winnings in the garage | Racing | `games/desert-drift/` |
 |  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
 | **E** | **Elk River Bandit** Run, jump and spell your way down the river as a trash-loving raccoon | Platformers, Arcade and collections | `games/elk-river-bandit/` |
+|  | **Elk River Harvest** Farm and explore a real map of the Elk River Valley | Life sims, Walking and exploring | `games/elk-river-harvest/` |
 |  | **Ember Sky** Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens | Action and strategy | `games/ember-sky/` |
 | **F** | **Farm** A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, eight festivals, 51 neighbours and one long table to fill | Life sims | `games/farm/` |
 |  | **First Warm Rain** Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean lake: 164 crossings in 41 places | Arcade and collections | `games/first-warm-rain/` |
@@ -108,8 +113,10 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **LockDown** Keep a landing of neighbours alive through a siege winter, by lamplight, in 24 modes | Survival and horror | `games/lockdown/` |
 | **M** | **Manufacturing Point** Run a factory for one four-minute shift, or explore 257 plants | Work simulators | `games/manufacturing-point/` |
 |  | **Melody Steps** A platformer where the floor moves to the beat and landing on it counts | Platformers, Music | `games/melody-steps/` |
-| **N** | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | Platformers | `games/night-and-day/` |
+| **N** | **Neon Borough** Taxi jobs and trouble in a neon harbor city, 1993 | Racing, Adventure | `games/neon-borough/` |
+|  | **Night and Day** Switch the world between night and day to cross 96 levels, or outrun the 25th Hour | Platformers | `games/night-and-day/` |
 |  | **Night Keeper** Look after animals in a dark lodge by flashlight, in first person | Pets and animals, Survival and horror | `games/night-keeper/` |
+|  | **Nobody’s Purrfect** A card and board game arcade full of cats, with a plain mode for Dad | Arcade and collections | `games/nobodys-purrfect/` |
 | **O** | **OffCourseRally** Off-road rallying over moors, forests and fantasy land | Racing | `games/off-course-rally/` |
 |  | **Offcut Workshop** A walkable woodshop with 525 plans and a show stand | Work simulators | `games/3d-sims/offcut-workshop/` |
 |  | **Olly Olly Oxen Free** A Backrooms horror story in ten chapters | Survival and horror | `games/oxen-free/` |
@@ -133,11 +140,13 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **Rally!!** Rally driving on 740 real roads in 12 US states, Puerto Rico, Greenland and Antarctica | Racing | `games/rally/` |
 | **P** | **Post** A storybook role-playing adventure about a postwoman, 38 levels, evolving heroes and one very late letter | Adventure | `games/post/` |
 | **R** | **Resident Not Nice** You have just moved in. The neighbours are not nice, and not human | Survival and horror | `games/resident-not-nice/` |
+|  | **Ridgeline Roads** Drive, walk or fly across six states on real map data | Racing, Walking and exploring | `games/ridgeline-roads/` |
 | **S** | **Seven Lanterns** A torchlit tomb adventure: climb, swim and fight down through seven chapters to relight the lanterns under a mountain | Adventure | `games/seven-lanterns/` |
 |  | **Splitline Rally** Real West Virginia roads, with a co-driver calling every bend | Racing | `games/splitline-rally/` |
 |  | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |
 |  | **Street Illegal Rally** Outrun the police in a golf cart, reach the county line and collect the price on your head | Racing | `games/street-illegal-rally/` |
 |  | **Stuffing Showdown** Chaos in the kitchen: a cartoon cooking party game | Arcade and collections | `games/stuffing-showdown/` |
+|  | **Sunday Driver** An open-world rideshare and racing sandbox in West Virginia | Racing | `games/sunday-driver/` |
 | **T** | **Tansy Hollow** Grow a farm, make a home, light the lanterns of a giant oak, and wake a lighthouse by the sea | Life sims | `games/tansy-hollow/` |
 |  | **Threadbare** A lost rag rabbit climbs a house of thirty hidden kingdoms to get home | Platformers | `games/threadbare/` |
 |  | **Tide of Cinders** Lead stranded colonists on an ocean with no shore | Action and strategy | `games/tide-of-cinders/` |
@@ -172,7 +181,7 @@ The pet games share `games/pets-shared/`, and the newer games share `games/share
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
 
-More large files are in [JackRoseJr/start-add](https://github.com/JackRoseJr/start-add): the 3D shape models, TabForge X's song packs, Pocket Ref's textbooks and the ManicRulesGuitar Theta download. The site loads them from there, so keep that repository public and don't rename its folders.
+More large files are in [JackRoseJr/start-add](https://github.com/JackRoseJr/start-add): the 3D shape models, TabForge X's song packs, Pocket Ref's textbooks, the ManicRulesGuitar Theta download, and the maps, cards, music and engines of Ridgeline Roads, Sunday Driver, Elk River Harvest, Card Arcade, Nobody’s Purrfect, Neon Borough, Desert Drift, EmulatorJS and Web Site Studio. The site loads them from there, so keep that repository public and don't rename its folders.
 
 **Truelight** (`games/shared/truelight.js`) gives the 3D games real surfaces and light. Its script tag comes before a game's own scripts, and `data-look` holds that game's settings. It adds photographed wear and grain to plain three.js materials, shades corners and contact points, and grades the picture. `games/shared/glowfx.js` does the same job for flat 2D games. F8 switches either one on and off in a game. Both step aside on a computer with no graphics card, or add `?truelight=off` to the address. `games/shared/photo.js` puts the photographs in `games/shared/surf/` straight onto a material, and `games/shared/padkeys.js` gives a keyboard-only game a controller. PlaySomething!, Manufacturing Point, The Quiet Within and ! platformer: 62 styles do not use them.
 
