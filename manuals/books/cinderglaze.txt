@@ -1,0 +1,82 @@
+logo CINDER / GLAZE
+code cinder
+band #e0a63e
+frame #8a4426
+deep #2b1510
+icon bolt
+save The game saves your open missions and best times by itself in this browser.
+warn Contains flashing light, lightning and screen shake. Camera shake can be turned down in Settings.
+= story The Line Is Down
+Cole Varga mends power lines. It is lonely work on long roads, with a flask, a wrench and a radio that says Tobias.
+Tonight forty pylons went dark at once past the gorge. The insulators were gone. Not smashed. Taken. There were footprints under every pole, and they were very small.
+" "Who steals porcelain off a live wire?"
+" "Something with small feet."
+The old kilns have been lit again, and what walks out of them is made of clay and glaze and fire. They want copper. They want every line on the plateau. Somebody has to find out why.
+= quest Put the Lights Back On
+fig 0 right
+Cross eight missions, from the red clay canyon to the top of the Long Thunder mast, and earth the storm before it comes down the line.
+Follow the marker and listen to the radio. Finish a mission and the next one opens.
+$ The Fired are pottery. Pottery breaks.
+# Before You Start
++ flag Play: Pick a mission. The first is always open.
++ gears Settings: Picture size, detail, field of view, look speed and the weather.
++ clock The clock: Every mission is timed. Bronze, silver and gold times wait for the quick.
++ ghost Your best run: After your first finish, a ghost of it runs ahead of you.
+## Difficulty
+| Setting | What it is like |
+| Drizzle | For the story |
+| Squall | A fair fight |
+| Gale | They mean it |
+| Long Thunder | For speedrunners and the stubborn |
+# Using the Controller
+controls
+& Hook an anchor, ride a line: Look at a glowing glass ring or a power line until it lights up, then press. Jump lets go.
+& Crouch: While sprinting, you slide.
+## On a phone or tablet
+Hold it sideways. The left side moves you, the right side looks round, and the buttons do the rest.
+# Cole's Tools
++ hammer Stitcher: A rivet gun with a drum and an air bottle. Fast, steady, and always with you.
++ target Longspike: A long rifle with a storm coil and a scope. One careful shot at a time.
++ horn Bellmouth: A brass bell full of scrap. Stand close.
++ bolt Stormfork: Wind the crank and let the lightning find its own way between them.
++ fire Kilnmouth: A burner with a porcelain throat. Clay does not mind heat, but glaze does.
++ wrench Pipe wrench: For when they are close enough to be rude.
++ bottle Thunder jar: Throw it and stand back.
++ rope Line hook: Swing from glass rings, and ride the power lines from pole to pole.
+! Look at the watch on Cole's wrist. It tells your own time.
+# The Fired
+fig 1
+- **Pipkin:** a teapot with a temper. It comes for your ankles.
+- **Ewer:** tall, patterned and armed. Aim for the fire in its chest.
+- **Platterer:** hides behind two great plates. Break a plate, or go round.
+- **Mender:** cracked and mended with gold. It puts itself back together unless you break the glowing core.
+- **Censer:** a hanging burner that floats and drops coals.
+- **Kilnback:** a whole kiln on legs. Shoot the furnace when the door opens.
+Shoot long enough and you will see the cracks open. That is how you know.
+# The Eight Missions
+@ map Line Down: Red clay, a dead power line, and very small footprints.
+@ bell Saint Orla's Reach: A mining town in a dust storm. Bring everybody to the bell.
+@ wind The Magpie: A three-wheeled land yacht, and a lightning front that is gaining on you.
+@ fire The Glazeworks: Empty for a thousand years, and still on shift.
+@ tree The Copper Orchard: Lightning planted these trees.
+@ boat The Slip Sea: One slow barge over an ocean of liquid clay.
+@ hand Ten Thousand Shelves: They are only asleep.
+@ bolt The Long Thunder: One mast, one cable, and all of the weather there is.
+# The Weather
+fig 2
+The weather changes while you play, and it matters.
++ sun Clear: You can see a long way. So can they.
++ wind Wind and dust: Everybody loses sight of everybody sooner.
++ rain Rain: The ground shines and the puddles fill.
++ bolt Thunderstorm: Lightning can strike the ground near you.
++ snow Hail and snow: It settles on ledges, roofs and stones, and melts when it warms.
++ cloud Fog: Good for getting close.
+$ Rather choose for yourself? Open Settings and set Weather to anything from clear skies to a blizzard.
+# Sailing the Magpie
+fig 3 right
+Hold the stick forward and lean into the turns. The sprint button spends a storm gust, and a gust over a dune will make her fly.
+Her twin guns point where you look.
+## Last words of advice
+- Keep moving. Porcelain is heavy, and slow to turn.
+- If the ground glows blue in a ring, be somewhere else.
+- If the picture runs slowly, leave Detail on Automatic, or choose a smaller Picture size.
