@@ -2,6 +2,151 @@
   "library": "Game library",
   "games": [
     {
+      "id": "wanderkith",
+      "title": "Wanderkith",
+      "path": "games/wanderkith/index.html",
+      "manual": "manuals/books/wanderkith.txt",
+      "claude": "https://claude.ai/artifact/WR7otioz5dEHrYgNZujEEP",
+      "exit": "own",
+      "tagline": "Walk a dark country with wild animals at your side, and light its eight Lanterns again.",
+      "kind": "game",
+      "categories": [
+        "Adventure",
+        "Pets and animals"
+      ],
+      "keywords": [
+        "3d",
+        "4k",
+        "realistic",
+        "rpg",
+        "role-playing",
+        "creature collecting",
+        "monster",
+        "pets",
+        "animals",
+        "turn-based",
+        "battles",
+        "open world",
+        "walking",
+        "sailing",
+        "story",
+        "towns",
+        "puzzles",
+        "cozy",
+        "day and night",
+        "offline"
+      ],
+      "genres": [
+        "Role-playing",
+        "Creature collecting"
+      ],
+      "version": "1.2",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/wanderkith/art/cover.jpg",
+      "hero": "games/wanderkith/art/hero.jpg",
+      "shots": [
+        [
+          "games/wanderkith/art/shot1.jpg",
+          "Morning in Fernhollow, with Cinderpaw for company"
+        ],
+        [
+          "games/wanderkith/art/shot2.jpg",
+          "Grandmother Osier at home"
+        ],
+        [
+          "games/wanderkith/art/shot3.jpg",
+          "Cinderpaw against a Thornhold"
+        ],
+        [
+          "games/wanderkith/art/shot4.jpg",
+          "Hold out a cake and whistle on the beat"
+        ],
+        [
+          "games/wanderkith/art/shot5.jpg",
+          "Highmarket after dark, with its Lantern lit"
+        ],
+        [
+          "games/wanderkith/art/shot6.jpg",
+          "Snow in Frostmere"
+        ],
+        [
+          "games/wanderkith/art/shot7.jpg",
+          "Sailing the skiff, with a neighbor"
+        ],
+        [
+          "games/wanderkith/art/shot8.jpg",
+          "Stepping rings over the lava in Dame Kiln’s hall"
+        ],
+        [
+          "games/wanderkith/art/shot9.jpg",
+          "The ice floor in Ilse Rime’s hall"
+        ],
+        [
+          "games/wanderkith/art/shot10.jpg",
+          "The Kith you are walking with"
+        ]
+      ],
+      "about": [
+        "Eight Lanterns once lit this country, and somebody has put them out. Grandmother Osier gives you a willow whistle, a journal and one Kith to walk with. Kith are animals, more or less, and they are the only ones who can wake the light.",
+        "Walk between eleven towns, through forests, caves, snow and ash, and out over the Lantern Sea. Make friends with wild Kith by holding out a treat and whistling on the beat. Solve the puzzle in each Lantern Hall, then beat the Keeper at the end of it.",
+        "The ground, stone and bark come from photographs, the people walk with recorded human movement, and the light follows the time of day. The game saves as you go and works offline."
+      ],
+      "features": [
+        "40 Kith to befriend",
+        "54 moves and 10 types",
+        "11 towns, 13 routes and 21 places indoors",
+        "8 Lantern Halls, each with its own puzzle",
+        "A full story, with more after the ending",
+        "Day and night",
+        "Up to 4K, with detail settings",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look around",
+          "Right stick",
+          "Drag the mouse, or Q and R"
+        ],
+        [
+          "Zoom",
+          "",
+          "Mouse wheel"
+        ],
+        [
+          "Talk, choose, whistle",
+          "A",
+          "E, Space or Enter"
+        ],
+        [
+          "Back",
+          "B",
+          "Esc"
+        ],
+        [
+          "Run",
+          "Hold RB or RT",
+          "Hold Shift"
+        ],
+        [
+          "Menu",
+          "Y or Start",
+          "Tab or M"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The story, Kith, map, music and sounds are original. 3D graphics by three.js (MIT). Surfaces and skies are photographs from Poly Haven and ambientCG (CC0). People are made from MakeHuman data (CC0). The movement data was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217. Lettering is Alegreya and Figtree (SIL Open Font License 1.1). Full notes are in games/wanderkith/LICENSES.txt.",
+      "readme": "A creature-befriending adventure across a photo-real country, with 40 Kith, 11 towns and eight Lanterns to light"
+    },
+    {
       "id": "lantern-row",
       "title": "Lantern Row",
       "path": "games/lantern-row/index.html",
