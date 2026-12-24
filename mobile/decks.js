@@ -64,6 +64,7 @@ window.PHONE_DECKS = (() => {
   'zuzu': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide']], more: [['RB', 'Art style']], play: '#hud,#node', menu: '.panel', hide: '#touch' },
   'frankensteins-monster': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Throw limb'], ['LB', 'Throw head'], ['Y', 'Galvanise']], play: '#hud', menu: '.scr', hide: '#pad,#pbtn', css: '#stage{bottom:0!important}' },
   'last-warm-thing': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Lantern'], ['B', 'Throw'], ['LB', 'Pull']], more: [['SELECT', 'Last lamp']], menu: '.scr', hide: '#touch' },
+  'vesperine': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Bite'], ['Y', 'Tail'], ['RB', 'Creep']], play: (w, d) => d.body.classList.contains('playing') && !d.querySelector('#menu.on'), menu: '#menu.on,#cred.on', hide: '#tc' },
   'tumblewick': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Roll'], ['Y', 'Power']], play: '#hud', menu: '.screen', hide: '#pads,#h-pause', css: '#pick footer span{flex-basis:100%}' },
 
   /* ---------- walking about ---------- */
