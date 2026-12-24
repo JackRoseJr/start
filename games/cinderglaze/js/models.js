@@ -1,7 +1,7 @@
 // Cinderglaze - models: the Fired (porcelain automata), Cole's tools, the Magpie
 import * as T from 'three';
 import {photoMat} from './nature.js';
-import {V3,box,lathe,cyl,tube,sphere,torus,prism,arch,rock,xf,merge,tint,Bag,rng,M4,sm,lerp,n3} from './kit.js';
+import {V3,box,lathe,cyl,tube,sphere,torus,prism,arch,rock,xf,merge,tint,Bag,rng,M4,sm,lerp,n3,isLite} from './kit.js';
 import {surf,uvs,wrap,TEX,U} from './gfx.js';
 // ------------------------------------------------ painted glazes
 // glazed pottery: photographed surface, crazing that opens as it is hurt, chips that show the clay. aDmg=(crack glow, hit flash, heat), aCv=convexity
@@ -47,7 +47,7 @@ export function makeMats(){const M=MAT;const add=(k,m)=>M[k]=m;
  return M}
 // ------------------------------------------------ enemy part sets.  geometry pivots at the joint, limb hangs along -Y
 const L1=(p,s=28)=>lathe(p,Math.round(s*1.5),{unit:true,div:p.length*6});
-const lobed=(p,n,amp,v0,v1,o)=>flute(lathe(p,n*8,{unit:true,div:p.length*7}),n,amp,v0,v1,o);
+const lobed=(p,n,amp,v0,v1,o)=>flute(lathe(p,n*(isLite()?6:8),{unit:true,div:p.length*7}),n,amp,v0,v1,o);
 const spindle=(l,r,k=.55,n=9)=>{const g=lathe([[.001,0],[r*.55,-l*.02],[r*.62,-l*.06],[r*.9,-l*.16],[r,-l*.30],[r*.86,-l*.5],[r*k,-l*.72],[r*.42,-l*.86],[r*.56,-l*.92],[r*.5,-l*.97],[.001,-l]],n*6,{unit:true,div:62});return flute(g,n,.13,.20,.72)};
 // a riveted brass hinge where two fired pieces meet
 const LK=(p,s)=>flute(lathe(p,132,{unit:true,div:p.length*7}),22,.045,.12,.42,{lobe:1});

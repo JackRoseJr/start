@@ -47,7 +47,7 @@ export class Player{
   if(d.beam){this.beam(e,dir,mz,d);return}
   const n=d.pel||1;let any=false;for(let i=0;i<n;i++){const q=dir.clone();const a=R()*6.283,r=Math.sqrt(R())*sp*(n>1?1.35:1);const rt=V3(Math.cos(this.yaw),0,-Math.sin(this.yaw)),up=rt.clone().cross(dir);q.addScaledVector(rt,Math.cos(a)*r).addScaledVector(up,Math.sin(a)*r).normalize();any=this.shot(e,q,mz,d,i,n)||any}if(any)this.stats.hits++}
  assist(e,dir,range){ // light bullet magnetism for pads and touch
-  const g=this.G;if(g.input.dev==='kb')return dir;const f=g.foes.nearestTo(e,dir,range,.045);if(f){const t=f.aim.clone().sub(e).normalize();return dir.lerp(t,.75).normalize()}return dir}
+  const g=this.G,ah=g.input.dev==='kb'?0:g.set.assist|0;if(!ah)return dir;const f=g.foes.nearestTo(e,dir,range,ah>1?.06:.042);if(f){const t=f.aim.clone().sub(e).normalize();return dir.lerp(t,.75).normalize()}return dir}
  shot(e,q,mz,d,i,n){const g=this.G;q=this.assist(e,q,60);let from=e,left=d.range,pierce=this.cur==='longspike'?2:0,hitAny=false;const w=g.world.ray(e,q,d.range);const wd=w?w.d:d.range;const ig=[];for(;;){const f=g.foes.ray(e,q,wd,ig);if(!f)break;hitAny=true;const fall=n>1?clamp(1.25-f.d/22,.18,1):1;g.foes.hit(f,d.dmg*fall*(f.part==='head'?(d.head||1.5):1),{dir:q,tool:this.cur,heavy:!d.auto&&n===1});if(pierce-->0&&f.part!=='shield')ig.push(f.foe);else{if(i<3)g.fx.tracer(mz,f.p,d.tr,n>1?.008:.012);return true}}
   if(w){if(i<6||R()<.4)g.fx.impact(w);if(w.m&&w.m.onHit)w.m.onHit(d.dmg,w);g.onWorldHit&&g.onWorldHit(w,d.dmg);if(i%2===0)g.audio.at('ric',w.p,{v:.22,r:rr(.85,1.2)})}if(i<4)g.fx.tracer(mz,w?w.p:e.clone().addScaledVector(q,d.range),d.tr,n>1?.008:.014,this.cur==='longspike'?.16:.06);if(this.cur==='longspike'){const en=w?w.p:e.clone().addScaledVector(q,120);g.fx.arc(mz,en,{w:.02,j:.004,l:.14,n:24,br:0})}return hitAny}
  beam(e,dir,mz,d){const g=this.G;g.audio.loop('arcloop',.55);this.beamT=.12;const t=g.foes.nearestTo(e,dir,d.range,.16,true);if(t){this.stats.hits++;let a=mz,f=t,used=[t];g.fx.arc(mz,f.aim,{w:.035,l:.07,j:.06});g.foes.hit({foe:f,p:f.aim.clone(),part:'body',d:1},d.dmg,{dir,tool:'stormfork',arc:1});for(let k=0;k<2;k++){const nx=g.foes.near(f.aim,7).filter(o=>!used.includes(o))[0];if(!nx)break;g.fx.arc(f.aim,nx.aim,{w:.022,l:.07,j:.09,br:1});g.foes.hit({foe:nx,p:nx.aim.clone(),part:'body',d:1},d.dmg*.6,{dir,tool:'stormfork',arc:1});used.push(nx);f=nx}}
@@ -61,7 +61,9 @@ export class Player{
  // ------ frame
  update(dt,s){const g=this.G,w=g.world,cam=g.gfx.cam;if(this.inv>0)this.inv-=dt;
   if(this.dead){this.deadT+=dt;this.eye=lerp(this.eye,.35,dt*3);this.lean=lerp(this.lean,.7,dt*3);this.camera(dt,{x:0,y:0});return}
-  const can=!this.frozen;if(!can)s={x:0,y:0,lx:0,ly:0};const zf=1/lerp(1,TOOLS[this.cur].zoom,this.ads);let slow=1;if(s.padLook&&can){const f=g.foes.nearestTo(cam.position,this.dirV(),50,.06);if(f)slow=.55}
+  const can=!this.frozen;if(!can)s={x:0,y:0,lx:0,ly:0};const zf=1/lerp(1,TOOLS[this.cur].zoom,this.ads);let slow=1;const ah=s.dev==='kb'||!s.dev?0:g.set.assist|0;if(ah&&can&&!this.noTools){const f=g.foes.nearestTo(cam.position,this.dirV(),50,.045+.02*ah);if(f){if(s.padLook)slow=ah>1?.45:.58;
+   // thumbs are less exact than a mouse: the aim leans toward what it is already almost on, and never fights a turn away
+   if(s.padLook||s.fire||Math.hypot(s.x,s.y)>.25){const e=cam.position,dx=f.aim.x-e.x,dy=f.aim.y-e.y,dz=f.aim.z-e.z;let a=Math.atan2(-dx,-dz)-this.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));const b=Math.atan2(dy,Math.hypot(dx,dz))-this.pitch;let k=Math.min(.5,dt*(ah>1?5.5:2.6)*(g.input.thumbs?1.5:1)*(s.fire||s.aim?1.4:.7));if(s.lx&&-s.lx*a<0)k*=.12;this.yaw+=a*k;this.pitch=clamp(this.pitch+b*k*.8,-1.5,1.5)}}}
   this.yaw-=s.lx*zf*slow;this.pitch=clamp(this.pitch-s.ly*zf*slow,-1.5,1.5);this.sway.x=lerp(this.sway.x,clamp(-s.lx*3,-.5,.5),Math.min(1,dt*9));this.sway.y=lerp(this.sway.y,clamp(s.ly*3,-.5,.5),Math.min(1,dt*9));
   // charge coat
   this.chT+=dt;if(this.chT>g.diff.delay&&this.ch<100){if(!this.reg){this.reg=1;g.audio.play('recharge',{v:.4})}this.ch=Math.min(100,this.ch+dt*42)}else if(this.chT<.1)this.reg=0;if(this.hp<30&&this.chT>6)this.hp=Math.min(30,this.hp+dt*4);
@@ -77,7 +79,7 @@ export class Player{
    this.jb=s.jump?.13:this.jb-dt;if(this.jb>0&&this.coy>0){this.v.y=6.7;const m=this.out.mover;if(m)this.v.y+=Math.max(0,m.v.y);this.gr=false;this.coy=0;this.jb=0;if(this.slide){this.slide=0}g.audio.play('jump',{v:.35})}
    this.v.y-=G_*(this.v.y<0?1.18:1)*dt;this.v.y=Math.max(this.v.y,-42);const was=this.gr,vy=this.v.y;const n=Math.max(1,Math.ceil(this.v.length()*dt/.22));for(let i=0;i<n;i++){this.p.addScaledVector(this.v,dt/n);w.capsule(this.p,this.r,this.ht,this.v,this.out);if(this.out.wall){const d=this.v.dot(this.out.wall);if(d<0)this.v.addScaledVector(this.out.wall,-d)}if(this.out.ground&&this.v.y<0)this.v.y=Math.max(this.v.y,-2)}
    if(this.catchT>0){this.catchT-=dt;const hx=this.p.x,hy=this.p.y+1.98,hz=this.p.z;let b=null,bd=5.4;for(const l of w.lines){if(!l.ride||l===this.lastL)continue;for(let i=0;i<l.p.length-1;i++){const q=l.p[i];const D=Math.hypot(q.x-hx,q.y-hy,q.z-hz);if(D<bd){bd=D;b=[l,i]}}}if(b){this.startRide(b[0],b[1],0);this.catchT=0;g.audio.play('hook',{v:.5})}}
-   this.gr=this.out.ground;if(!this.gr&&was&&this.v.y<=0){const gy=w.ground(this.p.x,this.p.y,this.p.z,.3,.55);if(gy>-900&&gy<=this.p.y+.02){this.p.y=gy;this.gr=true;this.v.y=-1}}
+   this.gr=this.out.ground;if(!this.gr&&was&&this.v.y<=0){const gy=w.ground(this.p.x,this.p.y,this.p.z,.3,.55);if(gy>this.p.y-.58&&gy<=this.p.y+.02){this.p.y=gy;this.gr=true;this.v.y=-1}}
    if(this.gr&&!was&&vy<-5){const f=-vy;g.audio.step(this.out.k,Math.min(1,f*.07));this.recV.x-=f*.018;this.shake+=Math.min(.35,Math.max(0,f-9)*.03);if(f>25)this.hurt((f-25)*5,null);if(f>8)g.fx.dustPuff(this.p,Math.min(2,f*.08))}}
   if(this.p.y<w.kill){this.fall()}if(w.water&&this.p.y<w.water.y-(w.water.deep??.9)&&(!w.water.w||Math.abs(this.p.x-w.water.x)<w.water.w/2&&Math.abs(this.p.z-w.water.z)<w.water.w/2)){w.water.on(this)}
   // steps
@@ -88,7 +90,7 @@ export class Player{
   if(can&&!this.noTools){const o=this.own[this.cur],d=TOOLS[this.cur];this.ads=clamp(this.ads+(s.aim&&this.relT<=0&&!this.sprint&&this.melT<=0?dt*6.5:-dt*7.5),0,1);if(this.cool>0)this.cool-=dt;if(this.jarT>0)this.jarT-=dt;
    if(this.swT>0){const a=this.swT;this.swT-=dt;if(a>.2&&this.swT<=.2)this.show(this.nextW)}
    if(this.relT>0){this.relT-=dt;if(this.relT<=0){const n=Math.min(d.mag-Math.ceil(o.m),o.r);o.m=Math.min(d.mag,Math.ceil(o.m)+n);o.r-=n;g.ui.ammo()}}
-   if(s.reload)this.reload();if(s.slot&&this.own[ORDER[s.slot-1]])this.equip(ORDER[s.slot-1]);if(s.next||s.prev){const L=ORDER.filter(k=>this.own[k]);const c=L.indexOf(this.swT>0?this.nextW:this.cur);this.equip(L[(c+(s.next?1:L.length-1))%L.length])}
+   if(s.reload&&!(s.shared&&g.near))this.reload();if(s.slot&&this.own[ORDER[s.slot-1]])this.equip(ORDER[s.slot-1]);if(s.next||s.prev){const L=ORDER.filter(k=>this.own[k]);const c=L.indexOf(this.swT>0?this.nextW:this.cur);this.equip(L[(c+(s.next?1:L.length-1))%L.length])}
    if(s.melee)this.melee();if(this.melT>0){this.melT-=dt;if(!this.melHit&&this.melT<.33){this.melHit=true;this.meleeHit()}}if(s.jar)this.throwJar();const om=o.m;this.fireTool(s,dt);if(o.m!==om)g.ui.ammo();if(o.m<=0&&o.r>0&&this.relT<=0&&this.cool<=0&&!s.fire)this.reload();
    if(s.lamp){this.lamp=!this.lamp;g.audio.play('click',{v:.4})}}
   if(this.beamT>0){this.beamT-=dt;if(this.beamT<=0)g.audio.stopLoop('arcloop')}if(!this.ride)g.audio.stopLoop('ride');
