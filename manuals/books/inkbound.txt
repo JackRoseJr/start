@@ -30,6 +30,7 @@ controls
 & Draw: Hold it and aim. Let go when the line is long enough.
 & Ink dash: You learn it after the first boss. It goes straight through enemies.
 & Throw a doodle: For things that are too spiky to stomp.
+On a phone, draw on the picture with your finger. Tap Eraser first to rub out instead.
 # How to Draw a Way Through
 ## Bridges
 Start the line a little before the gap and end it a little after.

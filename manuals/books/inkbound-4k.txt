@@ -32,6 +32,7 @@ controls
 & Draw: Hold it and aim. Let go when the line is long enough.
 & Ink dash: You learn it after the first boss. It goes straight through enemies.
 & Throw a doodle: For things that are too spiky to stomp.
+On a phone, draw on the picture with your finger. Tap Eraser first to rub out instead.
 # Twelve Ways to Draw a Line
 Two new brushes come with every chapter. Each one is made of something different.
 + pencil Pencil and Chalk: Cheap and dusty. Chalk crumbles once you have stood on it.
@@ -61,6 +62,9 @@ fig 1
 | Runaway | The Smudge is right behind you, for ever |
 | Daily run | The same pages for everybody that day |
 | Ghosts | Your best run, beside you |
+# Two Looks, One Story
+Press 2D look on the title screen and everything goes back to pencil, paper and paint. Press 3D look to come back. The game reloads each time, and your pages, brushes and grades come with you.
+fig 6
 # How Sharp Is Your Screen?
 Picture size in Settings can be 720p, 1080p, 1440p or 4K (3840 by 2160). Auto uses the size of your own screen, and steps down by itself if the computer cannot keep up.
 ## Hints from the margin
