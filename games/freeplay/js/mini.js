@@ -1,5 +1,5 @@
 /* Twelve small original arcade games. They run on the cabinets, the museum sets and the computers, and play themselves until you step up. */
-import { canvas, clamp, R, pick, rnd, SIGN } from './kit.js';
+import { GFX, canvas, clamp, R, pick, rnd, SIGN } from './kit.js';
 import { sfx, tone } from './audio.js';
 const NO = { x: 0, y: 0, a: 0, h: 0, L: 0, R: 0, U: 0, D: 0 };
 class Mini {
@@ -108,9 +108,20 @@ export const MINIS = [
 ];
 export const mini = id => MINIS.find(m => m.id === id);
 /* a running copy of a game with its own picture */
+/* solid shapes on the little screens come out as lit, rounded sprites: the drawing calls stay the same, and light and shade are laid over them */
+const lay = f => { const c = document.createElement('canvas'); c.width = c.height = 96; f(c.getContext('2d')); return c; };
+const BEV = lay(g => { let q = g.createLinearGradient(0, 0, 0, 96); q.addColorStop(0, 'rgba(255,255,255,.34)'); q.addColorStop(.45, 'rgba(255,255,255,.04)'); q.addColorStop(.55, 'rgba(0,0,0,.04)'); q.addColorStop(1, 'rgba(0,0,0,.42)'); g.fillStyle = q; g.fillRect(0, 0, 96, 96); q = g.createLinearGradient(0, 0, 96, 0); q.addColorStop(0, 'rgba(255,255,255,.18)'); q.addColorStop(.14, 'rgba(255,255,255,0)'); q.addColorStop(.86, 'rgba(0,0,0,0)'); q.addColorStop(1, 'rgba(0,0,0,.30)'); g.fillStyle = q; g.fillRect(0, 0, 96, 96); g.fillStyle = 'rgba(255,255,255,.42)'; g.fillRect(0, 0, 96, 7); g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(0, 89, 96, 7); });
+const ORB = lay(g => { let q = g.createRadialGradient(36, 30, 2, 48, 48, 48); q.addColorStop(0, 'rgba(255,255,255,.72)'); q.addColorStop(.25, 'rgba(255,255,255,.26)'); q.addColorStop(.55, 'rgba(0,0,0,0)'); q.addColorStop(.88, 'rgba(0,0,0,.36)'); q.addColorStop(1, 'rgba(0,0,0,.52)'); g.fillStyle = q; g.beginPath(); g.arc(48, 48, 48, 0, 7); g.fill(); });
+export function sprites(g, max = 70) {
+  const C = CanvasRenderingContext2D.prototype, solid = () => typeof g.fillStyle === 'string' && g.fillStyle[0] === '#' && g.globalAlpha > .95; let P = [], odd = 0;
+  g.fillRect = (x, y, w, h) => { C.fillRect.call(g, x, y, w, h); if (w >= 3 && h >= 3 && w <= max && h <= max && solid()) C.drawImage.call(g, BEV, x, y, w, h); };
+  g.beginPath = () => { P = []; odd = 0; C.beginPath.call(g); }; for (const k of ['moveTo', 'lineTo', 'quadraticCurveTo', 'bezierCurveTo']) g[k] = (...a) => { odd = 1; C[k].apply(g, a); };
+  g.arc = (x, y, r, a, b, c) => { Math.abs(b - a) > 6.2 ? P.push([0, x - r, y - r, r * 2, r * 2]) : odd = 1; C.arc.call(g, x, y, r, a, b, c); }; g.ellipse = (x, y, r, s, t, a, b, c) => { Math.abs(b - a) > 6.2 && Math.abs(t) < .01 ? P.push([0, x - r, y - s, r * 2, s * 2]) : odd = 1; C.ellipse.call(g, x, y, r, s, t, a, b, c); }; g.roundRect = (x, y, w, h, r) => { P.push([1, x, y, w, h]); C.roundRect.call(g, x, y, w, h, r); };
+  g.fill = (...a) => { C.fill.apply(g, a); if (odd || P.length !== 1 || !solid()) return; const [k, x, y, w, h] = P[0]; if (w < 3 || h < 3 || w > max * 1.6 || h > max * 1.6) return; if (k) { g.save(); C.clip.call(g); C.drawImage.call(g, BEV, x, y, w, h); g.restore(); } else C.drawImage.call(g, ORB, x, y, w, h); }; return g;
+}
 export class Machine {
-  constructor(d) { this.d = d; this.g = new d.C(); this.k = 2; this.tex = canvas(this.g.W * 2, this.g.H * 2); for (let i = 0; i < 40; i++) this.g.run(.03, NO); this.acc = Math.random(); this.draw(); }
-  draw() { const c = this.tex.g; c.setTransform(2, 0, 0, 2, 0, 0); this.g.draw(c); if (!this.g.live) { if (Math.floor(this.g.t * .8) % 3) { c.fillStyle = 'rgba(20,8,38,.72)'; c.fillRect(0, this.g.H * .4, this.g.W, 30); this.g.txt(c, this.d.n, this.g.W / 2, this.g.H * .4 + 15, 15, '#ffc04d', 'center'); } } else if (this.g.over) { c.fillStyle = 'rgba(20,8,38,.8)'; c.fillRect(0, this.g.H * .36, this.g.W, 44); this.g.txt(c, 'Game over', this.g.W / 2, this.g.H * .36 + 22, 20, '#ff6b4a', 'center'); } this.tex.needsUpdate = true; }
+  constructor(d) { this.d = d; this.g = new d.C(); const k = this.k = GFX.q > 1 ? 4 : 2; this.tex = canvas(this.g.W * k, this.g.H * k); sprites(this.tex.g); for (let i = 0; i < 40; i++) this.g.run(.03, NO); this.acc = Math.random(); this.draw(); }
+  draw() { const c = this.tex.g; c.setTransform(this.k, 0, 0, this.k, 0, 0); this.g.draw(c); if (!this.g.live) { if (Math.floor(this.g.t * .8) % 3) { c.fillStyle = 'rgba(20,8,38,.72)'; c.fillRect(0, this.g.H * .4, this.g.W, 30); this.g.txt(c, this.d.n, this.g.W / 2, this.g.H * .4 + 15, 15, '#ffc04d', 'center'); } } else if (this.g.over) { c.fillStyle = 'rgba(20,8,38,.8)'; c.fillRect(0, this.g.H * .36, this.g.W, 44); this.g.txt(c, 'Game over', this.g.W / 2, this.g.H * .36 + 22, 20, '#ff6b4a', 'center'); } this.tex.needsUpdate = true; }
   /* i is null while nobody plays */
   tick(dt, i) { if (!i) { this.acc += dt; if (this.acc < .05) return; dt = Math.min(.05, this.acc); this.acc = 0; } this.g.run(dt, i || NO); this.draw(); }
 }
