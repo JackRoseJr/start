@@ -1,0 +1,74 @@
+logo PEW! / PEW! // The 4K edition
+code pew4
+band #5aa9ff
+frame #3a4656
+deep #8a1f1a
+icon robot
+warn Contains flashing light and explosions. Settings has Reduce Silliness for less shaking and slow motion.
+save The game saves by itself in this browser, apart from the original Pew!-Pew!. Stars and unlocks from the original are copied over the first time you open it.
+= story Welcome to the Neon League
+The lights come up. The floor has just been hosed down. Somebody has parked a giant rubber duck on the center line, and nobody will say who.
+In the blue corner: you. In the red corner: a robot with a crown on, warming up a gun that is longer than it is.
+" "Newcomer," says the announcer,
+" "please sign the waiver."
+There are 106 battlers in the league and 105 arenas to dent them in. At the top of the ladder sits Overclock, who has never needed a second waiver.
+= quest Be the One Still Standing
+fig 2 right
+Knock out the other robot. Each knockout is a point, and in a quick match the first to five wins.
+Move with one hand and aim with the other. Dash through trouble, use the scenery, and save your special for when it counts.
+$ The last shot of a match plays again as an instant replay. Try to deserve it.
+# Before You Start
+| Mode | What it is |
+| Quick Duel | First to five against one rival |
+| Tournament | Five rounds, ending with Overclock |
+| Local Versus | Two to four players, everyone for themselves or in pairs |
+| Survival | Waves of rivals, until you drop |
+| King of the Hill | Hold the glowing ring to score |
+| Target Practice | Moving targets, 45 seconds |
+| Daily Duel | The same match for everyone, once a day |
+| Custom Match | Your own rules |
+| Training Room | A short lesson |
+**2 PLAYERS** appears on the front page when two controllers are connected. **All Levels** lets you walk straight into any arena.
+There are ten levels of rival, from Training Wheels to Nightmare.
+# Viewing the Screen
+screen 0
+1 10,6 Your robot: Health on top, shield and dash below.
+2 18,6 Special: The ring fills up. When it is full, press the button.
+3 50,5 Score: You are blue. The clock is in the middle.
+4 61,29 You: The bar over your head is your health too.
+5 90,37 Your rival: Pointing that thing at you.
+6 29,80 Shield Node: Part of the arena. Stand near it.
+## Cameras
+**Action** follows the fight. **Wide** shows the whole arena. **Close** stays on you. **Chase** rides behind your robot, and the mouse turns it.
+## Picture settings
+Settings has **Resolution** and **Quality**. Auto sharpens or softens the picture by itself to keep the game moving. If your graphics card is strong, choose 4K and Ultra. If the game feels slow, choose Performance.
+# Using the Controller
+controls
+& Dash: For a moment nothing can catch you. It needs a second or two to come back.
+& Special move: Every battler has one of fourteen.
+& Change camera: Four of them. The pause menu has them too.
+On a touch screen the left thumb moves and the right thumb aims and fires. **CAM** changes the camera.
+! If the keys do nothing, click the arena once. The game may be sitting inside another page that is still listening to them.
+# Things on the Floor
++ medkit Health: Gives back 40.
++ bolt Rapid Fire: Shoot faster for eight seconds.
++ shield Shield: Soaks up 40.
++ target Spread Shot: Three at a time for eight seconds.
+## Arena furniture
+- Jelly blocks pop. So do crates.
+- Bounce pads throw you. Conveyors carry you.
+- Mirrors send shots back, including yours.
+- Landmines are exactly what they look like.
+- Nobody knows what the duck is for.
+# The Battlers
+@ robot Light: Quick and thin-skinned. Keep moving and do not trade shots.
+@ s0:61,30,14 Medium: Volt and friends. No bad habits, no excuses.
+@ shield Heavy: Slow, with a shield to start. Pick a corner and make them come to you.
+Fourteen kinds of gun are shared among them, from rail rifles to scatterguns. **Test Pew** on the Battlers page lets you hear one before you choose.
+## Stars
+Matches and achievements earn stars. Spend them in the **Wardrobe** on hats, trails and arena skins. The traffic cone is good value.
+## Hints from the stands
+- Strafe. Standing still is how you become a target.
+- Fire where they are going to be.
+- After about forty seconds a round goes into overtime and everybody starts losing health. Finish it first.
+- Dash sideways, not backwards.

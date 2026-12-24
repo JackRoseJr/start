@@ -1,0 +1,11 @@
+PEW!-PEW! 4K
+Produced by Jack Orville Rose Jr
+
+The game, robots, arenas, crowd, music and sounds are made in code for this game. The rules, battlers
+and arenas are the ones from Pew!-Pew! (games/pew-pew). Nothing is loaded from other servers while you play.
+
+three.js 0.180, MIT License. See vendor/THREE-LICENSE.txt.
+
+Reflections: "Autoshop 01" from Poly Haven, https://polyhaven.com, CC0 1.0 (public domain), in assets/autoshop.png.
+
+Lettering: Saira Semi Condensed and Saira Extra Condensed, SIL Open Font License 1.1. See fonts/OFL.txt.
