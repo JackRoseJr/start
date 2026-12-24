@@ -1,5 +1,5 @@
-logo LOOSE / STITCHES // Frankenstein
-code loose
+logo FRANKENSTEIN'S / MONSTER
+code monster
 band #7d2f38
 frame #4a5a54
 deep #1c2430

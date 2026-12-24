@@ -6460,10 +6460,10 @@
       "credits": "Produced by Jack Orville Rose Jr. The characters, story, places, art, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Young Serif and Alegreya Sans typefaces are under the SIL Open Font License 1.1."
     },
     {
-      "id": "loose-stitches",
-      "title": "Frankenstein: Loose Stitches",
-      "path": "games/loose-stitches/index.html",
-      "manual": "manuals/books/loose-stitches.txt",
+      "id": "frankensteins-monster",
+      "title": "Frankenstein's Monster",
+      "path": "games/frankensteins-monster/index.html",
+      "manual": "manuals/books/frankensteins-monster.txt",
       "claude": "https://claude.ai/artifact/GpsMqsc93ko7Ptz6AWxSEj",
       "exit": "own",
       "tagline": "Throw his arms, his legs and even his head to win back the friend a storm blew to pieces.",
@@ -6506,43 +6506,43 @@
         "Controller",
         "Touch"
       ],
-      "cover": "games/loose-stitches/art/cover.jpg",
-      "hero": "games/loose-stitches/art/hero.jpg",
+      "cover": "games/frankensteins-monster/art/cover.jpg",
+      "hero": "games/frankensteins-monster/art/hero.jpg",
       "shots": [
         [
-          "games/loose-stitches/art/shot1.jpg",
+          "games/frankensteins-monster/art/shot1.jpg",
           "Head first across the roofs of Ingolstadt"
         ],
         [
-          "games/loose-stitches/art/shot2.jpg",
+          "games/frankensteins-monster/art/shot2.jpg",
           "Coming apart in the Rhine woods"
         ],
         [
-          "games/loose-stitches/art/shot3.jpg",
+          "games/frankensteins-monster/art/shot3.jpg",
           "The hollow churchyard"
         ],
         [
-          "games/loose-stitches/art/shot4.jpg",
+          "games/frankensteins-monster/art/shot4.jpg",
           "Over the Sea of Ice"
         ],
         [
-          "games/loose-stitches/art/shot5.jpg",
+          "games/frankensteins-monster/art/shot5.jpg",
           "An electric arc beside the frozen ship"
         ],
         [
-          "games/loose-stitches/art/shot6.jpg",
+          "games/frankensteins-monster/art/shot6.jpg",
           "Old Grudge has her hands"
         ],
         [
-          "games/loose-stitches/art/shot7.jpg",
+          "games/frankensteins-monster/art/shot7.jpg",
           "The First Draft"
         ],
         [
-          "games/loose-stitches/art/shot8.jpg",
+          "games/frankensteins-monster/art/shot8.jpg",
           "Borrowed raven wings over Bell tower row"
         ],
         [
-          "games/loose-stitches/art/shot9.jpg",
+          "games/frankensteins-monster/art/shot9.jpg",
           "He packed a needle and a great deal of red thread"
         ]
       ],
