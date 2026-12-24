@@ -1,6 +1,9 @@
 /* Real materials for the table-top games, and rendered objects in place of flat symbols.
    Everything waits for the pictures in real/ to be there: without them a game keeps its old look. */
 (function(){
+/* the library's phone view keeps a round Back button in the bottom left corner: leave room beside it */
+try{if(window.__cur!=='golf'&&parent.document.documentElement.classList.contains('phone-view')){document.documentElement.classList.add('ps-pv');var pv=document.createElement('style');pv.textContent='@media(orientation:portrait){html.ps-pv #ctl:not(#_):not(#__),html.ps-pv #bar:not(#_):not(#__),html.ps-pv #pxs:not(#_):not(#__){padding-left:50px!important;box-sizing:border-box!important}html.ps-pv #ctl:not(#_)>button,html.ps-pv #bar:not(#_)>button{min-width:0!important;padding-left:2px!important;padding-right:2px!important}}';(document.head||document.documentElement).appendChild(pv)}}catch(e){}
+
 if(window.__realT||!document.body)return;window.__realT=1;
 try{if(window.frameElement&&window.frameElement.id==='hfr')return}catch(e){}
 var W=window,D=document,H=D.documentElement,cur=W.__cur||'',$=function(i){return D.getElementById(i)};
