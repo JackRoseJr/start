@@ -9,6 +9,8 @@
 <meta name="wildroot-repo" content="">
 <meta name="wildroot-ios" content="">
 <title>Wildroot — 2D Survival (v4.18)</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <style>
 :root{--san:#b58ae0;--bg:#10150f;--panel:#1a2117;--panel2:#242d20;--line:#3d4a35;--ink:#e9eddb;--dim:#98a688;--accent:#e8b84a;--bad:#d9573f;--good:#7ac45a;--water:#4aa0d8;--hp:#d9473f;--food:#d08a3a;--thirst:#4aa0d8;--energy:#9a7ad8;--stam:#7ac45a;--warm:#e0884a}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
@@ -2305,7 +2307,7 @@ document.addEventListener('input',e=>{if(e.target.id==='denIn'){ui.density=+e.ta
 function showTitle(){
  screen='title';$('title').classList.remove('hidden');$('hud').classList.add('hidden');$('touch').classList.add('hidden');$('death').classList.add('hidden');
  const m=ui.mode,sv=['story','survival','sandbox'].filter(hasSave);
- $('title').innerHTML=`<h1>WILDROOT<small>A 2D SURVIVAL GAME · v${VERSION}</small></h1>
+ $('title').innerHTML=`<h1>WILDROOT<small>A 2D SURVIVAL GAME · v${VERSION}</small><small style="text-transform:none;margin-top:5px">Produced by Jack Orville Rose Jr</small></h1>
  <h3>Choose a mode</h3><div class="cards">${Object.keys(MODES).map(k=>`<div class="card ${m===k?'on':''}" data-mode="${k}"><b>${MODES[k][0]}</b>${MODES[k][1]}${hasSave(k)?'<div class="perk">● Save found</div>':''}</div>`).join('')}</div>
  <h3>Choose your character</h3><div class="cards">${CHARS.map(c=>`<div class="card ${ui.char===c.id?'on':''}" data-char="${c.id}" style="width:155px"><canvas data-ch="${c.id}" width="90" height="92"></canvas><b>${c.name} · ${c.role}</b><div class="perk">${c.perk}</div></div>`).join('')}</div>
  <div class="row" style="margin-top:6px"><label style="color:var(--dim);font-size:13px;display:flex;align-items:center;gap:10px">Item density <input type="range" id="denIn" min="25" max="200" step="5" value="${ui.density}" style="width:240px;accent-color:#c8a840"> <b id="denVal" style="color:var(--ink);min-width:150px">${denLabel(ui.density)}</b></label></div>
@@ -12105,7 +12107,7 @@ item('title','Version stamp on the title footer',()=>/^4\.\d+$/.test(VERSION)&&$
 // =========================================================================== title polish (45-50)
 const TIPS=['Sticks and stones make your first tools. Open the Notebook with N.','Berries, roots and nuts keep hunger down. Eat a mix to stay healthy.','Wet clothes lose warmth fast. Dry off by a campfire.','Sneak with V to creep past animals without startling them.','A splint, bandage or poultice can cure most ailments. Check the Journal Body tab.','Deer and rabbits flee. Wolves and boars do not. Keep a torch for night.','Plant seeds on tilled soil and water them for a steady food supply.','Press F9 to take a screenshot, F10 to hide the interface.','Set the same world seed as a friend to explore the same map.','Rest by a fire to heal faster and shake off a chill.'];
 const SPT=['Gathering sticks…','Scattering berries…','Waking the wolves…','Lighting the first fire…','Growing the forest…'];
-{const sp=document.createElement('div');sp.id='sp416';sp.innerHTML='<h1>WILDROOT</h1><small>A 2D SURVIVAL GAME · v'+VERSION+'</small><div class="bar"><i></i></div><p>'+SPT[Math.floor(Math.random()*SPT.length)]+'<br><span style="opacity:.7">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</span></p>';document.body.appendChild(sp);
+{const sp=document.createElement('div');sp.id='sp416';sp.innerHTML='<h1>WILDROOT</h1><small>A 2D SURVIVAL GAME · v'+VERSION+'<br>Produced by Jack Orville Rose Jr</small><div class="bar"><i></i></div><p>'+SPT[Math.floor(Math.random()*SPT.length)]+'<br><span style="opacity:.7">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</span></p>';document.body.appendChild(sp);
  requestAnimationFrame(()=>{const i=sp.querySelector('i');if(i)i.style.width='100%'});setTimeout(()=>sp.classList.add('out'),RM?100:850);setTimeout(()=>sp.remove(),RM?400:1250)}
 L.splash=1;item('any','Branded splash screen with loading bar and tip',()=>L.splash===1);
 const _st=showTitle;

@@ -117,9 +117,10 @@ export class Menus {
     const first = !(await get('seen'));
     const title = el('h1', '', 'Origami Studio');
     const sub = el('p', 'sub', 'Fold it. Pose it. Snap it.');
+    const by = el('p', 'sub small', 'Produced by Jack Orville Rose Jr');
     const info = has && d.demo === undefined ? el('p', 'sub small', `Your movie: ${d.frames.length} pictures, ${d.actors.length} friends`) : null;
     this.show(this.home, [
-      el('div', 'logo', '🕊️'), title, sub,
+      el('div', 'logo', '🕊️'), title, sub, by,
       has ? this.item('▶️', 'Keep going', async () => { this.close(); if (app.doc.demo !== undefined && mine) await app.openSaved(mine); }, 'home-continue', 'main') : null,
       this.item('✨', 'New movie', () => this.newMovie(first, d.demo === undefined ? d.frames.length : mine), 'home-new', has ? '' : 'main'),
       this.item('🍿', 'Play demo', () => { this.close(); app.playDemo(); }, 'home-demo'),

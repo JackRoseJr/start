@@ -8,6 +8,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Splitline Rally</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="claude:search" content="A 3D browser rally racing game prototype in the style of a WRC special stage, with a detailed rally car, real-time shadows, a cloudy sky and mountain horizons. Drive a rally car through three point-to-point stages on gravel, tarmac and snow against the clock, while a co-driver calls graded pace notes for each bend. Low-poly forests, dust plumes, split times against a field of rival drivers and a stage timing board.">
 
 <style>
@@ -2088,6 +2090,7 @@ const scenes = {
         text(k, r.x + r.w / 2, r.y + r.h / 2, k.length > 1 ? 20 : 30, k === 'OK' ? '#111' : '#fff'); });
       if (pin.wrong > 0) text('WRONG PIN, TRY AGAIN', W / 2, 300, 18, '#ff5a4f');
       text(pad.connected ? 'D-pad and A, or type it' : 'Type the digits, or click the keys', W / 2, 640, 16, '#9a9a9a', 'center', '600');
+      text('Produced by Jack Orville Rose Jr', W / 2, 676, 16, '#d6d6d6', 'center', '600');
     },
   },
   figures: {
@@ -2119,6 +2122,7 @@ const scenes = {
       renderer.render(show, showCam);
       text('SPLITLINE RALLY', 56, 78, 64, '#fff', 'left', '900'); box(56, 112, 120, 6, YEL);
       text('Three stages against the clock. Your co-driver calls every bend before you see it.', 56, 142, 19, '#d0d0d0', 'left', '600');
+      text('Produced by Jack Orville Rose Jr', 190, 115, 16, '#e6e6e6', 'left', '600');
       CONTROLS.forEach((cc, i) => text(cc, 56, 180 + i * 23, 16, '#bcbcbc', 'left', '600'));
       // livery: each choice shows the car painted in it
       box(918, 36, 330, 306, PANEL); text('VEHICLE', 934, 58, 17, YEL, 'left'); text('Up Down or click', 1232, 58, 15, '#9a9a9a', 'right');

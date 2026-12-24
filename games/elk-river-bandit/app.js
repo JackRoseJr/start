@@ -828,6 +828,7 @@ function draw(){if(S==='spelltest'){drawSpellTest();return}if(S==='pause'&&pause
   [...T].forEach((ch,i)=>{const ty=108+Math.sin(t*3+i*.5)*4;x.strokeText(ch,tx,ty);x.fillStyle=tg;x.fillText(ch,tx,ty);tx+=ws[i]});x.restore();
   for(let i=0;i<14;i++){const sx2=W/2+Math.cos(i*2.4)*(250+(i%4)*22),sy2=84+Math.sin(i*1.7)*(26+(i%3)*8),sa=Math.max(0,Math.sin(t*3+i*1.3));x.globalAlpha=sa;x.fillStyle='#fff';x.fillRect(sx2-6*sa,sy2-1,12*sa,2);x.fillRect(sx2-1,sy2-6*sa,2,12*sa)}x.globalAlpha=1;
   {const a1=NM+' MAPS · ONE LONG HEIST ALONG THE RIVER  ·  ',a2='AND SPELLING GAMES!!!';x.save();x.font='bold 15px system-ui,sans-serif';x.textAlign='left';const w1=x.measureText(a1).width,w2=x.measureText(a2).width,x0=W/2-(w1+w2)/2;x.fillStyle='#b9c8ff';x.fillText(a1,x0,140);x.shadowColor='#4af0c8';x.shadowBlur=8;x.fillStyle='#7ff0d0';x.fillText(a2,x0+w1,140);x.restore()}
+  x.save();x.font='600 13px system-ui,sans-serif';x.textAlign='center';x.shadowColor='#000';x.shadowBlur=6;x.fillStyle='#e6ecff';x.fillText('Produced by Jack Orville Rose Jr',W/2,H-10);x.restore();
   /* top-left utility buttons */
   btn(TL.how,'? HOW TO PLAY');btn(TL.ani,'ANIMAL GALLERY');
   /* control panel */
