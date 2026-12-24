@@ -10756,6 +10756,553 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). All sound is made in code.",
       "readme": "You have just moved in. The neighbours are not nice, and not human"
+    },
+    {
+      "id": "ridgeline-roads",
+      "title": "Ridgeline Roads",
+      "path": "games/ridgeline-roads/index.html",
+      "tagline": "Drive, walk or fly across six states on real map data.",
+      "kind": "game",
+      "categories": [
+        "Racing",
+        "Walking and exploring"
+      ],
+      "keywords": [
+        "driving",
+        "open world",
+        "west virginia",
+        "kentucky",
+        "ohio",
+        "pennsylvania",
+        "virginia",
+        "maryland",
+        "real map",
+        "flying"
+      ],
+      "genres": [
+        "Driving",
+        "Open world"
+      ],
+      "version": "5",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/ridgeline-roads/art/cover.jpg",
+      "spine": {
+        "bg": "#123238",
+        "ink": "#ffc94a",
+        "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-800-normal.woff2"
+      },
+      "hero": "games/ridgeline-roads/art/hero.jpg",
+      "shots": [
+        [
+          "games/ridgeline-roads/art/shot1.jpg",
+          "Choose where to start"
+        ]
+      ],
+      "about": [
+        "Start in any town in West Virginia, Kentucky, Maryland, Ohio, Pennsylvania or Virginia, and go. The roads, buildings, rivers and businesses are the real ones."
+      ],
+      "features": [
+        "Six states with no edges",
+        "Driving career",
+        "Police, fire, ambulance and taxi work",
+        "Plane and helicopter",
+        "Real weather and calendar"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License). Elevation from AWS Terrain Tiles. It needs an internet connection.",
+      "readme": "Drive, walk or fly across six states on real map data"
+    },
+    {
+      "id": "sunday-driver",
+      "title": "Sunday Driver",
+      "path": "games/sunday-driver/index.html",
+      "tagline": "An open-world rideshare and racing sandbox in West Virginia.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "driving",
+        "rideshare",
+        "taxi",
+        "open world",
+        "west virginia",
+        "rally",
+        "sandbox"
+      ],
+      "genres": [
+        "Driving",
+        "Open world"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/sunday-driver/art/cover.jpg",
+      "spine": {
+        "bg": "#1a1a1a",
+        "ink": "#ff8a1f",
+        "font": "games/platformer-62/fonts/orbitron-latin-700-normal.woff2"
+      },
+      "hero": "games/sunday-driver/art/hero.jpg",
+      "shots": [
+        [
+          "games/sunday-driver/art/shot1.jpg",
+          "World ready"
+        ],
+        [
+          "games/sunday-driver/art/shot2.jpg",
+          "The garage"
+        ]
+      ],
+      "about": [
+        "Pick up riders, take a job, enter a race, or just drive. The roads come from a real map of West Virginia."
+      ],
+      "features": [
+        "115 vehicles",
+        "Riders, jobs and races",
+        "Rally mode",
+        "A real West Virginia map"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License).",
+      "readme": "An open-world rideshare and racing sandbox in West Virginia"
+    },
+    {
+      "id": "card-arcade",
+      "title": "Card Arcade",
+      "path": "games/card-arcade/index.html",
+      "tagline": "Solitaire, board games, word games and two collectible card games.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "cards",
+        "solitaire",
+        "klondike",
+        "spider",
+        "freecell",
+        "board games",
+        "word games",
+        "puzzles",
+        "mahjong"
+      ],
+      "genres": [
+        "Cards",
+        "Board games"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Touch",
+        "Keyboard",
+        "Controller"
+      ],
+      "cover": "games/card-arcade/art/cover.jpg",
+      "spine": {
+        "bg": "#3a1d6e",
+        "ink": "#e6d4ff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/card-arcade/art/hero.jpg",
+      "shots": [
+        [
+          "games/card-arcade/art/shot1.jpg",
+          "The solitaire shelf"
+        ]
+      ],
+      "about": [
+        "A whole shelf of card and board games, from Klondike to chess, plus two collectible card games with thousands of cards."
+      ],
+      "features": [
+        "33 solitaire games",
+        "Board games and puzzles",
+        "Two collectible card games",
+        "Works offline"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Solitaire, board games, word games and two collectible card games"
+    },
+    {
+      "id": "nobodys-purrfect",
+      "title": "Nobody’s Purrfect",
+      "path": "games/nobodys-purrfect/index.html",
+      "tagline": "A card and board game arcade full of cats, with a plain mode for Dad.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "cards",
+        "cats",
+        "solitaire",
+        "board games",
+        "kittens"
+      ],
+      "genres": [
+        "Cards",
+        "Cats"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Touch",
+        "Keyboard",
+        "Controller"
+      ],
+      "cover": "games/nobodys-purrfect/art/cover.jpg",
+      "spine": {
+        "bg": "#4a1f4d",
+        "ink": "#ffc2dc",
+        "font": "games/play-along/fonts/bagel-fat-one-400-normal.woff2"
+      },
+      "hero": "games/nobodys-purrfect/art/hero.jpg",
+      "shots": [
+        [
+          "games/nobodys-purrfect/art/shot1.jpg",
+          "Cats, or no cats"
+        ],
+        [
+          "games/nobodys-purrfect/art/shot2.jpg",
+          "Cat mode"
+        ]
+      ],
+      "about": [
+        "Choose Cool Cat & Kitten Mode and every card has a cat on it. Choose Dad Mode and it is just cards."
+      ],
+      "features": [
+        "Cat mode and Dad mode",
+        "Solitaire with cats",
+        "Board and classic games",
+        "A collection of odd cats"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "A card and board game arcade full of cats, with a plain mode for Dad"
+    },
+    {
+      "id": "elk-river-harvest",
+      "title": "Elk River Harvest",
+      "path": "games/elk-river-harvest/index.html",
+      "tagline": "Farm and explore a real map of the Elk River Valley.",
+      "kind": "game",
+      "categories": [
+        "Life sims",
+        "Walking and exploring"
+      ],
+      "keywords": [
+        "farming",
+        "west virginia",
+        "clendenin",
+        "open world",
+        "real map",
+        "story",
+        "homestead"
+      ],
+      "genres": [
+        "Farming",
+        "Open world"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/elk-river-harvest/art/cover.jpg",
+      "spine": {
+        "bg": "#3f4a1c",
+        "ink": "#fff0c4",
+        "font": "games/play-along/fonts/alfa-slab-one-400-normal.woff2"
+      },
+      "hero": "games/elk-river-harvest/art/hero.jpg",
+      "shots": [
+        [
+          "games/elk-river-harvest/art/shot1.jpg",
+          "The Elk River valley"
+        ],
+        [
+          "games/elk-river-harvest/art/shot2.jpg",
+          "Uncle Hank’s homestead in spring"
+        ]
+      ],
+      "about": [
+        "Explore Clendenin and the Elk River valley on foot, by car or in the air. Or read Hank’s letter, take on the homestead and start planting."
+      ],
+      "features": [
+        "Real roads, trails and hilltops",
+        "Story mode at Uncle Hank’s homestead",
+        "Farming through the seasons",
+        "On foot, by car or in the air",
+        "3D world and 2D map"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick",
+          "WASD, Shift"
+        ],
+        [
+          "Jump",
+          "",
+          "Space"
+        ],
+        [
+          "Get in or out of a car",
+          "",
+          "E"
+        ],
+        [
+          "Fly on or off",
+          "",
+          "F"
+        ],
+        [
+          "Map and teleport",
+          "",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors (Open Database License).",
+      "readme": "Farm and explore a real map of the Elk River Valley"
+    },
+    {
+      "id": "desert-drift",
+      "title": "Desert Drift",
+      "path": "games/desert-drift/index.html",
+      "tagline": "Slide a car across the dunes and spend the winnings in the garage.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "drifting",
+        "desert",
+        "dunes",
+        "sand",
+        "garage"
+      ],
+      "genres": [
+        "Driving",
+        "Drifting"
+      ],
+      "version": "1.0.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/desert-drift/art/cover.jpg",
+      "spine": {
+        "bg": "#b5651d",
+        "ink": "#ffe7b0",
+        "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2"
+      },
+      "hero": "games/desert-drift/art/hero.jpg",
+      "shots": [
+        [
+          "games/desert-drift/art/shot1.jpg",
+          "The dunes"
+        ]
+      ],
+      "about": [
+        "Slide, slide longer, and get paid in Sand Dollars. Then spend them on something that slides better."
+      ],
+      "features": [
+        "Drift for Sand Dollars",
+        "Upgrades in the garage",
+        "Keyboard, controller and touch"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Godot Engine (MIT).",
+      "readme": "Slide a car across the dunes and spend the winnings in the garage"
+    },
+    {
+      "id": "neon-borough",
+      "title": "Neon Borough",
+      "path": "games/neon-borough/index.html",
+      "tagline": "Taxi jobs and trouble in a neon harbor city, 1993.",
+      "kind": "game",
+      "categories": [
+        "Racing",
+        "Adventure"
+      ],
+      "keywords": [
+        "taxi",
+        "neon",
+        "city",
+        "1990s",
+        "retro",
+        "driving",
+        "friends"
+      ],
+      "genres": [
+        "Driving",
+        "Retro"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/neon-borough/art/cover.jpg",
+      "spine": {
+        "bg": "#1c1440",
+        "ink": "#ff5fa8",
+        "font": "games/play-along/fonts/anton-400-normal.woff2"
+      },
+      "hero": "games/neon-borough/art/hero.jpg",
+      "shots": [
+        [
+          "games/neon-borough/art/shot1.jpg",
+          "A Baybell city story"
+        ]
+      ],
+      "about": [
+        "Welcome to Baybell, 1993. Drive a taxi, make some friends, and get mixed up in a story with one pigeon and twenty-five bad ideas."
+      ],
+      "features": [
+        "Story and taxi modes",
+        "Friends to call",
+        "City activities",
+        "Original soundtrack"
+      ],
+      "controls": [
+        [
+          "Drive",
+          "Left stick",
+          "WASD"
+        ],
+        [
+          "Brake or drift",
+          "",
+          "Shift, held"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Taxi jobs and trouble in a neon harbor city, 1993"
+    },
+    {
+      "id": "emulatorjs",
+      "title": "EmulatorJS",
+      "path": "games/emulatorjs/index.html",
+      "tagline": "A player for your own homemade retro games.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "emulator",
+        "retro",
+        "super nintendo",
+        "game boy advance",
+        "homebrew"
+      ],
+      "genres": [
+        "Retro",
+        "Emulator"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/emulatorjs/art/cover.jpg",
+      "spine": {
+        "bg": "#0f1b2e",
+        "ink": "#59c2ff",
+        "font": "games/chalk-band/fonts/press-start-2p-latin-400-normal.woff2"
+      },
+      "hero": "games/emulatorjs/art/hero.jpg",
+      "shots": [
+        [
+          "games/emulatorjs/art/shot1.jpg",
+          "Choose how to play"
+        ],
+        [
+          "games/emulatorjs/art/shot2.jpg",
+          "Bayside Bandit, a homemade game"
+        ]
+      ],
+      "about": [
+        "Play homemade Super Nintendo and Game Boy Advance games, or open game files that you own. Nothing you open is uploaded."
+      ],
+      "features": [
+        "Super Nintendo and Game Boy Advance",
+        "Opens your own game files",
+        "Seven homemade games to play",
+        "Keeps your saves"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. EmulatorJS (GPL-3.0). The emulator cores keep their own licenses, in games/emulatorjs/THIRD-PARTY-NOTICES.md; some are for non-commercial use only.",
+      "readme": "A player for your own homemade retro games"
+    },
+    {
+      "id": "web-site-studio",
+      "title": "Web Site Studio",
+      "path": "games/web-site-studio/index.html",
+      "tagline": "Build a website by dragging blocks, with a Kids mode and a Pro mode.",
+      "kind": "app",
+      "action": "Open",
+      "categories": [
+        "Planning and home",
+        "Art and animation"
+      ],
+      "keywords": [
+        "website",
+        "builder",
+        "drag and drop",
+        "kids",
+        "business"
+      ],
+      "genres": [
+        "Websites",
+        "Design"
+      ],
+      "added": "2026-12-24",
+      "input": [
+        "Mouse",
+        "Keyboard",
+        "Touch",
+        "Controller"
+      ],
+      "cover": "games/web-site-studio/art/cover.jpg",
+      "spine": {
+        "bg": "#1f5fe0",
+        "ink": "#ffffff",
+        "font": "games/play-along/fonts/fredoka-600-normal.woff2"
+      },
+      "hero": "games/web-site-studio/art/hero.jpg",
+      "shots": [
+        [
+          "games/web-site-studio/art/shot1.jpg",
+          "Kids mode"
+        ]
+      ],
+      "about": [
+        "Tap a block, change the words, choose a color, and there is a website. Pro mode has everything a small business needs."
+      ],
+      "features": [
+        "Kids mode and Pro mode",
+        "Over 1,000 blocks",
+        "Ready-made sites",
+        "Saves one file you can put online"
+      ],
+      "credits": "Produced by Jack Orville Rose Jr.",
+      "readme": "Build a website by dragging blocks, with a Kids mode and a Pro mode"
     }
   ]
 }
