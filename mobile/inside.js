@@ -63,10 +63,10 @@ ${conf.css || ''}`;
   addEventListener('DOMContentLoaded', () => { sweep(); tell(); }); addEventListener('load', () => { sweep(); tell(); }); addEventListener('resize', () => { tell(); setTimeout(tell, 350); }); setInterval(() => { if (!document.hidden && document.body) tell(); }, 900);
 
   // Games greet a controller with a message. On a phone there is none to greet, so for a moment that message stays unseen.
-  const GREET = /^\W*(controller (ready|connected|found|on\b)|gamepad (ready|connected))/i, quiet = new Set();
+  const GREET = /^\W*(controller (ready|connected|found|on\b)|gamepad (ready|connected)|WASD\b)/i, quiet = new Set();
   const hushOne = n => { const e = n && (n.nodeType === 3 ? n.parentElement : n.nodeType === 1 ? n : null); if (!e || e === document.body || quiet.has(e)) return; const t = (e.textContent || '').trim(); if (t.length < 260 && GREET.test(t)) { quiet.add(e); e.classList.add('phone-hush'); const w = setInterval(() => { if (!e.isConnected || !GREET.test((e.textContent || '').trim())) { clearInterval(w); quiet.delete(e); e.classList.remove('phone-hush'); } }, 150); } };
   let ears = null, earsOff = 0;
-  const hush = () => { if (!ears && document.body) { ears = new MutationObserver(m => { for (const x of m) { hushOne(x.target); for (const n of x.addedNodes) hushOne(n); } }); ears.observe(document.body, { childList: true, subtree: true, characterData: true }); } clearTimeout(earsOff); earsOff = setTimeout(() => { if (ears) ears.disconnect(); ears = null; }, 5000); };
+  const hush = () => { if (!ears && document.body) { for (const e of document.querySelectorAll('div,p,span,small,li')) if (e.children.length < 4) hushOne(e); ears = new MutationObserver(m => { for (const x of m) { hushOne(x.target); for (const n of x.addedNodes) hushOne(n); } }); ears.observe(document.body, { childList: true, subtree: true, characterData: true }); } clearTimeout(earsOff); earsOff = setTimeout(() => { if (ears) ears.disconnect(); ears = null; }, 5000); };
 
   // An iPhone has no full screen for pages, so a button for it would do nothing.
   const canFull = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen, FULL = /^[^a-z]*(go |enter )?full[ -]?screen[^a-z]*(on|off)?[^a-z]*(f|f11)?$/i;

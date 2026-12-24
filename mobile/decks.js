@@ -23,7 +23,8 @@
            (selectors, or play can be a function of window, document and any(selector))
    hide    the game's own on-screen buttons, no longer needed. hidePlay goes only while playing
    safe    true for a game that already keeps clear of the notch by itself, without saying so in its styles
-   lift    how many pixels the controls move up, for games with something of their own along the bottom
+   lift    how many pixels the controls move up, for games with something of their own along the bottom.
+           [upright, sideways] when the two differ
    floor   how many pixels the picture ends above the bottom when upright, for games that keep the ground there
    css     anything else the game needs to sit well on a phone. --phone-b, --phone-l and --phone-r say how far the controller reaches
            up from the bottom and in from each side, so 'bottom:var(--phone-b)' is always clear of it
@@ -73,14 +74,15 @@ window.PHONE_DECKS = (() => {
   'wick': { view: ['e:phone:view'], move: 'stick', keys: [['X', 'Bonk'], ['A', 'Jump'], ['RT', 'Run']], play: '#hud,#fight', menu: '#choice.start,#map,#credits,#code,#talk,#choice', hide: '#pad,#btnA,#btnB,#btnM' },
   'post': { view: ['e:phone:view'], move: 'stick', keys: [['A', 'Jump'], ['B', 'Talk']], more: [['Y', 'Bag']], play: '#hud', menu: '#title,#sheets>*,#talk,#fight', hide: '#touch,#pauseBtn,#menuBtn' },
   'farm': { view: ['e:phone:view'], move: 'stick', keys: [['A', 'Use'], ['B', 'Talk'], ['RT', 'Jump']], more: [['LB', 'Last'], ['RB', 'Next'], ['Y', 'Bag']], play: '#hud', menu: '#title,#sheets>*,#talk,#fight', hide: '#touch,#pauseBtn,#menuBtn' },
-  'charlie-west': { view: ['RIGHT', 'LEFT'], move: 'stick', look: 'stick', keys: [['RT', 'Gas or hit'], ['A', 'Jump or slide'], ['Y', 'Get in'], ['X', 'Talk'], ['LT', 'Brake or aim'], ['B', 'Run']], more: [['SELECT', 'Map'], ['LB', 'Swap'], ['UP', 'Fares']],
-    play: (w, d, any) => d.body.dataset.mode === 'play' && !any('#menu,#mini,#say'), hide: '#touch' },
+  'charlie-west': { view: ['RIGHT', 'LEFT'], move: 'stick', look: 'stick', keys: [['RT', 'Gas or hit'], ['A', 'Jump or slide'], ['Y', 'Get in'], ['X', 'Talk'], ['LT', 'Brake or aim'], ['B', 'Run']], more: [['SELECT', 'Map'], ['LB', 'Swap']],
+    play: (w, d, any) => d.body.dataset.mode === 'play' && !any('#menu,#mini,#say'), hide: '#touch',
+    css: '#obj{bottom:calc(var(--phone-b) + 190px)!important}#prompt{bottom:calc(var(--phone-b) + 84px)!important}@media(orientation:landscape){#prompt{bottom:16px!important}#obj{bottom:130px!important}#tr,#street{right:calc(var(--phone-right) + 96px)!important}}' },
   'first-warm-rain': { view: ['SELECT'], move: 'stick', look: 'stick', keys: [['A', 'Lunge'], ['X', 'Lie flat'], ['LB', 'Last leader'], ['RB', 'Next leader']], play: '#hud', menu: '#panel.on', hide: '.tc,#stick,#tb',
     css: '#vit{bottom:var(--phone-b)!important;left:var(--phone-l)!important}' },
   'tumblefell': { move: 'stick', look: 'stick', keys: [['A', 'Jump'], ['X', 'Act'], ['UP', 'Brace high'], ['DOWN', 'Brace low']], more: [['Y', 'Auto battle']], play: '#hud,#bt', menu: '.scr', hide: '#stick,#tb,#br,#mbtn' },
   'seven-lanterns': { move: 'stick', look: 'stick', keys: [['A', 'Jump'], ['X', 'Use'], ['RT', 'Fire'], ['B', 'Dodge'], ['LT', 'Flare']], more: [['Y', 'Heal'], ['SELECT', 'Map']], play: '#hud', menu: '.screen,#load', hide: '#touch' },
   'unrung-bell': { css: '.touch #game{width:min(100vw,calc(100vh*1.6))!important}', move: 'stick', keys: [['X', 'Strike'], ['A', 'Use'], ['B', 'Roll'], ['LB', 'Tool 1'], ['LT', 'Tool 2']], more: [['Y', 'Tonic'], ['SELECT', 'Gear'], ['RB', 'Style']], hide: '#tools,#pad' },
-  'river-turns': { move: 'stick', keys: [['A', 'Use'], ['X', 'Strike'], ['B', 'Dodge'], ['Y', 'Skill']], more: [['LB', 'Next skill'], ['LT', 'Bag'], ['SELECT', 'Map']], play: '#hud', menu: '#screen,#panel,#levelIntro,#dlg', hide: '#touch' },
+  'river-turns': { view: ['c:#perspectiveToggle'], move: 'stick', keys: [['A', 'Use'], ['X', 'Strike'], ['B', 'Dodge'], ['Y', 'Skill']], more: [['LB', 'Next skill'], ['LT', 'Bag'], ['SELECT', 'Map']], play: '#hud', menu: '#screen,#panel,#levelIntro,#dlg', hide: '#touch,#perspectiveToggle,#photo,#quickSave,#pauseBtn' },
   'lockdown': { wide: true, move: 'stick', keys: [['A', 'Use'], ['X', 'Throw'], ['B', 'Crouch'], ['RT', 'Run'], ['LT', 'Light']], more: [['UP', 'Jump'], ['RB', 'Switch'], ['Y', 'Journal']], hide: MM },
   'doing-time': { view: ['SELECT'], wide: true, move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Punch'], ['B', 'Block'], ['Y', 'Pockets'], ['RT', 'Run', true]], more: [['R3', 'Clock']], hide: MM },
   'time-served': { lift: 54, view: ['RB', 'LB'], move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['LT', 'Crouch', true], ['RT', 'Run', true]], more: [['UP', 'Faster'], ['DOWN', 'Slower']], play: '#hud', menu: '#modal,#title,#daycard,#court,#splash', hide: '#touch,#rotate' },
@@ -93,7 +95,8 @@ window.PHONE_DECKS = (() => {
   'rain-walk': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Stop or go'], ['B', 'Turn round'], ['RT', 'Hurry', true]], more: [['X', 'Umbrella'], ['Y', 'Light'], ['SELECT', 'Places'], ['START', 'Kit']], pause: null, play: '#walk', menu: '#panel,#start', hide: '#stick' },
   'walk-in-the-woods': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['R3', 'Photo'], ['Y', 'Next place']], more: [['RB', 'Style']], menu: '#start,#pause,#maker,#bp,#help', hide: '#joy,#btns' },
   'steeped-500-doors': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Light'], ['LB', 'Run', true]], more: [['Y', 'To do']], menu: '.overlay.on,#note,#boot:not(.done)', hide: '.tbtn,#stick' },
-  'hollowbrook-library': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Read'], ['k:KeyF', 'Light']], more: [['RB', 'Map'], ['UP', 'Travel']], play: '#status', menu: '#panel,#start,#splash,#sel', hide: '#mob', hidePlay: SD },
+  'hollowbrook-library': { lift: [76, 0], move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Read'], ['k:KeyF', 'Light']], more: [['RB', 'Map'], ['UP', 'Travel']], play: '#status', menu: '#panel,#start,#splash,#sel', hide: '#mob,#keys,#music', hidePlay: SD + ',#hbq',
+    css: '@media(orientation:portrait){#status{top:44px!important}}@media(orientation:landscape){#hbs{left:var(--phone-l)!important;bottom:62px!important}#hotbar{left:var(--phone-l)!important;right:auto!important;transform:scale(.86)!important;transform-origin:left bottom!important}}' },
   'calculator-museum': { safe: true, move: 'stick', look: 'stick', look2: true, keys: [['A', 'Pick up'], ['RT', 'Press'], ['B', 'Put down']], more: [['X', '2nd'], ['Y', 'Alpha'], ['SELECT', 'Flat']], play: '#hall', menu: '#hallHeldBar', hide: '#hallStick,#hallTouchPick,#hallPad,#hallHint,#padHint', hidePlay: SD,
     css: '#hall .hud{left:var(--phone-left)!important;right:var(--phone-right)!important}' },
   'night-keeper': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['k:KeyF', 'Light'], ['k:KeyC', 'Call pets']], more: [['k:KeyI', 'Bag']], play: '#hud', menu: '#menu,#panel,#loading', hide: '#touch-btns' },
@@ -123,8 +126,8 @@ window.PHONE_DECKS = (() => {
     css: '@media(orientation:landscape){#task{top:50px!important;bottom:auto!important;left:calc(var(--phone-left) + 8px)!important}}' },
   'homefix3d': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['RT', 'Tighten'], ['LT', 'Loosen'], ['Y', 'Tools']], more: [['X', 'Explain'], ['LB', 'Socket −'], ['RB', 'Socket +']], play: '#hud', menu: '.modal', hide: '#touch',
     css: '#btns .k{display:none}@media(orientation:landscape){#btns{left:var(--phone-l)!important;right:var(--phone-r)!important;max-width:none!important;justify-content:center!important;bottom:6px!important}#btns button{min-height:34px!important;padding:4px 8px!important}#toolc{top:10px!important;bottom:auto!important;left:290px!important;width:160px!important}}' },
-  'offcut-workshop': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Work'], ['B', 'Set down'], ['Y', 'Bench'], ['X', 'Plans']], more: [['LB', 'Last tool'], ['RB', 'Next tool'], ['L3', 'Undo']], play: (w, d, any) => (d.body.classList.contains('nodrawer') || !any('#drawer')) && !any('#sheet'), hide: '#touch', hidePlay: SD,
-    css: '#brand{display:none!important}' },
+  'offcut-workshop': { lift: 82, move: 'stick', look: 'stick', look2: true, keys: [['A', 'Work'], ['B', 'Set down'], ['Y', 'Bench'], ['X', 'Plans']], more: [['LB', 'Last tool'], ['RB', 'Next tool'], ['L3', 'Undo']], play: (w, d, any) => (d.body.classList.contains('nodrawer') || !any('#drawer')) && !any('#sheet'), hide: '#touch,#today', hidePlay: SD + ',#drawer,#tabOpen',
+    css: '@media(orientation:landscape){#inhand{left:calc(var(--phone-left) + 8px)!important}}#brand{display:none!important}' },
   'printlab': { noDeck: true, hide: '#m-toggle' },
   'printfarm': { noDeck: true },
   'manufacturing-point': { noDeck: true },
