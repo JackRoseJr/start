@@ -195,6 +195,14 @@ A game where the mouse is busy can hide the floating Back button while you play,
 parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ```
 
+### On a phone
+
+On a phone the game gets the picture, and its controls sit below it, or on both sides when the phone is turned. `mobile/shell.js` draws them, `mobile/decks.js` says which ones each game needs, and `mobile/inside.js` passes the presses to the game as a controller. For a new game, put this first in its `<head>` and add a line to `mobile/decks.js`:
+
+```html
+<script src="../../mobile/inside.js" data-id="my-game"></script>
+```
+
 ## Instruction books
 
 Every game and app has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on its page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.

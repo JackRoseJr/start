@@ -57,10 +57,12 @@
 #phone .p-aim{position:relative;inset:auto;flex:1;width:100%}#phone .p-aim .p-nub{background:var(--hot);color:var(--hotink);display:grid;place-items:center;text-align:center;font-size:12px;box-shadow:none}#phone .p-aim.on .p-nub{color:var(--deck)}
 #phone .p-tools .p-key.sure{background:var(--hot);color:var(--hotink);flex:0 0 74px;box-shadow:none}
 
+#phone .p-turn{display:none}
+
 /* Upright: picture on top, controls below */
 @media (orientation:portrait){
   #phone{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;padding-top:var(--safe-t)}
-  #phone .p-view{grid-column:1/-1}
+  #phone .p-view{grid-column:1/-1;grid-row:1}
   #phone .p-side{padding:10px 14px max(12px,var(--safe-b))}
   #phone .p-side.p-l{padding-right:7px}#phone .p-side.p-r{padding-left:7px}
   #phone .p-ctl{height:var(--ctl,184px);flex:none}
@@ -69,6 +71,7 @@
   /* Games drawn at one fixed shape: the picture fills the width, and what is left goes above and below it like a handheld's bezel. */
   #phone.p-fixed.is-play .p-view{aspect-ratio:var(--ratio);width:100%;align-self:center}
   #phone.p-fixed.is-play{--ctl:clamp(176px,29vh,250px)!important}
+  #phone.is-play .p-turn{display:flex;grid-column:1/-1;grid-row:1;align-self:start;justify-content:center;align-items:center;gap:8px;margin:14px 0 0;font-size:13px;font-weight:500;opacity:.62;pointer-events:none}#phone .p-turn svg{width:18px;height:18px}
   #phone .p-arrows{inset:14px 0}
   #phone.is-play .p-side{animation:deck .18s ease-out}
 }

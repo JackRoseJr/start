@@ -30,6 +30,7 @@
   /* ---------- the look ---------- */
   const css = document.createElement('style');
   css.textContent = `html.phone-view,html.phone-view body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+html.phone-view .phone-hush{visibility:hidden!important}html.phone-view .phone-gone{display:none!important}
 html.phone-view canvas,html.phone-view button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 html.phone-view button,html.phone-view a,html.phone-view select,html.phone-view label{touch-action:manipulation}
 ${conf.zoomInputs === false ? '' : 'html.phone-view input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),html.phone-view textarea,html.phone-view select{font-size:max(16px,1em)}'}
@@ -48,6 +49,17 @@ ${conf.css || ''}`;
   new MutationObserver(m => { for (const x of m) for (const n of x.addedNodes) if (n.nodeName === 'STYLE' || n.nodeName === 'LINK') { later(); n.addEventListener('load', later); return; } }).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener('DOMContentLoaded', sweep); addEventListener('load', sweep);
 
+  // Games greet a controller with a message. On a phone there is none to greet, so for a moment that message stays unseen.
+  const GREET = /^\W*(controller (ready|connected|found|on\b)|gamepad (ready|connected))/i, quiet = new Set();
+  const hushOne = n => { const e = n && (n.nodeType === 3 ? n.parentElement : n.nodeType === 1 ? n : null); if (!e || e === document.body || quiet.has(e)) return; const t = (e.textContent || '').trim(); if (t.length < 260 && GREET.test(t)) { quiet.add(e); e.classList.add('phone-hush'); const w = setInterval(() => { if (!e.isConnected || !GREET.test((e.textContent || '').trim())) { clearInterval(w); quiet.delete(e); e.classList.remove('phone-hush'); } }, 150); } };
+  let ears = null, earsOff = 0;
+  const hush = () => { if (!ears && document.body) { ears = new MutationObserver(m => { for (const x of m) { hushOne(x.target); for (const n of x.addedNodes) hushOne(n); } }); ears.observe(document.body, { childList: true, subtree: true, characterData: true }); } clearTimeout(earsOff); earsOff = setTimeout(() => { if (ears) ears.disconnect(); ears = null; }, 5000); };
+
+  // An iPhone has no full screen for pages, so a button for it would do nothing.
+  const canFull = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen, FULL = /^[^a-z]*(go |enter )?full[ -]?screen[^a-z]*(on|off)?[^a-z]*(f|f11)?$/i;
+  const noFull = () => { for (const b of document.querySelectorAll('button,a,[role=button]')) if (!b.classList.contains('phone-gone') && b.textContent.length < 40 && (FULL.test(b.textContent.trim()) || !/[a-z]{3}/i.test(b.textContent) && FULL.test((b.getAttribute('aria-label') || b.title || '').trim()))) b.classList.add('phone-gone'); };
+  if (!canFull) { addEventListener('load', noFull); setInterval(() => { if (!document.hidden) noFull(); }, 1500); }
+
   /* ---------- the controller ---------- */
   const real = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : () => [], seen = () => { try { return [...real()].filter(p => p && p.connected); } catch (e) { return []; } };
   const pad = () => { const s = host.state, now = performance.now(); return { id: 'Phone controls (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: now, axes: s.axes.slice(), buttons: s.buttons.map(v => ({ pressed: v > .1, touched: v > 0, value: v })), vibrationActuator: null, hapticActuators: [] }; };
@@ -55,7 +67,7 @@ ${conf.css || ''}`;
     // A real controller always comes first.
     const get = () => { const r = seen(); return r.length ? [...r, null, null, null].slice(0, 4) : host.padOn ? [pad(), null, null, null] : [null, null, null, null]; };
     try { Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: get }); } catch (e) { navigator.getGamepads = get; }
-    host.onPad = on => { const e = new Event(on ? 'gamepadconnected' : 'gamepaddisconnected'); e.gamepad = pad(); dispatchEvent(e); };
+    host.onPad = on => { const e = new Event(on ? 'gamepadconnected' : 'gamepaddisconnected'); e.gamepad = pad(); hush(); dispatchEvent(e); };
   }
   // The game keeps running while a thumb is on the controls outside its frame.
   Document.prototype.hasFocus = () => !document.hidden;

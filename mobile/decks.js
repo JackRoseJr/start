@@ -10,6 +10,7 @@
    pause   the pause button, 'START' unless said otherwise, or null for none
    dpad    true sends the arrows and the stick as a D-pad too
     moveKeys  true sends the arrow keys as well, or a list of four codes: left, right, up, down
+   wide    true for the ones with small print: upright, a line above the picture suggests turning the phone
    mouse   true sends touches on the picture as a mouse, for engines that draw buttons when they see a touch screen
    frame   the inner frame that wants the keys, for games that run inside one
    engine  true for Godot games, which need to be told about the controller once they are running
@@ -26,46 +27,50 @@ window.PHONE_DECKS = (() => {
   /* ---------- driving ---------- */
   'gatepost-83': { move: 'steer', keys: [['RT', 'Go'], ['LT', 'Brake'], ['A', 'Handbrake']], more: [['SELECT', 'View'], ['Y', 'Reset']], play: '#hud', menu: '.ov,#menu', hide: '#touch' },
   'racing-world': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['X', 'Rewind']], more: [['Y', 'Camera'], ['RB', 'Behind'], ['LB', 'Pit']], play: '#hud', menu: '.scr', hide: '#touch' },
-  'street-illegal-rally': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide'], ['L3', 'Boost']], more: [['Y', 'View'], ['RB', 'Lights'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen,#load', hide: '#touch,#atr-vb' },
-  'wild-and-wonderful': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide']], more: [['Y', 'View'], ['L3', 'Horn'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen.show,#loading,#boot,#replay', hide: '#touch,#atr-vb' },
-  'apex-rally': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Handbrake']], more: [['UP', 'View'], ['RB', 'Lights'], ['L3', 'Reset']], play: '#hud', menu: '.modal,#menu,#gen', hide: '#touch,#hBtns' },
-  'rally': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Handbrake']], more: [['SELECT', 'View'], ['Y', 'Horn'], ['X', 'Recover']], play: '#hud', menu: '#menu,#load', hide: '#touch,#corner' },
+  'street-illegal-rally': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide'], ['L3', 'Boost']], more: [['Y', 'View'], ['RB', 'Lights'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen,#load', hide: '#touch,#atr-vb,.h-bc',
+    css: '#hud .h-br{top:auto!important;bottom:10px!important;left:auto!important;right:10px!important;text-align:right!important}#hud .h-bl{top:auto!important;bottom:10px!important;left:10px!important;width:150px!important;transform:none!important}#rkNx{top:96px!important}#hud .h-tr{transform:scale(.62)!important;transform-origin:top right!important}#fxTitle{bottom:38%!important;font-size:34px!important}' },
+  'wild-and-wonderful': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Slide']], more: [['Y', 'View'], ['L3', 'Horn'], ['DOWN', 'Reset']], play: '#hud', menu: '.screen.show,#loading,#boot,#replay', hide: '#touch,#atr-vb',
+    css: '.h-speed{left:auto!important;right:14px!important;bottom:12px!important}' },
+  'apex-rally': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Handbrake']], more: [['UP', 'View'], ['RB', 'Lights'], ['L3', 'Reset']], play: '#hud', menu: '.modal,#menu,#gen', hide: '#touch,#hBtns',
+    css: '#hStage{font-size:10px!important;letter-spacing:.04em!important;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hTime{font-size:28px!important}' },
+  'rally': { move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['B', 'Handbrake']], more: [['SELECT', 'View'], ['Y', 'Horn'], ['X', 'Recover']], play: '#hud', menu: '#menu,#load', hide: '#touch,#corner,.foot' },
 
   /* ---------- running and jumping ---------- */
   'lantern-row': { move: 'stick', keys: [['X', 'Hit'], ['A', 'Jump'], ['B', 'Dodge'], ['Y', 'Flare']], play: '#hud', menu: '#load,#title,#select,#story,#tally,#panel', hide: '#touch' },
   'night-and-day': { engine: true, mouse: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Day or night'], ['LT', 'Rewind'], ['RT', 'Redo']], more: [['SELECT', 'Restart']] },
   'patch': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide'], ['Y', 'Knock']], more: [['SELECT', 'Map']], play: '#hud', menu: '.sheet,#title,#load', hide: '#stick,#tb,#pz' },
   'frizz': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide'], ['Y', 'Enter']], more: [['SELECT', 'Map']], play: '#hud', menu: '.sheet,#title,#load', hide: '#stick,#tb,#pz' },
-  'hollow-woods': { ratio: 16 / 9, move: 'stick', keys: [['A', 'Jump'], ['X', 'Hand'], ['Y', 'Light']], hide: '#touch,#turn' },
+  'hollow-woods': { ratio: 16 / 9, wide: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Hand'], ['Y', 'Light']], hide: '#touch,#turn' },
   'inkbound': { engine: true, mouse: true, move: 'stick', keys: [['A', 'Jump'], ['B', 'Dash'], ['LB', 'Doodle'], ['Y', 'Clear ink']], more: [['UP', 'Brush'], ['SELECT', 'Restart']] },
-  'hollow-woods-2': { ratio: 16 / 9, move: 'stick', keys: [['A', 'Jump'], ['X', 'Grab'], ['B', 'Run']], hide: MM },
-  'threadbare': { ratio: 16 / 9, noPad: true, moveKeys: true, move: 'stick', pause: 'k:Escape', keys: [['k:Space', 'Jump'], ['k:ShiftLeft', 'Dash'], ['k:KeyE', 'Use'], ['k:KeyF', 'Toss']], more: [['k:KeyS', 'Slide'], ['k:KeyH', 'Mend']], hide: '#touch' },
+  'hollow-woods-2': { ratio: 16 / 9, wide: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Grab'], ['B', 'Run']], hide: MM },
+  'threadbare': { ratio: 16 / 9, wide: true, noPad: true, moveKeys: true, move: 'stick', pause: 'k:Escape', keys: [['k:Space', 'Jump'], ['k:ShiftLeft', 'Dash'], ['k:KeyE', 'Use'], ['k:KeyF', 'Toss']], more: [['k:KeyS', 'Slide'], ['k:KeyH', 'Mend']], hide: '#touch' },
   'dab': { ratio: 16 / 9, move: 'arrows', keys: [['A', 'Jump'], ['X', 'Dash'], ['RT', 'Run']], hide: '#touch' },
   'lantern-run': { ratio: 16 / 9, move: 'four', dpad: true, keys: [['A', 'Jump'], ['B', 'Flare'], ['k:ShiftLeft', 'Run']], hide: '#touch' },
-  'hundred-nodes': { ratio: 16 / 9, move: 'four', dpad: true, keys: [['A', 'Jump'], ['X', 'Dash'], ['B', 'Run'], ['Y', 'Bolt']], hide: 'body>div' },
+  'hundred-nodes': { ratio: 16 / 9, wide: true, move: 'four', dpad: true, keys: [['A', 'Jump'], ['X', 'Dash'], ['B', 'Run'], ['Y', 'Bolt']], hide: 'body>div' },
   'platformer-62': { ratio: 960 / 560, noPad: true, frame: '#f', moveKeys: true, move: 'arrows', keys: [['k:Space', 'Jump']], more: [['c:#back', 'All looks']], pause: null, menu: '#home', hidePlay: '#bar' },
   'cat-quest': { noDeck: true },
   'paint-runner': { ...KIT, move: 'stick', keys: [['A', 'Jump'], ['X', 'Paint']], more: [['LB', 'Last colour'], ['RB', 'Next colour'], ['SELECT', 'Easel']] },
-  'cardboard-hero': { ...KIT, move: 'stick', keys: [['A', 'Jump'], ['X', 'Flat'], ['Y', 'Roll'], ['B', 'Box']], more: [['SELECT', 'Last stamp']] },
+  'cardboard-hero': { ...KIT, move: 'stick', keys: [['A', 'Jump'], ['X', 'Flat'], ['Y', 'Roll'], ['B', 'Box']], more: [['SELECT', 'Last stamp']], hide: KIT.hide + ',.folds', css: '.say{top:78px!important}' },
   'grapple-cat': { ...KIT, move: 'stick', keys: [['A', 'Jump'], ['X', 'Yarn']], more: [['SELECT', 'Last bed']] },
   'melody-steps': { ...KIT, move: 'stick', keys: [['A', 'Jump']], more: [['SELECT', 'Last amp']] },
   'zuzu': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide']], more: [['RB', 'Art style']], play: '#hud,#node', menu: '.panel', hide: '#touch' },
-  'frankensteins-monster': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Throw limb'], ['LB', 'Throw head'], ['Y', 'Galvanise']], play: '#hud', menu: '.scr', hide: '#pad,#pbtn' },
+  'frankensteins-monster': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Throw limb'], ['LB', 'Throw head'], ['Y', 'Galvanise']], play: '#hud', menu: '.scr', hide: '#pad,#pbtn', css: '#stage{bottom:0!important}#boss{bottom:14px!important}' },
   'last-warm-thing': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Lantern'], ['B', 'Throw'], ['LB', 'Pull']], more: [['SELECT', 'Last lamp']], menu: '.scr', hide: '#touch' },
-  'tumblewick': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Roll'], ['Y', 'Power']], play: '#hud', menu: '.screen' },
+  'tumblewick': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Roll'], ['Y', 'Power']], play: '#hud', menu: '.screen', css: '#pick footer span{flex-basis:100%}' },
 
   /* ---------- walking about ---------- */
   'wanderkith': { move: 'stick', look: 'stick', keys: [['A', 'Talk'], ['RB', 'Run'], ['B', 'Back']], play: '#hud', menu: '#panel,#title,#battle,#cred', hide: '#touch' },
-  'tansy-hollow': { move: 'stick', look: 'stick', keys: [['X', 'Use'], ['A', 'Talk'], ['B', 'Run']], more: [['LB', 'Last'], ['RB', 'Next'], ['Y', 'Bag']], play: '#hud', menu: '#panel,#title,#make,#cred,#load', hide: '#stick,#tb' },
+  'tansy-hollow': { move: 'stick', look: 'stick', keys: [['X', 'Use'], ['A', 'Talk'], ['B', 'Run']], more: [['LB', 'Last'], ['RB', 'Next'], ['Y', 'Bag'], ['SELECT', 'Map']], play: '#hud', menu: '#panel,#title,#make,#cred,#load', hide: '#stick,#tb,#gold button,#row,#nxt',
+    css: '#clock{right:auto!important;width:auto!important}#clock .t{padding:7px 10px!important}#gold{top:var(--st)!important;left:auto!important;right:var(--sr)!important;height:34px!important}#goal{top:calc(var(--st) + 44px)!important}#say,#look{bottom:calc(var(--sb) + 96px)!important}' },
   'wick': { move: 'stick', keys: [['X', 'Bonk'], ['A', 'Jump'], ['RT', 'Run']], play: '#hud,#fight', menu: '#choice.start,#map,#credits,#code', hide: '#pad,#btnA,#btnB,#btnM' },
   'post': { move: 'stick', keys: [['A', 'Jump'], ['B', 'Talk']], more: [['Y', 'Bag']], play: '#hud,#fight', menu: '#title,#sheets>*', hide: '#touch,#pauseBtn,#menuBtn' },
-  'first-warm-rain': { move: 'stick', look: 'stick', keys: [['A', 'Lunge'], ['X', 'Lie flat'], ['LB', 'Last leader'], ['RB', 'Next leader']], more: [['SELECT', 'View']], play: '#hud', menu: '#panel.on', hide: '.tc,#stick' },
+  'first-warm-rain': { move: 'stick', look: 'stick', keys: [['A', 'Lunge'], ['X', 'Lie flat'], ['LB', 'Last leader'], ['RB', 'Next leader']], more: [['SELECT', 'View']], play: '#hud', menu: '#panel.on', hide: '.tc,#stick,#tb' },
   'tumblefell': { move: 'stick', look: 'stick', keys: [['A', 'Jump'], ['X', 'Act'], ['UP', 'Brace high'], ['DOWN', 'Brace low']], more: [['Y', 'Auto battle']], play: '#hud,#bt', menu: '.scr', hide: '#stick,#tb,#br,#mbtn' },
   'seven-lanterns': { move: 'stick', look: 'stick', keys: [['A', 'Jump'], ['X', 'Use'], ['RT', 'Fire'], ['B', 'Dodge'], ['LT', 'Flare']], more: [['Y', 'Heal'], ['SELECT', 'Map']] },
   'unrung-bell': { move: 'stick', keys: [['X', 'Strike'], ['A', 'Use'], ['B', 'Roll'], ['LB', 'Tool 1'], ['LT', 'Tool 2']], more: [['Y', 'Tonic'], ['SELECT', 'Gear'], ['RB', 'Style']], hide: '#tools,#pad' },
   'river-turns': { move: 'stick', keys: [['A', 'Use'], ['X', 'Strike'], ['B', 'Dodge'], ['Y', 'Skill']], more: [['LB', 'Next skill'], ['LT', 'Bag'], ['SELECT', 'Map']], play: '#hud', menu: '#screen,#panel,#levelIntro', hide: '#touch' },
-  'lockdown': { ratio: 16 / 9, move: 'stick', keys: [['A', 'Use'], ['X', 'Throw'], ['B', 'Crouch'], ['RT', 'Run'], ['LT', 'Light']], more: [['UP', 'Jump'], ['RB', 'Switch'], ['Y', 'Journal']], hide: MM },
-  'doing-time': { ratio: 16 / 9, move: 'stick', look: 'stick', keys: [['A', 'Use'], ['X', 'Punch'], ['B', 'Block'], ['Y', 'Pockets'], ['RT', 'Run']], more: [['SELECT', 'Camera'], ['R3', 'Clock']], hide: MM },
+  'lockdown': { ratio: 16 / 9, wide: true, move: 'stick', keys: [['A', 'Use'], ['X', 'Throw'], ['B', 'Crouch'], ['RT', 'Run'], ['LT', 'Light']], more: [['UP', 'Jump'], ['RB', 'Switch'], ['Y', 'Journal']], hide: MM },
+  'doing-time': { ratio: 16 / 9, wide: true, move: 'stick', look: 'stick', keys: [['A', 'Use'], ['X', 'Punch'], ['B', 'Block'], ['Y', 'Pockets'], ['RT', 'Run']], more: [['SELECT', 'Camera'], ['R3', 'Clock']], hide: MM },
   'time-served': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['RT', 'Run'], ['LT', 'Crouch']], more: [['RB', 'Camera'], ['UP', 'Faster'], ['DOWN', 'Slower']], play: '#hud', menu: '#modal,#title,#daycard,#court,#splash', hide: '#touch,#rotate' },
   'living-rough': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['X', 'Here'], ['RT', 'Run']], more: [['Y', 'Bag'], ['RB', 'Map'], ['RIGHT', 'Go']], play: '#hud', menu: '#panel.on,#card', hide: '#touch' },
   'wild': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['RT', 'Swing'], ['X', 'Jump'], ['LT', 'Aim'], ['B', 'Duck'], ['L3', 'Run']], more: [['RB', 'Tool'], ['Y', 'Light'], ['R3', 'Dog'], ['START', 'Pack']], pause: 'SELECT', play: '#hud', menu: '#book,#title,#card,#surv,#load', hide: '#touch' },

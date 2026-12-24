@@ -131,7 +131,7 @@ html.phone .kb{display:none}html.phone dialog{max-height:calc(100dvh - 40px)}
 <body>
 <script src="mobile/decks.js"></script>
 <script src="mobile/shell.js"></script>
-<script>if (PhoneView.on) document.documentElement.classList.add('phone');</script>
+<script>window.PhoneView = window.PhoneView || { on: false }; if (PhoneView.on) document.documentElement.classList.add('phone');</script>
 <nav id="rail" aria-label="Library">
   <button id="home">Game library</button>
   <input id="find" type="search" placeholder="Search the library" aria-label="Search apps and games by name, category or keyword" autocomplete="off">

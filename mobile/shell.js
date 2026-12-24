@@ -6,6 +6,7 @@ window.PhoneView = (() => {
   const on = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 500;
   const BTN = { A: 0, B: 1, X: 2, Y: 3, LB: 4, RB: 5, LT: 6, RT: 7, SELECT: 8, START: 9, L3: 10, R3: 11, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15 };
   const ICON = {
+    turn: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 5.500a6 6 0 0 1 8 0M16.500 2.500v3.300h-3.300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 3.500 6 10l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     pause: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500h3.500v13H5zM11.500 3.500H15v13h-3.500z" fill="currentColor"/></svg>',
     left: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.500 3v14L4 10z" fill="currentColor"/></svg>', right: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.500 3v14L16 10z" fill="currentColor"/></svg>',
@@ -101,7 +102,7 @@ window.PhoneView = (() => {
   view.open = (g, src, stage, leave) => {
     conf = deckOf(g.id); told = toldAt = 0; exit = leave; shown = null; view.padOn = false; letGo();
     box = document.createElement('div'); box.id = 'phone'; box.setAttribute('role', 'group');
-    box.innerHTML = '<div class="p-view"><p class="p-wait"></p><div class="p-veil"></div></div><div class="p-side p-l"></div><div class="p-side p-r"></div>'; box.querySelector('.p-wait').textContent = 'Starting ' + g.title; build(g.title); stage.append(box);
+    box.innerHTML = `<div class="p-view"><p class="p-wait"></p><div class="p-veil"></div></div>${conf.wide ? '<p class="p-turn">' + ICON.turn + 'Turn your phone for a bigger picture</p>' : ''}<div class="p-side p-l"></div><div class="p-side p-r"></div>`; box.querySelector('.p-wait').textContent = 'Starting ' + g.title; build(g.title); stage.append(box);
     box.classList.toggle('p-bare', !!conf.noDeck);
     frame = document.createElement('iframe'); frame.allow = 'gamepad; fullscreen; autoplay; microphone'; frame.title = g.title; frame.src = src; box.querySelector('.p-view').prepend(frame);
     frame.addEventListener('load', () => { const w = box && box.querySelector('.p-wait'); if (w) w.hidden = true; });
