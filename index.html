@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Game library</title>
+<title>J@ck's Projects</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <meta name="claude:search" content="A shelf and launcher for browser apps and games. Every one is a box standing in a pile, spine out, in its own colour and lettering. Apps come first, then games, each A to Z, with categories and keywords to search. Point at a spine to see the front of the box, open its page for screenshots, controls and play time, mark favorites, filter and sort, then press Play. Works with a controller, keyboard, mouse or touch, and new games are added through one small file.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Games"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="J@ck's Projects"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="mobile/icon-180.png"><link rel="icon" type="image/png" href="mobile/icon-180.png"><link rel="manifest" href="mobile/library.webmanifest">
 <link rel="stylesheet" href="mobile/shell.css">
 <link rel="stylesheet" href="library/spines.css">
@@ -143,7 +145,7 @@ html.phone :is(.shots,.az){scrollbar-width:none}html.phone :is(.shots,.az)::-web
 <script src="mobile/shell.js"></script>
 <script>window.PhoneView = window.PhoneView || { on: false }; if (PhoneView.on) document.documentElement.classList.add('phone');</script>
 <nav id="rail" aria-label="Library">
-  <button id="home">Game library</button>
+  <button id="home">J@ck's Projects</button>
   <input id="find" type="search" placeholder="Find a game or app" aria-label="Search apps and games by name, category or keyword" autocomplete="off">
   <button id="books" hidden aria-label="Instruction books"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4c4-1.500 7-1 9 .8V21c-2-1.700-5-2.200-9-.8zM22 4c-4-1.500-7-1-9 .8V21c2-1.700 5-2.200 9-.8z"/></svg><span>Instruction books</span></button>
   <div id="pad" role="status"></div>
@@ -156,7 +158,7 @@ html.phone :is(.shots,.az){scrollbar-width:none}html.phone :is(.shots,.az)::-web
 {
 const $ = id => document.getElementById(id), main = $('main'), dlg = $('dlg');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEY = 'game-library', state = { games: [], name: 'Game library', q: '', cat: '', sort: 'name', cur: '', view: 'spines' };
+const KEY = 'game-library', state = { games: [], name: "J@ck's Projects", q: '', cat: '', sort: 'name', cur: '', view: 'spines' };
 let log = {}; try { log = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* starts empty */ }
 const VIEW = KEY + '-view'; try { if (localStorage.getItem(VIEW) === 'covers') state.view = 'covers'; } catch (e) { /* starts with spines */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) { /* not kept */ } };
@@ -239,7 +241,7 @@ main.addEventListener('mouseover', look); main.addEventListener('focusin', e => 
 main.addEventListener('mouseout', e => { if ($('top') && e.target.closest('.unit') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.unit'))) hold(ready); });
 function home() {
   state.cur = ''; const used = [...state.games].sort((a, b) => rec(b.id).last - rec(a.id).last)[0]; ready = used && rec(used.id).last ? used : [...state.games].reverse().sort((a, b) => (kindOf(b) === 'app') - (kindOf(a) === 'app') || newest(a, b))[0];
-  main.innerHTML = `<div class="wrap room"><aside id="top" aria-label="In hand"></aside><div id="lib"><div class="tools">${catMenu()}<select id="sort" aria-label="Sort">${[['name', 'A to Z'], ['recent', 'Recently used'], ['time', 'Most played'], ['added', 'Newest']].map(([v, n]) => `<option value="${v}" ${v === state.sort ? 'selected' : ''}>${n}</option>`).join('')}</select><div class="view" role="group" aria-label="Show">${[['spines', 'Spines'], ['covers', 'Covers']].map(([v, n]) => `<button data-view="${v}" aria-pressed="${v === state.view}">${n}</button>`).join('')}</div></div><div id="shelf"></div></div></div>`;
+  main.innerHTML = `<div class="wrap room"><aside id="top" aria-label="In hand"></aside><div id="lib"><div class="tools">${catMenu()}<select id="sort" aria-label="Sort">${[['name', 'A to Z'], ['recent', 'Recently used'], ['time', 'Most played'], ['added', 'Newest']].map(([v, n]) => `<option value="${v}" ${v === state.sort ? 'selected' : ''}>${n}</option>`).join('')}</select><div class="view" role="group" aria-label="Show">${[['spines', 'Spines'], ['covers', 'Covers']].map(([v, n]) => `<button data-view="${v}" aria-pressed="${v === state.view}">${n}</button>`).join('')}</div></div><div id="shelf"></div><p class="small">Produced by Jack Orville Rose Jr</p></div></div>`;
   hold(ready); refresh();
 }
 // A playthrough is one or more films shown as one, with chapters. Times in the list count from the start of the first film.

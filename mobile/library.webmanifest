@@ -1,6 +1,6 @@
 {
-  "name": "Game library",
-  "short_name": "Games",
+  "name": "J@ck's Projects",
+  "short_name": "J@ck's Projects",
   "start_url": "../index.html",
   "scope": "../",
   "display": "standalone",

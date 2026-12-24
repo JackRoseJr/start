@@ -1,3 +1,4 @@
+/* Chalk Band. Produced by Jack Orville Rose Jr */
 // App: library of songs, preview with transport, board and arrangement editor, sound and video settings, MP4 export.
 import { STYLES, styleById } from './styles/library.js';
 import { Board, planInstruments, trackId } from './engine.js';

@@ -119,7 +119,7 @@ UI.buildSelect=function(){
   if(!ms.length)list.append(h('p',{class:'muted',text:'No machine by that name. Try a maker, such as Prusa.'}))};
  cat.onchange=()=>{q.value='';draw();const f=LS.MACHINES.find(m=>m.grp===cat.value);if(f){choose(f);draw()}};q.oninput=draw;
  const big=(t,s,fn,c)=>{const b=h('button',{type:'button',class:c||''});b.append(t,h('small',{text:s}));b.onclick=fn;return b};
- const sr=h('div',{id:'sr'},h('h1',null));sr.firstChild.innerHTML='Layer <i>Shift</i>';
+ const sr=h('div',{id:'sr'},h('h1',null));sr.firstChild.innerHTML='Layer <i>Shift</i>';sr.append(h('p',{class:'muted',style:'margin:0 0 0 36px;font-size:13px',text:'Produced by Jack Orville Rose Jr'}));
  if(sv)sr.append(h('div',{class:'sv'},h('span',{text:'Your shop: '+(sv.farm?LS.FARMS.find(f=>f.id===sv.farm).name:LS.machine(sv.mcId).name)+', '+G.money(sv.cash)}),btn('Continue',()=>leaveShow(()=>G.continueGame(sv)),'primary')));
  sr.append(h('div',{class:'go'},big('Rush Hour',best?'Best shift '+G.money(best):'Five minutes, a queue at the door',()=>leaveShow(()=>rushStart(show.sel&&show.sel.eng==='fdm'&&show.sel.vol[0]<700?show.sel.id:'bambu-lab-a1')),'hot'),big('Print farm','Run 9 to 18 machines at once',()=>{fbtn&&fbtn.click();const back=[...farms.querySelectorAll('.btn')].pop();back.addEventListener('click',e=>{e.stopImmediatePropagation();farms.style.display='none'},true);farms.querySelectorAll('.fcard .btn').forEach(b=>b.addEventListener('click',()=>leaveShow(()=>{}),true))}),big('Watch a build','The kit goes together by itself',()=>leaveShow(()=>G.demo())),big('Just print','Ready-made shop, no setup',()=>leaveShow(()=>G.quickStart('bambu-lab-a1')))),
   h('div',{class:'pickrow'},cat,q),list);

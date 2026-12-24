@@ -1,5 +1,5 @@
 {
-  "library": "Game library",
+  "library": "J@ck's Projects",
   "games": [
     {
       "id": "charlie-west",
@@ -3471,7 +3471,7 @@
         ["Shift up, down", "RB, LB", "E, Q"],
         ["Pause", "Start", "Esc"]
       ],
-      "credits": "Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
+      "credits": "Produced by Jack Orville Rose Jr. Roads, water and buildings © OpenStreetMap contributors, under the Open Database License. 3D graphics by three.js."
     },
     {
       "id": "fretlab",
@@ -3947,7 +3947,7 @@
         ["Notes", "D-pad down", "N"],
         ["Settings", "Select", "Esc"]
       ],
-      "credits": "Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
+      "credits": "Produced by Jack Orville Rose Jr. Map data © OpenStreetMap contributors, under the Open Database License. Base elevations from the pvlib altitude table. 3D graphics by three.js. The plants and remedies are simplified for play: never eat or treat anything because a game did."
     },
     {
       "id": "oxen-free",
@@ -3991,7 +3991,7 @@
         ["Fly through walls", "R3", "V"],
         ["Pause", "Start", "P"]
       ],
-      "credits": "3D graphics by three.js. Fonts from Google Fonts."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js. Fonts from Google Fonts."
     },
     {
       "id": "freeplay",
@@ -4033,7 +4033,7 @@
         ["Run", "Left stick click", "Shift"],
         ["Menu", "Start", "Menu button"]
       ],
-      "credits": "3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js. Star and constellation data adapted from d3-celestial by Olaf Frohn. Bungee and Familjen Grotesk fonts, under the SIL Open Font License."
     },
     {
       "id": "ledgerwell",

@@ -52,6 +52,7 @@ class SplashScene {
     if (ga > 0) { const b = SPLASH_GUIDE; ctx.globalAlpha = ga; ctx.strokeStyle = this.hov ? grey(230) : grey(120); ctx.lineWidth = 1; rrect(ctx, b.x, b.y, b.w, b.h, 6); ctx.stroke(); if (this.hov) { ctx.fillStyle = grey(255, 0.08); ctx.fill(); }
       txt(ctx, "Player's Guide (PDF)", b.x + b.w / 2, b.y + 17, 11, this.hov ? G.paper : G.bone, 'center', { outline: false }); ctx.globalAlpha = 1; }
     if (t > 0.8) { ctx.globalAlpha = 0.35 + 0.25 * Math.sin(t * 3); txt(ctx, Input.last === 'touch' ? 'tap to skip' : 'press any key', W - 20, H - 18, 9, G.dust, 'right', { outline: false }); ctx.globalAlpha = 1; }
+    ctx.globalAlpha = clamp((t - 0.8) / 0.8, 0, 1); txt(ctx, 'Produced by Jack Orville Rose Jr', cx, H - 18, 11, G.bone, 'center', { outline: false, normal: true }); ctx.globalAlpha = 1;
     Render.post(ctx, {});
   }
 }

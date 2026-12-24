@@ -1,3 +1,4 @@
+/* Bible Verses. Produced by Jack Orville Rose Jr */
 import './button-hints.js';
 import './help-tour.js';
 import {psalmTitles,proverbTitles,matthewTitles,markTitles,lukeTitles,johnTitles,actsTitles,romansTitles,danielTitles,prayerTitles} from './contextual-titles.js';
