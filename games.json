@@ -5400,6 +5400,44 @@
       "readme": "A drop of paint runs through a picture book and colours it back in"
     },
     {
+      "id": "dab-4k",
+      "title": "Dab and the Colourless Book 4K",
+      "path": "games/dab-4k/index.html",
+      "manual": "manuals/books/dab-4k.txt",
+      "tagline": "The pencil book again, but now the drawings turn into a real world wherever Dab runs.",
+      "kind": "game",
+      "categories": ["Platformers"],
+      "keywords": ["4k", "realistic", "3d", "high resolution", "paint", "pencil", "picture book", "colouring", "coloring", "family"],
+      "genres": ["Platformer"],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/dab-4k/art/cover.jpg",
+      "spine": {"bg": "#8f2f1f", "ink": "#f6e9cf", "font": "games/dab-4k/fonts/caveat-latin-700-normal.woff2", "size": 1.2},
+      "hero": "games/dab-4k/art/hero.jpg",
+      "shots": [
+        ["games/dab-4k/art/shot1.jpg", "Pencil turns real where you run"],
+        ["games/dab-4k/art/shot2.jpg", "The first page"],
+        ["games/dab-4k/art/shot3.jpg", "Harbour at Dawn"],
+        ["games/dab-4k/art/shot4.jpg", "Frost Blot in the Winter Market"],
+        ["games/dab-4k/art/shot5.jpg", "The Margin"]
+      ],
+      "about": [
+        "Every page starts as a graphite drawing on paper. Wherever Dab goes, the drawing gives way to a real place: mossy stone, canvas awnings, wet harbour walls, snow under lamplight.",
+        "The levels, bosses and story are the ones from Dab and the Colourless Book. Every character, object, map and backdrop has been modelled again in 3D and drawn for screens up to 4K."
+      ],
+      "features": ["20 levels and 5 bonus pages in 5 worlds", "Pictures drawn for 4K screens", "Moving water, light and weather", "Resolution set by hand or by itself", "Remappable keys and assist options"],
+      "controls": [
+        ["Move", "Left stick or D-pad", "Arrows or A D"],
+        ["Jump", "A", "Space, W or Z"],
+        ["Dash", "X, B or RB", "Shift, X or J"],
+        ["Run", "RT or LB", "C or Ctrl"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Pictures modelled and rendered in Blender. Lettering under the SIL Open Font License.",
+      "readme": "Dab's picture book again, with every page modelled in 3D and drawn for 4K screens"
+    },
+    {
       "id": "lantern-run",
       "title": "Lantern Run",
       "path": "games/lantern-run/index.html",
