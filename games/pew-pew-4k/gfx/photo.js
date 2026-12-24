@@ -1,0 +1,35 @@
+/* Pew!-Pew! 4K - photographed surfaces (Poly Haven and ambientCG, CC0).
+   Each one is two small pictures, colour and relief. They are turned on the graphics card into the same two maps the rest of the
+   game uses, loaded when an arena needs them, and dropped again when nobody does. */
+import * as THREE from 'three';
+import { SETS, putSet, dropSet } from './materials.js';
+/* metres per repeat, roughness, how much darker parts roughen, metal, relief, average colour, and 1 if the pattern may be shuffled to hide repeats */
+const P = {
+  conc: [2.6, .78, .25, 0, 1, [.2544, .2208, .1638], 1], cracked: [3.2, .82, .2, 0, 1.1, [.099, .1007, .0898], 1], asphalt: [3.0, .86, .1, 0, 1, [.0358, .0352, .0385], 1], slab: [2.8, .74, .3, 0, 1.1, [.1014, .0655, .0481], 0], cobble: [1.7, .58, .4, 0, 1.1, [.0422, .0403, .0403], 0], stone: [2.4, .8, .2, 0, 1, [.4484, .348, .196], 0], paving: [1.5, .8, .2, 0, 1.1, [.3483, .1782, .1296], 0], block: [1.6, .88, .2, 0, 1.1, [.2117, .2121, .2098], 0], brick: [2.2, .86, .15, 0, 1.2, [.1612, .0852, .0537], 0], brickr: [1.9, .84, .15, 0, 1.2, [.3827, .139, .0708], 0], corr: [2.0, .5, .3, .5, 1, [.4721, .4551, .4433], 0],
+  plate: [1.2, .42, .4, .85, 1, [.1546, .1612, .1658], 0], rust: [1.8, .74, -.2, .35, 1, [.0885, .0503, .0353], 1], bare: [2.0, .42, .3, .85, 1, [.2327, .235, .2235], 1], steel2: [1.8, .55, .2, .7, 1.1, [.0914, .0777, .0724], 1], gun: [1.8, .45, .2, .8, 1, [.1339, .1353, .1391], 1], od: [1.6, .46, .2, 0, 1, [.0412, .0548, .0239], 1],
+  boards: [1.8, .72, .2, 0, 1, [.0854, .067, .0457], 0], plank: [1.5, .78, .2, 0, 1.1, [.1162, .0776, .0463], 0], greywood: [1.7, .82, .15, 0, 1.1, [.1459, .1052, .0752], 0], deck: [2.4, .66, .2, 0, 1, [.114, .0738, .0411], 0], bark: [1.0, .92, .1, 0, 1.3, [.0739, .0606, .0367], 0], canvas: [.8, .92, .1, 0, 1, [.3361, .3222, .2909], 1],
+  gravel: [2.6, .9, .1, 0, 1.2, [.1247, .0702, .0455], 1], ballast: [1.5, .88, .1, 0, 1.3, [.0508, .0483, .0481], 1], sand: [2.4, .93, .05, 0, 1, [.5354, .3535, .2076], 1], dirt: [2.4, .92, .05, 0, 1, [.2557, .1092, .0503], 1], snow: [3.4, .72, .1, 0, 1, [.7672, .8311, .8907], 1], ice2: [3.4, .16, .3, 0, .7, [.2225, .3332, .4405], 1],
+  cliff: [3.4, .88, .1, 0, 1.3, [.2497, .0983, .0406], 1], rock: [2.8, .88, .1, 0, 1.3, [.1704, .1132, .0691], 1], lichen: [2.4, .88, .1, 0, 1.3, [.1316, .1262, .0811], 1], moss: [2.6, .92, .1, 0, 1.2, [.0802, .0702, .0289], 1], soil: [2.6, .93, .1, 0, 1.2, [.1424, .0947, .0599], 1], mud: [2.4, .6, .2, 0, 1.2, [.0265, .0139, .006], 1], grass: [1.9, .9, .1, 0, 1.2, [.0918, .1193, .0222], 1], leaves: [1.6, .86, .1, 0, 1.2, [.0781, .032, .0107], 1], salt: [2.6, .88, .1, 0, 1.1, [.4458, .3706, .3022], 1], ash: [2.4, .92, .1, 0, 1.1, [.0661, .0505, .0388], 1], sandst: [2.8, .88, .1, 0, 1.2, [.4199, .2383, .1177], 1],
+  hedge: [1.1, .7, .2, 0, 1.2, [.0143, .0469, .005], 1], subway: [.9, .22, .5, 0, 1, [.5923, .5879, .5444], 0], plaster: [2.6, .86, .1, 0, 1, [.2761, .2509, .1989], 1], rooft: [1.8, .8, .15, 0, 1.2, [.2359, .0636, .0177], 0], copper: [1.8, .55, .1, .5, 1, [.2389, .1951, .1197], 1]
+};
+export const PHOTO = P;
+const FS = `precision highp float; in vec2 vUv; layout(location=0) out vec4 oA; layout(location=1) out vec4 oN; uniform sampler2D tC, tN; uniform vec4 uK; uniform float uB; uniform vec3 uAv;
+void main(){ vec3 c = texture(tC, vUv).rgb; vec3 l = pow(c, vec3(2.2)); float av = dot(uAv, vec3(.3, .59, .11)), g = dot(l, vec3(.3, .59, .11)), r = clamp(g / (av * 2.0), 0.0, 1.0); vec2 n = (texture(tN, vUv).xy * 2.0 - 1.0) * uB; float ro = clamp(uK.x + uK.y * (0.5 - r), 0.05, 1.0); float grey = 1.0 - smoothstep(0.10, 0.42, (max(l.r, max(l.g, l.b)) - min(l.r, min(l.g, l.b))) / max(0.02, max(l.r, max(l.g, l.b))));
+  oA = vec4(sqrt(l), r); oN = vec4(clamp(n * 0.5 + 0.5, 0.0, 1.0), ro, uK.z * mix(0.25, 1.0, grey)); }`;
+let R, base = './', size = 1024, quad, scn, cam, mat; const wait = new Map(), used = new Map(); let tick = 0;
+export function photoInit(renderer, b) { R = renderer; base = b + 'assets/surf/'; for (const n in P) blank(n); }
+export function photoSize(s) { size = s; }
+/* until the pictures arrive a surface shows its average colour */
+function blank(n) { const [sc, ro, , me, , av, st] = P[n], t = (a, b, c, d) => { const x = new THREE.DataTexture(new Uint8Array([a, b, c, d].map(v => Math.round(Math.min(1, v) * 255))), 1, 1); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.needsUpdate = true; return x; }; putSet(n, { size: 0, scale: sc, sto: st, a: t(Math.sqrt(av[0]), Math.sqrt(av[1]), Math.sqrt(av[2]), .5), n: t(.5, .5, ro, me) }); }
+const pic = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('Could not load ' + u)); i.src = u; });
+async function load(n) {
+  const [a, b] = await Promise.all([pic(base + n + '_c.webp'), pic(base + n + '_n.webp')]), T = i => { const t = new THREE.Texture(i); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }; const [sc, ro, rk, me, bump, av, st] = P[n], s = Math.min(size, a.width > 800 ? 1024 : 768);
+  if (!quad) { mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: 'out vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: FS, uniforms: { tC: { value: null }, tN: { value: null }, uK: { value: new THREE.Vector4() }, uB: { value: 1 }, uAv: { value: new THREE.Vector3() } }, depthTest: false, depthWrite: false }); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false; scn = new THREE.Scene(); scn.add(quad); cam = new THREE.Camera(); }
+  const rt = new THREE.WebGLRenderTarget(s, s, { count: 2, depthBuffer: false, type: THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: Math.min(8, R.capabilities.getMaxAnisotropy()) }), tc = T(a), tn = T(b), u = mat.uniforms; u.tC.value = tc; u.tN.value = tn; u.uK.value.set(ro, rk, me, 0); u.uB.value = bump; u.uAv.value.set(...av);
+  const prev = R.getRenderTarget(); R.setRenderTarget(rt); R.render(scn, cam); R.setRenderTarget(prev); tc.dispose(); tn.dispose(); putSet(n, { size: s, scale: sc, sto: st, a: rt.textures[0], n: rt.textures[1], rt });
+}
+/* bring in every surface in the list; resolves when all are ready (or failed: the average colour stays) */
+export function needPhotos(names) {
+  tick++; const L = [...new Set(names)].filter(n => P[n]); for (const n of L) used.set(n, tick);
+  return Promise.all(L.map(n => SETS[n].size ? null : wait.get(n) || (wait.set(n, load(n).catch(e => console.warn(e.message)).finally(() => wait.delete(n))), wait.get(n)))).then(() => { const on = Object.keys(P).filter(n => SETS[n].size && used.get(n) !== tick).sort((a, b) => used.get(a) - used.get(b)); while (on.length > 10) { const n = on.shift(); dropSet(n); blank(n); } });
+}

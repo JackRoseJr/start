@@ -7,7 +7,7 @@ export function boot(view) {
 /* =====================================================================
    1. CONSTANTS, UTILITIES, EVENT BUS, TWEENS, SAVE SYSTEM
    ===================================================================== */
-const VERSION = '5.0.0 4K';
+const VERSION = '6.0.0 4K';
 const DEBUG = /[?&]debug/.test(location.search);
 const WW = 1280, WH = 720;            // arena world size
 const TICK = 1 / 60, TAU = Math.PI * 2;
@@ -219,7 +219,7 @@ const ARENAS = [
   { id: 'crossfire', style: { wall: 'metal', floor: 'stripes', amb: 'motes' }, name: 'Crossfire', track: 'm0', blurb: 'Open lanes, bounce pads and speed strips.',
     walls: [[560, 150, 40, 140], [300, 250, 120, 40], [250, 430, 40, 120], [610, 330, 60, 60, 1]],
     pads: [[430, 360, Math.PI / 2]], strips: [[430, 90, 160, 50]], pick: [[640, 215], [420, 200]] },
-  { id: 'pillars', style: { wall: 'crystal', floor: 'hex', amb: 'motes' }, name: 'Pillars', track: 'm1', blurb: 'Pillar dancing. Jelly blocks and a very calm duck.',
+  { id: 'pillars', style: { wall: 'crystal', floor: 'hex', amb: 'motes' }, name: 'Pillars', track: 'm1', blurb: 'Pillar dancing. Air cushions and a very calm duck.',
     walls: [[250, 150, 60, 60], [250, 500, 60, 60], [450, 250, 60, 60], [450, 410, 60, 60], [610, 330, 60, 60, 1]],
     jellies: [[210, 320, 40, 80]], ducks: [[640, 140]], pick: [[640, 215], [360, 360]] },
   { id: 'maze', style: { wall: 'brick', floor: 'tiles', amb: 'embers' }, name: 'Maze-lite', track: 'm2', blurb: 'Corridors, teleporters and popcorn crates.',
@@ -230,7 +230,38 @@ const ARENAS = [
     strips: [[180, 330, 160, 60]], hazards: [[300, 70, 160, 60]], pick: [[640, 360, 1], [300, 200]] },
   { id: 'bunker', style: { wall: 'metal', floor: 'grid', amb: 'snow' }, name: 'Bunker', track: 'm0', blurb: 'A central bunker, mirror panels, one secret button.',
     walls: [[470, 240, 110, 30], [700, 240, 110, 30], [470, 270, 30, 50], [470, 400, 30, 50]],
-    mirrors: [[400, 100, 120, 18]], crates: [[300, 300, 40, 40]], button: [78, 640], pick: [[640, 360, 1], [300, 150]] }
+    mirrors: [[400, 100, 120, 18]], crates: [[300, 300, 40, 40]], button: [78, 640], pick: [[640, 360, 1], [300, 150]] },
+  /* ---- ten more, built by hand ---- */
+  { id: 'port', site: ['port', 'bright'], neu: 1, name: 'Container Port', track: 'm1', blurb: 'Stacked containers, long lanes and a forklift ramp.',
+    walls: [[230, 130, 190, 58, 0, 'container'], [250, 500, 58, 110, 0, 'container'], [460, 260, 58, 170, 0, 'container'], [570, 331, 140, 58, 1, 'container'], [480, 160, 60, 40, 0, 'drums']],
+    strips: [[760, 90, 160, 50]], crates: [[370, 330, 46, 46]], pads: [[330, 430, 0]], pick: [[330, 270], [640, 250]] },
+  { id: 'quarry', site: ['quarry', 'noon'], neu: 1, name: 'Old Quarry', track: 'm2', blurb: 'Blasted rock, rubble baskets and dust in your optics.',
+    walls: [[260, 170, 110, 90, 0, 'rocks'], [430, 110, 60, 60, 0, 'rocks'], [250, 470, 150, 44, 0, 'gabion'], [470, 390, 80, 80, 0, 'rocks'], [600, 320, 80, 80, 1, 'rocks'], [770, 100, 130, 40, 0, 'gabion']],
+    crates: [[440, 270, 46, 46]], hazards: [[190, 560, 160, 60]], pick: [[330, 380], [640, 230]] },
+  { id: 'steelworks', site: ['works', 'ember'], neu: 1, name: 'Steelworks', track: 'm3', blurb: 'Hot floor, heavy machines and moving belts.',
+    walls: [[250, 140, 70, 70, 0, 'machine'], [390, 150, 150, 36, 0, 'beams'], [250, 480, 40, 130, 0, 'pipes'], [400, 380, 150, 40, 0, 'steel'], [600, 300, 80, 120, 1, 'machine'], [800, 190, 60, 60, 0, 'drums']],
+    strips: [[380, 270, 160, 50]], hazards: [[380, 540, 160, 60]], pads: [[330, 340, 0]], pick: [[300, 280], [640, 230]] },
+  { id: 'polar', site: ['polar', 'snow'], neu: 1, name: 'Polar Station', track: 'm0', blurb: 'Snow walls, blue ice and a supply drop nobody signed for.',
+    walls: [[240, 150, 170, 44, 0, 'snowwall'], [300, 250, 44, 130, 0, 'snowwall'], [250, 520, 120, 50, 0, 'ice'], [450, 440, 60, 60, 0, 'ice'], [590, 320, 100, 80, 1, 'snowwall'], [480, 170, 60, 60, 0, 'drums']],
+    crates: [[440, 320, 46, 46]], strips: [[720, 110, 160, 50]], pick: [[400, 400], [640, 250]] },
+  { id: 'airstrip', site: ['airstrip', 'sunset'], neu: 1, name: 'Desert Airstrip', track: 'm1', blurb: 'One long runway. Sandbags are your only friends.',
+    walls: [[250, 140, 130, 40, 0, 'sandbags'], [330, 270, 40, 110, 0, 'sandbags'], [230, 510, 170, 40, 0, 'jersey'], [470, 170, 60, 60, 0, 'drums'], [440, 430, 130, 40, 0, 'sandbags'], [600, 335, 80, 50, 1, 'crates']],
+    strips: [[420, 340, 160, 50]], jellies: [[440, 540, 80, 44]], pick: [[290, 440], [640, 220]] },
+  { id: 'timber', site: ['timber', 'fresh'], neu: 1, name: 'Timber Yard', track: 'm2', blurb: 'Log piles, wet leaves and a strong smell of pine.',
+    walls: [[230, 160, 180, 50, 0, 'logs'], [260, 480, 50, 130, 0, 'logs'], [460, 250, 50, 160, 0, 'logs'], [370, 330, 44, 60, 0, 'pallets'], [560, 338, 160, 44, 1, 'logs'], [470, 130, 60, 44, 0, 'sleepers']],
+    crates: [[380, 500, 46, 46]], ducks: [[640, 240]], pick: [[320, 270], [560, 220]] },
+  { id: 'rail', site: ['rail', 'rain'], neu: 1, name: 'Rail Depot', track: 'm3', blurb: 'Sleepers, buffers and a freight wagon in the rain.',
+    walls: [[220, 170, 190, 54, 0, 'container'], [230, 470, 185, 40, 0, 'sleepers'], [470, 150, 44, 150, 0, 'sleepers'], [460, 390, 90, 44, 0, 'beams'], [605, 300, 70, 120, 1, 'drums'], [330, 300, 50, 80, 0, 'jersey']],
+    strips: [[400, 570, 160, 50]], pick: [[430, 340], [640, 220]] },
+  { id: 'helipad', site: ['roof', 'dusk'], neu: 1, name: 'Rooftop Helipad', track: 'm0', blurb: 'Forty floors up. Please mind the air conditioning.',
+    walls: [[250, 150, 90, 90, 0, 'hvac'], [400, 130, 130, 36, 0, 'pipes'], [240, 500, 130, 60, 0, 'hvac'], [470, 250, 36, 120, 0, 'block'], [340, 330, 36, 90, 0, 'pipes'], [440, 530, 70, 60, 0, 'hvac']],
+    mirrors: [[740, 260, 120, 18]], pads: [[290, 300, 0]], pick: [[640, 360, 1], [420, 250]] },
+  { id: 'jungle', site: ['ruins', 'humid'], neu: 1, name: 'Jungle Ruins', track: 'm1', blurb: 'Fallen columns, moss and doors that lead elsewhere.',
+    walls: [[260, 160, 60, 60, 0, 'column'], [260, 500, 60, 60, 0, 'column'], [380, 130, 150, 40, 0, 'ashlar'], [400, 260, 44, 150, 0, 'ashlar'], [420, 490, 120, 50, 0, 'rocks'], [600, 320, 80, 80, 1, 'column'], [500, 214, 50, 50, 0, 'column']],
+    teles: [[140, 600, 1140, 120]], ducks: [[330, 330]], pick: [[330, 420], [640, 240]] },
+  { id: 'drydock', site: ['drydock', 'storm'], neu: 1, name: 'Dry Dock', track: 'm2', blurb: 'Under a hull, in a storm, on wet concrete.',
+    walls: [[230, 150, 170, 40, 0, 'beams'], [300, 260, 40, 120, 0, 'sleepers'], [240, 510, 160, 50, 0, 'lego'], [470, 220, 60, 60, 0, 'drums'], [420, 360, 60, 60, 0, 'machine'], [580, 330, 120, 60, 1, 'sleepers'], [780, 120, 40, 120, 0, 'pipes']],
+    jellies: [[640, 220, 80, 44]], strips: [[250, 590, 160, 50]], pick: [[380, 440], [250, 430]] }
 ];
 /* ---- 100 generated arenas: own palette, layout and obstacles (deterministic per index) ---- */
 function hexOf(h, s, l) {
@@ -306,7 +337,7 @@ function genLayout(i, att) {
   if (R() < 0.35) for (let t = 0; t < 200; t++) { const x = ri(200, 1000), y = ri(120, 600); if (ptOk(x, y, 70) && ptOk(WW - x, WH - y, 70)) { pads.push([x, y, dirs[ri(0, 3)]]); break; } }
   if (R() < 0.25) for (let t = 0; t < 200; t++) { const x = ri(200, 1000), y = ri(120, 600); if (ptOk(x, y, 60) && ptOk(WW - x, WH - y, 60)) { ducks.push([x, y]); break; } }
   for (let p = 0, t = 0; p < 2 && t < 400; t++) { const x = ri(160, 1100), y = ri(120, 600); if (ptOk(x, y, 50)) { pick.push([x, y]); p++; } }
-  const arena = { id: 'gen' + (i + 1), style: { wall: ADJ.w, floor: ADJ.f, amb: ADJ.a }, name: ADJ.n + ' ' + GEN_NOUN[(i * 7 + Math.floor(i / 20) * 3) % 20] + (i >= 20 ? ' ' + ['', 'II', 'III', 'IV', 'V'][Math.floor(i / 20)] : ''), track: ['m0', 'm1', 'm2', 'm3'][i % 4], blurb: ['Scattered cover', 'Pillar grid', 'Long lanes', 'Island clusters', 'Central ring', 'Diagonal stairs'][arch] + ', ' + ADJ.w + ' walls, ' + ADJ.f + ' floor.', theme, walls, pads, ducks, strips, pick };
+  const arena = { id: 'gen' + (i + 1), style: { wall: ADJ.w, floor: ADJ.f, amb: ADJ.a }, name: ADJ.n + ' ' + GEN_NOUN[(i * 7 + Math.floor(i / 20) * 3) % 20] + (i >= 20 ? ' ' + ['', 'II', 'III', 'IV', 'V'][Math.floor(i / 20)] : ''), track: ['m0', 'm1', 'm2', 'm3'][i % 4], arch: ['scattered cover', 'a grid of pillars', 'long lanes', 'islands of cover', 'a ring in the middle', 'a diagonal staircase'][arch], theme, walls, pads, ducks, strips, pick };
   if (mirrors.length) arena.mirrors = mirrors; if (jellies.length) arena.jellies = jellies; if (crates.length) arena.crates = crates; if (hazards.length) arena.hazards = hazards;
   return arena;
 }
@@ -334,7 +365,7 @@ const ACHIEVEMENTS = [
   { id: 'wall', name: 'Wall Flower', desc: 'Have 25 of your bullets hit walls in one match.' },
   { id: 'pacifist', name: 'Pacifist for 10 seconds', desc: 'Go 10 seconds of a round without shooting.' },
   { id: 'streak3', name: 'Triple Threat', desc: 'Get a 3-kill streak.' },
-  { id: 'pop', name: 'Pop Star', desc: 'Pop 5 jelly blocks.' },
+  { id: 'pop', name: 'Pop Star', desc: 'Pop 5 air cushions.' },
   { id: 'hard', name: 'Hard Hitter', desc: 'Win a match against a level 7+ bot.' },
   { id: 'champ', name: 'League Champion', desc: 'Beat Overclock in the Tournament.' },
   { id: 'squeak', name: 'Squeaky Clean', desc: 'Enter the secret code.' },
@@ -391,7 +422,7 @@ const CUTSCENES = {
   win: [{ who: 'ann', text: 'The new champion! Everyone say "Over... clack"!' }, { who: 'rival', text: 'Good duel. I will be in my shed.' }, { who: 'you', text: 'Same time next season?' }],
   flawless: [{ who: 'mascot', text: 'FLAWLESS. I made a new sign.' }, { who: 'ann', text: 'Not one point lost! The League is renaming a trophy after you!' }, { who: 'you', text: 'Can it be a small trophy? For the hat shelf.' }]
 };
-const CREDITS = ['PEW!-PEW!', 'The 4K edition', '', 'Design, code, sound, art', 'All built in code', 'Produced by Jack Orville Rose Jr', '', '3D engine: three.js', 'Reflections: Autoshop 01, Poly Haven', 'Lettering: Saira', '', 'Fighters', 'Volt  -  Bulwark  -  Zip', 'Sniper Sue  -  Scatter  -  Ricochet', '', 'Special thanks', 'The tiny mascot with the sign', 'Everyone who said "one more match"', '', 'No blood. No brands. No problem.', 'v' + VERSION];
+const CREDITS = ['PEW!-PEW!', 'The 4K edition', '', 'Design, code, sound, art', 'All built in code', 'Produced by Jack Orville Rose Jr', '', '3D engine: three.js', 'Photographed surfaces and skies: Poly Haven, ambientCG (CC0)', 'Leaves: EZ-Tree by Daniel Greenheck (MIT)', 'Reflections: Autoshop 01, Poly Haven', 'Lettering: Saira', '', 'Fighters', 'Volt  -  Bulwark  -  Zip', 'Sniper Sue  -  Scatter  -  Ricochet', '', 'Special thanks', 'The tiny mascot with the sign', 'Everyone who said "one more match"', '', 'No blood. No brands. No problem.', 'v' + VERSION];
 
 /* =====================================================================
    2b. BATTLERS: 6 originals + 100 generated, each a unique combination of
@@ -1045,7 +1076,7 @@ class Arena {
     this.walls = [{ x: 0, y: 0, w: WW, h: B }, { x: 0, y: WH - B, w: WW, h: B }, { x: 0, y: 0, w: B, h: WH }, { x: WW - B, y: 0, w: B, h: WH }].map(r => { r.t = 'wall'; return r; });
     const sym = (list, make, flagIdx = 4) => { for (const r of list || []) { make(r, r[0], r[1]); if (!r[flagIdx]) { const [mx, my] = mir([r[0], r[1], r[2] || 0, r[3] || 0]); make(r, mx, my, true); } } };
     this.mirrors = []; this.jellies = []; this.crates = []; this.pads = []; this.strips = []; this.ducks = []; this.hazards = []; this.teles = []; this.pick = [];
-    sym(def.walls, (r, x, y) => this.walls.push({ x, y, w: r[2], h: r[3], t: 'wall' }));
+    sym(def.walls, (r, x, y) => this.walls.push({ x, y, w: r[2], h: r[3], t: 'wall', k: r[5] }));
     sym(def.mirrors, (r, x, y) => this.mirrors.push({ x, y, w: r[2], h: r[3], t: 'mirror', glint: 0 }));
     sym(def.jellies, (r, x, y) => this.jellies.push({ x, y, w: r[2], h: r[3], t: 'jelly', hp: 2, alive: true, wob: 0 }));
     sym(def.crates, (r, x, y) => this.crates.push({ x, y, w: r[2], h: r[3], t: 'crate', hp: 3, alive: true, wob: 0, respawn: 0 }));
@@ -1510,6 +1541,7 @@ class Brain {
    ===================================================================== */
 const DISP = '"PewDisplay","Arial Narrow",Impact,sans-serif';
 const W3 = view;      // the 3D picture (gfx/view.js)
+const blurbOf = ar => ar.arch && W3 ? W3.say(ar) + ', ' + ar.arch + '.' : ar.blurb;
 const TS = () => Save.data.settings.textSize || 1;
 /** text with a tight dark edge, so it reads over any part of the arena */
 function label(c, s, x, y, size, fill = '#fff', align = 'center', stroke) {
@@ -2517,7 +2549,7 @@ class ArenaScene {
   render(c) {
     const it = this.menu.vis()[this.menu.i], id = it && it.arena && it.arena !== 'random' ? it.arena : null, P = L.portrait; if (id) this.lastId = id; Back.arena(this.lastId || 'crossfire', Save.data.equip.skin); const cam = W3.cam; if (!P) cam.setViewOffset(W3.cw, W3.ch, -W3.cw * 0.20, 0, W3.cw, W3.ch); else cam.setViewOffset(W3.cw, W3.ch, 0, W3.ch * 0.30, W3.cw, W3.ch); cam.updateMatrixWorld(); W3.draw(Game.rdt, { post: { uDim: id ? 0.95 : 0.4, uBlur: id ? 0 : 0.8 } }); cam.clearViewOffset();
     const g = P ? c.createLinearGradient(0, L.h * 0.36, 0, L.h * 0.52) : c.createLinearGradient(L.w * 0.30, 0, L.w * 0.56, 0); g.addColorStop(P ? 1 : 0, 'rgba(7,9,12,0.86)'); g.addColorStop(P ? 0 : 1, 'rgba(7,9,12,0)'); c.fillStyle = g; c.fillRect(0, 0, L.w, L.h); sceneTitle(c, this instanceof LevelSelectScene ? 'ALL LEVELS' : 'CHOOSE ARENA', this.t); this.menu.render(c);
-    const cx = P ? L.w / 2 : L.w * 0.73, y = P ? 380 : L.h - 84; if (id) { const ar = arenaById(id); label(c, ar.name, cx, y, 46, '#fff'); label(c, ar.blurb, cx, y + 36, 16, '#dfe5ec'); } else if (it && it.arena === 'random') { label(c, 'RANDOM', cx, P ? 240 : L.h / 2 - 20, 90, '#fff'); label(c, 'A surprise every time', cx, P ? 300 : L.h / 2 + 44, 18, '#dfe5ec'); }
+    const cx = P ? L.w / 2 : L.w * 0.73, y = P ? 380 : L.h - 84; if (id) { const ar = arenaById(id); label(c, ar.name, cx, y, 46, '#fff'); label(c, blurbOf(ar), cx, y + 36, 16, '#dfe5ec'); } else if (it && it.arena === 'random') { label(c, 'RANDOM', cx, P ? 240 : L.h / 2 - 20, 90, '#fff'); label(c, 'A surprise every time', cx, P ? 300 : L.h / 2 + 44, 18, '#dfe5ec'); }
     drawFxStage(c);
   }
 }
@@ -3090,7 +3122,7 @@ const Game = {
     if (this.tr.busy && !instant) return;
     const swap = () => { if (name === '__call') args(); else this.setScene(name, args); };
     if (instant || !this.scene) { swap(); return; }
-    this.tr.busy = true; this.tw.to(this.tr, 'p', 1, 0.2, Ease.inOutQuad).then(() => { try { swap(); } catch (e) { this.crash(e); } this.tw.to(this.tr, 'p', 0, 0.28, Ease.inOutQuad).then(() => { this.tr.busy = false; }); });
+    this.tr.busy = true; this.tw.to(this.tr, 'p', 1, 0.2, Ease.inOutQuad).then(() => { try { swap(); } catch (e) { this.crash(e); } this.tr.hold = 1e-4; });
   },
 
   /* ----- mode launching ----- */
@@ -3232,7 +3264,8 @@ const Game = {
       if (this.tr.busy) { Input.nav = {}; Input.ptr.length = 0; }
       this.tw.update(dt); const sc = this.scene;
       if (sc.frame) sc.frame(dt);
-      let tsc = 1; if (this.hs > 0) { this.hs -= dt; tsc = 0; } else if (this.slow.t > 0) { this.slow.t -= dt; tsc = this.slow.f; }
+      let wait = false; if (this.tr.hold) { this.tr.hold += dt; if (this.tr.hold > 0.10 && !(W3.busy && sc instanceof MatchScene) || this.tr.hold > 9) { this.tr.hold = 0; this.tw.to(this.tr, 'p', 0, 0.28, Ease.inOutQuad).then(() => { this.tr.busy = false; }); } else wait = sc instanceof MatchScene; }
+      let tsc = 1; if (wait) tsc = 0; else if (this.hs > 0) { this.hs -= dt; tsc = 0; } else if (this.slow.t > 0) { this.slow.t -= dt; tsc = this.slow.f; }
       this.tsc = tsc; this.acc += dt * tsc; let n = 0; const menu = !(sc instanceof MatchScene) && sc !== this.scenes.boot;
       while (this.acc >= TICK && n < 5) { if (sc.tick) sc.tick(TICK); if (menu) Back.tick(TICK); this.fx.update(TICK); this.texts.update(TICK); this.acc -= TICK; n++; }
       if (n >= 5) this.acc = 0;
@@ -3251,7 +3284,7 @@ const Game = {
     if (Save.data.settings.showFps && !this.debugOn) label(c, Math.round(this.fps) + ' FPS', 10, 14, 12, '#9fffbf', 'left');
     if (this.tr.p > 0.001) { // steel shutter between screens
       const p = Ease.inOutQuad(clamp(this.tr.p, 0, 1)), h = (L.h / 2 + 4) * p; c.save(); for (const s of [0, 1]) { const y = s ? L.h - h : 0, g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(s, '#15181d'); g.addColorStop(1 - s, '#2b3038'); c.fillStyle = g; c.fillRect(0, y, L.w, h); c.fillStyle = 'rgba(255,255,255,0.05)'; for (let i = 0; i < 12; i++) { const q = s ? L.h - h + i * L.h / 24 : h - i * L.h / 24; if (q > y && q < y + h) c.fillRect(0, q, L.w, 1); } const e = s ? L.h - h : h; c.fillStyle = '#0a0c0f'; c.fillRect(0, s ? e : e - 10, L.w, 10); c.fillStyle = s ? '#ff3b4a' : '#3fa9ff'; c.fillRect(0, s ? e + 3 : e - 6, L.w, 3); }
-      if (p > 0.85) { c.globalAlpha = (p - 0.85) / 0.15; drawPewLogo(c, L.w / 2, L.h / 2, performance.now() / 1000, 54); } c.restore(); }
+      if (p > 0.85) { c.globalAlpha = (p - 0.85) / 0.15; drawPewLogo(c, L.w / 2, L.h / 2, performance.now() / 1000, 54); if (this.tr.hold > 0.5) label(c, 'Loading' + '...'.slice(0, 1 + Math.floor(this.tr.hold * 3) % 3), L.w / 2 - 34, L.h / 2 + 64, 17, '#dfe5ec', 'left', 'none'); } c.restore(); }
     if (this.debugOn && !(this.scene instanceof MatchScene)) label(c, 'FPS ' + this.fps.toFixed(0) + ' scene ' + this.name + ' particles ' + this.fx.count, 10, 14, 12, '#9fffbf', 'left');
     if (Save.data.settings.mute) label(c, 'MUTED', L.w - 12, L.h - 30, 12, '#ff9f9f', 'right'); W3.finish();
   }

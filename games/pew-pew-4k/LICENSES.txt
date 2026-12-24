@@ -1,10 +1,15 @@
 PEW!-PEW! 4K
 Produced by Jack Orville Rose Jr
 
-The game, robots, arenas, crowd, music and sounds are made in code for this game. The rules, battlers
+The game, robots, arenas, courses, crowd, music and sounds are made in code for this game. The rules, battlers
 and arenas are the ones from Pew!-Pew! (games/pew-pew). Nothing is loaded from other servers while you play.
 
 three.js 0.180, MIT License. See vendor/THREE-LICENSE.txt.
+
+Surfaces and skies (assets/surf, assets/sky): photographs from Poly Haven, https://polyhaven.com, and ambientCG,
+https://ambientcg.com, all CC0 1.0 (public domain). Sand, ice, salt, hedge and small plants were painted in code.
+
+Leaves (assets/surf/leaf_*.webp): from EZ-Tree by Daniel Greenheck, https://github.com/dgreenheck/ez-tree, MIT License.
 
 Reflections: "Autoshop 01" from Poly Haven, https://polyhaven.com, CC0 1.0 (public domain), in assets/autoshop.png.
 

@@ -4,7 +4,7 @@
 <!-- Produced by Jack Orville Rose Jr -->
 <meta charset="utf-8">
 <title>Pew!-Pew! 4K</title>
-<meta name="claude:search" content="Pew!-Pew! 4K is a realistic 3D arena shooter for one to four players. Pick one of 106 battle robots and fight in 105 arenas with a tournament, survival, king of the hill, target practice, daily duel and custom matches. Real metal, wet concrete, neon tubes, a crowd in the stands, four cameras and output up to 4K. Works with keyboard and mouse, controllers and touch.">
+<meta name="claude:search" content="Pew!-Pew! 4K is a realistic 3D arena shooter for one to four players. Pick one of 106 battle robots and fight in 115 arenas with a tournament, survival, king of the hill, target practice, daily duel and custom matches. Real metal, wet concrete, neon tubes, a crowd in the stands, four cameras and output up to 4K. Works with keyboard and mouse, controllers and touch.">
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -50,7 +50,7 @@ else try {
 </script><script>
 /* the library's Back button stays out of the way while a match is on */
 addEventListener('pew:play', e => { try { if (parent !== window) parent.postMessage({ type: 'library:back', show: !e.detail }, location.origin); } catch (x) { } });
-try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
+try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => r.active && r.active.postMessage('pictures'), 20000)).catch(() => { }); } catch (e) { }
 </script>
 </body>
 </html>

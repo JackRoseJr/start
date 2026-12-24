@@ -8627,7 +8627,7 @@
       "path": "games/pew-pew-4k/index.html",
       "manual": "manuals/books/pew-pew-4k.txt",
       "claude": "https://claude.ai/artifact/Brq22cmpH6WfR5rNc4AVRK",
-      "tagline": "The arena shooter rebuilt in realistic 3D: steel robots, wet floors, neon and a full crowd, up to 4K.",
+      "tagline": "The arena shooter rebuilt in realistic 3D: worn steel robots in ports, quarries, ruins and storms, up to 4K.",
       "kind": "game",
       "categories": [
         "Action and strategy",
@@ -8651,7 +8651,7 @@
         "Shooter",
         "Arena"
       ],
-      "version": "5.0.0",
+      "version": "6.0.0",
       "added": "2026-12-24",
       "input": [
         "Keyboard and mouse",
@@ -8669,23 +8669,23 @@
       "shots": [
         [
           "games/pew-pew-4k/art/shot1.jpg",
-          "Close camera in the Open Ring"
+          "Container Port, from the chase camera"
         ],
         [
           "games/pew-pew-4k/art/shot2.jpg",
-          "The chase camera rides behind your robot"
+          "Old Quarry: cover made of blasted rock"
         ],
         [
           "games/pew-pew-4k/art/shot3.jpg",
-          "The shot that wins the round"
+          "Polar Station in the snow"
         ],
         [
           "games/pew-pew-4k/art/shot4.jpg",
-          "Ice walls, jet streams and a slick floor"
+          "Jungle Ruins from above"
         ],
         [
           "games/pew-pew-4k/art/shot5.jpg",
-          "All 106 battlers are here"
+          "A winning shot in the Dry Dock"
         ],
         [
           "games/pew-pew-4k/art/shot6.jpg",
@@ -8693,12 +8693,12 @@
         ]
       ],
       "about": [
-        "Pick a robot, step into the arena and be the one still standing. It plays like Pew!-Pew!, with the same battlers, arenas, modes and rivals, but everything you see has been rebuilt in 3D: painted steel, wet concrete, ice, brick, hedges, neon tubes and a crowd in the stands that cheers the good shots.",
+        "Pick a robot, step into the arena and be the one still standing. It plays like Pew!-Pew!, with the same battlers, arenas, modes and rivals, but everything you see has been rebuilt in 3D. Every arena is now a real kind of place: a container port, a steelworks, a quarry, temple ruins, a polar station, a rooftop, each at its own hour and in its own weather.",
         "Watch from above, close in, or ride behind your robot and aim with the mouse. The last shot of a match plays again as a 3D replay.",
         "Your stars and unlocks from the original come with you the first time you open it, and the two games keep separate saves after that."
       ],
       "features": [
-        "106 battlers and 105 arenas",
+        "106 battlers and 115 arenas",
         "Up to 3840 x 2160, set by hand or by itself",
         "Four cameras, with a chase view",
         "Tournament, survival, king of the hill, target practice, a daily duel and custom matches",
@@ -8749,8 +8749,8 @@
           "P or Esc"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. The robots, arenas, crowd, music and sounds are made in code. 3D graphics by three.js (MIT). Reflections from Autoshop 01 by Poly Haven (CC0). The Saira typeface is under the SIL Open Font License 1.1.",
-      "readme": "The arena shooter rebuilt in realistic 3D, with 106 robots, 105 arenas and four cameras, up to 4K"
+      "credits": "Produced by Jack Orville Rose Jr. The robots, arenas, crowd, music and sounds are made in code. 3D graphics by three.js (MIT). Photographed surfaces and skies from Poly Haven and ambientCG (CC0). Leaves from EZ-Tree by Daniel Greenheck (MIT). The Saira typeface is under the SIL Open Font License 1.1.",
+      "readme": "The arena shooter rebuilt in realistic 3D, with 106 robots, 115 arenas and four cameras, up to 4K"
     },
     {
       "id": "fretboard",

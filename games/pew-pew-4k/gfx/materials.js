@@ -69,11 +69,24 @@ function begin(renderer, name, size) {
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VS, fragmentShader: FS(SURF[name]), uniforms: { uTexel: { value: 1 / size }, uBump: { value: depth / (scale / size) } }, depthTest: false, depthWrite: false }); return { name, size, scale, rt, m, y: 0 };
 }
 function strip(renderer, j, rows) { j.rt.scissorTest = true; j.rt.scissor.set(0, j.y, j.size, rows); quad.material = j.m; const prev = renderer.getRenderTarget(); renderer.setRenderTarget(j.rt); renderer.render(scn, cam); renderer.setRenderTarget(prev); j.y += rows; }
-function done(j) { const old = SETS[j.name]; j.rt.scissorTest = false; j.m.dispose(); SETS[j.name] = { size: j.size, scale: j.scale, a: j.rt.textures[0], n: j.rt.textures[1], rt: j.rt }; if (old) { old.rt.dispose(); for (const f of users) f(j.name); } return SETS[j.name]; }
+function done(j) { const old = SETS[j.name]; j.rt.scissorTest = false; j.m.dispose(); SETS[j.name] = { size: j.size, scale: j.scale, a: j.rt.textures[0], n: j.rt.textures[1], rt: j.rt }; if (old) { freeSet(old); for (const f of users) f(j.name); } return SETS[j.name]; }
 export function bakeSurface(renderer, name, size) { if (SETS[name] && SETS[name].size === size) return SETS[name]; const j = begin(renderer, name, size); strip(renderer, j, size); return done(j); }
 /* the sharp versions are drawn a strip per frame, so nothing stutters; returns true when the surface is ready */
 export function bakeStep(renderer, name, size) { if (SETS[name] && SETS[name].size === size) return true; if (!job || job.name !== name || job.size !== size) { if (job) { job.rt.dispose(); job.m.dispose(); } job = begin(renderer, name, size); } strip(renderer, job, size / (size > 1024 ? 16 : 8)); if (job.y >= size) { done(job); job = null; return true; } return false; }
 const users = new Set();
+export function putSet(n, set) { const old = SETS[n]; SETS[n] = set; if (old) { freeSet(old); for (const f of users) f(n); } }
+export function dropSet(n) { const s = SETS[n]; if (s && s.rt) { s.rt.dispose(); s.rt = null; s.size = 0; } }
+function freeSet(s) { if (s.rt) s.rt.dispose(); else if (s.a) { s.a.dispose(); s.n.dispose(); } }
+
+/* what the weather and the lamps of a place do to every surface in it, shared by the floor, the walls and the robots */
+const flat = c => { const t = new THREE.DataTexture(new Uint8Array(c), 1, 1); t.needsUpdate = true; return t; };
+export const AIR = { uTopC: { value: new THREE.Color(1, 1, 1) }, uTopK: { value: new THREE.Vector4(0, .9, .5, .5) }, uRain: { value: 0 }, uLampT: { value: flat([0, 0, 0, 255]) }, uLampK: { value: 0 }, uDustC: { value: new THREE.Color('#6b6256') }, uLit: { value: 0 }, uClock: { value: 0 } };
+export const AIR_GLSL = /* glsl */`uniform vec3 uTopC, uDustC; uniform vec4 uTopK; uniform float uRain, uLampK, uLit, uClock; uniform sampler2D uLampT;
+/* snow, dust or moss that settles on whatever faces up: amount, roughness, patchiness, how level it must be */
+float topK(vec3 n, float ns){ return uTopK.x <= 0.0 ? 0.0 : clamp(smoothstep(uTopK.w, uTopK.w + 0.35, n.y) * smoothstep(1.0 - uTopK.x, 1.0 - uTopK.x + max(0.02, uTopK.z), ns + 0.25), 0.0, 1.0); }
+vec3 lampF(vec3 p, vec3 n){ return uLampK <= 0.0 ? vec3(0.0) : texture2D(uLampT, vec2(p.x / 40.0 + 0.5, p.z / 26.0 + 0.5)).rgb * uLampK * (0.45 + 0.55 * max(n.y, 0.0)) * exp(-max(p.y - 1.2, 0.0) * 0.35); }
+`;
+
 
 /* ---------- shared GLSL for sampling a surface on any shape, projected from three sides ---------- */
 export const TRI = /* glsl */`
@@ -96,7 +109,7 @@ export function patch(mat, o) {
     f = f.replace('#include <map_fragment>', (o.fSurf || ''));
     if (o.fSurf) f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = sRo;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = sMe;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(sNw, 0.0)).xyz); if (!gl_FrontFacing) normal = -normal;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += sEm;');
     if (o.coat) f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= sCc;');
-    if (o.ao) f = f.replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= sAo; reflectedLight.indirectSpecular *= mix(1.0, sAo, 0.7);');
+    if (o.ao) f = f.replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= sAo; reflectedLight.indirectSpecular *= mix(1.0, sAo, 0.7)' + (o.aoX ? ' * (' + o.aoX + ')' : '') + ';');
     if (o.fEnd) f = f.replace('#include <opaque_fragment>', o.fEnd + '\n#include <opaque_fragment>');
     sh.fragmentShader = f; mat.userData.shader = sh;
   };
@@ -106,23 +119,28 @@ export function patch(mat, o) {
 /** world-projected surface material for walls and props. o: { set, tint, scale, metal, rough, wear, key } */
 export function surfMat(set, o = {}) {
   const S = SETS[set], G = SETS.grunge;
-  const u = { uA: { value: S.a }, uN: { value: S.n }, uG: { value: G.a }, uSc: { value: S.scale * (o.scale || 1) }, uTint: { value: new THREE.Color(o.tint || '#ffffff') }, uTintK: { value: o.tintK === undefined ? 0 : o.tintK }, uRoK: { value: o.rough || 1 }, uPaint: { value: o.paint || 0 }, uWear: { value: o.wear === undefined ? 0.5 : o.wear }, uGlow: { value: new THREE.Color(o.glow || '#000000') }, uDirt: { value: o.dirt === undefined ? 0.5 : o.dirt } };
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, clearcoat: o.coat || 0, clearcoatRoughness: 0.2, envMapIntensity: o.env || 1 });
-  users.add(n => { if (n === set) { u.uA.value = SETS[n].a; u.uN.value = SETS[n].n; } if (n === 'grunge') u.uG.value = SETS[n].a; });
+  const u = Object.assign({ uA: { value: S.a }, uN: { value: S.n }, uG: { value: G.a }, uSc: { value: S.scale * (o.scale || 1) }, uTint: { value: new THREE.Color(o.tint || '#ffffff') }, uTintK: { value: o.tintK === undefined ? 0 : o.tintK }, uRoK: { value: o.rough || 1 }, uPaint: { value: o.paint || 0 }, uWear: { value: o.wear === undefined ? 0.5 : o.wear }, uGlow: { value: new THREE.Color(o.glow || '#000000') }, uDirt: { value: o.dirt === undefined ? 0.5 : o.dirt }, uBr: { value: o.bright || 1 } }, AIR);
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, clearcoat: o.coat || 0, clearcoatRoughness: 0.2, envMapIntensity: o.env || 1, side: o.side || THREE.FrontSide });
+  const f = n => { if (n === set) { u.uA.value = SETS[n].a; u.uN.value = SETS[n].n; } if (n === 'grunge') u.uG.value = SETS[n].a; }; users.add(f); m.addEventListener('dispose', () => users.delete(f));
   return patch(m, {
-    uniforms: u, key: 'surf' + (o.coat ? 'c' : ''), coat: !!o.coat, ao: true,
-    vHead: 'attribute vec4 aP; varying vec4 vAP; varying vec3 vWp, vWn;',
-    vBody: 'vAP = aP; vec4 wpT = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wpT = instanceMatrix * wpT;\n#endif\n vWp = (modelMatrix * wpT).xyz; vec3 wnT = objectNormal;\n#ifdef USE_INSTANCING\n wnT = mat3(instanceMatrix) * wnT;\n#endif\n vWn = normalize(mat3(modelMatrix) * wnT);',
-    fHead: 'varying vec4 vAP; varying vec3 vWp, vWn; uniform sampler2D uA, uN, uG; uniform float uSc, uTintK, uRoK, uPaint, uWear, uDirt; uniform vec3 uTint, uGlow;\n' + TRI,
-    /* aP: x edge wear, y paint slot (0 bare, 1 painted, 2 hazard stripe, 3 dark trim), z occlusion, w glow */
-    fSurf: `vec3 gn = normalize(vWn) * (gl_FrontFacing ? 1.0 : -1.0); Srf s = triS(uA, uN, vWp, gn, uSc); vec4 g = texture2D(uG, (abs(gn.y) > 0.6 ? vWp.xz : vec2(vWp.x + vWp.z, vWp.y)) * 0.55); g.rgb = sqrt(g.rgb); g.rgb *= g.rgb; g.g = sqrt(texture2D(uG, (abs(gn.y) > 0.6 ? vWp.xz : vec2(vWp.x + vWp.z, vWp.y)) * 1.3).g);
-      vec3 col = mix(s.alb, s.alb * uTint * 2.2, uTintK); float sRo = clamp(s.ro * uRoK, 0.04, 1.0), sMe = s.me; vec3 sNw = s.n; float sAo = mix(1.0, vAP.z, 0.9), sCc = 1.0;
-      float slot = floor(vAP.y + 0.5);
-      if (slot > 0.5) { vec3 pc = uTint; if (slot > 2.5) pc = vec3(0.018, 0.019, 0.022); else if (slot > 1.5) { float d = (abs(gn.y) > 0.6 ? vWp.x + vWp.z : (vWp.x + vWp.z) + vWp.y) * 3.1; float st = smoothstep(0.47, 0.5, abs(fract(d) - 0.5) * 2.0 * 0.5 + 0.25); pc = mix(vec3(0.62, 0.36, 0.015), vec3(0.016), st); }
+    uniforms: u, key: 'surf2' + (o.coat ? 'c' : ''), coat: !!o.coat, ao: true,
+    vHead: 'attribute vec4 aP; attribute vec4 aT; varying vec4 vAP, vT; varying vec3 vWp, vWn;',
+    vBody: 'vAP = aP; vT = aT; if (aT.r + aT.g + aT.b <= 0.0) vT = vec4(1.0, 1.0, 1.0, 0.0); vec4 wpT = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wpT = instanceMatrix * wpT;\n#endif\n vWp = (modelMatrix * wpT).xyz; vec3 wnT = objectNormal;\n#ifdef USE_INSTANCING\n wnT = mat3(instanceMatrix) * wnT;\n#ifdef USE_INSTANCING_COLOR\n vT.rgb *= instanceColor;\n#endif\n#endif\n vWn = normalize(mat3(modelMatrix) * wnT);',
+    fHead: 'varying vec4 vAP, vT; varying vec3 vWp, vWn; uniform sampler2D uA, uN, uG; uniform float uSc, uTintK, uRoK, uPaint, uWear, uDirt, uBr; uniform vec3 uTint, uGlow;\n' + TRI + AIR_GLSL + `float h1(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`,
+    /* aP: x edge wear, y paint slot (0 bare, 1 painted, 2 hazard stripe, 3 dark trim, 4 painted in its own colour, 5 a wall with windows, 6 red and white bands), z occlusion, w glow; aT: own tint, and a number that gives each block its own patch of the photograph */
+    fSurf: `vec3 gn = normalize(vWn) * (gl_FrontFacing ? 1.0 : -1.0); Srf s = triS(uA, uN, vWp + vT.a * vec3(7.31, 3.17, 5.93), gn, uSc); vec4 g = texture2D(uG, (abs(gn.y) > 0.6 ? vWp.xz : vec2(vWp.x + vWp.z, vWp.y)) * 0.55); g.rgb = sqrt(g.rgb); g.rgb *= g.rgb; g.g = sqrt(texture2D(uG, (abs(gn.y) > 0.6 ? vWp.xz : vec2(vWp.x + vWp.z, vWp.y)) * 1.3).g); float g0 = sqrt(texture2D(uG, (abs(gn.y) > 0.6 ? vWp.xz : vec2(vWp.x + vWp.z, vWp.y)) * 0.13).r);
+      vec3 tn = vT.rgb; float slot = floor(vAP.y + 0.5); if (slot > 3.5 && slot < 4.5) tn = vec3(1.0);
+      vec3 col = mix(s.alb, s.alb * uTint * 2.2, uTintK) * tn * uBr; col *= 1.0 + 0.36 * (fract(vT.a * 13.73) - 0.5) * step(0.001, vT.a); col *= 0.80 + 0.40 * g0; float sRo = clamp(s.ro * uRoK, 0.04, 1.0), sMe = s.me; vec3 sNw = s.n; float sAo = mix(1.0, vAP.z, 0.9), sCc = 1.0; vec3 sEm = uGlow * vAP.w; float edgeW = vAP.x;
+      if (slot < 0.5) { col *= 1.0 + 0.30 * edgeW * smoothstep(0.35, 0.65, g.g); }
+      else if (slot < 4.5 || slot > 5.5) { vec3 pc = slot > 3.5 ? vT.rgb : uTint; if (slot > 5.5) pc = mix(vec3(0.50, 0.022, 0.018), vec3(0.60, 0.59, 0.56), step(0.5, fract((abs(gn.x) > 0.6 ? vWp.z : vWp.x) * 0.667))); else if (slot > 2.5 && slot < 3.5) pc = vec3(0.018, 0.019, 0.022); else if (slot > 1.5 && slot < 2.5) { float d = (abs(gn.y) > 0.6 ? vWp.x + vWp.z : (vWp.x + vWp.z) + vWp.y) * 3.1; float st = smoothstep(0.47, 0.5, abs(fract(d) - 0.5) * 2.0 * 0.5 + 0.25); pc = mix(vec3(0.62, 0.36, 0.015), vec3(0.016), st); }
         float th = 0.335 + 0.24 * uWear * vAP.x + 0.07 * uWear * smoothstep(0.4, 0.75, g.r); float chip = smoothstep(0.012, -0.012, g.g - th), ring = smoothstep(0.05, 0.0, g.g - th) * (1.0 - chip); vec4 sg = texture2D(uG, (abs(gn.y) > 0.6 ? vWp.zx : vec2(vWp.y, vWp.x - vWp.z)) * 0.42 + 0.31); float scf = smoothstep(0.42, 0.30, sg.a) * (1.0 - chip);
-        pc *= 0.70 + 0.55 * g.r; pc = mix(pc, vec3(dot(pc, vec3(0.33))) * 1.2 + 0.02, 0.22); pc = mix(pc, pc * 0.45 + 0.02, ring * 0.7); pc = mix(pc, pc * 1.5 + 0.06, scf * 0.6); float run = smoothstep(0.52, 0.72, sqrt(texture2D(uG, vec2((vWp.x + vWp.z) * 0.9, vWp.y * 0.06)).r)) * step(abs(gn.y), 0.5); pc *= 1.0 - 0.45 * run; col = mix(pc, s.alb * 0.8, chip); sRo = mix(0.30 + 0.38 * g.r + 0.2 * scf, 0.38, chip); sMe = mix(0.0, 1.0, chip); sNw = normalize(mix(normalize(vWn), s.n, chip * 0.8 + 0.15)); sCc = 1.0 - chip; }
-      float dirt = uDirt * (smoothstep(0.40, 0.0, vWp.y) * 0.7 + 0.35 * smoothstep(0.35, 0.75, g.r)); col = mix(col, vec3(0.085, 0.075, 0.062), dirt * 0.6); sRo = mix(sRo, 0.88, dirt * 0.7); sMe *= 1.0 - dirt * 0.6; sCc *= 1.0 - dirt;
-      vec3 sEm = uGlow * vAP.w; diffuseColor.rgb = col;`
+        pc *= 0.70 + 0.55 * g.r; pc = mix(pc, vec3(dot(pc, vec3(0.33))) * 1.2 + 0.02, 0.26 * smoothstep(0.3, 0.7, g0)); pc = mix(pc, vec3(0.13, 0.055, 0.025), ring * 0.55); pc = mix(pc, pc * 1.5 + 0.06, scf * 0.6); float run = smoothstep(0.52, 0.72, sqrt(texture2D(uG, vec2((vWp.x + vWp.z) * 0.9, vWp.y * 0.06)).r)) * step(abs(gn.y), 0.5); pc = mix(pc, pc * vec3(0.52, 0.40, 0.30), run * 0.75); col = mix(pc, s.alb * 0.8, chip); sRo = mix(0.34 + 0.38 * g.r + 0.2 * scf, max(0.38, s.ro), chip); sMe = mix(0.0, max(0.4, s.me), chip); sNw = normalize(mix(mix(normalize(vWn), s.n, 0.35), s.n, chip * 0.8)); sCc = 1.0 - chip; }
+      else if (abs(gn.y) < 0.4) { /* windows */ float hx = abs(gn.x) > 0.6 ? vWp.z : vWp.x; vec2 cs = vec2(2.3, 3.1), wp = vec2(hx, vWp.y - 0.55 + 400.0 * 0.0) / cs, id = floor(wp), q = (fract(wp) - 0.5) * cs; vec2 hf = vec2(0.58, 0.92); vec2 a = abs(q) - hf; float ins = max(a.x, a.y); float fw = max(fwidth(q.x), 0.004); float w = smoothstep(fw, -fw, ins), fr = smoothstep(fw, -fw, abs(ins + 0.05) - 0.05); fr = max(fr, w * smoothstep(fw, -fw, min(abs(q.x), abs(q.y - 0.22)) - 0.026)); float glass = w * (1.0 - fr); float sill = smoothstep(fw, -fw, max(abs(q.x) - 0.70, abs(q.y + hf.y + 0.06) - 0.07)); float rev = smoothstep(0.16, 0.0, ins) * (1.0 - w);
+        col = mix(col, vec3(0.40, 0.385, 0.35) * (0.7 + 0.5 * g.r), sill); col *= 1.0 - 0.35 * rev; col = mix(col, vec3(0.30, 0.29, 0.27) * (0.6 + 0.6 * g.r), fr); float r1 = h1(id + floor(vT.a * 91.0)); vec3 room = mix(vec3(0.016, 0.020, 0.024), vec3(0.12, 0.11, 0.095), step(0.62, h1(id + 3.7)) * step(q.y, 0.92 - 1.5 * h1(id + 5.1))); col = mix(col, room, glass); sRo = mix(sRo, mix(0.6, 0.05, glass), max(fr, glass)); sMe *= 1.0 - max(fr, glass); sNw = normalize(mix(sNw, gn + 0.012 * vec3(h1(id) - 0.5, h1(id + 1.0) - 0.5, h1(id + 2.0) - 0.5), max(glass, fr))); sEm += glass * step(r1, uLit) * mix(vec3(1.0, 0.55, 0.22), vec3(0.75, 0.85, 1.0), step(0.8, h1(id + 9.1))) * (0.5 + 0.9 * h1(id + 4.2)) * (0.55 + 0.45 * smoothstep(-0.9, 0.9, q.y)); sCc = 0.0; }
+      float dirt = uDirt * (smoothstep(0.40, 0.0, vWp.y) * 0.7 + 0.35 * smoothstep(0.35, 0.75, g.r)); col = mix(col, uDustC * 0.55, dirt * 0.55); sRo = mix(sRo, 0.88, dirt * 0.6); sMe *= 1.0 - dirt * 0.6; sCc *= 1.0 - dirt;
+      float wt = uRain * (0.45 + 0.55 * smoothstep(0.2, 0.6, g0 + 0.3 * max(gn.y, 0.0))); col *= 1.0 - 0.42 * wt * (1.0 - sMe); sRo = mix(sRo, sRo * 0.30 + 0.03, wt);
+      float tk = topK(normalize(mix(gn, sNw, 0.4)), mix(g0, g.g, 0.35)); tk = max(tk, uTopK.x * 0.8 * smoothstep(0.16 + 0.12 * g.r, 0.0, vWp.y) * step(0.001, uTopK.x)); col = mix(col, uTopC * (0.78 + 0.4 * g.g), tk); sRo = mix(sRo, uTopK.y, tk); sMe *= 1.0 - tk; sCc *= 1.0 - tk; sNw = normalize(mix(sNw, gn, tk * 0.6));
+      sEm += col * (1.0 - sMe * 0.6) * lampF(vWp, gn) * sAo; diffuseColor.rgb = col;`
   });
 }
-export function onRebake(f) { users.add(f); }
+export function onRebake(f) { users.add(f); return () => users.delete(f); }

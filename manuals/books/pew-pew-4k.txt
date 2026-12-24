@@ -11,7 +11,7 @@ The lights come up. The floor has just been hosed down. Somebody has parked a gi
 In the blue corner: you. In the red corner: a robot with a crown on, warming up a gun that is longer than it is.
 " "Newcomer," says the announcer,
 " "please sign the waiver."
-There are 106 battlers in the league and 105 arenas to dent them in. At the top of the ladder sits Overclock, who has never needed a second waiver.
+There are 106 battlers in the league and 115 arenas to dent them in. At the top of the ladder sits Overclock, who has never needed a second waiver.
 = quest Be the One Still Standing
 fig 2 right
 Knock out the other robot. Each knockout is a point, and in a quick match the first to five wins.
@@ -55,7 +55,7 @@ On a touch screen the left thumb moves and the right thumb aims and fires. **CAM
 + shield Shield: Soaks up 40.
 + target Spread Shot: Three at a time for eight seconds.
 ## Arena furniture
-- Jelly blocks pop. So do crates.
+- Air cushions pop. So do crates.
 - Bounce pads throw you. Conveyors carry you.
 - Mirrors send shots back, including yours.
 - Landmines are exactly what they look like.
