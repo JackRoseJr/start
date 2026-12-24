@@ -1,0 +1,14 @@
+Cardboard Hero is produced by Jack Orville Rose Jr. Its story, levels, models, music and sounds are original.
+
+THREE.JS (games/3d-sims/shared/vendor), MIT License. Copyright 2010-2023 three.js authors.
+
+SURFACES (tex)
+kraft, edge, ridge, paper, lined, tape and coir are original, made by tools/make-tex.py.
+The rest are photographs released under CC0 1.0 (public domain) by Poly Haven (https://polyhaven.com) and ambientCG (https://ambientcg.com):
+oak, greyoak, concrete2, plaster, metal, rust, brick, asphalt, linen, velvet, paving, plate.
+
+NARRATION (voice)
+Made with the Kokoro-82M text to speech model (https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0. No real person's voice was recorded or copied.
+
+LETTERING (fonts)
+Titan One and Patrick Hand, SIL Open Font License 1.1. The full texts are beside the fonts.

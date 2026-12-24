@@ -5397,9 +5397,9 @@
       "tagline": "One sheet of card, four ways to fold it, and a parcel to deliver: you.",
       "kind": "game",
       "categories": ["Platformers"],
-      "keywords": ["cardboard", "paper", "folding", "puzzle", "shape shifting", "parcel", "3d"],
+      "keywords": ["cardboard", "paper", "folding", "puzzle", "shape shifting", "parcel", "3d", "story", "boss", "cat"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "3.0",
+      "version": "4.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cardboard-hero/art/cover.jpg",
@@ -5407,14 +5407,16 @@
       "hero": "games/cardboard-hero/art/hero.jpg",
       "shots": [
         ["games/cardboard-hero/art/shot1.jpg", "Desk Fan Drafts"],
-        ["games/cardboard-hero/art/shot2.jpg", "Mail Slot"],
-        ["games/cardboard-hero/art/shot3.jpg", "Heavy Package, in the mirror"]
+        ["games/cardboard-hero/art/shot2.jpg", "Old Chomper"],
+        ["games/cardboard-hero/art/shot3.jpg", "Night Shift"],
+        ["games/cardboard-hero/art/shot4.jpg", "The Doormat"]
       ],
       "about": [
         "Fold flat to ride the draft from a desk fan. Roll up to go fast. Box up to be heavy and hold a switch. Unfold to be yourself.",
-        "Eight levels run from the unboxing to the final delivery, through a recycling plant and across a shelf of books. Everything is made of card, tape and paper."
+        "Twenty-four levels in four chapters take you off the desk, through the storeroom and the recycling plant, and home along the street in the dark. A boss waits at the end of each chapter: an angry stapler, a tape dispenser, a shredder and a cat.",
+        "The tape you find buys new boxes and capes in the workshop, and a narrator tells the story from the unboxing to the front door."
       ],
-      "features": ["Four folds", "Eight levels", "Stars and strips of tape to find", "A whole world of cardboard", "Every level again in a mirror", "Race the ghost of your best run", "12 badges"],
+      "features": ["Four folds", "Twenty-four levels in four chapters", "Four bosses", "A narrated story with a proper ending", "A workshop where tape buys boxes and capes", "Every level again in a mirror", "Race the ghost of your best run", "Badges to earn", "Photographed card, wood, brick and steel", "Picture size up to 4K"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5423,7 +5425,7 @@
         ["Last stamp", "View", "R"],
         ["Menu", "Start", "Esc"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Lettering under the SIL Open Font License.",
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Surface photographs from Poly Haven and ambientCG (CC0). Narration made with Kokoro (Apache 2.0). Lettering under the SIL Open Font License.",
       "exit": "own",
       "readme": "Fold yourself flat, round or square to post yourself across a cardboard world"
     },
