@@ -1,0 +1,13 @@
+Charlie West: sources of the free assets in this folder
+
+People: MakeHuman base mesh, skins, hair and clothes, CC0 1.0 (makehumancommunity.org), prepared with ara3d (MIT).
+Motion: CMU Graphics Lab Motion Capture Database. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+Surfaces: photos from ambientCG (CC0 1.0). Brick, clapboard, shingle and asphalt were generated for this game.
+Trees: generated with EZ-Tree by Daniel Greenheck (MIT). Bark photos: Poly Haven and TextureCan (CC0).
+Map: OpenStreetMap contributors, Open Database Licence (openstreetmap.org/copyright).
+Libraries: three.js 0.187 (MIT, vendor/three/LICENSE), N8AO 2.1 (vendor/N8AO-LICENSE.txt).
+Typefaces: Bungee and Barlow Condensed (SIL Open Font License 1.1, fonts/OFL.txt).
+Map data in data/ is derived from OpenStreetMap and is available under the Open Database Licence.
+
+Voices: spoken lines generated with Kokoro-82M (Apache License 2.0, hexgrad), run through kokoro-onnx (MIT). The voices are synthetic and are not recordings of the characters or of any real person.
+Interiors, signs, businesses, vehicles, minigames and dialogue are original to this game. All people and businesses are fictional.

@@ -1,0 +1,100 @@
+logo CHARLIE / WEST
+code charlie
+band #ffb52e
+frame #a8453f
+deep #3b2350
+icon wheel
+save The game saves by itself in this browser. A blown job costs you nothing but the drive back.
+warn Contains bright flashes, cartoon fistfights, gunfire and car wrecks.
+= story Last Shift
+The Number Nine mine shut its gates after ninety-one years. Wade Harlan got a handshake and a hat, and drove home to Clendenin to look at the hole in his roof.
+Then the telephone rang.
+" "Opal's Diner down in Charleston needs a driver, and you need to eat."
+" "Is that an order, June?"
+" "It is a prescription."
+What June did not mention is Sterling Vance, who is buying the whole valley, one frightened shopkeeper at a time.
+= quest Find Out Who Is Buying The Valley
+fig 0 right
+Work for the people who still live here, one job at a time, until there is nothing left for sale.
+There are 160 story missions in ten chapters, and 1,000 side missions for when you would rather not.
+$ The first job is in Charleston. Follow the red line on the map out of town.
+# Before You Start
++ house Home: You start outside your own house on Elk River Road North. Sleep, eat, change clothes and pick a vehicle for the driveway.
++ car The truck: Walk up to it and press [Y] or {F}.
++ map Two towns: Clendenin and Charleston are both on the map. Drive onto the interstate, at the orange marker, to go from one to the other.
++ note Jobs: Press down on the D-pad, or choose Jobs in the pause menu, to see everything there is to do and set a route to it.
+# Viewing the Screen
+screen 4
+1 93,4 Money: What you have on you.
+2 50,5 What to do: The job you are on, or the next place to be.
+3 11,87 Map: The red line is your route. The red ring is your health, and the yellow one is the car's.
+4 95,92 Speed: With the street you are on.
+5 50,74 Prompt: A button and what it does here.
+# Using the Controller
+controls
+& Change camera: Thirty views. The full list is under Camera in the pause menu.
+& Jobs list: The first line is always the story.
+& Get in or out: Any vehicle with a door, and one without.
+## On a phone or tablet
+Drag on the left to move, drag on the right to look, and use the buttons for everything else.
+# Thirty Ways To Look At It
+fig 2
+| View | Good for |
+| Chase | Most things |
+| First person | Traffic, and scaring yourself |
+| Front bumper | Going faster than you are |
+| Face the driver | Admiring your hat |
+| Helicopter | Finding out where you are |
+| Side-scroller | Pretending this is a much older game |
+| TV cameras | Watching yourself be on television |
+! Every one of them works on foot, too.
+# Ten Kinds of Side Work
+Look for a colored letter on the map. Each kind has a hundred jobs. Finish ten of a kind and you win a vehicle.
+- **Races:** get to every marker before the others do.
+- **Rush deliveries:** the food is hot, and so is the customer.
+- **Repossessions:** take the car. Bring it in with the fenders on.
+- **Mercy runs:** somebody needs a ride to the clinic.
+- **Bounties:** ram them until they stop.
+- **Hill climbs:** one road, one clock, straight up.
+- **Stunt jumps:** hit the ramp flat out.
+- **Brawls:** talk was tried.
+- **Tails:** stay close, but not too close.
+- **Photo jobs:** get out, face it, take the picture.
+$ About a fifth of them are in Clendenin. The list tells you which town each one is in.
+# Driving A Taxi
+fig 4 right
+Get in any yellow cab and press [Up] or {T}. Somebody nearby will want a ride.
+Drive quickly and smoothly for a better tip. They notice the bumps.
+# Things That Break
+fig 3
+Bins, benches, meters, mailboxes and hydrants come loose at a crawl. A street lamp needs some speed. A power pole or a tree needs a good deal more, and takes it out of your car.
+Dents stay until you visit a garage or a paint shop.
+! A hydrant will spray for a while. It is refreshing.
+# Walking In
+fig 7
+There are 33 businesses with a door that opens. Buy one and it pays you while you are busy elsewhere.
++ bowl Diners: Food puts your health back.
++ wrench Garages: Repairs, engines, tires and nitro.
++ gun Sporting goods: What you would expect.
++ dice Bowling, arcade and bar: Lanes, cabinets and darts.
++ fish Bait shop: Rent a rod and see what is biting.
++ hat Clothes: New clothes shake off one star.
+# People To Know
+@ bowl Opal: Runs the diner, and most other things.
+@ wrench Buck Tolliver: Has never met a car he could not take apart.
+@ radio Dee Pruitt: The voice of Dome FM. Knows it before you do.
+@ medkit June Harlan: Your sister. Works nights at the clinic. Always right.
+@ helmet Ray: Speaks for the miners.
+@ star Sheriff Dobbs: Would like a quiet week.
+@ bottle Mabel: Makes a very strong jam.
+@ flag Duke: Thinks he is a racing driver.
+@ skull Sterling Vance: The suit.
+# The Law
+Stars mean the police are looking for you. More stars, more cars.
+- Get out of sight and stay there, and the stars go out one at a time.
+- A paint shop clears them at once, and hammers out the dents.
+- You cannot leave town with the law behind you.
+## Last words of advice
+- If the picture runs slowly, set Graphics to Medium or Low in the pause menu.
+- There are thirty lumps of coal and thirty chalk sketches hidden around both towns.
+- Honk at a stranger. It costs nothing.
