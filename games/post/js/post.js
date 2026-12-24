@@ -26,11 +26,11 @@ function stampOf(id, v, ink = [194, 31, 46]) {
 }
 
 /* Settings are rows on a form: circle one. Shared by the title and the bag. */
-const SETTINGS = [['music', 'Music', ['Off', 'Soft', 'Full']], ['sfx', 'Sounds', ['Off', 'Soft', 'Full']], ['timing', 'Timed hits', ['Relaxed', 'Normal', 'Strict']], ['text', 'Text speed', ['Slow', 'Normal', 'Instant']], ['zoom', 'Camera', ['Far', 'Normal', 'Close']], ['bright', 'Brightness', ['Darker', 'Normal', 'Brighter']], ['pic', 'Picture', ['Fast', 'Automatic', 'Finest']]];
+const SETTINGS = [['music', 'Music', ['Off', 'Soft', 'Full']], ['sfx', 'Sounds', ['Off', 'Soft', 'Full']], ['timing', 'Timed hits', ['Relaxed', 'Normal', 'Strict']], ['text', 'Text speed', ['Slow', 'Normal', 'Instant']], ['zoom', 'Camera', ['Far', 'Normal', 'Close']], ['bright', 'Brightness', ['Darker', 'Normal', 'Brighter']], ['wx', 'Weather', ['Off', 'Gentle', 'Full']], ['pic', 'Picture', ['Fast', 'Automatic', 'Finest']]];
 function settingRows(into) {
   const g = el('div'), rows = SETTINGS.map(([k, n, v]) => {
     const vals = k === 'zoom' ? [.8, 1, 1.2] : [0, 1, 2], r = el('div', 'opt'), box = el('div'), bs = v.map((t, i) => { const b = el('button', '', t); b.onclick = e => { e.stopPropagation(); set(i); }; box.append(b); return b; }), at = () => Math.max(0, vals.indexOf(Opt[k])), mark = () => bs.forEach((b, i) => { b.classList.toggle('yes', i === at()); b.setAttribute('aria-pressed', i === at()); });
-    const set = i => { Opt[k] = vals[i]; mark(); saveOpt(); Snd.levels(); Snd.play('tick'); if (k === 'pic') setPicture([1, isTouch ? 2 : 3, 3][Opt.pic]); if (k === 'zoom') Cam.fit(); };
+    const set = i => { Opt[k] = vals[i]; mark(); saveOpt(); Snd.levels(); Snd.play('tick'); if (k === 'pic') setPicture([1, isTouch ? 2 : 3, 3][Opt.pic]); if (k === 'zoom') Cam.fit(); if (k === 'wx' || k === 'pic') Wx.refresh(); };
     r.setAttribute('role', 'group'); r.setAttribute('aria-label', n); r.append(el('span', '', n), box); r.onclick = () => set((at() + 1) % 3); mark(); g.append(r); return r; });
   into.append(g); return rows;
 }

@@ -27,7 +27,7 @@ function stepTweens(dt) {
 const KEY = 'post-game-1', SETKEY = 'post-game-set';
 /* saves from before the game had its new name come along */
 try { for (const [a, b] of [['seventh-chime-1', KEY], ['seventh-chime-set', SETKEY]]) { const v = localStorage.getItem(a); if (v && !localStorage.getItem(b)) localStorage.setItem(b, v); } } catch (e) { }
-const Opt = { music: 1, sfx: 1, timing: 1, text: 1, zoom: 1, pic: 1, bright: 1 };
+const Opt = { music: 1, sfx: 1, timing: 1, text: 1, zoom: 1, pic: 1, bright: 1, wx: 2 };
 try { Object.assign(Opt, JSON.parse(localStorage.getItem(SETKEY) || '{}')); } catch (e) { }
 const saveOpt = () => { try { localStorage.setItem(SETKEY, JSON.stringify(Opt)); } catch (e) { } };
 let D = null;   // the running save
