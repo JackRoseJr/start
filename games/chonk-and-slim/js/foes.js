@@ -15,7 +15,7 @@ const busyCount = g => g.foes.filter(f => f.alive && f.attacking).length;
 export function thinkHornling(g, e, dt) {
   const T = e.tgt && e.tgt.alive !== false ? e.tgt : (e.tgt = g.pickTarget()), d = dist(e, T); e.t += dt; e.cd -= dt; e.wish.set(0, 0, 0); e.attacking = false;
   switch (e.st) {
-    case 'spawn': if (e.t > .7) go(e, 'chase'); break;
+    case 'spawn': if (!e.drop && e.t > .7) go(e, 'chase'); break;
     case 'chase': {
       const ideal = e.kind === 'spit' ? 9 : e.kind === 'ram' ? 7 : 2 + e.R; e.orb = (e.orb ??= rand(TAU)) + dt * e.od * .5; const wait = e.cd > 0 || busyCount(g) >= g.tokens; const r = wait ? Math.max(ideal, e.kind === 'brute' ? 4.5 : 5) : ideal;
       const tx = T.p.x + Math.sin(e.orb) * r, tz = T.p.z + Math.cos(e.orb) * r; const m = moveTo(e, tx, tz, e.spd * (wait ? .7 : 1.15), dt); if (m < .5) { e.wish.set(0, 0, 0); } if (d < r + 2) face(e, T, dt);
