@@ -55,6 +55,16 @@ Only the tyres are deadly. The dark bands on the road show where they run, so st
 + fire Embers: On Burnt Ridge, the cracks that glow are live coals.
 + rain Clean puddles: Stand in one to heal. Worms help too.
 fig 1
+# Things That Happen
+The last crossing in each place past Cold Spring has a trick of its own. Listen for it first.
+| You notice | What to do |
+| A siren | A dry channel is about to flood. Get out of it, or wait at the edge |
+| A whistle of wind | Lie flat until it drops, or it walks you sideways |
+| A dashed ring on the ground | Something is coming down on it. Step out |
+| Three beeps | Stopped traffic is about to move again |
+| A bell | The road fills, and then it empties. Cross in the quiet |
+| Blue ice | You slide. Start turning early |
+When the line reaches the pool, stay and look up. Press Space or tap to skip.
 # Who Leads
 | Salamander | Gift |
 | Spotted | Skin dries slower |
@@ -91,8 +101,8 @@ The young ones stay at Cold Spring. The rest of the line walks on, through twent
 | Wind Ridge | A turbine blade on a very long truck |
 | Solar Field | Low, quick service carts |
 | Glasshouse Row | Feed in the drains |
-| Scrapyard | Car carriers and loaders |
-| Dam Road | Logs coming over the spillway |
+| Scrapyard | A magnet that lets go of cars |
+| Dam Road | Spillways that fill when the siren goes |
 | Power Station | Coal trains and ash belts |
 | The Drive-in | Everyone leaving at once |
 | Truck Stop | Three lanes of semis |
@@ -102,10 +112,10 @@ The young ones stay at Cold Spring. The rest of the line walks on, through twent
 | Tea Hills | Scooters in the mist |
 | Tulip Fields | Canals between the rows |
 | Hot Springs | Vents, everywhere |
-| Glacier Road | Snowcats |
+| Glacier Road | Snowcats, slippery ice and falling ice |
 | Listening Hill | Owls, and carts all night |
-| Launch Site | The crawler |
-| Dry Dock | Carriers that are all legs |
+| Launch Site | The crawler, and the countdown |
+| Dry Dock | The dock floods, twice |
 | Old Chapel | Headlights through the stones |
 | Speedway | Race cars |
 | Winter Market | Ploughs and trams |

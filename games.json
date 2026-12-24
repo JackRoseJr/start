@@ -6190,7 +6190,7 @@
         "Arcade",
         "Crossing"
       ],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-23",
       "input": [
         "Controller",
@@ -6238,38 +6238,50 @@
         ],
         [
           "games/first-warm-rain/art/shot10.jpg",
-          "Ice pans on the river at High Pass"
-        ],
-        [
-          "games/first-warm-rain/art/shot11.jpg",
           "The Drive-in, with a film playing to a field of empty cars"
         ],
         [
-          "games/first-warm-rain/art/shot12.jpg",
+          "games/first-warm-rain/art/shot11.jpg",
           "Rafts and canal boats in the Tulip Fields"
         ],
         [
-          "games/first-warm-rain/art/shot13.jpg",
+          "games/first-warm-rain/art/shot12.jpg",
           "Snowcats and meltwater on Glacier Road"
         ],
         [
-          "games/first-warm-rain/art/shot14.jpg",
+          "games/first-warm-rain/art/shot13.jpg",
           "The big tree at the Winter Market"
         ],
         [
-          "games/first-warm-rain/art/shot15.jpg",
-          "Great dishes turning on Listening Hill"
-        ],
-        [
-          "games/first-warm-rain/art/shot16.jpg",
+          "games/first-warm-rain/art/shot14.jpg",
           "The lit window at Old Chapel"
         ],
         [
+          "games/first-warm-rain/art/shot15.jpg",
+          "Lift-off at the Launch Site, as the line reaches the pool"
+        ],
+        [
+          "games/first-warm-rain/art/shot16.jpg",
+          "All eight gates open at Dam Road"
+        ],
+        [
           "games/first-warm-rain/art/shot17.jpg",
-          "Sunrise at Birch Lake, where the walk ends"
+          "The pink birds leaving the Salt Pans"
         ],
         [
           "games/first-warm-rain/art/shot18.jpg",
+          "Northern lights over Glacier Road, after the wall comes down"
+        ],
+        [
+          "games/first-warm-rain/art/shot19.jpg",
+          "Listening Hill, looking back at you"
+        ],
+        [
+          "games/first-warm-rain/art/shot20.jpg",
+          "Sunrise at Birch Lake, where the walk ends"
+        ],
+        [
+          "games/first-warm-rain/art/shot21.jpg",
           "The valley, and the rings earned so far"
         ]
       ],
@@ -6280,12 +6292,14 @@
       ],
       "features": [
         "164 crossings in 41 places",
+        "Something happens at every new pool, from a rocket launch to the northern lights",
+        "Dam gates, falling ice, blackouts and wind",
+        "A song for every place",
         "Long Night endless mode",
         "Five salamanders to lead with",
         "Lie flat under cars and trains",
         "Wet roads, headlights and rain",
         "Three camera views",
-        "Three levels of traffic",
         "Works offline"
       ],
       "controls": [
