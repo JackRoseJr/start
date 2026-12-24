@@ -108,7 +108,7 @@ UI.buildSelect=function(){
  const sv=G.hasSave();
  if(sv&&sv.farm){const c=root.querySelector('.cont');const f=LS.FARMS.find(x=>x.id===sv.farm);if(c){c.querySelector('span').textContent='Saved farm: '+f.name+' · '+G.money(sv.cash)+' · '+sv.units.length+' units'}}
  const bar=h('div',{class:'modes'},btn('Single machine',()=>{root.classList.remove('farmmode');root.querySelectorAll('.sel-single').forEach(e=>e.style.display='')},'sm on'),
-  btn('⚡ Just print',()=>G.quickStart('bambu-lab-a1'),'sm primary'),btn('🗄 Farm mode',()=>showFarms(),'sm'),btn('▶ Watch the demo',()=>G.demo(),'sm primary'));
+  btn('Just print',()=>G.quickStart('bambu-lab-a1'),'sm primary'),btn('Farm mode',()=>showFarms(),'sm'),btn('Watch the demo',()=>G.demo(),'sm primary'));
  const head=root.querySelector('.sel-head');head.append(bar);
  [...root.children].forEach(e=>{if(e!==head&&!e.classList.contains('sel-foot'))e.classList.add('sel-single')});
  const fm=h('div',{class:'farms',style:{display:'none'}});root.insertBefore(fm,root.querySelector('.sel-foot'));
@@ -116,7 +116,7 @@ UI.buildSelect=function(){
   fm.append(h('div',{class:'muted',text:'Choose one of four farm set-ups. You get every machine in it — switch between them from the racks, run jobs in parallel and collect parts.'}));
   const grid=h('div',{class:'fgrid'});
   LS.FARMS.forEach(cfg=>{const list=cfg.mach.map(([id,n])=>n+'× '+LS.machine(id).name.replace(/ \(kit\)/,' kit')).join(' · ');const total=flat(cfg).length;
-   const card=h('div',{class:'fcard'},h('div',{class:'prev'},previewGrid(cfg)),h('h3',{text:cfg.name}),h('div',{class:'tag',text:cfg.tag}),h('p',{class:'muted',text:cfg.desc}),h('div',{class:'fine',text:list}),h('div',{class:'fine',text:'Starting cash '+G.money(FARM_CASH(cfg))}),btn('Open this farm ▶',()=>G.newFarm(cfg.id),'primary big'),btn('⚡ Just print (all machines ready)',()=>G.newFarm(cfg.id,true),'big'));
+   const card=h('div',{class:'fcard'},h('div',{class:'prev'},previewGrid(cfg)),h('h3',{text:cfg.name}),h('div',{class:'tag',text:cfg.tag}),h('p',{class:'muted',text:cfg.desc}),h('div',{class:'fine',text:list}),h('div',{class:'fine',text:'Starting cash '+G.money(FARM_CASH(cfg))}),btn('Open this farm',()=>G.newFarm(cfg.id),'primary big'),btn('Just print (all machines ready)',()=>G.newFarm(cfg.id,true),'big'));
    grid.append(card)});
   fm.append(grid,btn('← Back to single machines',()=>{fm.style.display='none';root.querySelectorAll('.sel-single').forEach(e=>e.style.display='')},'sm'))}
  function previewGrid(cfg){const d=h('div',{class:'pg',style:{gridTemplateColumns:'repeat('+cfg.cols+',1fr)'}});flat(cfg).forEach(id=>{const mc=LS.machine(id);d.append(h('i',{class:mc.eng,style:{background:'#'+cfg.accent.toString(16).padStart(6,'0')}}))});return d}

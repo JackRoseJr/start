@@ -76,7 +76,7 @@ footer{color:var(--mut);font-size:.93rem;border-top:1px solid var(--line);margin
 
 /* calculators */
 .cpick{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.cpick input{flex:1 1 260px;height:48px;padding:0 .9rem;border:2px solid var(--ink);background:var(--panel)}.cpick select{height:48px;border:1px solid var(--line);background:var(--panel);padding:0 .7rem;max-width:100%}
-.clist{display:grid;gap:0;border-top:1px solid var(--line)}.clist div{display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--line);border-left:6px solid var(--tab);padding-left:.8rem}.clist a{flex:1;color:var(--ink);padding:.55rem 0;line-height:1.3}.clist a:hover{text-decoration:none;color:var(--acc)}.clist small{display:block;color:var(--mut)}.clist button{background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;font-size:1.2rem;color:var(--mut)}.clist button.on{color:var(--acc)}
+.clist{display:grid;gap:0;border-top:1px solid var(--line)}.clist div{display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--line);padding-left:.2rem}.clist a{flex:1;color:var(--ink);padding:.55rem 0;line-height:1.3}.clist a:hover{text-decoration:none;color:var(--acc)}.clist small{display:block;color:var(--mut)}.clist button{background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;font-size:1.2rem;color:var(--mut)}.clist button.on{color:var(--acc)}
 .use .calc{max-width:none;margin:1rem 0}.use .calc input,.use .calc select{min-height:50px;font-size:1.15rem}.use .cr .row .v{font-size:1.4rem}.usebar{display:flex;flex-wrap:wrap;gap:.6rem}
 
 /* instruments */

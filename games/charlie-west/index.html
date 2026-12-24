@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../mobile/inside.js" data-id="charlie-west"></script>
+<title>Charlie West</title>
+<meta name="claude:search" content="Charlie West is a playable open-world driving game set in Clendenin and Charleston, West Virginia in October 1986. Start at home on Elk River Road, drive, walk, race and dodge the police through two 3D towns built from the real street map. A 160-mission story in ten chapters told in voiced, animated cutscenes, 1,000 side missions of ten kinds, taxi fares, 33 businesses to walk into with jobs, shopping and games, 30 camera views including first person, street objects that break and cars that dent. Plays with a game controller, keyboard and mouse, or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:Bungee;font-weight:400;font-display:swap;src:url(fonts/bungee.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:dark;--ink:#ffe9c4;--plum:#1a1016;--maple:#ff5a36;--gold:#ffb52e;--mint:#8fd8c8;--sh:0 2px 0 #1a1016,0 0 10px rgba(26,16,22,.75)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--plum);color:var(--ink);font:600 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="load">
+<canvas id="c" tabindex="-1" aria-label="Game view"></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,5vw,72px);gap:14px;background:linear-gradient(75deg,rgba(26,16,22,.86) 0,rgba(26,16,22,.45) 38%,transparent 66%);transition:opacity .5s}
+body.moving #title h1,body.moving #title p,body.moving #title small,body.moving #start{display:none}body.moving #title{justify-content:center;align-items:center}
+body[data-mode=load] #title{background:linear-gradient(#3b2350,#a8453f 58%,#ffae5c 82%,#1a1016 82.2%)}
+body:not([data-mode=load]):not([data-mode=menu]) #title{opacity:0;pointer-events:none;visibility:hidden}
+h1{margin:0;font:400 clamp(52px,11.5vw,148px)/.86 Bungee,Impact,sans-serif;color:var(--gold);text-shadow:0 .035em 0 #b3361c,0 .07em 0 #5b1a26,0 .12em .2em rgba(26,16,22,.7);letter-spacing:-.02em}
+#title p{margin:0;max-width:34ch;font-size:clamp(19px,2.2vw,25px);text-shadow:var(--sh)}
+#start{margin-top:8px;padding:14px 30px;min-height:56px;font-size:24px;font-weight:700;background:var(--maple);color:var(--plum);border-radius:4px;box-shadow:0 5px 0 #8a2415}
+#start:hover{background:#ff7350}#start:active{transform:translateY(4px);box-shadow:0 1px 0 #8a2415}
+#start:disabled{display:none}
+#load{width:min(420px,80vw)}#load i{display:block;height:10px;background:var(--plum);border-radius:5px;overflow:hidden}#bar{display:block;height:100%;width:0;background:var(--gold)}#ltext{display:block;margin-top:8px;color:var(--ink);text-shadow:var(--sh)}
+body:not([data-mode=load]) #load{display:none}
+#title small{font-size:15px;font-weight:500;opacity:.88;text-shadow:var(--sh)}#title a{color:inherit}
+</style>
+<section id="title">
+  <h1>Charlie<br>West</h1>
+  <p>Clendenin, West Virginia. October 1986. The mine is closed, the leaves are turning, and somebody is buying the valley.</p>
+  <button id="start" disabled>Start the engine</button>
+  <div id="load"><i><b id="bar"></b></i><span id="ltext">Loading the Kanawha Valley</span></div>
+  <small>Plays with a controller, keyboard and mouse, or touch. People: MakeHuman, with motion from mocap.cs.cmu.edu. Voices: Kokoro. Surfaces: ambientCG, Poly Haven. Trees: EZ-Tree. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. All characters are fictional.</small>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:var(--sh)}
+body:not([data-mode=play]) #hud{display:none}
+#radar{position:absolute;left:18px;bottom:18px;width:clamp(150px,21vmin,220px);height:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+#tr{position:absolute;right:22px;top:16px;text-align:right;line-height:1.05}
+#cash{font:400 34px/1 Bungee,sans-serif;color:var(--gold)}#delta{height:20px;font-size:20px;opacity:0}#delta.up{color:#9be37f}#delta.dn{color:#ff8a70}#delta.go{animation:dl 1.8s}@keyframes dl{0%,70%{opacity:1}100%{opacity:0}}
+#clock,#wep{font-size:22px}#wep{color:var(--mint)}.incar #wep{display:none}
+#stars{margin-top:6px;display:flex;gap:5px;justify-content:flex-end}#stars i{width:25px;height:25px;background:rgba(26,16,22,.55);clip-path:polygon(50% 0,62% 34%,98% 35%,69% 57%,79% 91%,50% 70%,21% 91%,31% 57%,2% 35%,38% 34%)}#stars i.on{background:var(--gold)}#stars.hot i.on{animation:st .7s infinite alternate}@keyframes st{to{background:#ff5a36}}
+#obj{position:absolute;left:50%;top:16px;transform:translateX(-50%);max-width:min(560px,46vw);padding:7px 18px;text-align:center;font-size:21px;background:rgba(26,16,22,.72);border-radius:4px;opacity:0;text-shadow:none}#obj.on{opacity:1}
+#timer{position:absolute;left:50%;top:66px;transform:translateX(-50%);font:400 36px/1 Bungee,sans-serif}#timer.low{color:var(--maple)}
+#foe{position:absolute;left:50%;top:70px;width:240px;height:12px;margin-left:-120px;background:rgba(26,16,22,.75);border-radius:6px;padding:2px}#foebar{display:block;height:100%;background:var(--maple);border-radius:4px}
+#br{position:absolute;right:22px;bottom:20px;text-align:right;line-height:1.1}#zone,#car{opacity:0;transition:opacity .5s;font:400 clamp(24px,3.4vw,42px)/1.1 Bungee,sans-serif;color:var(--ink)}#car{color:var(--mint);font-size:clamp(19px,2.3vw,28px)}#zone.on,#car.on{opacity:1}#street{font-size:21px}#speed{font-size:27px;font-weight:700;color:var(--gold)}
+#toast{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);max-width:80vw;padding:8px 18px;font-size:21px;text-align:center;background:rgba(26,16,22,.78);border-radius:4px;opacity:0;transition:opacity .25s;text-shadow:none}#toast.on{opacity:1}
+#banner{position:absolute;left:0;right:0;top:33%;text-align:center;opacity:0;transform:scale(1.08);transition:opacity .3s,transform .3s}#banner.on{opacity:1;transform:none}#b1{font:400 clamp(38px,7.4vw,96px)/1 Bungee,sans-serif;color:var(--gold)}#banner.bad #b1{color:var(--maple)}#b2{font-size:26px}#banner.coal #b1{font-size:clamp(28px,4vw,52px)}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border:2px solid var(--ink);border-radius:50%;opacity:0;box-shadow:0 0 0 1px var(--plum)}#cross.on{opacity:.95}#cross::after{content:"";position:absolute;left:7px;top:7px;width:4px;height:4px;background:var(--maple);border-radius:50%}
+#hurt{position:fixed;inset:0;opacity:0;pointer-events:none;background:radial-gradient(transparent 45%,rgba(190,24,10,.75))}
+#fade{position:fixed;inset:0;background:var(--plum);opacity:0;transition:opacity .7s;pointer-events:none}#fade.on{opacity:1}
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#0c0709;z-index:3;transition:height .35s;pointer-events:none}body::before{top:0}body::after{bottom:0}body.cut::before,body.cut::after{height:11vh}
+.cine #banner{top:12%}.cine #banner #b1{font-size:clamp(28px,4.4vw,60px)}
+#say.bark{bottom:9vh;pointer-events:none}#say.bark small{display:none}#say.bark #line{font-size:clamp(18px,1.9vw,23px)}
+#prompt{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;text-shadow:none}#prompt div{padding:6px 16px 6px 8px;background:rgba(26,16,22,.82);border-radius:4px;font-size:21px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+kbd{display:inline-block;min-width:32px;margin-right:10px;padding:1px 9px;text-align:center;font:700 20px/1.35 "Barlow Condensed",sans-serif;background:var(--ink);color:var(--plum);border-radius:4px}[data-input=pad] kbd{border-radius:17px;background:#fff}[data-input=pad] kbd.p3{background:#ffd23a}[data-input=pad] kbd.p2{background:#6fb4ff}
+#foel{position:absolute;right:100%;top:-7px;margin-right:10px;white-space:nowrap;font-size:20px}
+#nos{width:150px;height:9px;margin:5px 0 0 auto;padding:2px;background:rgba(26,16,22,.75);border-radius:5px}#nosb{display:block;height:100%;background:var(--mint);border-radius:3px}
+#vf{position:fixed;inset:7vh 9vw;border:2px solid rgba(255,233,196,.75);box-shadow:0 0 0 100vmax rgba(12,7,9,.35)}#vfb{position:absolute;width:74px;height:74px;margin:-37px;border:3px solid var(--maple);border-radius:6px}#vfb.ok{border-color:#9be37f}
+#pol{position:absolute;left:50%;top:18%;transform:translateX(-50%) rotate(-3deg);padding:14px 14px 10px;background:#f6f0e0;color:#1a1016;text-align:center;font-size:24px;text-shadow:none;box-shadow:0 14px 40px rgba(0,0,0,.5)}#pol img{display:block;width:min(420px,70vw)}
+.menu #pause{visibility:hidden}.menu #say{left:auto;right:2vw;transform:none;width:min(560px,46vw)}
+.menu #radar,.menu #tr,.menu #br,.menu #obj,.menu #timer,.menu #prompt,.menu #foe{visibility:hidden}
+.cut #prompt,.cut #foe,.cut #radar,.cut #tr,.cut #br,.cut #obj,.cut #timer,.cut #toast{visibility:hidden}
+#say{position:absolute;left:50%;bottom:14vh;transform:translateX(-50%);width:min(760px,88vw);text-align:center;display:none;pointer-events:auto;cursor:pointer}#say.on{display:block}#who{font-size:22px;font-weight:700}#line{font-size:clamp(21px,2.5vw,28px);line-height:1.25}#say small{font-size:15px;opacity:.75}
+</style>
+<div id="hurt"></div>
+<div id="hud" aria-live="off">
+  <canvas id="radar"></canvas>
+  <div id="tr"><div id="cash">$0</div><div id="delta"></div><div id="clock"></div><div id="wep">Fists</div><div id="stars"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="obj"></div><div id="timer"></div><div id="foe" hidden><span id="foel"></span><b id="foebar"></b></div>
+  <div id="br"><div id="car"></div><div id="zone"></div><div id="street"></div><div id="speed"></div><div id="nos" hidden><b id="nosb"></b></div></div>
+  <div id="prompt"></div><div id="vf" hidden><i id="vfb"></i></div><div id="pol" hidden><img id="poli" alt="Your photo"><span id="polt"></span></div>
+  <div id="toast" role="status"></div><div id="banner"><div id="b1"></div><div id="b2"></div></div><div id="cross"></div>
+  <div id="say"><div id="who"></div><div id="line"></div><small id="sayk">Space or tap to continue</small></div>
+</div>
+<div id="fade"></div>
+
+<style>
+#touch{display:none}
+.touch[data-mode=play] #touch{display:block}
+#touch>*{position:fixed;touch-action:none}#stick{left:20px;bottom:24px;width:124px;height:124px;border-radius:50%;background:rgba(26,16,22,.42);border:2px solid rgba(255,233,196,.5)}#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:var(--ink);opacity:.85}
+#touch button{min-width:62px;height:62px;padding:0 10px;border-radius:31px;background:rgba(26,16,22,.62);border:2px solid rgba(255,233,196,.55);font-size:17px}
+.touch #radar{left:12px;top:12px;bottom:auto;width:118px}.touch #br{bottom:190px;right:14px}.touch #tr{top:60px;right:14px}.touch #cash{font-size:24px}.touch #obj{top:auto;bottom:168px;max-width:62vw;font-size:18px}.touch #timer{top:14px;left:50%}
+.tcar,.tfoot,.tcab{display:none}.cab .tcab{display:block}.incar .tcar{display:block}body:not(.incar) .tfoot{display:block}.cut #touch{visibility:hidden}
+</style>
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <button class="tcar" data-hold="gas" style="right:18px;bottom:104px;width:84px;height:74px">Gas</button>
+  <button class="tcar" data-hold="brk" style="right:18px;bottom:24px;width:84px">Brake</button>
+  <button class="tcar" data-hold="hb" style="right:112px;bottom:24px">Slide</button>
+  <button class="tfoot" data-tap="Fire" style="right:18px;bottom:104px;width:84px;height:74px">Hit</button>
+  <button class="tfoot" data-tap="Space" style="right:18px;bottom:24px;width:84px">Jump</button>
+  <button class="tfoot" data-tap="KeyQ" style="right:112px;bottom:24px">Swap</button>
+  <button data-tap="KeyF" style="right:112px;bottom:104px">Enter</button>
+  <button data-tap="KeyE" style="right:182px;bottom:24px">Use</button>
+  <button class="tfoot" data-hold="aim" style="right:182px;bottom:104px">Aim</button>
+  <button class="tcar" data-hold="nos" style="right:182px;bottom:104px">Nitro</button>
+  <button class="tcab" data-tap="KeyT" style="left:20px;bottom:164px">Fares</button>
+  <button data-tap="KeyV" style="right:156px;top:10px;height:44px;min-width:60px">View</button>
+  <button data-tap="KeyM" style="right:86px;top:10px;height:44px;min-width:60px">Map</button>
+  <button data-tap="Escape" style="right:14px;top:10px;height:44px;min-width:64px">Pause</button>
+</div>
+
+<style>
+#pause,#mapv{position:fixed;inset:0;display:none;z-index:4}
+[data-mode=pause] #pause{display:grid}[data-mode=map] #mapv{display:block}
+#pause{background:rgba(26,16,22,.86);place-items:center;overflow:auto;touch-action:pan-y;padding:20px}
+#pause>div{width:min(860px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px 44px}
+#pause h2{grid-column:1/-1;margin:0;font:400 clamp(34px,6vw,60px)/1 Bungee,sans-serif;color:var(--gold)}#prog{grid-column:1/-1;margin:-12px 0 0;font-size:20px}
+.btn{display:block;width:100%;min-height:50px;margin-bottom:10px;padding:8px 18px;text-align:left;font-size:22px;background:#3a222c;border-radius:4px}.btn:hover{background:#53303c}.btn.go{background:var(--maple);color:var(--plum);font-weight:700}
+#pause label{display:flex;align-items:center;gap:14px;min-height:44px;justify-content:space-between}#pause input[type=range]{width:55%;accent-color:var(--gold);height:30px}#pause input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold)}
+.seg{display:flex;gap:6px}.seg button{min-height:44px;padding:0 14px;background:#3a222c;border-radius:4px}.seg [aria-pressed=true]{background:var(--gold);color:var(--plum)}
+dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:3px 34px;font-size:18px}dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #4a2e39;padding:3px 0}dt{font-weight:500}dd{margin:0;color:var(--gold);text-align:right}
+#mapv{background:var(--plum)}#bigmap{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#mapv .bar{position:absolute;left:16px;right:16px;top:16px;display:flex;gap:8px;align-items:center;pointer-events:none}#mapv .bar button{pointer-events:auto;min-height:46px;min-width:46px;padding:0 16px;background:var(--plum);border-radius:4px;font-size:20px}#mapv .bar span{margin-right:auto;padding:8px 14px;background:var(--plum);border-radius:4px}
+</style>
+<section id="pause"><div>
+  <h2>Paused</h2><p id="prog"></p>
+  <div><button class="btn go" id="resume">Back to the road</button><button class="btn" id="tomap">Map</button><button class="btn" id="jobs">Jobs</button><button class="btn" id="views">Camera</button><button class="btn" id="recs">Records</button><button class="btn" id="reset">Start over</button></div>
+  <div>
+    <label>Graphics<span class="seg"><button data-q="0">Low</button><button data-q="1">Medium</button><button data-q="2">High</button></span></label>
+    <label for="vol">Volume<input id="vol" type="range" min="0" max="1" step=".05"></label><label for="mus">Radio<input id="mus" type="range" min="0" max="1" step=".05"></label>
+    <label for="sens">Look speed<input id="sens" type="range" min=".3" max="2.5" step=".1"></label><label for="inv">Invert look<input id="inv" type="checkbox"></label><label for="rum">Controller vibration<input id="rum" type="checkbox"></label>
+  </div>
+  <dl id="keys"></dl>
+</div></section>
+<section id="mapv"><canvas id="bigmap"></canvas><div class="bar"><span id="mapn">Click to set a route. Drag to move.</span><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="mclose">Close</button></div></section>
+
+<style>
+#menu{position:fixed;left:0;top:0;bottom:0;width:min(520px,100%);z-index:6;display:flex;flex-direction:column;gap:12px;padding:clamp(16px,3vw,38px);background:linear-gradient(90deg,rgba(26,16,22,.95) 78%,rgba(26,16,22,.72))}
+#menu h2{margin:0;font:400 clamp(26px,3.4vw,42px)/1.02 Bungee,sans-serif;color:var(--gold);text-wrap:balance}#menu p{margin:0;font-size:20px;font-weight:500}
+#ml{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:4px;touch-action:pan-y}#ml button{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;min-height:54px;padding:7px 16px;text-align:left;background:#3a222c;border-radius:4px;flex:none}#ml button:hover{background:#53303c}#ml b{font-size:22px;font-weight:700}#ml span{grid-column:1;font-size:17px;font-weight:500;opacity:.9}#ml i{grid-column:2;grid-row:1/span 2;font-style:normal;font-size:22px;color:var(--gold)}#ml i.no{color:#ff8a70}
+#menu button:focus,#pause button:focus,#pause input:focus,#start:focus{outline:3px solid var(--mint);outline-offset:1px}#mback{align-self:flex-start;min-height:46px;padding:0 22px;background:#53303c;border-radius:4px;font-size:20px}
+#mini{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;background:rgba(26,16,22,.93)}#mini header{width:min(960px,96vw,calc((100vh - 130px)*16/9));display:flex;align-items:baseline;gap:18px}#minit{font:400 clamp(22px,3vw,34px)/1 Bungee,sans-serif;color:var(--gold)}#minih{font-size:19px;flex:1}#miniq{min-height:42px;padding:0 18px;background:#53303c;border-radius:4px}#minic{width:min(960px,96vw,calc((100vh - 130px)*16/9));aspect-ratio:16/9;border-radius:6px;touch-action:none;cursor:crosshair}
+</style>
+<section id="menu" hidden><h2 id="mt"></h2><p id="ms"></p><div id="ml"></div><button id="mback">Back</button></section>
+<section id="mini" hidden><header><span id="minit"></span><span id="minih"></span><button id="miniq">Leave</button></header><canvas id="minic"></canvas></section>
+
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/addons/","three/examples/jsm/":"./vendor/three/addons/","n8ao":"./vendor/N8AO.js","postprocessing":"./js/none.js"}}</script>
+<script type="module" src="js/game.js"></script>
+<script>
+// Inside the game library: hide its Back button while playing, and offer a way out from the pause menu.
+if (/[?&]library/.test(location.search) && parent !== window) { const post = m => parent.postMessage(m, location.origin), b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Back to the library'; b.onclick = () => post({ type: 'library:exit' }); document.getElementById('views').parentNode.append(b); const f = () => post({ type: 'library:back', show: document.body.dataset.mode !== 'play' }); new MutationObserver(f).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] }); f(); }
+</script>
+</body>
+</html>

@@ -19,3 +19,5 @@ body{font:500 16px/1.5 Syne,system-ui,sans-serif;color:var(--w);background:#0625
 .mk.x{background:#9dffd0}.mk span{display:block}.mk span:empty{display:none}
 .kit-toast{font-weight:800;font-size:clamp(17px,2.2vw,24px);line-height:1.25;letter-spacing:-.02em;text-shadow:0 2px 14px #021}
 .kit-pads button{font-weight:800;font-family:Syne}
+:root{--sd-btn:#ffb454;--sd-btn-ink:#241300}
+.kit-toast{background:#041a22c9;padding:10px 16px;text-shadow:none}.kit-touch #o2{top:104px}.kit-touch #top{right:64px}@media(max-width:640px){.kit-screen{place-items:end stretch;background:linear-gradient(0deg,#041a22f5 0,#041a22d0 52%,#041a2200 88%)}.kit-touch .kit-toast{right:auto;bottom:auto;top:150px}}

@@ -5,7 +5,7 @@ const KEY='gm-mobile',root=document.documentElement,mq=matchMedia('(max-width:76
 const want=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 const isMob=()=>want()==='1'||(want()!=='0'&&mq.matches);
 const css=document.createElement('style');css.textContent=`
-#m-tg{position:fixed;top:5px;right:6px;z-index:9;width:34px;height:34px;background:#1e2632;border:1px solid #2b3544;color:#e6ebf2;font-size:16px}
+#m-tg{position:fixed;top:5px;right:6px;z-index:9;width:34px;height:34px;background:#1e2632;border:1px solid #2b3544;color:#1b2420;font-size:16px}
 #m-joy,#m-up,#m-dn{display:none}
 html.m #hud{height:40px;gap:6px;padding:0 46px 0 6px;font-size:11px;white-space:nowrap;overflow:hidden}html.m #hud .mn{display:none}html.m #hud b{font-size:12px}html.m #hud .btn.sm{padding:4px 7px!important;min-height:28px!important}
 html.m #hud .logo{display:none}
@@ -24,7 +24,7 @@ html.m .toasts,html.m #toasts{top:46px;width:94vw}
 html.m #walkprompt{bottom:130px!important;pointer-events:auto!important;font-size:15px!important;padding:12px 18px!important}
 html.m #m-joy{display:block;position:fixed;left:18px;bottom:calc(86px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%!important;background:#10141a88;border:2px solid #ff8a2b88;z-index:7;touch-action:none}
 html.m #m-joy i{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%!important;background:#ff8a2bcc;pointer-events:none}
-html.m #m-up,html.m #m-dn{display:block;position:fixed;right:18px;width:48px;height:48px;background:#10141acc;border:1px solid #2b3544;color:#e6ebf2;font-size:20px;z-index:7;touch-action:none;border-radius:50%!important}
+html.m #m-up,html.m #m-dn{display:block;position:fixed;right:18px;width:48px;height:48px;background:#e6ebe7f7;border:1px solid #2b3544;color:#1b2420;font-size:20px;z-index:7;touch-action:none;border-radius:50%!important}
 html.m #m-up{bottom:calc(150px + env(safe-area-inset-bottom))}html.m #m-dn{bottom:calc(94px + env(safe-area-inset-bottom))}
 html.m body.demo #m-joy,html.m body.demo #m-up,html.m body.demo #m-dn
 html.m .sel-head .logo{font-size:22px}html.m #select{padding:14px 12px}html.m .sel-list{max-height:none}

@@ -42,15 +42,17 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 | **C** | **Calculator Museum** A 3D hall of 51 working calculators with a stamp book | Walking and exploring, Learning and reference | `games/calculator-museum/` |
 |  | **Cardboard Hero** Fold yourself flat, round or square to post yourself across a cardboard world | Platformers | `games/cardboard-hero/` |
 |  | **Cat Quest** A cat platformer and thirteen more cat games in one box | Platformers, Arcade and collections | `games/cat-quest/` |
+|  | **Charlie West** An open-world caper through Clendenin and Charleston, West Virginia, in 1986, with 160 story missions, 1,000 side missions and 30 camera views | Action and strategy, Racing | `games/charlie-west/` |
 |  | **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | Pets and animals | `games/critter-haven/` |
 | **D** | **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | Platformers | `games/dab/` |
-|  | **Dead Mile** Outrun a zombie horde through 58 zones, with a shotgun and a rear-view mirror | Action and strategy | `games/dead-mile/` |
+|  | **Dead Mile** Outrun a zombie horde through 58 zones, while more of them charge at you head-on | Action and strategy | `games/dead-mile/` |
 |  | **The Deep Archive** Collect fallen stars in twelve drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
 |  | **Deep Current** Pilot a small submarine through eight dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
 |  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
 |  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
 | **E** | **Ember Sky** Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens | Action and strategy | `games/ember-sky/` |
-| **F** | **First Warm Rain** Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean lake: 164 crossings in 41 places | Arcade and collections | `games/first-warm-rain/` |
+| **F** | **Farm** A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, eight festivals, 51 neighbours and one long table to fill | Life sims | `games/farm/` |
+|  | **First Warm Rain** Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean lake: 164 crossings in 41 places | Arcade and collections | `games/first-warm-rain/` |
 |  | **Frankenstein's Monster** A clay-puppet platformer about a creature who throws his own arms, legs and head, in 12 stages with 4 bosses | Platformers | `games/frankensteins-monster/` |
 |  | **FreePlay** A 28-floor arcade tower with a kart track out front | Arcade and collections, Walking and exploring | `games/freeplay/` |
 |  | **Frizz and the Nine Sunshards** A platformer about a lizard mail carrier relighting a lighthouse, and the Twirl engine's demo | Platformers | `games/frizz/` |
@@ -116,6 +118,8 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 
 The six play-along apps share `games/practice-deck/` (loops, slow-down, listening, controller), and Chalk Band and Play-Along Studio use the recordings in `games/chalktab/samples/`, so keep those folders together.
 
+Keep `library/` beside `index.html`: it holds the shelf's lettering. `games/shared/ink-emoji/` prints small pictures in one colour for the games that load it.
+
 The pet games share `games/pets-shared/`, and the newer games share `games/shared/` and `games/3d-sims/shared/`. Night and Day uses the engine file in `games/inkbound/`, and Wild & Wonderful! uses the vehicles in `games/street-illegal-rally/`.
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
@@ -156,6 +160,7 @@ That is enough. It files itself under its letter. A game with no artwork gets a 
 | `keywords` | Words people might search for, in lower case |
 | `genres`, `input`, `features` | Lists of short words |
 | `version`, `added` | Version, and the date as `2026-12-31` |
+| `spine` | How the box looks on the shelf: `{ "bg": "#12345a", "ink": "#ffffff", "font": "games/my-game/fonts/title.woff2", "size": 1 }`. Run `python3 library/make-spines.py` after adding one. Without it the spine is plain |
 | `cover` | Portrait art, 600 × 900 |
 | `hero` | Wide banner, about 1920 × 880 |
 | `shots` | Screenshots, each `["picture.jpg", "Caption"]` |
@@ -197,6 +202,14 @@ A game where the mouse is busy can hide the floating Back button while you play,
 parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ```
 
+### On a phone
+
+On a phone the game gets the picture, and its controls sit below it, or on both sides when the phone is turned. `mobile/shell.js` draws them, `mobile/decks.js` says which ones each game needs, and `mobile/inside.js` passes the presses to the game as a controller. For a new game, put this first in its `<head>` and add a line to `mobile/decks.js`:
+
+```html
+<script src="../../mobile/inside.js" data-id="my-game"></script>
+```
+
 ## Instruction books
 
 Every game and app has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on its page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
@@ -205,6 +218,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 - The surfaces in `games/shared/surf/` are photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0), with a few painted in code; see `LICENSES.txt` there.
 - The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
 
+- The library's lettering is Radio Canada, and each spine borrows its own game's typeface, cut down to one title. All are under the SIL Open Font License; the ones not already in a game's folder are in `library/fonts/`. One-colour pictures are Noto Emoji (SIL Open Font License, `games/shared/ink-emoji/`).
 - Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository. Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
@@ -253,3 +267,5 @@ Every game and app has an instruction booklet laid out like the ones that came i
 - Tumblewick, Rainhare and Hourmouse is produced by Jack Orville Rose Jr. Its characters, places, stages, art, music and sounds are original and made in code; its source is in `games/tumblewick/source/`. It carries its own copy of three.js (MIT) and the Grandstander typeface (SIL Open Font License 1.1), with licenses in `games/tumblewick/LICENSES.txt`.
 - Seven Lanterns is produced by Jack Orville Rose Jr. Its story, chapters, puzzles, spiders, moths, eels, boss, music and sounds are original and made in code, and `node games/seven-lanterns/tools/check_chapters.js` checks that every chapter can be finished. Wren and the guardians are shaped from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base body (CC0) by the scripts in `games/seven-lanterns/tools/models/`, and move with recordings from the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu), created with funding from NSF EIA-0196217. Its stone, plants, statues and lamps are photographed materials and scans from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0). It carries its own copy of three.js (MIT) and the IM Fell Double Pica SC and Alegreya Sans typefaces (SIL Open Font License 1.1), listed in `games/seven-lanterns/LICENSES.txt`.
 - Wanderkith is produced by Jack Orville Rose Jr. Its story, Kith, map, music and sounds are original. It carries its own copy of three.js (MIT, `games/wanderkith/vendor/`) and the Alegreya and Figtree typefaces (SIL Open Font License 1.1, `games/wanderkith/fonts/`). Its surfaces and skies are photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0), and its people are made from [MakeHuman](http://www.makehumancommunity.org) data (CC0). The movement data was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217. The full list is in `games/wanderkith/LICENSES.txt`.
+- Charlie West is produced by Jack Orville Rose Jr. Its story, characters, businesses, vehicles, interiors and music are original. The maps in `games/charlie-west/data/` are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data, available under the Open Database License. Its people are made with [MakeHuman](https://github.com/makehumancommunity/makehuman) (CC0), with movement from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), and its voices are synthetic, made with Kokoro-82M (Apache License 2.0). It carries its own copies of three.js (MIT) and N8AO (CC0) and the Bungee and Barlow Condensed typefaces (SIL Open Font License 1.1), listed in `games/charlie-west/LICENSES.txt`.
+- Farm is produced by Jack Orville Rose Jr. Its characters, places, story, item pictures and sounds are original and made in code. It shares its cast pictures and recorded music with Post, and loads them from `games/post/`, so the two folders belong together. It carries its own copy of three.js (MIT, `games/farm/vendor/`) and the Shrikhand, Cabin, Hammersmith One and La Belle Aurore typefaces (SIL Open Font License 1.1, `games/farm/fonts/`).

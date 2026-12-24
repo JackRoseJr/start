@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1b2150">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Polyglot</title>
 <style>:root{
   --bg:#f6f6f3;--surface:#fff;--surface2:#f0f0ec;--line:#dddcd5;--text:#1d1f21;--muted:#5f6368;--accent:#1f5f8b;--accent-ink:#fff;--accent-soft:#e3edf5;
@@ -324,10 +324,10 @@ kbd{border:1px solid var(--line,#bbb);border-bottom-width:2px;border-radius:.25r
 /* ===== v2.0 theme: a phrasebook with a colour per language ===== */
 :root{
   --bg:#edf0f7;--surface:#fff;--surface2:#e8ecf5;--line:#d3d9e8;--text:#17203a;--muted:#545e7a;
-  --accent:#3b3fc4;--accent-ink:#fff;--accent-soft:#e6e7fb;--key:#272a8f;--sun:#ffc53d;
+  --accent:#17203a;--accent-ink:#fff;--accent-soft:#e3e7f1;--key:#17203a;--sun:#ffc53d;
   --rail:#1b2150;--rail-text:#dfe2fb;--rail-hover:#2b3270;
-  --en:#17203a;--r:10px;--r-lg:18px;--gap:18px;--nav:232px;
-  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --en:#17203a;--r:3px;--r-lg:0px;--gap:18px;--nav:232px;
+  --display:Alegreya,"Iowan Old Style",Palatino,Georgia,serif;
 }
 @media (prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#0f1428;--surface:#181f3a;--surface2:#232b4c;--line:#303a62;--text:#e9ecf8;--muted:#a6aecd;--accent:#a4a8ff;--accent-ink:#12153a;--accent-soft:#2a2f66;--key:#6a6ed6;--rail:#0a0e1f;--rail-hover:#1d2448;--en:#c9cde4}}
 :root[data-theme=dark]{--bg:#0f1428;--surface:#181f3a;--surface2:#232b4c;--line:#303a62;--text:#e9ecf8;--muted:#a6aecd;--accent:#a4a8ff;--accent-ink:#12153a;--accent-soft:#2a2f66;--key:#6a6ed6;--rail:#0a0e1f;--rail-hover:#1d2448;--en:#c9cde4}
@@ -360,19 +360,19 @@ main{padding-top:30px}
 .btn.ghost{box-shadow:none}
 .btn:disabled{box-shadow:none}
 .inp,select{min-height:42px}
-.badge{border-radius:99px;padding:2px 9px;border:0;background:var(--accent-soft);color:var(--accent)}
+.badge{border-radius:2px;padding:2px 7px;border:0;background:var(--accent-soft);color:var(--accent)}
 .lt{font-family:var(--font);font-size:11px;border-radius:5px;padding:4px 6px}
 .kpis b{font-family:var(--display);font-size:2.1rem}
 .meter{background:var(--surface2);height:.8rem;border-radius:99px}.meter i{border-radius:99px;background:var(--accent)}
 .bar,.bar.big{border-radius:99px}
 .tbl thead th{background:transparent;border-bottom:2px solid var(--line)}
-.lesson{border-radius:14px;background:var(--surface)}
+.lesson{border-radius:4px;background:var(--surface)}
 .lesson:hover{background:var(--accent-soft)}
-.mode{border-radius:14px;padding:14px 16px}
-.opt{border-radius:14px;min-height:56px;border-width:2px}
-.fb{border-radius:14px}
+.mode{border-radius:4px;padding:14px 16px}
+.opt{border-radius:4px;min-height:56px;border-width:2px}
+.fb{border-radius:4px}
 .q-prompt{font-size:1.75rem}
-.toast{border-radius:14px}
+.toast{border-radius:4px}
 
 /* Today: one word, side by side */
 .hero{margin-bottom:var(--gap);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
@@ -395,7 +395,7 @@ main{padding-top:30px}
 a.g-tilelink:hover{background:color-mix(in srgb,var(--c) 10%,var(--surface))}
 a.g-tilelink:active{transform:translateY(3px);box-shadow:none}
 .g-word{font-size:2.3rem}
-.g-card{min-height:76px;font-size:1rem;border-radius:14px}
+.g-card{min-height:76px;font-size:1rem;border-radius:4px}
 .g-key{min-width:44px;text-transform:none;font-size:1.05rem}
 .g-grid button{border-radius:7px}
 
@@ -444,14 +444,24 @@ body.nav-open{overflow:hidden}
 @media (prefers-contrast:more){:root{--line:#7b83a3}.panel,.btn,.opt,.mode,.lesson{border-width:2px}}
 @media (prefers-color-scheme:dark){.g-newbest{color:#7fcf9f}}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mgrid>div{display:grid;gap:8px;align-content:start}
-.mcell{min-height:52px;padding:10px 12px;border:2px solid var(--line);background:var(--surface);border-radius:14px;font:inherit;text-align:left;cursor:pointer;color:var(--text)}
+.mcell{min-height:52px;padding:10px 12px;border:2px solid var(--line);background:var(--surface);border-radius:4px;font:inherit;text-align:left;cursor:pointer;color:var(--text)}
 .mcell.sel{border-color:var(--accent);background:var(--accent-soft)}.mcell.found{border-color:var(--ok);background:var(--ok-soft);opacity:.75;cursor:default}.mcell.bad{border-color:var(--bad);background:var(--bad-soft)}
-.deckcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:12px 0;min-height:140px}.deckcard .big{font-size:1.5rem;font-weight:600;margin-bottom:8px}.deckcard hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.deckcard{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;margin:12px 0;min-height:140px}.deckcard .big{font-size:1.5rem;font-weight:600;margin-bottom:8px}.deckcard hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 @media (max-width:560px){.mgrid{gap:8px}.deckcard{padding:16px}}
-.teach{margin:18px 0;padding:6px 16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}.teach h3{margin:14px 0 6px}.teach h4{margin:10px 0 4px}.teach ul{margin:4px 0 0 18px}
+.teach{margin:18px 0;padding:6px 16px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface2)}.teach h3{margin:14px 0 6px}.teach h4{margin:10px 0 4px}.teach ul{margin:4px 0 0 18px}
 .tok{display:inline-block;padding:2px 9px;margin:3px 4px 3px 0;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);text-decoration:none}
 details.rd{border-bottom:1px solid var(--line);padding:6px 0}details.rd summary{cursor:pointer}details.rd div{padding:4px 0 2px 18px}
 .teach mark{background:var(--accent-soft);color:inherit;padding:0 3px;border-radius:4px}
+
+/* v3 look: a printed phrasebook. Pages, not cards: rules divide them, and each language keeps its own thumb tab down the edge. */
+@font-face{font-family:Alegreya;font-weight:400;src:url(alegreya-400.woff2) format('woff2');font-display:swap}@font-face{font-family:Alegreya;font-weight:700;src:url(alegreya-700.woff2) format('woff2');font-display:swap}
+.panel{background:none;border:0;border-top:2px solid var(--text);padding:14px 0 22px}.panel.flush{border-top:2px solid var(--text)}
+.hero{border:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,38%)}.hero-top{align-content:end;padding:10px 24px 22px 0;border-top:2px solid var(--text)}.hero-word{font-size:clamp(3.4rem,9vw,7rem);letter-spacing:-.02em}
+.hero-langs{grid-template-columns:1fr;gap:3px}.hero-lang{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px 0 0 14px}.hero-lang span.name{flex:0 0 5.6rem;margin:0;font-size:.95rem}.hero-lang .term{font-size:1.7rem}
+.btn{box-shadow:none;border:2px solid var(--text)}.btn.primary{box-shadow:none}.btn.ghost{border-color:transparent}
+.nav a[aria-current=page]{background:var(--sun);color:#17203a}.kpis b{font-size:2.6rem}.g-tilelink{border-top:0;background:var(--c);color:#fff;box-shadow:none;border-color:transparent}.g-tilelink *{color:inherit}a.g-tilelink:hover{background:color-mix(in srgb,var(--c) 86%,#000)}
+.lesson,.mode{border-radius:3px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-top{padding-right:0}.hero-lang{border-radius:0}}
 </style>
 </head>
 <body>
@@ -5579,8 +5589,8 @@ boot();
   document.addEventListener('keydown', close, true);
 })();
 </script>
-<div id="lastUpdateStamp" style="position:fixed;right:6px;bottom:4px;font-size:8pt;line-height:1.2;color:#777;background:transparent;border-radius:0;z-index:2147483647;pointer-events:none;user-select:none;margin:0;padding:0">Last updated: 2026-12-04 20:38 EST</div>
-<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
+<div id="lastUpdateStamp" style="font-size:13px;opacity:.65;text-align:center;padding:0 16px 14px">Last updated: 2026-12-04 20:38 EST</div>
+<div id="jorj-credit" style="font:14px/1.4 inherit;font-family:inherit;opacity:.75;padding:10px 16px 14px;text-align:center">Produced by Jack Orville Rose Jr</div>
 <script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
 </body>
 </html>

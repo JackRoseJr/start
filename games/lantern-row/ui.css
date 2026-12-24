@@ -1,0 +1,42 @@
+/* Lantern Row: a fight bill, two inks on yellow paper, pasted to the wall of the street you are about to brawl down.
+   Produced by Jack Orville Rose Jr
+   Colour jobs: --stock is the paper, --press is the black-purple ink for all reading, --second is the red second ink:
+   the line you have picked, damage, a clock running out. --oil is the special meter and nothing else. */
+@font-face{font-family:"League Gothic";font-display:swap;src:url(fonts/league-gothic-latin-400-normal.woff2) format("woff2")}
+:root{--stock:#f2bd41;--stock-2:#e0a62c;--press:#2c0f2a;--second:#a51c14;--oil:#1f8a80;--poster:"League Gothic",Impact,sans-serif;--gothic:"Grenze Gotisch",Georgia,serif;--rule:7px double var(--press)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:0}
+
+/* title: the bill */
+#title{background:none;padding:0 0 0 clamp(0px,4vw,64px);justify-content:center;align-items:flex-start;gap:0}
+#title>*{width:min(470px,100vw);margin:0;background:var(--stock);color:var(--press);padding-inline:26px}
+#title h1{font-size:clamp(76px,9.6vw,116px);line-height:.78;text-shadow:none;color:var(--press);text-align:center;padding-top:30px;padding-bottom:16px;letter-spacing:-.02em}
+#title .lead{max-width:none;width:min(470px,100vw);font:600 19px/1.32 Grenze,serif;text-align:center;text-shadow:none;padding-bottom:16px;box-shadow:inset 0 -1px 0 var(--stock)}
+#title .menu{gap:0;padding-top:0;padding-bottom:22px}#title .menu::before{content:"";width:100%;border-top:var(--rule);margin-bottom:4px}
+.menu button{width:100%;font:400 40px/1 var(--poster);letter-spacing:.012em;padding:9px 10px 8px;border-radius:0;border-bottom:1.5px solid var(--press);text-align:center;min-height:52px}
+#title .menu button:nth-of-type(1){font-size:86px;line-height:.86;padding:12px 10px 8px}#title .menu button:nth-of-type(2){font-size:62px;line-height:.9}
+.menu button small{display:block;font:600 17px/1.2 Grenze,serif;margin:2px 0 0;opacity:1}
+.menu button.on,.menu button:hover{background:var(--second);color:#fff}
+#title .menu button:last-of-type{border-bottom:0}#title>:last-child:not(.menu){font:600 15px/1.3 Grenze,serif;text-align:center;padding-top:0;padding-bottom:16px}
+
+/* sheets are more of the same bill */
+#panel{background:#2c0f2ad9}#panel .sheet,#tally .sheet{background:var(--stock);color:var(--press);border-radius:0;box-shadow:none;padding:26px 30px 28px}
+#panel h2,#tally h2{font:800 clamp(44px,7vmin,64px)/.9 var(--gothic);text-align:center;padding-bottom:14px;border-bottom:var(--rule);margin-bottom:14px}#panel p{font-weight:600;font-size:18px}
+.row{border-top:0;border-bottom:1.5px solid #2c0f2a66}.keys div{border-color:#2c0f2a66}.keys b{color:var(--press);font-weight:700}.seg button{border-radius:0;background:none;border:1.5px solid var(--press);margin-left:-1.5px}.seg{gap:0}.seg button.on{background:var(--press);color:var(--stock)}
+.big,.pill{background:var(--second);color:#fff;border-radius:0;font:400 28px/1 var(--poster);padding:4px 26px}
+#panel input[type=range]{accent-color:var(--press)}
+
+/* who fights: two halves of one bill */
+#select h2{font-size:clamp(44px,9vmin,96px);text-shadow:0 2px 0 var(--press),0 0 18px var(--press)}#select .who{gap:0;max-width:940px}
+#select .who button{border-radius:0;background:var(--stock);color:var(--press);text-align:center;padding:16px 20px 18px;opacity:1}#select .who button+button{border-left:7px double var(--press)}#select .who b{font:400 clamp(44px,8vmin,78px)/.9 var(--poster);margin-bottom:5px}#select .who span{font-weight:600;font-size:clamp(15px,2vmin,18px)}#select .who button.on{background:var(--second);color:#fff}#select .foot button{background:var(--press);color:#fff;min-height:44px;padding:0 18px}
+
+/* ringside: names in poster type, wax and oil as plain measures */
+#hud{text-shadow:0 1px 2px var(--press),0 0 6px var(--press)}.pl img{border-radius:0;box-shadow:0 0 0 .14em var(--stock);width:3.9em;height:3.9em}.pl .nm{font:400 1.5em/1 var(--poster);letter-spacing:.02em}
+.wick,.wick b,.wick s,.oil,.oil b{border-radius:0}.wick{height:1em;background:var(--press);box-shadow:0 0 0 2px var(--stock)}.wick b{background:var(--stock);box-shadow:inset -.28em 0 0 #fff}.wick s{background:var(--second)}.pl.r .wick b{box-shadow:inset .28em 0 0 #fff}
+.oil{background:var(--press);height:.5em;margin-top:.42em}.oil b{background:var(--oil)}.oil.full b{background:#8ef0e4;box-shadow:none}
+#clock{font:400 3.4em/.86 var(--poster)}#clock small,#combo small{font:600 .34em/1.25 Grenze,serif}#clock.low{color:#ff6a4d}#score b{font:400 2.3em/.95 var(--poster)}#boss .nm{font:400 2em/1.1 var(--poster)}#boss .wick b{background:#e8432c}#combo,#go{font:400 4.4em/.86 var(--poster);color:var(--stock)}
+#tip{background:var(--stock);color:var(--press);border-radius:0;text-shadow:none}#card h2{font-size:clamp(60px,14vmin,160px)}#story button{background:var(--press);color:var(--stock)}
+#touch button,#stick{box-shadow:inset 0 0 0 2px var(--stock)}#touch button{background:#2c0f2acc}#stick i{background:var(--stock)}
+#load .bar,#load .bar i{border-radius:0}#load .bar{background:none;box-shadow:0 0 0 2px var(--stock)}#load .bar i{background:var(--stock)}#load h1{color:var(--stock);text-shadow:none}
+
+@media(max-height:820px) and (min-width:700px){#title h1{font-size:78px;padding-top:16px;padding-bottom:10px}#title .lead{font-size:17px;padding-bottom:10px}#title .menu button{font-size:32px;min-height:44px;padding-block:6px 5px}#title .menu button:nth-of-type(1){font-size:66px}#title .menu button:nth-of-type(2){font-size:48px}#title .menu{padding-bottom:10px}}
+@media(max-width:699px){#title{padding:0;justify-content:flex-end}#title>*,#title .lead{width:100%}#title h1{font-size:74px;padding-top:18px}#title .menu button{font-size:34px}#title .menu button:nth-of-type(1){font-size:66px}#title .menu button:nth-of-type(2){font-size:50px}}

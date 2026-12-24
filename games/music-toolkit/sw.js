@@ -1,6 +1,6 @@
 /* Music Toolkit offline copy. The page itself is always fetched fresh when there's a connection;
    fonts and other files come from the saved copy first and are refreshed in the background. */
-const C = 'music-toolkit-2';
+const C = 'music-toolkit-3';
 const CORE = ['./', 'favicon.svg', 'manifest.webmanifest', 'icon-192.png', 'vendor/lame.min.js',
   'fonts/f-0cb0ae07.css', 'fonts/f-e38dcb1e.css',
   ...['archivo-latin-400', 'archivo-latin-600', 'archivo-latin-800', 'jetbrains-mono-latin-500', 'jetbrains-mono-latin-700', 'archivo-narrow-latin-400', 'archivo-narrow-latin-600', 'archivo-narrow-latin-700'].map(f => `fonts/${f}-normal.woff2`)];

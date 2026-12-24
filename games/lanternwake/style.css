@@ -12,3 +12,5 @@ body{font:400 18px/1.55 Fraunces,Georgia,serif;color:#fbeed4;background:#0a0f1a}
 #oil.low u{background:#ff5b3c}.kit-touch #oil{bottom:auto;top:92px}
 .kit-toast{font-style:italic;font-size:clamp(20px,2.3vw,27px);line-height:1.35;bottom:13vh;text-shadow:0 1px 3px #000,0 0 20px #000}
 .kit-pads button{font:700 17px Fraunces;border-color:#ffc56b}
+:root{--sd-btn:#0a0f1acc;--sd-btn-ink:#ffc56b}
+@media(max-width:640px){.kit-screen{align-content:end;background:linear-gradient(0deg,#080c16f7 0,#080c16d9 56%,#080c1600 92%)}}.kit-toast{background:#080c16b8;padding:8px 18px}

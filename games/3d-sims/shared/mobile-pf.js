@@ -14,7 +14,7 @@ function build(){
   const cp=$('.control-panel');
   farmBox=document.createElement('div');farmBox.id='m-farm';cp.appendChild(farmBox);
   careBox=document.createElement('div');careBox.id='m-care';
-  careBox.innerHTML='<h3>MACHINE CARE &amp; MONITORING</h3><div class="mc-grid"><button data-c="service">🔧<br>Service selected machine</button><button data-c="multicam">🎥<br>Multicam: all machines</button><button data-c="tools">🧰<br>Toolbox (500 tools)</button><button data-c="fil">🎨<br>Filament library</button><button data-c="start">▶<br>Start all ready</button><button data-c="collect">✓<br>Collect all</button></div><small>Service lets you add supplies, calibrate, adjust, fix faults and control jobs on any machine in the farm.</small>';
+  careBox.innerHTML='<h3>Machine care and monitoring</h3><div class="mc-grid"><button data-c="service">Service selected machine</button><button data-c="multicam">Multicam: all machines</button><button data-c="tools">Toolbox (500 tools)</button><button data-c="fil">Filament library</button><button data-c="start">Start all ready</button><button data-c="collect">Collect all</button></div><small>Service lets you add supplies, calibrate, adjust, fix faults and control jobs on any machine in the farm.</small>';
   careBox.onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
     if(c==='service')ensureFarm(()=>{const s=$('#farm-service');s&&s.click()});else if(c==='multicam')ensureFarm(()=>{const s=$('#farm-multicam');s&&s.click()});
     else if(c==='tools')$('#open-tools').click();else if(c==='fil')$('#open-fil').click();else if(c==='start')ensureFarm(()=>$('#farm-startall').click());else ensureFarm(()=>$('#farm-collect').click())};

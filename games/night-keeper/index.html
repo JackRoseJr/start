@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8">
+<script src="../../mobile/inside.js" data-id="night-keeper"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Night Keeper — First-Person Horror Pet Simulator</title>
 
@@ -92,7 +93,7 @@ input[type=range] { padding: 0; width: 100%; accent-color: var(--accent); }
 #panel-close { background: none; border: none; color: var(--dim); font-size: 20px; cursor: pointer; }
 #panel-body { padding: 14px 18px 18px; overflow-y: auto; user-select: text; -webkit-user-select: text; }
 #panel-body h4 { margin: 14px 0 6px; font-weight: normal; color: var(--accent2); letter-spacing: .06em; }
-#panel-body h5 { margin: 10px 0 6px; font-weight: normal; color: var(--accent2); letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+#panel-body h5 { margin: 10px 0 6px; font-weight: normal; color: var(--accent2); letter-spacing:0;  font-size:13.5px; }
 .msg { line-height: 1.6; font-size: 16px; white-space: normal; }
 .msg.help { font-size: 14px; }
 .row { display: flex; gap: 8px; align-items: center; margin-top: 10px; } .row.end { justify-content: flex-end; } .row.wrap { flex-wrap: wrap; }
@@ -109,7 +110,7 @@ details { margin-top: 10px; } summary { cursor: pointer; color: var(--dim); }
 /* pet panel */
 .pet-head .sub { color: var(--dim); font-size: 14px; margin-bottom: 4px; }
 .needs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 16px; margin: 12px 0; }
-.needs span { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); }
+.needs span {  font-size:13.5px; letter-spacing:0; color: var(--dim); }
 .needs .bar { height: 7px; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
 .act { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; } .act h5 { width: 100%; }
@@ -157,8 +158,8 @@ details { margin-top: 10px; } summary { cursor: pointer; color: var(--dim); }
 @media (max-width: 760px) { .adopt-wrap, .vet-grid, .actions, .grid2 { grid-template-columns: 1fr; } .needs { grid-template-columns: 1fr 1fr; } #menu { padding: 0 6vw; background: rgba(0,0,0,.6); } #objective { max-width: 55vw; font-size: 13px; } #hud-pets { width: 160px; } .prev { height: 220px; } }
 
 </style>
-<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="skin.css"><script src="../shared/truelight.js" data-look='{"detail":0.9,"scale":0.55,"bump":0.9,"gloss":0.8,"post":0,"wood":0.7}'></script>
-<script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu=".menu-list" data-cls="btn" data-look="fps" data-play="#hud:not(.hidden)" data-block=".panel.show"></script><!-- Produced by Jack Orville Rose Jr --></head>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="skin.css"><script src="../shared/truelight.js" data-look='{"detail":0.9,"scale":0.55,"bump":0.9,"gloss":0.8,"post":0,"wood":0.7}'></script><script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script><script src="../pets-shared/shell.js" data-menu=".menu-list" data-cls="btn" data-look="fps" data-play="#hud:not(.hidden)" data-block=".panel.show"></script><!-- Produced by Jack Orville Rose Jr --><script src="../shared/ink-emoji/ink.js" data-for="Literata, Special Elite"></script>
+</head>
 <body>
 <div id="game"></div>
 
