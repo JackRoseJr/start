@@ -1,0 +1,38 @@
+/* Wanderkith: a page from a tracker's field guide. Prints cross the paper to whatever you are about to choose.
+   Produced by Jack Orville Rose Jr
+   Colour jobs: --page is where you read and choose, --loam is the writing, --moss is what is selected and the way forward,
+   --willow (the whistle's wood) is only for speech and befriending, --low is a Kith in trouble. */
+:root{--page:#e6eae0;--page-2:#cfd7c8;--loam:#20261d;--loam-2:#4d5848;--moss:#33582f;--moss-2:#244022;--willow:#a5662a;--low:#b8322a;
+  --deep:var(--page);--deep2:var(--page-2);--butter:var(--moss);--coral:var(--willow);--milk:var(--loam);--ink:#fff;
+  --print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 12c4 0 7 4 7 7 0 3-3 4-7 3-4 1-7 0-7-3 0-3 3-7 7-7zM5 8c2-1 4 1 4 4s-2 3-4 1-2-4 0-5zM10 2c2 0 3 2 3 5s-3 4-4 1-1-6 1-6zM16 2c2 0 2 3 1 6s-4 2-4-1 1-5 3-5zM21 8c2 1 2 3 0 5s-4 2-4-1 2-5 4-4z' fill='%23000'/%3E%3C/svg%3E")}
+body{color:var(--loam)}
+button{border-radius:2px;color:var(--loam)}button.on,.tabs button.on,.seg button.on{background:var(--moss);color:#fff}button:disabled{opacity:1;color:#6b7567;background:none}
+
+/* title: the page lies across the bottom of the view; the trail runs up to your choice */
+#title{padding:0;justify-content:space-between}#title header{padding:clamp(20px,4.5vw,60px)}#title h1{color:#fff;letter-spacing:-.03em;text-shadow:0 2px 4px #10180ecc,0 0 34px #10180eaa}#title header p{color:#fff;font-size:22px}
+#title nav{width:100%;flex-direction:row;gap:0;background:var(--page);padding:0 clamp(20px,4.5vw,60px);margin-top:auto}
+#title nav button{flex:0 1 auto;min-width:200px;padding:58px 34px 26px 0;font:800 clamp(24px,2.5vw,34px)/1 var(--hd);background:none!important;color:var(--loam)!important;position:relative}
+#title nav button::before{content:"";position:absolute;left:0;right:0;top:15px;height:32px;opacity:0;transition:opacity .2s;background:var(--moss);-webkit-mask:var(--print) 0 8px/20px 20px,var(--print) 28px -2px/20px 20px;mask:var(--print) 0 9px/20px 20px no-repeat,var(--print) 30px -1px/20px 20px no-repeat,var(--print) 60px 10px/20px 20px no-repeat,var(--print) 90px 0/20px 20px no-repeat,var(--print) 120px 10px/20px 20px no-repeat,var(--print) 150px 0/20px 20px no-repeat,var(--print) 180px 9px/20px 20px no-repeat,var(--print) 210px 0/20px 20px no-repeat}
+#title nav button:has(~ .on)::before{opacity:1}#title nav button.on::before{opacity:1;right:auto;width:84px}#title nav button.on{color:var(--moss)!important;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+#title footer{background:var(--page);color:var(--loam-2);text-shadow:none;opacity:1;padding:0 clamp(20px,4.5vw,60px) 14px}
+
+/* walking: the note, the map, the lanterns */
+#goal{background:var(--page);border-radius:2px;padding:11px 16px 12px;font-size:16px}#goal b{color:var(--moss);font-size:16px}#mini{border:4px solid var(--page);box-shadow:none}#lamps i{background:#10180ecc;border-color:var(--page)}#lamps i.f{box-shadow:none;border-color:#fff}
+#mark span{border-radius:2px;color:#fff}#prompt{background:var(--page);border-radius:2px;padding:8px 18px 8px 9px}#prompt kbd,.kb{border-radius:2px}.toast{border-radius:2px;background:var(--moss);color:#fff}
+#area{color:#fff}#area h2{color:#fff}
+#dlg{background:var(--page);border-radius:2px;color:var(--loam);padding:24px 30px}#dlg b{position:static;display:block;background:none;color:var(--willow);padding:0;margin-bottom:4px;font-size:23px}#choice button{background:var(--page)}#choice button.on{background:var(--moss)}
+
+/* meeting a Kith: two entries from the guide face each other */
+.pl{background:var(--page);border-radius:2px;padding:12px 16px 14px}.pl em,.ty{border-radius:2px}.hp,.xp,.hp i,.xp i{border-radius:0}.hp{background:#fff;box-shadow:0 0 0 1.5px var(--loam)}.xp{background:var(--page-2)}.xp i{background:var(--loam-2)}.br i{background:#fff;border-color:var(--loam)}.br i.f{background:var(--moss)}.tm i{background:none;border-color:var(--loam)}.tm i.f{background:var(--willow)}
+#log{color:#fff}#log b{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#acts{gap:0;background:var(--page)}#acts button{background:none;border-right:1.5px solid var(--page-2)}#acts button.on{background:var(--moss)}#acts .big{background:none;color:var(--loam)}#acts .big.on{background:var(--moss);color:#fff}#acts small{opacity:1;color:var(--loam-2)}#acts .on small{color:#fff}#acts.moves{gap:6px;background:none}#acts.moves .bk{background:var(--page)}
+
+/* the guide itself */
+.sheet{background:var(--page);border-radius:2px;padding:24px 26px}.sheet h2{font-size:38px;color:var(--loam)}.tabs{gap:0 18px;border-bottom:1.5px solid var(--page-2)}.tabs button{background:none;padding:9px 0;font-size:19px;border-bottom:4px solid transparent;border-radius:0}.tabs button.cur{background:none;color:var(--loam);border-bottom-color:var(--moss)}.tabs button.on{background:var(--moss);color:#fff;padding:9px 8px;margin:0 -8px}
+.body{gap:0}.body>button,.dex button,.row{background:none;border-bottom:1.5px solid var(--page-2)}.body>button.on,.dex button.on{background:var(--moss)}.dex .no{background:none;color:#6b7567}.row small,.dex small{opacity:1}.info,label.set{background:none;border-radius:0;padding:12px 0;border-bottom:1.5px solid var(--page-2)}.info b{color:var(--moss)}
+.seg button{background:#fff}.seg button.cur{background:var(--loam);color:#fff}.map{border-radius:2px}.map button{background:var(--page);border-radius:2px;color:var(--loam)}.map button:disabled{opacity:1;background:var(--page-2)}.map button.on{background:var(--moss);color:#fff}input[type=text]{background:#fff;color:var(--loam);border-color:var(--moss);border-radius:2px}
+#touch button,#stick{background:#e6eae0d9;border:0}#touch .a{background:var(--moss);color:#fff}#stick i{background:var(--moss)}
+#load{background:var(--page)}#load h1{color:var(--loam)}#load .bar{border-radius:0;background:#fff;box-shadow:0 0 0 1.5px var(--loam)}#load .bar i{border-radius:0;background:var(--moss)}
+#cred{color:#fff}#cred h1,#cred h3{color:#fff}
+@media(max-width:760px){#title nav{flex-direction:column;padding:14px 22px 0}#title nav button{padding:10px 0 10px 0;font-size:27px;min-width:0}#title nav button::before{display:none}#title nav button.on{padding-left:66px}#title nav button.on::before{display:block;width:56px;top:calc(50% - 16px)}#acts.top{gap:0}}
+@media(prefers-reduced-motion:reduce){#title nav button::before{transition:none}}

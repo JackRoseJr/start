@@ -10,7 +10,7 @@
 <script type="importmap">{"imports":{"three":"../shared/vendor/three.module.min.js","three/addons/":"../shared/vendor/addons/"}}</script>
 <style>
 /* VOICE: a shop-floor instrument panel: plain, exact, no decoration that isn't a gauge
-   IDEA: a mechanic's rolling tool chest and the stamped steel labels on its drawers
+   IDEA: a carbon-copy job ticket on a pad, see ticket.css
    PICTURE: the live 3D garage fills the screen; the HUD sits on it like gauges on a dash
    COLOUR and TYPE: dark steel, safety yellow, signal green/red (blue/orange when colour-blind safe); Barlow Condensed + Barlow
    LAYOUT: full-bleed canvas, HUD in the corners, square modals centred. Every corner is square. */
@@ -114,6 +114,7 @@ body.touch #hint{display:none}
 #callbody h2{font-size:34px}#callbody dl{display:grid;grid-template-columns:1fr auto;gap:5px 18px;font-size:17px}#callbody dd{margin:0;font-weight:600}
 @media(max-width:640px){#callbar{left:6px;right:6px;transform:none;gap:10px;font-size:14px;justify-content:space-between;padding:7px 10px;top:6px}}
 </style>
+<link rel="stylesheet" href="ticket.css">
 <script>
 window.__fail=function(msg){var l=document.getElementById('load');if(l){l.textContent=msg;l.className='disc'}};
 setTimeout(function(){if(!window.__ok)window.__fail('The 3D engine has not loaded yet. It comes from cdn.jsdelivr.net the first time, so check the connection and reload.')},20000);

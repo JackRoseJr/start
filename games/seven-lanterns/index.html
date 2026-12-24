@@ -35,7 +35,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}[hidd
 </style>
 <div id="stage"><canvas id="c"></canvas></div>
 <div id="load"><h2 id="lname">Seven Lanterns</h2><div id="lamps"></div><p id="ltext">Seven lanterns burned under Mount Keld for nine hundred years. Last night all seven went out.</p><div id="bar"><b></b></div><button class="btn" id="go" hidden>Enter</button></div>
-<div class="screen" id="title" hidden><div class="in"><h1>Seven Lanterns</h1><p>The lights under the mountain have gone out. Wren Tully is the last lamplighter, and it is a long way down.</p><div id="menu"></div></div></div>
+<div class="screen" id="title" hidden><div id="rope" role="group" aria-label="Chapters"></div><div class="in"><h1>Seven Lanterns</h1><p>The lights under the mountain have gone out. Wren Tully is the last lamplighter, and it is a long way down.</p><div id="menu"></div></div></div>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3;padding:16px clamp(14px,2vw,28px);text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.6)}
@@ -62,6 +62,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}[hidd
 .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.res div{font-size:15px;color:var(--dim)}.res b{display:block;font:400 clamp(26px,5vw,40px)/1.1 var(--disp);color:var(--ink)}#map{width:100%;max-height:60vh;display:block;object-fit:contain}@media(max-width:480px){.res{grid-template-columns:1fr 1fr}}
 </style>
 <div class="screen" id="pane" hidden><div class="card" role="dialog" aria-modal="true"></div></div>
+<link rel="stylesheet" href="ui.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <script type="module">
 import * as T from 'three';

@@ -1719,8 +1719,8 @@
       "spine": {"bg": "#ffc41f", "ink": "#1c1a14", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
-        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick one job"],
-        ["games/3d-sims/homefix3d/art/shot2.jpg", "A complaint, some tests and four suspects"],
+        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick a copy of the ticket"],
+        ["games/3d-sims/homefix3d/art/shot2.jpg", "A customer rings with a complaint"],
         ["games/3d-sims/homefix3d/art/shot3.jpg", "Each test costs time and narrows it down"]
       ],
       "about": [
