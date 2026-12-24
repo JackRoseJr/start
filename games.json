@@ -12425,6 +12425,145 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Elevation: Copernicus GLO-30 and GLO-90 DEM, © DLR e.V. 2010–2014 and © Airbus 2014–2018, provided under COPERNICUS by the European Union and ESA. Map data © OpenStreetMap contributors (Open Database License). 3D graphics by three.js (MIT). Lettering is Barlow (SIL Open Font License 1.1).",
       "readme": "Fly a drone over the real Nuuk fjord in Greenland"
+    },
+    {
+      "id": "chonk-and-slim",
+      "title": "Chonk & Slim vs. the Baddies",
+      "path": "games/chonk-and-slim/index.html",
+      "claude": "https://claude.ai/artifact/9VnFa2QiPdsq3FaRNWMLtR",
+      "tagline": "Two dinosaurs fight through the forest and the desert to bring the boys home before bedtime.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "dinosaur",
+        "dinosaurs",
+        "raptor",
+        "ankylosaurus",
+        "dragon",
+        "brawler",
+        "beat em up",
+        "fighting",
+        "boss fights",
+        "gran",
+        "superheroes",
+        "forest",
+        "desert",
+        "first person",
+        "top down",
+        "kids",
+        "endless",
+        "3D",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Brawler",
+        "Adventure"
+      ],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Touch",
+        "Keyboard",
+        "Controller"
+      ],
+      "cover": "games/chonk-and-slim/art/cover.jpg",
+      "spine": {
+        "bg": "#1f625c",
+        "ink": "#ffc933",
+        "font": "games/chonk-and-slim/fonts/titan-one-latin-400-normal.woff2",
+        "size": 0.9
+      },
+      "hero": "games/chonk-and-slim/art/hero.jpg",
+      "shots": [
+        [
+          "games/chonk-and-slim/art/shot3.jpg",
+          "Chonk slams the ground"
+        ],
+        [
+          "games/chonk-and-slim/art/shot5.jpg",
+          "Sam is out of his cage"
+        ],
+        [
+          "games/chonk-and-slim/art/shot6.jpg",
+          "Everybody go to bed"
+        ]
+      ],
+      "about": [
+        "It is past bedtime, and the Baddies have run off with Henry, Sam and Oliver. Gran sends Chonk and Slim to fetch them.",
+        "Chonk is a fat armored dinosaur who eats plants. He roars, slams the ground and throws rocks. Slim is a skinny raptor who eats meat. He scratches, pounces and slaps faces with his tail. Swap between them whenever you like.",
+        "When things get rough, call Gran. She sends every Baddie to bed."
+      ],
+      "features": [
+        "Play as either dinosaur, and swap any time",
+        "Top-down and first-person views",
+        "From a forest over the dunes into a red canyon",
+        "Boss fights with the Hunter and his dragon",
+        "Three hero friends to rescue, each with a power",
+        "An endless fight",
+        "A 4K picture setting"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Fight",
+          "A",
+          "Space"
+        ],
+        [
+          "Roar or tail slap",
+          "X",
+          "K"
+        ],
+        [
+          "Slam or pounce",
+          "Y",
+          "L"
+        ],
+        [
+          "Rock or claw storm",
+          "RB",
+          "I"
+        ],
+        [
+          "Roll or dash",
+          "B",
+          "Shift"
+        ],
+        [
+          "Swap dinosaur",
+          "LB",
+          "Q"
+        ],
+        [
+          "Call Gran",
+          "LT",
+          "G"
+        ],
+        [
+          "Call the boys",
+          "RT",
+          "H"
+        ],
+        [
+          "Change view",
+          "Back",
+          "V"
+        ],
+        [
+          "Pause",
+          "Start",
+          "P or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Titan One and Grandstander typefaces are under the SIL Open Font License 1.1.",
+      "readme": "Two dinosaurs brawl through a forest and a desert to bring the boys home to Gran before bedtime"
     }
   ]
 }
