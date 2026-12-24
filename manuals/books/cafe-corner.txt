@@ -1,0 +1,109 @@
+logo CAFE / CORNER
+code cafe
+band #d99a3c
+frame #2f6e62
+deep #12322c
+icon bowl
+save The cafe saves by itself each morning. Closing the game during service starts that day again.
+= story The Keys
+The shop on the corner has been empty since spring. It has a green door, a striped awning and an oven that still works.
+This morning somebody put the keys in your hand.
+There is one hundred dollars in the till, three wobbly tables, and a line of people looking in through the glass.
+" Are you open?
+" We are now.
+= quest Become the Cafe of the Year
+fig 2 right
+There are 24 levels. Each one asks for one thing in a single day: guests served, money taken, happy guests in a row, stars, or a critic who leaves smiling.
+Reach the goal and the next level brings new recipes, machines, staff and decorations.
+$ Miss it and nothing is lost. Plan again and open tomorrow.
+After level 24 the cafe stays open for as long as you like. If you played the original 2D game in this browser, your cafe carries over.
+# Before You Open
+fig 3
+| Tab | What you do there |
+| Today | See the goal, the forecast, and what wages and rent will cost |
+| Menu | Take items off or put them on, and set each price |
+| Staff | Hire, train and let go |
+| Decor | Buy things that make people want to stay |
+| Style | Change the walls and the floor |
+| Kit | Add tables, machines and upgrades |
+Read the forecast first. It changes who comes in and what they want.
+! Buying something turns the camera to show you where it went.
+# Viewing the Screen
+screen 0 A full house, seen from above.
+1 6,5 Money and stars: What is in the till, and your reputation.
+2 50,6 The goal: Gold is how close you are. Green is how much of the day has gone.
+3 92,5 Camera and pause: Change the view, or stop the clock.
+4 8,92 Your tray: What you are carrying.
+5 17,90 Orders: Everything the guests are waiting for, and who has it.
+6 13,61 The queue: They will not wait for ever.
+# Serving a Guest
+1. A guest sits down and reads the menu. When a red **!** appears, go and take the order.
+2. The order shows as pictures. Go to the machine that makes it.
+3. When it chimes, go back and put the plate on your tray.
+4. Take it to the table.
+5. When they leave, clear the table for the next guest.
+The bar under a guest is their patience. Green is calm, red is nearly out of the door.
+! You can line up three jobs. Click or tap them in order and you walk from one to the next.
+$ Several happy guests in a row build a streak. Each one adds 5% to tips, up to 50%.
+# Three Ways to See It
+fig 1
+### The Whole Cafe
+Look down on every table at once. Choose a table or a machine and you walk there by yourself.
+### Behind You
+Walk among the tables. Stop at a table or machine and the job you can do there appears on the screen.
+### Your Eyes
+The same, from where you stand.
+Change at any time during service. The day does not stop while you do.
+# Using the Controller
+controls
+& Do the job in front of you: Only when you are walking. In the whole cafe, A chooses the highlighted table or machine.
+& Clear your jobs: Use it when you have lined up the wrong thing.
+# On the Menu
+| Machine | What it makes |
+| Espresso Machine | Espresso, latte, cappuccino, americano, mocha |
+| Pastry Oven | Croissant, berry muffin, cinnamon roll |
+| Tea Kettle | Green tea, spiced chai, hot chocolate, matcha latte |
+| Blender Bar | Fruit smoothie, iced frappe |
+| Panini Grill | Pesto panini, grilled cheese |
+| Cold Brew Tap | Iced latte, cold brew |
+| Waffle Iron | Belgian waffle, strawberry crepe |
+| Gelato Freezer | Gelato cup, affogato |
+| Soup Kettle | Tomato soup, pumpkin soup |
+| Juice Press | Fresh orange juice, pink lemonade |
+Each machine can be improved twice. The first time it gets copper trim, the second time brass.
+A fair price keeps stars steady. A low price pleases people. A high price earns more from each guest and costs you stars.
+# Your Team
+| Job | What they do |
+| Waiter | Takes orders and carries them to tables |
+| Barista | Starts every ordered item at the machines |
+| Busser | Clears tables |
+| Host | Keeps the queue calm |
+| Chef | Starts food items and cooks them faster |
+| Runner | Collects finished plates and serves them |
+| Musician | Adds ambience and bigger tips |
+Training makes staff quicker, and raises their wages.
+$ Wages are due even on a quiet day. Hire for the goal in front of you.
+# What the Day Brings
++ rain Rainy day: Fewer guests, but they stay and drink something hot.
++ thermo Heatwave: Cold drinks and gelato.
++ snow Chilly morning: Everyone wants something warm.
++ flag Street festival: The corner is packed.
++ clock Office rush: Little time and big tips.
++ pencil Critic in town: One guest who counts for a lot. Look for the gold card.
++ note Date night: Couples sharing desserts.
+# Tips From Behind the Counter
+- Watch where you lose time. If guests wait to order, hire a waiter. If tables stay dirty, hire a busser.
+- Switch off slow items on a day when the goal is a number of guests.
+- Decor raises patience as well as tips. A clock and some plants cost about as much as hiring a waiter, and you only pay once.
+- A better machine shortens every order it makes, all day.
+- The queue is not a failure. It means you need another table.
+- The cat does nothing useful. Stroke it anyway.
+# Settings
+| Setting | What it changes |
+| Detail | How much is drawn. Automatic suits most computers and phones |
+| Picture size | Up to 4K. Automatic lowers it when the picture stutters |
+| You play as | Maple, Rowan, Wren or Otis |
+| Glow and soft focus | Turn it off for a crisper, lighter picture |
+| Pause when you look away | Stops the clock if you leave the window |
+Press {F} or pause and choose Take a 4K photo to save a picture of the cafe.
+The original 2D game is on the title menu. It shares this save.
