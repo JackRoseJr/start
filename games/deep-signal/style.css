@@ -31,3 +31,10 @@ body{font:400 var(--s2)/1.55 'Martian Mono',ui-monospace,monospace;color:#e6efeb
 .kit-toast{font-size:var(--s2);line-height:1.5;color:var(--burn);background:var(--paper);padding:10px 16px}
 .kit-pads button{font:700 14px 'Martian Mono',monospace;border-color:var(--paper)}
 @media(max-width:900px){#chart{height:40vh}.card.front{top:40vh;display:flex;flex-direction:column;overflow:auto;padding:16px 18px 18px;gap:10px}.card h1{font-size:13.4vw;max-width:none}.card.front .row{align-self:stretch;margin-top:auto}.card.front button.main{flex-basis:100%}}
+/* the badges list: what you have not earned is a hollow mark, not faint lettering */
+.kit-bl li,.kit-bl li:not(.on){opacity:1;color:#5b4636}.kit-bl li.on,.kit-bl li b{color:var(--burn)}
+/* a phone's map hangs below the air and the cores, never over them */
+.kit-touch #goal,.phone-view #goal{top:84px}.kit-touch #slate:not(.big),.phone-view #slate:not(.big){top:152px;bottom:auto;width:120px;height:120px}
+.phone-view .kit-toast{bottom:calc(var(--cb) + 48px)}
+/* a phone held sideways: a thinner strip of paper, name and story on the left, the choices on the right, map in the free corner */
+@media(max-height:500px) and (min-width:560px){#chart{height:24vh}.card.front{top:24vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:4px 28px;align-content:start;padding:12px 20px 14px}.card.front h1{grid-column:1;font-size:min(6.2vw,52px);line-height:1;margin:0}.card.front p{grid-column:1;margin:0;font-size:14px;line-height:1.45}.card.front .row{grid-column:2;grid-row:1/3;align-self:start;margin:0}.phone-view #slate:not(.big){top:14px;left:auto;right:14px}.phone-view .kit-toast{bottom:14vh}}

@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <title>Game library</title>
 <meta name="claude:search" content="A shelf and launcher for browser apps and games. Every one is a box standing in a pile, spine out, in its own colour and lettering. Apps come first, then games, each A to Z, with categories and keywords to search. Point at a spine to see the front of the box, open its page for screenshots, controls and play time, mark favorites, filter and sort, then press Play. Works with a controller, keyboard, mouse or touch, and new games are added through one small file.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Games"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="mobile/icon-180.png"><link rel="icon" type="image/png" href="mobile/icon-180.png"><link rel="manifest" href="mobile/library.webmanifest">
+<link rel="stylesheet" href="mobile/shell.css">
 <link rel="stylesheet" href="library/spines.css">
 <style>
 @font-face{font-family:'Radio Canada';src:url(library/fonts/radio-canada.woff2) format('woff2');font-weight:300 700;font-stretch:75% 100%;font-display:swap}
@@ -124,9 +127,21 @@ dialog h2{font-size:var(--t-head);margin-bottom:12px}dialog.pic{padding:10px;wid
   .spine:hover{transform:none}.spine:focus-visible,.spine.on{transform:translateX(8px)}
 }
 @media (max-width:560px){.sheet{grid-template-columns:96px minmax(0,1fr)}.name{display:contents}.name h1{align-self:center;padding-top:var(--s2)}.name>p,.name .bar{grid-column:1/-1;margin-top:0}.sheet{row-gap:var(--s3)}}
+
+/* Phones, either way up: clear of the notch and the home bar */
+html.phone{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html.phone body{position:fixed;inset:0;height:auto}html.phone main{padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain}
+html.phone body::before{content:"";position:fixed;z-index:9;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#14232a}
+html.phone #rail{padding:calc(8px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left))}
+html.phone .wrap{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}html.phone .scene .btn{left:calc(16px + env(safe-area-inset-left))}
+html.phone .bar .play{flex:1 1 100%;justify-content:center}html.phone .kb{display:none}html.phone dialog{max-height:calc(100dvh - 40px)}
+html.phone :is(.shots,.az){scrollbar-width:none}html.phone :is(.shots,.az)::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
+<script src="mobile/decks.js"></script>
+<script src="mobile/shell.js"></script>
+<script>window.PhoneView = window.PhoneView || { on: false }; if (PhoneView.on) document.documentElement.classList.add('phone');</script>
 <nav id="rail" aria-label="Library">
   <button id="home">Game library</button>
   <input id="find" type="search" placeholder="Find a game or app" aria-label="Search apps and games by name, category or keyword" autocomplete="off">
@@ -254,6 +269,8 @@ function filmStart(g) {
   main.querySelector('.film').chap = i => load(p.chapters[i][0], p.chapters[i][1], true);
   if (b) b.addEventListener('click', () => { if (v.paused) { $('film').scrollIntoView({ block: 'nearest' }); load(n, v.currentTime || 0, true); } else v.pause(); });
 }
+// On a phone, say what its own controls do before listing the controller's.
+const phoneKeys = g => { const d = (window.PHONE_DECKS || {})[g.id] || {}, l = [...(d.aim ? [d.aim] : []), ...(d.keys || []), ...(d.more || [])].map(k => k[1].toLowerCase()); return l.length ? `<p>On this phone the game fills the screen, with a small controller in the corners: ${d.move === 'stick' || d.move === 'steer' ? 'a stick' : 'a D-pad'}, and buttons for ${esc(l.slice(0, -1).join(', '))}${l.length > 1 ? ' and ' : ''}${esc(l[l.length - 1])}.${d.look2 ? ' The right stick looks around.' : d.look ? ' Swipe across the picture to look around.' : ''}</p>` : ''; };
 function page(id) {
   const g = state.games.find(x => x.id === id); if (!g) return home(); state.cur = id; const r = rec(id);
   const row = state.games.filter(x => kindOf(x) === kindOf(g)).sort(byName), at = row.indexOf(g), from = Math.max(0, Math.min(at - 3, row.length - 7));
@@ -261,13 +278,13 @@ function page(id) {
     <div class="wrap"><div class="sheet" style="${paint(g)}">${box(g)}<div class="name"><h1>${esc(g.title)}</h1><p>${esc(g.tagline)}</p><div class="bar">${playBtn(g)}${bookBtn(g)}${g.playthrough && !HOSTED ? '<button class="btn" data-watch>Watch the playthrough</button>' : ''}<button class="btn fav" data-fav="${esc(id)}" aria-pressed="${!!r.fav}">${r.fav ? '★ Favorite' : '☆ Add to favorites'}</button><span class="small">${history(g)}</span></div></div></div>
     ${filmHtml(g)}${(g.shots || []).length ? `<section class="part"><h2>Screenshots</h2><div class="shots">${g.shots.map(([s, c], i) => `<button data-shot="${i}"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy">${esc(c)}</button>`).join('')}</div></section>` : ''}
     <div class="part back"><section>${(g.about || []).length || (g.features || []).length ? '<h2>About</h2>' : ''}${(g.about || []).map(p => `<p>${esc(p)}</p>`).join('')}${(g.features || []).length ? `<ul class="feat">${g.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
-    <section>${(g.controls || []).length ? `<h2>Controls</h2><table><thead><tr><th></th><th>Controller</th><th>Keyboard</th></tr></thead><tbody>${g.controls.map(c => `<tr>${c.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</section></div>
+    <section>${(g.controls || []).length ? `<h2>Controls</h2>${PhoneView.on ? phoneKeys(g) : ''}<table><thead><tr><th></th><th>Controller</th><th class="kb">Keyboard</th></tr></thead><tbody>${g.controls.filter(c => !PhoneView.on || c[1]).map(c => `<tr>${c.map((x, i) => i ? `<td${i > 1 ? ' class="kb"' : ''}>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table>` : ''}</section></div>
     <div class="part back"><section><h2>Details</h2><table><tbody>${[['Type', kindOf(g) === 'app' ? 'App' : 'Game'], ['Genre', (g.genres || []).join(', ')], ['Works with', (g.input || []).join(', ')], ['Version', g.version], ['Added', g.added && new Date(g.added + 'T12:00').toLocaleDateString(undefined, { dateStyle: 'long' })], ['Credits', g.credits]].filter(x => x[1]).map(([a, b]) => `<tr><th scope="row" style="width:130px">${a}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
     ${(g.keywords || []).length || (g.categories || []).length ? `<h2 style="margin-top:28px">More like this</h2><p class="words">${(g.categories || []).map(c => `<button data-cat="${esc(c)}">${esc(c)}</button> `).join('')}${(g.keywords || []).map(k => `<button data-word="${esc(k)}">${esc(k)}</button> `).join('')}</p>` : ''}</section>
     <section><h2>Next to it on the shelf</h2><div class="near"><ul class="pile">${row.slice(from, from + 7).map(x => `<li>${spine(x, x === g)}</li>`).join('')}</ul></div></section></div><div class="end"></div></div>`;
   main.scrollTop = 0; fit(); filmStart(g);
 }
-const route = () => { let h = location.hash.slice(1); if (h === 'blackdamp') h = 'wild'; h && h !== 'library' ? page(h) : home(); };
+const route = () => { let h = location.hash.slice(1); if (h.startsWith('play=')) { h = h.slice(5); window.history.replaceState(null, '', '#' + h); page(h); if (PhoneView.on) play(h); return; } if (h === 'blackdamp') h = 'wild'; h && h !== 'library' ? page(h) : home(); };
 const go = id => { location.hash = id || 'library'; };
 
 /* ---------- playing ---------- */
@@ -275,7 +292,10 @@ let live = null, tick = 0, hush = 0;
 function play(id) {
   const g = state.games.find(x => x.id === id); if (!g || live) return; const r = rec(id); r.runs++; r.last = Date.now(); save();
   if (g.page === 'full') { location.href = g.path; return; }   // needs a page of its own instead of a frame
-  const f = document.createElement('iframe'); f.allow = 'gamepad; fullscreen; autoplay'; f.title = g.title; f.src = g.path + (g.path.includes('?') ? '&' : '?') + 'library'; f.addEventListener('load', () => { $('wait').hidden = true; f.focus(); try { for (const e of ['mousemove', 'touchstart']) f.contentWindow.addEventListener(e, wake, { passive: true }); } catch (e) { /* a game from another site */ } });
+  const src = g.path + (g.path.includes('?') ? '&' : '?') + 'library';
+  // On a phone the game gets the picture and its controls sit beside it: see mobile/shell.js. Swiping back leaves the game.
+  if (PhoneView.on) { const de = document.documentElement; if (de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); document.title = g.title; $('wait').hidden = $('leave').hidden = true; $('stage').hidden = false; const f = PhoneView.open(g, src, $('stage'), leave); f.addEventListener('load', () => f.focus()); live = { f, id, phone: true, t: Date.now() }; window.history.pushState({ playing: id }, '', location.href); clearInterval(tick); tick = setInterval(count, 5000); return; }
+  const f = document.createElement('iframe'); f.allow = 'gamepad; fullscreen; autoplay'; f.title = g.title; f.src = src; f.addEventListener('load', () => { $('wait').hidden = true; f.focus(); try { for (const e of ['mousemove', 'touchstart']) f.contentWindow.addEventListener(e, wake, { passive: true }); } catch (e) { /* a game from another site */ } });
   $('wait').hidden = false; $('wait').textContent = 'Starting ' + g.title; $('stage').prepend(f); $('stage').hidden = false; $('leave').hidden = g.exit === 'own'; document.title = g.title; live = { f, id, t: Date.now() }; wake();
   clearInterval(tick); tick = setInterval(count, 5000);
 }
@@ -284,7 +304,7 @@ function book(id) {
   $('wait').hidden = false; $('wait').textContent = g ? 'Opening the ' + g.title + ' book' : 'Opening the instruction books'; $('stage').prepend(f); $('stage').hidden = false; $('leave').hidden = true; document.title = f.title; live = { f, id, book: true, t: Date.now() };
 }
 function count() { if (!live || live.book) return; const n = Date.now(); if (!document.hidden) rec(live.id).secs += Math.min(10, (n - live.t) / 1000); live.t = n; rec(live.id).last = n; save(); }
-function leave() { if (!live) return; count(); clearInterval(tick); live.f.remove(); const { id, book: wasBook } = live; live = null; $('stage').hidden = true; document.title = state.name; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); route(); const b = wasBook ? main.querySelector('[data-book]') || $('books') : main.querySelector('.play'); if (b) b.focus(); void id; }
+function leave() { if (!live) return; count(); clearInterval(tick); if (live.phone) { PhoneView.close(); if (window.history.state && window.history.state.playing) window.history.back(); } live.f.remove(); const { id, book: wasBook } = live; live = null; $('stage').hidden = true; document.title = state.name; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); route(); const b = wasBook ? main.querySelector('[data-book]') || $('books') : main.querySelector('.play'); if (b) b.focus(); void id; }
 function wake() { if (live && (live.quiet || live.book)) return; $('leave').classList.remove('dim'); clearTimeout(hush); hush = setTimeout(() => $('leave').classList.add('dim'), 2600); }
 $('leave').addEventListener('click', leave); $('stage').addEventListener('mousemove', wake);
 addEventListener('message', e => { if (live && e.source === live.f.contentWindow && e.data && e.data.type === 'library:exit') leave(); else if (live && e.source === live.f.contentWindow && e.data && e.data.type === 'library:back') { live.quiet = e.data.show === false; if (live.quiet) { clearTimeout(hush); $('leave').classList.add('dim'); } } });
@@ -309,7 +329,7 @@ document.addEventListener('click', e => {
   else if (d.close !== undefined) dlg.close();
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-$('home').addEventListener('click', () => go('')); $('books').addEventListener('click', () => book('')); addEventListener('hashchange', route);
+$('home').addEventListener('click', () => go('')); $('books').addEventListener('click', () => book('')); addEventListener('hashchange', route); addEventListener('popstate', () => { if (live && live.phone) leave(); });
 $('find').addEventListener('input', e => { state.q = e.target.value; if (state.cur) return go(''); refresh(); });
 main.addEventListener('input', e => { if (e.target.id === 'sort') { state.sort = e.target.value; refresh(); } else if (e.target.id === 'cat') { state.cat = e.target.value; refresh(); } });
 

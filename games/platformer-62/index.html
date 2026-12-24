@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8">
+<script src="../../mobile/inside.js" data-id="platformer-62"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Produced by Jack Orville Rose Jr --><meta name="author" content="Jack Orville Rose Jr">
 <title>! platformer</title><script src="../shared/leave.js"></script>
 <style>
@@ -35,8 +36,10 @@ function themed(t) { const tok = t.tok, stone = tok[0].charAt(0) === '#' ? tok[0
   let h = TPL; for (const k in R) h = h.split(k).join(R[k]); return h.split('const TH = /*THEME*/{};').join('const TH = ' + JSON.stringify(t).split('</').join('<\/') + ';'); }
 const f = document.getElementById('f'), sel = document.getElementById('sel'), bar = document.getElementById('bar'), sk = document.getElementById('sk');
 try { sk.value = localStorage.getItem('bang-skin') || '0'; } catch (e) {}
+// In the library's phone view the controls sit outside the picture, so the pages leave out their own buttons.
+const still = h => document.documentElement.classList.contains('phone-view') ? h.replace(/<head[^>]*>/i, m => m + "<script>{const mm=window.matchMedia.bind(window);window.matchMedia=q=>/coarse/.test(q)?{matches:false,addEventListener(){},removeEventListener(){},addListener(){}}:mm(q)}<" + "/script>") : h;
 let cur = null;
-function load(k) { if (!PAGES[k] && !THEMES[k]) k = 'swiss'; cur = k; sel.value = k; bar.classList.add('off'); f.srcdoc = inl(PAGES[k] || themed(THEMES[k])); try { localStorage.setItem('bang-style', k); } catch (e) {} }
+function load(k) { if (!PAGES[k] && !THEMES[k]) k = 'swiss'; cur = k; sel.value = k; bar.classList.add('off'); f.srcdoc = still(inl(PAGES[k] || themed(THEMES[k]))); try { localStorage.setItem('bang-style', k); } catch (e) {} }
 sel.addEventListener('change', () => { load(sel.value); sel.blur(); setTimeout(() => { try { f.contentWindow.focus(); } catch (e) {} }, 60); });
 sk.addEventListener('change', () => { try { localStorage.setItem('bang-skin', sk.value); } catch (e) {} try { f.contentWindow.postMessage({ bang: 'skin', v: +sk.value }, '*'); } catch (e) {} sk.blur(); setTimeout(() => { try { f.contentWindow.focus(); } catch (e) {} }, 60); });
 addEventListener('message', ev => { if (ev.source === f.contentWindow && ev.data && ev.data.bang === 'skin') sk.value = String(ev.data.v); });

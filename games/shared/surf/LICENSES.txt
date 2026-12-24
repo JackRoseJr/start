@@ -1,0 +1,2 @@
+The pictures in this folder are photographs from Poly Haven (polyhaven.com) and ambientCG (ambientcg.com), CC0 1.0, public domain,
+the same set Dead Mile uses; a few (sand, ice, salt, hedge, leaves) were painted in code for First Warm Rain and Dead Mile. detail.jpg is made from four of them. Shared by the games that load ../shared/photo.js or ../shared/truelight.js.

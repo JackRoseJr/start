@@ -89,3 +89,5 @@ input[type=checkbox]{width:22px;height:22px;border-color:var(--air);border-radiu
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body.mobile .btn{min-height:44px}.menu-gfx .chipbtn{min-height:44px;min-width:44px;text-align:left}
+/* a phone held sideways: the three stamps stay side by side, so every mode is on the first screen */
+@media(max-height:500px) and (min-width:560px){#menu .modes{display:grid!important;grid-template-columns:repeat(3,1fr)!important}#menu .mode-card p{display:none}#menu .mc-top{height:44px}#menu h1,#menu .menu-inner h1{font-size:30px;line-height:1}#menu h1 br{display:none}}

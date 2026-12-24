@@ -50,3 +50,7 @@
 @media(prefers-reduced-motion:reduce){#kp-start #mp-cards button.big{transition:none}}
 body .pill,body .badge,body .tag,#panel .st,#panel [class*=pill],#nav [class*=pill]{border-radius:3px!important}
 @media(pointer:coarse){#top button,#top select{min-height:44px;min-width:44px}}
+/* opened from the library there is a Library button in the top corner: it gets its own strip above the name */
+#kp-start:has(#v2-lib) #kp-splash{padding-top:72px}#kp-start:has(#v2-lib) .key{top:20px}#kp-start #v2-lib{top:20px;font:700 18px/1 var(--shout)}
+@media(max-width:700px){#kp-start:has(#v2-lib) #kp-splash{padding-top:22px}#kp-start:has(#v2-lib) .key{margin-top:14px}#kp-start #v2-lib{top:14px}}
+@media(orientation:landscape){.phone-view #kp-start #v2-lib{left:64px;top:12px}.phone-view #kp-start .key{top:12px}}

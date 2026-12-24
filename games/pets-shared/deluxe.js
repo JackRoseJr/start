@@ -35,7 +35,7 @@
    float la=lm(a),lb=lm(b),lc=lm(c),ld=lm(d),mn=min(lm(m),min(min(la,lb),min(lc,ld))),mx=max(lm(m),max(max(la,lb),max(lc,ld)));vec2 dr=vec2(-((la+lb)-(lc+ld)),(la+lc)-(lb+ld));float rd=max((la+lb+lc+ld)*.03,.008),rm=1./(min(abs(dr.x),abs(dr.y))+rd);dr=clamp(dr*rm,-6.,6.)*p;
    if(mx-mn>.04){vec3 r1=.5*(tm(at(u+dr*(-.1667)))+tm(at(u+dr*.1667))),r2=r1*.5+.25*(tm(at(u-dr*.5))+tm(at(u+dr*.5)));float l=lm(r2);m=(l<mn||l>mx)?r1:r2;}
    vec3 bl=(texture2D(tB,u).rgb*.6+texture2D(tB2,u).rgb*.8)*bloom*expo;m=1.-(1.-m)*(1.-clamp(bl/(1.+bl),0.,1.));
-   m=pow(m,vec3(1./2.2));float l=lm(m);m=mix(vec3(l),m,sat);m*=mix(vec3(1.),vec3(1.045,1.,.93),warm);m=mix(m,m*m*(3.-2.*m),.18);
+   m=pow(m,vec3(1./2.2));float l=lm(m);{float hi=max(m.r,max(m.g,m.b))-min(m.r,min(m.g,m.b));m=mix(vec3(l),m,sat*(1.-.24*smoothstep(.22,.85,hi)));}vec3 lo=pow(tm(texture2D(tB2,u).rgb+1e-4),vec3(1./2.2));m+=(l-clamp(lm(lo)+.32,0.,1.))*.07*(1.-abs(l*2.-1.));m*=mix(vec3(1.),vec3(1.045,1.,.93),warm);m=mix(m,m*m*(3.-2.*m),.27);
    vec2 q=u-.5;m*=1.-vig*smoothstep(.25,.95,length(q*vec2(1.1,1.))*1.25);m+=(hh(u*full+fract(time)*61.)-.5)*grain;gl_FragColor=vec4(m,1.);}`;
   D.attach = function (r, o) {
     if (!T || !r.capabilities.isWebGL2) return null;

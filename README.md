@@ -46,8 +46,8 @@ A launcher for browser apps and games. Open `index.html`, pick one, press Play. 
 |  | **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | Pets and animals | `games/critter-haven/` |
 | **D** | **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | Platformers | `games/dab/` |
 |  | **Dead Mile** Outrun a zombie horde through 58 zones, while more of them charge at you head-on | Action and strategy | `games/dead-mile/` |
-|  | **The Deep Archive** Collect fallen stars in six drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
-|  | **Deep Current** Pilot a small submarine through four dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
+|  | **The Deep Archive** Collect fallen stars in twelve drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
+|  | **Deep Current** Pilot a small submarine through eight dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
 |  | **Deep Signal** Swim a sunken city you can only see by sonar, with a blind hunter listening | Adventure | `games/deep-signal/` |
 |  | **DoingTime** A year across five jails with ninety-nine neighbours, or one night to break out | Life sims | `games/doing-time/` |
 | **E** | **Ember Sky** Defend 140 real places from an alien invasion by gun, helicopter, armoured car and jet, or play as the aliens | Action and strategy | `games/ember-sky/` |
@@ -126,6 +126,8 @@ The pet games share `games/pets-shared/`, and the newer games share `games/share
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
 
+**Truelight** (`games/shared/truelight.js`) gives the 3D games real surfaces and light. Its script tag comes before a game's own scripts, and `data-look` holds that game's settings. It adds photographed wear and grain to plain three.js materials, shades corners and contact points, and grades the picture. `games/shared/glowfx.js` does the same job for flat 2D games. F8 switches either one on and off in a game. Both step aside on a computer with no graphics card, or add `?truelight=off` to the address. `games/shared/photo.js` puts the photographs in `games/shared/surf/` straight onto a material, and `games/shared/padkeys.js` gives a keyboard-only game a controller. PlaySomething!, Manufacturing Point, The Quiet Within and ! platformer: 62 styles do not use them.
+
 Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
 
 Layer Shift, PrintLab, PrintFarm, HomeFix 3D and Offcut Workshop share the `shared/`, `shapes-pack-1/` and `offline-fonts/` folders in `games/3d-sims/`, so keep that folder together. Hollowbrook Library, LabSim and Calculator Museum also use `games/3d-sims/shared/deck.js` for their menu and controller support. PrintFarm needs `printlab/` next to it. After editing `games/hollowbrook-library/source/p6a.js` or `games/biosim-3d/src/fieldtest.js`, run the build script beside it.
@@ -202,11 +204,20 @@ A game where the mouse is busy can hide the floating Back button while you play,
 parent.postMessage({ type: 'library:back', show: false }, location.origin);
 ```
 
+### On a phone
+
+On a phone the game fills the screen, with a small controller in the corners: sticks, a D-pad, A B X Y and bumpers, only the ones the game uses. `mobile/shell.js` draws them, `mobile/decks.js` says which ones each game needs, and `mobile/inside.js` passes the presses to the game as a controller. For a new game, put this first in its `<head>` and add a line to `mobile/decks.js`:
+
+```html
+<script src="../../mobile/inside.js" data-id="my-game"></script>
+```
+
 ## Instruction books
 
 Every game and app has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on its page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
 
 ## Credits
+- The surfaces in `games/shared/surf/` are photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0), with a few painted in code; see `LICENSES.txt` there.
 - The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
 
 - The library's lettering is Radio Canada, and each spine borrows its own game's typeface, cut down to one title. All are under the SIL Open Font License; the ones not already in a game's folder are in `library/fonts/`. One-colour pictures are Noto Emoji (SIL Open Font License, `games/shared/ink-emoji/`).
@@ -223,7 +234,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json`, `games/rally/more.json`, `games/rally/places.json` and the files in `games/rally/places/` are derived from it.
 - Wild uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/wild/index.html` and `games/wild/maps/` is derived from it. Hill heights are estimates.
-- Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It needs an internet connection the first time.
+- Apex Rally is produced by Jack Orville Rose Jr. Its real roads are derived from OpenStreetMap data (ODbL). Vehicle model credits are in `games/apex-rally/models/CREDITS.txt`, and its film looks come from Lemo-Opuscar, licensed in `games/apex-rally/lemo-opuscar/`. It carries its own copy of three.js (MIT, `games/apex-rally/vendor/three/`).
 - Time Served is produced by Jack Orville Rose Jr. Its copy of three.js and its license are in `games/time-served/vendor/`. Its lettering is Public Sans, under the SIL Open Font License 1.1, in `games/time-served/fonts/`. Its characters are fictional, and its state rules and facility details are approximations.
 - 3D graphics use [three.js](https://threejs.org) (MIT), loaded from a CDN. A Walk in the Woods carries its own copy inside `living.js`, with the source and license in `games/walk-in-the-woods/source/`. Rally!! keeps a copy in its `vendor/` folder as backup; FreePlay runs entirely from the copy in its own; Wild and Olly Olly Oxen Free load their copies first and only fall back to the CDN. Olly Olly Oxen Free also carries its own fonts, with licenses, in `games/oxen-free/fonts/`. When the browser refuses 3D graphics it draws itself on the processor instead (`js/soft.js` and `js/paint.js`, sharing the work between processor cores); add `?soft` to its address to see that picture.
 - Inkbound is produced by Jack Orville Rose Jr and made with the [Godot Engine](https://godotengine.org) (MIT). `games/inkbound/engine.bin` is the engine, compressed. Its lettering is Rubik Wet Paint, Caveat Brush and Patrick Hand, under the SIL Open Font License.
@@ -232,6 +243,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 - Hollow Woods II is produced by Jack Orville Rose Jr. Its lettering is IM FELL Double Pica by Igino Marini, under the SIL Open Font License, in `games/hollow-woods-2/fonts/`.
 - Street Illegal Rally is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/street-illegal-rally). It carries its own copy of three.js (MIT), and its lettering is Barlow and IBM Plex Mono, under the SIL Open Font License, in `games/street-illegal-rally/fonts/`. Its engine recordings came with the original, which does not say where they were recorded. The chase music is synthesised by the game.
 - Wild & Wonderful! is produced by Jack Orville Rose Jr. The original is in [jackrose2029/bk](https://github.com/jackrose2029/bk/tree/main/wild-and-wonderful). Its roads, rivers and buildings are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) data, available under the Open Database License, and its county outlines from US Census Bureau data (public domain) by way of [us-atlas](https://github.com/topojson/us-atlas) (ISC). Hill heights come from public elevation tiles when online and are estimates otherwise. It carries its own copy of three.js (MIT) and the Archivo typeface (SIL Open Font License 1.1).
+- PlaySomething! is produced by Jack Orville Rose Jr. Its lettering is Alfa Slab One and Patrick Hand (SIL Open Font License 1.1). The objects and landscapes in `games/play-something/real/` were made for the game in Blender, and some of its surfaces are CC0 photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com).
 - Dead Mile is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/dead-mile/vendor/`) and the Overpass typeface (SIL Open Font License 1.1, `games/dead-mile/fonts/`). Its runners and zombies are shaped, dressed and given skin and hair from [MakeHuman](https://github.com/makehumancommunity/makehuman) (CC0, `games/dead-mile/people/`) by the scripts in `games/dead-mile/tools/`. Its ground and walls use photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0, `games/dead-mile/surf/`). Its places, props, music and sounds are made in code.
 - Iron Perimeter is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/iron-perimeter/vendor/`) and the Big Shoulders Display and Saira Semi Condensed typefaces (SIL Open Font License 1.1, `games/iron-perimeter/fonts/`). Its machines, worlds, music and sounds are made in code.
 - Acceptable Losses is produced by Jack Orville Rose Jr. It carries its own copy of three.js (MIT, `games/acceptable-losses/vendor/`) and the Saira Stencil One, Barlow and Barlow Condensed typefaces (SIL Open Font License 1.1, `games/acceptable-losses/fonts/`). Its characters, places, music and sounds are made in code.
