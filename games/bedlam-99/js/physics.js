@@ -30,7 +30,7 @@ return{
  Object.assign(Game,{
  impact(p,ev){I0.call(this,p,ev);if(ev[1]==='slam'&&p.v.rig.ok){bounce(p.v,ev[2]||1);const g=p.v.rig;slammed(p.v,p.a,ev[2]||1,p.m)}},
  land(w,p,k=1,r){L0.call(this,w,p,k,r);if(w&&w.rig&&w.rig.ok&&(w.state==='react'||w.lying||w.pair))bounce(w,k*.8)},
- pose(w,dt){const g=w.rig;if(w.bv!=null&&dt){w.bv-=PHY.G()*1.7*dt;w.by+=w.bv*dt;if(w.by<=0){w.by=0;if(++w.bn>=2||w.bv>-.7)w.bv=null;else w.bv*=-.34}}else if(w.bv==null)w.by=0;g.bo=w.by||0;P0.call(this,w,dt)}});
+ pose(w,dt){const g=w.rig;if(w.bv!=null&&dt){w.bv-=PHY.G()*1.7*dt;w.by+=w.bv*dt;if(w.by<=0){w.by=0;if(++w.bn>=2||w.bv>-.7)w.bv=null;else w.bv*=-.34}}else if(w.bv==null)w.by=0;g.bo=(w.by||0)-(w.sunk?.56*Math.min(1,w.sunk):0);P0.call(this,w,dt)}});
  const PS=Game.pairStep;Game.pairStep=function(p,dt){for(const w of[p.a,p.v,p.b])if(w){if(w.bv!=null&&dt){w.bv-=PHY.G()*1.7*dt;w.by+=w.bv*dt;if(w.by<=0){w.by=0;if(++w.bn>=2||w.bv>-.7)w.bv=null;else w.bv*=-.34}}w.rig.bo=w.by||0}return PS.call(this,p,dt)}}
 /* ---------- tables: snap, fold, and lie there in two halves with the legs still on ---------- */
 World.table=function(x,z,ry=0,y=null){const g=new THREE.Group(),w=this.tbW||=Real.mat('oak',{obj:1,tint:'#8a6440',amt:.45,s:1.0,rough:1.0,dirt:.45}),raw=this.tbR||=Real.mat('greyoak',{obj:1,tint:'#d8b888',amt:.5,s:.5}),s=this.tbS||=std('#7c8084',.38,.9);

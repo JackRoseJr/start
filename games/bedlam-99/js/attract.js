@@ -1,13 +1,11 @@
-/* The title screen is the game being played: two brawlers going at it somewhere backstage, a new room and a new pair every half minute. */
+/* The title screen is the game being played: scenes from The Tape, in a random order, straight into the action. */
 'use strict';
-const Demo={on:0,n:0,t:0,len:27,last:[],job:null,ok:id=>['title','help','opt','goals'].includes(id),
- pickRoom(){const L=ROOMS.map(r=>r.id).filter(i=>!this.last.includes(i)),k=L[Math.random()*L.length|0];this.last.push(k);if(this.last.length>18)this.last.shift();return k},
- pair(){const L=ROSTER,a=L[Math.random()*L.length|0];let b=a;for(let i=0;i<30&&(b===a||Math.abs(b.h-a.h)>.34);i++)b=L[Math.random()*L.length|0];return[a,b]},
+const Demo={on:0,n:0,t:0,len:75,job:null,ok:id=>['title','help','opt','goals'].includes(id),
  async start(first){if(window.NODEMO||this.on)return;this.on=1;this.first=!!first;document.body.classList.add('demo');const n=++this.n;await this.next(n)},
- async next(n=this.n){if(!this.on||n!==this.n||this.making)return;this.making=1;const p=this.pair(),room=this.pickRoom();
+ async next(n=this.n){if(!this.on||n!==this.n||this.making)return;this.making=1;const o=Tape.demo(),p=o.picks;
   try{if(!this.first){await Promise.all(p.map(l=>Body.part('body',l,1).catch(()=>{})));this.out=1;await new Promise(r=>setTimeout(r,View.U.fade.value>.9?0:420))}
-   if(!this.on||n!==this.n)throw 'off';View.U.fade.value=1;Menu.off();this.up=0;await(this.job=Game.setup({picks:p,ctl:['cpu','cpu'],teams:[0,1],type:'1v1',venue:'bk:'+room,rules:'hardcore',entr:false,demo:n}));
-   this.t=0;this.out=0;this.up=1;Game.heat=.5;for(const w of Game.ws)w.mom=40+Math.random()*50;this.sound()}
+   if(!this.on||n!==this.n)throw 'off';View.U.fade.value=1;Menu.off();this.up=0;await(this.job=Game.setup({...o,demo:n}));
+   this.t=0;this.out=0;this.up=1;Game.heat=.5;this.sound()}
   catch(e){if(e!=='off'&&e?.message!=='off')console.error(e.stack||e)}
   this.job=null;this.making=0;this.first=false},
  sound(){const S=Snd,k=this.on?.22:1;if(S.fx)S.fx.gain.value=S.vol.fx*k;if(S.cr)S.cr.gain.value=S.vol.crowd*(this.on?0:1)},
@@ -19,5 +17,5 @@ const Demo={on:0,n:0,t:0,len:27,last:[],job:null,ok:id=>['title','help','opt','g
  const O0=UI.show;Object.assign(UI,{show(id){if(Demo.on&&id==='')return;return O0.call(this,id)},load(...a){if(Demo.on&&!Demo.first)return;return S0.apply(this,a)},call:q(C0),say:q(Y0),warn:q(W0),lower:q(L0),meter:q(M0),pause:q(P0),hint:q(H0),tag:q(T0),count:q(N0),
   async fight(o){this.busy=1;await Demo.stop();return F0.call(this,o)},
   go(id){if(Demo.on&&!Demo.ok(id)){this.show(id);return Demo.stop().then(()=>{Menu.on();G0.call(this,id)})}if(Demo.ok(id)&&!window.NODEMO){this.show(id);if(!Demo.on){View.U.fade.value=1;Demo.start()}return}return G0.call(this,id)}});
- Object.assign(Game,{win(...a){if(Demo.on){this.pin=null;Demo.next();return}return V0.apply(this,a)},press(c){if(Demo.on)return;return X0.call(this,c)}});
+ Object.assign(Game,{win(...a){if(Demo.on){if(Tape.on)return;this.pin=null;Demo.next();return}return V0.apply(this,a)},press(c){if(Demo.on)return;return X0.call(this,c)}});
  Snd.init=function(...a){const r=U0.apply(this,a);Demo.sound();return r}}
