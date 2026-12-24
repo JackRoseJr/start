@@ -4342,7 +4342,11 @@
         ],
         [
           "games/manufacturing-point/art/shot5.jpg",
-          "The full simulator, with every plant's quality records"
+          "The full simulator, with every plant on one campus"
+        ],
+        [
+          "games/manufacturing-point/art/shot6.jpg",
+          "The time clock, and a card for every way to play"
         ]
       ],
       "about": [
@@ -4949,7 +4953,7 @@
       "spine": {"bg": "#3b2d18", "ink": "#ecc77d", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
-        ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
+        ["games/deep-archive/art/shot1.jpg", "Silt Gallery, with one light"],
         ["games/deep-archive/art/shot2.jpg", "The Reading Well"],
         ["games/deep-archive/art/shot3.jpg", "A constellation back on the ceiling"]
       ],
@@ -5023,8 +5027,8 @@
       "spine": {"bg": "#0c332c", "ink": "#58f0b0", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
-        ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
-        ["games/deep-signal/art/shot2.jpg", "Something in the Promenade"]
+        ["games/deep-signal/art/shot1.jpg", "The city, as an echo sounder sees it"],
+        ["games/deep-signal/art/shot2.jpg", "A ping draws the street for a few seconds"]
       ],
       "about": [
         "A ping lights the streets as the sound passes over them, and the picture fades in seconds. Memory cores chime back. The hunter growls back.",
@@ -5510,9 +5514,9 @@
       "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
-        ["games/critter-haven/art/shot1.jpg", "The garden"],
-        ["games/critter-haven/art/shot2.jpg", "Settling in"],
-        ["games/critter-haven/art/shot3.jpg", "At the door"]
+        ["games/critter-haven/art/shot1.jpg", "Every way to play is a label in the flower bed"],
+        ["games/critter-haven/art/shot2.jpg", "Someone new arrives"],
+        ["games/critter-haven/art/shot3.jpg", "On the table at the vet clinic"]
       ],
       "about": [
         "Adopt from 23 kinds of animal and look after them in a cottage garden. Every one has needs, tastes and moods. There are 23 storylines to follow, or a sandbox with everything unlocked.",
@@ -5548,7 +5552,7 @@
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
-        ["games/petverse/art/shot2.jpg", "Out on the grass"],
+        ["games/petverse/art/shot2.jpg", "Each need is a tide staff: keep the water up"],
         ["games/petverse/art/shot3.jpg", "Room for everyone"]
       ],
       "about": [
@@ -5624,7 +5628,7 @@
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
         ["games/pocket-paws/art/shot2.jpg", "Someone to look after"],
-        ["games/pocket-paws/art/shot3.jpg", "The front garden"]
+        ["games/pocket-paws/art/shot3.jpg", "Pick a stamp to begin"]
       ],
       "about": [
         "Rescue a kitten, nurse a raccoon, let a fawn go free. Every animal on the island has a tale in three parts.",
@@ -5659,9 +5663,9 @@
       "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/bricolage-grotesque-latin-800-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
-        ["games/pawprint/art/shot1.jpg", "A yard to run in"],
-        ["games/pawprint/art/shot2.jpg", "A fawn, visiting"],
-        ["games/pawprint/art/shot3.jpg", "Every bar tells you something"]
+        ["games/pawprint/art/shot1.jpg", "Four marks on the door frame"],
+        ["games/pawprint/art/shot2.jpg", "Every level is pencilled on the woodwork"],
+        ["games/pawprint/art/shot3.jpg", "The pet store"]
       ],
       "about": [
         "You do the caring by hand: set down the bowl, throw the ball, brush off the dirt, tuck in the blanket. Harder breeds want more and forgive less.",

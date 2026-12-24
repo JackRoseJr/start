@@ -1,18 +1,31 @@
-body{font:400 18px/1.5 Marcellus,Georgia,serif;color:#f3e6c8;background:#071316}
-.kit-screen{display:grid;place-items:center;text-align:center;background:radial-gradient(#07131677,#07131699 75%)}
-.card{padding:26px;max-width:660px}
-.card h1{font-weight:400;font-size:clamp(46px,9vw,112px);line-height:.98;margin:0 0 18px;color:#f0cf8a}
-.card h2{font-weight:400;font-size:clamp(32px,5vw,58px);line-height:1.05;margin:0 0 14px;color:#f0cf8a}
-.card p{margin:0 auto 20px;max-width:32em;text-wrap:balance}
-.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.card button{background:#f0cf8a14;border:1px solid #f0cf8a66;color:#f3e6c8;padding:12px 24px;min-height:50px;font-size:19px}
-.card button.main{background:#f0cf8a;color:#14100a}
-.card button:hover,.card button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#cst{display:block;margin:0 auto 14px;width:min(420px,78vw);height:auto}
-#n{position:absolute;left:50%;top:clamp(12px,2.6vh,26px);transform:translateX(-50%);text-align:center;white-space:nowrap}#n b{font-weight:400;display:block;font-size:24px}
-#n .s{letter-spacing:.3em;margin-right:-.3em;color:#f0cf8a;font-size:20px}#n .h{color:#ff9f7a;letter-spacing:.2em}
-#pl{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);width:120px;height:4px;background:#fff2}#pl u{display:block;height:100%;background:#f0cf8a}
+/* The Deep Archive: the front of a card catalogue. Every choice is a drawer with a paper label in a brass holder and a pull.
+   Colour jobs: --oak is the cabinet, --label is paper you read, --brass is hardware and the drawer you have hold of,
+   --star is a star you have found, and nothing else is that yellow. */
+:root{--oak:#4a2c1b;--oak-2:#382013;--oak-3:#5f3a24;--label:#f3efe0;--ink:#241a12;--brass:#c79a4b;--brass-2:#8a6526;--star:#ffd873;--hurt:#ff9f7a;--s1:16px;--s2:18px;--s3:21px}
+body{font:400 var(--s2)/1.45 Marcellus,Georgia,serif;color:var(--label);background:#071316}
+.kit-screen{display:flex;align-items:stretch;justify-content:flex-start;background:none}
+.card{box-sizing:border-box;width:min(560px,100%);min-height:100%;padding:clamp(22px,4.6vh,48px) 36px 30px;background:var(--oak);display:flex;flex-direction:column;justify-content:flex-start;box-shadow:inset -10px 0 0 var(--oak-2),14px 0 30px #0009}
+.card h1{font-weight:400;font-size:clamp(50px,6.6vw,88px);line-height:.94;margin:0 0 14px;color:var(--label);letter-spacing:-.015em}
+.card h2{font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.05;margin:0 0 14px;color:var(--label)}
+.card p{margin:0 0 20px;max-width:30em;color:#eadfca}
+/* the six halls: a drawer gets its label once you have been let into it */
+.halls{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(74px,1fr);margin:0 -12px 14px;border:3px solid var(--oak-2)}.halls>*{border:0!important;box-shadow:inset 0 0 0 1.5px var(--oak-2)!important;background-color:var(--oak-3)!important;min-height:0!important;padding:11px 14px 26px!important;font-size:17px!important}
+.halls span{position:relative;background:linear-gradient(#4a2c1b,#4a2c1b) 50% 10px/min(76%,220px) 34px no-repeat,linear-gradient(var(--brass-2),var(--brass-2)) 50% 7px/calc(min(76%,220px) + 6px) 40px no-repeat}.halls span::after{content:"";position:absolute;left:50%;bottom:9px;width:44px;height:14px;margin-left:-22px;border-radius:0 0 22px 22px;background:var(--brass-2)}
+.row{display:grid;gap:0;margin:auto -12px 0;border:3px solid var(--oak-2)}.row+p{margin-top:16px}.row+.row{margin-top:14px}
+.card button{position:relative;background:var(--oak-3);border:0;border-bottom:3px solid var(--oak-2);color:var(--ink);padding:12px 14px 34px;min-height:92px;font:400 var(--s3)/1.2 Marcellus,Georgia,serif;text-align:center;box-shadow:inset 0 2px 0 #7a4e32}.card button:last-child{border-bottom:0}
+.row:has(button:nth-child(4)){grid-template-columns:1fr 1fr}.row:has(button:nth-child(4)) .main,.row:has(button:nth-child(3):last-child) .main{grid-column:1/-1}.row:has(button:nth-child(3):last-child){grid-template-columns:1fr 1fr}.row button:nth-child(2){border-right:3px solid var(--oak-2)}
+/* the label, sitting in its holder: the button's own text on paper, framed in brass */
+.card button{background-image:linear-gradient(var(--label),var(--label)),linear-gradient(var(--brass),var(--brass));background-size:min(76%,250px) 40px,calc(min(76%,250px) + 8px) 48px;background-position:50% 10px,50% 6px;background-repeat:no-repeat;line-height:36px}
+.card button::after{content:"";position:absolute;left:50%;bottom:9px;width:52px;height:17px;margin-left:-26px;border-radius:0 0 26px 26px;background:var(--brass-2);box-shadow:inset 0 5px 0 var(--brass);transition:transform .14s}
+.card button{display:flex;align-items:flex-start;justify-content:center}
+.card button.main{padding-top:13px;min-height:112px;font-size:27px;background-size:min(76%,310px) 54px,calc(min(76%,310px) + 10px) 64px;background-position:50% 12px,50% 7px;line-height:52px}
+.card button:hover,.card button:focus-visible{outline:0;background-color:#744a30;box-shadow:inset 0 2px 0 #7a4e32,0 10px 14px #0008;z-index:1}.card button:hover::after,.card button:focus-visible::after{transform:translateY(4px);background:var(--brass);box-shadow:inset 0 5px 0 #f1d08a}.card button:focus-visible{outline:3px solid var(--star);outline-offset:-3px}
+#cst{display:block;margin:0 0 16px;width:min(420px,78vw);height:auto}
+#n{position:absolute;left:0;top:0;text-align:left;white-space:nowrap;background:var(--label);color:var(--ink);padding:10px 20px 11px;border:5px solid var(--brass);border-width:0 5px 5px 0}#n b{font-weight:400;display:block;font-size:23px}
+#n .s{letter-spacing:.24em;margin-right:-.24em;color:var(--brass-2);font-size:20px}#n .h{color:#a3331c;letter-spacing:.2em}
+#pl{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);width:150px;height:10px;border:1.5px solid var(--label)}#pl u{display:block;height:100%;background:var(--label)}
 .kit-toast{font-size:clamp(19px,2.2vw,25px);line-height:1.35;text-shadow:0 0 14px #000,0 0 4px #000;bottom:11vh}
-.kit-pads button{font:400 18px Marcellus;border-color:#f0cf8a;height:84px;min-width:84px;border-radius:50%}
-:root{--sd-btn:#0b1f24;--sd-btn-ink:#f0cf8a}
-.kit-toast{background:#071316c4;padding:8px 18px}
+.kit-pads button{font:400 18px Marcellus;border-color:var(--brass);height:84px;min-width:84px;border-radius:50%}
+@media(max-width:700px),(max-height:760px){.halls{display:none}}
+@media(max-width:700px){.card{padding:20px 24px 18px;min-height:0;margin-top:auto;box-shadow:0 -14px 30px #0009}.card h1{font-size:46px}.card p{margin-bottom:14px}.card button.main{min-height:100px}.card button:not(.main){font-size:17px;background-size:90% 40px,calc(90% + 6px) 48px;padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){.card button::after{transition:none}}

@@ -6102,7 +6102,7 @@ PS.UI = (function () {
         <p class="tag">A house by the sea and room for every animal you love.</p>
         <div class="menu-btns">
           ${G.hasSave() ? '<button class="big primary" data-act="continue">▶ Continue</button>' : ''}
-          <button class="big" data-act="mode" data-id="sandbox"><b>🧪 Sandbox</b><small>Unlimited coins, every animal, time & needs controls</small></button>
+          <button class="big" data-act="mode" data-id="sandbox"><b>🧪 Sandbox</b><small>Every animal, coins that never run out, and the clock is yours</small></button>
           <button class="big" data-act="storyPick"><b>📖 Story Mode</b><small>A different story for each of the ${D.SPECIES_ORDER.length} animal types</small></button>
           <button class="big" data-act="mode" data-id="vet"><b>🏥 Vet Clinic</b><small>Examine, test, diagnose and treat patients</small></button>
         </div>
@@ -6163,13 +6163,13 @@ PS.UI = (function () {
       `<button class="addpet" data-act="store" data-id="adopt">＋ Adopt a pet</button>`;
     $('#petPanel').classList.toggle('hidden', !G.sel());
   };
-  const barCol = v => v > 66 ? '#5fd38a' : v > 33 ? '#f2c14e' : '#f06a5a';
+  const barCol = v => v > 33 ? '#2b8fa8' : v > 20 ? '#c98a00' : '#cf2e2e';
   UI.refreshPanel = function () {
     const p = G.sel(); const el = $('#petPanel');
     if (!p || !G.s || G.s.mode === 'vet') { el.classList.add('hidden'); return; }
     el.classList.remove('hidden');
     const S = p.S, b = p.breed;
-    const needs = NEED_UI.filter(([k]) => !(k === 'thirst' && S.noWater)).map(([k, ic, lb]) => `<div class="need" title="${lb}"><span>${ic}</span><div class="bar"><i data-need="${k}" style="width:${p.needs[k]}%;background:${barCol(p.needs[k])}"></i></div><em data-needv="${k}">${Math.round(p.needs[k])}</em></div>`).join('');
+    const needs = NEED_UI.filter(([k]) => !(k === 'thirst' && S.noWater)).map(([k, ic, lb]) => `<div class="need" title="${lb}"><span>${ic}</span><small>${lb}</small><div class="bar"><i data-need="${k}" style="width:${p.needs[k]}%;background:${barCol(p.needs[k])}"></i></div><em data-needv="${k}">${Math.round(p.needs[k])}</em></div>`).join('');
     const sleeping = p.state === 'sleep';
     el.innerHTML = `
       <div class="pp-head">
