@@ -5833,7 +5833,7 @@
       "categories": ["Adventure"],
       "keywords": ["role-playing", "RPG", "turn-based", "timed hits", "boss fights", "party", "platforming", "isometric", "3D", "post office", "letters", "bells", "story", "cozy", "funny", "offline"],
       "genres": ["Role-playing", "Adventure"],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-23",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/post/art/cover.jpg",
@@ -5850,7 +5850,7 @@
       ],
       "about": [
         "In the Carillon Valley a kept promise used to be a solid thing. Bridges stood on them and doors hung on them. Then the Great Carillon broke into Chimes, and promises stopped holding. Posy Rudd is a postwoman with one registered letter to deliver, and she means to deliver it.",
-        "Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds. Slip past the guards on their rounds, ride a mine cart, race snails, and pick up friends on the way: four who are part of the story, and ten more who will come along if you ask.",
+        "Walk and jump through 38 levels: a keep, a forest that hums, a mine, an opera house, a sunken ship, a volcano and the clouds. Slip past the guards on their rounds, ride a mine cart, race snails, and pick up friends on the way: four who are part of the story, and ten more who will come along if you ask. Every place has its own weather: rain and thunder on the ridge, snow over the pass, sleet on the cliffs, fog on the farms and smoke in the mountain.",
         "Fights take turns, but your hands stay busy. Press as the ring closes and your hit lands with a postmark; do it again to block. A boss's strength is a strip of stamps, and when every one is cancelled it is beaten.",
         "Everybody grows. Levels bring knacks to learn on three paths, and twice on the round each hero changes into somebody new, with a new look, new strength and a bigger weapon."
       ],

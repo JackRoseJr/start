@@ -68,7 +68,7 @@ const Wx = { list: new Map() };
     if (k.bolt && dt) { R.next -= dt; if (R.next < 0) { R.next = k.bolt * (.6 + Math.random() * .9); strike1(R); } } if (R.flash > 0) R.flash = Math.max(0, R.flash - dt); const f = R.flash > 0 ? (R.flash > .34 ? 1 : R.flash > .27 ? .15 : .75 * R.flash / .27) : 0; W0.set(k.snow || 0, k.wet || 0, f * 1.5, 0);
     if (R.boltM) { R.boltM.visible = R.flash > .16 && f > .3; if (R.flash <= 0) { R.root.remove(R.boltM); R.boltM.geometry.dispose(); R.boltM = null; } }
     if (R.ring.visible && dt) { const tone = .16 * (k.wet || 0); R.sp.forEach((s, i) => { s.t += dt * 2.6; if (s.t > 1) { s.t = Math.random() * .25; s.x = Cam.x + (Math.random() - .5) * 15; s.z = Cam.z + (Math.random() - .5) * 15; s.y = R.scene === W.scene && W.g ? W.hold(s.x, s.z) : R.scene === Bt.scene ? 0 : -99; if (!(s.y > -50)) s.y = -99; } const r = .05 + s.t * .2; M0.makeScale(r, 1, r); M0.setPosition(s.x, s.y + .035, s.z); R.ring.setMatrixAt(i, M0); const c = tone * (1 - s.t) * (1 - s.t); R.ring.setColorAt(i, C0.setRGB(c, c * 1.1, c * 1.25)); }); R.ring.instanceMatrix.needsUpdate = true; R.ring.instanceColor.needsUpdate = true; }
-    const quiet = Demo.on || Mode === 'title' || Clock.stopped, s = !quiet && Opt.wx !== 0 && k.snd || [0, 0]; if (Wx.s0 !== s[0] || Wx.s1 !== s[1]) { Wx.s0 = s[0]; Wx.s1 = s[1]; Snd.weather(s[0], s[1]); }
+    const quiet = Demo.on || Mode === 'title' || Clock.stopped, s = !quiet && Opt.wx !== 0 && k.snd || [0, 0]; if (Wx.s0 !== s[0] || Wx.s1 !== s[1]) { if (Snd.weather(s[0], s[1])) { Wx.s0 = s[0]; Wx.s1 = s[1]; } }
   }
   /* a forked stroke somewhere behind, a flicker over everything, and then the noise */
   function strike1(R) {
