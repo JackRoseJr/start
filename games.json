@@ -6458,6 +6458,154 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The characters, story, places, art, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Young Serif and Alegreya Sans typefaces are under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "frankensteins-monster",
+      "title": "Frankenstein's Monster",
+      "path": "games/frankensteins-monster/index.html",
+      "manual": "manuals/books/frankensteins-monster.txt",
+      "claude": "https://claude.ai/artifact/GpsMqsc93ko7Ptz6AWxSEj",
+      "exit": "own",
+      "tagline": "Throw his arms, his legs and even his head to win back the friend a storm blew to pieces.",
+      "kind": "game",
+      "categories": [
+        "Platformers"
+      ],
+      "keywords": [
+        "frankenstein",
+        "monster",
+        "creature",
+        "clay",
+        "stop motion",
+        "3D",
+        "2.5D",
+        "side scroller",
+        "jump and run",
+        "gothic",
+        "halloween",
+        "storm",
+        "rooftops",
+        "forest",
+        "glacier",
+        "shipwreck",
+        "laboratory",
+        "boss fights",
+        "throw",
+        "limbs",
+        "stitches",
+        "retro"
+      ],
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/frankensteins-monster/art/cover.jpg",
+      "hero": "games/frankensteins-monster/art/hero.jpg",
+      "shots": [
+        [
+          "games/frankensteins-monster/art/shot1.jpg",
+          "Head first across the roofs of Ingolstadt"
+        ],
+        [
+          "games/frankensteins-monster/art/shot2.jpg",
+          "Coming apart in the Rhine woods"
+        ],
+        [
+          "games/frankensteins-monster/art/shot3.jpg",
+          "The hollow churchyard"
+        ],
+        [
+          "games/frankensteins-monster/art/shot4.jpg",
+          "Over the Sea of Ice"
+        ],
+        [
+          "games/frankensteins-monster/art/shot5.jpg",
+          "An electric arc beside the frozen ship"
+        ],
+        [
+          "games/frankensteins-monster/art/shot6.jpg",
+          "Old Grudge has her hands"
+        ],
+        [
+          "games/frankensteins-monster/art/shot7.jpg",
+          "The First Draft"
+        ],
+        [
+          "games/frankensteins-monster/art/shot8.jpg",
+          "Borrowed raven wings over Bell tower row"
+        ],
+        [
+          "games/frankensteins-monster/art/shot9.jpg",
+          "He packed a needle and a great deal of red thread"
+        ]
+      ],
+      "about": [
+        "He had almost finished sewing his friend together when the storm took the roof off. Her voice, her hands, her eyes and her heart blew away north, and he goes after them with nothing to throw but himself.",
+        "Every arm and leg comes off, and so does his head. They fly out on red thread, knock down whatever they meet and reel back in. Throw both legs and he has to shuffle until they return. Some gates only open while a hand is holding the socket.",
+        "Twelve stages run from stormy rooftops through autumn woods and over a glacier to a laboratory in the far north, with a boss at the end of each world. It is made like a clay puppet film, with faces and hands shaped from real human models."
+      ],
+      "features": [
+        "12 stages in 4 worlds",
+        "4 bosses",
+        "11 kinds of enemy",
+        "Five limbs to throw",
+        "Three spare parts to sew on",
+        "Hidden spools in every stage",
+        "Checkpoints",
+        "Gentle and classic difficulty",
+        "Original music",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Run",
+          "Left stick or D-pad",
+          "Left, right or A / D"
+        ],
+        [
+          "Jump, hold to go higher",
+          "A",
+          "Space, Z or K"
+        ],
+        [
+          "Throw a limb",
+          "X or B",
+          "X or J"
+        ],
+        [
+          "Throw his head",
+          "LB or RB",
+          "V or H"
+        ],
+        [
+          "Aim high",
+          "Up, while throwing",
+          "Up or W, while throwing"
+        ],
+        [
+          "Galvanise, when the heart is full",
+          "Y",
+          "C, L or Shift"
+        ],
+        [
+          "Music on or off",
+          "",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "P or Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. After the creature in Mary Shelley’s novel of 1818. The story, places, enemies, music and sounds are original and made in code. Faces, hands and bodies are shaped from the MakeHuman base mesh (CC0). 3D graphics by three.js (MIT). The Grenze and Grenze Gotisch typefaces are under the SIL Open Font License 1.1."
     }
   ]
 }

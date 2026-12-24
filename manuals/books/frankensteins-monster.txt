@@ -1,0 +1,99 @@
+logo FRANKENSTEIN'S / MONSTER
+code monster
+band #7d2f38
+frame #4a5a54
+deep #1c2430
+icon bolt
+save Your progress is kept in this browser. The game also works offline.
+warn Contains flashing light. Turn on reduced motion on your device to soften the flashes and stop the shaking.
+= story The Night It Blew In
+He had almost finished sewing her together when the roof came off the laboratory.
+The wind took her voice, her hands, her eyes and her heart, and dropped each one somewhere worse than the last.
+He packed a needle, a great deal of red thread, and himself, loosely.
+" He can spare an arm, a leg,
+" even his head to get her back.
+= quest Go After Her
+fig 0 right
+Head north through **four worlds**. Each one has two stages and a boss, and each boss is sitting on a piece of her.
+Reach the **lightning rod** at the end of a stage to finish it.
+$ His arms, legs and head all come off, and all come back on their thread. Everything else in this book follows from that.
+# Before You Start
+| Choose | For |
+| Play | The next stage on the road |
+| Stages | Any stage you have reached, with your best time and spools |
+| Settings | Picture, difficulty, music, sound and the list of keys |
+## Settings worth knowing
+| Setting | What it does |
+| Stitches | Classic gives him 6. Gentle gives him 10 |
+| Picture, Auto | Lowers the detail by itself if the game is running slowly |
+| Picture, Ultra | The sharpest picture, for a strong graphics card |
+| Picture, Light | The fastest |
+# Viewing the Screen
+screen 0 Keep an eye on the thread, the heart and the way ahead.
+1 7,5 Stitches: How many knocks he can still take.
+2 7,8.5 Heart: Fill it with sparks, then let it go.
+3 88,5.5 Sparks: How many you have picked up here.
+4 91.5,5.5 Spools: Three are hidden in every stage.
+5 35,70 The creature: Mind the ledges.
+6 54,74 His head: On its way back, on its thread.
+# Using the Controller
+controls
+& Throw a limb: Arms go first, then legs, then the head.
+& Throw his head: It hits twice as hard as an arm or a leg, and you can throw it at any time.
+& Aim high: Hold it as you throw. Add left or right to throw at a slant.
+& Galvanise: Only when the heart is full.
+# Coming Apart
+fig 1
+A thrown limb flies out, turns round and reels itself in. It can hit something on the way out and again on the way back, and it picks up any sparks it passes.
++ glove Arms: Throw both and he can still run and jump as well as ever.
++ boot Legs: With one gone he hops. With both gone he shuffles on his coat and can hardly jump.
++ skull Head: The heavy one. He gets along without it until it comes home.
+! Throw everything only when you are standing somewhere safe.
+## Sockets and gates
+A copper socket needs a hand. Throw a limb into it and the gate opens for about six seconds. Then the limb flies home and the gate drops.
+# Things to Find
++ star Spark: Thirty of them fill the heart.
++ bolt Galvanise: For eight seconds nothing can hurt him, and he hits three times as hard. Spikes and long falls still count.
++ yarn Spool of thread: Mends two stitches.
++ lantern Coil: A checkpoint. It mends two stitches as well.
+## Spare parts
+Break a crate to sew on something new. It lasts thirteen seconds.
+| Part | What it does |
+| Raven wings | Keep pressing jump to fly |
+| Cannon arm | Throw to fire iron balls, twice as strong |
+| Magnet | Sparks come to you |
+fig 7
+# The Road North
+| World | Stages | Look out for |
+| Ingolstadt roofs | Slates and gutters, Bell tower row | Gaps, and planks that will not hold for long |
+| The Rhine woods | Under the black pines, Hollow churchyard | Swinging platforms, brambles and moles |
+| The Sea of Ice | The Sea of Ice, The blue crevasse | Slippery ground, and icicles overhead |
+| The far north | The frozen ship, The island laboratory | Electric arcs that come and go |
+fig 4
+Wait for an arc to die, then go.
+# Who You Will Meet
+* candle Walking candle: Paces up and down. One hit puts it out.
+* mask Bat: Drifts about at head height. Aim high.
+* fire Chimney pot: Lobs burning soot at you. Two hits.
+* mushroom Toadstool: Hops at you, then rests.
+* shovel Mole: Watch for the heap of soil to shake. Two hits while it is up.
+* bird Raven: Circles, then dives at where you were going.
+* ghost Wisp: Leans toward you as it floats. Two hits.
+* snow Snow imp: A toadstool with a coat on.
+* gem Ice burr: Rolls quickly and never stops. Two hits.
+* bulb Brain in a jar: On clockwork feet. Two hits.
+* gear Coil cart: Stops, hums, and fires three sparks. Three hits.
+# Four Bosses
+fig 5
+@ rooster The Weathercock: Swoops at where you are standing, then lands and struts. Jump the swoop and hit it on the ground. Half beaten, it drops feathers too.
+@ tree Old Grudge: The soil bubbles before a root comes up, so keep moving. It goes under and comes up somewhere else.
+@ snow The Avalanche: Each landing sends a ridge of ice both ways. Jump it. It shrinks as you hit it.
+fig 6
+@ skull The First Draft: A head and two very large hands. Throw high at the head, or hit a hand while it is flat on the ground. Move off the sparks on the floor before the lightning lands.
+# Hints From the Sewing Box
+- Throw early. A limb that is already on its way back can still save you.
+- Let a limb collect sparks over a gap you do not want to cross.
+- Save a full heart for the second half of a boss.
+- His shadow shows where he will land.
+- If you fall, it costs one stitch and you start again from the last safe ground.
+fig 8
