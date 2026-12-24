@@ -85,9 +85,9 @@ function hide(){ui.style.display="none";ui.innerHTML="";btns=[];BK=null}
 function load(){sc="load";ui.innerHTML='<div class="p"><h1>TIDEWRIGHT</h1><div id="lb"><i id="li"></i></div><p class="dim" id="lt">Kindling the lamp…</p></div>';ui.style.display="flex";
 const st=[["Charting the sea",bBg],["Grinding the lens",bGr],["Drawing the fog",bVg]];let i=0;
 (function s(){if(i<st.length){st[i][1]();document.getElementById("lt").textContent=st[i][0]+"…";i++;document.getElementById("li").style.width=(i/st.length*100)+"%";setTimeout(s,350)}
-else menu("<h1>TIDEWRIGHT</h1>","Ready. Headphones recommended.",[["Light the lamp",()=>{au();title()}]],0)})()}
+else menu("<h1>TIDEWRIGHT</h1>","Ready. Headphones recommended.<br>Produced by Jack Orville Rose Jr",[["Light the lamp",()=>{au();title()}]],0)})()}
 function title(){sc="title";G=null;fb.style.display=pb.style.display="none";
-menu("<h1>TIDEWRIGHT</h1>","Keep the lamp lit until dawn. The drowned are coming for the rock."+(canSave?"":" Saving is unavailable in this browser, so progress won’t persist."),[...(save.run?[["Continue","Wave "+save.run.wave+", tower "+save.run.hp+"/5",()=>{newRun(save.run);play()}]].map(([a,b,c])=>[a,c,b]):[]),["New voyage",()=>{save.run=null;newRun();play()},"Best: wave "+save.best],["Settings",()=>settings(title)],["Controls",()=>controls(title)],["Credits",()=>credits(title)]],0)}
+menu("<h1>TIDEWRIGHT</h1>","Keep the lamp lit until dawn. The drowned are coming for the rock."+(canSave?"":" Saving is unavailable in this browser, so progress won’t persist.")+"<br>Produced by Jack Orville Rose Jr",[...(save.run?[["Continue","Wave "+save.run.wave+", tower "+save.run.hp+"/5",()=>{newRun(save.run);play()}]].map(([a,b,c])=>[a,c,b]):[]),["New voyage",()=>{save.run=null;newRun();play()},"Best: wave "+save.best],["Settings",()=>settings(title)],["Controls",()=>controls(title)],["Credits",()=>credits(title)]],0)}
 function cyc(k){const v=[0,.25,.5,.75,1],i=v.findIndex(x=>Math.abs(x-save[k])<.13);save[k]=v[(i+1)%5];setVol();sv()}
 function settings(ret,k){const pc=v=>Math.round(v*100)+"%";menu("<h2>Settings</h2>","",[["Master volume",()=>{cyc("mv");settings(ret,bi)},pc(save.mv)],["Music",()=>{cyc("mus");settings(ret,bi)},pc(save.mus)],["Effects",()=>{cyc("sfx");settings(ret,bi)},pc(save.sfx)],
 ["Screen shake",()=>{save.shake=+!save.shake;sv();settings(ret,bi)},save.shake?"On":"Off"],["Controller vibration",()=>{save.rumble=+!save.rumble;sv();settings(ret,bi)},save.rumble?"On":"Off"],
@@ -196,6 +196,4 @@ try{music()}catch(e){}draw()}
 if(matchMedia("(pointer:fine)").matches&&!("ontouchstart" in window))fb.style.fontSize="14px";
 load();requestAnimationFrame(loop);
 </script>
-<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
-<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
 </body></html>

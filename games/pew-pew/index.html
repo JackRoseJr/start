@@ -3292,6 +3292,7 @@ class TitleScene {
     this.menu.render(c);
     label(c, 'v' + VERSION + (Save.memOnly ? '  (progress not saved)' : ''), 10 + L.safe.l / L.s, L.h - 12 - L.safe.b / L.s, 12, '#8fa3d6', 'left');
     if (!Input.coarse) label(c, Input.prompt('ok') + ' = SELECT    ' + Input.prompt('back') + ' = BACK    M = MUTE', L.w - 10, L.h - 12, 12, '#8fa3d6', 'right');
+    label(c, 'Produced by Jack Orville Rose Jr', L.w / 2, L.h - 12 - L.safe.b / L.s, 13, '#cfe0ff');
     drawFxStage(c);
   }
 }
@@ -3953,7 +3954,5 @@ Game.init();
 
 })();
 </script>
-<script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script><div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
-<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
-</body>
+<script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script></body>
 </html>

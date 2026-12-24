@@ -223,7 +223,7 @@ function drawTitle(dt){X.setTransform(1,0,0,1,0,0);const g=X.createLinearGradien
  drawGear(150,440,120,10,T0*.2);drawGear(330,500,80,8,-T0*.3+.2);drawGear(720,430,150,12,T0*.15);drawGear(570,520,60,8,-T0*.4);
  X.fillStyle='#0f0c08';for(let k=0;k<12;k++){const h=60+(k*53%90);X.fillRect(k*74,C.height-h-40,50,h+40);X.fillRect(k*74+36,C.height-h-70,8,30)}
  X.textAlign='center';try{X.letterSpacing='16px'}catch(e){}X.font="bold 70px 'Palatino Linotype',Georgia,serif";const tg=X.createLinearGradient(0,70,0,140);tg.addColorStop(0,'#9be0c0');tg.addColorStop(1,'#3f8c78');X.fillStyle='#000';X.fillText('VERDIGRIS',C.width/2+3,123);X.fillStyle=tg;X.fillText('VERDIGRIS',C.width/2,120);
- try{X.letterSpacing='3px'}catch(e){}X.font="italic 15px 'Palatino Linotype',Georgia,serif";X.fillStyle='#c8b890';X.fillText('A RESTORATION OFFICE FIELD SURVEY, 1894',C.width/2,150);try{X.letterSpacing='0px'}catch(e){}X.textAlign='left'}
+ try{X.letterSpacing='3px'}catch(e){}X.font="italic 15px 'Palatino Linotype',Georgia,serif";X.fillStyle='#c8b890';X.fillText('A RESTORATION OFFICE FIELD SURVEY, 1894',C.width/2,150);try{X.letterSpacing='0px'}catch(e){}X.font="15px 'Palatino Linotype',Georgia,serif";X.fillStyle='#e8dcbc';X.fillText('Produced by Jack Orville Rose Jr',C.width/2,178);X.textAlign='left'}
 /* ---------- menus ---------- */
 function show(title,items,o){o=o||{};OV.className=o.dim?'dim':'';OV.style.display='flex';OV.innerHTML='';if(title){const d=document.createElement('div');d.className='ht';d.textContent=title;OV.append(d)}
  if(o.text){const d=document.createElement('div');d.className='tx';d.innerHTML=o.text;OV.append(d)}
@@ -273,6 +273,4 @@ addEventListener('gamepaddisconnected',()=>{using=false;if(mode=='play')pauseMen
 if(!X){document.body.textContent='This game needs a browser with Canvas 2D support.'}else{buildTex();title();requestAnimationFrame(loop)}
 
 </script>
-<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
-<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
 </body></html>

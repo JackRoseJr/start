@@ -3674,7 +3674,7 @@ class TitleScene extends Scene {
     panel(ctx, -238, -60, 476, 120, PAL.cream, { kind: 'sheet', seam: 'rgba(232,87,74,0.55)' }); drawText(ctx, 'PLUSH VALLEY', 0, -8, { size: 60, align: 'center', face: 'disp', col: PAL.tomato, outline: PAL.ink, ow: 8, noScale: true }); drawText(ctx, 'a cozy felt-and-thread farming story', 0, 38, { size: 15, align: 'center', col: PAL.navy, outline: null, noScale: true }); ctx.restore();
     // menu
     drawButtons(ctx, this, this.items, VIEW_W - 262, 26, 236, 34, 4, { size: 17, groups: [5, 8], small: 5 });
-    drawText(ctx, VERSION + (DEBUG ? ' · DEBUG' : ''), 12, VIEW_H - 12, { size: 10, col: PAL.ink, outline: null });
+    drawText(ctx, 'Produced by Jack Orville Rose Jr · ' + VERSION + (DEBUG ? ' · DEBUG' : ''), 12, VIEW_H - 12, { size: 12, col: PAL.ink, outline: null });
     // tiny mouse with sign (tap 5x = secret)
     const my = VIEW_H - 40; blob(ctx, 40, my, 9, 8, '#c8b8c8'); blob(ctx, 33, my - 8, 5, 5, '#c8b8c8'); blob(ctx, 47, my - 8, 5, 5, '#c8b8c8'); ctx.fillStyle = '#8a5a3a'; ctx.fillRect(52, my - 30, 3, 26); panel(ctx, 44, my - 52, 56, 24, PAL.cream, { r: 4 }); drawText(ctx, this.mouseTaps ? 'EEP' : 'HI.', 72, my - 40, { size: 12, align: 'center', col: PAL.ink, outline: null });
     game.ui.hit(20, my - 55, 90, 70, () => { this.mouseTaps++; game.audio.sfx('squeak'); if (this.mouseTaps >= 5) { this.mouseTaps = 0; game.bus.emit('konami'); game.ui.toast(game.audio.squawk ? 'Secret: SQUAWK MODE on!' : 'Squawk mode off.'); } });
@@ -6230,7 +6230,5 @@ MobileMode.init({
 });
 
 </script>
-<script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script><div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
-<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
-</body>
+<script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script></body>
 </html>
