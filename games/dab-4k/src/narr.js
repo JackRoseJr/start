@@ -1,0 +1,1 @@
+const NARR_DUR={"prologue_0": 7.04, "prologue_1": 5.01, "prologue_2": 8.58, "prologue_3": 6.44, "prologue_4": 5.08, "after1_0": 6.04, "after1_1": 4.74, "after2_0": 6.14, "after2_1": 6.36, "after3_0": 5.91, "after3_1": 5.5, "after4_0": 5.72, "after4_1": 5.36, "finale_0": 6.12, "finale_1": 3.82, "epilogue_0": 5.7, "epilogue_1": 7.94, "epilogue_2": 2.37};

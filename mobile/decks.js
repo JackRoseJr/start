@@ -54,6 +54,7 @@ window.PHONE_DECKS = (() => {
   'hollow-woods-2': { view: ['k:KeyZ', null, 'Zoom'], wide: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Grab'], ['B', 'Run']], hide: MM },
   'threadbare': { wide: true, noPad: true, moveKeys: true, move: 'stick', pause: 'k:Escape', keys: [['k:Space', 'Jump'], ['k:ShiftLeft', 'Dash'], ['k:KeyE', 'Use'], ['k:KeyF', 'Toss']], more: [['k:KeyS', 'Slide'], ['k:KeyH', 'Mend']], hide: '#touch' },
   'dab': { move: 'arrows', keys: [['A', 'Jump'], ['X', 'Dash'], ['RT', 'Run']], hide: '#touch' },
+  'dab-4k': { move: 'arrows', keys: [['A', 'Jump'], ['X', 'Dash'], ['RT', 'Run']], hide: '#touch' },
   'lantern-run': { move: 'four', dpad: true, keys: [['A', 'Jump'], ['B', 'Flare'], ['k:ShiftLeft', 'Run']], hide: '#touch' },
   'hundred-nodes': { wide: true, move: 'four', dpad: true, keys: [['A', 'Jump'], ['X', 'Dash'], ['B', 'Run'], ['Y', 'Bolt']], hide: 'body>div' },
   'platformer-62': { noPad: true, frame: '#f', moveKeys: true, move: 'arrows', keys: [['k:Space', 'Jump']], more: [['c:#back', 'All looks']], pause: null, menu: '#home', hidePlay: '#bar' },

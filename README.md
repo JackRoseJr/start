@@ -69,6 +69,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 |  | **Cinderglaze** A first-person adventure about a power-line rigger against walking porcelain, in eight missions with storms, snow and a land yacht | Action and strategy | `games/cinderglaze/` |
 |  | **Critter Haven** Raise 394 breeds in a cottage garden, with a vet clinic, a kitchen and a parade | Pets and animals | `games/critter-haven/` |
 | **D** | **Dab and the Colourless Book** A drop of paint runs through a picture book and colours it back in | Platformers | `games/dab/` |
+|  | **Dab and the Colourless Book 4K** Dab's picture book again, with every page modelled in 3D and drawn for 4K screens | Platformers | `games/dab-4k/` |
 |  | **Dead Mile** Outrun a zombie horde through 58 zones, while more of them charge at you head-on | Action and strategy | `games/dead-mile/` |
 |  | **The Deep Archive** Collect fallen stars in twelve drowned library halls, with one light and wraiths about | Adventure | `games/deep-archive/` |
 |  | **Deep Current** Pilot a small submarine through eight dives, riding currents and hiding from a leviathan | Adventure | `games/deep-current/` |
