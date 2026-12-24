@@ -10756,6 +10756,174 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). All sound is made in code.",
       "readme": "You have just moved in. The neighbours are not nice, and not human"
+    },
+    {
+      "id": "vesperine",
+      "title": "Vesperine",
+      "path": "games/vesperine/index.html",
+      "manual": "manuals/books/vesperine.txt",
+      "claude": "https://claude.ai/artifact/P5G1fzCyJBPA5hXPmhKZxs",
+      "exit": "own",
+      "tagline": "One small gecko. One endless winter. A glasshouse that never lets anything go.",
+      "kind": "game",
+      "categories": [
+        "Platformers",
+        "Survival and horror"
+      ],
+      "keywords": [
+        "fig",
+        "gecko",
+        "lizard",
+        "glasshouse",
+        "greenhouse",
+        "conservatory",
+        "plants",
+        "seeds",
+        "ivy",
+        "winter",
+        "snow",
+        "keepers",
+        "giants",
+        "stealth",
+        "hiding",
+        "sneaking",
+        "climbing",
+        "wall climbing",
+        "puzzle",
+        "chase",
+        "boss",
+        "bees",
+        "honey",
+        "spooky",
+        "creepy",
+        "atmospheric",
+        "3D",
+        "2.5D",
+        "side scroller",
+        "speedrun",
+        "realistic",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Stealth",
+        "Puzzle platformer"
+      ],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/vesperine/art/cover.jpg",
+      "spine": {
+        "bg": "#123129",
+        "ink": "#f8eed6",
+        "font": "games/vesperine/fonts/federo-latin-400-normal.woff2",
+        "size": 1.05
+      },
+      "hero": "games/vesperine/art/hero.jpg",
+      "shots": [
+        [
+          "games/vesperine/art/shot1.jpg",
+          "The Seed Archive: Dibble hears more than he sees"
+        ],
+        [
+          "games/vesperine/art/shot2.jpg",
+          "Fig carries a seed. Match its sparks to a pot of loam"
+        ],
+        [
+          "games/vesperine/art/shot3.jpg",
+          "Upturned pots and sinking lily pads in The Potting Rooms"
+        ],
+        [
+          "games/vesperine/art/shot4.jpg",
+          "Under a bench is the only place he cannot reach"
+        ],
+        [
+          "games/vesperine/art/shot5.jpg",
+          "The Palm Court pond, where nothing floats for long"
+        ],
+        [
+          "games/vesperine/art/shot6.jpg",
+          "The Shearsman strides along beside the falling planks"
+        ],
+        [
+          "games/vesperine/art/shot7.jpg",
+          "Honey is slow, and bees chase anything that runs"
+        ],
+        [
+          "games/vesperine/art/shot8.jpg",
+          "Madam Smoke cannot see through her own smoke"
+        ],
+        [
+          "games/vesperine/art/shot9.jpg",
+          "The flower presses of The Preservery"
+        ],
+        [
+          "games/vesperine/art/shot10.jpg",
+          "Doctor Press, and a key on somebody's desk"
+        ],
+        [
+          "games/vesperine/art/shot11.jpg",
+          "Orsolya, asleep at the roots of The Night Dome"
+        ],
+        [
+          "games/vesperine/art/shot12.jpg",
+          "Climbing the Great Vine with the frost coming up below"
+        ]
+      ],
+      "about": [
+        "Winter came to the valley a hundred years ago and never left. Only Vesperine stayed warm. It is a glasshouse the size of a town, and its keepers save every living thing they find. They press it, they pickle it, and they never let it go.",
+        "You are Fig, a crested gecko, and you have just hatched in the bottom of a seed drawer. You can climb anything green, grow ivy, puffcaps and bridges from the right seeds, and drop your tail to send a keeper the wrong way.",
+        "Six chapters lead from the Seed Archive to the Night Dome, where the spring itself is being kept. Thirty hatchlings are waiting in bell jars along the way, one in every room."
+      ],
+      "features": [
+        "6 chapters and 30 rooms",
+        "Climb walls, and grow your own way up",
+        "A tail you can drop as a decoy",
+        "Five keepers who see, hear and reach",
+        "Chases, puzzles and two boss rooms",
+        "30 hatchlings to free",
+        "Speedrun mode with splits",
+        "An original score that turns when you are hunted",
+        "Up to 4K, with automatic resolution"
+      ],
+      "controls": [
+        [
+          "Move and climb",
+          "Left stick or D-pad",
+          "Arrows or W A S D"
+        ],
+        [
+          "Jump, hold for higher",
+          "A",
+          "Space"
+        ],
+        [
+          "Bite: grab, pull, plant",
+          "X",
+          "E"
+        ],
+        [
+          "Drop your tail",
+          "Y",
+          "Q"
+        ],
+        [
+          "Creep, and cling in the wind",
+          "B or RB",
+          "Shift"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, story, places, levels, creature, plants, surfaces, music and sounds are original and made in code. The keepers' bodies and clothes are shaped from MakeHuman (CC0), and they walk with motion from the CMU Graphics Lab Motion Capture Database. The score is played by GeneralUser GS. 3D graphics by three.js (MIT). The Federo and Alegreya Sans typefaces are under the SIL Open Font License 1.1.",
+      "readme": "Climb, hide and grow your way out of a giant winter glasshouse as a small gecko, across 6 chapters and 30 rooms"
     }
   ]
 }

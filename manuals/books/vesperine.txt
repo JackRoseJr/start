@@ -1,0 +1,86 @@
+logo VESPERINE
+code vesp
+band #cf6a3c
+frame #2f6b56
+deep #123129
+icon leaf
+save The game saves at the start of every room, in this browser.
+warn The picture shakes when a keeper walks. Turn Camera shake down in Settings.
+= story The House That Kept Things
+Winter came to the valley a hundred years ago, and it never left.
+Only Vesperine stayed warm. It is a glasshouse the size of a town, and its keepers save every living thing they find.
+They press it. They pickle it. They never, ever let it go.
+And in the bottom of a drawer in the Seed Archive, somebody small has just woken up.
+" Drawer 9-417. Do not water.
+= quest Out Through the Roof
+fig 0 right
+You are **Fig**, a crested gecko. Get to the end of each room without being caught, and climb to the top of the house.
+Somebody has been keeping the spring in there. It would like to go home.
+Every room also hides **one hatchling** under a bell jar. There are 30.
+$ Nothing here can be fought. Hide, climb, grow something, or run.
+# Before You Start
+| Choose | For |
+| Continue | The last room you reached |
+| New story | The first drawer again |
+| Chapters | Any chapter you have opened, and the hatchlings you have found |
+| Speedrun | All six chapters against the clock, with splits |
+| Settings | Picture, sound, shake and hints |
+## Settings
+Resolution goes up to 4K, and Match my screen lowers itself if the picture stutters. If it still does, set Graphics to Medium or Low.
+# Viewing the Screen
+screen 0 The Seed Archive.
+1 49,82 Fig: You.
+2 63,20 Keeper: Watch which way he is facing.
+3 25,55 Table: No hand can reach you underneath.
+4 92,82 Bell jar: A hatchling. Bite to free it.
+A small flower opens above a keeper who has noticed you. When it turns red, run.
+# Using the Controller
+controls
+& Move and climb: Run into anything green to climb it, then press up.
+& Jump, hold for higher: You can also jump off a wall.
+& Bite: grab, pull, plant: One button for seeds, levers, wheels, crates and jars.
+& Drop your tail: It grows back by itself in a while.
+& Creep, and cling in the wind: Slow, but silent.
+# Your Tail
+Drop it and it wriggles for nine seconds.
+- It fools a keeper, who will come and look.
+- It is heavy enough to hold down a brass plate.
+- Eat a purple fig and it grows back at once.
+# Things That Grow
+Carry a seed to a pot of loam with sparks of the same color. Some pots want water or sunlight as well.
+| Seed | Sparks | Becomes |
+| Ivy | Green | A wall you can climb |
+| Puffcap | Red | A mushroom that throws you upward |
+| Bridgeleaf | Blue | Leaves across a gap |
+| Sunbulb | Gold | A warm light, which some people hate |
+fig 1
+# Things That Help
++ crate Crate: Push it, or hold Bite to pull it.
++ gear Lever and wheel: Some levers only hold for a few seconds.
++ mirror Mirror: Turn it to send the sunlight on.
++ honey Nectar: Bees follow whoever is carrying it.
++ cloud Smoke: Bees doze in it. Nobody can see through it.
++ fire Stove: Geckos freeze. Go from warm place to warm place.
+# The Keepers
+@ sprout Dibble: He pots everything. His hearing is very good.
+@ tree The Shearsman: He keeps everything the proper size. He has long legs.
+@ bee Madam Smoke: She has not slept since the queen stopped singing.
+@ flower Doctor Press: He is very careful with his specimens.
+@ moon Orsolya: She has been asleep at the roots for a hundred years. She cannot bear the sun.
+! A keeper never leaves his own patch. Get past the end of it and he gives up.
+# The Six Chapters
+| Chapter | Look out for |
+| The Seed Archive | Learning to climb, plant and hide |
+| The Potting Rooms | Water that rises, and the first chase |
+| The Palm Court | Leaves that sag and planks that fall |
+| The Apiary | Bees, honey, and a very large hive |
+| The Preservery | Cold floors and flower presses |
+| The Night Dome | Everything so far, and one thing more |
+fig 10
+# Hints From the Gardener
+- Running makes noise. So does landing from high up.
+- Wait until a keeper turns to his bench, then go.
+- Pull a cord to make a racket somewhere else.
+- Lily pads sink and big leaves sag. Do not stand and think on one.
+- A crate under a press holds it up.
+- When the wind gets up, hold Creep and cling on.
