@@ -7691,6 +7691,70 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The story, chapters, creatures, music and sounds are original and made in code. Stone, plants, statues and lamps are scans from Poly Haven and ambientCG (CC0). Wren and the guardians are shaped from the MakeHuman base mesh (CC0). Movement comes from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. 3D graphics by three.js (MIT). The IM Fell Double Pica SC and Alegreya Sans typefaces are under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "farm",
+      "title": "Farm",
+      "path": "games/farm/index.html",
+      "manual": "manuals/books/farm.txt",
+      "exit": "own",
+      "tagline": "Take over a weedy farm at the end of the lane, and bring a whole valley back to one table.",
+      "kind": "game",
+      "categories": ["Life sims"],
+      "keywords": ["farm", "farming", "crops", "animals", "seasons", "fishing", "mining", "cooking", "crafting", "festivals", "friendship", "marriage", "pony", "pets", "turn-based", "weather", "3D", "isometric", "cozy", "story", "offline"],
+      "genres": ["Farming", "Life sim", "Role-playing"],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": ["Controller", "Keyboard", "Mouse", "Touch"],
+      "cover": "games/farm/art/cover.jpg",
+      "spine": {"bg": "#d8401f", "ink": "#fff3d6", "font": "games/farm/fonts/shrikhand-latin-400-normal.woff2", "size": 1.3},
+      "hero": "games/farm/art/hero.jpg",
+      "shots": [
+        ["games/farm/art/shot1.jpg", "High summer, and everything is ready at once"],
+        ["games/farm/art/shot2.jpg", "An autumn evening in Little Tarry, and the Long Table"],
+        ["games/farm/art/shot3.jpg", "The tenth floor of the mine belongs to Old Stamper"],
+        ["games/farm/art/shot4.jpg", "Eighteen places to walk to, and the valley changes with the season"],
+        ["games/farm/art/shot5.jpg", "Landing a pike in the Crossed Wood"],
+        ["games/farm/art/shot6.jpg", "It is raining, so everybody is in"],
+        ["games/farm/art/shot7.jpg", "Fifty-one neighbours to get to know"],
+        ["games/farm/art/shot8.jpg", "Somebody said yes"]
+      ],
+      "about": [
+        "At the end of the lane there is a farm with nobody in it. Every spring the postmaster knocks, in case. This spring, you open the door. There are weeds, rocks and a good red box to post your turnips in.",
+        "Dig, plant and water 38 crops through four seasons. Raise hens, cows, sheep, llamas and one peacock too many. Fish by the hour and the weather, dig forty floors down for ore, cook, make jam, cheese and cloth, and have a barn built. Rain waters the field for you, snow settles on the roofs, and something small is after your cabbages.",
+        "Fifty-one people live in the valley. They have jobs, birthdays, favourite things and somewhere to be at three in the afternoon. Bring them presents, keep your promises, dance badly at the Topiary Ball, and perhaps marry one of them. Friends will come with you for the day, which is as well, because the mine has teeth. Fights take turns, and a well-timed press makes every hit and block count.",
+        "In the square there is a long table with ten empty places. Lay a place and a road opens: to a desert, a town that moves, a palace in the clouds. Lay all ten, and winter's last supper is one you will remember."
+      ],
+      "features": [
+        "38 crops and six fruit trees",
+        "Four seasons, with weather, day and night",
+        "18 places to visit",
+        "10 farmers to choose from",
+        "10 kinds of farm animal, six pets and a pony",
+        "51 neighbours with friendship, presents and birthdays",
+        "Courting, a wedding and married life",
+        "Eight festivals",
+        "A 40-floor mine and a volcano under it",
+        "Over 100 kinds of foe, with timed hits and blocks",
+        "23 kinds of fish",
+        "Cooking, crafting, sprinklers and machines",
+        "A story with an ending, and no last day",
+        "Long, normal or short days",
+        "Saves every night",
+        "Works offline"
+      ],
+      "controls": [
+        ["Move", "Left stick or D-pad", "W A S D or arrows"],
+        ["Use what you are holding", "A", "Space, Z or click"],
+        ["Talk, pick, open, go in", "B or X", "E, X or Enter"],
+        ["Choose from the belt", "LB and RB", "1 to 0, Q and R, or the wheel"],
+        ["Eat what you are holding", "", "F"],
+        ["Jump", "LT or RT", "Shift or J"],
+        ["Pause", "Start", "Esc or P"],
+        ["Open the bag", "Y", "M or Tab"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. It shares its cast, creatures, engine and recorded music with Post, and needs the games/post folder beside it. 3D drawing uses three.js (MIT). The Shrikhand, Cabin, Hammersmith One and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
+      "readme": "A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, festivals, 51 neighbours and a table to fill"
     }
   ]
 }
