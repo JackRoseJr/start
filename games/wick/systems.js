@@ -131,6 +131,8 @@ async function options() {
     const i = await choose({ title: 'Options', at, cancel: true, items: rows.map(r => ({ label: r[0], note: r[1], tip: r[2] || ' ' })) }); if (i < 0) return; at = i; await rows[i][3]();
   }
 }
+// The View key on a phone steps the camera without a trip to the settings.
+addEventListener('phone:view', () => { S.opts.cam = (S.opts.cam + 1) % 3; camWant = zoomed(); });
 function applyOpts() { document.body.classList.toggle('bigtext', !!S.opts.big); document.body.classList.toggle('hicon', !!S.opts.ring); Snd.vol(S.opts.mv, S.opts.sv); camWant = zoomed(); $('fps').hidden = !S.opts.fps; wantQuality(); }
 async function partyPage() {
   let at = 0; for (; ;) {

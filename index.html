@@ -269,7 +269,7 @@ function filmStart(g) {
   if (b) b.addEventListener('click', () => { if (v.paused) { $('film').scrollIntoView({ block: 'nearest' }); load(n, v.currentTime || 0, true); } else v.pause(); });
 }
 // On a phone, say what its own controls do before listing the controller's.
-const phoneKeys = g => { const d = (window.PHONE_DECKS || {})[g.id] || {}, l = [...(d.aim ? [d.aim] : []), ...(d.keys || []), ...(d.more || [])].map(k => k[1].toLowerCase()); return l.length ? `<p>On this phone the controls sit below the picture, or on both sides of it when you turn the phone: ${d.move === 'steer' ? 'a steering bar' : d.move === 'stick' ? 'a stick' : 'arrows'}, and keys for ${esc(l.slice(0, -1).join(', '))}${l.length > 1 ? ' and ' : ''}${esc(l[l.length - 1])}.${d.look ? ' Swipe across the picture to look around.' : ''}</p>` : ''; };
+const phoneKeys = g => { const d = (window.PHONE_DECKS || {})[g.id] || {}, l = [...(d.aim ? [d.aim] : []), ...(d.keys || []), ...(d.more || [])].map(k => k[1].toLowerCase()); return l.length ? `<p>On this phone the controls sit below the picture, or on both sides of it when you turn the phone: ${d.move === 'steer' ? 'a steering bar' : d.move === 'stick' ? 'a stick' : 'arrows'}, and keys for ${esc(l.slice(0, -1).join(', '))}${l.length > 1 ? ' and ' : ''}${esc(l[l.length - 1])}.${d.look2 ? ' The right stick looks around.' : d.look ? ' Swipe across the picture to look around.' : ''}</p>` : ''; };
 function page(id) {
   const g = state.games.find(x => x.id === id); if (!g) return home(); state.cur = id; const r = rec(id);
   const row = state.games.filter(x => kindOf(x) === kindOf(g)).sort(byName), at = row.indexOf(g), from = Math.max(0, Math.min(at - 3, row.length - 7));

@@ -28,6 +28,7 @@
 #phone .p-tools .p-key{height:40px;flex:1 1 0;border-radius:9px;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 20%,transparent);flex-direction:row;font-size:13px;padding:0 6px}
 #phone .p-tools .p-key b{font-size:13px;font-weight:600}#phone .p-tools .p-key.on{background:var(--ink)}
 #phone .p-tools .p-key.p-ic{flex:0 0 44px}
+#phone .p-next{gap:6px}#phone .p-next svg{width:16px;height:16px;flex:none}#phone .p-tools .p-prev{flex:0 0 34px;border-radius:9px 0 0 9px;margin-right:-7px}#phone .p-tools .p-prev svg{width:14px;height:14px}#phone .p-prev+.p-next{border-radius:0 9px 9px 0;gap:4px}#phone .p-prev+.p-next svg{width:14px;height:14px}
 
 #phone .p-keys{display:grid;gap:8px;width:100%;height:100%;grid-template-columns:repeat(6,1fr)}
 #phone .p-keys .p-key{grid-column:span 3}
@@ -58,6 +59,14 @@
 #phone .p-tools .p-key.sure{background:var(--hot);color:var(--hotink);flex:0 0 74px;box-shadow:none}
 
 #phone .p-turn{display:none}
+/* Two sticks, with the keys in a row above them */
+#phone.p-two .p-side>.p-keys{flex:none;height:54px;grid-template-rows:none;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}#phone.p-two .p-side>.p-keys .p-key{grid-column:auto;gap:3px;padding:2px}
+#phone.p-two .p-side>.p-keys .p-key b{font-size:14px}#phone.p-two .p-side>.p-keys .p-key i{font-size:10px}
+#phone .p-look .p-nub{display:grid;place-items:center}#phone .p-look .p-nub b{font-size:12px;font-weight:600;opacity:.8}#phone .p-look.on .p-nub{color:var(--deck)}
+#phone .p-key[data-stay].on{box-shadow:inset 0 0 0 2px var(--hot)}
+#phone:not(.is-play) .p-side>.p-keys{display:none}
+#phone.p-two .p-ctl{margin-top:auto}
+
 
 /* Upright: picture on top, controls below */
 @media (orientation:portrait){
@@ -68,6 +77,7 @@
   #phone .p-ctl{height:var(--ctl,184px);flex:none}
   #phone:not(.is-play) .p-ctl{display:none}#phone:not(.is-play) .p-side{padding-top:6px;padding-bottom:max(6px,var(--safe-b))}
   #phone:not(.is-play) .p-tools .p-more{display:none}
+  #phone.p-two{--ctl:152px!important}#phone.p-two .p-side{gap:10px}#phone.p-two .p-well{width:140px;height:140px;margin:-70px 0 0 -70px}
   /* Games drawn at one fixed shape: the picture fills the width, and what is left goes above and below it like a handheld's bezel. */
   #phone.p-fixed.is-play .p-view{aspect-ratio:var(--ratio);width:100%;align-self:center}
   #phone.p-fixed.is-play{--ctl:clamp(176px,29vh,250px)!important}
@@ -98,6 +108,8 @@
   #phone .p-steer .p-well{height:76px;margin:0;bottom:16px}#phone .p-steer .p-nub{width:54px;height:60px;margin:0 0 0 -27px;bottom:24px;gap:8px}
   #phone .p-stack .p-keys.p-row{height:44px!important}#phone .p-aim .p-well{left:50%}
   #phone .p-arrows{inset:auto 0 6px;height:min(100%,128px)}#phone .p-arrows.p-four{height:min(100%,150px)}
+  #phone.p-two .p-side{gap:8px}#phone.p-two .p-side>.p-keys{height:auto;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-rows:46px}#phone.p-two .p-side>.p-keys .p-key:last-child:nth-child(odd){grid-column:1/-1}#phone.p-two .p-side>.p-keys .p-key b{font-size:12.500px}
+  #phone .p-tools .p-ic:has(+.p-prev){flex:1 1 100%}#phone .p-tools .p-prev{flex:0 0 34px}#phone .p-tools .p-prev+.p-next{flex:1 1 40%}#phone .p-tools .p-ic+.p-next svg{display:none}
   /* In menus the rails shrink to the notch, and one holds the way back. */
   #phone:not(.is-play){grid-template-columns:max(var(--safe-l),52px) minmax(0,1fr) var(--safe-r)}
   #phone:not(.is-play) .p-ctl,#phone:not(.is-play) .p-side.p-r,#phone:not(.is-play) .p-tools .p-more{display:none}

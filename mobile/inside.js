@@ -96,6 +96,8 @@ ${conf.css || ''}`;
   };
   // A key on the deck can stand in for a button the game draws on its picture.
   host.click = sel => { for (const e of document.querySelectorAll(sel)) if (e.click) { e.click(); return; } };
+  host.say = name => dispatchEvent(new Event(name));
+  host.wheel = by => { const c = at(innerWidth / 2, innerHeight / 2); c.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, view: window, deltaY: by, clientX: innerWidth / 2, clientY: innerHeight / 2 })); };
   host.key = (code, down) => {
     let doc = document, win = window; if (conf.frame) try { const f = document.querySelector(conf.frame); if (f && f.contentDocument && f.contentDocument.body) { doc = f.contentDocument; win = f.contentWindow; } } catch (e) { /* not ours to reach */ }
     const k = /^Key/.test(code) ? code.slice(3).toLowerCase() : /^Digit/.test(code) ? code.slice(5) : { Space: ' ', ShiftLeft: 'Shift', ControlLeft: 'Control', BracketLeft: '[', BracketRight: ']', Slash: '/', Semicolon: ';', Minus: '-', Equal: '=' }[code] || code;
