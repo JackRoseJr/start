@@ -13,55 +13,55 @@ const hex=c=>'#'+TYPE_COLORS[c].map(v=>Math.round(v*255).toString(16).padStart(2
 
 const TEMPLATE=`
 <header class="st-top">
- <div class="st-title"><span class="st-logo">▣</span><b>PRINT STUDIO</b></div>
+ <div class="st-title"><span class="st-logo">▣</span><b>Print Studio</b></div>
  <button class="st-machine" id="st-machine" title="Change machine"><span class="st-mname"></span><small class="st-mdims"></small><i>▾</i></button>
- <nav class="st-tabs"><button data-tab="prepare" class="on">PREPARE</button><button data-tab="preview">PREVIEW</button></nav>
+ <nav class="st-tabs"><button data-tab="prepare" class="on">Prepare</button><button data-tab="preview">Preview</button></nav>
  <div class="st-spacer"></div>
- <button class="st-btn" id="st-add">＋ ADD MODEL</button>
- <button class="st-btn" id="st-slice">SLICE</button>
- <button class="st-btn" id="st-save">⇩ SAVE G-CODE</button>
- <button class="st-btn st-primary" id="st-send">▶ SEND TO PRINTER</button>
+ <button class="st-btn" id="st-add">Add a model</button>
+ <button class="st-btn" id="st-slice">Slice</button>
+ <button class="st-btn" id="st-save">Save G-code</button>
+ <button class="st-btn st-primary" id="st-send">Send to printer</button>
  <button class="st-x" id="st-close" aria-label="Close Print Studio">✕</button>
 </header>
 <div class="st-body">
  <div class="st-tools" id="st-tools">
-  <button data-tool="move" class="on" title="Move (M) — drag a model on the plate"><b>✥</b><span>MOVE</span></button>
-  <button data-tool="rotate" title="Rotate (R) — drag a ring"><b>⟳</b><span>ROTATE</span></button>
-  <button data-tool="scale" title="Scale (S) — drag a corner handle"><b>⤢</b><span>SCALE</span></button>
+  <button data-tool="move" class="on" title="Move (M) — drag a model on the plate"><b>✥</b><span>Move</span></button>
+  <button data-tool="rotate" title="Rotate (R) — drag a ring"><b>⟳</b><span>Turn</span></button>
+  <button data-tool="scale" title="Scale (S) — drag a corner handle"><b>⤢</b><span>Scale</span></button>
   <i></i>
-  <button data-act="flat" title="Lay flat (L) — put the largest flat face on the plate"><b>▭</b><span>LAY FLAT</span></button>
-  <button data-act="mirx" title="Mirror left/right"><b>⇋</b><span>MIRROR X</span></button>
-  <button data-act="miry" title="Mirror front/back"><b>⇅</b><span>MIRROR Y</span></button>
+  <button data-act="flat" title="Lay flat (L) — put the largest flat face on the plate"><b>▭</b><span>Lay flat</span></button>
+  <button data-act="mirx" title="Mirror left/right"><b>⇋</b><span>Mirror X</span></button>
+  <button data-act="miry" title="Mirror front/back"><b>⇅</b><span>Mirror Y</span></button>
   <i></i>
-  <button data-act="arrange" title="Arrange all (A)"><b>▦</b><span>ARRANGE</span></button>
-  <button data-act="dup" title="Duplicate (D)"><b>⧉</b><span>COPY</span></button>
-  <button data-act="del" title="Delete (Del)"><b>✕</b><span>DELETE</span></button>
+  <button data-act="arrange" title="Arrange all (A)"><b>▦</b><span>Arrange</span></button>
+  <button data-act="dup" title="Duplicate (D)"><b>⧉</b><span>Copy</span></button>
+  <button data-act="del" title="Delete (Del)"><b>✕</b><span>Delete</span></button>
   <i></i>
-  <button data-act="undo" title="Undo (Ctrl+Z)"><b>↶</b><span>UNDO</span></button>
-  <button data-act="redo" title="Redo (Ctrl+Shift+Z)"><b>↷</b><span>REDO</span></button>
+  <button data-act="undo" title="Undo (Ctrl+Z)"><b>↶</b><span>Undo</span></button>
+  <button data-act="redo" title="Redo (Ctrl+Shift+Z)"><b>↷</b><span>Redo</span></button>
  </div>
  <div class="st-view" id="st-view">
   <canvas id="st-canvas"></canvas>
-  <div class="st-views"><button data-view="iso">ISO</button><button data-view="top">TOP</button><button data-view="front">FRONT</button><button data-view="left">LEFT</button></div>
-  <div class="st-empty" id="st-empty"><b>Your build plate is empty</b><span>Add a model from the library or import an STL file.<br>You can also drop an .stl file here.</span><div><button class="st-btn st-primary" data-open="add">＋ ADD MODEL</button></div></div>
+  <div class="st-views"><button data-view="iso">ISO</button><button data-view="top">TOP</button><button data-view="front">Front</button><button data-view="left">Left</button></div>
+  <div class="st-empty" id="st-empty"><b>Your build plate is empty</b><span>Add a model from the library or import an STL file.<br>You can also drop an .stl file here.</span><div><button class="st-btn st-primary" data-open="add">Add a model</button></div></div>
   <div class="st-warn" id="st-warn"></div>
-  <div class="st-progress" id="st-progress" hidden><div class="st-bar"><i></i></div><span></span><button class="st-btn" id="st-cancel">CANCEL</button></div>
+  <div class="st-progress" id="st-progress" hidden><div class="st-bar"><i></i></div><span></span><button class="st-btn" id="st-cancel">Cancel</button></div>
   <div class="st-layer" id="st-layer" hidden>
    <div class="st-legend" id="st-legend"></div>
    <div class="st-layerrow"><button id="st-lprev" aria-label="Previous layer">‹</button><input type="range" id="st-lslider" min="1" max="1" value="1"><button id="st-lnext" aria-label="Next layer">›</button><output id="st-lout"></output></div>
   </div>
   <div class="st-stale" id="st-stale" hidden>Preview is out of date — press SLICE</div>
-  <div class="st-hint">LEFT-DRAG ORBIT · RIGHT-DRAG PAN · SCROLL ZOOM</div>
+  <div class="st-hint">Drag to turn, right-drag to move, scroll to zoom</div>
  </div>
  <aside class="st-panel">
-  <section><h3>PLATE <em id="st-count"></em></h3><div class="st-list" id="st-list"></div></section>
-  <section id="st-objsec"><h3>MODEL</h3>
+  <section><h3>Plate <em id="st-count"></em></h3><div class="st-list" id="st-list"></div></section>
+  <section id="st-objsec"><h3>Model</h3>
    <div class="st-grid"><label>Position</label><div><input id="st-px" type="number" step="1"><input id="st-py" type="number" step="1"></div>
     <label>Rotate °</label><div><input id="st-rx" type="number" step="5"><input id="st-ry" type="number" step="5"><input id="st-rz" type="number" step="5"></div>
     <label>Size mm</label><div><input id="st-sx" type="number" step="1" min="1"><input id="st-sy" type="number" step="1" min="1"><input id="st-sz" type="number" step="1" min="1"></div>
     <label>Scale %</label><div><input id="st-pct" type="number" step="5" min="1"><label class="st-chk"><input type="checkbox" id="st-lock" checked> lock</label></div></div>
    <p class="st-dims" id="st-dims"></p></section>
-  <section><h3>PRINT SETTINGS</h3>
+  <section><h3>Print settings</h3>
    <div class="st-set"><label>Layer height</label><select data-set="layerHeight"><option value="0.12">0.12 · fine</option><option value="0.16">0.16 · detailed</option><option value="0.2" selected>0.20 · standard</option><option value="0.24">0.24 · quick</option><option value="0.28">0.28 · draft</option></select></div>
    <div class="st-set"><label>Walls</label><input data-set="walls" type="number" min="1" max="6" step="1"></div>
    <div class="st-set"><label>Top / bottom layers</label><div><input data-set="topLayers" type="number" min="0" max="12" step="1"><input data-set="bottomLayers" type="number" min="0" max="12" step="1"></div></div>
@@ -73,11 +73,11 @@ const TEMPLATE=`
   <section class="st-stats" id="st-stats"></section>
  </aside>
 </div>
-<div class="st-modal" id="st-mmachine" hidden><div class="st-card st-wide"><h2>Select your machine</h2><p>The build plate and speeds follow the printer you pick, just like a real slicer. Models are always checked against what fits in Workshop 01.</p><div class="st-machines" id="st-mgrid"></div><div class="st-card-foot"><button class="st-btn" data-close="mmachine">CLOSE</button></div></div></div>
+<div class="st-modal" id="st-mmachine" hidden><div class="st-card st-wide"><h2>Select your machine</h2><p>The build plate and speeds follow the printer you pick, just like a real slicer. Models are always checked against what fits in Workshop 01.</p><div class="st-machines" id="st-mgrid"></div><div class="st-card-foot"><button class="st-btn" data-close="mmachine">Close</button></div></div></div>
 <div class="st-modal" id="st-madd" hidden><div class="st-card"><h2>Add a model</h2>
  <div id="st-lib"></div>
- <div class="st-import"><button class="st-btn st-primary" id="st-import">⇪ IMPORT STL FILE…</button><input type="file" id="st-file" accept=".stl,model/stl,application/sla" hidden><span>Binary or ASCII STL. Z is treated as up.</span></div>
- <div class="st-card-foot"><button class="st-btn" data-close="madd">CLOSE</button></div></div></div>`;
+ <div class="st-import"><button class="st-btn st-primary" id="st-import">Open an STL file</button><input type="file" id="st-file" accept=".stl,model/stl,application/sla" hidden><span>Binary or ASCII STL. Z is treated as up.</span></div>
+ <div class="st-card-foot"><button class="st-btn" data-close="madd">Close</button></div></div></div>`;
 
 export function createStudio(hooks){
  let root,canvas,renderer,scene,camera,view,raf=0,isOpen=false,inited=false,color='#4f8fe0';
@@ -235,7 +235,7 @@ export function createStudio(hooks){
  }
  function buildLibrary(){
   const lib=$('#st-lib');lib.replaceChildren();
-  {const h=document.createElement('h4');h.textContent='3D SHAPES · PACK 1';const row=document.createElement('div');row.className='st-libgrid';
+  {const h=document.createElement('h4');h.textContent='3D shapes, pack 1';const row=document.createElement('div');row.className='st-libgrid';
    const b=document.createElement('button');b.textContent='Open 3D Shapes Pack 1 (1900 models: shapes, screws, bolts, washers, allen keys, springs, gears, cogs, pipes, valves, flanges, fittings, gaskets, fasteners, wood, pvc, trees, vegetables, fruit)';b.style.gridColumn='1 / -1';b.style.borderColor='#c5e07a';
    b.addEventListener('click',()=>{if(!window.ShapesPack){hooks.toast('Shapes pack not found.');return}$('#st-madd').hidden=true;window.ShapesPack.open({onPick:(m,it)=>addPackModel(m,it)})});row.append(b);lib.append(h,row)}
   for(const group of ['Print Lab','Shapes']){const h=document.createElement('h4');h.textContent=group.toUpperCase();const row=document.createElement('div');row.className='st-libgrid';
@@ -283,9 +283,9 @@ export function createStudio(hooks){
   previewLines=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true}));previewLines.frustumCulled=false;previewLines.visible=tab==='preview';scene.add(previewLines);
   const s=$('#st-lslider');s.max=p.layerCount;s.value=p.layerCount;setLayer(p.layerCount);
   $('#st-legend').innerHTML=TYPE_NAMES.map((n,i)=>`<span><i style="background:${hex(i)}"></i>${n}</span>`).join('');
-  $('#st-stats').innerHTML=`<h3>ESTIMATE</h3><div class="st-statgrid"><div><small>PRINT TIME</small><b>${fmtDuration(result.seconds)}</b></div><div><small>FILAMENT</small><b>${(result.filamentMm/1000).toFixed(2)} m</b></div><div><small>WEIGHT</small><b>${result.grams.toFixed(1)} g</b></div><div><small>LAYERS</small><b>${result.layers}</b></div></div>`;
+  $('#st-stats').innerHTML=`<h3>Estimate</h3><div class="st-statgrid"><div><small>Print time</small><b>${fmtDuration(result.seconds)}</b></div><div><small>Filament</small><b>${(result.filamentMm/1000).toFixed(2)} m</b></div><div><small>Weight</small><b>${result.grams.toFixed(1)} g</b></div><div><small>Layers</small><b>${result.layers}</b></div></div>`;
  }
- function setLayer(L){const p=result?.preview;if(!p||!previewLines)return;L=clamp(L|0,1,p.layerCount);previewLines.geometry.setDrawRange(0,p.layerEnd[L-1]);$('#st-lout').textContent='LAYER '+L+' / '+p.layerCount+' · '+(L*settings.layerHeight).toFixed(2)+' mm'}
+ function setLayer(L){const p=result?.preview;if(!p||!previewLines)return;L=clamp(L|0,1,p.layerCount);previewLines.geometry.setDrawRange(0,p.layerEnd[L-1]);$('#st-lout').textContent='Layer '+L+' / '+p.layerCount+' · '+(L*settings.layerHeight).toFixed(2)+' mm'}
  async function ensureSliced(){if(result&&!stale)return result;return runSlice()}
  function setTab(t){
   tab=t;$$('.st-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));

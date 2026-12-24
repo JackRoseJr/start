@@ -105,7 +105,7 @@ body.rec #obj{top:64px;left:40px}
 
 /* touch */
 .tbtn{position:fixed;z-index:12;display:none;width:64px;height:64px;border-radius:50%;border:1px solid rgba(236,230,212,.35);background:rgba(10,10,8,.35);font:600 13px var(--sign);letter-spacing:.12em;color:var(--letter)}
-body.touch.playing .tbtn{display:block}
+body.touch.playing .tbtn{display:block}@media(orientation:portrait){body.touch.playing #sub{bottom:230px}}
 #tUse{right:28px;bottom:120px;width:84px;height:84px}#tUse.ready{border-color:var(--mustard);color:var(--mustard)}
 #tLight{right:124px;bottom:40px}#tPause{right:20px;top:20px;width:48px;height:48px}
 #stick{position:fixed;z-index:12;display:none;width:100px;height:100px;border-radius:50%;border:1px solid rgba(236,230,212,.3);pointer-events:none}

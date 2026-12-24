@@ -13,8 +13,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let O = {}, root, box, btn, open = false, cur, cx = 0, cy = 0, padSeen = false, lastPad = 0;
 
 const CSS = `
-#sd-btn{position:fixed;z-index:2147482000;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.22);background:rgba(12,15,19,.78);color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:0!important;-webkit-tap-highlight-color:transparent}
-#sd-btn:hover,#sd-btn:focus-visible{background:var(--sd);color:#101214;outline:none}
+#sd-btn{position:fixed;z-index:2147482000;width:44px;height:44px;padding:0;border:0;background:var(--sd-btn,rgba(12,15,19,.78));color:var(--sd-btn-ink,#fff);cursor:pointer;display:grid;place-items:center;border-radius:0!important;-webkit-tap-highlight-color:transparent}
+#sd-btn:hover{filter:brightness(1.15)}#sd-btn:focus-visible{outline:3px solid var(--sd-btn-ink,#fff);outline-offset:-5px}
 #sd-btn svg{width:20px;height:20px;display:block}
 #sd{position:fixed;inset:0;z-index:2147482500;display:none;background:linear-gradient(90deg,rgba(7,9,12,.95) 0,rgba(7,9,12,.88) 420px,rgba(7,9,12,.45));color:#f2f3f5;font:16px/1.4 "Barlow","Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
 #sd.on{display:block}
@@ -36,11 +36,11 @@ const CSS = `
 #sd th{color:#a9b0b8;font-weight:600}
 #sd .cr{font-size:13px;color:#a9b0b8;margin-top:18px;padding-left:17px}
 #sd-cur{position:fixed;left:0;top:0;z-index:2147483600;width:26px;height:26px;margin:-4px 0 0 -4px;pointer-events:none;display:none;filter:drop-shadow(0 1px 3px #000)}
-#sd-tip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;background:rgba(10,12,15,.92);color:#fff;font:600 14px/1.35 system-ui,sans-serif;padding:9px 14px;border-left:3px solid var(--sd);max-width:min(640px,92vw);pointer-events:none;opacity:0;transition:opacity .25s}
+#sd-tip{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;background:rgba(10,12,15,.92);color:#fff;font:600 14px/1.35 system-ui,sans-serif;padding:9px 14px;max-width:min(640px,92vw);pointer-events:none;opacity:0;transition:opacity .25s}
 #sd-tip.on{opacity:1}
 #sd-pick{position:fixed;inset:0;z-index:2147483100;display:none;place-items:center;background:rgba(5,7,9,.72)}
 #sd-pick.on{display:grid}
-#sd-pick>div{width:min(520px,94vw);max-height:82vh;overflow:auto;background:#14181d;border-top:3px solid var(--sd);padding:8px}
+#sd-pick>div{width:min(520px,94vw);max-height:82vh;overflow:auto;background:#14181d;padding:8px}
 #sd-pick button{display:block;width:100%;text-align:left;background:none;border:0;color:#eef0f2;font:600 16px/1.3 system-ui,sans-serif;padding:10px 12px;cursor:pointer}
 #sd-pick button[aria-selected=true]{color:var(--sd)}#sd-pick button:hover,#sd-pick button:focus-visible{background:rgba(255,255,255,.12);outline:none}
 #sd-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2147483500;transition:opacity .45s}

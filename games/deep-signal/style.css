@@ -23,3 +23,5 @@ body{font:400 13px/1.55 'Martian Mono',ui-monospace,monospace;color:#d6efe7;back
 #near{position:absolute;inset:0;box-shadow:inset 0 0 140px var(--r);opacity:0}
 .kit-toast{font-size:15px;line-height:1.5;color:#f2fffb;background:#020507b8;padding:10px 16px}
 .kit-pads button{font:700 13px 'Martian Mono',monospace;border-color:var(--c)}
+:root{--sd-btn:#02110c;--sd-btn-ink:#58ffd0}
+.kit-touch #goal{top:84px}.kit-touch #slate{top:158px}@media(max-width:640px){.kit-touch .kit-toast{bottom:auto;top:300px}}.kit-screen button small{font-size:12px}

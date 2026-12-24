@@ -64,10 +64,13 @@ window.PHONE_DECKS = (() => {
     css: '#clock{right:auto!important;width:auto!important}#clock .t{padding:7px 10px!important}#gold{top:var(--st)!important;left:auto!important;right:var(--sr)!important;height:34px!important}#goal{top:calc(var(--st) + 44px)!important}#say,#look{bottom:calc(var(--sb) + 96px)!important}' },
   'wick': { move: 'stick', keys: [['X', 'Bonk'], ['A', 'Jump'], ['RT', 'Run']], play: '#hud,#fight', menu: '#choice.start,#map,#credits,#code', hide: '#pad,#btnA,#btnB,#btnM' },
   'post': { move: 'stick', keys: [['A', 'Jump'], ['B', 'Talk']], more: [['Y', 'Bag']], play: '#hud,#fight', menu: '#title,#sheets>*', hide: '#touch,#pauseBtn,#menuBtn' },
+  'farm': { move: 'stick', keys: [['A', 'Use'], ['B', 'Talk'], ['RT', 'Jump']], more: [['LB', 'Last'], ['RB', 'Next'], ['Y', 'Bag']], play: '#hud', menu: '#title,#sheets>*', hide: '#touch,#pauseBtn,#menuBtn' },
+  'charlie-west': { move: 'stick', look: 'stick', keys: [['RT', 'Gas or hit'], ['A', 'Jump or slide'], ['Y', 'Get in'], ['X', 'Talk'], ['LT', 'Brake or aim'], ['B', 'Run']], more: [['RIGHT', 'View'], ['SELECT', 'Map'], ['LB', 'Swap'], ['UP', 'Fares']],
+    play: (w, d, any) => d.body.dataset.mode === 'play' && !any('#menu,#mini'), hide: '#touch', css: '.touch #br{bottom:12px!important}.touch #tr{top:12px!important}' },
   'first-warm-rain': { move: 'stick', look: 'stick', keys: [['A', 'Lunge'], ['X', 'Lie flat'], ['LB', 'Last leader'], ['RB', 'Next leader']], more: [['SELECT', 'View']], play: '#hud', menu: '#panel.on', hide: '.tc,#stick,#tb' },
   'tumblefell': { move: 'stick', look: 'stick', keys: [['A', 'Jump'], ['X', 'Act'], ['UP', 'Brace high'], ['DOWN', 'Brace low']], more: [['Y', 'Auto battle']], play: '#hud,#bt', menu: '.scr', hide: '#stick,#tb,#br,#mbtn' },
   'seven-lanterns': { move: 'stick', look: 'stick', keys: [['A', 'Jump'], ['X', 'Use'], ['RT', 'Fire'], ['B', 'Dodge'], ['LT', 'Flare']], more: [['Y', 'Heal'], ['SELECT', 'Map']] },
-  'unrung-bell': { move: 'stick', keys: [['X', 'Strike'], ['A', 'Use'], ['B', 'Roll'], ['LB', 'Tool 1'], ['LT', 'Tool 2']], more: [['Y', 'Tonic'], ['SELECT', 'Gear'], ['RB', 'Style']], hide: '#tools,#pad' },
+  'unrung-bell': { ratio: 1.6, css: '.touch #game{width:min(100vw,calc(100vh*1.6))!important}', move: 'stick', keys: [['X', 'Strike'], ['A', 'Use'], ['B', 'Roll'], ['LB', 'Tool 1'], ['LT', 'Tool 2']], more: [['Y', 'Tonic'], ['SELECT', 'Gear'], ['RB', 'Style']], hide: '#tools,#pad' },
   'river-turns': { move: 'stick', keys: [['A', 'Use'], ['X', 'Strike'], ['B', 'Dodge'], ['Y', 'Skill']], more: [['LB', 'Next skill'], ['LT', 'Bag'], ['SELECT', 'Map']], play: '#hud', menu: '#screen,#panel,#levelIntro', hide: '#touch' },
   'lockdown': { ratio: 16 / 9, wide: true, move: 'stick', keys: [['A', 'Use'], ['X', 'Throw'], ['B', 'Crouch'], ['RT', 'Run'], ['LT', 'Light']], more: [['UP', 'Jump'], ['RB', 'Switch'], ['Y', 'Journal']], hide: MM },
   'doing-time': { ratio: 16 / 9, wide: true, move: 'stick', look: 'stick', keys: [['A', 'Use'], ['X', 'Punch'], ['B', 'Block'], ['Y', 'Pockets'], ['RT', 'Run']], more: [['SELECT', 'Camera'], ['R3', 'Clock']], hide: MM },
@@ -80,7 +83,7 @@ window.PHONE_DECKS = (() => {
   'walk-in-the-woods': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['R3', 'Photo']], more: [['RB', 'Style'], ['Y', 'Next place']], menu: '#start,#pause,#maker,#bp,#help', hide: '#joy,#btns' },
   'steeped-500-doors': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['X', 'Light'], ['LB', 'Run']], more: [['Y', 'To do']], play: '#dot', menu: '.overlay.on,#note', hide: '.tbtn,#stick' },
   'hollowbrook-library': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['X', 'Read']], more: [['RB', 'Map'], ['UP', 'Travel'], ['k:KeyF', 'Light']], play: '#status', menu: '#panel,#start,#splash,#sel', hide: '#mob', hidePlay: SD },
-  'calculator-museum': { move: 'stick', look: 'stick', keys: [['A', 'Pick up'], ['RT', 'Press'], ['B', 'Put down']], more: [['X', '2nd'], ['Y', 'Alpha'], ['SELECT', 'Flat']], play: '#hall', hide: '#hallStick,#hallTouchPick', hidePlay: SD },
+  'calculator-museum': { move: 'stick', look: 'stick', keys: [['A', 'Pick up'], ['RT', 'Press'], ['B', 'Put down']], more: [['X', '2nd'], ['Y', 'Alpha'], ['SELECT', 'Flat']], play: '#hall', hide: '#hallStick,#hallTouchPick,#hallPad', hidePlay: SD },
   'night-keeper': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['k:KeyF', 'Light']], more: [['k:KeyI', 'Bag'], ['k:KeyC', 'Call pets']], play: '#hud', menu: '#menu,#panel,#loading', hide: '#touch-btns' },
   'kept': { move: 'stick', look: 'stick', keys: [['A', 'Use'], ['B', 'Light']], more: [['Y', 'Pets'], ['k:KeyB', 'Store'], ['k:KeyJ', 'Journal']], play: '#hud', menu: '#menu,#ui>*,#loading', hide: '.touch' },
 
@@ -113,6 +116,7 @@ window.PHONE_DECKS = (() => {
   'play-something': { noDeck: true }, 'quiet-within': { noDeck: true }, 'critter-haven': { noDeck: true }, 'petverse': { noDeck: true }, 'zoo-garden': { noDeck: true }, 'pocket-paws': { noDeck: true }, 'pawprint': { noDeck: true }, 'hollow-paws': { noDeck: true }
   };
   const C = {
+    'charlie-west': '#181112 #332526 #f5edee #f39f2e #1a1105 #0e0a0a',
     'wanderkith': '#181713 #333129 #f5f3ed #d1c86e #1a180d #0e0d0b',
     'lantern-row': '#181116 #332430 #f5edf3 #d16961 #ffffff #0e0a0d',
     'ember-sky': '#181411 #332c26 #f5f1ed #d19155 #1a120a #0e0c0a',
@@ -202,7 +206,8 @@ window.PHONE_DECKS = (() => {
     'frankensteins-monster': '#121318 #272933 #edeff5 #d19b53 #1a130a #0a0b0e',
     'last-warm-thing': '#181610 #332f24 #f5f3ed #d1a05b #1a130b #0e0d09',
     'tumblewick': '#181713 #333128 #f5f3ed #d48741 #1a1008 #0e0d0b',
-    'seven-lanterns': '#181010 #332423 #f5eeed #e04e3c #ffffff #0e0a09'
+    'seven-lanterns': '#181010 #332423 #f5eeed #e04e3c #ffffff #0e0a09',
+    'farm': '#181711 #333226 #f5f4ed #d29646 #1a1209 #0e0e0a'
   };
   for (const k in C) (D[k] = D[k] || { noDeck: true }).c = C[k].split(' ');
   return D;

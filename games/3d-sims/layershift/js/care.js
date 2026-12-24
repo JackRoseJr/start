@@ -8,7 +8,7 @@ function unitPos(i){const cfg=G.farmCfg&&G.farmCfg();if(!cfg||!S.units)return nu
 G.unitPos=unitPos;
 /* ---- walk-up prompt ---- */
 let prompt=null,near=-1;
-function ensurePrompt(){if(prompt)return prompt;prompt=document.createElement('div');prompt.id='walkprompt';prompt.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#10141aee;border:1px solid #ff8a2b;color:#e6ebf2;border-radius:12px;padding:9px 16px;z-index:30;display:none;font:14px system-ui;text-align:center;pointer-events:none';document.body.appendChild(prompt);return prompt}
+function ensurePrompt(){if(prompt)return prompt;prompt=document.createElement('div');prompt.id='walkprompt';prompt.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#e6ebe7f7;border:1px solid #ff8a2b;color:#1b2420;border-radius:12px;padding:9px 16px;z-index:30;display:none;font:14px system-ui;text-align:center;pointer-events:none';document.body.appendChild(prompt);return prompt}
 function scan(){
  if(!S.units||!G.cam){if(prompt)prompt.style.display='none';near=-1;return}
  const c=G.cam;if(c.z>-2.6||S.panel){ensurePrompt().style.display='none';near=-1;return}
@@ -27,13 +27,13 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
 /* ---- multicam ---- */
 let ov=null,timer=null,ti=0;
 function build(){
- ov=document.createElement('div');ov.id='multicam';ov.style.cssText='position:fixed;inset:0;background:#0a0d12f2;z-index:60;display:none;flex-direction:column;font:13px system-ui;color:#e6ebf2';
+ ov=document.createElement('div');ov.id='multicam';ov.style.cssText='position:fixed;inset:0;background:#0a0d12f2;z-index:60;display:none;flex-direction:column;font:13px system-ui;color:#1b2420';
  ov.innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #2b3544"><b style="font-size:16px;color:#ff8a2b;letter-spacing:.1em">MULTICAM</b><span id="mc-sub" style="color:#8d9aae"></span><span style="flex:1"></span><button class="btn" id="mc-batch">Start sliced job on all ready</button><button class="btn" id="mc-close">Close (V)</button></div><div id="mc-grid" style="flex:1;overflow:auto;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));align-content:start"></div>';
  document.body.appendChild(ov);$('#mc-close').onclick=toggleCam;$('#mc-batch').onclick=()=>{G.batchRun&&G.batchRun()}}
 function fill(){
  const gr=$('#mc-grid');gr.innerHTML='';
  S.units.forEach((u,i)=>{const d=document.createElement('div');d.style.cssText='background:#171d26;border:1px solid #2b3544;border-radius:10px;overflow:hidden;cursor:pointer';
-  d.innerHTML='<canvas width="320" height="180" style="width:100%;display:block;background:#10141a"></canvas><div style="padding:6px 10px"><b>Unit '+(i+1)+'</b> <span style="color:#8d9aae">'+u.mc.name+'</span><div class="mc-st" style="margin-top:2px"></div><div style="height:4px;background:#0006;margin-top:5px;border-radius:3px"><i class="mc-pr" style="display:block;height:4px;width:0;background:#2fd4c0;border-radius:3px"></i></div></div>';
+  d.innerHTML='<canvas width="320" height="180" style="width:100%;display:block;background:#10141a"></canvas><div style="padding:6px 10px"><b>Unit '+(i+1)+'</b> <span style="color:#8d9aae">'+u.mc.name+'</span><div class="mc-st" style="margin-top:2px"></div><div style="height:4px;background:#0006;margin-top:5px;border-radius:3px"><i class="mc-pr" style="display:block;height:4px;width:0;background:#0b6f66;border-radius:3px"></i></div></div>';
   d.onclick=()=>{toggleCam();G.switchUnit(i)};gr.appendChild(d)});
  $('#mc-sub').textContent=S.farmName||(G.farmCfg()?G.farmCfg().name:'')+' - click a camera to walk up to that machine'}
 function status(){
@@ -48,6 +48,6 @@ function toggleCam(){
  if(!ov)build();
  if(ov.style.display==='none'){fill();ov.style.display='flex';status();timer=setInterval(tick,90)}else{ov.style.display='none';clearInterval(timer);timer=null}}
 G.toggleMulticam=toggleCam;
-const nav=$('#nav');if(nav){const b=document.createElement('button');b.className='btn';b.id='navcam';b.style.display='none';b.innerHTML='🎥 Multicam<small>V</small>';b.onclick=toggleCam;nav.insertBefore(b,nav.firstChild);
+const nav=$('#nav');if(nav){const b=document.createElement('button');b.className='btn';b.id='navcam';b.style.display='none';b.innerHTML='Multicam<small>V</small>';b.onclick=toggleCam;nav.insertBefore(b,nav.firstChild);
  setInterval(()=>{b.style.display=S.units?'':'none'},500)}
 })(window);

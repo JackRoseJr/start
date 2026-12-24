@@ -2,6 +2,201 @@
   "library": "Game library",
   "games": [
     {
+      "id": "charlie-west",
+      "title": "Charlie West",
+      "path": "games/charlie-west/index.html",
+      "manual": "manuals/books/charlie-west.txt",
+      "claude": "https://claude.ai/artifact/EanfKqgaf7p92o642dnZ6s",
+      "exit": "own",
+      "tagline": "Drive, brawl and talk your way through Clendenin and Charleston, West Virginia, in the fall of 1986.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy",
+        "Racing"
+      ],
+      "keywords": [
+        "3D",
+        "open world",
+        "driving",
+        "sandbox",
+        "crime caper",
+        "1986",
+        "1980s",
+        "west virginia",
+        "charleston",
+        "clendenin",
+        "appalachia",
+        "taxi",
+        "racing",
+        "stunts",
+        "police chase",
+        "brawl",
+        "story",
+        "voice acting",
+        "cutscenes",
+        "first person",
+        "side missions",
+        "real maps",
+        "openstreetmap",
+        "makehuman",
+        "offline"
+      ],
+      "genres": [
+        "Open world",
+        "Driving",
+        "Action adventure"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/charlie-west/art/cover.jpg",
+      "spine": {"bg": "#3b2350", "ink": "#ffb52e", "font": "games/charlie-west/fonts/bungee.woff2"},
+      "hero": "games/charlie-west/art/hero.jpg",
+      "shots": [
+        [
+          "games/charlie-west/art/shot1.jpg",
+          "Main street in Clendenin"
+        ],
+        [
+          "games/charlie-west/art/shot2.jpg",
+          "Home, and the truck that starts it all"
+        ],
+        [
+          "games/charlie-west/art/shot3.jpg",
+          "First person, one of thirty camera views"
+        ],
+        [
+          "games/charlie-west/art/shot4.jpg",
+          "Street objects break loose, and cars dent"
+        ],
+        [
+          "games/charlie-west/art/shot5.jpg",
+          "A night shift in the taxi"
+        ],
+        [
+          "games/charlie-west/art/shot6.jpg",
+          "Dee Pruitt, on the air at Dome FM"
+        ],
+        [
+          "games/charlie-west/art/shot7.jpg",
+          "A quiet word at the bar"
+        ],
+        [
+          "games/charlie-west/art/shot8.jpg",
+          "Mountaineer Lanes, one of 33 businesses"
+        ],
+        [
+          "games/charlie-west/art/shot9.jpg",
+          "Charleston from the helicopter camera"
+        ],
+        [
+          "games/charlie-west/art/shot10.jpg",
+          "The map of Clendenin, with jobs, shops and a route"
+        ]
+      ],
+      "about": [
+        "The Number Nine mine closed on a Friday. Wade Harlan has a handshake, a hat, a blue pickup and a house in Clendenin that leaks. His sister has found him work as a driver for Opal’s Diner, down in Charleston, where a man named Sterling Vance is buying the valley one frightened shopkeeper at a time.",
+        "Both towns are built from the real street map, with the Elk and Kanawha rivers, the bridges, the hills and the fall leaves. The interstate joins them. Get in anything with wheels, or walk into 33 businesses to eat, shop, bowl, play darts, fish, work a shift or buy the place.",
+        "The story runs for 160 missions in ten chapters, told in animated, voiced scenes. There are 1,000 side missions besides, and a taxi stand if you would rather just drive people home. Hit a pole and it comes down. So does your fender."
+      ],
+      "features": [
+        "160 story missions in ten chapters",
+        "1,000 side missions of ten kinds",
+        "Clendenin and Charleston on real street maps",
+        "30 camera views, including first person",
+        "33 businesses to walk into, many of them for sale",
+        "Poles, hydrants, signs and trees that fall",
+        "Cars that dent",
+        "Taxi fares with talkative passengers",
+        "20 vehicles and six radio stations",
+        "60 hidden things to find",
+        "Saves as you go"
+      ],
+      "controls": [
+        [
+          "Move or steer",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Get in or out",
+          "Y",
+          "F"
+        ],
+        [
+          "Talk, or enter a door",
+          "X",
+          "E"
+        ],
+        [
+          "Gas and brake",
+          "RT and LT",
+          "W and S"
+        ],
+        [
+          "Handbrake, or jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Run, or nitro",
+          "B",
+          "Shift"
+        ],
+        [
+          "Punch or shoot, and aim",
+          "RT, and LT",
+          "Left and right mouse"
+        ],
+        [
+          "Change weapon, or radio",
+          "LB and RB",
+          "Q, or R"
+        ],
+        [
+          "Change camera",
+          "D-pad left and right",
+          "V, or Shift V"
+        ],
+        [
+          "Taxi fares",
+          "D-pad up",
+          "T"
+        ],
+        [
+          "Jobs list",
+          "D-pad down",
+          "Pause menu"
+        ],
+        [
+          "Look behind",
+          "Press right stick",
+          "C"
+        ],
+        [
+          "Horn or siren",
+          "Press left stick",
+          "H"
+        ],
+        [
+          "Map and pause",
+          "View and Menu",
+          "M and Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. An original story set in real places: all people and businesses in it are fictional. Roads, rivers and buildings © OpenStreetMap contributors, under the Open Database License. People are made with MakeHuman (CC0), with movement from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu). Voices are synthetic, made with Kokoro-82M (Apache License 2.0). Surfaces from ambientCG and Poly Haven (CC0), trees from EZ-Tree (MIT). 3D drawing uses three.js (MIT) and N8AO (CC0). Bungee and Barlow Condensed are under the SIL Open Font License 1.1.",
+      "readme": "An open-world caper through Clendenin and Charleston, West Virginia, in 1986, with 160 story missions, 1,000 side missions and 30 camera views"
+    },
+    {
       "id": "wanderkith",
       "title": "Wanderkith",
       "path": "games/wanderkith/index.html",
@@ -48,6 +243,7 @@
         "Touch"
       ],
       "cover": "games/wanderkith/art/cover.jpg",
+      "spine": {"bg": "#4f6b3f", "ink": "#f7f0d8", "font": "games/wanderkith/fonts/alegreya-latin.woff2", "size": 1.15},
       "hero": "games/wanderkith/art/hero.jpg",
       "shots": [
         [
@@ -186,6 +382,7 @@
         "Touch"
       ],
       "cover": "games/lantern-row/art/cover.jpg",
+      "spine": {"bg": "#6b4566", "ink": "#ffe3a8", "font": "games/lantern-row/fonts/grenze-gotisch-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/lantern-row/art/hero.jpg",
       "shots": [
         [
@@ -326,6 +523,7 @@
         "Touch"
       ],
       "cover": "games/ember-sky/art/cover.jpg",
+      "spine": {"bg": "#8a5a4a", "ink": "#ffe6bd", "font": "games/gatepost-83/fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.2},
       "hero": "games/ember-sky/art/hero.jpg",
       "shots": [
         [
@@ -436,6 +634,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard and mouse", "Touch"],
       "cover": "games/tansy-hollow/art/cover.jpg",
+      "spine": {"bg": "#2f6b3a", "ink": "#fff3c9", "font": "games/tansy-hollow/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
       "hero": "games/tansy-hollow/art/hero.jpg",
       "shots": [
         ["games/tansy-hollow/art/shot1.jpg", "A summer field, ready to pick"],
@@ -512,6 +711,7 @@
         "Touch"
       ],
       "cover": "games/wick/art/cover.jpg",
+      "spine": {"bg": "#3f3566", "ink": "#ffd9a0", "font": "games/wick/fonts/londrina-solid-latin-900-normal.woff2", "size": 1.12},
       "hero": "games/wick/art/hero.jpg",
       "shots": [
         [
@@ -676,6 +876,7 @@
         "Touch"
       ],
       "cover": "games/night-and-day/art/cover.jpg",
+      "spine": {"bg": "#1f2c5c", "ink": "#ffd35e", "font": "games/night-and-day/fonts/caprasimo.woff2"},
       "hero": "games/night-and-day/art/hero.jpg",
       "shots": [
         [
@@ -790,6 +991,7 @@
         "Touch"
       ],
       "cover": "games/lockdown/art/cover.jpg",
+      "spine": {"bg": "#4a3040", "ink": "#f3b98a", "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2", "size": 1.3},
       "hero": "games/lockdown/art/hero.jpg",
       "shots": [
         [
@@ -914,6 +1116,7 @@
         "Touch"
       ],
       "cover": "games/patch/art/cover.jpg",
+      "spine": {"bg": "#f08a1c", "ink": "#2a1230", "font": "games/patch/fonts/ranchers.woff2", "size": 1.15},
       "hero": "games/patch/art/hero.jpg",
       "shots": [
         [
@@ -1050,6 +1253,7 @@
         "Touch"
       ],
       "cover": "games/frizz/art/cover.jpg",
+      "spine": {"bg": "#1e9fb4", "ink": "#06242b", "font": "games/frizz/fonts/bagel-fat-one-latin-400-normal.woff2"},
       "hero": "games/frizz/art/hero.jpg",
       "shots": [
         [
@@ -1161,6 +1365,7 @@
       "added": "2026-12-22",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/gatepost-83/art/cover.jpg",
+      "spine": {"bg": "#3f5b74", "ink": "#ffffff", "font": "games/gatepost-83/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/gatepost-83/art/hero.jpg",
       "shots": [
         ["games/gatepost-83/art/shot1.jpg", "Through the first gate at Glen Varrow, 19 cm to spare"],
@@ -1217,6 +1422,7 @@
       "added": "2026-12-23",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/racing-world/art/cover.jpg",
+      "spine": {"bg": "#17181d", "ink": "#ff4a3a", "font": "games/racing-world/fonts/saira-extra-condensed-latin-900-normal.woff2", "size": 1.2},
       "hero": "games/racing-world/art/hero.jpg",
       "shots": [
         ["games/racing-world/art/shot1.jpg", "Up on its nose at Thunder Gulf"],
@@ -1282,6 +1488,7 @@
         "Touch"
       ],
       "cover": "games/street-illegal-rally/art/cover.jpg",
+      "spine": {"bg": "#e9e4d8", "ink": "#b3240f", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.15},
       "hero": "games/street-illegal-rally/art/hero.jpg",
       "shots": [
         [
@@ -1391,6 +1598,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/layershift/art/cover.jpg",
+      "spine": {"bg": "#22282c", "ink": "#ff8b3d", "font": "games/3d-sims/offline-fonts/dmsans-var.woff"},
       "hero": "games/3d-sims/layershift/art/hero.jpg",
       "shots": [
         ["games/3d-sims/layershift/art/shot1.jpg", "Rush Hour: a queue, a clock and one printer"],
@@ -1426,10 +1634,11 @@
       "categories": ["Work simulators"],
       "keywords": ["3d printing", "3d printer", "build", "assembly", "orders", "time-lapse", "slicer", "stl", "g-code", "filament"],
       "genres": ["Simulation", "3D printing"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printlab/art/cover.jpg",
+      "spine": {"bg": "#1d3b33", "ink": "#a8f0b4", "font": "games/3d-sims/offline-fonts/dmsans-var.woff"},
       "hero": "games/3d-sims/printlab/art/hero.jpg",
       "shots": [
         ["games/3d-sims/printlab/art/shot1.jpg", "A ribbed vase, layer by layer"],
@@ -1467,6 +1676,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/printfarm/art/cover.jpg",
+      "spine": {"bg": "#6d3418", "ink": "#ffd7b0", "font": "games/3d-sims/offline-fonts/manrope-latin-700-normal.woff2"},
       "hero": "games/3d-sims/printfarm/art/hero.jpg",
       "shots": [
         ["games/3d-sims/printfarm/art/shot1.jpg", "Nine printers and two contracts"],
@@ -1506,10 +1716,11 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/homefix3d/art/cover.jpg",
+      "spine": {"bg": "#ffc41f", "ink": "#1c1a14", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
-        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick one job"],
-        ["games/3d-sims/homefix3d/art/shot2.jpg", "A complaint, some tests and four suspects"],
+        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick a copy of the ticket"],
+        ["games/3d-sims/homefix3d/art/shot2.jpg", "A customer rings with a complaint"],
         ["games/3d-sims/homefix3d/art/shot3.jpg", "Each test costs time and narrows it down"]
       ],
       "about": [
@@ -1547,6 +1758,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/3d-sims/offcut-workshop/art/cover.jpg",
+      "spine": {"bg": "#a8743c", "ink": "#1d1006", "font": "games/3d-sims/offline-fonts/barlow-latin-700-normal.woff2"},
       "hero": "games/3d-sims/offcut-workshop/art/hero.jpg",
       "shots": [
         ["games/3d-sims/offcut-workshop/art/shot1.jpg", "The show stand: turn it, photograph it, film it"],
@@ -1587,6 +1799,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/hollowbrook-library/art/cover.jpg",
+      "spine": {"bg": "#4b1f22", "ink": "#f0dcb8", "font": "library/fonts/spectral-latin-600-normal.woff2"},
       "hero": "games/hollowbrook-library/art/hero.jpg",
       "shots": [
         ["games/hollowbrook-library/art/shot1.jpg", "Day, night, or forty other libraries"],
@@ -1628,6 +1841,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/biosim-3d/art/cover.jpg",
+      "spine": {"bg": "#0f4a52", "ink": "#d8fff2", "font": "games/biosim-3d/fonts/alegreya-sans-extrabold.woff2", "size": 1.12},
       "hero": "games/biosim-3d/art/hero.jpg",
       "shots": [
         ["games/biosim-3d/art/shot1.jpg", "Every part is numbered, with a key under the plate"],
@@ -1671,6 +1885,7 @@
       "added": "2026-12-22",
       "input": ["Mouse", "Keyboard", "Touch", "Controller"],
       "cover": "games/calculator-museum/art/cover.jpg",
+      "spine": {"bg": "#1a2f86", "ink": "#ffffff", "font": "games/calculator-museum/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/calculator-museum/art/hero.jpg",
       "shots": [
         ["games/calculator-museum/art/shot1.jpg", "Every bored student in 1978 knew this one"],
@@ -1721,6 +1936,7 @@
         "Touch"
       ],
       "cover": "games/polyglot/art/cover.jpg",
+      "spine": {"bg": "#20264f", "ink": "#f6d9c4", "font": "library/fonts/source-serif-4-latin-700-normal.woff2"},
       "hero": "games/polyglot/art/hero.jpg",
       "shots": [
         [
@@ -1775,6 +1991,7 @@
         "Touch"
       ],
       "cover": "games/bible-verses/art/cover.jpg",
+      "spine": {"bg": "#0c3a47", "ink": "#e9d9ad", "font": "games/hollow-woods/fonts/im-fell-english-latin-400-normal.woff2", "size": 1.12},
       "hero": "games/bible-verses/art/hero.jpg",
       "shots": [
         [
@@ -1822,6 +2039,7 @@
         "Touch"
       ],
       "cover": "games/acceptable-losses/art/cover.jpg",
+      "spine": {"bg": "#5a5f64", "ink": "#ffffff", "font": "games/acceptable-losses/fonts/saira-stencil-one-latin-400-normal.woff2"},
       "hero": "games/acceptable-losses/art/hero.jpg",
       "shots": [
         [
@@ -1961,6 +2179,7 @@
         "Touch"
       ],
       "cover": "games/iron-perimeter/art/cover.jpg",
+      "spine": {"bg": "#8d4526", "ink": "#ffe9d6", "font": "games/iron-perimeter/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
       "hero": "games/iron-perimeter/art/hero.jpg",
       "shots": [
         [
@@ -2067,7 +2286,7 @@
       "path": "games/dead-mile/index.html",
       "manual": "manuals/books/dead-mile.txt",
       "claude": "https://claude.ai/artifact/8BQebnAWTPACs2QFhakWnY",
-      "tagline": "Outrun a zombie horde through 58 zones, with the pack always in your rear-view mirror.",
+      "tagline": "Outrun a zombie horde through 58 zones, while more of them come at you head-on.",
       "kind": "game",
       "categories": ["Action and strategy"],
       "keywords": ["zombies", "endless runner", "running", "shotgun", "horde", "missions", "city ruins", "realistic", "3d"],
@@ -2075,7 +2294,7 @@
         "Endless runner",
         "Action"
       ],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2083,11 +2302,12 @@
         "Touch"
       ],
       "cover": "games/dead-mile/art/cover.jpg",
+      "spine": {"bg": "#0b6b43", "ink": "#ffffff", "font": "games/dead-mile/fonts/overpass-latin-800-normal.woff2"},
       "hero": "games/dead-mile/art/hero.jpg",
       "shots": [
         [
           "games/dead-mile/art/shot1.jpg",
-          "Downtown, with the horde right behind"
+          "Downtown: a horde behind, and more ahead"
         ],
         [
           "games/dead-mile/art/shot2.jpg",
@@ -2095,7 +2315,7 @@
         ],
         [
           "games/dead-mile/art/shot5.jpg",
-          "Cars left on Harbor Bridge"
+          "A brute on Harbor Bridge"
         ],
         [
           "games/dead-mile/art/shot3.jpg",
@@ -2103,7 +2323,7 @@
         ],
         [
           "games/dead-mile/art/shot10.jpg",
-          "Red Canyon"
+          "Red Canyon: slide under a leaper"
         ],
         [
           "games/dead-mile/art/shot6.jpg",
@@ -2128,15 +2348,16 @@
       ],
       "about": [
         "The horde is right behind you and it does not tire. Sprint, turn, jump and slide through a ruined city, the country around it and fifty more places, from a frozen lake to a casino floor. Stumble once and the pack closes in. Stumble again too soon and they have you.",
-        "A car mirror shows what is chasing you. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
+        "A car mirror shows what is chasing you. The ones ahead are worse. They see you, scream and sprint at you, swerve into your lane and climb over cars to get there. Some leap, so slide under them. Now and then a whole charge comes straight down the road. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
         "Collect serum to buy upgrades and four runners, each with a perk. Finish missions to raise your score multiplier, and start from any zone you have reached."
       ],
       "features": [
         "58 zones, indoors and out",
-        "Live rear-view mirror",
+        "Zombies that charge, leap and swerve at you",
+      "Live rear-view mirror",
         "Shotgun and explosions",
         "4 runners with perks",
-        "40 missions",
+        "43 missions",
         "Up to 4K, adjusts itself to your computer"
       ],
       "controls": [
@@ -2204,6 +2425,7 @@
         "Microphone"
       ],
       "cover": "games/play-along-2/art/cover.jpg",
+      "spine": {"bg": "#1d3f9c", "ink": "#ffffff", "font": "games/play-along/fonts/archivo-800-normal.woff2"},
       "hero": "games/play-along-2/art/hero.jpg",
       "shots": [
         [
@@ -2321,6 +2543,7 @@
         "Microphone"
       ],
       "cover": "games/chalktab/art/cover.jpg",
+      "spine": {"bg": "#b7c9b8", "ink": "#1d3128", "font": "games/chalktab/src/fonts/besley.woff2"},
       "hero": "games/chalktab/art/hero.jpg",
       "shots": [
         [
@@ -2434,6 +2657,7 @@
         "Microphone"
       ],
       "cover": "games/chalk-band/art/cover.jpg",
+      "spine": {"bg": "#26352e", "ink": "#f1f3ea", "font": "games/chalk-band/fonts/architects-daughter-latin-400-normal.woff2"},
       "hero": "games/chalk-band/art/hero.jpg",
       "shots": [
         [
@@ -2547,6 +2771,7 @@
         "Microphone"
       ],
       "cover": "games/backing-tracks/art/cover.jpg",
+      "spine": {"bg": "#f0953a", "ink": "#1d1a14", "font": "games/backing-tracks/fonts/patrick-hand-latin-400-normal.woff2", "size": 1.12},
       "hero": "games/backing-tracks/art/hero.jpg",
       "shots": [
         [
@@ -2660,6 +2885,7 @@
         "Microphone"
       ],
       "cover": "games/chord-charts/art/cover.jpg",
+      "spine": {"bg": "#efe8d4", "ink": "#1b1814", "font": "games/chalk-band/fonts/josefin-sans-latin-600-normal.woff2", "size": 1.05},
       "hero": "games/chord-charts/art/hero.jpg",
       "shots": [
         [
@@ -2773,6 +2999,7 @@
         "Microphone"
       ],
       "cover": "games/play-along/art/cover.jpg",
+      "spine": {"bg": "#1d2550", "ink": "#f3cc5c", "font": "games/chalk-band/fonts/abril-fatface-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/play-along/art/hero.jpg",
       "shots": [
         [
@@ -2881,6 +3108,7 @@
         "Touch"
       ],
       "cover": "games/wild-and-wonderful/art/cover.jpg",
+      "spine": {"bg": "#2e7d32", "ink": "#fff6c8", "font": "games/wild-and-wonderful/fonts/archivo.woff2"},
       "hero": "games/wild-and-wonderful/art/hero.jpg",
       "shots": [
         [
@@ -3000,6 +3228,7 @@
         "Touch"
       ],
       "cover": "games/pocket-ref/art/cover.jpg",
+      "spine": {"bg": "#f1dd4a", "ink": "#17301f", "font": "games/pocket-ref/fonts/overpass.woff2"},
       "hero": "games/pocket-ref/art/hero.jpg",
       "shots": [
         [
@@ -3055,6 +3284,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/apex-rally/art/cover.jpg",
+      "spine": {"bg": "#c4161c", "ink": "#ffffff", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.2},
       "hero": "games/apex-rally/art/hero.jpg",
       "shots": [
         ["games/apex-rally/art/shot1.jpg", "Flat out through the hills of Greece"],
@@ -3106,6 +3336,7 @@
         "Touch"
       ],
       "cover": "games/time-served/art/cover.jpg",
+      "spine": {"bg": "#17191c", "ink": "#ff9142", "font": "games/calculator-museum/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/time-served/art/hero.jpg",
       "shots": [
         [
@@ -3204,6 +3435,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Wheel", "Keyboard", "Touch"],
       "cover": "games/rally/art/cover.jpg",
+      "spine": {"bg": "#1b3fa6", "ink": "#ffffff", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.2},
       "hero": "games/rally/art/hero.jpg",
       "shots": [
         ["games/rally/art/shot1.jpg", "Over the Elk River in Clendenin"],
@@ -3257,6 +3489,7 @@
       "added": "2026-12-21",
       "input": ["Touch", "Mouse", "Keyboard", "Microphone"],
       "cover": "games/fretlab/art/cover.jpg",
+      "spine": {"bg": "#14305f", "ink": "#bfe3ff", "font": "games/fretlab/live/dm-sans-700.woff2"},
       "hero": "games/fretlab/art/hero.jpg",
       "shots": [
         ["games/fretlab/art/shot1.jpg", "Rings close on the next chord's notes before it arrives"],
@@ -3295,6 +3528,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard", "Mouse", "Touch", "Microphone"],
       "cover": "games/tabforge/art/cover.jpg",
+      "spine": {"bg": "#2d2520", "ink": "#ffb03b", "font": "games/tabforge/fonts/barlow-semi-condensed-700-normal.woff2", "size": 1.05},
       "hero": "games/tabforge/art/hero.jpg",
       "shots": [
         ["games/tabforge/art/shot1.jpg", "Stage: your part as a highway of notes"],
@@ -3338,6 +3572,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Mouse", "Touch"],
       "cover": "games/hollow-woods/art/cover.jpg",
+      "spine": {"bg": "#cfd2d1", "ink": "#101214", "font": "games/hollow-woods/fonts/im-fell-english-latin-400-normal.woff2", "size": 1.15},
       "hero": "games/hollow-woods/art/hero.jpg",
       "shots": [
         ["games/hollow-woods/art/shot1.jpg", "Lanterns bring you back when you fall"],
@@ -3379,6 +3614,7 @@
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "MIDI keyboard", "Microphone"],
       "cover": "games/music-toolkit/art/cover.jpg",
+      "spine": {"bg": "#c9c2b4", "ink": "#861a0d", "font": "games/music-toolkit/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/music-toolkit/art/hero.jpg",
       "shots": [
         ["games/music-toolkit/art/shot1.jpg", "Sixteen keys that are always in tune, with the band playing"],
@@ -3419,6 +3655,7 @@
       "added": "2026-12-21",
       "input": ["Guitar", "Microphone", "Mouse", "Touch", "Keyboard"],
       "cover": "games/fretly/art/cover.jpg",
+      "spine": {"bg": "#5a2e16", "ink": "#ffe2bd", "font": "games/fretly/fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.18},
       "hero": "games/fretly/art/hero.jpg",
       "shots": [
         ["games/fretly/art/shot1.jpg", "On stage with Amazing Grace"],
@@ -3460,6 +3697,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/inkbound/art/cover.jpg",
+      "spine": {"bg": "#f3b6cb", "ink": "#16357d", "font": "library/fonts/rubik-wet-paint-latin-400-normal.woff2"},
       "hero": "games/inkbound/art/hero.jpg",
       "shots": [
         ["games/inkbound/art/shot1.jpg", "Surfing a freshly drawn bridge"],
@@ -3503,6 +3741,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/living-rough/art/cover.jpg",
+      "spine": {"bg": "#274a78", "ink": "#ffffff", "font": "games/living-rough/fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.18},
       "hero": "games/living-rough/art/hero.jpg",
       "shots": [
         ["games/living-rough/art/shot1.jpg", "Rain on the way back from the library"],
@@ -3549,6 +3788,7 @@
       "added": "2026-12-21",
       "input": ["Mouse", "Keyboard", "Touch"],
       "cover": "games/easymix/art/cover.jpg",
+      "spine": {"bg": "#d4d2c4", "ink": "#1d1d1b", "font": "games/easymix/fonts/archivo-latin.woff2"},
       "hero": "games/easymix/art/hero.jpg",
       "shots": [
         ["games/easymix/art/shot2.jpg", "The Mixer, with the voice turned off"],
@@ -3597,6 +3837,7 @@
         "Touch"
       ],
       "cover": "games/wild/art/cover.jpg",
+      "spine": {"bg": "#56381b", "ink": "#ffd98a", "font": "games/rain-walk/fonts/national-park-latin-700-normal.woff2"},
       "hero": "games/wild/art/hero.jpg",
       "shots": [
         ["games/wild/art/shot23.jpg", "Dusk at the coke ovens. The rod shows how far the air has to rise"],
@@ -3723,6 +3964,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/oxen-free/art/cover.jpg",
+      "spine": {"bg": "#c5b06a", "ink": "#221c0a", "font": "games/oxen-free/fonts/reenie-beanie-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/oxen-free/art/hero.jpg",
       "shots": [
         ["games/oxen-free/art/shot1.jpg", "The yellow rooms. While it counts, it leaves you alone"],
@@ -3766,6 +4008,7 @@
       "added": "2026-12-21",
       "input": ["Controller", "Keyboard", "Mouse", "Touch"],
       "cover": "games/freeplay/art/cover.jpg",
+      "spine": {"bg": "#5b2a8c", "ink": "#ffcf40", "font": "games/freeplay/fonts/bungee.woff2", "size": 0.88},
       "hero": "games/freeplay/art/hero.jpg",
       "shots": [
         ["games/freeplay/art/shot1.jpg", "The Grand Lobby and its television tower"],
@@ -3815,6 +4058,7 @@
         "Touch"
       ],
       "cover": "games/ledgerwell/art/cover.jpg",
+      "spine": {"bg": "#17603f", "ink": "#ffffff", "font": "library/fonts/radio-canada.woff2"},
       "hero": "games/ledgerwell/art/hero.jpg",
       "shots": [
         [
@@ -3867,6 +4111,7 @@
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
+      "spine": {"bg": "#0d5a3f", "ink": "#ffeec2", "font": "games/play-something/src/slab.woff2"},
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, with today's quests underneath"],
@@ -3915,6 +4160,7 @@
         "Touch"
       ],
       "cover": "games/hollow-woods-2/art/cover.jpg",
+      "spine": {"bg": "#5b3a56", "ink": "#f6e2ea", "font": "games/hollow-woods-2/fonts/im-fell-double-pica-latin-400-normal.woff2", "size": 1.15},
       "hero": "games/hollow-woods-2/art/hero.jpg",
       "playthrough": {"label": "Playthrough: levels 1 to 20 of 50", "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/hollow-woods-2-a.mp4", 654.3], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/hollow-woods-2-b.mp4", 864.6], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/hollow-woods-2-c.mp4", 1391.7]], "chapters": [[0, 2.2, "Level 1"], [0, 119.4, "Level 2"], [0, 243.3, "Level 3"], [0, 355.1, "Level 4"], [0, 499.1, "Level 5"], [1, 2.2, "Level 6"], [1, 143.2, "Level 7"], [1, 305.3, "Level 8"], [1, 474.9, "Level 9"], [1, 650.1, "Level 10"], [1, 853.0, "Story scene"], [2, 2.2, "Level 11"], [2, 97.1, "Level 12"], [2, 202.5, "Level 13"], [2, 317.4, "Level 14"], [2, 446.9, "Level 15"], [2, 589.6, "Level 16"], [2, 728.4, "Level 17"], [2, 892.4, "Level 18"], [2, 1051.7, "Level 19"], [2, 1201.1, "Level 20"], [2, 1380.1, "Story scene"]], "note": "The Forest and the Caves in full with their story scenes, played by a bot through the real game. One optional object was left out of seven levels for filming. The other 30 levels are not filmed."},
       "shots": [
@@ -4022,6 +4268,7 @@
       "added": "2026-12-21",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/doing-time/art/cover.webp",
+      "spine": {"bg": "#e8731a", "ink": "#1e0f02", "font": "games/acceptable-losses/fonts/saira-stencil-one-latin-400-normal.woff2"},
       "hero": "games/doing-time/art/hero.webp",
       "shots": [
         ["games/doing-time/art/shot4.webp", "The Big Night: stay low, stay out of the torches"],
@@ -4065,7 +4312,7 @@
         "Simulation",
         "Management"
       ],
-      "version": "2.1",
+      "version": "2.2",
       "added": "2026-12-21",
       "input": [
         "Mouse",
@@ -4074,6 +4321,7 @@
         "Controller"
       ],
       "cover": "games/manufacturing-point/art/cover.jpg",
+      "spine": {"bg": "#2c4353", "ink": "#ffd21f", "font": "games/manufacturing-point/offline-fonts/bigshoulders-700.woff2", "size": 1.22},
       "hero": "games/manufacturing-point/art/hero.jpg",
       "shots": [
         [
@@ -4176,6 +4424,7 @@
         "Touch"
       ],
       "cover": "games/rain-walk/art/cover.jpg",
+      "spine": {"bg": "#4d6b5d", "ink": "#eef6ef", "font": "games/rain-walk/fonts/national-park-latin-700-normal.woff2"},
       "hero": "games/rain-walk/art/hero.jpg",
       "shots": [
         [
@@ -4504,6 +4753,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/listening-dark/art/cover.jpg",
+      "spine": {"bg": "#1b2536", "ink": "#c9dcf0", "font": "games/listening-dark/fonts/crimsonpro-400.woff", "size": 1.15},
       "hero": "games/listening-dark/art/hero.jpg",
       "shots": [
         ["games/listening-dark/art/shot1.jpg", "Your call lights the cave for a moment"],
@@ -4540,6 +4790,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lanternwake/art/cover.jpg",
+      "spine": {"bg": "#6e3812", "ink": "#ffcf7a", "font": "games/lanternwake/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/lanternwake/art/hero.jpg",
       "shots": [
         ["games/lanternwake/art/shot1.jpg", "A lit lamp keeps the shadows out of its street"],
@@ -4577,6 +4828,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/walk-in-the-woods/art/cover.jpg",
+      "spine": {"bg": "#8fbf5a", "ink": "#17300e", "font": "games/walk-in-the-woods/fonts/bricolage-grotesque-latin-800-normal.woff2"},
       "hero": "games/walk-in-the-woods/art/hero.jpg",
       "shots": [
         ["games/walk-in-the-woods/art/shot1.jpg", "Every house has real siding, brick, shingles and glass"],
@@ -4618,6 +4870,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/river-turns/art/cover.jpg",
+      "spine": {"bg": "#b5451b", "ink": "#fff0d6", "font": "games/river-turns/fonts/young-serif-latin-400-normal.woff2"},
       "hero": "games/river-turns/art/hero.jpg",
       "shots": [
         ["games/river-turns/art/shot1.jpg", "Autumn on the trail"],
@@ -4658,6 +4911,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/quiet-within/art/cover.jpg",
+      "spine": {"bg": "#7a5673", "ink": "#ffeede", "font": "games/quiet-within/fonts/newsreader-latin-500-normal.woff2", "size": 1.1},
       "hero": "games/quiet-within/art/hero.jpg",
       "shots": [
         ["games/quiet-within/art/shot1.jpg", "Snow on the road"],
@@ -4692,6 +4946,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-archive/art/cover.jpg",
+      "spine": {"bg": "#3b2d18", "ink": "#ecc77d", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
         ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
@@ -4726,6 +4981,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-current/art/cover.jpg",
+      "spine": {"bg": "#11616a", "ink": "#e4fff4", "font": "games/deep-current/fonts/syne-latin-800-normal.woff2"},
       "hero": "games/deep-current/art/hero.jpg",
       "shots": [
         ["games/deep-current/art/shot1.jpg", "The Glass Trench"],
@@ -4764,6 +5020,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-signal/art/cover.jpg",
+      "spine": {"bg": "#0c332c", "ink": "#58f0b0", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
         ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
@@ -4801,6 +5058,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pelagic/art/cover.jpg",
+      "spine": {"bg": "#123a78", "ink": "#e6f2ff", "font": "games/pelagic/fonts/jost-latin-500-normal.woff2", "size": 1.12},
       "hero": "games/pelagic/art/hero.jpg",
       "shots": [
         ["games/pelagic/art/shot1.jpg", "The first sea, with sun still in it"],
@@ -4836,6 +5094,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/steeped-500-doors/art/cover.jpg",
+      "spine": {"bg": "#6b4a2c", "ink": "#fff1dc", "font": "games/steeped-500-doors/fonts/archivo-narrow-latin-600-normal.woff2", "size": 1.08},
       "hero": "games/steeped-500-doors/art/hero.jpg",
       "shots": [
         ["games/steeped-500-doors/art/shot1.jpg", "No. 34, the Executive Floor"],
@@ -4872,6 +5131,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/threadbare/art/cover.jpg",
+      "spine": {"bg": "#5f7086", "ink": "#fff7e4", "font": "games/threadbare/fonts/almendra-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/threadbare/art/hero.jpg",
       "playthrough": {"label": "Playthrough: kingdoms 1 to 5 of 30", "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/threadbare-a.mp4", 498.1]], "chapters": [[0, 0, "Title and opening story"], [0, 62.0, "1. The Fellowship of Celestial Strings"], [0, 103.3, "Boss: The Messenger"], [0, 160.2, "2. The Regiment of Sacred Strings"], [0, 201.7, "Boss: The Commander and the Matron"], [0, 249.2, "3. The Order of the Final Dawn"], [0, 294.5, "Boss: The Enlightened One"], [0, 345.3, "4. The Colony of the Hollow Tree"], [0, 377.2, "Boss: The Patriarch"], [0, 427.2, "5. The Order of the Sacred Mother"], [0, 462.2, "Boss: The Living Reflection"]], "note": "The opening story and the first five kingdoms with their bosses, played by a bot through the real game. The glow effect was switched off for filming. The other 25 kingdoms are not filmed."},
       "shots": [
@@ -4910,6 +5170,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/dab/art/cover.jpg",
+      "spine": {"bg": "#f7ead0", "ink": "#c3301c", "font": "games/dab/fonts/caveat-latin-700-normal.woff2", "size": 1.35},
       "hero": "games/dab/art/hero.jpg",
       "playthrough": {"films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/dab-a.mp4", 579.3], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/dab-b.mp4", 427.1]], "chapters": [[0, 2.9, "1.1 Awning Alley"], [0, 43.2, "1.2 Fruit Stall Rush"], [0, 96.4, "1.3 Above the Bunting"], [0, 142.4, "1.4 Big Smudge’s Square"], [0, 177.9, "Story: after world 1"], [0, 196.7, "2.1 Gull Pier"], [0, 246.9, "2.2 Crates & Tides"], [0, 303.0, "2.3 Rope Ladders"], [0, 350.1, "2.4 Captain Smudge"], [0, 372.4, "Story: after world 2"], [0, 391.2, "3.1 Tile Hop"], [0, 436.5, "3.2 Chimney Pots"], [0, 490.3, "3.3 Gale Gap"], [0, 532.6, "3.4 Smoke Stack"], [0, 562.5, "Story: after world 3"], [1, 2.1, "4.1 Frozen Fountain"], [1, 51.4, "4.2 Lantern Lane"], [1, 106.7, "4.3 Icicle Run"], [1, 160.2, "4.4 Frost Blot"], [1, 183.6, "Story: after world 4"], [1, 202.4, "5.1 Gutter Walk"], [1, 236.0, "5.2 Blotted Lines"], [1, 272.6, "5.3 Page Edge"], [1, 310.6, "5.4 The Blot"], [1, 358.1, "Story: the finale"], [1, 374.8, "Story: the epilogue"], [1, 402.5, "Credits"]], "note": "The whole book, played by a bot through the real game: all 20 levels, five bosses, every story scene and the ending. The paper glow effect was switched off for filming."},
       "shots": [
@@ -4946,6 +5207,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lantern-run/art/cover.jpg",
+      "spine": {"bg": "#3c4a86", "ink": "#ffd84a", "font": "library/fonts/pixelify-sans-latin-700-normal.woff2", "size": 1.08},
       "hero": "games/lantern-run/art/hero.jpg",
       "playthrough": {"films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/lantern-run.mp4", 1126.5]], "chapters": [[0, 0, "Title screen"], [0, 6.2, "Story scene"], [0, 95.7, "Story scene"], [0, 126.9, "Dawn Path"], [0, 148.2, "Mushroom Hollow"], [0, 176.1, "Rickety Bridges"], [0, 205.5, "Thornback's Thicket"], [0, 240.1, "Story scene"], [0, 279.4, "Story scene"], [0, 311.8, "Snowdrift Trail"], [0, 336.4, "Glass Lake"], [0, 364.6, "Icicle Gorge"], [0, 391.9, "Queen Rime's Hall"], [0, 429.0, "Story scene"], [0, 466.5, "Story scene"], [0, 499.2, "Ember Stair"], [0, 526.3, "Dark Tunnels"], [0, 553.9, "Geyser Gallery"], [0, 584.3, "Old Basalt's Deep"], [0, 625.8, "Story scene"], [0, 662.1, "Story scene"], [0, 689.2, "Cloudstep"], [0, 717.6, "Windward"], [0, 746.4, "Crumbling Isles"], [0, 777.8, "Gale's Roost"], [0, 835.6, "Story scene"], [0, 871.6, "Story scene"], [0, 901.8, "Gearworks Gate"], [0, 929.1, "Conveyor Hall"], [0, 957.9, "Crusher Row"], [0, 989.4, "The Hush"], [0, 1035.2, "Story scene"], [0, 1111.8, "Credits"]], "note": "The whole story, played by a bot through the real game: all 20 levels, all five bosses, every cutscene and the credits. The glow effect was switched off for filming."},
       "shots": [
@@ -4982,6 +5244,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cat-quest/art/cover.jpg",
+      "spine": {"bg": "#3f9be0", "ink": "#0b1f33", "font": "games/platformer-62/fonts/lilita-one-latin-400-normal.woff2", "size": 1.12},
       "hero": "games/cat-quest/art/hero.jpg",
       "shots": [
         ["games/cat-quest/art/shot1.jpg", "Cat Quest"],
@@ -5018,6 +5281,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/platformer-62/art/cover.jpg",
+      "spine": {"bg": "#ffd814", "ink": "#101010", "font": "games/platformer-62/fonts/archivo-black-latin-400-normal.woff2", "size": 0.92},
       "hero": "games/platformer-62/art/hero.jpg",
       "playthrough": {"films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/platformer-62-a.mp4", 557.3], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/playthroughs/platformer-62-b.mp4", 542.7]], "chapters": [[0, 3.2, "Story: the opening"], [0, 14.2, "Level 1, Swiss motion"], [0, 20.6, "Level 2, Neon tubes"], [0, 27.3, "Level 3, Stained glass"], [0, 36.4, "Level 4, Risograph"], [0, 53.4, "Level 5, Woodcut"], [0, 69.7, "Level 6, Ukiyo-e"], [0, 80.6, "Level 7, Watercolor"], [0, 94.9, "Level 8, Engraving"], [0, 111.7, "Level 9, Pixel handheld"], [0, 132.3, "Level 10, Synthwave"], [0, 155.3, "Level 11, Cross-stitch"], [0, 170.9, "Level 12, Candy"], [0, 185.1, "Level 13, Deep ocean"], [0, 203.0, "Level 14, Haunted night"], [0, 229.8, "Level 15, Volcano"], [0, 254.5, "Level 16, Cyberpunk rain"], [0, 269.6, "Level 17, Cherry blossom"], [0, 284.8, "Level 18, Vaporwave"], [0, 300.9, "Level 19, Film noir"], [0, 323.5, "Level 20, Clay"], [0, 338.3, "Level 21, Circuit board"], [0, 356.0, "Level 22, Crystal cave"], [0, 369.8, "Level 23, Amber terminal"], [0, 385.8, "Level 24, Tropical beach"], [0, 405.5, "Level 25, Egyptian tomb"], [0, 425.8, "Level 26, Mayan temple"], [0, 444.3, "Level 27, Pirate seas"], [0, 465.9, "Level 28, Kitchen tiles"], [0, 485.3, "Level 29, Rainy day"], [0, 512.2, "Level 30, Nebula"], [0, 535.9, "Ending"], [1, 0, "Level 1, 1-bit dither"], [1, 6.0, "Level 2, Chalkboard"], [1, 13.5, "Level 3, Oscilloscope"], [1, 21.8, "Level 4, Red paper-cut"], [1, 38.9, "Level 5, Blueprint"], [1, 55.1, "Level 6, Pop art"], [1, 66.0, "Level 7, Shadow puppets"], [1, 80.3, "Level 8, Brick toy"], [1, 97.1, "Level 9, Ink wash"], [1, 117.8, "Level 10, Crayon"], [1, 140.7, "Level 11, Art deco"], [1, 156.3, "Level 12, Desert sunset"], [1, 170.5, "Level 13, Arctic ice"], [1, 188.5, "Level 14, Jungle"], [1, 215.2, "Level 15, Space station"], [1, 240.0, "Level 16, Autumn forest"], [1, 255.0, "Level 17, Sepia western"], [1, 270.2, "Level 18, Comic halftone"], [1, 286.3, "Level 19, Origami"], [1, 309.0, "Level 20, Gingerbread"], [1, 323.8, "Level 21, Aquarium"], [1, 341.4, "Level 22, Mountain sunrise"], [1, 355.2, "Level 23, Groovy 70s"], [1, 371.2, "Level 24, Steampunk"], [1, 390.9, "Level 25, Greek marble"], [1, 411.2, "Level 26, Viking frost"], [1, 429.7, "Level 27, Toy box"], [1, 451.3, "Level 28, Old library"], [1, 470.7, "Level 29, Thunderstorm"], [1, 497.6, "Level 30, Lava lamp"], [1, 521.4, "Ending"]], "note": "The full game, played by a bot, with every level in a different look. The first film runs from the opening to the ending. The second goes through all 30 levels again in 30 more looks."},
       "shots": [
@@ -5054,6 +5318,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/hundred-nodes/art/cover.jpg",
+      "spine": {"bg": "#0f1d1c", "ink": "#35e6c8", "font": "games/oxen-free/fonts/vt323-latin-400-normal.woff2", "size": 1.4},
       "hero": "games/hundred-nodes/art/hero.jpg",
       "playthrough": {"label": "Playthrough highlights", "films": [["https://raw.githubusercontent.com/JackRoseJr/start/app-data/hundred-nodes/videos/playthrough.mp4", 236.5], ["https://raw.githubusercontent.com/JackRoseJr/start/app-data/hundred-nodes/videos/story-trailer.mp4", 298]], "chapters": [[0, 0, "Title screen"], [0, 4, "Opening story"], [0, 18, "1-1 First Steps"], [0, 48, "Boss: Young Bramble Beast"], [0, 58, "Hopping Road"], [0, 68, "Scarab Run"], [0, 93, "Frozen Falls"], [0, 103, "Boss: Bright Frost Warden"], [0, 118, "Kite Line"], [0, 128, "Boss: Wailing Storm Roc"], [0, 138, "Rivet Road"], [0, 158, "Boss: Dread Iron Automaton"], [0, 168, "The First Door"], [0, 178, "Last boss: Dusk"], [0, 188, "Ending"], [0, 222, "Credits"], [1, 0, "Story trailer"], [1, 39, "Story: The Meadows"], [1, 75, "Story: The Deep"], [1, 111, "Story: The Skyreach"], [1, 135, "Story: The Emberfields"], [1, 153, "Story: The Gearworks"], [1, 177, "Story: The Hollow"], [1, 213, "Story: the ending"]], "note": "A four-minute run from the first level to the last boss and the ending, without sound. The story trailer follows it, with sound."},
       "shots": [
@@ -5091,6 +5356,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/paint-runner/art/cover.jpg",
+      "spine": {"bg": "#f4f4f6", "ink": "#1f49e0", "font": "games/paint-runner/fonts/unbounded-latin-800-normal.woff2", "size": 0.88},
       "hero": "games/paint-runner/art/hero.jpg",
       "shots": [
         ["games/paint-runner/art/shot1.jpg", "Two colours to work with"],
@@ -5129,6 +5395,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cardboard-hero/art/cover.jpg",
+      "spine": {"bg": "#c99a5b", "ink": "#26160a", "font": "games/cardboard-hero/fonts/titan-one-latin-400-normal.woff2"},
       "hero": "games/cardboard-hero/art/hero.jpg",
       "shots": [
         ["games/cardboard-hero/art/shot1.jpg", "Desk Fan Drafts"],
@@ -5166,6 +5433,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/grapple-cat/art/cover.jpg",
+      "spine": {"bg": "#46286f", "ink": "#ffb62e", "font": "games/grapple-cat/fonts/bungee-latin-400-normal.woff2", "size": 0.88},
       "hero": "games/grapple-cat/art/hero.jpg",
       "shots": [
         ["games/grapple-cat/art/shot1.jpg", "Swing, let go, swing again"],
@@ -5203,6 +5471,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/melody-steps/art/cover.jpg",
+      "spine": {"bg": "#b0206f", "ink": "#ffffff", "font": "games/melody-steps/fonts/comfortaa-latin-700-normal.woff2"},
       "hero": "games/melody-steps/art/hero.jpg",
       "shots": [
         ["games/melody-steps/art/shot1.jpg", "Bass Bounce"],
@@ -5238,6 +5507,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/critter-haven/art/cover.jpg",
+      "spine": {"bg": "#dbead0", "ink": "#1c5130", "font": "games/critter-haven/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/critter-haven/art/hero.jpg",
       "shots": [
         ["games/critter-haven/art/shot1.jpg", "The garden"],
@@ -5274,6 +5544,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/petverse/art/cover.jpg",
+      "spine": {"bg": "#a54a24", "ink": "#fff3e4", "font": "games/petverse/fonts/baloo-2-latin-800-normal.woff2", "size": 1.1},
       "hero": "games/petverse/art/hero.jpg",
       "shots": [
         ["games/petverse/art/shot1.jpg", "The house by the sea"],
@@ -5310,6 +5581,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/zoo-garden/art/cover.jpg",
+      "spine": {"bg": "#a9d06a", "ink": "#1f3b12", "font": "games/zoo-garden/fonts/sansita-latin-800-normal.woff2", "size": 1.08},
       "hero": "games/zoo-garden/art/hero.jpg",
       "shots": [
         ["games/zoo-garden/art/shot1.jpg", "Red panda"],
@@ -5347,6 +5619,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pocket-paws/art/cover.jpg",
+      "spine": {"bg": "#6cc6ea", "ink": "#0a3147", "font": "games/pocket-paws/fonts/fredoka-latin-600-normal.woff2", "size": 1.05},
       "hero": "games/pocket-paws/art/hero.jpg",
       "shots": [
         ["games/pocket-paws/art/shot1.jpg", "The island"],
@@ -5383,6 +5656,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pawprint/art/cover.jpg",
+      "spine": {"bg": "#f6e3c8", "ink": "#a8370c", "font": "games/pawprint/fonts/bricolage-grotesque-latin-800-normal.woff2"},
       "hero": "games/pawprint/art/hero.jpg",
       "shots": [
         ["games/pawprint/art/shot1.jpg", "A yard to run in"],
@@ -5420,6 +5694,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/hollow-paws/art/cover.jpg",
+      "spine": {"bg": "#566a80", "ink": "#f7f0ff", "font": "games/hollow-paws/fonts/metamorphous-latin-400-normal.woff2", "size": 0.92},
       "hero": "games/hollow-paws/art/hero.jpg",
       "shots": [
         ["games/hollow-paws/art/shot1.jpg", "Wormwood in the churchyard"],
@@ -5455,6 +5730,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/night-keeper/art/cover.jpg",
+      "spine": {"bg": "#2b1d1a", "ink": "#f2897a", "font": "games/night-keeper/fonts/special-elite-latin-400-normal.woff2"},
       "hero": "games/night-keeper/art/hero.jpg",
       "shots": [
         ["games/night-keeper/art/shot1.jpg", "The living room, nearly dark"],
@@ -5492,6 +5768,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/kept/art/cover.jpg",
+      "spine": {"bg": "#7b2a1d", "ink": "#fbe6c4", "font": "games/kept/fonts/cormorant-garamond-latin-700-normal.woff2", "size": 1.2},
       "hero": "games/kept/art/hero.jpg",
       "shots": [
         ["games/kept/art/shot1.jpg", "By the hearth"],
@@ -5529,6 +5806,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/popstudio-3/art/cover.jpg",
+      "spine": {"bg": "#274d38", "ink": "#ffe6a3", "font": "games/popstudio-3/fonts/abril-fatface-latin-400-normal.woff2"},
       "hero": "games/popstudio-3/art/hero.jpg",
       "shots": [
         ["games/popstudio-3/art/shot1.jpg", "A shelf of 245"],
@@ -5566,6 +5844,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/popstudio-5/art/cover.jpg",
+      "spine": {"bg": "#35397a", "ink": "#ffd867", "font": "games/popstudio-5/fonts/fredoka-latin-600-normal.woff2"},
       "hero": "games/popstudio-5/art/hero.jpg",
       "shots": [
         ["games/popstudio-5/art/shot1.jpg", "The spider and the spout"],
@@ -5603,6 +5882,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/popfold-studio/art/cover.jpg",
+      "spine": {"bg": "#eb5d2f", "ink": "#1f0a03", "font": "games/popfold-studio/fonts/grandstander-latin-800-normal.woff2"},
       "hero": "games/popfold-studio/art/hero.jpg",
       "shots": [
         ["games/popfold-studio/art/shot1.jpg", "The shelf"],
@@ -5640,6 +5920,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/budget/art/cover.jpg",
+      "spine": {"bg": "#ffde4d", "ink": "#1a1f6b", "font": "games/budget/fonts/barlow-condensed-latin-800-normal.woff2", "size": 1.18},
       "hero": "games/budget/art/hero.jpg",
       "shots": [
         ["games/budget/art/shot1.jpg", "Safe to spend, day by day until payday"],
@@ -5676,6 +5957,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/gsd/art/cover.jpg",
+      "spine": {"bg": "#ff5a1f", "ink": "#1c0b04", "font": "games/gsd/fonts/archivo-latin-800-normal.woff2"},
       "hero": "games/gsd/art/hero.jpg",
       "shots": [
         ["games/gsd/art/shot1.jpg", "Today: three things, one ring, one line"],
@@ -5713,6 +5995,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/newstart/art/cover.jpg",
+      "spine": {"bg": "#2b5fa8", "ink": "#ffffff", "font": "games/newstart/fonts/gabarito-latin-800-normal.woff2", "size": 1.05},
       "hero": "games/newstart/art/hero.jpg",
       "shots": [
         ["games/newstart/art/shot1.jpg", "The valley after seventy days"],
@@ -5749,6 +6032,7 @@
       "added": "2026-12-22",
       "input": ["Mouse and keyboard", "Touch"],
       "cover": "games/tidewatch/art/cover.jpg",
+      "spine": {"bg": "#1c4552", "ink": "#d3fff0", "font": "games/tidewatch/fonts/red-hat-display-latin-800-normal.woff2"},
       "hero": "games/tidewatch/art/hero.jpg",
       "shots": [
         ["games/tidewatch/art/shot1.jpg", "Every buoy is a market"],
@@ -5785,6 +6069,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/quiet-corner/art/cover.jpg",
+      "spine": {"bg": "#324665", "ink": "#f6e6c6", "font": "games/quiet-corner/fonts/averia-serif-libre-latin-700-normal.woff2"},
       "hero": "games/quiet-corner/art/hero.jpg",
       "shots": [
         ["games/quiet-corner/art/shot1.jpg", "Evening rain"],
@@ -5823,6 +6108,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/recipe-book/art/cover.jpg",
+      "spine": {"bg": "#d92b1c", "ink": "#ffffff", "font": "games/recipe-book/fonts/bitter-latin-800-normal.woff2"},
       "hero": "games/recipe-book/art/hero.jpg",
       "shots": [
         ["games/recipe-book/art/shot1.jpg", "Twenty-four to start with"],
@@ -5861,6 +6147,7 @@
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/unrung-bell/art/cover.jpg",
+      "spine": {"bg": "#43286e", "ink": "#ffcf5a", "font": "library/fonts/pixelify-sans-latin-700-normal.woff2", "size": 1.1},
       "hero": "games/unrung-bell/art/hero.jpg",
       "shots": [
         ["games/unrung-bell/art/shot1.jpg", "Little Carrow in the autumn"],
@@ -5936,6 +6223,7 @@
         "Touch"
       ],
       "cover": "games/zuzu/art/cover.jpg",
+      "spine": {"bg": "#c4511f", "ink": "#ffe04a", "font": "games/frizz/fonts/bagel-fat-one-latin-400-normal.woff2"},
       "hero": "games/zuzu/art/hero.jpg",
       "shots": [
         [
@@ -6054,6 +6342,7 @@
       "added": "2026-12-22",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/updraft/art/cover.jpg",
+      "spine": {"bg": "#1f3440", "ink": "#ff9a6a", "font": "games/updraft/fonts/big-shoulders-display-latin-900-normal.woff2", "size": 1.2},
       "hero": "games/updraft/art/hero.jpg",
       "shots": [
         ["games/updraft/art/shot1.jpg", "A sky dunk off a floor vent"],
@@ -6129,6 +6418,7 @@
         "Touch"
       ],
       "cover": "games/bedlam-99/art/cover.jpg",
+      "spine": {"bg": "#1a1110", "ink": "#ff7a1f", "font": "games/bedlam-99/fonts/anton.woff2", "size": 1.05},
       "hero": "games/bedlam-99/art/hero.jpg",
       "shots": [
         [
@@ -6281,6 +6571,7 @@
       "added": "2026-12-23",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/post/art/cover.jpg",
+      "spine": {"bg": "#2f7a35", "ink": "#ffffff", "font": "games/post/fonts/hammersmith-one-latin-400-normal.woff2", "size": 1.1},
       "hero": "games/post/art/hero.jpg",
       "shots": [
         ["games/post/art/shot1.jpg", "Posy makes Round Captain. Every hero grows into new forms"],
@@ -6344,6 +6635,7 @@
         "Touch"
       ],
       "cover": "games/lantern-lode/art/cover.jpg",
+      "spine": {"bg": "#4a2c17", "ink": "#ffd59a", "font": "games/lantern-lode/fonts/stardos-stencil-latin-700-normal.woff2", "size": 1.05},
       "hero": "games/lantern-lode/art/hero.jpg",
       "shots": [
         [
@@ -6485,6 +6777,7 @@
         "Touch"
       ],
       "cover": "games/first-warm-rain/art/cover.jpg",
+      "spine": {"bg": "#1f3a5f", "ink": "#e8f1ff", "font": "games/first-warm-rain/fonts/overpass-latin-900-normal.woff2"},
       "hero": "games/first-warm-rain/art/hero.jpg",
       "shots": [
         [
@@ -6666,6 +6959,7 @@
         "Touch"
       ],
       "cover": "games/tumblefell/art/cover.jpg",
+      "spine": {"bg": "#d8c9a6", "ink": "#3a2f22", "font": "games/tumblefell/fonts/young-serif-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/tumblefell/art/hero.jpg",
       "shots": [
         [
@@ -6808,6 +7102,7 @@
         "Touch"
       ],
       "cover": "games/frankensteins-monster/art/cover.jpg",
+      "spine": {"bg": "#39404c", "ink": "#b6e08a", "font": "games/frankensteins-monster/fonts/grenze-gotisch-latin-800-normal.woff2", "size": 1.2},
       "hero": "games/frankensteins-monster/art/hero.jpg",
       "shots": [
         [
@@ -6960,6 +7255,7 @@
         "Touch"
       ],
       "cover": "games/last-warm-thing/art/cover.jpg",
+      "spine": {"bg": "#c98f90", "ink": "#2b1216", "font": "games/last-warm-thing/fonts/gloock-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/last-warm-thing/art/hero.jpg",
       "shots": [
         [
@@ -7127,6 +7423,7 @@
         "Touch"
       ],
       "cover": "games/tumblewick/art/cover.jpg",
+      "spine": {"bg": "#3f7a4a", "ink": "#ffd68a", "font": "library/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2", "size": 1.1},
       "hero": "games/tumblewick/art/hero.jpg",
       "shots": [
         [
@@ -7275,6 +7572,7 @@
         "Touch"
       ],
       "cover": "games/seven-lanterns/art/cover.jpg",
+      "spine": {"bg": "#5c1410", "ink": "#ffd9b0", "font": "games/seven-lanterns/fonts/im-fell-double-pica-sc-latin-400-normal.woff2", "size": 1.1},
       "hero": "games/seven-lanterns/art/hero.jpg",
       "shots": [
         [
@@ -7394,6 +7692,70 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The story, chapters, creatures, music and sounds are original and made in code. Stone, plants, statues and lamps are scans from Poly Haven and ambientCG (CC0). Wren and the guardians are shaped from the MakeHuman base mesh (CC0). Movement comes from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. 3D graphics by three.js (MIT). The IM Fell Double Pica SC and Alegreya Sans typefaces are under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "farm",
+      "title": "Farm",
+      "path": "games/farm/index.html",
+      "manual": "manuals/books/farm.txt",
+      "exit": "own",
+      "tagline": "Take over a weedy farm at the end of the lane, and bring a whole valley back to one table.",
+      "kind": "game",
+      "categories": ["Life sims"],
+      "keywords": ["farm", "farming", "crops", "animals", "seasons", "fishing", "mining", "cooking", "crafting", "festivals", "friendship", "marriage", "pony", "pets", "turn-based", "weather", "3D", "isometric", "cozy", "story", "offline"],
+      "genres": ["Farming", "Life sim", "Role-playing"],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": ["Controller", "Keyboard", "Mouse", "Touch"],
+      "cover": "games/farm/art/cover.jpg",
+      "spine": {"bg": "#d8401f", "ink": "#fff3d6", "font": "games/farm/fonts/shrikhand-latin-400-normal.woff2", "size": 1.3},
+      "hero": "games/farm/art/hero.jpg",
+      "shots": [
+        ["games/farm/art/shot1.jpg", "High summer, and everything is ready at once"],
+        ["games/farm/art/shot2.jpg", "An autumn evening in Little Tarry, and the Long Table"],
+        ["games/farm/art/shot3.jpg", "The tenth floor of the mine belongs to Old Stamper"],
+        ["games/farm/art/shot4.jpg", "Eighteen places to walk to, and the valley changes with the season"],
+        ["games/farm/art/shot5.jpg", "Landing a pike in the Crossed Wood"],
+        ["games/farm/art/shot6.jpg", "It is raining, so everybody is in"],
+        ["games/farm/art/shot7.jpg", "Fifty-one neighbours to get to know"],
+        ["games/farm/art/shot8.jpg", "Somebody said yes"]
+      ],
+      "about": [
+        "At the end of the lane there is a farm with nobody in it. Every spring the postmaster knocks, in case. This spring, you open the door. There are weeds, rocks and a good red box to post your turnips in.",
+        "Dig, plant and water 38 crops through four seasons. Raise hens, cows, sheep, llamas and one peacock too many. Fish by the hour and the weather, dig forty floors down for ore, cook, make jam, cheese and cloth, and have a barn built. Rain waters the field for you, snow settles on the roofs, and something small is after your cabbages.",
+        "Fifty-one people live in the valley. They have jobs, birthdays, favourite things and somewhere to be at three in the afternoon. Bring them presents, keep your promises, dance badly at the Topiary Ball, and perhaps marry one of them. Friends will come with you for the day, which is as well, because the mine has teeth. Fights take turns, and a well-timed press makes every hit and block count.",
+        "In the square there is a long table with ten empty places. Lay a place and a road opens: to a desert, a town that moves, a palace in the clouds. Lay all ten, and winter's last supper is one you will remember."
+      ],
+      "features": [
+        "38 crops and six fruit trees",
+        "Four seasons, with weather, day and night",
+        "18 places to visit",
+        "10 farmers to choose from",
+        "10 kinds of farm animal, six pets and a pony",
+        "51 neighbours with friendship, presents and birthdays",
+        "Courting, a wedding and married life",
+        "Eight festivals",
+        "A 40-floor mine and a volcano under it",
+        "Over 100 kinds of foe, with timed hits and blocks",
+        "23 kinds of fish",
+        "Cooking, crafting, sprinklers and machines",
+        "A story with an ending, and no last day",
+        "Long, normal or short days",
+        "Saves every night",
+        "Works offline"
+      ],
+      "controls": [
+        ["Move", "Left stick or D-pad", "W A S D or arrows"],
+        ["Use what you are holding", "A", "Space, Z or click"],
+        ["Talk, pick, open, go in", "B or X", "E, X or Enter"],
+        ["Choose from the belt", "LB and RB", "1 to 0, Q and R, or the wheel"],
+        ["Eat what you are holding", "", "F"],
+        ["Jump", "LT or RT", "Shift or J"],
+        ["Pause", "Start", "Esc or P"],
+        ["Open the bag", "Y", "M or Tab"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. It shares its cast, creatures, engine and recorded music with Post, and needs the games/post folder beside it. 3D drawing uses three.js (MIT). The Shrikhand, Cabin, Hammersmith One and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
+      "readme": "A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, festivals, 51 neighbours and a table to fill"
     }
   ]
 }
