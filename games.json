@@ -6151,6 +6151,153 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The mine, the critters, Tamper, the music and the sounds are original and made in code. 3D graphics by three.js (MIT). The Barlow Semi Condensed and Stardos Stencil typefaces are under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "first-warm-rain",
+      "title": "First Warm Rain",
+      "path": "games/first-warm-rain/index.html",
+      "manual": "manuals/books/first-warm-rain.txt",
+      "claude": "https://claude.ai/artifact/BNNSgshxUA7xbGVLRdUCUb",
+      "exit": "own",
+      "tagline": "Lead a line of salamanders over wet roads, toxic swamps, railways and runways to a clean pool.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "salamander",
+        "crossing",
+        "road",
+        "traffic",
+        "swamp",
+        "toxic",
+        "rain",
+        "night",
+        "animals",
+        "trains",
+        "river",
+        "3d",
+        "realistic",
+        "endless",
+        "arcade",
+        "offline"
+      ],
+      "genres": [
+        "Arcade",
+        "Crossing"
+      ],
+      "version": "2.0",
+      "added": "2026-12-23",
+      "input": [
+        "Controller",
+        "Keyboard",
+        "Touch"
+      ],
+      "cover": "games/first-warm-rain/art/cover.jpg",
+      "hero": "games/first-warm-rain/art/hero.jpg",
+      "shots": [
+        [
+          "games/first-warm-rain/art/shot1.jpg",
+          "Mailbox bend: wait for the headlights, or lie flat and let them pass"
+        ],
+        [
+          "games/first-warm-rain/art/shot2.jpg",
+          "The Sump, below the burst dam"
+        ],
+        [
+          "games/first-warm-rain/art/shot3.jpg",
+          "On the kerb at First rain"
+        ],
+        [
+          "games/first-warm-rain/art/shot4.jpg",
+          "Stepping mounds over the blue lake in White Quarry"
+        ],
+        [
+          "games/first-warm-rain/art/shot5.jpg",
+          "The Fairground, closed for the season with its lights on"
+        ],
+        [
+          "games/first-warm-rain/art/shot6.jpg",
+          "Rain and neon in Tram City"
+        ],
+        [
+          "games/first-warm-rain/art/shot7.jpg",
+          "Burnt Ridge, still hot"
+        ],
+        [
+          "games/first-warm-rain/art/shot8.jpg",
+          "The turning light at Lighthouse Fen"
+        ],
+        [
+          "games/first-warm-rain/art/shot9.jpg",
+          "Planes taxiing at Night Airfield"
+        ],
+        [
+          "games/first-warm-rain/art/shot10.jpg",
+          "Ice pans on the river at High Pass"
+        ],
+        [
+          "games/first-warm-rain/art/shot11.jpg",
+          "Barns and a green ditch in Stubble Fields"
+        ],
+        [
+          "games/first-warm-rain/art/shot12.jpg",
+          "The valley, and the rings earned so far"
+        ]
+      ],
+      "about": [
+        "On the first warm, rainy night of spring, salamanders walk to the pools where they were born. Tonight the chemical works up the valley has burst, the swamp is burning green, and there are roads in the way.",
+        "You lead the line. Lie flat and a car passes right over you, because only the tyres can hurt. If the leader is lost, the next one takes over. Wake the sleepers beside the pale foxfire and bring as many home as you can.",
+        "Cross country blacktop, conveyor belts, rail lines, a quarry, a container port, an airfield and a snowy pass. Every place has its own machines and its own spill, and clean rain puddles are the only thing that heals your skin."
+      ],
+      "features": [
+        "64 crossings in 16 places",
+        "Long Night endless mode",
+        "Five salamanders to lead with",
+        "Lie flat under cars and trains",
+        "Wet roads, headlights and rain",
+        "Three camera views",
+        "Three levels of traffic",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Lie flat",
+          "X or RT",
+          "Space"
+        ],
+        [
+          "Lunge",
+          "A",
+          "Shift or J"
+        ],
+        [
+          "Swap leader",
+          "LB, RB",
+          "Q, E"
+        ],
+        [
+          "Change view",
+          "Select",
+          "V"
+        ],
+        [
+          "Look aside",
+          "Right stick",
+          ""
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The animals, machines, places, signs, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Overpass typeface is under the SIL Open Font License 1.1."
     }
   ]
 }

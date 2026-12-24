@@ -1,0 +1,90 @@
+logo FIRST WARM / RAIN
+code rain
+band #8fb7d9
+frame #4d6f63
+deep #1c3a34
+icon rain
+save Your rings and your leader are kept in this browser. The game also works offline.
+warn Storms have lightning. Turn Camera shake off in Settings to soften it.
+= story The Walk
+Once a year, on the first warm night of rain, every salamander in the valley gets up and walks to the pool where it was born.
+Nobody tells them when. They just know.
+This year the chemical works has burst. The swamp is burning green, the creeks have gone orange, and the roads are as busy as ever.
+Somebody has to go first.
+" Lie down.
+" It will go over you. Lie down.
+= quest Bring the Line Home
+fig 2 right
+Lead your line from one side to the other and into the clean pool at the far end.
+Everyone who follows you in counts. Bring home the whole line, sleepers included, and you earn **three rings**.
+$ The line is your lives. If the leader is lost, the next one leads from where it stands.
+# Before You Start
+| Choose | For |
+| Start walking | The next crossing you have not finished |
+| The valley | Any place, and the rings you have earned |
+| Long Night | One crossing after another until the line is gone |
+| Who leads | Which salamander goes first |
+The first crossing in every place is open from the start. Finish one to open the next.
+## Settings
+Traffic can be Gentle, Normal or Heavy. If the picture stutters, set Graphics to Medium.
+# Viewing the Screen
+screen 0 Mailbox bend, in the rain.
+1 9,7 The line: One mark each. The wide one leads, and the rings are still asleep out there.
+2 10,10 The way: How far it is to the pool.
+3 10,95 Skin: Your life. It dries on roads and burns in sludge.
+4 5,97 Lunges: Three at most. They come back by themselves.
+5 38,34 A spill: Anything that glows green, orange, blue or pink burns.
+6 52,89 You: Try to stay that shape.
+# Using the Controller
+controls
+& Lie flat: You can still creep a little, to line up between the tyres.
+& Lunge: Clears about two metres, sludge included.
+& Swap leader: The leader's gift is the one that counts.
+# Tyres
+Only the tyres are deadly. The dark bands on the road show where they run, so stop between them.
++ car Cars: Low. Lie flat before the bumper reaches you.
++ cart Trucks: Tall. You can walk underneath, between the wheels.
++ train Trains: A horn, three seconds, then steel. Flat, between the rails, is safe.
++ plane Planes: Mind the nose wheel. It runs down the middle.
++ brush Sweepers and ploughs: They clear the whole lane. Do not be in it.
+# The Spill
++ bottle Sludge: Burns skin fast. Lunge from log to log and mound to mound.
++ wind Vents: They hiss first, then they blow. Count it out.
++ fire Embers: On Burnt Ridge, the cracks that glow are live coals.
++ rain Clean puddles: Stand in one to heal. Worms help too.
+fig 1
+# Who Leads
+| Salamander | Gift |
+| Spotted | Skin dries slower |
+| Red eft | Birds drop it, and sludge burns half as fast |
+| Marbled | Lunges come back twice as fast |
+| Blue-spotted | Fits closer to a tyre when flat |
+| Green cave | Currents, belts and wind barely move it |
+# Birds
+Owls and herons see movement. Lie flat until they lose interest. An owl also loses you beside a log.
+# Down the Valley
+| Place | Look out for |
+| Hollow Road | Leaking drums in the ditch |
+| The Sump | All of it |
+| Kettle Works | Belts and forklifts |
+| The Grade | Freight trains |
+| Lamplight | Street sweepers |
+| Four Lanes to Morning | Wind from the semis |
+| Stubble Fields | Wide back wheels on tractors |
+| Maple Court | Pink foam and garbage trucks |
+| White Quarry | Haul trucks and a blue lake |
+| The Fairground | Trucks at load-out |
+| Container Port | Carriers that are all legs |
+| Night Airfield | Nose wheels and baggage trains |
+| Burnt Ridge | Live coals |
+| Tram City | Low taxis, quiet trams |
+| Lighthouse Fen | Herons in the fog |
+| High Pass | Snow ploughs and loose ice |
+fig 4
+# Hints From the Night Walk
+- Read the headlights, not the cars. They reach you first.
+- Cross behind a truck. The road is empty there.
+- Wake sleepers early. A long line is a lot of second chances.
+- Stop at every clean puddle. The next one may be a long way off.
+- The line waits at the kerb by itself. Do not rush them.
+fig 7
