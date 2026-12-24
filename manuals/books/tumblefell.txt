@@ -69,7 +69,7 @@ A ring closes on the top or the foot of your stack. Press **up** for a high blow
 # The Company You Keep
 @ s0:50,55,16 Shingle: Three stones, a scarf and a leaf. Says very little and means all of it.
 @ bird Wrack: A heron made of driftwood. He can carry you through the air, if you do not talk.
-@ s2:38,69,17 Fenny: A toad made of peat, with a garden on her back. She grows things, quite fast.
+@ s2:37,65,17 Fenny: A toad made of peat, with a garden on her back. She grows things, quite fast.
 @ s5:39,72,19 Quern: A tortoise with a millstone for a shell. She rolls through rockfalls and most arguments.
 @ s4:39,68,19 Dunstan: A bronze bell with a crab living in it. Standing stones step aside for him.
 # The Seven Regions
