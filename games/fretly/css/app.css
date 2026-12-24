@@ -228,7 +228,7 @@ svg.chord-svg.mini { width: 84px; }
 .beat[data-k="B"]::after { content: 'B'; } .beat[data-k="b"]::after { content: 'b'; }
 .beat.now { background: var(--accent); color: var(--on-accent); }
 .beat.now::after { color: var(--on-accent); }
-@media (max-width: 560px) { .prog-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .prog-row { grid-template-columns: repeat(2, 1fr); } .prog-row.long { grid-template-columns: repeat(4, minmax(0, 1fr)); } .prog-row.long .prog-card { padding: 6px 0; } .prog-row.long .chord-svg { width: 100%; height: auto; } }
 
 /* rhythm */
 .metro { text-align: center; }
@@ -351,7 +351,7 @@ svg.chord-svg.mini { width: 84px; }
 }
 
 /* tabs */
-.ex-chip { font-weight: 700; font-size: .88rem; }
+.ex-chip { font-weight: 700; font-size: .88rem; word-spacing: .22em; }
 .ex-chip .badge { font-size: .72rem; padding: 1px 6px; border-radius: 999px; background: var(--good); color: #fff; margin-left: 4px; }
 .ex-chip.active .badge { background: var(--on-accent); color: var(--accent); }
 .tips { font-size: .92rem; }

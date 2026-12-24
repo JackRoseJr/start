@@ -34,7 +34,7 @@ App.register({
           <div class="stat"><b>${streak}</b><span>day practice streak </span></div>
           <div class="stat"><b>${days.length}</b><span>days practiced</span></div>
           <div class="stat"><b>${lessonsDone.length}/${total}</b><span>lessons complete</span></div>
-          <div class="stat"><b>${learned.length}/${Chords.all.length}</b><span>chords learned</span></div>
+          <div class="stat"><b>${learned.length}/${Chords.all.length + Chords.more.length}</b><span>chords learned</span></div>
           <div class="stat"><b>${Object.keys(Store.get('tabBest', {})).length}/${(window.TAB_EX || []).length}</b><span>tab exercises nailed</span></div>
           <div class="stat"><b>${bestRhythm}</b><span>best strum accuracy</span></div>
           <div class="stat"><b>${Math.round(Object.values(Store.get('practiceSecs', {})).reduce((a, b) => a + b, 0) / 60)}</b><span>minutes in timed sessions</span></div>

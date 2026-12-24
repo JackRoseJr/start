@@ -67,7 +67,7 @@
     noteNames(ch) {
       const seen = [];
       Chords.midi(ch).forEach((m) => {
-        const n = Theory.noteName(m, /b/.test(ch.name));
+        const n = Theory.noteName(m, ch.flats == null ? /b/.test(ch.name) : ch.flats);
         if (!seen.includes(n)) seen.push(n);
       });
       return seen;

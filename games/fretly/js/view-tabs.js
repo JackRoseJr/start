@@ -101,8 +101,13 @@
       tips: ['Each note lasts two steps (a quarter note).', 'Use your index finger for fret 1 and ring finger for fret 3.'],
       tab: '1:0 _ 1:0 _ 1:1 _ 1:3 _ | 1:3 _ 1:1 _ 1:0 _ 2:3 _ | 2:1 _ 2:1 _ 2:3 _ 1:0 _ | 1:0 _ _ 2:3 2:3 _ _ _' },
   ];
+  // the first set in each category is the short starter list above; the rest come from tab-exercises.js and tab-riffs.js
+  const START = 'Starters';
+  EX.forEach((e) => { e.set = START; });
+  (window.TAB_MORE || []).forEach((e) => EX.push(Object.assign(e, { cat: e.cat === 'Riffs' ? 'Riffs & melodies' : e.cat })));
   window.TAB_EX = EX;
-  const CATS = ['Warm-ups', 'Picking', 'Technique', 'Riffs & melodies'];
+  const CATS = ['Warm-ups', 'Picking', 'Scales', 'Arpeggios', 'Technique', 'Riffs & melodies', 'Licks'];
+  const setsOf = (cat) => [...new Set(EX.filter((e) => e.cat === cat).map((e) => e.set))];
   const TECH = { h: 'H', p: 'P', s: 'SL', b: 'B', r: 'R' };
 
   function parse(str) {
@@ -121,14 +126,14 @@
 
   App.register({
     id: 'tabs', title: 'Tabs', icon: '', order: 3.5,
-    blurb: '22 playable tab exercises: warm-ups, picking, techniques and riffs.',
+    blurb: `${EX.length} playable tab exercises: warm-ups, picking, scales, arpeggios, techniques, riffs and licks.`,
     mount(host) {
       Theory.setTuning('standard');
       const STD = Theory.TUNINGS.standard.midi;
       const progress = Store.get('progress', {}); progress.tabs = true; Store.set('progress', progress);
       const best = Store.get('tabBest', {});
       let ex = EX.find((e) => e.id === Store.get('tabEx')) || EX[0];
-      let cat = ex.cat;
+      let cat = ex.cat, group = ex.set;
       let cols = [], startCol = 0, playing = false, bpm = ex.bpm;
       const opt = Object.assign({ loop: true, countIn: true, click: false, speedUp: false, target: 120 }, Store.get('tabOpts', {}));
       const saveOpt = () => Store.set('tabOpts', opt);
@@ -139,6 +144,7 @@
           <h2>Tab Exercises</h2>
           <p>Tab (tablature) shows guitar music as six lines, one per string, with fret numbers on them. Pick an exercise, press play, and follow the moving cursor.</p>
           <div class="controls"><span id="catSeg"></span></div>
+          <div class="controls"><label>Set <select id="setSel"></select></label></div>
           <div class="notes-row" id="exRow"></div>
         </div>
         <div class="card" id="exCard"></div>
@@ -155,10 +161,12 @@
       </div>`));
       const $ = (s) => host.querySelector(s);
 
-      App.seg($('#catSeg'), CATS.map((c) => ({ label: c, value: c })), cat, (v) => { cat = v; drawList(); });
+      App.seg($('#catSeg'), CATS.map((c) => ({ label: c, value: c })), cat, (v) => { cat = v; group = setsOf(cat)[0]; drawSets(); drawList(); });
+      function drawSets() { $('#setSel').replaceChildren(...setsOf(cat).map((n) => { const o = document.createElement('option'); o.value = n; o.textContent = `${n} (${EX.filter((e) => e.cat === cat && e.set === n).length})`; return o; })); $('#setSel').value = group; }
+      $('#setSel').addEventListener('change', (e) => { group = e.target.value; drawList(); });
       function drawList() {
         const row = $('#exRow'); row.innerHTML = '';
-        EX.filter((e) => e.cat === cat).forEach((e) => {
+        EX.filter((e) => e.cat === cat && e.set === group).forEach((e) => {
           const b = App.h(`<button class="chip ex-chip${e === ex ? ' active' : ''}">${e.title}${best[e.id] ? ' <span class="badge">✓ ' + best[e.id] + '</span>' : ''}</button>`);
           b.addEventListener('click', () => { select(e); });
           row.appendChild(b);
@@ -173,7 +181,7 @@
         cols = parse(ex.tab);
         const c = $('#exCard');
         c.innerHTML = `
-          <div class="cd-title"><h2 style="margin:0">${ex.title}</h2><span class="tag">${ex.level}</span><span class="tag">${Math.ceil(cols.length / 8)} bars</span></div>
+          <div class="cd-title"><h2 style="margin:0">${ex.title}</h2>${ex.set === START ? '' : `<span class="tag">${ex.set}</span>`}<span class="tag">${ex.level}</span><span class="tag">${Math.ceil(cols.length / 8)} bars</span></div>
           <p style="margin:.6em 0">${ex.desc}</p>
           <ul class="steps tips">${ex.tips.map((t) => `<li>${t}</li>`).join('')}</ul>
           <div class="controls" style="margin-top:12px">
@@ -230,7 +238,7 @@
         const n = cols.length, rows = Math.ceil(n / rl);
         const L = 30, cw = 32, gap = 15, sysH = 124;
         const W = L + rl * cw + 8;
-        const svg = mk('svg', { viewBox: `0 0 ${W} ${rows * sysH + 4}`, class: 'tab-svg', role: 'img', 'aria-label': 'Tablature for ' + ex.title }, box);
+        const svg = mk('svg', { viewBox: `0 0 ${W} ${rows * sysH + 4}`, class: 'tab-svg', role: 'img', 'aria-label': 'Tablature for ' + (ex.set === START ? '' : ex.set + ': ') + ex.title }, box);
         colEls = [];
         for (let r = 0; r < rows; r++) {
           const y0 = r * sysH + 30;
@@ -337,7 +345,7 @@
       this._resize = () => { if (!playing) drawTab(); };
       window.addEventListener('resize', this._resize);
 
-      drawList(); drawEx();
+      drawSets(); drawList(); drawEx();
     },
     unmount() { if (this._stop) this._stop(); window.removeEventListener('resize', this._resize); },
   });
