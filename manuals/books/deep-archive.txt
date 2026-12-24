@@ -11,7 +11,7 @@ One by one they came loose and fell among the shelves. The readers went to look 
 You have come in with a light.
 = quest Put the Stars Back
 fig 2 right
-There are six drowned halls, and each is a maze of shelves in the dark. Gather every star, then find the stairs.
+There are twelve drowned halls, and each is a maze of shelves in the dark. Gather every star, then find the stairs.
 Finish a hall, and its stars go back on the ceiling as a constellation.
 $ The wraiths are only old readers. If they catch you, you wake beside the last brazier you lit.
 # Viewing the Screen
@@ -30,7 +30,7 @@ controls
 + fire Braziers: Pulse beside one to light it. A lit brazier is safe ground, and it is where you wake if you are caught.
 + ghost Wraiths: They follow you when they can see you. Get a shelf between you and them.
 + ladder Stairs: They open when you have every star.
-# Six Halls
+# The First Six Halls
 | Hall | Its constellation |
 | Silt Gallery | The Heron |
 | The Bell Vault | The Bell |

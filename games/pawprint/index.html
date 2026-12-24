@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><!-- Produced by Jack Orville Rose Jr --><meta charset="UTF-8">
+<script src="../../mobile/inside.js" data-id="pawprint"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>PawPrint — 3D Pet Simulator</title>
 <style>
@@ -92,6 +93,7 @@ body.hideui #hud,body.hideui #top,body.hideui #acts,body.hideui #story,body.hide
 <div id="load"><div><div style="font-size:30px;font-weight:800">PawPrint</div><div id="loadmsg">Loading 3D engine…</div><div class="lbar"><i></i></div></div></div>
 <div id="pausev">PAUSED</div>
 <div id="fps"></div>
+<script src="../shared/truelight.js" data-look='{"detail":0.75,"scale":0.55,"bump":0.9,"gloss":0.8,"post":0}'></script>
 <script>window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&l.style.display!=='none'||typeof THREE==='undefined'){l.style.display='flex';document.getElementById('loadmsg').innerHTML='Could not start: '+e.message+'<br>Check your internet connection (the 3D engine loads from cdnjs) and that WebGL is enabled.'}});</script>
 <script src="../pets-shared/vendor/three.min.js"></script><script src="../pets-shared/deluxe.js"></script><script src="../pets-shared/scenery.js"></script><script src="../pets-shared/beast.js"></script><script src="home.js"></script>
 <script>

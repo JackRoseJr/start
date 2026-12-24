@@ -27,6 +27,8 @@ function stampOf(id, v, ink = [194, 31, 46]) {
 
 /* Settings are rows on a form: circle one. Shared by the title and the bag. */
 const SETTINGS = [['music', 'Music', ['Off', 'Soft', 'Full']], ['sfx', 'Sounds', ['Off', 'Soft', 'Full']], ['timing', 'Timed hits', ['Relaxed', 'Normal', 'Strict']], ['text', 'Text speed', ['Slow', 'Normal', 'Instant']], ['zoom', 'Camera', ['Far', 'Normal', 'Close']], ['bright', 'Brightness', ['Darker', 'Normal', 'Brighter']], ['wx', 'Weather', ['Off', 'Gentle', 'Full']], ['pic', 'Picture', ['Fast', 'Automatic', 'Finest']]];
+// The View key on a phone steps the camera without a trip to the settings.
+addEventListener('phone:view', () => { Opt.zoom = Opt.zoom < 1 ? 1 : Opt.zoom > 1 ? .8 : 1.2; saveOpt(); Cam.fit(); });
 function settingRows(into) {
   const g = el('div'), rows = SETTINGS.map(([k, n, v]) => {
     const vals = k === 'zoom' ? [.8, 1, 1.2] : [0, 1, 2], r = el('div', 'opt'), box = el('div'), bs = v.map((t, i) => { const b = el('button', '', t); b.onclick = e => { e.stopPropagation(); set(i); }; box.append(b); return b; }), at = () => Math.max(0, vals.indexOf(Opt[k])), mark = () => bs.forEach((b, i) => { b.classList.toggle('yes', i === at()); b.setAttribute('aria-pressed', i === at()); });

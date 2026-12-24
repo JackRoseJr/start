@@ -65,9 +65,9 @@ Every roll of tape counts once and is yours to keep. Spend it on the title scree
 | Birthday wrap box | 24 |
 | Caution tape cape | 26 |
 | Air mail box | 30 |
-| Crayon rainbow cape | 34 |
-| Night sky box | 36 |
-| Blueprint box | 42 |
+| Crayon rainbow cape | 30 |
+| Night sky box | 32 |
+| Blueprint box | 36 |
 $ Two things cannot be bought. The First class cape takes 36 stars. The Gold foil box takes all 72.
 # The Route
 | Chapter | Levels |
@@ -75,6 +75,10 @@ $ Two things cannot be bought. The First class cape takes 36 stars. The Gold foi
 | The Storeroom | Heavy Package, Rubber Bands, Pencil Case, Sticky Business, Bargain Basement, The Dispenser |
 | The Recycling Plant | Recycling Plant, Conveyor Belts, The Crushers, Snip Snip, Shelf Life, The Shredder |
 | Home Street | Night Shift, Rooftops, The Long Way Up, Everything Must Go, Final Delivery, The Doormat |
+# After the End
+Finish a level and it opens again in the **Mirror world**, the other way round. The bosses there stay as they are, only quicker. Tape in the mirror counts too.
+A pale ghost runs your best time beside you. You can turn it off in the menu.
+There are badges for all sorts of things, including falling.
 ## Hints
 - If a gap is too wide, you are the wrong shape for it.
 - Tape hides where you would only go by mistake.

@@ -16,3 +16,4 @@ body{font-family:"Patrick Hand",system-ui,sans-serif;color:#3a2412;background:#8
 .card .fl-top button{font-size:21px;background:#f3dcb2;padding:4px 18px}.card .fl-top button:hover,.card .fl-top button:focus-visible{background:#c8371f;color:#fff;outline:0}
 .kit-screen .wk button{background:#f3dcb2}.kit-screen .wk button.on{background:#3a2412}.kit-screen .wk button:hover,.kit-screen .wk button:focus-visible{background:#c8371f}
 .card.fl-win>*{max-width:min(500px,100%)}
+.fl .kit-bl{width:100%}.kit-bl li b{font-size:20px}

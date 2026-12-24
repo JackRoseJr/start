@@ -1719,8 +1719,8 @@
       "spine": {"bg": "#ffc41f", "ink": "#1c1a14", "font": "games/3d-sims/offline-fonts/barlow-condensed-latin-700-normal.woff2", "size": 1.15},
       "hero": "games/3d-sims/homefix3d/art/hero.jpg",
       "shots": [
-        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick one job"],
-        ["games/3d-sims/homefix3d/art/shot2.jpg", "A complaint, some tests and four suspects"],
+        ["games/3d-sims/homefix3d/art/shot1.jpg", "Take a day of calls, or pick a copy of the ticket"],
+        ["games/3d-sims/homefix3d/art/shot2.jpg", "A customer rings with a complaint"],
         ["games/3d-sims/homefix3d/art/shot3.jpg", "Each test costs time and narrows it down"]
       ],
       "about": [
@@ -2286,7 +2286,7 @@
       "path": "games/dead-mile/index.html",
       "manual": "manuals/books/dead-mile.txt",
       "claude": "https://claude.ai/artifact/8BQebnAWTPACs2QFhakWnY",
-      "tagline": "Outrun a zombie horde through 58 zones, with the pack always in your rear-view mirror.",
+      "tagline": "Outrun a zombie horde through 58 zones, while more of them come at you head-on.",
       "kind": "game",
       "categories": ["Action and strategy"],
       "keywords": ["zombies", "endless runner", "running", "shotgun", "horde", "missions", "city ruins", "realistic", "3d"],
@@ -2294,7 +2294,7 @@
         "Endless runner",
         "Action"
       ],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-21",
       "input": [
         "Controller",
@@ -2307,7 +2307,7 @@
       "shots": [
         [
           "games/dead-mile/art/shot1.jpg",
-          "Downtown, with the horde right behind"
+          "Downtown: a horde behind, and more ahead"
         ],
         [
           "games/dead-mile/art/shot2.jpg",
@@ -2315,7 +2315,7 @@
         ],
         [
           "games/dead-mile/art/shot5.jpg",
-          "Cars left on Harbor Bridge"
+          "A brute on Harbor Bridge"
         ],
         [
           "games/dead-mile/art/shot3.jpg",
@@ -2323,7 +2323,7 @@
         ],
         [
           "games/dead-mile/art/shot10.jpg",
-          "Red Canyon"
+          "Red Canyon: slide under a leaper"
         ],
         [
           "games/dead-mile/art/shot6.jpg",
@@ -2348,15 +2348,16 @@
       ],
       "about": [
         "The horde is right behind you and it does not tire. Sprint, turn, jump and slide through a ruined city, the country around it and fifty more places, from a frozen lake to a casino floor. Stumble once and the pack closes in. Stumble again too soon and they have you.",
-        "A car mirror shows what is chasing you. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
+        "A car mirror shows what is chasing you. The ones ahead are worse. They see you, scream and sprint at you, swerve into your lane and climb over cars to get there. Some leap, so slide under them. Now and then a whole charge comes straight down the road. Fight back with a shotgun, blow up barrels, or look over your shoulder and blast the horde itself. Watch for oncoming trains, brutes that take two shells, and surges when the siren sounds.",
         "Collect serum to buy upgrades and four runners, each with a perk. Finish missions to raise your score multiplier, and start from any zone you have reached."
       ],
       "features": [
         "58 zones, indoors and out",
-        "Live rear-view mirror",
+        "Zombies that charge, leap and swerve at you",
+      "Live rear-view mirror",
         "Shotgun and explosions",
         "4 runners with perks",
-        "40 missions",
+        "43 missions",
         "Up to 4K, adjusts itself to your computer"
       ],
       "controls": [
@@ -4101,33 +4102,35 @@
       "path": "games/play-something/index.html",
       "manual": "manuals/books/play-something.txt",
       "claude": "https://claude.ai/artifact/KHwhqhUCNLZhTvAPwJzLHT",
-      "tagline": "263 games in one cupboard. Pick a mood and get dealt three.",
+      "tagline": "263 games in one cupboard, on real-looking tables. Pick a mood and get dealt three.",
       "kind": "game",
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "2.2",
+      "version": "3.0",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
       "spine": {"bg": "#0d5a3f", "ink": "#ffeec2", "font": "games/play-something/src/slab.woff2"},
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
-        ["games/play-something/art/shot1.jpg", "Three games dealt, with today's quests underneath"],
-        ["games/play-something/art/shot8.jpg", "Hearts, played with the illustrated deck"],
-        ["games/play-something/art/shot7.jpg", "Mancala on a carved walnut board, mid-sow"],
-        ["games/play-something/art/shot2.jpg", "Roulette, with the ball on its way round"],
-        ["games/play-something/art/shot4.jpg", "Flag Finder, five right in a row"],
-        ["games/play-something/art/shot3.jpg", "Winning at Klondike"],
-        ["games/play-something/art/shot5.jpg", "Six dice down in Farkle"],
-        ["games/play-something/art/shot6.jpg", "Star Invaders on a computer, with the touch pad put away"]
+        ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot2.jpg", "Quack Shot, Hop Across and Pipe Hopper 2 in their new realistic look"],
+        ["games/play-something/art/shot3.jpg", "Mancala on a carved walnut board, a few turns in"],
+        ["games/play-something/art/shot4.jpg", "Glass bulbs in Lights Out, real holes for Whack-a-Mole and typewriter keys for Word Guess"],
+        ["games/play-something/art/shot5.jpg", "Roulette, with the ball on its way round"],
+        ["games/play-something/art/shot6.jpg", "Brick mazes, glass bubbles and painted brickwork"],
+        ["games/play-something/art/shot7.jpg", "Hearts on green felt, with the illustrated deck"],
+        ["games/play-something/art/shot8.jpg", "Star Invaders over a planet, on a computer"],
+        ["games/play-something/art/shot9.jpg", "Sky Guard at dusk, Pipe Hopper 3 and Rock Blaster"],
+        ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "19 board games in wood, stone and glass", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "Realistic look in all 263 games", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],
@@ -4136,7 +4139,7 @@
         ["Pick a quiz answer", "", "1 to 9"],
         ["Search all games", "", "/"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One, under the SIL Open Font License."
+      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
     },
     {
       "id": "hollow-woods-2",
@@ -4785,22 +4788,22 @@
       "categories": ["Adventure"],
       "keywords": ["rowing", "boat", "drowned city", "lantern", "lamps", "shadows", "night", "voices", "3d"],
       "genres": ["Adventure", "3D"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/lanternwake/art/cover.jpg",
       "spine": {"bg": "#6e3812", "ink": "#ffcf7a", "font": "games/lanternwake/fonts/fraunces-latin-700-normal.woff2"},
       "hero": "games/lanternwake/art/hero.jpg",
       "shots": [
-        ["games/lanternwake/art/shot1.jpg", "A lit lamp keeps the shadows out of its street"],
-        ["games/lanternwake/art/shot2.jpg", "The Quiet Shelf, before the lamps"],
-        ["games/lanternwake/art/shot3.jpg", "The north light"]
+        ["games/lanternwake/art/shot1.jpg", "The Quiet Shelf"],
+        ["games/lanternwake/art/shot2.jpg", "The Snow Quarter"],
+        ["games/lanternwake/art/shot3.jpg", "Tidewater Station"]
       ],
       "about": [
         "The sea took the city and kept everything it was saying. Your lantern burns oil, and every street lamp you light fills it again and keeps the shadows off that street.",
-        "Find three voices in green bottles in each of four districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
+        "Find three voices in green bottles in each of eight districts and row them to the watch tower. When a shadow leans over the skiff, flare up to drive it away."
       ],
-      "features": ["Four drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "Rebuilt in full 3D"],
+      "features": ["Eight drowned districts", "Lamps you light for good", "Shadows that drink your light", "Voices to find and hear", "The Long Night, an endless row", "12 badges"],
       "controls": [
         ["Row and turn", "Left stick", "W A S D or arrows"],
         ["Look", "Right stick", "Mouse"],
@@ -4936,27 +4939,27 @@
       "title": "The Deep Archive",
       "path": "games/deep-archive/index.html",
       "manual": "manuals/books/deep-archive.txt",
-      "tagline": "The stars came loose and sank. Take a light down through six drowned halls and bring them home.",
+      "tagline": "The stars came loose and sank. Take a light down through twelve drowned halls and bring them home.",
       "kind": "game",
       "categories": ["Adventure"],
       "keywords": ["underwater", "library", "stars", "maze", "light", "wraiths", "constellations", "dark", "3d"],
       "genres": ["Adventure", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-archive/art/cover.jpg",
       "spine": {"bg": "#3b2d18", "ink": "#ecc77d", "font": "games/deep-archive/fonts/marcellus-latin-400-normal.woff2", "size": 1.05},
       "hero": "games/deep-archive/art/hero.jpg",
       "shots": [
-        ["games/deep-archive/art/shot1.jpg", "A lit brazier keeps the wraiths away"],
-        ["games/deep-archive/art/shot2.jpg", "The Reading Well"],
-        ["games/deep-archive/art/shot3.jpg", "A constellation back on the ceiling"]
+        ["games/deep-archive/art/shot1.jpg", "The Bell Vault"],
+        ["games/deep-archive/art/shot2.jpg", "The Brick Deep"],
+        ["games/deep-archive/art/shot3.jpg", "The Last Shelf"]
       ],
       "about": [
         "Each hall is a maze of shelves in the dark. Gather every star, then find the stairs. Your light pulse dazes the wraiths and lights braziers, and a lit brazier is safe ground.",
         "Finish a hall and its stars go back on the ceiling as a constellation. Get through without a scratch to earn its mark."
       ],
-      "features": ["Six halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "Rebuilt in 3D"],
+      "features": ["Twelve halls", "Light that carves the dark", "Braziers as safe ground", "Constellations to restore", "The Stacks, floors without end", "12 badges"],
       "controls": [
         ["Walk", "Left stick or D-pad", "W A S D or arrows"],
         ["Light pulse", "A or X", "Space or click"],
@@ -4971,27 +4974,27 @@
       "title": "Deep Current",
       "path": "games/deep-current/index.html",
       "manual": "manuals/books/deep-current.txt",
-      "tagline": "Four dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
+      "tagline": "Eight dives, three lost signals on each. The currents will carry you, and so will the thing that hunts in them.",
       "kind": "game",
       "categories": ["Adventure"],
       "keywords": ["submarine", "underwater", "ocean", "currents", "leviathan", "sonar", "diving", "monster", "3d"],
       "genres": ["Adventure", "3D"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-current/art/cover.jpg",
       "spine": {"bg": "#11616a", "ink": "#e4fff4", "font": "games/deep-current/fonts/syne-latin-800-normal.woff2"},
       "hero": "games/deep-current/art/hero.jpg",
       "shots": [
-        ["games/deep-current/art/shot1.jpg", "The Glass Trench"],
-        ["games/deep-current/art/shot2.jpg", "It comes to your lights"],
-        ["games/deep-current/art/shot3.jpg", "The Black Tide"]
+        ["games/deep-current/art/shot1.jpg", "The Sinking Garden"],
+        ["games/deep-current/art/shot2.jpg", "The Ice Ceiling"],
+        ["games/deep-current/art/shot3.jpg", "The Iron Field, and what is left of a convoy"]
       ],
       "about": [
         "Streams of bubbles are currents. Get inside one and it carries you at three times your speed. A ping shows signals and air, and tells the leviathan where you are.",
         "It also comes to your lights. Switch them off and drift, and it forgets you. Three signals open each gate."
       ],
-      "features": ["Four dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Rebuilt in 3D"],
+      "features": ["Eight dives", "Currents to ride", "A leviathan that hears you", "Lights off to hide", "Open water, an endless dive", "11 badges"],
       "controls": [
         ["Move", "Left stick", "W A S D or arrows"],
         ["Steer", "Right stick", "Mouse"],
@@ -5015,21 +5018,21 @@
       "categories": ["Adventure"],
       "keywords": ["sonar", "underwater", "sunken city", "sound", "stealth", "hunter", "ocean", "headphones"],
       "genres": ["Adventure", "Stealth"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/deep-signal/art/cover.jpg",
       "spine": {"bg": "#0c332c", "ink": "#58f0b0", "font": "games/deep-signal/fonts/martian-mono-latin-700-normal.woff2", "size": 0.92},
       "hero": "games/deep-signal/art/hero.jpg",
       "shots": [
-        ["games/deep-signal/art/shot1.jpg", "A ping draws the street for a few seconds"],
-        ["games/deep-signal/art/shot2.jpg", "Something in the Promenade"]
+        ["games/deep-signal/art/shot1.jpg", "The Promenade by lamplight"],
+        ["games/deep-signal/art/shot2.jpg", "The Tram Depot"]
       ],
       "about": [
         "A ping lights the streets as the sound passes over them, and the picture fades in seconds. Memory cores chime back. The hunter growls back.",
-        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Five depths lead down to whoever is still transmitting."
+        "It is blind, and it swims to the last thing it heard. Throw a flare to send it somewhere else. Nine depths lead down to whoever is still transmitting."
       ],
-      "features": ["Sonar you can watch travel", "Five depths", "A hunter that listens", "Flares and a map", "Best with headphones"],
+      "features": ["Sonar you can watch travel", "Nine depths", "A hunter that listens", "Flares and a map", "Best with headphones", "The Trench, an endless dive", "11 badges"],
       "controls": [
         ["Swim", "Left stick", "W A S D or arrows"],
         ["Look", "Right stick", "Mouse"],
@@ -5053,22 +5056,22 @@
       "categories": ["Adventure"],
       "keywords": ["ocean", "underwater", "sea creatures", "glowing", "relaxing", "no timers", "ambient music", "headphones"],
       "genres": ["Adventure", "Relaxing"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/pelagic/art/cover.jpg",
       "spine": {"bg": "#123a78", "ink": "#e6f2ff", "font": "games/pelagic/fonts/jost-latin-500-normal.woff2", "size": 1.12},
       "hero": "games/pelagic/art/hero.jpg",
       "shots": [
-        ["games/pelagic/art/shot1.jpg", "The first sea, with sun still in it"],
-        ["games/pelagic/art/shot2.jpg", "Call, and the sound runs out ahead"],
-        ["games/pelagic/art/shot3.jpg", "The second sea is darker"]
+        ["games/pelagic/art/shot1.jpg", "The first sea"],
+        ["games/pelagic/art/shot2.jpg", "A jellyfish, awake"],
+        ["games/pelagic/art/shot3.jpg", "Under the Ice"]
       ],
       "about": [
         "Steer, and the water carries you. Call, and creatures nearby wake, glow and share some of their light. Your own light fades slowly.",
-        "Five golden notes are hidden in each of three seas. Each one you find adds a voice to the music. Bring all five to the ring."
+        "Five golden notes are hidden in each of six seas. Each one you find adds a voice to the music. Bring all five to the ring."
       ],
-      "features": ["Three seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones"],
+      "features": ["Six seas", "Music that grows with you", "Hundreds of creatures to wake", "No timers", "Best with headphones", "Drift, with nothing hunting you", "11 badges"],
       "controls": [
         ["Steer", "Either stick", "Mouse, or W A S D"],
         ["Call", "A or RT", "Click or Space"],
@@ -5351,22 +5354,22 @@
       "categories": ["Platformers"],
       "keywords": ["paint", "bounce", "speed", "climb", "puzzle", "white room", "sandbox", "3d"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/paint-runner/art/cover.jpg",
       "spine": {"bg": "#f4f4f6", "ink": "#1f49e0", "font": "games/paint-runner/fonts/unbounded-latin-800-normal.woff2", "size": 0.88},
       "hero": "games/paint-runner/art/hero.jpg",
       "shots": [
-        ["games/paint-runner/art/shot1.jpg", "Two colours to work with"],
-        ["games/paint-runner/art/shot2.jpg", "Green holds you to the wall"],
-        ["games/paint-runner/art/shot3.jpg", "Masterpiece"]
+        ["games/paint-runner/art/shot1.jpg", "Red Line"],
+        ["games/paint-runner/art/shot2.jpg", "Stick Around"],
+        ["games/paint-runner/art/shot3.jpg", "Bounce House, in the mirror"]
       ],
       "about": [
         "Everything is blank until you paint it. Blue throws you up, red makes you fast, and green lets you climb. The levels show you where to go and leave the how to you.",
         "The white room is an open space with nothing to win and all the paint you want."
       ],
-      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Rebuilt in 3D"],
+      "features": ["Eight levels", "Three paints", "Drops to collect", "The white room sandbox", "Every level again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Run", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5390,7 +5393,7 @@
       "categories": ["Platformers"],
       "keywords": ["cardboard", "paper", "folding", "puzzle", "shape shifting", "parcel", "3d", "story", "boss", "cat"],
       "genres": ["Platformer", "Puzzle"],
-      "version": "3.0",
+      "version": "4.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/cardboard-hero/art/cover.jpg",
@@ -5407,7 +5410,7 @@
         "Twenty-four levels in four chapters take you off the desk, through the storeroom and the recycling plant, and home along the street in the dark. A boss waits at the end of each chapter: an angry stapler, a tape dispenser, a shredder and a cat.",
         "The tape you find buys new boxes and capes in the workshop, and a narrator tells the story from the unboxing to the front door."
       ],
-      "features": ["Four folds", "Twenty-four levels in four chapters", "Four bosses", "A narrated story with a proper ending", "A workshop where tape buys boxes and capes", "Photographed card, wood, brick and steel", "Picture size up to 4K"],
+      "features": ["Four folds", "Twenty-four levels in four chapters", "Four bosses", "A narrated story with a proper ending", "A workshop where tape buys boxes and capes", "Every level again in a mirror", "Race the ghost of your best run", "Badges to earn", "Photographed card, wood, brick and steel", "Picture size up to 4K"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump", "A", "Space"],
@@ -5430,22 +5433,22 @@
       "categories": ["Platformers"],
       "keywords": ["cat", "yarn", "swinging", "grappling hook", "rooftops", "city", "endless", "night", "3d"],
       "genres": ["Platformer", "Action"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/grapple-cat/art/cover.jpg",
       "spine": {"bg": "#46286f", "ink": "#ffb62e", "font": "games/grapple-cat/fonts/bungee-latin-400-normal.woff2", "size": 0.88},
       "hero": "games/grapple-cat/art/hero.jpg",
       "shots": [
-        ["games/grapple-cat/art/shot1.jpg", "Swing, let go, swing again"],
+        ["games/grapple-cat/art/shot1.jpg", "Laundry Lines"],
         ["games/grapple-cat/art/shot2.jpg", "Rooftop Pounce"],
-        ["games/grapple-cat/art/shot3.jpg", "The endless skyline"]
+        ["games/grapple-cat/art/shot3.jpg", "Neon Avenue, in the mirror"]
       ],
       "about": [
         "Throw the yarn at a ring, hold on, and let go at the top of the swing. Reel in to go higher, and leap off to catch the next one.",
         "Six rooftops lead home, and an endless skyline is there when you just want to swing."
       ],
-      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Rebuilt in 3D"],
+      "features": ["Six levels", "Endless skyline", "Yarn that really swings", "Fish to collect", "Every rooftop again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Run", "Left stick or D-pad", "A D or arrows"],
         ["Jump, leap off a swing", "A", "Space"],
@@ -5468,22 +5471,22 @@
       "categories": ["Platformers", "Music"],
       "keywords": ["rhythm", "beat", "music game", "timing", "notes", "tune", "3d"],
       "genres": ["Platformer", "Music"],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-22",
       "input": ["Keyboard and mouse", "Controller", "Touch"],
       "cover": "games/melody-steps/art/cover.jpg",
       "spine": {"bg": "#b0206f", "ink": "#ffffff", "font": "games/melody-steps/fonts/comfortaa-latin-700-normal.woff2"},
       "hero": "games/melody-steps/art/hero.jpg",
       "shots": [
-        ["games/melody-steps/art/shot1.jpg", "Bass Bounce"],
-        ["games/melody-steps/art/shot2.jpg", "Vertical Verse"],
-        ["games/melody-steps/art/shot3.jpg", "Moving Melody"]
+        ["games/melody-steps/art/shot1.jpg", "Off-Beat Avenue"],
+        ["games/melody-steps/art/shot2.jpg", "Syncopation Station"],
+        ["games/melody-steps/art/shot3.jpg", "Bass Bounce, in the mirror"]
       ],
       "about": [
         "Platforms appear, slide and vanish on the beat. Jump on it and you go higher, and the notes you pick up join the tune.",
         "Eight levels build from first steps to a grand finale, each with its own piece of music made in code."
       ],
-      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Rebuilt in 3D"],
+      "features": ["Eight levels", "Platforms on the beat", "Your notes join the tune", "Streaks for good timing", "Every song again in a mirror", "Race the ghost of your best run", "12 badges"],
       "controls": [
         ["Move", "Left stick or D-pad", "A D or arrows"],
         ["Jump, higher on the beat", "A", "Space"],
@@ -7693,6 +7696,70 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The story, chapters, creatures, music and sounds are original and made in code. Stone, plants, statues and lamps are scans from Poly Haven and ambientCG (CC0). Wren and the guardians are shaped from the MakeHuman base mesh (CC0). Movement comes from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. 3D graphics by three.js (MIT). The IM Fell Double Pica SC and Alegreya Sans typefaces are under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "farm",
+      "title": "Farm",
+      "path": "games/farm/index.html",
+      "manual": "manuals/books/farm.txt",
+      "exit": "own",
+      "tagline": "Take over a weedy farm at the end of the lane, and bring a whole valley back to one table.",
+      "kind": "game",
+      "categories": ["Life sims"],
+      "keywords": ["farm", "farming", "crops", "animals", "seasons", "fishing", "mining", "cooking", "crafting", "festivals", "friendship", "marriage", "pony", "pets", "turn-based", "weather", "3D", "isometric", "cozy", "story", "offline"],
+      "genres": ["Farming", "Life sim", "Role-playing"],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": ["Controller", "Keyboard", "Mouse", "Touch"],
+      "cover": "games/farm/art/cover.jpg",
+      "spine": {"bg": "#d8401f", "ink": "#fff3d6", "font": "games/farm/fonts/shrikhand-latin-400-normal.woff2", "size": 1.3},
+      "hero": "games/farm/art/hero.jpg",
+      "shots": [
+        ["games/farm/art/shot1.jpg", "High summer, and everything is ready at once"],
+        ["games/farm/art/shot2.jpg", "An autumn evening in Little Tarry, and the Long Table"],
+        ["games/farm/art/shot3.jpg", "The tenth floor of the mine belongs to Old Stamper"],
+        ["games/farm/art/shot4.jpg", "Eighteen places to walk to, and the valley changes with the season"],
+        ["games/farm/art/shot5.jpg", "Landing a pike in the Crossed Wood"],
+        ["games/farm/art/shot6.jpg", "It is raining, so everybody is in"],
+        ["games/farm/art/shot7.jpg", "Fifty-one neighbours to get to know"],
+        ["games/farm/art/shot8.jpg", "Somebody said yes"]
+      ],
+      "about": [
+        "At the end of the lane there is a farm with nobody in it. Every spring the postmaster knocks, in case. This spring, you open the door. There are weeds, rocks and a good red box to post your turnips in.",
+        "Dig, plant and water 38 crops through four seasons. Raise hens, cows, sheep, llamas and one peacock too many. Fish by the hour and the weather, dig forty floors down for ore, cook, make jam, cheese and cloth, and have a barn built. Rain waters the field for you, snow settles on the roofs, and something small is after your cabbages.",
+        "Fifty-one people live in the valley. They have jobs, birthdays, favourite things and somewhere to be at three in the afternoon. Bring them presents, keep your promises, dance badly at the Topiary Ball, and perhaps marry one of them. Friends will come with you for the day, which is as well, because the mine has teeth. Fights take turns, and a well-timed press makes every hit and block count.",
+        "In the square there is a long table with ten empty places. Lay a place and a road opens: to a desert, a town that moves, a palace in the clouds. Lay all ten, and winter's last supper is one you will remember."
+      ],
+      "features": [
+        "38 crops and six fruit trees",
+        "Four seasons, with weather, day and night",
+        "18 places to visit",
+        "10 farmers to choose from",
+        "10 kinds of farm animal, six pets and a pony",
+        "51 neighbours with friendship, presents and birthdays",
+        "Courting, a wedding and married life",
+        "Eight festivals",
+        "A 40-floor mine and a volcano under it",
+        "Over 100 kinds of foe, with timed hits and blocks",
+        "23 kinds of fish",
+        "Cooking, crafting, sprinklers and machines",
+        "A story with an ending, and no last day",
+        "Long, normal or short days",
+        "Saves every night",
+        "Works offline"
+      ],
+      "controls": [
+        ["Move", "Left stick or D-pad", "W A S D or arrows"],
+        ["Use what you are holding", "A", "Space, Z or click"],
+        ["Talk, pick, open, go in", "B or X", "E, X or Enter"],
+        ["Choose from the belt", "LB and RB", "1 to 0, Q and R, or the wheel"],
+        ["Eat what you are holding", "", "F"],
+        ["Jump", "LT or RT", "Shift or J"],
+        ["Pause", "Start", "Esc or P"],
+        ["Open the bag", "Y", "M or Tab"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, story, art and sounds are original and made in code. It shares its cast, creatures, engine and recorded music with Post, and needs the games/post folder beside it. 3D drawing uses three.js (MIT). The Shrikhand, Cabin, Hammersmith One and La Belle Aurore typefaces are under the SIL Open Font License 1.1.",
+      "readme": "A farming life in a storybook valley: 38 crops, animals, fishing, a 40-floor mine, festivals, 51 neighbours and a table to fill"
     }
   ]
 }

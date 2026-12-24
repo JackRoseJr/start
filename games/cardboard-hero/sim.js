@@ -159,7 +159,7 @@ export const BOSS = {
     make: s => { const a = arena(s); return { k: 'stapler', hp: 3, x: a.R - 5 * T, y: a.floor - 70, hw: 92, hh: 44, dir: -1, st: 'sleep', t: 0, runs: 0, done: false }; },
     again(s, b, first) { const a = arena(s); if (!b.done) Object.assign(b, { x: a.R - 5 * T, dir: -1, st: first ? 'sleep' : 'look', t: 0, runs: 0 }); },
     step(s, b, dt, pv) {
-      if (b.done) return false; const { me, S } = s, a = arena(s); b.t += dt; const go = (st) => { b.st = st; b.t = 0; }, hurry = 3 - b.hp;
+      if (b.done) return false; const { me, S } = s, a = arena(s); b.t += dt; const go = (st) => { b.st = st; b.t = 0; }, hurry = 3 - b.hp + (s.d.fast || 0);
       if (b.st === 'sleep') { if (me.x > a.L + 6 * T || b.t > 5) { go('look'); s.ev('boss', b); } }
       else if (b.st === 'look') { b.dir = me.x > b.x ? 1 : -1; if (b.t > 1 - hurry * .15) { go('wind'); s.ev('growl', b); } }
       else if (b.st === 'wind') { b.x -= b.dir * 40 * dt; if (b.t > .62) go('charge'); }
@@ -177,7 +177,7 @@ export const BOSS = {
     make: s => { const a = arena(s); return { k: 'dispenser', hp: 3, x: a.R - 6 * T, y: a.floor - 7.2 * T, vx: 0, hw: 70, hh: 46, st: 'sleep', t: 0, sh: 0, p0: 0, p1: 0, p2: 0, done: false }; },
     again(s, b, first) { const a = arena(s); if (!b.done) Object.assign(b, { x: a.R - 6 * T, vx: 0, st: first ? 'sleep' : 'hunt', t: 0, sh: 0, p0: 0, p1: 0, p2: 0 }); for (const p of s.plates) p.on = false; },
     step(s, b, dt) {
-      const { me } = s, a = arena(s), hurry = 3 - b.hp; b.t += dt; for (let i = 0; i < 3; i++) { const p = s.plates[i], k = 'p' + i; if (b[k] > 0) { b[k] -= dt; if (b[k] <= 0) { b[k] = 0; if (p) p.on = false; s.ev('hoist', p); } } else if (p && p.on && !b.done) { b[k] = 4.2; const hit = b.st === 'hunt' && Math.abs(b.x - p.x) < b.hw + 34; s.ev('drop', p, hit); if (hit) { b.hp--; b.st = 'ouch'; b.t = 0; s.ev('hurt', b); s.shots.length = 0; } } }
+      const { me } = s, a = arena(s), hurry = 3 - b.hp + (s.d.fast || 0); b.t += dt; for (let i = 0; i < 3; i++) { const p = s.plates[i], k = 'p' + i; if (b[k] > 0) { b[k] -= dt; if (b[k] <= 0) { b[k] = 0; if (p) p.on = false; s.ev('hoist', p); } } else if (p && p.on && !b.done) { b[k] = 4.2; const hit = b.st === 'hunt' && Math.abs(b.x - p.x) < b.hw + 34; s.ev('drop', p, hit); if (hit) { b.hp--; b.st = 'ouch'; b.t = 0; s.ev('hurt', b); s.shots.length = 0; } } }
       if (b.done) return false;
       if (b.st === 'sleep') { if (me.x > a.L + 5 * T || b.t > 5) { b.st = 'hunt'; b.t = 0; s.ev('boss', b); } }
       else if (b.st === 'hunt') { b.vx = mv(b.vx, clamp((me.x - b.x) * 3, -1, 1) * (190 + hurry * 45), 520 * dt); if (Math.abs(me.x - b.x) < 12) b.vx = mv(b.vx, 0, 900 * dt); b.x = clamp(b.x + b.vx * dt, a.L + b.hw, a.R - b.hw); b.sh += dt; if (b.sh > 1.75 - hurry * .22) { b.sh = 0; const y = b.y + 50; for (const v of hurry === 0 ? [0] : hurry === 1 ? [-120, 120] : [-190, 0, 190]) s.shots.push({ x: b.x, y, vx: v, vy: 400, l: 2.4, k: 'b' }); s.ev('shoot', b); } }
@@ -191,7 +191,7 @@ export const BOSS = {
     again(s, b, first) { if (!b.done) Object.assign(b, { x: first ? -4 * T : s.me.x - 10 * T, st: first ? 'sleep' : 'run', t: 0 }); },
     step(s, b, dt) {
       const { me } = s; b.t += dt; if (b.done) return false; const last = s.plates[s.plates.length - 1]; if (last && last.on) { b.done = true; b.st = 'jam'; b.t = 0; s.ev('hurt', b); s.ev('beaten', b); return false; }
-      if (b.st === 'sleep') { if (me.x > 9 * T) { b.st = 'run'; b.t = 0; s.ev('boss', b); } } else { const gap = me.x - b.x; b.x += (gap > 13 * T ? 520 : gap > 9 * T ? 330 : 262) * dt * Math.min(1, b.t); const end = last ? last.x - 7 * T : 1e9; if (b.x > end) b.x = Math.min(b.x, end + (b.x - end) * .4); if (me.x - me.hw < b.x + b.hw) return s.die('shred'); }
+      if (b.st === 'sleep') { if (me.x > 9 * T) { b.st = 'run'; b.t = 0; s.ev('boss', b); } } else { const gap = me.x - b.x; b.x += (gap > 13 * T ? 520 : gap > 9 * T ? 330 : 262 + (s.d.fast ? 26 : 0)) * dt * Math.min(1, b.t); const end = last ? last.x - 7 * T : 1e9; if (b.x > end) b.x = Math.min(b.x, end + (b.x - end) * .4); if (me.x - me.hw < b.x + b.hw) return s.die('shred'); }
       return false;
     },
   },
@@ -200,7 +200,7 @@ export const BOSS = {
     make: s => { const a = arena(s); return { k: 'cat', hp: 3, x: a.R - 6 * T, y: a.floor - 3.4 * T, hw: 62, hh: 3.4 * T, st: 'sleep', t: 0, dir: -1, n: 0, sit: 0, done: false }; },
     again(s, b, first) { if (!b.done) Object.assign(b, { st: first ? 'sleep' : b.hp > 0 ? 'aim' : 'curious', t: 0, n: 0, sit: 0 }); },
     step(s, b, dt) {
-      const { me, S } = s, a = arena(s), hurry = 3 - b.hp; b.t += dt; if (b.done) return false; const go = st => { b.st = st; b.t = 0; }, mid = (a.L + a.R) / 2;
+      const { me, S } = s, a = arena(s), hurry = 3 - b.hp + (s.d.fast || 0); b.t += dt; if (b.done) return false; const go = st => { b.st = st; b.t = 0; }, mid = (a.L + a.R) / 2;
       if (b.st === 'sleep') { if (me.x > a.L + 6 * T || b.t > 5) { go('aim'); s.ev('boss', b); } }
       else if (b.st === 'aim') { b.x = mv(b.x, clamp(me.x, a.L + 70, a.R - 70), 520 * dt); if (b.t > 1.25 - hurry * .15) go('lock'); }
       else if (b.st === 'lock') { if (b.t > .36) { go('slam'); } }
@@ -214,3 +214,6 @@ export const BOSS = {
     },
   },
 };
+
+/* the mirror world: the same level the other way round. Bosses stay as they are and are quicker instead. */
+export const mirror = l => { if (l.boss) return { ...l, fast: 1 }; const w = Math.max(...l.map.map(r => r.length)), sw = { '<': '>', '>': '<', i: '.' }; return { ...l, theme: { desk: 'deskdusk', deskdusk: 'desk', street: 'dawn', dawn: 'street' }[l.theme] || l.theme, signs: [], map: l.map.map(r => [...r.padEnd(w, '.')].reverse().map(c => sw[c] || c).join('')) }; };

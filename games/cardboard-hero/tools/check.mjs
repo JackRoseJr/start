@@ -1,10 +1,11 @@
 // Plays every level with the real rules (../sim.js): spreads out over everywhere the hero can get to, and reports
 // whether he can post himself, and touch every star and roll of tape. The three arena bosses are fought by small bots.
 // node check.mjs            all levels
+// node check.mjs all 60 mirror  the same levels in the mirror world
 // node check.mjs 5,6 60     levels 5 and 6, up to 60 seconds of searching each
 import fs from 'fs';
 const load = async f => import('data:text/javascript;base64,' + fs.readFileSync(new URL('../' + f, import.meta.url)).toString('base64'));
-const { Sim, T, FK } = await load('sim.js'), { LEVELS } = await load('levels.js');
+const { Sim, T, FK, mirror } = await load('sim.js'), { LEVELS: ALL } = await load('levels.js'), LEVELS = process.argv.includes('mirror') ? ALL.map(mirror) : ALL;
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].split(',').map(n => n - 1) : LEVELS.map((_, i) => i), LIM = +(process.argv[3] || 60);
 const ACTS = []; for (const d of [1, -1, 0]) for (const j of [0, 1]) for (const f of [null, ...FK]) ACTS.push([d, j, f]);
 function explore(d, lim) {

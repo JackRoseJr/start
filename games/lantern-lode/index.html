@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../../mobile/inside.js" data-id="lantern-lode"></script>
 <title>Lantern Lode</title>
 <meta name="description" content="Drop clasped gems down a lamplit mine shaft and match four of a colour to free the critters, in 30 levels with a mine map that digs deeper as you win.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -105,6 +106,7 @@ i.g{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;margin-r
 <section id="settings" class="screen mid" hidden><div class="card"><h2>Settings</h2><div class="set"><label for="vMusic">Music<input type="range" id="vMusic" min="0" max="100"></label><label for="vSfx">Sounds<input type="range" id="vSfx" min="0" max="100"></label><div><p>Tune</p><div class="seg" id="sTrack" style="margin-top:6px"></div></div><div><p>Fall speed</p><div class="seg" id="sSpeed" style="margin-top:6px"></div></div><div><p>Picture quality</p><div class="seg" id="sQual" style="margin-top:6px"></div></div></div><div class="row"><button data-go="back">Back</button></div></div></section>
 <section id="pause" class="screen mid" hidden><div class="card" style="width:min(400px,100%)"><h2>Paused</h2><div class="menu"><button class="hot" data-go="unpause">Keep digging</button><button data-go="retry">Restart</button><button data-go="how">How to play</button><button data-go="settings">Settings</button><button data-go="quit">Leave the shaft</button></div></div></section>
 <section id="done" class="screen mid" hidden><div class="card" style="width:min(520px,100%)"><h2 id="dH"></h2><p id="dP"></p><div class="big" id="dStars"></div><div class="stats" id="dStats"></div><div class="row" id="dRow"></div></div></section>
+<script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.4,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <script src="js/core.js"></script>
 <script src="js/audio.js"></script>

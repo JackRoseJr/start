@@ -11,7 +11,7 @@ There is one light, and it is you. You are not very large. You are about the sha
 When you call, the nearest things wake up and glow, and give you back a little more than you gave them. It has been a long time since anybody called.
 = quest Five Notes in Each Sea
 fig 1
-Five golden notes are hidden in each of three seas. Every one that you find adds a voice to the music. Bring all five to the ring, and the sea opens to the next.
+Five golden notes are hidden in each of six seas. Every one that you find adds a voice to the music. Bring all five to the ring, and the sea opens to the next.
 $ There are no timers. Nothing is chasing you. If you like it here, stay.
 # Viewing the Screen
 screen 0

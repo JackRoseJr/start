@@ -13,7 +13,7 @@ There is a watch tower at the end of the water, with a light that has gone out. 
 " We answered all of them."
 = quest Twelve Green Bottles
 fig 2 right
-There are four drowned districts. In each, find three voices in green bottles, and row them to the watch tower.
+There are eight drowned districts. In each, find three voices in green bottles, and row them to the watch tower.
 Light the street lamps as you go. A lit lamp fills your lantern, and keeps the shadows out of that street for good.
 $ When your oil is low, do not look for a voice. Look for a lamp.
 # Viewing the Screen
@@ -33,7 +33,7 @@ controls
 + lantern Lamps: They stay lit. A district gets kinder the more of it you light.
 + bottle Voices: Green bottles, floating or caught on something. Each one has something to say.
 + shadow Shadows: If one leans over the skiff, it is drinking your light. Flare, or get to a lamp.
-# Four Districts
+# The First Four Districts
 | District | How to row it |
 | The Quiet Shelf | Slowly. Learn how the skiff turns |
 | The Bell Foundry | Between big dark shapes |
