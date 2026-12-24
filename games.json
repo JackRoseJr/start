@@ -12479,6 +12479,18 @@
       "hero": "games/chonk-and-slim/art/hero.jpg",
       "shots": [
         [
+          "games/chonk-and-slim/art/shot1.jpg",
+          "Cinder the red dragon breathes fire"
+        ],
+        [
+          "games/chonk-and-slim/art/shot2.jpg",
+          "Slim scratches in first person"
+        ],
+        [
+          "games/chonk-and-slim/art/shot4.jpg",
+          "Gran drops in and sends the Baddies to bed"
+        ],
+        [
           "games/chonk-and-slim/art/shot3.jpg",
           "Chonk slams the ground"
         ],
@@ -12500,7 +12512,7 @@
         "Play as either dinosaur, and swap any time",
         "Top-down and first-person views",
         "From a forest over the dunes into a red canyon",
-        "Boss fights with the Hunter and his dragon",
+        "Boss fights with the Hunter and his red dragon",
         "Three hero friends to rescue, each with a power",
         "An endless fight",
         "A 4K picture setting"

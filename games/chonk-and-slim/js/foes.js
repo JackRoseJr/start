@@ -1,4 +1,4 @@
-// How the Baddies think: hornlings, the Hunter and his orange dragon.
+// How the Baddies think: hornlings, the Hunter and his red dragon.
 import * as THREE from 'three';
 import { clamp, damp, dampAng, rand, wrapAng, pick, TAU, lerp } from './util.js';
 import { height, px, halfW } from './world.js';
@@ -43,7 +43,7 @@ export function thinkHunter(g, e, dt) {
   else if (e.t > (e.st === 'hurt' ? .5 : .5)) go(e, 'chase');
   if (!e.called && e.hp < e.max * .5) { e.called = 1; g.spawn('nip', 2); g.spawn('spit', 1); }
 }
-// ---- The orange dragon, on foot and in the air, with or without his rider ----
+// ---- The red dragon, on foot and in the air, with or without his rider ----
 export function thinkDragon(g, e, dt) {
   const T = g.me, d = dist(e, T); e.t += dt; e.cd -= dt; e.fcd = (e.fcd ?? 9) - dt; e.wish.set(0, 0, 0); const f = e.pup.f, fly = e.fly || 0, A = g.arena; e.pup.f.flap = e.st === 'up' || e.st === 'dive' ? 1 : 0;
   const breathe = (len) => { const m = e.pup.world('jaw'), a = e.yaw, D = V(Math.sin(a), e.fly > .5 ? -.75 : -.08, Math.cos(a)); for (let i = 0; i < 3; i++) g.fx.fire(m, D, e.fly > .5 ? 17 : 15, .2, 1.5); e.bt = (e.bt || 0) - dt; if (e.bt <= 0) { e.bt = .22; const q = wrapAng(Math.atan2(T.p.x - e.p.x, T.p.z - e.p.z) - a); if (d < len && Math.abs(q) < .42 && T.p.y - height(T.p.x, T.p.z) < 1.6) g.enemyHit(e, T, 5, 3, null, 'fire'); } };
