@@ -34,6 +34,7 @@ window.PHONE_DECKS = (() => {
   const KIT = { play: '.kit-hud', menu: '.kit-screen', hide: '.kit-stick,.kit-pads', hidePlay: '#sd-btn', safe: true, css: '.kit-hud{left:var(--phone-left)!important;right:var(--phone-right)!important;top:var(--phone-top)!important}' }, SD = '#sd-btn', MM = '.mm-root,.mm-chip,.mm-toast,.mm-panel,#touch-hint';
   const D = {
   /* ---------- driving ---------- */
+  'chonk-and-slim': { noDeck: true },
   'first-loaf': { view: ['Y'], move: 'stick', keys: [['RB', 'Throw right'], ['LB', 'Throw left'], ['A', 'Hop'], ['B', 'Sprint'], ['X', 'Bell']], more: [['LT', 'Brake']], play: '#hud', menu: '.screen', hide: '#pad,#bpause', css: '#hud{left:var(--phone-left)!important;right:var(--phone-right)!important;top:var(--phone-top)!important}@media(orientation:portrait){#hC{bottom:auto!important;top:186px!important}}' },
   'gatepost-83': { view: ['SELECT'], move: 'steer', keys: [['RT', 'Go'], ['LT', 'Brake'], ['A', 'Handbrake']], more: [['Y', 'Reset']], play: '#hud', menu: '.ov,#menu', hide: '#touch' },
   'racing-world': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['X', 'Rewind']], more: [['RB', 'Behind'], ['LB', 'Pit']], play: '#hud', menu: '.scr', hide: '#touch',
