@@ -1,0 +1,111 @@
+logo FIRST / LOAF // The bakery round
+code loaf
+band #f0b24e
+frame #2f6d73
+deep #17484a
+icon bread
+save Your coins, stars and bike parts are saved by themselves in this browser.
+= story Before Anyone Is Up
+The ovens go on at three. By five the whole street smells of it.
+By six there is a crate of loaves on the back of the bike, a basket of them on the front, and a list of names.
+" Warm, please. Not nearly warm. Warm.
+Somebody has to ride it round. Today that is you.
+= quest Every Basket on the Street
+fig 0 right
+Ride down the street and throw a loaf into **every basket** before the bread goes cold.
+Each town tells you how many it needs. Land that many and the round is delivered. Land them all and there may be **three stars** in it.
+$ There are 25 towns and 75 stars. Every town is open from the start.
+# Before You Ride
+fig 1
+Choose **Juno** or **Theo**. They ride just as fast as each other. You can change your mind on the town screen.
+## Choosing a Town
+Pick any town you like. Its card shows how many customers are waiting, your stars and your best tips.
+# Viewing the Screen
+screen 2 On the road in Sandrock.
+1 4,7 Loaves: How many are left. Pick up a fresh crate when you see one.
+2 12,15 Bread warmth: When this runs out, the bread is cold and the round is over.
+3 12,20 Sprint: Rest for a moment and it comes back.
+4 12,25 Oven heat: Fill it with good throws for double tips.
+5 50,4 The street: The marks are customers. The dot is you.
+6 94,6 Delivered: How many so far, and how many you need.
+7 27,45 The ring: Whose turn it is.
+# Using the Controller
+controls
+& Throw left or right: Either button works when Easy throwing is on.
+& Sprint: It uses up the sprint bar, and a dog cannot keep up with it.
+& Ring the bell: People, dogs, geese and cows all move for a bell.
+# Throwing a Loaf
+A ring appears round the next customer, and shrinks as you get near.
+- **Hold** the throw button and time slows down.
+- **Let go** when the ring turns gold and says Now.
+- Straight in is worth the most. Close is still a delivery.
++ bell Hanging bells: Hit one for extra tips, and you get your loaf back.
++ fire The oven: Good throws heat it. When it is full, tips are doubled for nine seconds.
++ coin Tips: Warmer bread and longer streaks earn more.
+! Want to do it all yourself? Turn off Easy throwing in Settings and aim by hand.
+# Things That Help
++ crate Fresh loaves: Ride through the crate to fill up.
++ bowl Coffee: A full sprint bar, straight away.
++ spring Ramps: Jump over trouble, and throw from up there if you dare.
+# Things in the Way
+* car Traffic: It keeps to its side. Try to keep to yours.
+* barrel Things left lying about: Hop over the low ones and steer round the rest.
+* dog Dogs: They want the bread. Sprint, ring the bell, or drop a loaf and let them have it.
+* bird Geese, hens and gulls: They take off if you ring.
+* paw Cows, sheep, goats and deer: They cross when they like. A bell hurries them.
+* robot Robots: Very polite. Still in the way.
+A bump costs you a wobble. Something solid costs you a spill, a loaf and a little warmth.
+# The Bike Shed
+Spend your tips on the town screen.
+| Part | Coins | What it does |
+| Big brass bell | 50 | People hear you from twice as far |
+| Wool-lined basket | 60 | Loaves stay warm 30% longer |
+| Rear rack crate | 80 | Six more loaves |
+| Porridge habit | 90 | Sprint half as long again |
+| Winter tyres | 110 | Far more grip on wet cobbles and ice |
+# Stars
+| Star | For |
+| First | Delivering as many as the town needs |
+| Second | Delivering to 85% of the customers |
+| Third | Landing 70% of them straight in |
+If you fall short you still keep half your tips.
+# The First Five Towns
+| Town | Look out for |
+| Harbour Row | A wide, dry road. A good place to learn |
+| Lantern Canal | Mist, setts and narrow gaps |
+| Blossom Hill | A long climb, and a fast way down |
+| Old Weir | Heavy rain. Brake early |
+| Frostfair | Snow and black ice |
+fig 11
+# Twenty More Towns
+| Town | Look out for |
+| Sandrock | Cactus pots and tumbleweed |
+| Calavento | Mopeds and tall clay jars by the sea |
+| Hochbrunn | Cows, and a tractor |
+| Saffron Quay | Crab pots, coconuts and pelicans |
+| Pinewick | Mud, logs and deer |
+| Cinder Mills | Tram rails, pallets and vans |
+| Hinode Lane | Lanterns, handcarts and cranes |
+| Santa Lumbre | Food carts, hens and bunting |
+| Pastel Point | Beach balls and flamingos |
+| Steepholm | Hills. Mostly hills |
+fig 8
+| Town | Look out for |
+| Fjordheim | Loose gravel and fish racks |
+| Conewell | Goats and white dust |
+| Glasshaven | Robots and scooters |
+| Emberly Row | Taxis, buses and steam |
+| Prairie Fork | Hay bales and hens |
+| Blackmere | Lava rock and sheep |
+| Maplebridge | Pumpkins, and a narrow bridge |
+| Midnight Bazaar | Puddles, and very little light |
+| Mosswater | Fog, and an alligator |
+| Windmere Polder | Bicycles and tulips |
+fig 3
+# Hints From the Bakery
+- Look at the ring, not at the loaf.
+- Hold the throw early. Slow time costs you nothing.
+- Ring the bell before you reach people, not when you do.
+- Save the sprint for dogs and the last stretch.
+- A dropped loaf keeps a dog busy for longer than you would think.
+- If the picture stutters, set Picture to Medium or Low in Settings.

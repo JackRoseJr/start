@@ -1,0 +1,14 @@
+// Small pooled particles: crumbs, steam, sparks and confetti. One draw call.
+import * as THREE from 'three';
+const N = 1100;
+export class Fx {
+  constructor(scene) {
+    this.p = new Float32Array(N * 3); this.c = new Float32Array(N * 4); this.s = new Float32Array(N); this.v = new Float32Array(N * 3); this.life = new Float32Array(N); this.max = new Float32Array(N).fill(1); this.g = new Float32Array(N); this.grow = new Float32Array(N); this.a = new Float32Array(N); this.i = 0;
+    const g = this.geo = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('col', new THREE.BufferAttribute(this.c, 4)); g.setAttribute('size', new THREE.BufferAttribute(this.s, 1));
+    const m = this.mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uH: { value: 720 } }, vertexShader: 'attribute vec4 col; attribute float size; varying vec4 vC; uniform float uH; void main(){ vC = col; vec4 e = modelViewMatrix * vec4( position, 1. ); gl_PointSize = size * uH * projectionMatrix[1][1] * .5 / max( -e.z, .1 ); gl_Position = projectionMatrix * e; }', fragmentShader: 'varying vec4 vC; void main(){ float d = length( gl_PointCoord - .5 ); float a = vC.a * smoothstep( .5, .18, d ); if ( a < .01 ) discard; gl_FragColor = vec4( vC.rgb, a );\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' });
+    this.o = new THREE.Points(g, m); this.o.frustumCulled = false; this.o.renderOrder = 6; scene.add(this.o);
+  }
+  emit(pos, vel, { color = [1, 1, 1], size = .05, life = .8, grav = 6, grow = 0, alpha = 1 } = {}) { const i = this.i = (this.i + 1) % N; this.p.set([pos.x, pos.y, pos.z], i * 3); this.v.set(vel, i * 3); this.c.set([...color, alpha], i * 4); this.a[i] = alpha; this.s[i] = size; this.life[i] = this.max[i] = life; this.g[i] = grav; this.grow[i] = grow; }
+  burst(pos, n, o, sp = 2) { for (let k = 0; k < n; k++) { const a = Math.random() * 6.283, u = Math.random(), q = sp * (.4 + .6 * Math.random()); this.emit(pos, [Math.cos(a) * q * (1 - u * .6), q * (.5 + u), Math.sin(a) * q * (1 - u * .6)], { ...o, color: Array.isArray(o.color[0]) ? o.color[k % o.color.length] : o.color, life: (o.life || .8) * (.6 + .6 * Math.random()), size: (o.size || .05) * (.6 + .8 * Math.random()) }); } }
+  step(dt) { for (let i = 0; i < N; i++) { if (this.life[i] <= 0) { this.c[i * 4 + 3] = 0; continue; } this.life[i] -= dt; const k = Math.max(0, this.life[i] / this.max[i]); this.v[i * 3 + 1] -= this.g[i] * dt; const d = Math.exp(-dt * 1.2); for (let q = 0; q < 3; q++) { this.v[i * 3 + q] *= d; this.p[i * 3 + q] += this.v[i * 3 + q] * dt; } this.s[i] += this.grow[i] * dt; this.c[i * 4 + 3] = this.a[i] * Math.min(1, k * 1.8); } for (const n of ['position', 'col', 'size']) this.geo.attributes[n].needsUpdate = true; }
+}

@@ -12041,6 +12041,194 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, story, places, levels, creature, plants, surfaces, music and sounds are original and made in code. The keepers' bodies and clothes are shaped from MakeHuman (CC0), and they walk with motion from the CMU Graphics Lab Motion Capture Database. The score is played by GeneralUser GS. 3D graphics by three.js (MIT). The Federo and Alegreya Sans typefaces are under the SIL Open Font License 1.1.",
       "readme": "Climb, hide and grow your way out of a giant winter glasshouse as a small gecko, across 6 chapters and 30 rooms"
+    },
+    {
+      "id": "first-loaf",
+      "title": "First Loaf",
+      "path": "games/first-loaf/index.html",
+      "manual": "manuals/books/first-loaf.txt",
+      "claude": "https://claude.ai/artifact/5GNN51TkoiYabGBQXq32uw",
+      "exit": "own",
+      "tagline": "Load the bakery bike and throw warm bread into every basket, across twenty-five towns.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections",
+        "Racing"
+      ],
+      "keywords": [
+        "bicycle",
+        "bike",
+        "cycling",
+        "bakery",
+        "bread",
+        "loaf",
+        "delivery",
+        "deliver",
+        "throwing",
+        "basket",
+        "towns",
+        "village",
+        "desert",
+        "alps",
+        "neon",
+        "night city",
+        "tulips",
+        "windmill",
+        "seaside",
+        "snow",
+        "rain",
+        "dogs",
+        "geese",
+        "cows",
+        "robots",
+        "traffic",
+        "ramps",
+        "obstacles",
+        "streak",
+        "juno",
+        "theo",
+        "choose your rider",
+        "arcade",
+        "3D",
+        "realistic",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Delivery",
+        "Cycling"
+      ],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/first-loaf/art/cover.jpg",
+      "spine": {
+        "bg": "#17484a",
+        "ink": "#f0b24e",
+        "font": "games/first-loaf/fonts/fraunces.woff2",
+        "size": 1.05
+      },
+      "hero": "games/first-loaf/art/hero.jpg",
+      "shots": [
+        [
+          "games/first-loaf/art/shot1.jpg",
+          "Let go when the ring turns gold and the loaf lands in the basket"
+        ],
+        [
+          "games/first-loaf/art/shot2.jpg",
+          "Ride as Juno or Theo"
+        ],
+        [
+          "games/first-loaf/art/shot3.jpg",
+          "Sandrock: adobe walls, mesas and barrels in the road"
+        ],
+        [
+          "games/first-loaf/art/shot4.jpg",
+          "Midnight Bazaar: neon, puddles and noodles"
+        ],
+        [
+          "games/first-loaf/art/shot5.jpg",
+          "The covered bridge at Maplebridge"
+        ],
+        [
+          "games/first-loaf/art/shot6.jpg",
+          "Hinode Lane at dusk, under the paper lanterns"
+        ],
+        [
+          "games/first-loaf/art/shot7.jpg",
+          "Tulip fields at Windmere Polder"
+        ],
+        [
+          "games/first-loaf/art/shot8.jpg",
+          "Hochbrunn, where the cows have right of way"
+        ],
+        [
+          "games/first-loaf/art/shot9.jpg",
+          "The long brick climb at Steepholm"
+        ],
+        [
+          "games/first-loaf/art/shot10.jpg",
+          "Saffron Quay, a boardwalk over the water"
+        ],
+        [
+          "games/first-loaf/art/shot11.jpg",
+          "Emberly Row: stoops, steam and impatient taxis"
+        ],
+        [
+          "games/first-loaf/art/shot12.jpg",
+          "Fjordheim, on gravel beside the cold water"
+        ]
+      ],
+      "about": [
+        "Everyone wakes up hungry. Pick a rider, load the crate with warm loaves and set off down the street. A ring shows whose turn it is: hold to slow time, and let go when it turns gold.",
+        "There are twenty-five towns, and no two are alike. Each has its own houses, road, weather, light, animals, vehicles and things left lying about. One is a boardwalk over a lagoon, one is a brick street as steep as a rollercoaster, and one only wakes up after dark.",
+        "Perfect throws heat the oven, and a hot oven doubles the tips. Coins buy parts for the bike. Dogs want your bread, geese want the road, and the ramps are there to be used."
+      ],
+      "features": [
+        "25 towns, all open from the start",
+        "Ride as Juno or Theo",
+        "Easy throwing, or full manual aim",
+        "Eight breeds of dog, and cows, deer, robots and an alligator",
+        "Ramps, traffic and more than thirty kinds of obstacle",
+        "Rain, snow, mist, dusk and one neon night",
+        "Five upgrades in the bike shed",
+        "75 stars to collect",
+        "Up to 4K, with automatic resolution"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick",
+          "A D or arrows"
+        ],
+        [
+          "Pedal harder",
+          "RT",
+          "W or Up"
+        ],
+        [
+          "Brake",
+          "LT",
+          "S or Down"
+        ],
+        [
+          "Sprint",
+          "B",
+          "Shift"
+        ],
+        [
+          "Throw left or right",
+          "LB or RB, let go on gold",
+          "Q or E, or click"
+        ],
+        [
+          "Hop",
+          "A",
+          "Space"
+        ],
+        [
+          "Ring the bell",
+          "X",
+          "F"
+        ],
+        [
+          "Change camera",
+          "Y",
+          "C"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, towns, buildings, vehicles, animals, plants, surfaces, skies, music and sounds are original and made in code. The riders and townspeople are shaped from the MakeHuman base mesh (CC0). 3D graphics by three.js (MIT). The Fraunces and Figtree typefaces are under the SIL Open Font License 1.1.",
+      "readme": "Throw warm bread from a bakery bike into every basket, as Juno or Theo, across 25 very different towns"
     }
   ]
 }
