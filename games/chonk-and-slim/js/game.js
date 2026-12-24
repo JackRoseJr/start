@@ -22,7 +22,7 @@ export class Game {
     this.view = 'top'; this.diff = 'normal'; this.state = 'load'; this.T = 0; this.slow = 1; this.slowT = 0; this.freeze = 0; this.trauma = 0; this.cd = { chonk: {}, slim: {} }; this.camYaw = Math.PI; this.camPitch = -.06; this.stats = { ko: 0, cookies: 0, time: 0, hits: 0 }; this.gran = 0; this.saved = new Set(); this.focus = V(); this.camPos = V(0, 14, 10); this.camLook = V(); this.arena = V(); this.tod = 0; this.models = {}; this.combo = 0; this.lead = 'chonk';
   }
   *load() {
-    const M = this.models, jobs = [['chonk', cast.chonk], ['slim', cast.slim], ['hornY', () => cast.dragon({ body: '#d8a62e' })], ['hornB', () => cast.dragon({ body: '#3f78b8', belly: '#d9e2dc' })], ['hornP', () => cast.dragon({ body: '#8650a8', belly: '#e6d3e0' })], ['hornR', () => cast.dragon({ body: '#a3282a', spikes: 1 })], ['cinder', () => cast.dragon({ wings: 1, spikes: 1, big: 1 })], ['hunter', cast.hunter], ['gran', cast.gran], ...cast.HEROES.map(h => [h.id, () => cast.hero(h)])];
+    const M = this.models, jobs = [['chonk', cast.chonk], ['slim', cast.slim], ['hornY', () => cast.dragon({ body: '#d8a62e' })], ['hornB', () => cast.dragon({ body: '#3f78b8', belly: '#d9e2dc' })], ['hornP', () => cast.dragon({ body: '#8650a8', belly: '#e6d3e0' })], ['hornR', () => cast.dragon({ body: '#4b5564', belly: '#c9ccc4', horn: '#2c2a30', claw: '#24222a', spikes: 1 })], ['cinder', () => cast.dragon({ body: '#c41d1a', belly: '#f0c88a', horn: '#3b1719', claw: '#2e1214', wings: 1, spikes: 1, big: 1 })], ['hunter', cast.hunter], ['gran', cast.gran], ...cast.HEROES.map(h => [h.id, () => cast.hero(h)])];
     let i = 0; for (const [n, f] of jobs) { M[n] = f(); yield .02 + .5 * ++i / jobs.length; } for (const k of this.world.build()) yield .52 + .4 * k;
     this.vm = { chonk: viewModel('chonk'), slim: viewModel('slim') }; for (const k in this.vm) { this.vm[k].root.visible = false; this.cam.add(this.vm[k].root); } yield .95;
     const mk = (who, kind) => ({ who, pup: new Puppet(kind, M[who]) }); this.dinos = { chonk: mk('chonk', 'chonk').pup, slim: mk('slim', 'slim').pup }; for (const k in this.dinos) this.scene.add(this.dinos[k].root);
@@ -63,7 +63,7 @@ export class Game {
     if (n && !quiet) { this.freeze = Math.max(this.freeze, dmg > 20 ? .085 : .045); this.shake(dmg > 20 ? .32 : .16); } return n;
   }
   damage(e, dmg, { from, kb = 5, stun = 0, word, color = '#ffd84a', lift = 0, sound = 'hit', pal } = {}) {
-    if (!e.alive || e.inv > 0 || this.state !== 'play') return; if (e.sleep > 0) dmg *= 1.6; if (e.st === 'tired') dmg *= 1.35; dmg *= rand(.92, 1.1); e.hp -= dmg; e.pup && (e.pup.mat.userData.flash.value = .85, e.pup.f.hurt = 1); if (sound) this.snd.sfx(sound);
+    if (!e.alive || e.inv > 0 || this.state !== 'play') return; if (e.sleep > 0) dmg *= 1.6; if (e.st === 'tired') dmg *= 1.35; dmg *= rand(.92, 1.1); e.hp -= dmg; e.pup && (e.pup.mat.userData.flash.value = .5, e.pup.f.hurt = 1); if (sound) this.snd.sfx(sound);
     const hp = V(e.p.x, e.p.y + (e.tall || 1.6) * .55 + (e.fly || 0) * 5.2, e.p.z); this.fx.hit(hp, color, dmg > 20 ? 14 : 8, dmg > 20 ? 1.25 : .85); if (word) this.word(e, word, '#fff', dmg > 24 ? 1.5 : 1.15); this.fx.word(V(hp.x + rand(-.5, .5), hp.y + .6, hp.z), String(Math.round(dmg)), dmg > 24 ? '#ff9a3a' : '#ffe9a8', .62);
     if (e.prop) { e.shake = .3; if (e.hp <= 0) { e.alive = false; e.onBreak(); } return; }
     if (!pal) { this.combo++; this.comboT = 2.4; this.stats.hits++; this.ui.combo(this.combo); this.addGran(dmg * .16); }
@@ -77,9 +77,9 @@ export class Game {
     if (!this.foes.some(f => f.alive)) { this.slowT = .55; this.slow = .35; }
   }
   enemyHit(e, T, dmg, kb, word, kind) {
-    if (T !== this.me) { if (T.pup) { T.pup.f.hurt = 1; T.pup.mat.userData.flash.value = .5; const a = Math.atan2(T.p.x - e.p.x, T.p.z - e.p.z); T.v.x += Math.sin(a) * kb * .6; T.v.z += Math.cos(a) * kb * .6; } return; }
+    if (T !== this.me) { if (T.pup) { T.pup.f.hurt = 1; T.pup.mat.userData.flash.value = .28; const a = Math.atan2(T.p.x - e.p.x, T.p.z - e.p.z); T.v.x += Math.sin(a) * kb * .6; T.v.z += Math.cos(a) * kb * .6; } return; }
     const m = this.me; if (m.inv > 0 || this.state !== 'play') { if (m.dashing && word) this.word(m, 'DODGED!', '#9affd0', 1); return; }
-    m.hp -= dmg * DIFF[this.diff].dmg; m.inv = kind === 'fire' ? .2 : .55; m.pup.f.hurt = 1; m.pup.mat.userData.flash.value = .7; const a = Math.atan2(m.p.x - e.p.x, m.p.z - e.p.z); m.v.x += Math.sin(a) * kb * .8; m.v.z += Math.cos(a) * kb * .8; this.combo = 0; this.ui.combo(0); this.post.u.hurt.value = Math.min(1, this.post.u.hurt.value + .55); this.shake(.2 + dmg * .012); this.snd.sfx(kind === 'fire' ? 'fire' : 'hit', .8); if (word) this.word(m, word, '#ff8a6a', 1.15); this.fx.hit(V(m.p.x, m.p.y + 1.2, m.p.z), '#ff7a5a', 7); if (this.view === 'fp') this.jolt = .22;
+    m.hp -= dmg * DIFF[this.diff].dmg; m.inv = kind === 'fire' ? .2 : .55; m.pup.f.hurt = 1; m.pup.mat.userData.flash.value = .32; const a = Math.atan2(m.p.x - e.p.x, m.p.z - e.p.z); m.v.x += Math.sin(a) * kb * .8; m.v.z += Math.cos(a) * kb * .8; this.combo = 0; this.ui.combo(0); this.post.u.hurt.value = Math.min(1, this.post.u.hurt.value + .55); this.shake(.2 + dmg * .012); this.snd.sfx(kind === 'fire' ? 'fire' : 'hit', .8); if (word) this.word(m, word, '#ff8a6a', 1.15); this.fx.hit(V(m.p.x, m.p.y + 1.2, m.p.z), '#ff7a5a', 7); if (this.view === 'fp') this.jolt = .22;
     if (m.hp <= 0) { m.hp = 0; this.lose(); }
   }
   quake(p, r, c = '#ffd98a', k = 1) { this.fx.ring(p, r * 1.15, c, .5); this.fx.crack(p, r * .62); this.fx.dust(p, 14, this.dirt(), 1.2 * k + .4, r * 1.3); this.fx.chunk(p, 10 * k + 4 | 0, 7, .26, this.dirt()); this.shake(.45 * k); this.snd.sfx('slam', k > 1 ? .85 : 1.1); this.post.shock(V(p.x, p.y + .4, p.z), this.cam, .7 * k); }
