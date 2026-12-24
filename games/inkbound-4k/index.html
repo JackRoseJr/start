@@ -20,6 +20,17 @@ body{background:#0b1030;overflow:hidden;touch-action:none;height:100vh}
 #fill{height:100%;width:0;border-radius:12px;background:linear-gradient(#7fa6ff,#2a55e0 38%,#12309c);box-shadow:inset 0 3px 3px #fff8}
 @media (prefers-reduced-motion:reduce){#drop{animation:none}}
 </style>
+<script>
+// Two looks, one save: the 3D art, or the original hand-drawn 2D pages. ?look=2d or ?look=3d in the address picks one too.
+window.inkLook = (() => {
+  const KEY = 'inkbound4k-look', ok = v => v === '2d' || v === '3d', q = new URLSearchParams(location.search).get('look');
+  if (ok(q)) try { localStorage.setItem(KEY, q); } catch (e) { /* not kept */ }
+  let v = null; try { v = localStorage.getItem(KEY); } catch (e) { /* private window */ } v = ok(q) ? q : ok(v) ? v : '3d';
+  return { get: () => v, set: w => { if (!ok(w)) return; let kept = true; try { localStorage.setItem(KEY, w); } catch (e) { kept = false; } const u = new URL(location.href); if (kept) u.searchParams.delete('look'); else u.searchParams.set('look', w); if (u.href === location.href) location.reload(); else location.replace(u.href); } };
+})();
+// The 2D look keeps the light on paper that the original Inkbound has.
+if (inkLook.get() === '2d') document.write('<script src="../shared/truelight.js" data-look=\'{"detail":0,"ao":0,"bounce":0,"grain":0,"warm":0.05,"aa":0,"relief":0.45,"bloom":0.05,"clarity":0.25,"film":0.15,"calm":0.08,"sharp":0.25,"vig":0.1}\'><\/script>');
+</script>
 <script src="boost.js"></script>
 </head>
 <body>
@@ -27,9 +38,10 @@ body{background:#0b1030;overflow:hidden;touch-action:none;height:100vh}
 <div id="status"><img id="drop" src="icon.png" alt=""><div id="msg">Filling the pen…</div><div id="bar"><div id="fill"></div></div><div style="font-size:16px">Produced by Jack Orville Rose Jr</div></div>
 <script>
 // The engine (Godot 4.7.2, MIT) is stored gzip-compressed in ../inkbound/engine.bin and unpacked here.
-const SIZE = { 'index.wasm': ['../inkbound/engine.bin', 10084298], 'index.pck': ['index.pck?v=184c11b2', 6858968] }, got = {};
+const PCK = inkLook.get() === '2d' ? ['index2d.pck?v=b6ab5bac', 6842640] : ['index.pck?v=1dfa12aa', 6861400];
+const SIZE = { 'index.wasm': ['../inkbound/engine.bin', 10084298], 'index.pck': PCK }, got = {};
 const fetch0 = window.fetch.bind(window), fill = document.getElementById('fill'), msg = document.getElementById('msg');
-const show = () => { fill.style.width = Math.min(100, Object.values(got).reduce((a, b) => a + b, 0) / (10084298 + 6858968) * 100) + '%'; };
+const show = () => { fill.style.width = Math.min(100, Object.values(got).reduce((a, b) => a + b, 0) / (10084298 + PCK[1]) * 100) + '%'; };
 window.fetch = async (u, o) => {
   const name = String(u.url || u).split(/[?#]/)[0].split('/').pop(), f = SIZE[name];
   if (!f) return fetch0(u, o);
@@ -42,7 +54,7 @@ window.fetch = async (u, o) => {
 <script src="index.js"></script>
 <script>
 {
-  const engine = new Engine({ args: [], canvasResizePolicy: 2, executable: 'index', mainPack: 'index.pck', focusCanvas: true, gdextensionLibs: [], fileSizes: { 'index.pck': 6858968, 'index.wasm': 39514754 } });
+  const engine = new Engine({ args: [], canvasResizePolicy: 2, executable: 'index', mainPack: 'index.pck', focusCanvas: true, gdextensionLibs: [], fileSizes: { 'index.pck': PCK[1], 'index.wasm': 39514754 } });
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) msg.textContent = 'This browser is missing: ' + missing.join(', ');
   else engine.startGame({}).then(() => document.getElementById('status').remove(), e => { console.error(e); msg.textContent = 'Inkbound 4K could not start: ' + (e.message || e); });
