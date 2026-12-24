@@ -6916,6 +6916,157 @@
       ],
       "credits": "Produced by Jack Orville Rose Jr. Its characters, places, levels, art, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Gloock and Alegreya Sans typefaces are under the SIL Open Font License 1.1.",
       "readme": "Carry the last lantern through 15 frozen chapters, where warmth melts, grows and wakes whatever it touches"
+    },
+    {
+      "id": "tumblewick",
+      "title": "Tumblewick, Rainhare and Hourmouse",
+      "path": "games/tumblewick/index.html",
+      "manual": "manuals/books/tumblewick.txt",
+      "claude": "https://claude.ai/artifact/5MfSYE7AQ3wKE8LecxvLcd",
+      "exit": "own",
+      "tagline": "Three whole platformers in one: carry the post through the dark, win back the rain, and stop time to put it right.",
+      "kind": "game",
+      "categories": [
+        "Platformers"
+      ],
+      "keywords": [
+        "3D",
+        "platformer",
+        "side-scroller",
+        "trilogy",
+        "pangolin",
+        "hare",
+        "rabbit",
+        "dormouse",
+        "mouse",
+        "animals",
+        "rolling",
+        "climbing",
+        "swinging",
+        "double jump",
+        "dash",
+        "stop time",
+        "swimming",
+        "gliding",
+        "chase",
+        "boss fights",
+        "collecting",
+        "realistic",
+        "fur",
+        "4K",
+        "offline",
+        "rainhare",
+        "hourmouse"
+      ],
+      "genres": [
+        "Platformer",
+        "Side-scroller"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/tumblewick/art/cover.jpg",
+      "hero": "games/tumblewick/art/hero.jpg",
+      "shots": [
+        [
+          "games/tumblewick/art/shot1.jpg",
+          "Pick one of three whole games"
+        ],
+        [
+          "games/tumblewick/art/shot2.jpg",
+          "Tumblewick: Pim sets off through Fernlight Hollow"
+        ],
+        [
+          "games/tumblewick/art/shot3.jpg",
+          "Rainhare: a rope to ride over Cloudrow Terraces"
+        ],
+        [
+          "games/tumblewick/art/shot4.jpg",
+          "Hourmouse: candlelight on the Long Dresser"
+        ],
+        [
+          "games/tumblewick/art/shot5.jpg",
+          "Tumblewick: swimming at Saltglass Shore"
+        ],
+        [
+          "games/tumblewick/art/shot6.jpg",
+          "Rainhare: the Lantern Bazaar at night"
+        ],
+        [
+          "games/tumblewick/art/shot7.jpg",
+          "Hourmouse: a tightrope in Windfall Orchard"
+        ],
+        [
+          "games/tumblewick/art/shot8.jpg",
+          "Rainhare: up among the clouds of the Thunderhead"
+        ],
+        [
+          "games/tumblewick/art/shot9.jpg",
+          "Tumblewick: on top of a snowball that will not stop"
+        ],
+        [
+          "games/tumblewick/art/shot10.jpg",
+          "Hourmouse: inside the Great Clock"
+        ],
+        [
+          "games/tumblewick/art/shot11.jpg",
+          "Rainhare: the Bottler, a boiler with a grudge"
+        ],
+        [
+          "games/tumblewick/art/shot12.jpg",
+          "Hourmouse: Lady Tallow and her flame"
+        ]
+      ],
+      "about": [
+        "The first screen asks which game to play, and each one is a whole game with its own hero, story, map, music and save. In Tumblewick, Pim the pangolin rolls, climbs and swings by his tongue through six islands, relighting the beacons that Madame Hush put out.",
+        "In Rainhare, Tansy the hare jumps twice, slides under gaps and dives through cork lids. Her watering can makes dry buds grow into platforms, and Baron Siphon has bottled all the rain.",
+        "In Hourmouse, Wink the dormouse is very small and the world is very big. She dashes, climbs chains and holds her pocket watch tight to stop everything for three seconds, on her way to get the key of the Great Clock back from the Cuckoo."
+      ],
+      "features": [
+        "3 games, 72 stages",
+        "18 bosses",
+        "162 hidden things to find",
+        "18 worlds, from a hedge at first light to the inside of a clock",
+        "Real-looking fur, leaves, stone and storm clouds",
+        "Snowball, kite, river and runaway rides",
+        "Extra health, or no damage at all",
+        "Picture quality from Fastest to Ultra, 4K",
+        "A separate save for each game",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Run, look, swim",
+          "Left stick or D-pad",
+          "W A S D or arrows"
+        ],
+        [
+          "Jump, hold for higher",
+          "A",
+          "Space, Z or K"
+        ],
+        [
+          "Roll, slide or dash",
+          "X or B",
+          "X, J or Shift"
+        ],
+        [
+          "Tongue swing, call the rain or stop the clock",
+          "Y or RB",
+          "C, L or E"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, stages, art, music and sounds are original and made in code. 3D drawing uses three.js (MIT). The Grandstander typeface is under the SIL Open Font License 1.1.",
+      "readme": "Three platformers in one box: a pangolin with the post, a hare with a watering can and a dormouse who can stop the clock, in 72 stages with 18 bosses"
     }
   ]
 }

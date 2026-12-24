@@ -1,0 +1,85 @@
+logo TUMBLE / WICK // Rainhare and Hourmouse
+code tumble
+band #e0913a
+frame #5f7d4a
+deep #26381f
+icon lantern
+save Each of the three games keeps its own save, and saves by itself as you go. "Erase progress" in Options cannot be undone.
+warn The storm world in Rainhare contains lightning.
+= story The Light, the Rain and the Time
+Every night on the Wick Isles, six beacons burn so the post can find its way home. **Pim** the pangolin carries it. Then Madame Hush came over the water with her brass Snuffers, and one by one the beacons went out.
+" She says the dark is peaceful.
+" She has not tried delivering a parcel in it.
+-- The rain
+High above the ordinary weather there are gardens, and the gardens are where the rain comes from. **Tansy** the hare looks after it. One morning the wells were dry. Baron Siphon had been in the night, with ten thousand bottles and a great many corks.
+-- The time
+At the bottom of an old garden stands a clock, and a dormouse called **Wink** winds it. Every evening, twelve turns, then bed. The Cuckoo wanted a longer day to sing in, so he took the key. Now it is morning in the hedge and midnight in the attic, and nobody can sleep.
+= quest Three Jobs, Three Small Animals
+fig 1 right
+This box holds three whole games. Pick one on the first screen. You can play them in any order, and change over whenever you like.
+Each game has six worlds. Every world is three stages and a boss.
+$ Three things are hidden in every ordinary stage: stamps for Pim, seeds for Tansy and keys for Wink. There are 54 in each game.
+# Before You Start
+fig 0
++ lantern Tumblewick: Relight six beacons. Roll fast, climb walls and swing by your tongue.
++ rain Rainhare: Get the rain back. Jump twice, slide, dive and grow your own platforms.
++ clock Hourmouse: Get the key back. Dash, climb chains and stop time.
+## Options worth knowing
+- **Picture quality** goes from Fastest to Ultra, 4K. If the game is not smooth, choose a lower one.
+- **Extra scales** gives you five hits instead of three, from the next stage.
+- **Cannot be hurt** does what it says. Falling still counts, and best times are not saved.
+- **Open every stage** unlocks the whole map.
+- **Show the clock** times each stage.
+# Viewing the Screen
+screen 3 This is Hourmouse. The other two games put the same things in the same places.
+1 5,5 Health: Three hits. Lit checkpoints, and pickups of the same shape, give one back.
+2 11.5,5 The watch: Hourmouse only. When the ring is full, you can stop the clock again.
+3 17,5 Ticks: What you have picked up. Every hundred gives back one hit.
+4 27,5 Keys: The three hidden things in this stage, and which you have.
+5 42,69 Wink: That is you.
+# Using the Controller
+controls
+& Jump, hold for higher: A tap is a hop. Hold it for a longer jump.
+& Roll, slide or dash: Pim rolls, Tansy slides and Wink dashes.
+& Tongue swing, call the rain or stop the clock: The one special thing each hero can do.
+# Pim, Tansy and Wink
+## Pim the Pangolin
+- **Roll** through most things. Roll off an edge and then jump to fly much farther.
+- **Climb** by leaning on a wall and pressing Jump again and again.
+- **Swing** by your tongue when a glowing ring is near. Press Jump to let go and leap.
+## Tansy the Hare
+- **Jump again** in the air, once.
+- **Slide** under low gaps, and **dive** in the air to smash cork lids.
+- **Call the rain** beside a dry bud. It grows into a platform, and wilts after a while.
+- **Land on a rope** to ride it.
+## Wink the Dormouse
+- **Dash** along the ground, or once in the air. It goes through most things.
+- **Hold a chain** by jumping onto it. Up and down climb. Jump leaps off.
+- **Stop the clock** for three seconds. Nothing can move or hurt you, and you can bounce on anything.
+! Bosses only slow down when the clock stops.
+# Along the Way
++ lantern Checkpoints: Pass a lamp post, a well or an alarm clock, and you come back there if you tumble.
++ wind Updrafts: Step in and steer.
++ water Water: Jump swims up. Roll spins you through it.
++ snow Rides: Snowballs, boards and conker shells do not stop. Just jump.
++ bolt Lightning: Copper rings on the ground show where it will strike.
+fig 8
+## Who to jump on, and who not to
+- Pins on a hat mean roll, not jump. A brass shield means jump, not roll.
+- Slide into a cactus. Do not land on one.
+- Dash through conkers, but jump on thimbles.
+- If something is charging, rolling or holding its claws up, wait for it to stop.
+# A Few of the Eighteen
+Every boss has a moment when it is worn out, stuck or busy. Stay out of the way until then.
+@ horn The Hedge Bull: Rainhare. He charges from wall to wall. Dive on his back.
+@ hammer The Auctioneer: Rainhare. Three blows where you stand. The third one sticks.
+@ s10:63,46,34 The Bottler: Rainhare. It throws bottles until it overheats and lifts its lid.
+@ bug Brigadier Stag: Hourmouse. Let him charge until his horns stick in the wall.
+@ s11:63,55,34 Lady Tallow: Hourmouse. She throws her flame about until it gutters.
+@ bee The Wasp Regent: Hourmouse. Three dives, and the third one sticks.
+# Hints From the Road
+- Hold Jump for longer than you think.
+- If a platform comes and goes with the tick, wait for the tick. Or stop the clock.
+- Being chased? Do not look back.
+- Shades will not cross lamplight.
+- Missed a stamp, a seed or a key? You can go back to any finished stage from the map.
