@@ -1,0 +1,6 @@
+The Last Warm Thing
+Produced by Jack Orville Rose Jr. Its characters, places, levels, art, music and sounds are original and made in code.
+
+three.js, MIT License. The license is in vendor/three-LICENSE.txt.
+Gloock, SIL Open Font License 1.1. The license is in fonts/OFL-Gloock.txt.
+Alegreya Sans, SIL Open Font License 1.1. The license is in fonts/OFL-AlegreyaSans.txt.

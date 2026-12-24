@@ -6620,6 +6620,172 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. After the creature in Mary Shelley’s novel of 1818. The story, places, enemies, music and sounds are original and made in code. Faces, hands and bodies are shaped from the MakeHuman base mesh (CC0). 3D graphics by three.js (MIT). The Grenze and Grenze Gotisch typefaces are under the SIL Open Font License 1.1."
+    },
+    {
+      "id": "last-warm-thing",
+      "title": "The Last Warm Thing",
+      "path": "games/last-warm-thing/index.html",
+      "manual": "manuals/books/last-warm-thing.txt",
+      "claude": "https://claude.ai/artifact/1WJJPY5ChADqHTC6SYRbot",
+      "exit": "own",
+      "tagline": "The sun went out. A small stoat carries the last lit lantern, and the world thaws wherever he stands.",
+      "kind": "game",
+      "categories": [
+        "Platformers"
+      ],
+      "keywords": [
+        "stoat",
+        "marlow",
+        "lantern",
+        "light",
+        "winter",
+        "snow",
+        "ice",
+        "thaw",
+        "frozen",
+        "puzzle",
+        "physics",
+        "3D",
+        "2.5D",
+        "side scroller",
+        "mine cart",
+        "windmill",
+        "whale",
+        "moth",
+        "mushrooms",
+        "night market",
+        "desert",
+        "lightning",
+        "atmospheric",
+        "cozy",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Puzzle platformer",
+        "Adventure"
+      ],
+      "version": "2.0",
+      "added": "2026-12-23",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/last-warm-thing/art/cover.jpg",
+      "hero": "games/last-warm-thing/art/hero.jpg",
+      "shots": [
+        [
+          "games/last-warm-thing/art/shot1.jpg",
+          "The Orchard That Forgot: ice melts wherever the light goes"
+        ],
+        [
+          "games/last-warm-thing/art/shot2.jpg",
+          "A mine cart over the gap on The Long Trestle"
+        ],
+        [
+          "games/last-warm-thing/art/shot3.jpg",
+          "Crossing the sea on the back of a whale"
+        ],
+        [
+          "games/last-warm-thing/art/shot4.jpg",
+          "Over the rooftops of The Night Market"
+        ],
+        [
+          "games/last-warm-thing/art/shot5.jpg",
+          "Lightning on The Storm Stair"
+        ],
+        [
+          "games/last-warm-thing/art/shot6.jpg",
+          "Mushroom Hollow, where some of the boulders are breathing"
+        ],
+        [
+          "games/last-warm-thing/art/shot7.jpg",
+          "Bright stones and dark stones in The Salt Cathedral"
+        ],
+        [
+          "games/last-warm-thing/art/shot8.jpg",
+          "The Hanging River: warm it falls, cold you can climb it"
+        ],
+        [
+          "games/last-warm-thing/art/shot9.jpg",
+          "Moving sand in The Amber Dunes"
+        ],
+        [
+          "games/last-warm-thing/art/shot10.jpg",
+          "Windmill Downs, waiting for the wind"
+        ],
+        [
+          "games/last-warm-thing/art/shot11.jpg",
+          "The raft only sails in thawed water"
+        ],
+        [
+          "games/last-warm-thing/art/shot12.jpg",
+          "Under the presses in The Clockwork Glasshouse"
+        ],
+        [
+          "games/last-warm-thing/art/shot13.jpg",
+          "Riding the sails up the mountain"
+        ],
+        [
+          "games/last-warm-thing/art/shot14.jpg",
+          "The Last Cold Thing"
+        ]
+      ],
+      "about": [
+        "Everything inside the warm circle of the lantern wakes up. Ice melts, water moves, vines grow and bright stones turn solid. Everything outside it freezes again. That one rule runs the whole game.",
+        "You can carry the light, put it down, throw it, or send it ahead in a basket and follow behind. Sometimes the warm is what you need. Sometimes it is exactly what is in the way.",
+        "Book One goes from a forgotten orchard to a cold furnace at the bottom of the world. Book Two, The Long Thaw, follows the old railway out to ten more places, on mine carts, windmill sails, whales and one very large moth."
+      ],
+      "features": [
+        "15 chapters in two books",
+        "One rule: warm thaws, cold freezes",
+        "45 hidden embers to find",
+        "Ride carts, whales, sails and a moth",
+        "Six chases",
+        "Music for every place",
+        "Up to 4K, with automatic resolution",
+        "Saves at every lamp"
+      ],
+      "controls": [
+        [
+          "Walk, climb",
+          "Left stick or D-pad",
+          "A D W S or arrows"
+        ],
+        [
+          "Jump, let go of a rope",
+          "A",
+          "Space"
+        ],
+        [
+          "Put down or pick up the lantern",
+          "X",
+          "E"
+        ],
+        [
+          "Throw, hold to aim",
+          "B or RT",
+          "F"
+        ],
+        [
+          "Hold a crate to pull it",
+          "LB",
+          "Shift"
+        ],
+        [
+          "Back to the last lamp",
+          "View",
+          "R"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, levels, art, music and sounds are original and made in code. 3D graphics by three.js (MIT). The Gloock and Alegreya Sans typefaces are under the SIL Open Font License 1.1.",
+      "readme": "Carry the last lantern through 15 frozen chapters, where warmth melts, grows and wakes whatever it touches"
     }
   ]
 }

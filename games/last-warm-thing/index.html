@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Last Warm Thing</title>
+<meta name="claude:search" content="The Last Warm Thing is a playable 2.5D puzzle platformer with realistic lighting, snow, water and fur, drawn at up to 4K. Marlow, a stoat in a teal scarf, carries the last lit lantern through fifteen chapters: water freezes where the light is not, vines wake where it is. Atmospheric side-scrolling adventure game with keyboard, controller and touch controls.">
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Gloock;src:url(fonts/gloock-latin-400-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Alegreya Sans';font-weight:400;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Alegreya Sans';font-weight:500;src:url(fonts/alegreya-sans-latin-500-normal.woff2) format('woff2');font-display:swap}@font-face{font-family:'Alegreya Sans';font-weight:700;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format('woff2');font-display:swap}
+/* THE LAST WARM THING - Produced by Jack Orville Rose Jr */
+:root{color-scheme:dark;--ink:#fff6e9;--warm:#ffb35c;--deep:#2b1b45;--teal:#1fa79a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1722;color:var(--ink);font:500 18px/1.45 'Alegreya Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}.playing{cursor:none}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(5vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(5vh,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));overflow:auto}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+button,select{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;text-align:left;padding:4px 0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--warm);outline-offset:4px;border-radius:4px}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="The Last Warm Thing, game view"></canvas>
+<p id="nogl" class="scr" hidden style="justify-content:center;text-align:center">This game needs WebGL 2, and this browser has it turned off.</p>
+
+<div id="loading" class="scr" style="background:#1b1722;justify-content:center;align-items:center;gap:22px;z-index:9"><h1 style="font-size:clamp(34px,6vh,60px)">The Last Warm Thing</h1><div style="width:min(70vw,360px);height:5px;border-radius:3px;background:#ffffff26;overflow:hidden"><div id="loadbar" style="height:100%;width:0;background:var(--warm)"></div></div><div id="loadmsg">Lighting the lantern</div></div>
+
+<style>
+#title{justify-content:space-between;background:linear-gradient(90deg,#17131fd0 0,#17131f70 34%,#17131f00 62%)}
+#title h1{font-size:clamp(46px,9.2vh,104px);max-width:7.2em;text-shadow:0 2px 30px #17131f90}
+#title p{max-width:26em;margin:.8em 0 0;font-size:clamp(17px,2.3vh,23px)}
+.menu{display:flex;flex-direction:column;gap:2px;align-items:flex-start}.menu button{font-size:clamp(20px,2.9vh,28px);transition:color .15s,transform .15s}.menu button:hover,.menu button:focus-visible{color:var(--warm);transform:translateX(8px)}
+.by{font-size:15px;opacity:.85;margin-top:18px}
+</style>
+<section id="title" class="scr">
+  <div><h1>The Last Warm Thing</h1><p>The sun went out. One stoat is still carrying a light.</p></div>
+  <div><nav class="menu"><button id="cont" hidden>Continue</button><button id="begin">Begin</button><button data-go="chapters">Chapters</button><button data-go="how">How to play</button><button data-go="settings">Settings</button><button id="full">Full screen</button><button class="lib" hidden>Back to the library</button></nav><div class="by">Produced by Jack Orville Rose Jr</div></div>
+</section>
+
+<style>
+.panel{background:#1b1722ea}.panel>*{width:100%;max-width:900px;margin-inline:auto}.panel h2{font-size:clamp(34px,6vh,56px);margin-bottom:.5em}
+#chlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.ch{border-radius:12px;padding:16px 18px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;color:#23153a;font-size:16px}.ch b{font:400 21px/1.1 Gloock,Georgia,serif}.ch:disabled{background:#2b2638!important;color:#c9c1d8;cursor:default}
+.orchard{background:linear-gradient(160deg,#c98ad0,#ffc489)}.harbour{background:linear-gradient(160deg,#46b4bd,#c4f7df)}.glasshouse{background:linear-gradient(160deg,#93cb7a,#fff0b4)}.observatory{background:linear-gradient(160deg,#a78bf0,#ffb0d0)}.furnace{background:linear-gradient(160deg,#f07a5c,#ffd27a)}.railway{background:linear-gradient(160deg,#8fb8e0,#f3efe2)}.downs{background:linear-gradient(160deg,#8fc0f0,#cfe6a8)}.saltmine{background:linear-gradient(160deg,#e3b9a8,#fff0ea)}.hollow{background:linear-gradient(160deg,#7fae8a,#e3b27a)}.falls{background:linear-gradient(160deg,#9cc6d6,#eef7fa)}.whale{background:linear-gradient(160deg,#8fa6c4,#ffcf9c)}.market{background:linear-gradient(160deg,#8f86c4,#ffab6b)}.dunes{background:linear-gradient(160deg,#e8b173,#ffe6b8)}.storm{background:linear-gradient(160deg,#93a2b4,#d6dfe8)}.heart{background:linear-gradient(160deg,#a8d4ea,#ffffff)}
+.back{margin-top:22px;font-size:20px}.back:hover{color:var(--warm)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0;border-top:1px solid #ffffff2e;min-height:58px}.row select{background:#3a3148;border-radius:8px;padding:6px 14px;font-size:17px}.row input[type=range]{width:min(46%,260px);accent-color:var(--warm)}.row input[type=checkbox]{width:26px;height:26px;accent-color:var(--warm)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 12px 9px 0;border-top:1px solid #ffffff2e;font-weight:500}th{border:0;color:var(--warm)}
+@media(max-width:600px){table{font-size:15px}}
+</style>
+<section id="chapters" class="scr panel" hidden><h2>Chapters</h2><div id="chlist"></div><button class="back" data-go="title">Back</button></section>
+
+<section id="how" class="scr panel" hidden><h2>How to play</h2>
+  <p style="margin-top:0">Everything inside the warm circle wakes up: ice melts, water moves, vines grow, bright stones turn solid. Everything outside it freezes again. You can carry the light, put it down, throw it, or send it ahead. Away from it, Marlow slowly gets cold.</p>
+  <div class="scroll"><table><tr><th>Do this</th><th>Keyboard</th><th>Controller</th></tr>
+  <tr><td>Walk, climb</td><td>A D W S or arrows</td><td>Left stick or D-pad</td></tr><tr><td>Jump, let go of a rope</td><td>Space</td><td>A</td></tr><tr><td>Put down or pick up the lantern</td><td>E</td><td>X</td></tr><tr><td>Throw (hold to aim)</td><td>F</td><td>B or RT</td></tr><tr><td>Hold a crate to pull it</td><td>Shift</td><td>LB</td></tr><tr><td>Back to the last lamp</td><td>R</td><td>View</td></tr><tr><td>Pause, mute</td><td>Esc, M</td><td>Menu</td></tr></table></div>
+  <button class="back" data-go="title">Back</button></section>
+
+<section id="settings" class="scr panel" hidden><h2>Settings</h2>
+  <label class="row">Resolution<select id="res"><option value="auto">Auto, up to 4K</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">4K, always</option></select></label>
+  <div id="resnow" style="opacity:.85;padding-bottom:8px"></div>
+  <label class="row">Detail (applies from the next chapter if you are mid-game)<select id="det"><option value="low">Light</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
+  <label class="row">Lantern shadows<input type="checkbox" id="lmp"></label><label class="row">Screen shake<input type="checkbox" id="shk"></label>
+  <label class="row">Sound<input type="range" id="vol" min="0" max="1" step=".05"></label><label class="row">Music<input type="range" id="mus" min="0" max="1" step=".05"></label>
+  <button class="back" data-go="title">Back</button></section>
+
+<section id="pause" class="scr" hidden style="justify-content:center;background:#1b1722b8"><h2 style="font-size:clamp(38px,7vh,68px)">Resting</h2><p id="pinfo" style="margin:.5em 0 1.2em"></p><nav class="menu"><button id="resume">Keep going</button><button id="redo">Back to the last lamp</button><button data-go="how">How to play</button><button data-go="settings">Settings</button><button id="full2">Full screen</button><button id="quit">Leave for the title</button><button class="lib" hidden>Back to the library</button></nav></section>
+
+<section id="card" class="scr" hidden style="justify-content:center;align-items:center;text-align:center;background:#1b1722"><div id="book" style="font-size:19px;opacity:.85;margin-bottom:1.2em"></div><div style="color:var(--warm);font-size:22px">Chapter <span id="cardn"></span></div><h2 id="cardt" style="font-size:clamp(40px,8vh,82px);margin:.15em 0 .4em"></h2><p id="cardi" style="max-width:30em;margin:0;font-size:21px"></p></section>
+
+<section id="credits" class="scr" hidden style="justify-content:center;align-items:center;text-align:center;background:linear-gradient(#1d3f7a00,#1d3f7acc 30%,#1d3f7acc)"><h2 style="font-size:clamp(40px,8vh,84px)">And then it was morning</h2><p id="tally" style="font-size:22px"></p><p style="font-size:24px;margin:.6em 0">Produced by Jack Orville Rose Jr</p><p style="max-width:32em;margin:.2em 0 1.4em">Starring Marlow, a stoat. With the Shivers, the Heron, the Toadstones, the moths, the whales and the Hush, who was only cold. The art, music and sound were all made for this game.</p><button id="again" style="background:var(--warm);color:#2b1b45;border-radius:10px;padding:8px 26px;font-weight:700;font-size:20px">Back to the title</button></section>
+
+<style>
+#hint{position:fixed;left:50%;bottom:max(7vh,env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;transition:opacity .4s,transform .4s;display:flex;gap:14px;align-items:center;max-width:min(92vw,42em);background:#1b1722c8;padding:10px 20px;border-radius:12px;font-size:clamp(17px,2.4vh,23px);pointer-events:none}#hint.on{opacity:1;transform:translate(-50%,0)}
+kbd{font:700 .85em 'Alegreya Sans',sans-serif;background:var(--warm);color:#2b1b45;border-radius:7px;padding:4px 11px;white-space:nowrap;flex:none}
+#spark{position:fixed;top:max(5vh,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:400 28px Gloock,Georgia,serif;opacity:0;pointer-events:none;text-shadow:0 2px 14px #2b1b45}#spark.on{animation:sp 2.6s}@keyframes sp{15%,70%{opacity:1}}
+#touch{position:fixed;inset:0;pointer-events:none}#touch button{position:absolute;pointer-events:auto;width:68px;height:68px;border-radius:50%;background:#2b1b4599;border:2px solid #ffffff80;text-align:center;font-size:15px;font-weight:700;padding:0;touch-action:none}#touch button.on{background:var(--warm);color:#2b1b45}
+@media(prefers-reduced-motion:reduce){#spark.on{animation:none;opacity:1}#hint,.menu button{transition:none}}
+</style>
+<div id="hint" role="status"></div><div id="spark" role="status"></div><div id="arcbar"></div>
+<div id="touch" hidden>
+<button data-k="l" style="left:20px;bottom:70px">Left</button><button data-k="r" style="left:150px;bottom:70px">Right</button><button data-k="u" style="left:85px;bottom:130px">Up</button><button data-k="d" style="left:85px;bottom:10px">Down</button>
+<button data-k="jump" style="right:20px;bottom:40px;width:84px;height:84px">Jump</button><button data-k="act" style="right:116px;bottom:24px">Lamp</button><button data-k="throw" style="right:108px;bottom:104px">Throw</button><button data-k="grab" style="right:26px;bottom:138px">Grab</button><button data-k="pause" style="right:20px;top:20px;width:56px;height:56px">Pause</button></div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

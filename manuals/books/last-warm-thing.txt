@@ -1,0 +1,99 @@
+logo THE LAST / WARM THING
+code warm
+band #e6a25a
+frame #7a5f86
+deep #3a1c40
+icon lantern
+save The game saves at every lamp you pass, in this browser.
+warn The Storm Stair has lightning. Turn Screen shake off in Settings to calm the picture.
+= story The Sun Went Out
+The sun went out in spring. Marlow slept through most of it.
+When he woke up the orchard was white, the bees were quiet and the harbour had stopped mid-wave.
+One lantern was still burning.
+Marlow is a stoat. He is not large, and he is not especially brave. But he had a scarf, and it was right there.
+" It has weight, and it waits.
+= quest One Small Circle
+fig 0 right
+Get from one end of each chapter to the other, with the light.
+Everything inside the warm circle wakes up. Everything outside it freezes again. That is the only rule there is.
+Each chapter also hides **three embers**. There are 45 in all.
+$ When you are stuck, ask what would happen here if it were cold.
+# Before You Start
+| Choose | For |
+| Continue | The last lamp you reached |
+| New journey | The first chapter again |
+| Chapters | Any chapter you have opened, and the embers you have found |
+| Settings | Picture, sound and shake |
+Finish a chapter to open the next.
+## Settings
+Resolution goes up to 4K, and Auto finds what your computer can manage. If the picture stutters, set Detail to Light.
+# Viewing the Screen
+screen 0 The Orchard That Forgot.
+1 35,64 Marlow: He is safe near the light.
+2 38,70 Lantern: The last warm thing.
+3 44,50 Ice: Stand close and it melts.
+4 74,72 Snow: The cold begins where the circle ends.
+5 12,44 Ember: Three in every chapter.
+# Using the Controller
+controls
+& Put down or pick up the lantern: It is heavy enough to hold down a plate.
+& Throw, hold to aim: A longer hold is a longer throw.
+& Hold a crate to pull it: Walk into a crate to push it.
+& Back to the last lamp: Use it if a crate ends up somewhere silly.
+# Warm and Cold
+| Thing | In the warm | In the cold |
+| Ice walls | Melt | Stand in your way |
+| Water | Moves, and carries a raft | Freezes, and can be walked on |
+| Vines | Grow, and can be climbed | Sleep |
+| Brambles | Grow, and block the path | Shrink away |
+| Bright stones | Solid | Not there |
+| Dark stones | Not there | Solid |
+| Waterfalls | Fall, and put the lantern out | Freeze, and can be climbed |
+| Mushrooms | Open, and bounce | Stay shut |
+fig 6
+## Being without it
+Away from the light Marlow slowly gets cold. A short walk is fine. A long one is not.
+# Things That Help
++ fire Brazier: Bring the light to it once and it keeps burning on its own.
++ candle Wick: Burns for a moment after you leave. Be quick.
++ prism Lens: Leave the lantern beside it and it shines a long way off.
++ box Basket: Hang the lantern in it and follow behind.
++ bolt Lamp post: Pass one and you start again from there.
+# Ways to Travel
+fig 2
+* cart Mine cart: Jump the gaps. Press down to duck under the ice.
+* wind Windmill sails: Step on low, step off high.
+* boat Whales: Wait for a back to rise.
+* moth The moth: It follows the light. Lean the way you want to go.
+# Who You Will Meet
+@ ghost Shivers: They hate the light. Never meet one without it.
+@ bird The Heron: It looks for anything that moves. Stay under the boats.
+@ mushroom Toadstones: They look like boulders until something shines. They are not clever about holes.
+@ cloud The Hush: Do not stop to see what it is. Run.
+# Book One, The Last Warm Thing
+| Chapter | Look out for |
+| The Orchard That Forgot | Crates, vines and the first run |
+| Harbour of Held Breath | A raft, and something watching |
+| The Clockwork Glasshouse | Machines that wake when they are warm |
+| The Observatory Below | Stones that believe in the light, or the dark |
+| The Sun Furnace | Everything so far |
+# Book Two, The Long Thaw
+| Chapter | Look out for |
+| The Long Trestle | A cart ride, and scales |
+| Windmill Downs | Gusts. Jump with them |
+| The Salt Cathedral | Braziers and lenses |
+| Mushroom Hollow | Boulders with eyes |
+| The Hanging River | Climbing what was falling |
+| The Whale Road | Thin ice. Keep moving |
+| The Night Market | Awnings, which are springy |
+| The Amber Dunes | Sand that moves |
+| The Storm Stair | Ground that glows |
+| The Last Cold Thing | Something that has forgotten how to stop |
+fig 3
+# Hints From the Lamplighter
+- Put the lantern down first. Then look at what changed.
+- Throw the light ahead over water, and cross in the cold behind it.
+- Dark stones need the dark, so sometimes the light has to go somewhere else.
+- In the wind, wait for the gust and jump with it.
+- Lightning strikes where the ground glows. Wait, then go.
+- Old boards do not like being stood on.
