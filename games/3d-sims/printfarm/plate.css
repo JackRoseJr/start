@@ -1,0 +1,30 @@
+/* PrintFarm: everything stands on the print bed. The name is a part being printed, one layer at a time.
+   Colour jobs: --bed is the plate and every panel, --grid is the millimetre lines on it, --fil is the filament (progress, money and the
+   next thing to press), --paper is an order or a price you can say yes to. Produced by Jack Orville Rose Jr. */
+@font-face{font-family:"Paytone One";font-display:swap;src:url(fonts/paytone-one-latin-400-normal.woff2) format("woff2")}
+:root{--bed:#18262d;--bed2:#223640;--grid:#2f4854;--fil:#ffc83d;--fil2:#d9971c;--paper:#f7efdf;--ink:#1d2a30;--tx:#eef5f4;--mu:#b3c7cc;--gr:#ffc83d;--or:#ffc83d;--pn:var(--bed);--ln:#4a6672;--t1:15px;--t2:17px;--t3:22px;--mm:linear-gradient(var(--grid) 1px,#0000 1px) 0 -1px/40px 40px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) -1px 0/40px 40px;--layers:repeating-linear-gradient(90deg,#0000 0 4px,#0003 4px 5px)}
+html,body{font-family:Barlow,sans-serif;font-size:var(--t2)}h1,h2,h3{font-family:"Paytone One",Barlow,sans-serif;font-weight:400;letter-spacing:0}
+button:focus-visible,.job:focus-visible{outline:3px solid #7fe0ff;outline-offset:2px}
+/* title: the bed fills the foot of the screen, the name stands on its back edge */
+#title{background:linear-gradient(0deg,#0d161bcc 20%,#0d161b00 62%);padding:0}#title h1{position:relative;align-self:flex-start;margin:0 0 0 clamp(18px,5vw,70px);font-size:clamp(66px,14.2vw,206px);line-height:.84;padding-bottom:.045em;color:var(--fil)}
+#title h1 span{color:#ffc83d14;-webkit-text-stroke:1.5px #ffc83d80}#title h1 b{position:absolute;left:0;top:0;font-weight:400;color:#0000;background:repeating-linear-gradient(0deg,var(--fil) 0 5px,var(--fil2) 5px 6.5px);-webkit-background-clip:text;background-clip:text;animation:build 11s steps(26) both .5s}
+#title h1 i{position:absolute;left:0;right:0;top:2%;height:0;pointer-events:none;animation:rise 11s steps(26) both .5s}#title h1 svg{position:absolute;left:0;width:clamp(26px,3.3vw,46px);margin-left:-1.6vw;bottom:0;animation:pass .84s linear 13 alternate .5s both}
+@keyframes build{from{clip-path:inset(100% -2% -4% -2%)}to{clip-path:inset(0 -2% -4% -2%)}}@keyframes rise{from{top:94%}to{top:2%}}@keyframes pass{from{left:1%}to{left:97%}}
+#title section{position:relative;background:var(--mm),var(--bed);padding:22px clamp(18px,5vw,70px) clamp(22px,4vh,40px);box-shadow:inset 0 7px 0 #55717d,inset 0 9px 0 #0d161b}
+#title section p{color:var(--tx);margin:8px 0 18px;font-size:clamp(17px,1.5vw,20px)}#title div{gap:12px}#title button,#sheet .r button{font:700 19px/1.1 Barlow,sans-serif;border:2px solid var(--ln);background:var(--bed2);border-radius:4px;min-height:56px}#title button:hover,#sheet .r button:hover,#act button:hover{background:#2f4a57}
+#title button:first-child:not([hidden]),#title [hidden]+button,#sheet .r button:first-child{background:var(--fil);border-color:var(--fil);color:var(--ink)}#title button:first-child:not([hidden]):hover,#title [hidden]+button:hover,#sheet .r button:first-child:hover{background:#ffdb7d}#title .by{font-size:14px!important;margin:16px 0 0!important;color:var(--mu)!important}
+/* the floor */
+#top{background:var(--bed);border-radius:4px;padding:9px 18px 10px;box-shadow:0 4px 14px #0007}#top b{font:700 24px/1 Barlow,sans-serif}.cash span{font-size:var(--t1)}.st{font-size:var(--t1)}.st b{font-size:20px!important}.st .p b,.st .d b{color:var(--tx)}.st .d b{color:var(--fil)}
+.day{width:190px}#clock{height:12px;background:#0b1317;margin-top:7px}#clock u{background:var(--layers),var(--fil)}
+.job i,.job i u,.job i s{border-radius:0}.job i{height:14px}.job i u{background:var(--layers),var(--c)}.job i s{opacity:.42}.job span{font-size:var(--t1)}.job b,.job em{font-size:18px}.job.on{box-shadow:inset 0 0 0 4px var(--fil)}.job.offer button{border-radius:3px}
+#act button{background:var(--bed);border:2px solid var(--ln);border-radius:4px;min-height:52px;font-size:18px}#act .hot,#act .hot:hover{background:var(--fil);color:var(--ink);border-color:var(--fil)}
+#pops b{font-family:Barlow,sans-serif;font-size:23px}#say{background:var(--paper);color:var(--ink);font-size:18px;border-radius:3px}
+/* upgrades and the end of the day: more bed. What you can afford is on paper, what you cannot is only marked out on the plate */
+#sheet{background:#0a1216d9}#sheet>div{background:var(--mm),var(--bed);border-radius:4px;box-shadow:inset 0 7px 0 #55717d,0 24px 60px #000a;padding:34px 28px 26px;width:min(860px,100%)}#sheet h2{font-size:42px}#sheet p{color:var(--mu);font-size:18px}
+.up{gap:12px}.up button{background:var(--paper);color:var(--ink);border:2px solid var(--paper);border-radius:3px;min-height:128px;gap:5px}.up button b{font-size:19px;line-height:1.1}.up button span{font-size:var(--t1);color:#57503f;line-height:1.35}.up button em{color:#8a3d00;font-size:20px}.up button:not(:disabled):hover{background:#fff}
+.up button:disabled{opacity:1;background:var(--bed);color:var(--mu);border:2px dashed var(--ln)}.up button:disabled span{color:var(--mu)}.up button:disabled em{color:var(--tx);font-size:17px}.up button.own{border:2px solid var(--fil)}.up button.own b,.up button.own em{color:var(--fil)}
+#sheet dl{background:var(--paper);color:var(--ink);padding:16px 20px;font-size:19px;border-radius:3px;max-width:480px}#sheet dl .t{border-top:2px solid var(--ink);font-size:23px}
+@media(max-width:820px){#top{padding:8px 12px 9px}#top b{font-size:20px}.day{width:112px}.st{font-size:14px}.st b{font-size:17px!important}.job{flex-basis:250px}#jobs{top:100px}#title h1{margin-left:18px;font-size:min(17.6vw,150px)}#title section{padding-inline:18px}}
+@media(max-height:480px){#title h1{font-size:min(13vw,96px)}#title section{padding-block:16px 12px}#title section p{margin:2px 0 10px;font-size:16px}#title button{min-height:46px}#title .by{display:none}}
+@media(orientation:portrait){.phone-view #title .by{padding-left:46px}}
+@media(prefers-reduced-motion:reduce){#title h1 b,#title h1 i,#title h1 svg{animation:none}#title h1 svg{left:97%}}

@@ -18,10 +18,10 @@ $ The wraiths are only old readers. If they catch you, you wake beside the last 
 screen 0
 1 50,5 The hall: Its name.
 2 50,10 Stars: One mark for each. They fill in as you find them.
-3 50,41 You: And your light, which reaches as far as it reaches.
-4 80,31 Shelves: You cannot see over them. Nor can they.
-5 50,81 Message: Read these. The library is trying to help.
-6 47,97 Pulse: When the line is full, your light is ready.
+3 16,27 You: And your light, which reaches as far as it reaches.
+4 62,38 Shelves: You cannot see over them. Nor can they.
+5 50,81 Message: They appear here. Read them. The library is trying to help.
+6 50,97 Pulse: When the line is full, your light is ready.
 # Using the Controller
 controls
 & Light pulse: Dazes the wraiths and lights a brazier. Then it has to gather itself again.

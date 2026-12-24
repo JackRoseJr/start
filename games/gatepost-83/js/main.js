@@ -7,6 +7,7 @@ import {buildCar,dent,undent} from './carmodel.js';
 import {Car,Pilot,SPEC} from './physics.js';
 import {Post} from './post.js';
 import {Sound} from './audio.js';
+import {NOTES} from './notes.js';
 const $=i=>document.getElementById(i),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),qs=new URLSearchParams(location.search),TEST=window.__TEST;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches?.25:1;
 const touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
@@ -81,9 +82,13 @@ const kb={t:0,b:0};
 // ---------- menus
 const fmt=t=>{const m=t/60|0;return m+':'+(t-m*60).toFixed(1).padStart(4,'0')};
 const bkey=(s=S.stage)=>STAGES[s].id+S.dir+(S.weather===2?'w':'d'),works=(s=S.stage)=>WORKS[STAGES[s].id][S.dir*2+(S.weather===2?1:0)];
-function drawMenu(){const g=reg(),dr=q=>STAGES.filter(s=>s.region===q&&['0d','0w','1d','1w'].some(k=>S.best[s.id+k])).length;
+// the co-driver's page for the stage you have picked: the notes as they will be read, and the car in the narrowest gate, drawn to scale (1 unit = 1 cm)
+function book(){const[gap,n,txt]=NOTES[STAGES[S.stage].id+S.dir],cm=Math.round((gap-1.744)*50),w=gap*100,x=300-w/2,y=300+w/2,post=(l,f)=>`<path d="M${l} 208V58l5-6h38l5 6v150M${l} 96h22M${l+22} 96v36M${l} 132h48M${l+27} 132v38M${l} 170h48M${l+16} 170v38"/><path d="M${l+(f?48:0)} 74q${f?60:-60} 6 ${f?120:-120} 4M${l+(f?70:-22)} 80v126M${l+(f?96:-48)} 81v125"/>`;
+  const L=txt.split(', ').slice(0,17).map(p=>/GATE/.test(p)?`<b>${p.replace(/GATE/,'gate')}!</b>`:p.replace('JUMP!','jump'));
+  $('book').innerHTML=`<p class="pen">${L.map(p=>`<u>${p}</u> `).join('')}<span>and so on</span></p><figure><svg viewBox="100 24 400 200" aria-hidden="true"><g class="ink">${post(x-48,0)}${post(y,1)}<path d="M213 168q0-46 14-50l12-4 22-44q4-6 12-6h54q8 0 12 6l22 44 12 4q14 4 14 50zM239 114h122M213 168v36h34v-36M353 168v36h34v-36"/><circle cx="235" cy="142" r="11"/><circle cx="365" cy="142" r="11"/><circle cx="268" cy="150" r="13"/><circle cx="300" cy="150" r="13"/><circle cx="332" cy="150" r="13"/><path d="M104 209h392"/></g><g class="red"><path d="M${x} 44v-14M${213} 44v-14M${x} 37h${213-x}M387 44v-14M${y} 44v-14M387 37h${y-387}"/></g></svg><figcaption>${n===1?'One gate':n+' gates'}. The tightest leaves <b>${cm} cm</b> each side.</figcaption></figure>`}
+function drawMenu(){book();const g=reg(),dr=q=>STAGES.filter(s=>s.region===q&&['0d','0w','1d','1w'].some(k=>S.best[s.id+k])).length;
   $('regs').innerHTML=REGIONS.map((q,i)=>`<button class="rg" data-r="${i}" aria-pressed="${q===g}"><b>${q.name}</b><span>${dr(q)} of 5 driven</span></button>`).join('');$('rline').textContent=g.line+'.';
-  $('stages').innerHTML=STAGES.map((s,i)=>{if(s.region!==g)return'';const b=S.best[bkey(i)];return`<button class="stg" data-i="${i}" aria-pressed="${i===S.stage}"><b>${s.name}</b><em>${(stageLength(s)/1000).toFixed(1)} km, works ${fmt(works(i))}</em><span>${s.blurb}</span><em>${b?'Your best '+fmt(b):'Not driven yet'}</em></button>`}).join('');
+  $('stages').innerHTML=STAGES.map((s,i)=>{if(s.region!==g)return'';const b=S.best[bkey(i)];return`<button class="stg" data-i="${i}" aria-pressed="${i===S.stage}"><b>${s.name}</b><em>${(stageLength(s)/1000).toFixed(1)} km, works ${fmt(works(i))}</em><span>${s.blurb}</span><em class="${b?'mine':'not'}">${b?'You '+fmt(b):'Not driven yet'}</em></button>`}).join('');
   const row=k=>`<button class="opt" data-k="${k}"><span>${NAME[k]}</span><b>${k==='weather'?g.wx[S.weather]:OPT[k][S[k]]}</b></button>`;$('opts').innerHTML=['weather','dir','view','assist','gears','look','quality','codriver','volume','fps'].map(row).join('');$('opts2').innerHTML=['view','assist','gears','look','codriver','volume','fps'].map(row).join('');
   $('keys').textContent=touch?'Slide the pad to steer. Go, Brake and Handbrake are under your right thumb.':'Arrows or WASD to drive, Space handbrake, E and Q shift, V view, R recover (+5 s), F picture, P pause. Controllers work too: triggers, A handbrake, Select view.'}
 document.addEventListener('click',async e=>{const s=e.target.closest('.stg'),o=e.target.closest('.opt'),rb=e.target.closest('.rg');if(mode==='wait')return;
