@@ -18,9 +18,9 @@ const NoiseTex = (() => {
   }
   const t = new T3.DataTexture(d, N, N, T3.RGBAFormat); t.wrapS = t.wrapT = T3.RepeatWrapping; t.magFilter = T3.LinearFilter; t.minFilter = T3.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 })();
-const FXU = { uT: { value: 0 }, uN: { value: NoiseTex }, uPl: { value: new T3.Vector3(0, -99, 0) }, uCl: { value: 0 }, uFogC: { value: new T3.Color() }, uFogY: { value: new T3.Vector2(-1.4, 6) }, uRim: { value: new T3.Color(.5, .5, .5) } };
+const FXU = { uT: { value: 0 }, uN: { value: NoiseTex }, uPl: { value: new T3.Vector3(0, -99, 0) }, uCl: { value: 0 }, uFogC: { value: new T3.Color() }, uFogY: { value: new T3.Vector2(-1.4, 6) }, uRim: { value: new T3.Color(.5, .5, .5) }, uWx: { value: new T3.Vector4() } };
 const GLSL = {
-  common: 'uniform float uT,uCl;uniform sampler2D uN;uniform vec3 uPl,uFogC,uRim;uniform vec2 uFogY;varying vec4 vFx;varying vec3 vW;vec4 NN(vec2 p){return texture2D(uN,p);}float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}',
+  common: 'uniform float uT,uCl;uniform sampler2D uN;uniform vec3 uPl,uFogC,uRim;uniform vec2 uFogY;uniform vec4 uWx;varying vec4 vFx;varying vec3 vW;vec4 NN(vec2 p){return texture2D(uN,p);}float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}',
   bump: 'vec3 bumpN(vec3 n,vec3 p,float h,float k){vec3 a=dFdx(p),b=dFdy(p),r=cross(b,n),q=cross(n,a);float d=dot(a,r);return normalize(abs(d)*n-k*sign(d)*(dFdx(h)*r+dFdy(h)*q));}',
   tone: 'vec3 meadow(vec3 c,vec2 p){float a=NN(p*.021).r,b=NN(p*.083+.3).r,f=NN(p*.31).g;c*=.62+.36*a+.24*b;c=mix(c,c*vec3(1.24,1.1,.62),ss(.46,.72,a)*.36);c=mix(c,c*vec3(.68,.9,.92),ss(.5,.3,b)*.5);return c*(.9+.2*f);}',
   ground: `uniform sampler2D uMap;uniform vec4 uG;uniform vec3 uTop,uPath,uSide,uKind;varying vec3 vK;varying vec3 vL;varying vec3 vNg;
@@ -78,6 +78,10 @@ function dress(m, key, o = {}, uni = {}) {
     F('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular + totalEmissiveRadiance;', `
       ${LITE.shade}float cs=(1.-uCl*ss(.46,.66,NN(vW.xz*.011+vec2(uT*.006,uT*.0035)).r))*gb;vec3 outgoingLight=(reflectedLight.directDiffuse+reflectedLight.directSpecular)*cs+reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular+totalEmissiveRadiance;${LITE.add}
       ${o.rim ? 'float rm=pow(1.-clamp(normal.z,0.,1.),2.2);outgoingLight+=uRim*rm*(.35+.65*clamp(normal.y,0.,1.))*(.35+diffuseColor.rgb);' : ''}
+      ${key === 'cast' ? '' : `if(uWx.x+uWx.y>0.){float up=dot(normal,vec3(0.,.839,.545)),nz=NN(vW.xz*.23).g;${o.ground || o.grass ? '' : 'up*=1.-min(1.,vFx.z*3.);'}
+      if(uWx.y>0.){float wt=uWx.y*ss(.2,.8,up),pd=wt*ss(.52,.62,NN(vW.xz*.047+.2).r)*ss(.86,.97,up),rp=NN(vW.xz*.6+vec2(uT*.05,-uT*.04)).g*NN(vW.xz*.7-vec2(uT*.04,uT*.05)).g;outgoingLight*=1.-.3*wt;outgoingLight+=(uRim*.5+vec3(.03,.04,.06))*(wt*.12+pd*(.18+2.2*rp*rp));}
+      if(uWx.x>0.){float sn=uWx.x*ss(.42,.78,up+(nz-.5)*.7);float lt=clamp(dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.07),0.,1.5);outgoingLight=mix(outgoingLight,vec3(.80,.87,1.)*lt*.82,sn);}}`}
+      outgoingLight*=1.+uWx.z;
       float fg=ss(uFogY.x,uFogY.x-uFogY.y,vW.y);outgoingLight=mix(outgoingLight,uFogC,fg);`);
     F('#include <premultiplied_alpha_fragment>', '#include <premultiplied_alpha_fragment>\n' + (o.ground || o.grass ? '' : 'gl_FragColor.a=1.-clamp(gz,0.,1.)*.75;'));
     s.vertexShader = v; s.fragmentShader = f;

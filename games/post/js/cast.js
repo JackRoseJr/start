@@ -31,14 +31,14 @@ const Cast = { on: !Bot && typeof CAST_FRAMES !== 'undefined', tex: {}, plain: 0
   Cast.want = n => {
     const T = Cast.tex[n]; if (T) { T.used = performance.now(); return T; } const t = Cast.tex[n] = { ok: 0, bad: 0, used: performance.now(), map: null, on: new Set() }, im = new Image();
     t.wait = new Promise(done => { const end = () => { busy.delete(t); done(); }; busy.add(t);
-      im.onload = () => { let src = im; const k = isTouch ? .62 : 1; if (k < 1) { src = document.createElement('canvas'); src.width = Math.round(im.width * k); src.height = Math.round(im.height * k); const c = src.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, src.width, src.height); } // phones keep a smaller copy
-        const m = t.map = new T3.Texture(src); m.encoding = T3.sRGBEncoding; m.minFilter = T3.LinearMipmapLinearFilter; m.anisotropy = 4; m.needsUpdate = true; t.ok = 1; t.on.forEach(f => f()); end(); };
+      im.onload = async () => { try { await im.decode(); } catch (e) { } /* unpacked off to one side, so that nothing stutters */ let src = im; const k = isTouch ? .62 : 1; if (k < 1) { src = document.createElement('canvas'); src.width = Math.round(im.width * k); src.height = Math.round(im.height * k); const c = src.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, src.width, src.height); } // phones keep a smaller copy
+        const m = t.map = new T3.Texture(src); m.encoding = T3.sRGBEncoding; m.minFilter = T3.LinearMipmapLinearFilter; m.anisotropy = 4; m.needsUpdate = true; t.size = src.width * src.height * 5.34; t.ok = 1; t.on.forEach(f => f()); end(); };
       im.onerror = () => { t.bad = 1; t.on.forEach(f => f()); end(); }; });
     im.src = `${Cast.dir}sheets/${n}.webp`; return t;
   };
   Cast.settled = (ms = 3500) => busy.size ? Promise.race([Promise.all([...busy].map(t => t.wait)), new Promise(r => setTimeout(r, ms))]) : Promise.resolve();
   /* let go of pictures nobody has drawn for a while */
-  Cast.tidy = () => { const keep = isTouch ? 20 : 48, l = Object.entries(Cast.tex).filter(([, t]) => t.ok).sort((a, b) => b[1].used - a[1].used); for (const [n, t] of l.slice(keep)) if (performance.now() - t.used > 20000) { t.map.dispose(); delete Cast.tex[n]; } };
+  Cast.tidy = () => { let room = isTouch ? 150e6 : 420e6; const now = performance.now(), l = Object.entries(Cast.tex).filter(([, t]) => t.ok).sort((a, b) => b[1].used - a[1].used); for (const [n, t] of l) if ((room -= t.size) < 0 && now - t.used > 8000) { t.map.dispose(); delete Cast.tex[n]; } };
 
   /* ---------- the card a picture is printed on ---------- */
   const geo = new T3.BufferGeometry(); { const A = (n, a, k) => geo.setAttribute(n, new T3.Float32BufferAttribute(a, k)); A('position', [0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0], 3); A('normal', [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3); A('uv', [0, 0, 1, 0, 0, 1, 1, 1], 2); A('fx', [0, 0, 0, .95, 0, 0, 0, .95, 0, 0, 0, .95, 0, 0, 0, .95], 4); geo.setIndex([0, 1, 2, 2, 1, 3]); geo.boundingBox = new T3.Box3(new T3.Vector3(0, .5, 0), new T3.Vector3(0, .5, 0)); geo.boundingSphere = new T3.Sphere(new T3.Vector3(0, 1, 0), 3.4); }

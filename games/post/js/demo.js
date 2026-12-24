@@ -32,7 +32,7 @@
   Demo.lift = () => veil(false);
   Demo.start = async () => {
     if (Bot || Demo.on || !Cast.on || matchMedia('(prefers-reduced-motion:reduce)').matches || Post.lvl < 1) return; Demo.on = true; Demo.quit = false; show('#reel'); document.body.classList.add('reel');
-    Demo.done = (async () => { await nap(2600); while (!Demo.quit) { const [n, ri] = TOUR[Demo.i % TOUR.length], team = TEAMS[Demo.i % TEAMS.length]; Demo.i++; try { await visit(n, ri, team); } catch (e) { console.error(e); await nap(1500); } } })(); };
+    Demo.done = (async () => { await nap(2600); while (!Demo.quit) { if ($('#sheets').children.length) { await nap(400); continue; } const [n, ri] = TOUR[Demo.i % TOUR.length], team = TEAMS[Demo.i % TEAMS.length]; Demo.i++; try { await visit(n, ri, team); } catch (e) { console.error(e); await nap(1500); } } })(); };
   Demo.stop = async () => { if (!Demo.on) return; Demo.quit = true; if (Bt.b) Bt.b.over = Bt.b.over || 'left'; const flush = setInterval(() => { for (const w of Tw.splice(0)) { try { w.fn(1); } catch (e) { } w.res(); } }, 30); await Demo.done; clearInterval(flush); if (Bt.b) Bt.clear(); $('#fx').innerHTML = ''; Demo.on = Demo.quit = false; Demo.path = null; In.x = In.y = 0; W.busy = false; show('#reel', false); $('#reel').classList.remove('shut'); document.body.classList.remove('reel'); Mode = 'title'; };
   /* the picture sits to the right of, or below, the name of the game */
   Demo.frame = () => { const tall = Cam.H > Cam.W, [x, z] = tall ? flat(0, 1.5) : flat(Mode === 'battle' ? -2.9 : -2.5, .3); Cam.tx += x; Cam.tz += z; };
