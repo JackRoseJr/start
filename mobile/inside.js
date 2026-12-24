@@ -30,6 +30,10 @@
   /* ---------- the look ---------- */
   const css = document.createElement('style');
   css.textContent = `html.phone-view,html.phone-view body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+/* Where the controller is: --cb is how high it reaches when upright, --cl and --cr how far in from each side when sideways. */
+html.phone-view{--cb:calc(var(--phone-bottom,0px) + 200px);--cl:8px;--cr:8px}
+@media (orientation:landscape){html.phone-view{--cb:8px;--cl:calc(var(--phone-left,0px) + 112px);--cr:calc(var(--phone-right,0px) + ${conf.look2 || conf.aim ? 244 : 134}px)}}
+html.phone-view .phone-hud{left:var(--phone-left,0px)!important;right:var(--phone-right,0px)!important;top:var(--phone-top,0px)!important;width:auto!important}
 html.phone-view .phone-hush{visibility:hidden!important}html.phone-view .phone-gone{display:none!important}
 html.phone-view canvas,html.phone-view button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 html.phone-view button,html.phone-view a,html.phone-view select,html.phone-view label{touch-action:manipulation}
@@ -41,13 +45,22 @@ ${conf.css || ''}`;
   const addCss = () => { (document.head || document.documentElement).appendChild(css); };
   addCss(); addEventListener('DOMContentLoaded', addCss);   // last in line, so it wins
 
-  // The shell already keeps the game clear of the notch and the home bar. Safari tells every frame about them, so take them out here.
-  const ENV = /(?:env|constant)\(\s*safe-area-inset-(?:top|right|bottom|left)\s*(?:,[^()]*)?\)/g, done = new WeakSet();
-  const flat = rules => { for (const r of rules) { if (r.style && r.style.cssText.includes('safe-area-inset')) r.style.cssText = r.style.cssText.replace(ENV, '0px'); if (r.cssRules && r.cssRules.length) flat(r.cssRules); } };
+  // The library measures the notch and the home bar and passes them on, so they are right in every browser.
+  const ENV = /(?:env|constant)\(\s*safe-area-inset-(top|right|bottom|left)\s*(?:,[^()]*)?\)/g, done = new WeakSet();
+  let knows = !!conf.safe;
+  // Lettering keeps clear of the notch and of the small keys down the two edges. A game that never thought about either has its
+  // display drawn in; if that cannot be done, the whole picture is kept just clear of the notch.
+  let told = '', hud = null;
+  const tell = () => {
+    const v = host.insets(), s = v.join(); if (s !== told) { told = s; ['top', 'right', 'bottom', 'left'].forEach((k, n) => document.documentElement.style.setProperty('--phone-' + k, v[n] + 'px')); }
+    if (!knows && !hud && typeof conf.play === 'string') for (const e of document.querySelectorAll(conf.play)) { const c = getComputedStyle(e), r = e.getBoundingClientRect(); if (/fixed|absolute/.test(c.position) && r.width >= innerWidth * .97 && r.height >= innerHeight * .9 && ![...e.children].some(x => getComputedStyle(x).position === 'fixed')) { hud = e; e.classList.add('phone-hud'); } }
+    host.shy(!knows && !hud);
+  };
+  const flat = rules => { for (const r of rules) { if (r.style && r.style.cssText.includes('safe-area-inset')) { if (!/#sd|\.phone/.test(r.selectorText || '')) knows = true; r.style.cssText = r.style.cssText.replace(ENV, 'var(--phone-$1,0px)'); } if (r.cssRules && r.cssRules.length) flat(r.cssRules); } };
   const sweep = () => { for (const s of document.styleSheets) { if (done.has(s)) continue; try { const r = s.cssRules; if (!r.length) continue; done.add(s); flat(r); } catch (e) { done.add(s); } } };
   let due = 0; const later = () => { if (!due) due = setTimeout(() => { due = 0; sweep(); }, 30); };
   new MutationObserver(m => { for (const x of m) for (const n of x.addedNodes) if (n.nodeName === 'STYLE' || n.nodeName === 'LINK') { later(); n.addEventListener('load', later); return; } }).observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener('DOMContentLoaded', sweep); addEventListener('load', sweep);
+  addEventListener('DOMContentLoaded', () => { sweep(); tell(); }); addEventListener('load', () => { sweep(); tell(); }); addEventListener('resize', () => { tell(); setTimeout(tell, 350); }); setInterval(() => { if (!document.hidden && document.body) tell(); }, 900);
 
   // Games greet a controller with a message. On a phone there is none to greet, so for a moment that message stays unseen.
   const GREET = /^\W*(controller (ready|connected|found|on\b)|gamepad (ready|connected))/i, quiet = new Set();
@@ -110,7 +123,7 @@ ${conf.css || ''}`;
   const seenEl = e => { if (!e.isConnected) return false; const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return false; for (let q = e; q && q !== document; q = q.parentElement) { const s = getComputedStyle(q); if (s.display === 'none' || s.opacity < .05) return false; if (q === e && s.visibility === 'hidden') return false; } return true; };
   const laid = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).display !== 'none'; };
   const any = sel => { for (const e of document.querySelectorAll(sel)) if (seenEl(e)) return true; return false; };
-  const stage = e => { if (!e) return false; if (e === document.body || e === document.documentElement || e.nodeName === 'CANVAS') return true; const r = e.getBoundingClientRect(); if (r.width * r.height < innerWidth * innerHeight * .8) return false; const s = getComputedStyle(e); return s.backgroundImage === 'none' && /^rgba\(.*, 0(\.0\d*)?\)$|^transparent$/.test(s.backgroundColor) && ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()); };
+  const stage = e => { if (!e) return false; if (e === document.body || e === document.documentElement || e.nodeName === 'CANVAS') return true; const r = e.getBoundingClientRect(); if (r.width * r.height < innerWidth * innerHeight * .8) return false; if (e.querySelector('canvas')) return true; const s = getComputedStyle(e); return s.backgroundImage === 'none' && /^rgba\(.*, 0(\.0\d*)?\)$|^transparent$/.test(s.backgroundColor) && ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()); };
   const guess = () => { let n = 0; for (const [x, y] of [[.5, .5], [.5, .34], [.3, .6], [.7, .6], [.5, .75]]) if (stage(document.elementFromPoint(innerWidth * x, innerHeight * y))) n++; return n >= 4; };
   const playing = () => { try { if (typeof conf.play === 'function') return !!conf.play(window, document, any); if (conf.play && !document.querySelector(conf.play)) return !(conf.menu && any(conf.menu)) && guess(); if (conf.play && !any(conf.play)) return false; if (conf.menu && any(conf.menu)) return false; if (conf.touch && ![...document.querySelectorAll(conf.touch)].some(laid)) return false; if (conf.play || conf.menu || conf.touch) return true; return guess(); } catch (e) { return false; } };
   host.probe = { any, seenEl, playing, window };

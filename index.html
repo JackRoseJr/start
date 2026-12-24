@@ -5,7 +5,7 @@
 <title>Game library</title>
 <meta name="claude:search" content="A shelf and launcher for browser apps and games. Every one is a box standing in a pile, spine out, in its own colour and lettering. Apps come first, then games, each A to Z, with categories and keywords to search. Point at a spine to see the front of the box, open its page for screenshots, controls and play time, mark favorites, filter and sort, then press Play. Works with a controller, keyboard, mouse or touch, and new games are added through one small file.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Games">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Games"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="mobile/icon-180.png"><link rel="icon" type="image/png" href="mobile/icon-180.png"><link rel="manifest" href="mobile/library.webmanifest">
 <link rel="stylesheet" href="mobile/shell.css">
 <link rel="stylesheet" href="library/spines.css">
@@ -131,6 +131,7 @@ dialog h2{font-size:var(--t-head);margin-bottom:12px}dialog.pic{padding:10px;wid
 /* Phones, either way up: clear of the notch and the home bar */
 html.phone{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html.phone body{position:fixed;inset:0;height:auto}html.phone main{padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain}
+html.phone body::before{content:"";position:fixed;z-index:9;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#14232a}
 html.phone #rail{padding:calc(8px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left))}
 html.phone .wrap{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}html.phone .scene .btn{left:calc(16px + env(safe-area-inset-left))}
 html.phone .bar .play{flex:1 1 100%;justify-content:center}html.phone .kb{display:none}html.phone dialog{max-height:calc(100dvh - 40px)}
@@ -269,7 +270,7 @@ function filmStart(g) {
   if (b) b.addEventListener('click', () => { if (v.paused) { $('film').scrollIntoView({ block: 'nearest' }); load(n, v.currentTime || 0, true); } else v.pause(); });
 }
 // On a phone, say what its own controls do before listing the controller's.
-const phoneKeys = g => { const d = (window.PHONE_DECKS || {})[g.id] || {}, l = [...(d.aim ? [d.aim] : []), ...(d.keys || []), ...(d.more || [])].map(k => k[1].toLowerCase()); return l.length ? `<p>On this phone the controls sit below the picture, or on both sides of it when you turn the phone: ${d.move === 'steer' ? 'a steering bar' : d.move === 'stick' ? 'a stick' : 'arrows'}, and keys for ${esc(l.slice(0, -1).join(', '))}${l.length > 1 ? ' and ' : ''}${esc(l[l.length - 1])}.${d.look2 ? ' The right stick looks around.' : d.look ? ' Swipe across the picture to look around.' : ''}</p>` : ''; };
+const phoneKeys = g => { const d = (window.PHONE_DECKS || {})[g.id] || {}, l = [...(d.aim ? [d.aim] : []), ...(d.keys || []), ...(d.more || [])].map(k => k[1].toLowerCase()); return l.length ? `<p>On this phone the game fills the screen, with a small controller in the corners: ${d.move === 'stick' || d.move === 'steer' ? 'a stick' : 'a D-pad'}, and buttons for ${esc(l.slice(0, -1).join(', '))}${l.length > 1 ? ' and ' : ''}${esc(l[l.length - 1])}.${d.look2 ? ' The right stick looks around.' : d.look ? ' Swipe across the picture to look around.' : ''}</p>` : ''; };
 function page(id) {
   const g = state.games.find(x => x.id === id); if (!g) return home(); state.cur = id; const r = rec(id);
   const row = state.games.filter(x => kindOf(x) === kindOf(g)).sort(byName), at = row.indexOf(g), from = Math.max(0, Math.min(at - 3, row.length - 7));
@@ -293,7 +294,7 @@ function play(id) {
   if (g.page === 'full') { location.href = g.path; return; }   // needs a page of its own instead of a frame
   const src = g.path + (g.path.includes('?') ? '&' : '?') + 'library';
   // On a phone the game gets the picture and its controls sit beside it: see mobile/shell.js. Swiping back leaves the game.
-  if (PhoneView.on) { document.title = g.title; $('wait').hidden = $('leave').hidden = true; $('stage').hidden = false; const f = PhoneView.open(g, src, $('stage'), leave); f.addEventListener('load', () => f.focus()); live = { f, id, phone: true, t: Date.now() }; window.history.pushState({ playing: id }, '', location.href); clearInterval(tick); tick = setInterval(count, 5000); return; }
+  if (PhoneView.on) { const de = document.documentElement; if (de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); document.title = g.title; $('wait').hidden = $('leave').hidden = true; $('stage').hidden = false; const f = PhoneView.open(g, src, $('stage'), leave); f.addEventListener('load', () => f.focus()); live = { f, id, phone: true, t: Date.now() }; window.history.pushState({ playing: id }, '', location.href); clearInterval(tick); tick = setInterval(count, 5000); return; }
   const f = document.createElement('iframe'); f.allow = 'gamepad; fullscreen; autoplay'; f.title = g.title; f.src = src; f.addEventListener('load', () => { $('wait').hidden = true; f.focus(); try { for (const e of ['mousemove', 'touchstart']) f.contentWindow.addEventListener(e, wake, { passive: true }); } catch (e) { /* a game from another site */ } });
   $('wait').hidden = false; $('wait').textContent = 'Starting ' + g.title; $('stage').prepend(f); $('stage').hidden = false; $('leave').hidden = g.exit === 'own'; document.title = g.title; live = { f, id, t: Date.now() }; wake();
   clearInterval(tick); tick = setInterval(count, 5000);

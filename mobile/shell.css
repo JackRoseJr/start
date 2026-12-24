@@ -1,121 +1,74 @@
-/* Phone view: the game gets the picture, the controls get their own place beside it. Produced by Jack Orville Rose Jr. */
-#phone{--safe-t:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);
-  --deck:#17161a;--key:#2b2a30;--ink:#f4f1ea;--hot:#ff5a3c;--hotink:#1b0c08;--well:#0f0e11;
-  position:fixed;inset:0;display:grid;background:var(--deck);color:var(--ink);font:600 15px/1.1 Archivo,-apple-system,system-ui,sans-serif;overflow:hidden;
+/* Phone view: the game fills the screen, and a small controller sits in the corners. Produced by Jack Orville Rose Jr. */
+#phone{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);
+  --pad:#1b1c20;--rim:#4a4c55;--ink:#f3f3f5;--lift:0px;
+  position:fixed;inset:0;background:#000;color:var(--ink);font:600 11px/1.1 -apple-system,system-ui,'Radio Canada',sans-serif;overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;overscroll-behavior:none}
-#phone[hidden]{display:none}
 #phone *{box-sizing:border-box;min-width:0;min-height:0}
-#phone .p-view{position:relative;background:#000;overflow:hidden}
+#phone .p-safe{position:absolute;visibility:hidden;width:0;height:0;padding:var(--st) var(--sr) var(--sb) var(--sl)}
+#phone .p-view{position:absolute;inset:0;background:#000;overflow:hidden}
 #phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-#phone .p-veil{position:absolute;inset:0;touch-action:none;display:none}
-#phone.is-play .p-veil{display:block}
-#phone .p-wait{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-size:17px;pointer-events:none;background:#000;color:#f4f1ea}
-#phone .p-wait[hidden]{display:none}
+#phone .p-veil{position:absolute;inset:0;touch-action:none;display:none}#phone.is-play .p-veil{display:block}
+#phone .p-wait{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-size:17px;pointer-events:none;background:#000}#phone .p-wait[hidden]{display:none}
 
-#phone .p-side{display:flex;flex-direction:column;gap:12px}
-#phone .p-tools{display:flex;gap:6px;flex:none}
-#phone .p-r .p-tools{justify-content:flex-end}
-#phone .p-ctl{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+#phone .p-pad{position:absolute;inset:0;pointer-events:none;transition:opacity .15s}
+#phone .p-key,#phone .p-stick{pointer-events:auto;touch-action:none}
+#phone .p-left{position:absolute;left:calc(var(--sl) + 16px);bottom:calc(var(--sb) + 20px + var(--lift));display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#phone .p-right{position:absolute;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 20px + var(--lift));display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#phone:not(.is-play) :is(.p-left,.p-right,.p-mr,.p-ml .p-key:not([data-exit])){display:none}
 
-/* Keys */
-#phone .p-key{appearance:none;border:0;margin:0;font:inherit;color:var(--ink);background:var(--key);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px;text-align:center;position:relative;touch-action:none}
-#phone .p-key i{font-style:normal;font-size:11px;font-weight:700;opacity:.62;letter-spacing:.02em}
-#phone .p-key svg{width:20px;height:20px;display:block}
-#phone .p-key.on{background:var(--ink);color:var(--deck)}
-#phone .p-key.p-main{background:var(--hot);color:var(--hotink)}#phone .p-key.p-main.on{background:var(--ink);color:var(--deck)}
-#phone .p-key b{font-weight:700;font-size:15px;line-height:1.08;max-width:100%;overflow-wrap:normal;word-break:keep-all}
-#phone .p-key.p-main b{font-size:18px}
-#phone .p-tools .p-key{height:40px;flex:1 1 0;border-radius:9px;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 20%,transparent);flex-direction:row;font-size:13px;padding:0 6px}
-#phone .p-tools .p-key b{font-size:13px;font-weight:600}#phone .p-tools .p-key.on{background:var(--ink)}
-#phone .p-tools .p-key.p-ic{flex:0 0 44px}
-#phone .p-next{gap:6px}#phone .p-next svg{width:16px;height:16px;flex:none}#phone .p-tools .p-prev{flex:0 0 34px;border-radius:9px 0 0 9px;margin-right:-7px}#phone .p-tools .p-prev svg{width:14px;height:14px}#phone .p-prev+.p-next{border-radius:0 9px 9px 0;gap:4px}#phone .p-prev+.p-next svg{width:14px;height:14px}
+/* Everything on it is round, and solid */
+#phone .p-key{appearance:none;position:relative;border:0;margin:0;padding:0;font:inherit;color:var(--ink);background:var(--pad);display:grid;place-items:center;box-shadow:inset 0 0 0 1.500px var(--rim),0 1px 4px #0007}
+#phone .p-key::after{content:"";position:absolute;inset:-7px;border-radius:inherit}
+#phone .p-key i{font-style:normal}#phone .p-key b{font-weight:600}#phone .p-key svg{display:block}
+#phone .p-key.on{background:var(--ink);color:#111;box-shadow:0 1px 4px #0007}
+#phone .p-dot{width:34px;height:34px;border-radius:50%}#phone .p-dot svg{width:16px;height:16px}
+#phone .p-pill{height:28px;min-width:34px;padding:0 10px;border-radius:14px;font-size:11px;white-space:nowrap}
+#phone .p-dot.sure{width:auto;padding:0 12px;border-radius:17px;background:#e23b32;box-shadow:none}
 
-#phone .p-keys{display:grid;gap:8px;width:100%;height:100%;grid-template-columns:repeat(6,1fr)}
-#phone .p-keys .p-key{grid-column:span 3}
-#phone .p-keys[data-n="1"] .p-key{grid-column:span 6}
-#phone .p-keys[data-n="3"] .p-key:first-child{grid-column:span 6}
-#phone .p-keys[data-n="3"]{grid-template-rows:.72fr 1fr}
-#phone .p-keys[data-n="5"] .p-key:nth-child(-n+3),#phone .p-keys[data-n="6"] .p-key{grid-column:span 2}
-#phone .p-keys[data-n="5"]{grid-template-rows:.78fr 1fr}
+/* A, B, X and Y in a diamond, what each does written under it */
+#phone .p-face{--b:46px;--g:43px;position:relative;width:calc(var(--g)*2 + var(--b));height:calc(var(--g)*2 + var(--b) + 12px)}
+#phone .p-round{position:absolute;width:var(--b);height:var(--b);border-radius:50%}
+#phone .p-round i{font-size:18px;font-weight:700;line-height:1}#phone .p-round b{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);width:max-content;max-width:62px;font-size:10px;line-height:1.05;text-align:center;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;pointer-events:none}
+#phone .p-at-a{left:var(--g);top:calc(var(--g)*2)}#phone .p-at-b{left:calc(var(--g)*2);top:var(--g)}#phone .p-at-x{left:0;top:var(--g)}#phone .p-at-y{left:var(--g);top:0}
+#phone .p-at-a i{color:#7bd65f}#phone .p-at-b i{color:#ff6b61}#phone .p-at-x i{color:#5cb4ff}#phone .p-at-y i{color:#ffd04a}#phone .p-round.on i{color:#111}
+#phone .p-face[data-n="1"]{width:64px;height:78px}#phone .p-face[data-n="1"] .p-round{--b:60px;left:2px;top:0}
+/* Shoulder buttons */
+#phone .p-bumps{display:flex;gap:8px}
+#phone .p-bump{height:30px;min-width:58px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:15px 15px 11px 11px;white-space:nowrap}#phone .p-bump i{font-size:9px;opacity:.65}#phone .p-bump b{font-size:11px}
 
-/* Stick, steering bar and arrows */
-#phone .p-stick{position:absolute;inset:0;display:grid;place-items:center}
-#phone .p-well{position:absolute;left:50%;top:50%;width:148px;height:148px;margin:-74px 0 0 -74px;border-radius:50%;background:var(--well);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 14%,transparent)}
-#phone .p-nub{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:var(--key);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 26%,transparent)}
-#phone .p-stick.on .p-nub{background:var(--ink)}
-#phone .p-steer .p-well{width:100%;left:0;margin:-42px 0 0;height:84px;border-radius:16px}
-#phone .p-steer .p-nub{width:76px;height:68px;margin:-34px 0 0 -38px;border-radius:12px;display:grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:12px}
-#phone .p-steer .p-nub::before,#phone .p-steer .p-nub::after{content:"";width:9px;height:14px;background:currentColor;opacity:.7;clip-path:polygon(100% 0,0 50%,100% 100%)}
-#phone .p-steer .p-nub::after{transform:scaleX(-1)}#phone .p-steer.on .p-nub{color:var(--deck)}
-#phone .p-arrows{position:absolute;inset:0;display:grid;gap:4px;grid-template-columns:1fr 1fr;align-content:center;grid-template-rows:minmax(0,1fr)}
-#phone .p-arrows .p-key{border-radius:12px}#phone .p-arrows .p-key svg{width:30px;height:30px}
-#phone .p-arrows.p-four{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
-#phone .p-arrows.p-four .u{grid-column:2;grid-row:1}#phone .p-arrows.p-four .l{grid-column:1;grid-row:1/3}#phone .p-arrows.p-four .r{grid-column:3;grid-row:1/3}#phone .p-arrows.p-four .d{grid-column:2;grid-row:2}
-
-/* A second stick, for games where the right thumb aims */
-#phone .p-stack{flex-direction:column;gap:8px}#phone .p-stack .p-keys.p-row{height:52px;flex:none;grid-template-rows:none;grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none}
-#phone .p-stack .p-keys.p-row .p-key{grid-column:auto;background:var(--key);color:var(--ink);padding:2px}#phone .p-stack .p-keys.p-row .p-key.on{background:var(--ink);color:var(--deck)}#phone .p-stack .p-keys.p-row b{font-size:13px}#phone .p-stack .p-keys.p-row i{display:none}
-#phone .p-aim{position:relative;inset:auto;flex:1;width:100%}#phone .p-aim .p-nub{background:var(--hot);color:var(--hotink);display:grid;place-items:center;text-align:center;font-size:12px;box-shadow:none}#phone .p-aim.on .p-nub{color:var(--deck)}
-#phone .p-tools .p-key.sure{background:var(--hot);color:var(--hotink);flex:0 0 74px;box-shadow:none}
-
+/* Sticks and the D-pad. The part that listens is a little bigger than the part you see. */
+#phone .p-stick{position:relative;width:112px;height:112px}#phone .p-stick::after{content:"";position:absolute;inset:-22px -26px -20px -16px}
+#phone .p-well{position:absolute;inset:0;border-radius:50%;background:#121316;box-shadow:inset 0 0 0 2px var(--rim),0 1px 5px #0007}
+#phone .p-nub{position:absolute;inset:27px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#34363d 0 52%,#26272d 54% 100%);box-shadow:inset 0 0 0 1.500px #5b5e69,0 2px 5px #0009;display:grid;place-items:center;pointer-events:none}
+#phone .p-nub b{font-size:10px;font-weight:600;opacity:.85}#phone .p-stick.on .p-nub{background:radial-gradient(circle at 50% 50%,#4a4d57 0 52%,#383a42 54% 100%)}
+#phone .p-look,#phone .p-aim{width:100px;height:100px}#phone :is(.p-look,.p-aim) .p-nub{inset:24px}#phone .p-aim .p-nub{background:radial-gradient(circle,#c8372e 0 52%,#a92c25 54% 100%);box-shadow:inset 0 0 0 1.500px #e8685f,0 2px 5px #0009}
+#phone .p-dpad{width:122px;height:122px}#phone .p-dpad .p-well{background:none;box-shadow:none}#phone .p-dpad svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 3px #0008);pointer-events:none}
+#phone .p-cross{fill:var(--pad);stroke:var(--rim);stroke-width:1.500}#phone .p-dpad [data-d]{fill:#a9abb5}#phone .p-dpad [data-d].on{fill:#fff;stroke:#fff;stroke-width:3;stroke-linejoin:round}
 #phone .p-turn{display:none}
-/* Two sticks, with the keys in a row above them */
-#phone.p-two .p-side>.p-keys{flex:none;height:54px;grid-template-rows:none;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}#phone.p-two .p-side>.p-keys .p-key{grid-column:auto;gap:3px;padding:2px}
-#phone.p-two .p-side>.p-keys .p-key b{font-size:14px}#phone.p-two .p-side>.p-keys .p-key i{font-size:10px}
-#phone .p-look .p-nub{display:grid;place-items:center}#phone .p-look .p-nub b{font-size:12px;font-weight:600;opacity:.8}#phone .p-look.on .p-nub{color:var(--deck)}
-#phone .p-key[data-stay].on{box-shadow:inset 0 0 0 2px var(--hot)}
-#phone:not(.is-play) .p-side>.p-keys{display:none}
-#phone.p-two .p-ctl{margin-top:auto}
 
+/* With a second stick the diamond is smaller and sits above it */
+#phone.p-two .p-face{--b:42px;--g:38px}
 
-/* Upright: picture on top, controls below */
+/* Upright: the small keys are in the middle, between the thumbs, like the ones on a controller */
 @media (orientation:portrait){
-  #phone{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;padding-top:var(--safe-t)}
-  #phone .p-view{grid-column:1/-1;grid-row:1}
-  #phone .p-side{padding:10px 14px max(12px,var(--safe-b))}
-  #phone .p-side.p-l{padding-right:7px}#phone .p-side.p-r{padding-left:7px}
-  #phone .p-ctl{height:var(--ctl,184px);flex:none}
-  #phone:not(.is-play) .p-ctl{display:none}#phone:not(.is-play) .p-side{padding-top:6px;padding-bottom:max(6px,var(--safe-b))}
-  #phone:not(.is-play) .p-tools .p-more{display:none}
-  #phone.p-two{--ctl:152px!important}#phone.p-two .p-side{gap:10px}#phone.p-two .p-well{width:140px;height:140px;margin:-70px 0 0 -70px}
-  /* Games drawn at one fixed shape: the picture fills the width, and what is left goes above and below it like a handheld's bezel. */
-  #phone.p-fixed.is-play .p-view{aspect-ratio:var(--ratio);width:100%;align-self:center}
-  #phone.p-fixed.is-play{--ctl:clamp(176px,29vh,250px)!important}
-  #phone.is-play .p-turn{display:flex;grid-column:1/-1;grid-row:1;align-self:start;justify-content:center;align-items:center;gap:8px;margin:14px 0 0;font-size:13px;font-weight:500;opacity:.62;pointer-events:none}#phone .p-turn svg{width:18px;height:18px}
-  #phone .p-arrows{inset:14px 0}
-  #phone.is-play .p-side{animation:deck .18s ease-out}
+  #phone.p-shy .p-view{top:var(--st)}
+  #phone.is-play .p-view{bottom:var(--floor,0px)}
+  #phone .p-mid{position:absolute;left:50%;bottom:calc(var(--sb) + 22px + var(--lift));transform:translateX(-50%);width:104px;display:flex;flex-direction:column-reverse;gap:8px}
+  #phone :is(.p-ml,.p-mr){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 6px}#phone .p-ml{flex-direction:row}
+  #phone.p-two .p-mid{width:112px}
+  #phone:not(.is-play) .p-mid{left:calc(var(--sl) + 10px);transform:none;width:auto;bottom:calc(var(--sb) + 10px)}
+  #phone.is-play .p-turn{display:flex;position:absolute;left:0;right:0;top:calc(var(--st) + 14px);bottom:auto;justify-content:center;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:500;opacity:.6;pointer-events:none;height:auto}#phone .p-turn svg{width:18px;height:18px}
 }
-@keyframes deck{from{transform:translateY(24px);opacity:0}}
-
-/* On its side: controls in the margins, where the notch is */
+/* On its side: the small keys go down the two edges, beside the notch */
 @media (orientation:landscape){
-  #phone{--rail-l:max(calc(var(--safe-l) + 82px),132px);--rail-r:max(calc(var(--safe-r) + 82px),132px);grid-template-columns:var(--rail-l) minmax(0,1fr) var(--rail-r);grid-template-rows:minmax(0,1fr)}
-  #phone .p-side.p-l{order:0;padding:10px 10px max(10px,var(--safe-b)) max(14px,calc(var(--safe-l) - 38px))}
-  #phone .p-view{order:1}
-  #phone .p-side.p-r{order:2;padding:10px max(14px,calc(var(--safe-r) - 38px)) max(10px,var(--safe-b)) 10px}
-  #phone .p-tools{flex-wrap:wrap}#phone .p-tools .p-key{flex:1 1 44%;height:36px;padding:0 3px}#phone .p-tools .p-key.p-ic{flex:1 1 44%}#phone .p-tools .p-key b{font-size:12px}
-  #phone.p-fixed.is-play .p-view{aspect-ratio:var(--ratio);width:100%;max-height:100%;align-self:center}
-  #phone .p-ctl{align-items:flex-end}
-  #phone .p-keys{height:min(100%,210px);grid-template-columns:1fr 1fr}
-  #phone .p-keys .p-key,#phone .p-keys[data-n="5"] .p-key:nth-child(-n+3),#phone .p-keys[data-n="6"] .p-key{grid-column:span 1}
-  #phone .p-keys[data-n="1"]{height:min(100%,132px)}
-  #phone .p-keys[data-n="1"] .p-key,#phone .p-keys[data-n="2"] .p-key,#phone .p-keys[data-n="3"] .p-key:last-child,#phone .p-keys[data-n="5"] .p-key:last-child,#phone .p-keys[data-n="4"] .p-key:nth-child(n+3){grid-column:1/-1}
-  #phone .p-keys[data-n="3"] .p-key:first-child{grid-column:span 1}
-  #phone .p-keys[data-n="2"]{grid-template-rows:.8fr 1fr;height:min(100%,190px)}#phone .p-keys[data-n="3"]{grid-template-rows:.8fr 1fr;height:min(100%,190px)}#phone .p-keys[data-n="5"]{grid-template-rows:1fr 1fr 1.1fr;height:100%}#phone .p-keys[data-n="6"]{height:100%}
-  #phone .p-keys[data-n="4"]{grid-template-rows:.8fr .8fr 1fr;height:min(100%,232px)}
-  #phone .p-key b{font-size:13px}#phone .p-keys .p-key{padding:3px}#phone .p-key.p-main b{font-size:16px}
-  #phone .p-well{width:116px;height:116px;margin:-58px 0 0 -58px;top:auto;bottom:0}#phone .p-nub{width:54px;height:54px;margin:-27px 0 0 -27px;top:auto;bottom:31px}
-  #phone .p-steer .p-well{height:76px;margin:0;bottom:16px}#phone .p-steer .p-nub{width:54px;height:60px;margin:0 0 0 -27px;bottom:24px;gap:8px}
-  #phone .p-stack .p-keys.p-row{height:44px!important}#phone .p-aim .p-well{left:50%}
-  #phone .p-arrows{inset:auto 0 6px;height:min(100%,128px)}#phone .p-arrows.p-four{height:min(100%,150px)}
-  #phone.p-two .p-side{gap:8px}#phone.p-two .p-side>.p-keys{height:auto;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-rows:46px}#phone.p-two .p-side>.p-keys .p-key:last-child:nth-child(odd){grid-column:1/-1}#phone.p-two .p-side>.p-keys .p-key b{font-size:12.500px}
-  #phone .p-tools .p-ic:has(+.p-prev){flex:1 1 100%}#phone .p-tools .p-prev{flex:0 0 34px}#phone .p-tools .p-prev+.p-next{flex:1 1 40%}#phone .p-tools .p-ic+.p-next svg{display:none}
-  /* In menus the rails shrink to the notch, and one holds the way back. */
-  #phone:not(.is-play){grid-template-columns:max(var(--safe-l),52px) minmax(0,1fr) var(--safe-r)}
-  #phone:not(.is-play) .p-ctl,#phone:not(.is-play) .p-side.p-r,#phone:not(.is-play) .p-tools .p-more{display:none}
-  #phone:not(.is-play) .p-side.p-l{padding:10px 4px max(10px,var(--safe-b))}
-  #phone:not(.is-play) .p-tools .p-key.p-ic{flex:1 1 100%;height:44px}
+  #phone.p-shy.is-play .p-view{left:max(48px,calc(var(--sl) - 11px));right:max(48px,calc(var(--sr) - 11px))}#phone.p-shy:not(.is-play) .p-view{left:var(--sl);right:var(--sr)}
+  #phone .p-left{left:max(16px,calc(var(--sl) - 10px));bottom:calc(max(var(--sb),6px) + 10px + var(--lift))}#phone .p-right{right:max(12px,calc(var(--sr) - 14px));bottom:calc(max(var(--sb),6px) + 6px + var(--lift))}
+  #phone :is(.p-ml,.p-mr){position:absolute;top:10px;display:flex;flex-direction:column;gap:7px}#phone .p-ml{left:12px;align-items:flex-start}#phone .p-mr{right:12px;align-items:flex-end}
+  #phone .p-ml .p-pill,#phone .p-mr .p-pill{min-width:44px;padding:0 8px;height:26px}
+  /* The right stick sits inward of the diamond, where a controller has it */
+  #phone.p-two .p-right{flex-direction:row-reverse;align-items:flex-end;gap:14px}#phone.p-two .p-bumps{position:absolute;right:0;bottom:calc(100% + 8px)}#phone.p-two :is(.p-look,.p-aim){margin-bottom:0}
 }
-/* A real controller is connected, or the game only needs touch: no controls, just the way back. */
-#phone.p-bare .p-ctl{display:none}
-@media (prefers-reduced-motion:reduce){#phone .p-side{animation:none!important}}
+#phone.p-bare :is(.p-left,.p-right,.p-mr,.p-turn),#phone.p-bare .p-ml .p-key:not([data-exit]){display:none}
+/* A game with its own way back needs no extra key for it in its menus. */
+#phone.p-own:not(.is-play) [data-exit]{display:none}
+@media (prefers-reduced-motion:reduce){#phone .p-pad{transition:none}}
