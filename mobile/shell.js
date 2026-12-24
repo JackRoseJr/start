@@ -42,7 +42,7 @@ window.PhoneView = (() => {
     const left = !conf.move ? '' : conf.move === 'arrows' || conf.move === 'four' ? cross : stick(conf.move === 'steer' ? 'x' : 'xy');
     const right = conf.aim ? stick('aim', 'p-aim', `<b>${esc(conf.aim[1])}</b>`).replace('data-stick', `data-press="${esc(conf.aim[0])}" data-stick`) : conf.look2 ? stick('aim', 'p-look') : '';
     box.querySelector('.p-pad').innerHTML = `<div class="p-left">${bumps(['LT', 'LB'])}${left}</div><div class="p-right">${bumps(['RB', 'RT'])}${faces ? `<div class="p-face" data-n="${Object.keys(face).length}">${faces}</div>` : ''}${right}</div><div class="p-mid"><div class="p-ml">${out}${pause}${pills(more.slice(0, half))}</div><div class="p-mr">${view}${pills(more.slice(half))}</div></div>`;
-    box.style.setProperty('--lift', (conf.lift || 0) + 'px'); box.style.setProperty('--floor', (conf.floor || 0) + 'px'); box.classList.toggle('p-two', !!right); box.setAttribute('aria-label', title);
+    const lift = [].concat(conf.lift || 0); box.style.setProperty('--lift-up', lift[0] + 'px'); box.style.setProperty('--lift-side', (lift[1] ?? lift[0]) + 'px'); box.style.setProperty('--floor', (conf.floor || 0) + 'px'); box.classList.toggle('p-two', !!right); box.setAttribute('aria-label', title);
   }
 
   /* ---------- fingers ---------- */

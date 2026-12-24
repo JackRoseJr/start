@@ -1,0 +1,16 @@
+/* Offline fonts: bundled so nothing loads from the internet. Families marked "stand-in" use a close open-licence match. */
+/* Barlow Condensed: stand-in Big Shoulders */
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:100 550;font-display:swap;src:url(bigshoulders-400.woff) format('woff')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:551 1000;font-display:swap;src:url(bigshoulders-700.woff) format('woff')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:100 1000;font-display:swap;src:url(dmmono-400.woff) format('woff')}
+/* EB Garamond: stand-in Crimson Pro */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:100 550;font-display:swap;src:url(crimsonpro-400.woff) format('woff')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:551 1000;font-display:swap;src:url(crimsonpro-700.woff) format('woff')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:100 1000;font-display:swap;src:url(crimsonpro-400-italic.woff) format('woff')}
+/* Press Start 2P: stand-in Silkscreen */
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:100 1000;font-display:swap;src:url(silkscreen-400.woff) format('woff')}
+/* Space Grotesk: stand-in Instrument Sans */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:100 550;font-display:swap;src:url(instrumentsans-400.woff) format('woff')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:551 1000;font-display:swap;src:url(instrumentsans-700.woff) format('woff')}
+@font-face{font-family:'Space Grotesk';font-style:italic;font-weight:100 550;font-display:swap;src:url(instrumentsans-400-italic.woff) format('woff')}
+@font-face{font-family:'Space Grotesk';font-style:italic;font-weight:551 1000;font-display:swap;src:url(instrumentsans-700-italic.woff) format('woff')}

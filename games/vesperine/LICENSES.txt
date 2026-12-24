@@ -1,0 +1,9 @@
+Vesperine
+Produced by Jack Orville Rose Jr. Its characters, story, places, levels, creature, plants, surfaces, music and sounds are original and made in code.
+
+three.js, MIT License. The license is in lib/LICENSE-three.txt.
+The keepers' bodies, clothes and shoes are shaped and re-dyed from MakeHuman and its community asset packs, CC0 1.0 (http://www.makehumancommunity.org). Clothes by Margaret Toigo and the MakeHuman team.
+Their walks come from the CMU Graphics Lab Motion Capture Database, which is free to use (http://mocap.cs.cmu.edu), in the BVH conversion by Bruce Hahne.
+The score is original, and played by GeneralUser GS 1.471 by S. Christian Collins, which allows any use in music.
+Federo, SIL Open Font License 1.1. The license is in fonts/OFL-Federo.txt.
+Alegreya Sans, SIL Open Font License 1.1. The license is in fonts/OFL-AlegreyaSans.txt.
