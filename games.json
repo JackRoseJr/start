@@ -49,7 +49,7 @@
         "First-person shooter",
         "Sci-fi adventure"
       ],
-      "version": "2.0",
+      "version": "2.1",
       "added": "2026-12-24",
       "input": [
         "Keyboard and mouse",
@@ -115,7 +115,9 @@
         "Medal times and a ghost of your best run",
         "4 difficulty levels",
         "Up to 4K, with automatic detail",
-        "Saves as you go"
+        "Full controller support: every menu, three button layouts, vibration and aim help",
+        "Made for phones and tablets too, with thumb controls and a lighter download",
+        "Saves at every checkpoint, so you can stop and carry on"
       ],
       "controls": [
         [
@@ -144,17 +146,17 @@
           "Space"
         ],
         [
-          "Hook an anchor, ride a line",
+          "Hook a ring, ride a line",
           "LB",
           "F"
         ],
         [
-          "Sprint, or gust in the Magpie",
-          "L3",
-          "Shift"
+          "Run",
+          "L3, once",
+          "Hold Shift"
         ],
         [
-          "Crouch, slide while sprinting",
+          "Crouch, or slide while running",
           "B",
           "C"
         ],
@@ -175,7 +177,7 @@
         ],
         [
           "Next tool",
-          "Y",
+          "Y, D-pad left or right",
           "Wheel, 1 to 5"
         ],
         [
@@ -184,8 +186,18 @@
           "T"
         ],
         [
-          "Pause",
-          "Start",
+          "Magpie: storm gust",
+          "LB or L3",
+          "Shift"
+        ],
+        [
+          "Magpie: brake",
+          "A",
+          "Space"
+        ],
+        [
+          "Pause, or back in a menu",
+          "Menu, B",
           "Esc or P"
         ]
       ],

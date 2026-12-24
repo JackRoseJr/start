@@ -4,7 +4,7 @@ band #e0a63e
 frame #8a4426
 deep #2b1510
 icon bolt
-save The game saves your open missions and best times by itself in this browser.
+save The game saves by itself in this browser: your open missions, your best times and the last checkpoint. Choose Continue to carry on from there.
 warn Contains flashing light, lightning and screen shake. Camera shake can be turned down in Settings.
 = story The Line Is Down
 Cole Varga mends power lines. It is lonely work on long roads, with a flask, a wrench and a radio that says Tobias.
@@ -30,10 +30,15 @@ $ The Fired are pottery. Pottery breaks.
 | Long Thunder | For speedrunners and the stubborn |
 # Using the Controller
 controls
-& Hook an anchor, ride a line: Look at a glowing glass ring or a power line until it lights up, then press. Jump lets go.
-& Crouch: While sprinting, you slide.
+& Hook a ring, ride a line: Look at a glowing glass ring or a power line until it lights up, then press. Jump lets go.
+& Run: Press the stick in once. You run until you let the stick go.
+& Crouch: While running, you slide.
+## Make it yours
+The controller works every menu: stick or D-pad to move, left and right to change a setting, B to go back. In Settings you can change how fast the stick turns you, its dead zone, the button layout, which stick does what, the vibration, and how much the game helps you aim. The names on the screen follow the controller in your hands.
+If a controller switches off in the middle of a fight, the game pauses and waits.
 ## On a phone or tablet
-Hold it sideways. The left side moves you, the right side looks round, and the buttons do the rest.
+Hold it sideways for the widest view. Your left thumb moves you, and your right thumb looks round. Tap Aim to aim and tap it again to stop. On a tablet, push the stick past its ring to run, and keep a thumb on Fire while you slide it to look and shoot at once. Settings has swipe speed, button size, a left-handed layout, and a switch that fires for you when you are on target.
+Phones and tablets get lighter pictures and shapes by themselves, so there is less to download.
 # Cole's Tools
 + hammer Stitcher: A rivet gun with a drum and an air bottle. Fast, steady, and always with you.
 + target Longspike: A long rifle with a storm coil and a scope. One careful shot at a time.
@@ -74,7 +79,7 @@ The weather changes while you play, and it matters.
 $ Rather choose for yourself? Open Settings and set Weather to anything from clear skies to a blizzard.
 # Sailing the Magpie
 fig 3 right
-Hold the stick forward and lean into the turns. The sprint button spends a storm gust, and a gust over a dune will make her fly.
+Hold the stick forward and lean into the turns. The hook button spends a storm gust, and a gust over a dune will make her fly. Jump is the brake.
 Her twin guns point where you look.
 ## Last words of advice
 - Keep moving. Porcelain is heavy, and slow to turn.

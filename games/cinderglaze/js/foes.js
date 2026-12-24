@@ -1,6 +1,6 @@
 // Cinderglaze - the Fired: behaviour, procedural animation, shattering
 import * as T from 'three';
-import {V3,clamp,lerp,sm} from './kit.js';
+import {V3,clamp,lerp,sm,setDet} from './kit.js';
 import {MAT,enemyRigs} from './models.js';
 import {U} from './gfx.js';
 const R=Math.random,rr=(a,b)=>a+R()*(b-a);const Q=T.Quaternion,M=T.Matrix4;const Y=V3(0,1,0),DN=V3(0,-1,0),ONE=V3(1,1,1);
@@ -9,7 +9,7 @@ const E=(x,y,z)=>new Q().setFromEuler(e0.set(x,y,z,'YXZ'));
 export const TYPE={
  pipkin:{hp:22,sp:5.2,rad:.34,h:.75,aimY:.42,dmg:13,name:'Pipkin'},ewer:{hp:62,sp:3.5,rad:.42,h:1.95,aimY:1.32,dmg:9,name:'Ewer'},platter:{hp:120,sp:2.5,rad:.6,h:2.3,aimY:1.4,dmg:30,shield:150,name:'Platterer'},mender:{hp:80,sp:6.6,rad:.42,h:1.95,aimY:1.3,dmg:26,name:'Mender'},censer:{hp:58,sp:5.5,rad:.6,h:1.1,aimY:0,dmg:14,fly:1,name:'Censer'},kiln:{hp:720,sp:2.1,rad:1.25,h:4.3,aimY:2.3,dmg:38,big:1,name:'Kilnback'},dray:{hp:3600,sp:7,rad:3,h:6,aimY:4.4,dmg:40,big:1,boss:1,name:'The Drayage'},giant:{hp:1000,sp:0,rad:3,h:9,aimY:0,dmg:30,big:1,boss:1,fly:1,name:'Giant'}};
 export class Foes{
- constructor(G){this.G=G;this.L=[];this.deb=[];this.rigs=enemyRigs();this.im={};this.root=new T.Group();G.gfx.scene.add(this.root);const cap={pipkin:70,ewer:46,platter:18,mender:26,censer:26,kiln:7,dray:1};
+ constructor(G){this.G=G;this.L=[];this.deb=[];{const d=setDet(1);setDet(d<.6?1/3:d<1?.5:1);this.rigs=enemyRigs();setDet(d)}this.im={};this.root=new T.Group();G.gfx.scene.add(this.root);const cap={pipkin:70,ewer:46,platter:18,mender:26,censer:26,kiln:7,dray:1};
   for(const k in this.rigs){this.im[k]=this.rigs[k].P.map(p=>{const c=cap[k]*(p.n.length&&k!=='dray'?1:1);const g=p.geo;g.setAttribute('aDmg',new T.InstancedBufferAttribute(new Float32Array(c*3),3).setUsage(T.DynamicDrawUsage));const im=new T.InstancedMesh(g,MAT[p.mat],c);im.instanceMatrix.setUsage(T.DynamicDrawUsage);im.count=0;im.frustumCulled=false;im.castShadow=p.mat!=='g_ember';im.receiveShadow=true;this.root.add(im);return{im,n:p.n,cap:c,ember:p.mat==='g_ember',c:g.boundingSphere?g.boundingSphere.center.clone():(g.computeBoundingSphere(),g.boundingSphere.center.clone()),r:g.boundingSphere.radius}})}
   this.nz=[];this.thinkI=0}
  spawn(type,p,o={}){const G=this.G,t=TYPE[type],D=G.diff;const y=o.y??G.world.ground(p.x,p.y??200,p.z,o.up??1.5,400);const f={type,t,p:V3(p.x,t.fly?(p.y??y+5):y,p.z),v:V3(0,0,0),yaw:o.yaw??R()*6.28,hp:t.hp*D.hp*(o.hp||1),dmgK:0,flash:0,st:o.awake?'fight':'idle',tm:R()*2,ph:R()*10,g:o.g||'w',aim:V3(0,0,0),path:null,pi:0,pt:0,fire:rr(.6,2),burst:0,stag:0,lk:0,born:o.birth?0:9,birth:o.birth,home:V3(p.x,y,p.z),side:R()<.5?-1:1,sideT:0,sh:t.shield?[t.shield*D.hp*.5,t.shield*D.hp*.5]:null,see:0,alt:rr(4,7),bossO:o,sniper:o.sniper,hold:o.hold,sz:o.sz||1,feet:[V3(p.x,y,p.z),V3(p.x,y,p.z)],stp:[1,1],stf:[V3(0,0,0),V3(0,0,0)],stt:[V3(0,0,0),V3(0,0,0)],recoil:0,armP:0,M:[],rev:type==='mender'?1:0,groundY:y,slowT:0};f.maxhp=f.hp;if(type==='dray')this.initDray(f);if(o.custom){f.custom=o.custom;f.sph=o.sph||[];f.hp=f.maxhp=o.hpv||t.hp;f.born=9}this.L.push(f);if(o.birth==='clay'){G.fx.dustPuff(f.p,2.2);G.audio.at('burst',f.p,{v:.5})}this.aimPt(f);return f}
