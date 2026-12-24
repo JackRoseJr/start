@@ -2,6 +2,200 @@
   "library": "Game library",
   "games": [
     {
+      "id": "charlie-west",
+      "title": "Charlie West",
+      "path": "games/charlie-west/index.html",
+      "manual": "manuals/books/charlie-west.txt",
+      "claude": "https://claude.ai/artifact/EanfKqgaf7p92o642dnZ6s",
+      "exit": "own",
+      "tagline": "Drive, brawl and talk your way through Clendenin and Charleston, West Virginia, in the fall of 1986.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy",
+        "Racing"
+      ],
+      "keywords": [
+        "3D",
+        "open world",
+        "driving",
+        "sandbox",
+        "crime caper",
+        "1986",
+        "1980s",
+        "west virginia",
+        "charleston",
+        "clendenin",
+        "appalachia",
+        "taxi",
+        "racing",
+        "stunts",
+        "police chase",
+        "brawl",
+        "story",
+        "voice acting",
+        "cutscenes",
+        "first person",
+        "side missions",
+        "real maps",
+        "openstreetmap",
+        "makehuman",
+        "offline"
+      ],
+      "genres": [
+        "Open world",
+        "Driving",
+        "Action adventure"
+      ],
+      "version": "1.0",
+      "added": "2026-12-23",
+      "input": [
+        "Controller",
+        "Keyboard and mouse",
+        "Touch"
+      ],
+      "cover": "games/charlie-west/art/cover.jpg",
+      "hero": "games/charlie-west/art/hero.jpg",
+      "shots": [
+        [
+          "games/charlie-west/art/shot1.jpg",
+          "Main street in Clendenin"
+        ],
+        [
+          "games/charlie-west/art/shot2.jpg",
+          "Home, and the truck that starts it all"
+        ],
+        [
+          "games/charlie-west/art/shot3.jpg",
+          "First person, one of thirty camera views"
+        ],
+        [
+          "games/charlie-west/art/shot4.jpg",
+          "Street objects break loose, and cars dent"
+        ],
+        [
+          "games/charlie-west/art/shot5.jpg",
+          "A night shift in the taxi"
+        ],
+        [
+          "games/charlie-west/art/shot6.jpg",
+          "Dee Pruitt, on the air at Dome FM"
+        ],
+        [
+          "games/charlie-west/art/shot7.jpg",
+          "A quiet word at the bar"
+        ],
+        [
+          "games/charlie-west/art/shot8.jpg",
+          "Mountaineer Lanes, one of 33 businesses"
+        ],
+        [
+          "games/charlie-west/art/shot9.jpg",
+          "Charleston from the helicopter camera"
+        ],
+        [
+          "games/charlie-west/art/shot10.jpg",
+          "The map of Clendenin, with jobs, shops and a route"
+        ]
+      ],
+      "about": [
+        "The Number Nine mine closed on a Friday. Wade Harlan has a handshake, a hat, a blue pickup and a house in Clendenin that leaks. His sister has found him work as a driver for Opal’s Diner, down in Charleston, where a man named Sterling Vance is buying the valley one frightened shopkeeper at a time.",
+        "Both towns are built from the real street map, with the Elk and Kanawha rivers, the bridges, the hills and the fall leaves. The interstate joins them. Get in anything with wheels, or walk into 33 businesses to eat, shop, bowl, play darts, fish, work a shift or buy the place.",
+        "The story runs for 160 missions in ten chapters, told in animated, voiced scenes. There are 1,000 side missions besides, and a taxi stand if you would rather just drive people home. Hit a pole and it comes down. So does your fender."
+      ],
+      "features": [
+        "160 story missions in ten chapters",
+        "1,000 side missions of ten kinds",
+        "Clendenin and Charleston on real street maps",
+        "30 camera views, including first person",
+        "33 businesses to walk into, many of them for sale",
+        "Poles, hydrants, signs and trees that fall",
+        "Cars that dent",
+        "Taxi fares with talkative passengers",
+        "20 vehicles and six radio stations",
+        "60 hidden things to find",
+        "Saves as you go"
+      ],
+      "controls": [
+        [
+          "Move or steer",
+          "Left stick",
+          "W A S D or arrows"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Get in or out",
+          "Y",
+          "F"
+        ],
+        [
+          "Talk, or enter a door",
+          "X",
+          "E"
+        ],
+        [
+          "Gas and brake",
+          "RT and LT",
+          "W and S"
+        ],
+        [
+          "Handbrake, or jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Run, or nitro",
+          "B",
+          "Shift"
+        ],
+        [
+          "Punch or shoot, and aim",
+          "RT, and LT",
+          "Left and right mouse"
+        ],
+        [
+          "Change weapon, or radio",
+          "LB and RB",
+          "Q, or R"
+        ],
+        [
+          "Change camera",
+          "D-pad left and right",
+          "V, or Shift V"
+        ],
+        [
+          "Taxi fares",
+          "D-pad up",
+          "T"
+        ],
+        [
+          "Jobs list",
+          "D-pad down",
+          "Pause menu"
+        ],
+        [
+          "Look behind",
+          "Press right stick",
+          "C"
+        ],
+        [
+          "Horn or siren",
+          "Press left stick",
+          "H"
+        ],
+        [
+          "Map and pause",
+          "View and Menu",
+          "M and Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. An original story set in real places: all people and businesses in it are fictional. Roads, rivers and buildings © OpenStreetMap contributors, under the Open Database License. People are made with MakeHuman (CC0), with movement from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu). Voices are synthetic, made with Kokoro-82M (Apache License 2.0). Surfaces from ambientCG and Poly Haven (CC0), trees from EZ-Tree (MIT). 3D drawing uses three.js (MIT) and N8AO (CC0). Bungee and Barlow Condensed are under the SIL Open Font License 1.1.",
+      "readme": "An open-world caper through Clendenin and Charleston, West Virginia, in 1986, with 160 story missions, 1,000 side missions and 30 camera views"
+    },
+    {
       "id": "wanderkith",
       "title": "Wanderkith",
       "path": "games/wanderkith/index.html",
