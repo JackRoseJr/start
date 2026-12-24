@@ -1,0 +1,56 @@
+SEVEN LANTERNS
+Produced by Jack Orville Rose Jr.
+
+The story, chapters, puzzles, creatures, game code, music and sounds were made
+for this game. The spider, moth, eel and final boss were sculpted in code.
+What follows was made by others.
+
+
+THREE.JS r160 (vendor/)
+MIT License, Copyright (c) 2010-2023 three.js authors. Full text in
+vendor/LICENSE-three.txt.
+
+
+TYPEFACES (fonts/)
+Alegreya Sans, Copyright 2013 The Alegreya Sans Project Authors.
+IM Fell Double Pica SC, by Igino Marini.
+Both under the SIL Open Font License 1.1. Full texts in fonts/.
+
+
+BODIES, CLOTHES AND HAIR (assets/hero.glb, assets/guardian.glb)
+Shaped from the MakeHuman base mesh and core assets, released as CC0 1.0.
+https://github.com/makehumancommunity/makehuman
+
+
+MOVEMENT (animation inside assets/hero.glb and assets/guardian.glb)
+The data used in this project was obtained from mocap.cs.cmu.edu. The database
+was created with funding from NSF EIA-0196217. It may be used in games, but
+the recordings themselves may not be resold, even converted to another format.
+Climbing and hanging are posed by hand.
+
+
+PHOTOGRAPHED MATERIALS (assets/tex/) AND SCANNED OBJECTS (assets/m/)
+All released into the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required.
+It is given here with thanks.
+
+From Poly Haven (https://polyhaven.com), textures:
+  castle_brick_07, castle_wall_slates, dark_rock, japanese_stone_wall,
+  large_grey_tiles, marble_cliff_05, medieval_blocks_05, mixed_stone_tiles,
+  monastery_stone_floor, mossy_cobblestone, mossy_rock, mossy_stone_wall,
+  rock_boulder_cracked, rock_face_03, rock_pitted_mossy, rock_tile_floor,
+  rock_tile_floor_02, rock_wall_16, rusty_metal_04, sandstone_cracks,
+  slab_tiles, tiger_rock, volcanic_rock_tiles
+
+From Poly Haven, models (reduced for the game):
+  Lantern_01, anthurium_botany_01, brass_diya_lantern, brass_vase_03,
+  coast_land_rocks_03, dead_tree_trunk, dry_branches_medium_01, fern_02,
+  gothic_statue, grass_medium_01, lion_head, moon_rock_05,
+  namaqualand_boulder_05, namaqualand_stones_01, nettle_plant,
+  ornate_war_hammer, planter_pot_clay, rock_07, rock_09, rock_moss_set_01,
+  rock_moss_set_02, shrub_04, weed_plant_02
+
+From ambientCG (https://ambientcg.com):
+  Bark012, Ground037, Ground048, Ground055S, Leather001, Metal019, Metal021,
+  Rock020, Rock035, Rock058, Snow010A
+  and Fabric012, Fabric016 and Fabric028 in the hero's clothes

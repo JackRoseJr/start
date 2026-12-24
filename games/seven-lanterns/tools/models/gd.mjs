@@ -1,0 +1,3 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {weld,simplifyPrimitive,prune} from '@gltf-transform/functions';import {MeshoptSimplifier} from 'meshoptimizer';await MeshoptSimplifier.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),f='../../assets/guardian.glb',d=await io.read(f);await d.transform(weld());for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives()){for(let k=0;k<4&&p.getIndices().getCount()/3>8000;k++)simplifyPrimitive(p,{simplifier:MeshoptSimplifier,ratio:8000/(p.getIndices().getCount()/3),error:.003*2**k});console.log(m.getName(),p.getIndices().getCount()/3)}
+await d.transform(prune());await io.write(f,d)

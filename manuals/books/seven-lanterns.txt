@@ -1,0 +1,100 @@
+logo SEVEN / LANTERNS
+code seven
+band #b8742c
+frame #5a4636
+deep #2a160c
+icon lantern
+save The game saves at every save lamp, in this browser. It also works offline.
+warn Contains flashing light, spiders and drowning. Turn on reduced motion on your device to stop the camera shaking.
+= story Last Night All Seven Went Out
+Seven lanterns burned under Mount Keld for nine hundred years. Nobody alive could say who had asked for them, only that somebody had to stay up and trim the wicks.
+Last night all seven went out.
+Old Halvard kept them. His boot prints go in at the gate, and none come out. Wren Tully was his apprentice, so Wren is the last lamplighter now. He has a coat, a spark caster and one small flame on his back.
+The gate is standing open.
+" It is a long way down,
+" and someone has to stay up.
+= quest Relight Them
+fig 9 right
+There are **seven chapters**, one below the other. Each has one great lantern. Find your way to it, deal with whatever is standing guard, and light it.
+$ Stuck? Pause and open the map. Red marks are shut doors, yellow marks are things to use, and blue marks are save lamps.
+# Before You Start
+| Choose | For |
+| Continue | Your last save lamp |
+| New game | Chapter 1 |
+| Chapters | Any chapter you have reached, with your best time and gold birds |
+| Settings | Picture, difficulty, look speed, sound and music |
+## Settings worth knowing
+| Setting | What it does |
+| Difficulty | Gentle halves the damage. Hard adds more than half again |
+| Match my screen | Lowers the detail by itself if the game runs slowly |
+| 4K | The sharpest picture, for a strong graphics card |
+| Performance | The fastest |
+# Viewing the Screen
+screen 0
+1 11,3 Health: Back to over half at a save lamp.
+2 7,6.6 Supplies: Healing salves, flares, and the gold birds found here.
+3 86,5.5 The chapter: What you came down here to do.
+4 42,60 Wren: His own lantern lights the way.
+5 13,45 A great lantern: Still dark. Light it to finish the chapter.
+6 39,41 Guardian: Beat it first.
+7 65,65 Spiders: Never just one.
+# Using the Controller
+controls
+& Jump, climb, swim up: Run at a high ledge and jump. Wren catches it, and forward pulls him up.
+& Use, push, pull: Take hold of a block, then walk it forward or back. Use again lets go.
+& Dodge, let go, dive: While hanging, it drops him. In water, it takes him down.
+& Throw a flare: Hits as hard as four or five sparks.
+# Getting About
+fig 3
+- Low steps climb themselves. Just run at them.
+- A run gives a longer jump than a standing start.
+- A drop of about three times his height hurts.
+- Cracked tiles hold for less than a second. They grow back a few seconds later.
+## In the water
+fig 5
+Wren can hold his breath for more than half a minute. The blue bar shows what is left. Hold jump to rise, and come up under open water to breathe.
+# Things to Find
++ lantern Save lamp: Walk past it. It saves, and mends you to over half.
++ potion Healing salve: Gives back half your health. Keep one for the deep end of a chapter.
++ torch Flares: Three in a bundle.
++ bird Gold birds: Eight are hidden in the mountain. Look up, look down, and look behind you.
++ key Keys and seals: Carry them to the lock with the same mark.
+# Things That Move
++ gear Levers and weights: Pull one, or push a block onto a plate, and listen for what answers.
++ wheel Dials: Each turn shows a new sign. The walls know the right ones.
++ water Sluices: They raise and lower the water in the whole hall.
++ fire Braziers: Light them. The order may matter.
++ spikes Spikes, blades and darts: All of them keep time. Watch one full beat, then go.
+! Pits, lava and spike beds are the end of you at once. You start again from the last save lamp.
+# The Way Down
+| Chapter | What you find there |
+| 1 Frostgate | Snow, ice shelves and a bridge that will not hold |
+| 2 The Hollow Canopy | A forest with no sun, and two seals |
+| 3 Counterweight Halls | Blades, darts and three heavy blocks |
+| 4 The Drowned Cistern | A lake in the dark, and the sluices |
+| 5 Court of Dials | Sand, four side rooms and a choir |
+| 6 The Ashworks | Lava, fire jets and three bellows |
+| 7 The Red Heart | Warm rock, and the last lantern |
+fig 8
+# What Is Down There
+fig 2
+* bug Cave spider: Quick, and hunts in pairs. Back away and keep firing.
+* moth Moth: Drifts in at head height. Two sparks.
+* fish Eel: Only in deep water, where the spark caster will not fire. Keep swimming, or get out.
+* shield Stone guardian: Slow, with a very long hammer. Dodge as it lifts it, then use your flares.
+fig 4
+* crown Veiled statue: Never moves. It throws slow, bright shots, so step to one side.
+fig 6
+# The Snuffer
+fig 9
+@ bell The Snuffer: An iron bell the size of a house, floating over the last hall. Nothing gets through the iron.
+- Light one of the pyres round the hall. The bell lifts for about eleven seconds. Fire at what is underneath.
+- Every fourth attack it slams, and a ring of fire runs along the floor. Jump it.
+- It gets quicker each time it closes, and it calls for moths.
+# Hints From an Old Lamplighter
+fig 7 right
+- Read the note at the start of each chapter. Halvard was here first, and he left things out on purpose.
+- Fire aims itself at the nearest thing in front of you. Turn toward what you mean to hit.
+- Fight guardians in the open. There is nowhere to dodge in a corner.
+- Hang from a ledge and look before you climb onto it.
+- A shut door is usually not a lock. Look for what it is waiting for.
