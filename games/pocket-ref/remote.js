@@ -1,10 +1,9 @@
-/* Loads an app's heavy files (music, maps, books) from the app-data branch of this repository,
-   so the website stays under GitHub Pages' 1 GB limit. data-repo="bkbk" loads them from the main branch of
-   github.com/jackrose2029/bkbk instead; data-keep lists files that stay here. Put it first in <head>:
-   <script src="../hub/remote.js" data-dir="threadbare" data-paths="music/"></script> */
+/* Loads an app's heavy files (music, maps, books) from the start-add repository,
+   so the website stays under GitHub Pages' 1 GB limit. data-keep lists files that stay here. Put it first in <head>:
+   <script src="remote.js" data-dir="pocket-ref" data-paths="books/"></script> */
 (() => {
   const me = document.currentScript, dir = me.dataset.dir, paths = me.dataset.paths.split(' ');
-  const root = new URL(me.dataset.root || './', location.href).href, BASE = 'https://raw.githubusercontent.com/jackrose2029/' + (me.dataset.repo ? me.dataset.repo + '/main/' : 'bk/app-data/') + dir + '/', keep = (me.dataset.keep || '').split(' ').filter(Boolean);
+  const root = new URL(me.dataset.root || './', location.href).href, BASE = 'https://raw.githubusercontent.com/JackRoseJr/start-add/main/' + dir + '/', keep = (me.dataset.keep || '').split(' ').filter(Boolean);
   const TYPES = { wasm: 'application/wasm', mp3: 'audio/mpeg', wav: 'audio/wav', mp4: 'video/mp4', pdf: 'application/pdf', json: 'application/json', txt: 'text/plain' };
   const type = u => TYPES[u.split(/[?#]/)[0].split('.').pop()] || 'application/octet-stream';
   const map = u => { try { const h = new URL(u, document.baseURI).href; if (!h.startsWith(root)) return null; const p = h.slice(root.length); return paths.some(x => p.startsWith(x)) && !keep.some(x => p.startsWith(x)) ? BASE + p : null; } catch (e) { return null; } };

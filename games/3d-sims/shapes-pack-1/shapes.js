@@ -3,9 +3,8 @@
 (function(g){
 'use strict';
 const BASE=(document.currentScript&&document.currentScript.src||location.href).replace(/[^\/]*$/,'');
-/* The models are on the shape-models branch of this repository (they would take the site past GitHub Pages' 1 GB limit).
-   If that can't be reached, the original site is tried. */
-const MODELS=['https://raw.githubusercontent.com/jackrose2029/bk/shape-models/','https://jorj1989d.github.io/31/shapes-pack-1/'];
+/* The models are in the start-add repository (they would take the site past GitHub Pages' 1 GB limit). */
+const MODELS=['https://raw.githubusercontent.com/JackRoseJr/start-add/main/shape-models/'];
 async function getModel(item){for(const b of MODELS){try{const r=await fetch(b+item.file);if(r.ok)return await r.arrayBuffer()}catch(e){}}throw new Error('Could not load '+item.name+'. Check your internet connection.')}
 let idx=null;
 const P={base:BASE,icons:{shapes:'◆',screws:'⚙',bolts:'⚒',washers:'◎',trees:'♣',veg:'❦',fruit:'❀',allen:'⬢',springs:'➰',gears:'⚙️',cogs:'✹',pipes:'═',valves:'⛶',flanges:'◉',fittings:'⌐',gaskets:'◌',fasteners:'⬡',wood:'▤',pvc:'⊓',hdpe:'⊏'}};
