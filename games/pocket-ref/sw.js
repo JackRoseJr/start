@@ -1,6 +1,6 @@
 // Pocket Ref: keeps a copy of the app so it opens without a connection. Newer files are fetched in the background
 // and used on the next visit. The PDF textbooks are not kept: they are large, and open from the network.
-const CACHE = 'pocket-ref-3', CORE = ['./', 'index.html', 'style.css', 'desk.css', 'app.js', 'desk.js', 'icon.png', 'remote.js', 'fonts/overpass.woff2', 'fonts/overpass-mono.woff2'];
+const CACHE = 'pocket-ref-4', CORE = ['./', 'index.html', 'style.css', 'desk.css', 'app.js', 'desk.js', 'icon.png', 'remote.js', 'fonts/overpass.woff2', 'fonts/overpass-mono.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pocket-ref-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
