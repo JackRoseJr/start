@@ -1,5 +1,8 @@
 /* Runs in every game before its own code. */
 (function(){
+/* the 3D card table arrives on the house deck; an older deck or background choice is one tap away in Cards and table */
+try{if(localStorage.getItem('deck.t3v')!=='1'){var dq=JSON.parse(localStorage.getItem('deck.v1')||'null');if(dq&&(dq.t!=='classic'||dq.bg!=='default')){dq.t='classic';dq.bg='default';dq.v6=1;localStorage.setItem('deck.v1',JSON.stringify(dq))}localStorage.setItem('deck.t3v','1')}}catch(x){}
+
 if(window.__qaEarly)return;window.__qaEarly=1;
 /* never pass a negative radius to canvas (crashed Chinese Checkers) */
 var C=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;

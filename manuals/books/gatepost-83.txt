@@ -17,7 +17,7 @@ Drive each stage from start to finish as quickly as you can. Every stage has a *
 There are no other cars on the road. There is the clock, the weather and the masonry.
 $ Every stage has at least one stone gateway barely wider than the car. Slow down for it once. Then find out how little you needed to.
 # Before You Start
-Pick a region, a stage, a direction and the weather, then choose how much help you would like.
+Pick a region, a stage, a direction and the weather, then choose how much help you would like. The notebook page shows the first notes of the stage, and the tightest gate on it, drawn to scale.
 | Region | What it is like |
 | The Isle | Green lanes between stone walls |
 | Skerry Coast | Cliff-top roads and squalls |

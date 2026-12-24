@@ -74,6 +74,8 @@
     return lines;
   }
 
+  const TOUCH = matchMedia('(pointer:coarse)').matches;   // no keyboard, so no key names on the buttons
+
   class Button {
     constructor(label, x, y, w, h, onClick, opts) {
       this.label = label; this.x = x; this.y = y; this.w = w; this.h = h;
@@ -126,7 +128,7 @@
       ctx.lineWidth = 1; ctx.stroke();
       const dark = this.primary || this.toggled;
       text(ctx, this.label, x + w / 2, y + h / 2 + 1, { size: this.size, weight: 600, align: 'center', color: dark ? '#2a1d10' : COLORS.text });
-      if (this.key && w > 90) text(ctx, this.key, x + w - 10, y + h / 2 + 1, { size: 11, align: 'right', color: dark ? 'rgba(42,29,16,0.6)' : COLORS.textDim });
+      if (this.key && w > 90 && !TOUCH) text(ctx, this.key, x + w - 10, y + h / 2 + 1, { size: 11, align: 'right', color: dark ? 'rgba(42,29,16,0.6)' : COLORS.textDim });
       ctx.restore();
     }
   }

@@ -56,7 +56,6 @@
   #phone .p-mid{position:absolute;left:50%;bottom:calc(var(--sb) + 22px + var(--lift));transform:translateX(-50%);width:104px;display:flex;flex-direction:column-reverse;gap:8px}
   #phone :is(.p-ml,.p-mr){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 6px}#phone .p-ml{flex-direction:row}
   #phone.p-two .p-mid{width:112px}
-  #phone:not(.is-play) .p-mid{left:calc(var(--sl) + 10px);transform:none;width:auto;bottom:calc(var(--sb) + 10px)}
   #phone.is-play .p-turn{display:flex;position:absolute;left:0;right:0;top:calc(var(--st) + 14px);bottom:auto;justify-content:center;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:500;opacity:.6;pointer-events:none;height:auto}#phone .p-turn svg{width:18px;height:18px}
 }
 /* On its side: the small keys go down the two edges, beside the notch */
@@ -69,6 +68,9 @@
   /* The right stick sits inward of the diamond, where a controller has it */
   #phone.p-two .p-right{flex-direction:row-reverse;align-items:flex-end;gap:14px}#phone.p-two .p-bumps{position:absolute;right:0;bottom:calc(100% + 8px)}#phone.p-two :is(.p-look,.p-aim){margin-bottom:0}
 }
+/* In menus and on pages, the way back is a small tab on the very edge, where no page has anything to read. */
+#phone:not(.is-play) .p-mid{position:static;transform:none}#phone:not(.is-play) .p-ml{position:absolute;left:0;top:66%;bottom:auto;display:block}
+#phone:not(.is-play) [data-exit]:not(.sure){width:18px;height:46px;border-radius:0 11px 11px 0;box-shadow:inset -1.500px 0 0 var(--rim),0 1px 4px #0007}#phone:not(.is-play) [data-exit]::after{inset:-10px -24px -10px 0}#phone:not(.is-play) [data-exit] svg{width:13px;height:13px}
 #phone.p-bare :is(.p-left,.p-right,.p-mr,.p-turn),#phone.p-bare .p-ml .p-key:not([data-exit]){display:none}
 /* A game with its own way back needs no extra key for it in its menus. */
 #phone.p-own:not(.is-play) [data-exit]{display:none}

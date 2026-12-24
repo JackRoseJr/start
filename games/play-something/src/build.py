@@ -8,6 +8,8 @@ Run:  python3 src/build.py      then bump the cache version in sw.js.
   fx.js fx.css                                in-game effects, desktop sizing, dice, wheels
   boards.js                                   board games in wood, stone, glass, chalk and paper
   deck.js glyphs.json                         the illustrated deck, card backs and robot opponents
+  deck3.js index3.json                        the casino deck: court cards, engraved backs (pictures in ../real/courts.json)
+  table3d.js                                  the 3D card table: draws every card, chip and pile as a lit object (WebGL2)
   cards.js cards.css                          solitaire, card and casino-card tables
   real.js real.css                            wood, slate, felt, paper and rendered objects for the rest
   arcade.js atlas.json                        realistic pictures for the arcade games (files in ../real)
@@ -42,6 +44,8 @@ blocks = {  # id: (tag, type, body)
                + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))
                 + '\n' + read('boards.js')
                 + '\n' + read('deck.js').replace('__GLYPHS__', read('glyphs.json').strip())
+                + '\n' + read('deck3.js').replace('__INDEX3__', read('index3.json').strip())
+                + '\n' + read('table3d.js')
                 + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))
                 + '\n' + read('real.js').replace('__REALCSS__', as_js('real.css'))),
     'gd__qr': ('script', 'text/plain', read('arcade.js').replace('__ATLAS__', read('atlas.json').strip())),

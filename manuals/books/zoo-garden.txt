@@ -16,13 +16,13 @@ There are 36 species, and each one has its own story in five parts.
 $ The habitat comes first. An animal in the right place needs much less looking after.
 # Choosing an Animal
 screen 0
-1 8,14 Habitats: Show only jungle, aquarium, terrarium, pasture and so on.
-2 8,29 Beginner: Start with these. Nobody will think less of you.
-3 21,34 Stars: How hard they are to keep. Five stars is expert.
-4 50,45 The animal: Drag to turn it round.
-5 82,28 What it needs: Life span, food, temperature and when it is awake.
-6 82,50 Did you know: Something to tell the visitors.
-7 95,69 Status: Some of these are very rare. This is a dream zoo, and not a shopping list.
+1 8,12 Habitats: Show only jungle, aquarium, terrarium, pasture and so on.
+2 7,29 Beginner: Start with these. Nobody will think less of you.
+3 21,34.5 Stars: How hard they are to keep. Five stars is expert.
+4 45,42 The animal: Drag to turn it round.
+5 88,55 What it needs: Life span, food, temperature and when it is awake.
+6 88,72 Did you know: Something to tell the visitors.
+7 91,32 Status: The lit circle says how it is doing in the wild. Some of these are very rare. This is a dream zoo, and not a shopping list.
 # Using the Controller
 controls
 & Quick actions: The first nine buttons on the dock.

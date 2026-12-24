@@ -16,12 +16,12 @@ Collect the memory cores at each depth to go down to the next. There are nine. W
 A ping lights up the streets as the sound passes over them. A few seconds later the picture fades.
 $ It is blind. It swims to the last sound it heard. So ping, move off quietly, and let it find an empty street.
 # Viewing the Screen
-screen 1 The red shape in the middle is not a street lamp.
+screen 1 This is the Tram Depot. So far, nothing here is red.
 1 5,6 Air: Seconds left.
 2 4,16 Signal cores: One mark for each. They fill in as you find them.
 3 16,19 Flares: How many you have left to throw.
 4 6,75 Map: What you have pinged so far.
-5 50,50 The hunter: Red, because it growled back.
+5 50,50 The hunter: Not here yet. When something ahead shows red, it growled back.
 6 77,40 The streets: As they were when the sound went by.
 # Using the Controller
 controls

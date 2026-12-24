@@ -18,6 +18,8 @@
       this.fps = 60; this.fpsAcc = 0; this.fpsFrames = 0;
       this.mouse = { x: -1, y: -1 };
       this.toast = null;
+      this.touch = matchMedia('(pointer:coarse)').matches;
+      this.tall = false;   // an upright screen: menus fill the width, and the board sits above the coach's notes
     }
 
     async init() {
@@ -60,10 +62,43 @@
       this.scale = Math.min(cw / W, ch / H);
       this.offX = (cw - W * this.scale) / 2;
       this.offY = (ch - H * this.scale) / 2;
+      this.cw = cw; this.ch = ch;
+      const tall = cw < ch * 0.85, turned = tall !== this.tall;
+      this.tall = tall;
+      if (turned && this.scene && this.scene.turned) this.scene.turned();
+    }
+
+    /** The slices of the 1280 x 800 drawing that an upright screen shows, each with its own size and place. */
+    slices() {
+      const css = getComputedStyle(document.documentElement), inset = (k) => parseFloat(css.getPropertyValue('--phone-' + k)) || 0;
+      const top = inset('top'), bottom = inset('bottom'), cw = this.cw, ch = this.ch;
+      const one = (x, y, w, h, most) => {
+        const s = Math.min(cw / w, (ch - top - bottom) / h, most || 9);
+        return { x, y, w, h, s, px: (cw - w * s) / 2, py: top + (ch - top - bottom - h * s) / 2 };
+      };
+      if (this.sceneName !== 'play') return [one(...this.scene.frame())];
+      const card = this.scene.card();
+      if (card) return [Object.assign(one(...card, Math.min(1, (cw - 24) / card[2])), { card: true })];
+      const board = { x: 20, y: 40, w: 738, h: 720 };
+      board.s = Math.min(cw / board.w, (ch - top - bottom) * 0.62 / board.h); board.px = (cw - board.w * board.s) / 2; board.py = top + 4;
+      const room = ch - top - bottom - board.h * board.s - 14, keys = { x: 780, y: 594, w: 470, h: 116 };
+      let notes, s;
+      for (const [y, h] of [[40, 282], [40, 218], [122, 136]]) { notes = { x: 780, y, w: 470, h }; s = Math.min(cw / 470, room / (h + keys.h)); if (s > 0.68) break; }
+      const gap = Math.max(0, room - (notes.h + keys.h) * s) / 3;
+      notes.s = keys.s = s; notes.px = keys.px = (cw - 470 * s) / 2;
+      notes.py = board.py + board.h * board.s + 4 + gap; keys.py = notes.py + notes.h * s + gap;
+      return [board, notes, keys];
     }
 
     toLogical(ev) {
       const r = this.canvas.getBoundingClientRect();
+      if (this.tall) {
+        const x = ev.clientX - r.left, y = ev.clientY - r.top, all = this.slices();
+        const v = (this.held && all.find((q) => q.x === this.held.x && q.y === this.held.y)) ||
+          all.find((q) => y >= q.py && y < q.py + q.h * q.s) || all[0];
+        this.over = v;
+        return { x: (x - v.px) / v.s + v.x, y: (y - v.py) / v.s + v.y };
+      }
       return { x: (ev.clientX - r.left - this.offX) / this.scale, y: (ev.clientY - r.top - this.offY) / this.scale };
     }
 
@@ -87,6 +122,41 @@
         const p = this.toLogical(e);
         this.scene.mouseUp && this.scene.mouseUp(p.x, p.y);
       });
+      // Fingers: a touch is a press, a slide drags a piece or scrolls the move list, and lifting lets go.
+      let finger = null, lastY = 0;
+      const own = (e) => [...e.changedTouches].find((t) => t.identifier === finger);
+      c.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        this.sound.ensure();
+        if (finger !== null || this.transition) return;
+        const t = e.changedTouches[0], p = this.toLogical(t);
+        finger = t.identifier; lastY = p.y; this.held = this.tall ? this.over : null; this.mouse = p;
+        if (this.scene.mouseMove) this.scene.mouseMove(p.x, p.y);
+        if (this.scene.mouseDown) this.scene.mouseDown(p.x, p.y);
+      }, { passive: false });
+      c.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const t = own(e);
+        if (!t || this.transition) return;
+        const p = this.toLogical(t);
+        this.mouse = p;
+        if (this.scene.mouseMove) this.scene.mouseMove(p.x, p.y);
+        if (this.scene.wheel && !this.scene.drag) this.scene.wheel(p.x, p.y, (lastY - p.y) * 2);
+        lastY = p.y;
+      }, { passive: false });
+      const lift = (e) => {
+        const t = own(e);
+        if (!t) return;
+        e.preventDefault();
+        this.sound.ensure();
+        const p = this.toLogical(t);
+        finger = null; this.held = null;
+        if (!this.transition && this.scene.mouseUp) this.scene.mouseUp(p.x, p.y);
+        this.mouse = { x: -1, y: -1 };
+        if (this.scene.mouseMove) this.scene.mouseMove(-1, -1);
+      };
+      c.addEventListener('touchend', lift, { passive: false });
+      c.addEventListener('touchcancel', lift, { passive: false });
       c.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         if (this.transition) return;
@@ -148,6 +218,7 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = ui.COLORS.bg0;
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      if (this.tall) { this.drawTall(ctx); return; }
       ctx.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, this.offX * this.dpr, this.offY * this.dpr);
       ctx.save();
       ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
@@ -164,6 +235,32 @@
         ui.text(ctx, `${Math.round(this.fps)} FPS`, W - 10, 14, { size: 12, align: 'right', color: '#7fc4a4' });
       }
       ctx.restore();
+    }
+
+    drawTall(ctx) {
+      const d = this.dpr, cw = this.cw, ch = this.ch, all = this.slices(), scene = this.scene;
+      const at = (s, x, y) => ctx.setTransform(s * d, 0, 0, s * d, x * d, y * d);
+      const show = (v, draw, clip) => {
+        ctx.save();
+        at(v.s, v.px - v.x * v.s, v.py - v.y * v.s);
+        if (clip) { ctx.beginPath(); ctx.rect(v.x, v.y, v.w, v.h); ctx.clip(); }
+        draw(ctx);
+        ctx.restore();
+      };
+      const cover = Math.max(cw / W, ch / H);
+      at(cover, (cw - W * cover) / 2, (ch - H * cover) / 2);
+      this.drawBackground(ctx);
+      if (all[0].card) {
+        const back = scene.uncovered(() => { for (const v of this.slices()) show(v, (c) => scene.draw(c), true); });
+        at(1, 0, 0); ctx.fillStyle = 'rgba(10,8,6,0.72)'; ctx.fillRect(0, 0, cw, ch);
+        show(all[0], back, true);
+      } else for (const v of all) show(v, (c) => scene.draw(c), this.sceneName === 'play');
+      if (this.toast) { const s = Math.min(1, cw / 460); at(s, cw / 2 - W / 2 * s, ch - H * s); this.drawToast(ctx); }
+      if (this.transition) {
+        const tr = this.transition, a = tr.phase === 'out' ? Math.min(1, tr.t) : 1 - Math.min(1, tr.t);
+        at(1, 0, 0); ctx.fillStyle = `rgba(10,8,6,${a})`; ctx.fillRect(0, 0, cw, ch);
+      }
+      if (this.settings.showFps) { at(1, 0, 0); ui.text(ctx, `${Math.round(this.fps)} FPS`, cw - 10, 14, { size: 12, align: 'right', color: '#7fc4a4' }); }
     }
 
     drawBackground(ctx) {
@@ -228,6 +325,7 @@
     quit() {
       const api = storage.api;
       if (api && api.quit) api.quit();
+      else if (window.parent !== window) window.parent.postMessage({ type: 'library:exit' }, '*');
       else { window.close(); this.showToast('Close this browser tab to quit.'); }
     }
   }

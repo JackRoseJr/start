@@ -538,7 +538,10 @@
       this.app.sound.play(on ? 'pause' : 'resume');
     }
 
-    setCoach(text, kind) { this.coachMsg = { text, kind: kind || 'info', t: 0 }; }
+    setCoach(text, kind) {
+      if (this.app.touch) text = text.replace('Press H for a hint at any time and U to take back a move.', 'Tap Hint for help at any time and Undo to take back a move.').replace('Press U to take it back', 'Tap Undo to take it back').replace('A hint (H)', 'A hint');
+      this.coachMsg = { text, kind: kind || 'info', t: 0 };
+    }
 
     // ------------------------------------------------------------------ geometry
 
@@ -630,6 +633,18 @@
       if (this.promo) this.drawPromo(ctx);
       if (this.showOver && this.result) this.drawGameOver(ctx);
       if (this.paused) this.drawPause(ctx);
+    }
+
+    /** Upright, the pause and game over cards fill the screen by themselves: where they are drawn, or nothing. */
+    card() { return this.paused ? [440, 120, 400, 580] : this.showOver && this.result ? [BX + BSIZE / 2 - 214, 214, 428, 432] : null; }
+
+    /** Draws the game without its card, then hands back what draws the card. */
+    uncovered(draw) {
+      const p = this.paused, o = this.showOver;
+      this.paused = this.showOver = false;
+      draw();
+      this.paused = p; this.showOver = o;
+      return (ctx) => (p ? this.drawPause(ctx) : this.drawGameOver(ctx));
     }
 
     drawEvalBar(ctx) {
@@ -906,7 +921,7 @@
       ctx.restore();
 
       this.buttons.draw(ctx);
-      ui.text(ctx, 'Drag or click pieces · Right-click cancels · F11 fullscreen', PX + PW / 2, PY + PH - 14, { size: 12, align: 'center', color: 'rgba(168,154,135,0.7)' });
+      ui.text(ctx, this.app.touch ? 'Drag a piece, or tap it and then a square' : 'Drag or click pieces · Right-click cancels · F11 fullscreen', PX + PW / 2, PY + PH - 14, { size: 12, align: 'center', color: 'rgba(168,154,135,0.7)' });
     }
 
     drawParticles(ctx) {
@@ -951,7 +966,7 @@
       ctx.save();
       ctx.globalAlpha = a;
       ctx.fillStyle = 'rgba(10,8,6,0.6)';
-      ctx.fillRect(BX - 12, BY - 12, BSIZE + 24, BSIZE + 24);
+      if (!this.app.tall) ctx.fillRect(BX - 12, BY - 12, BSIZE + 24, BSIZE + 24);
       const w = 420, h = 400, x = BX + BSIZE / 2 - w / 2, y = 240 - (1 - a) * 20;
       ui.panel(ctx, x, y, w, h, 20);
       const r = this.result, info = this.finalInfo || {};
@@ -965,7 +980,7 @@
         if (info.rank) ui.text(ctx, info.rank === 1 ? '★ New best score! ★' : `High score rank #${info.rank}`, x + w / 2, y + 184, { size: 16, weight: 600, align: 'center' });
         else ui.text(ctx, 'Not quite a top-10 score', x + w / 2, y + 184, { size: 15, align: 'center', color: COLORS.textDim });
       } else {
-        ui.text(ctx, r.winner === -1 ? 'Practice game: no score' : 'Undo (U) to try again from your mistake', x + w / 2, y + 160, { size: 16, align: 'center', color: COLORS.textDim });
+        ui.text(ctx, r.winner === -1 ? 'Practice game: no score' : this.app.touch ? 'Undo to try again from your mistake' : 'Undo (U) to try again from your mistake', x + w / 2, y + 160, { size: 16, align: 'center', color: COLORS.textDim });
       }
       ui.text(ctx, `${Math.ceil(this.record.length / 2)} moves · ${fmtTime(this.elapsed)} · ${this.hints} hints · ${this.undos} undos`, x + w / 2, y + 222, { size: 14, align: 'center', color: COLORS.textDim });
       this.overButtons.draw(ctx);
@@ -974,7 +989,7 @@
 
     drawPause(ctx) {
       ctx.fillStyle = 'rgba(10,8,6,0.72)';
-      ctx.fillRect(0, 0, 1280, 800);
+      if (!this.app.tall) ctx.fillRect(0, 0, 1280, 800);
       ui.panel(ctx, 640 - 190, 130, 380, 560, 22);
       ui.text(ctx, 'Paused', 640, 190, { size: 44, weight: 700, font: SERIF, align: 'center', color: COLORS.accent });
       this.pauseButtons.draw(ctx);

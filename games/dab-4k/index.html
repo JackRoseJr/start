@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- Produced by Jack Orville Rose Jr --><meta charset="utf-8">
+<script src="../../mobile/inside.js" data-id="dab-4k"></script><title>Dab and the Colourless Book 4K</title>
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="claude:search" content="A 2D platformer inside a picture book, where pencil drawings turn into a lifelike 4K world as you run. Run, jump, double jump and dash through 20 levels across 5 overworlds, stomp smudges, beat five bosses and watch colour bloom back into the pages, with animated cutscenes between worlds. Similar to a cozy Mario-style sidescroller.">
+<link rel="icon" href="art/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Caveat;font-weight:500;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Reenie Beanie';font-weight:400;src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2')}
+html,body{margin:0;height:100%;background:#0f0a08;overflow:hidden;font-family:Caveat,cursive}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;box-shadow:0 0 60px #000c;background:#1b1310;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#f,#h{pointer-events:none}
+#touch{display:none;position:fixed;z-index:5;left:0;right:0;bottom:10px;justify-content:space-between;padding:0 16px;pointer-events:none}
+#touch div{display:flex;gap:12px;pointer-events:auto}
+#touch button{width:76px;height:76px;border-radius:50%;border:0;box-shadow:0 4px 14px #0009,inset 0 1px 0 #fff9;background:#F3EBDAd9;font:700 28px Caveat;color:#3A2E27;touch-action:none}
+</style></head><body>
+<div id="wrap"><div id="stage"><canvas id="c"></canvas><canvas id="f" aria-hidden="true"></canvas><canvas id="h" aria-hidden="true"></canvas></div></div>
+<div id="touch"><div><button data-k="l">&larr;</button><button data-k="r">&rarr;</button></div><div><button data-k="d">dash</button><button data-k="j">jump</button></div></div>
+<script src="src/physics.js"></script><script src="src/levels.js"></script><script src="src/story.js"></script><script src="src/audio.js"></script><script src="src/narr.js"></script><script src="src/looks.js"></script><script src="src/film.js"></script><script src="src/game.js"></script>
+</body></html>
