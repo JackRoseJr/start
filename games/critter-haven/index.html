@@ -4,6 +4,8 @@
 <script src="../../mobile/inside.js" data-id="critter-haven"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Critter Haven — Pet Simulator</title>
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<!-- Produced by Jack Orville Rose Jr -->
 <style>
 /* Critter Haven — 2026 interface. Flat, sharp-edged, hairline borders, high-contrast type. No rounded corners. */
 :root {
@@ -6874,7 +6876,7 @@ exotic:Meerkat|Suricata suricatta|Southern Africa|0.6–1 kg|12–14 y|Least Con
           b('🎈', 'Pet Parade', 'Guide the march home', () => this.openParadeSelect()),
           b('🛒', 'Pet Store', 'Adopt, food, toys', () => { this.startMode('sandbox', true); this.openStore('adopt'); }),
           b('🍳', 'Kitchen', 'Home-made pet meals', () => { this.startMode('sandbox', true); this.openKitchen(); })),
-        h('div', { class: 'foot' }, 'Graphics:', presetSel, h('button', { onclick: () => this.openSettings() }, '⚙️ Advanced'), h('span', null, `🪙 ${g.state.creative ? '∞' : g.state.coins}`), h('span', null, `🐾 ${g.state.pets.length} pets`), h('span', null, `🏅 ${Object.keys(g.state.ach || {}).length}/${PS.ACHIEVEMENTS.length}`), h('span', null, `📅 Day ${g.state.day}`), h('button', { onclick: () => this.openHelp() }, '❓ Help'), h('button', { onclick: () => this.openAbout() }, 'ℹ️'))));
+        h('div', { class: 'foot' }, 'Graphics:', presetSel, h('button', { onclick: () => this.openSettings() }, '⚙️ Advanced'), h('span', null, `🪙 ${g.state.creative ? '∞' : g.state.coins}`), h('span', null, `🐾 ${g.state.pets.length} pets`), h('span', null, `🏅 ${Object.keys(g.state.ach || {}).length}/${PS.ACHIEVEMENTS.length}`), h('span', null, `📅 Day ${g.state.day}`), h('button', { onclick: () => this.openHelp() }, '❓ Help'), h('button', { onclick: () => this.openAbout() }, 'About'))));
       this.menuEl.classList.remove('hidden');
     }
     startMode(m, keepOpen) {
@@ -7055,7 +7057,7 @@ exotic:Meerkat|Suricata suricatta|Southern Africa|0.6–1 kg|12–14 y|Least Con
       body.append(h('p', { class: 'muted small', style: 'margin-top:0' }, 'Cook real-world style home-made meals. Cooking makes 2 servings that appear in the Feed menu. ⚠️ For real pets, long-term home-made diets should be balanced with a vet or vet nutritionist.'),
         h('label', { class: 'small muted row2' }, h('input', { type: 'checkbox', checked: onlyMine ? 'checked' : null, onchange: (e) => { this._kMine = e.target.checked; this.openKitchen(); } }), ' Only recipes for my pets'));
       const inv = g.state.inventory; const kf = this._kSp;
-      body.append(h('div', { class: 'tabs' }, h('button', { class: !kf ? 'sel' : '', onclick: () => { this._kSp = null; this.openKitchen(); } }, 'All'), ...PS.SPECIES.filter(s => PS.RECIPES.some(r => r.for.includes(s.id))).map(s => h('button', { class: kf === s.id ? 'sel' : '', onclick: () => { this._kSp = s.id; this._kMine = false; this.openKitchen(); } }, s.icon))));
+      body.append(h('div', { class: 'tabs' }, h('button', { class: !kf ? 'sel' : '', onclick: () => { this._kSp = null; this.openKitchen(); } }, 'All'), ...PS.SPECIES.filter(s => PS.RECIPES.some(r => r.for.includes(s.id))).map(s => h('button', { class: kf === s.id ? 'sel' : '', onclick: () => { this._kSp = s.id; this._kMine = false; this.openKitchen(); } }, s.icon + ' ' + s.single))));
       for (const r of PS.RECIPES) {
         if (kf && !r.for.includes(kf)) continue;
         if (!kf && onlyMine && mine.size && !r.for.some(s => mine.has(s))) continue;

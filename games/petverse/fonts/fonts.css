@@ -1,8 +1,8 @@
-@font-face{font-family:'Baloo 2';font-weight:500;font-style:normal;font-display:swap;src:url(baloo-2-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Baloo 2';font-weight:600;font-style:normal;font-display:swap;src:url(baloo-2-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Baloo 2';font-weight:700;font-style:normal;font-display:swap;src:url(baloo-2-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Baloo 2';font-weight:800;font-style:normal;font-display:swap;src:url(baloo-2-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-weight:400;font-style:normal;font-display:swap;src:url(figtree-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-weight:500;font-style:normal;font-display:swap;src:url(figtree-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-weight:600;font-style:normal;font-display:swap;src:url(figtree-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Figtree';font-weight:700;font-style:normal;font-display:swap;src:url(figtree-latin-700-normal.woff2) format('woff2')}
+/* Lettering for this game. Licences sit beside the files. */
+@font-face{font-family:"League Gothic";font-weight:400;font-display:swap;src:url(league-gothic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rethink Sans";font-weight:400;font-display:swap;src:url(rethink-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Rethink Sans";font-weight:500;font-display:swap;src:url(rethink-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Rethink Sans";font-weight:700;font-display:swap;src:url(rethink-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Rethink Sans";font-weight:800;font-display:swap;src:url(rethink-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Ink Icons";font-display:block;src:url(../../shared/fonts/ink-icons.woff2) format("woff2")}
+@font-face{font-family:"Quiet Emoji";font-display:block;src:url(../../shared/fonts/quiet-emoji.woff2) format("woff2")}

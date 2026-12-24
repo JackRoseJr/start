@@ -1,44 +1,126 @@
-/* Critter Haven: garden-gate skin. Produced by Jack Orville Rose Jr. */
-:root{--bg:rgba(226,239,217,.94);--bg2:#eef6e8;--bg3:#d8e8cd;--line:#a9c69a;--line2:#8fb07f;--text:#17331f;--muted:#4a6448;--dim:#5c7558;--accent:#b4316b;--accent-ink:#ffffff;--teal:#4f8a5b;--bad:#c8402e;--warn:#d8952a;--good:#4f8a5b;--blue:#4a7fae;--font:Nunito,system-ui,sans-serif;--mono:Nunito,system-ui,sans-serif;--hdr:58px;--dock:88px}
-h1,h2,h3,#top .brand,.dialog .story,#storyPanel .ch{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.01em!important}
-button,input,select,.badge,.ing,.note,.card,.detail,.panel,.win,.toast,.nametag,.log,.track,.fill{border-radius:12px}
-button{text-transform:none!important;letter-spacing:0!important;font-weight:700;font-size:13.5px}
-button:hover{background:#cfe3c2;border-color:#7fa571}button:active{background:#bdd6ae}
-button.primary{color:#ffffff}button.primary:hover{background:#97245a}button.primary small{color:#ffdcea!important}button.green{color:#f6fff2}
-button.sel{background:#f8d5e4;box-shadow:none}input,select{background-color:#fbfef8}
-::-webkit-scrollbar-thumb{background:#8fb07f;border-radius:6px}
-.panel{box-shadow:0 10px 30px rgba(60,48,20,.2);backdrop-filter:none;-webkit-backdrop-filter:none}
-#top{top:10px;left:10px;right:10px;border:1px solid var(--line);border-radius:18px;padding-left:20px}#top .brand{text-transform:none;font-size:20px;font-weight:700}#top .brand::before{display:none}#top .coins{border:0;background:#f8d5e4;border-radius:20px;padding:7px 14px;font-size:14px}
-#top .btns button{border:0;height:42px;border-radius:12px;padding:0 13px}#top .mid{font-family:var(--font);font-size:13.5px}
-#petPanel{left:10px;top:78px;border:1px solid var(--line);border-radius:18px;width:292px;max-height:calc(100vh - 190px)}#petList{right:10px;top:78px;border:1px solid var(--line);border-radius:18px;max-height:calc(100vh - 340px)}#storyPanel{right:10px;top:78px;border:1px solid var(--line);border-radius:18px}
-#storyPanel h3,#petList h4,h4.sec{text-transform:none;letter-spacing:0;font-size:13px;font-family:var(--font)!important;font-weight:800;color:var(--muted)}
-.bar{font-size:13.5px}.bar .track{height:8px;background:#c3d8b6;border-radius:8px}.bar .val{font-size:12.5px}
-.badge{text-transform:none;letter-spacing:0;font-size:12px;background:#d3e4c8;padding:4px 10px}.badge.bad{color:#9c2c1c;background:#fbdcd3}.badge.good{color:#2d6338;background:#dcecd2}
-#petPanel .sub button{font-size:12px;padding:5px 9px}#petPanel h2 button{font-size:12px}
-#actions{left:50%;right:auto;transform:translateX(-50%);bottom:10px;height:74px;border:1px solid var(--line);border-radius:20px;padding:5px;max-width:calc(100vw - 20px);overflow-x:auto;justify-content:flex-start;box-shadow:0 10px 30px rgba(60,48,20,.22)}
-#actions button{border:0!important;font-size:12px;min-width:68px;border-radius:14px;flex:0 0 auto}#actions button .ic{font-size:24px}#actions button:hover{background:#f8d5e4}
-#menu{background:linear-gradient(90deg,rgba(226,239,217,.97) 0,rgba(226,239,217,.93) 36%,rgba(226,239,217,0) 62%)}#menu .box{width:min(560px,100vw);padding:30px 44px}#menu h1{text-transform:none;font-size:clamp(46px,6.6vw,84px);line-height:.95;font-weight:700}#menu h1 span{color:var(--accent)}#menu .tag{font-size:16px;color:#55604a;margin:12px 0 20px}
-#menu .grid{background:none;border:0;gap:10px}#menu .grid button{background:#fbfef8;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:800}#menu .grid button:hover{background:#f8d5e4}#menu .grid button small{font-size:13px;font-weight:500}#menu .foot{font-size:13.5px}
-#modal{background:rgba(58,50,28,.42)}#modal .win{border-radius:22px}#modal.drawer .win{height:calc(100vh - 88px);margin:78px 10px 10px 0;border:1px solid var(--line)}#modal .head{box-shadow:none;background:#cfe3c2}#modal .head h2{font-size:24px}
-.tabs{border-bottom:0;gap:6px}.tabs button{border:1px solid var(--line);font-size:13px;border-radius:20px;padding:8px 13px}.tabs button.sel{background:var(--accent);color:#ffffff;border-color:var(--accent)}
-.cards,.presets,.tools{gap:10px;background:none;border:0}.card{background:#fbfef8;border:1px solid var(--line)}.card:hover{background:#f8e4ed}.card .t{font-size:15.5px}.card .d{font-size:13px}.presets button,.tools button{background:#fbfef8;border:1px solid var(--line);font-size:12.5px}.presets button.sel{background:#f8d5e4}
-.steps{color:var(--text)}.note{color:#7a5418;background:#f3efb8;border-left:0}.ing{background:#d8e8cd}.ing.miss{color:#9c2c1c}.log{background:#dfeed6}.li.on{background:#f8d5e4}.li:hover{background:#dfeed6}#petList .chip{border-left:0;border-radius:12px}#petList .chip.on{background:#f8d5e4}#petList .chip:hover{background:#dfeed6}
-.dialog .story{color:var(--text);font-size:18px}.toast{border-left-width:1px;font-size:14px;font-weight:600}.nametag{background:rgba(250,253,246,.95);border:0;border-radius:14px;font-size:13px;color:var(--text)}
-#ihud{border-top:1px solid var(--line);border-radius:20px;bottom:100px}#ihud .ihint,.ihint,#paradeHint{color:#3f5a3c}.ibar{height:9px;background:#c3d8b6;border-radius:9px}@keyframes nudge{50%{color:#b4316b}}
-#zoomCtl{right:10px;bottom:100px;border:1px solid var(--line);border-radius:16px;overflow:hidden}#zoomCtl button{border-radius:0}#picker{border-radius:18px;overflow:hidden;bottom:100px}
-#vetPanel{right:10px;top:78px;bottom:10px;border:1px solid var(--line);border-radius:18px}#paradeBar{border-radius:18px 18px 0 0}.cookStage{background:radial-gradient(circle at 50% 70%,#e6f2c9,#b9d293);border-radius:16px}.fl{text-shadow:0 0 4px #fff,0 0 8px #fff}
-.swatches .sw{border-radius:10px}#fps{display:none!important}.bestFps{display:none}
-#splash.haven{background:#dcebd2;color:#17331f;align-items:center;text-align:center;padding:0 24px;cursor:default}#splash.haven h1{font-size:clamp(46px,8vw,96px);text-transform:none;line-height:1;font-weight:700;color:#17331f}#splash.haven .load{height:8px;background:#b5cfa7;border-radius:8px;width:min(300px,70vw)}#splash.haven .load i{border-radius:8px}#splash.haven .sub{color:#4a6448;font-size:17px}
-.leaveBtn{margin-left:auto}
-body.mobile #top{left:0;right:0;top:0;border-radius:0 0 16px 16px}body.mobile #petPanel{left:6px;right:6px;width:auto}body.mobile #menu{background:rgba(226,239,217,.93)}body.mobile #menu .box{padding:24px 18px;width:100%}body.mobile #menu .tag{font-size:14.5px}body.mobile #actions{border-radius:16px}
-@media(max-height:760px) and (min-width:821px){#menu .box{padding:18px 40px}#menu h1{font-size:64px}#menu .grid button{padding:11px 14px}}
-/* 3.0 look: plant labels. The five ways in are markers with a pointed end, stuck in the bed beside the title. */
-#menu h1 span{color:inherit}
-#menu .grid{display:flex!important;flex-direction:column;gap:7px;align-items:flex-start}#menu .grid button{width:min(390px,100%);border:0!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);background:#fbfef8;padding:10px 44px 10px 18px!important;min-height:56px;text-align:left}#menu .grid button:hover{background:#f8d5e4}#menu .grid button.primary{background:var(--accent);color:#fff}#menu .grid button:first-child{width:min(450px,100%)}
-#menu .grid .ic{display:none!important}
-.card,.panel,#modal .win,#top,#petPanel,#petList,#storyPanel,#actions,#zoomCtl,#picker,#vetPanel{border-radius:4px!important}.card{border:0!important;background:#fbfef8}#modal .win{border-top:10px solid #17331f}.badge{border-radius:2px;font-size:14px}.toast{border-radius:4px}.tabs button,#top .coins{border-radius:3px}
-.card .ic,.card .em{font-size:34px;color:#2f6b3f}button{min-height:40px}#menu .foot{font-size:14px;letter-spacing:0;text-transform:none}#menu .foot *{text-transform:none!important;letter-spacing:0!important}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #17331f;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.panel,#top,#actions,#petPanel,#modal.drawer .win{background:#eef6e8!important}button,input,select{border-radius:4px}.card,.card:hover{border-left:0!important}
-.note,.fact,.modal .fact,#modal .fact{border-left:0!important}
+/* Critter Haven: pencilled plant labels stuck in a garden bed. Produced by Jack Orville Rose Jr.
+   Colour jobs: --soil is ground only, --tag is anything you read or press, --leaf is the main action and "doing well",
+   --poppy is a need running low or a warning, --marigold is money and stars. Nothing else gets colour. */
+:root{
+  --soil:#33251c;--soil-lip:#4b3728;--tag:#f8faf5;--tag-shade:#e3e9de;--pencil:#262b27;--leaf:#2c6a3a;--leaf-dark:#1f5029;--poppy:#bf2b2b;--marigold:#8a5a00;
+  --rule:#c3ccbd;--hand:"Quiet Emoji","Shantell Sans",cursive;--print:"Ink Icons",Overlock,"Trebuchet MS",sans-serif;
+  --s1:13.5px;--s2:15.5px;--s3:18px;--s4:23px;--s5:34px;
+  --bg:var(--tag);--bg2:var(--tag);--bg3:#eef2ea;--line:var(--rule);--line2:#8f9c89;--text:var(--pencil);--muted:#56605380;--muted:#535d50;--dim:#535d50;
+  --accent:var(--leaf);--accent-ink:#fff;--teal:var(--leaf);--bad:var(--poppy);--warn:var(--marigold);--good:var(--leaf);--blue:#24567f;
+  --font:var(--print);--mono:var(--print);--hdr:54px;--dock:104px
+}
+body{font-size:var(--s2)}
+h1,h2,h3,#top .brand,.dialog .story,#storyPanel .ch,#ihud .ititle{font-family:var(--hand)!important;letter-spacing:0!important}
+.panel{background:var(--tag);border:0;border-radius:0;box-shadow:0 2px 0 var(--tag-shade),0 10px 22px rgba(38,28,20,.28);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* buttons are plain; only the one that moves you forward is filled */
+button{font:700 var(--s2)/1.1 var(--print);letter-spacing:0;text-transform:none;border:1.5px solid var(--line2);border-radius:3px;min-height:38px;color:var(--pencil);background:transparent}
+button:hover{background:#e6eee2;border-color:var(--leaf)}button:active{background:#d6e3d0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1c5fa8;outline-offset:2px}
+button.primary,button.green{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:900}button.primary:hover,button.green:hover{background:var(--leaf-dark);filter:none}button.primary small{color:#e0efe0!important}
+button.sel{background:var(--pencil);color:#fff;border-color:var(--pencil);box-shadow:none}
+button:disabled{opacity:1;color:#7d8779;border-style:dashed}
+input,select{font:400 var(--s2) var(--print);background-color:#fff;border:1.5px solid var(--line2);border-radius:3px;min-height:38px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#a9b5a3;border-radius:0}
+.muted,.small{font-size:var(--s1)}h4.sec{font:900 var(--s2) var(--print);letter-spacing:0;text-transform:none;color:var(--pencil)}
+.stars{color:var(--marigold)}
+
+/* title: one big label and six small ones pushed into the bed */
+#menu{background:none;align-items:flex-end}
+#menu .box{position:relative;width:100%;max-width:none;padding:0 48px 0;display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;column-gap:36px;justify-content:start;zoom:1}
+#menu .box::before{content:"";grid-column:1;grid-row:1/5;background:var(--tag);margin-bottom:-26px;box-shadow:6px 8px 0 rgba(38,28,20,.22)}
+#menu .box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--bed,92px);background:var(--soil);border-top:7px solid var(--soil-lip);z-index:1}
+#menu h1{grid-column:1;grid-row:1;padding:26px 28px 0;font-size:clamp(50px,5.6vw,78px);font-weight:800;line-height:.92;text-transform:none;color:var(--pencil);z-index:0}#menu h1 span{color:var(--leaf)}
+#menu .tag{grid-column:1;grid-row:2;margin:0;padding:14px 28px 18px;font-size:var(--s3);line-height:1.35;color:var(--pencil);max-width:none}
+#menu .box>.green{grid-column:1;grid-row:3;margin:0 28px 20px!important;width:auto!important;font-size:var(--s2);min-height:48px;text-align:left}
+#menu .grid{grid-column:2;grid-row:1/5;align-self:end;display:flex;align-items:flex-end;gap:14px;background:none;border:0;margin-bottom:-12px;max-width:900px}
+#menu .grid button{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;height:148px;padding:16px 14px 26px;background:var(--tag);border:0;border-radius:3px 3px 0 0;font:700 21px/1.05 var(--hand);color:var(--pencil);box-shadow:4px 5px 0 rgba(38,28,20,.2);transition:transform .14s}
+#menu .grid button .ic{display:none}#menu .grid button small{font:400 var(--s2)/1.25 var(--print);color:var(--muted);margin-top:9px}
+#menu .grid button:hover,#menu .grid button:focus-visible{background:#fff;transform:translateY(-10px)}
+#menu .grid button.primary{flex:1.45 1 0;height:206px;font-size:32px;background:var(--leaf);color:#fff}#menu .grid button.primary:hover{background:var(--leaf-dark)}#menu .grid button.primary small{font-size:var(--s3)}
+#menu .grid button:nth-child(3n){height:164px}
+#menu .foot{grid-column:1/3;grid-row:5;z-index:2;margin:0;padding:22px 0 0;gap:8px 14px;color:#eadfd2;font-size:var(--s2)}
+#menu .foot button{color:#fff;border-color:#8b7462;min-height:44px}#menu .foot button:hover{background:var(--soil-lip);border-color:#d9c7b5}#menu .foot select{background-color:var(--soil-lip);color:#fff;border-color:#8b7462;min-height:44px}
+#menu .foot .leaveBtn{margin-left:auto}
+#menu .credit{grid-column:1/3;z-index:2;margin:0;padding:6px 0 12px;font-size:var(--s1);letter-spacing:0;text-transform:none;color:#cdbdac}
+
+/* top strip */
+#top{top:0;left:0;right:0;height:var(--hdr);border:0;padding:0 8px 0 20px;box-shadow:0 2px 0 var(--line2)}
+#top .brand{font-size:22px;font-weight:800;text-transform:none;gap:6px}#top .brand::before{display:none}#top .brand span{color:var(--leaf)}
+#top .mid{font:400 var(--s2) var(--print);color:var(--pencil)}#top .coins{border:0;padding:0 10px;font:900 var(--s3) var(--print);color:var(--marigold)}
+#top .btns button{border:0;border-radius:0;height:var(--hdr);padding:0 12px;font-size:var(--s2)}#top .btns button:hover{background:#e6eee2}
+
+/* the pet's own label, with the needs written on it */
+#petPanel{left:20px;top:calc(var(--hdr) + 18px);width:308px;padding:18px 20px 16px;max-height:calc(100vh - var(--hdr) - var(--dock) - 40px)}
+#petPanel h2{font-size:30px;font-weight:800;line-height:1}#petPanel h2 button{font:700 var(--s2) "Ink Icons",var(--print);min-width:38px;padding:0 8px!important}
+#petPanel .sub{color:var(--muted);font-size:var(--s2);margin:5px 0}#petPanel .sub button{font-size:var(--s1);min-height:30px;padding:3px 9px!important}#petPanel p{font-size:var(--s2)}
+.bar{grid-template-columns:20px 74px 1fr 30px;font-size:var(--s2);margin:6px 0}.bar .track{height:12px;border:1.5px solid var(--pencil);background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%)}
+.bar .fill{background:var(--leaf)!important}.bar.crit:not([data-need=bond]) .fill{background:var(--poppy)!important}.bar.crit:not([data-need=bond]){color:var(--poppy);font-weight:900}.bar.crit .track{animation:none}.bar.crit:not([data-need=bond]) .track{border-color:var(--poppy)}.bar .val{font:700 var(--s2) var(--print);color:inherit}
+.badge{font:700 var(--s1) var(--print);letter-spacing:0;text-transform:none;background:none;border:1.5px solid var(--line2);border-radius:3px;padding:2px 7px}.badge.bad{color:var(--poppy);background:none;border-color:var(--poppy)}.badge.good{color:var(--leaf);background:none;border-color:var(--leaf)}
+
+/* care row: labels standing in the bed, lifted when you reach for one */
+#actions{left:0;right:0;bottom:0;height:var(--dock);padding:12px 20px 0;gap:8px;align-items:flex-start;justify-content:center;border:0;box-shadow:none;background:linear-gradient(transparent 76px,var(--soil-lip) 76px 82px,var(--soil) 82px)}
+#actions button,#actions button:last-child{height:66px;min-width:82px;flex:0 1 96px;gap:4px;padding:0 6px 8px;background:var(--tag);border:0;border-radius:3px 3px 0 0;font:700 var(--s2)/1 var(--hand);color:var(--pencil);box-shadow:inset 0 -6px 0 var(--tag-shade),3px 3px 0 rgba(38,28,20,.22);transition:transform .12s}
+#actions button .ic{font:400 24px/1 "Ink Icons";color:var(--leaf)}#actions button:hover,#actions button:focus-visible{background:#fff;color:var(--pencil);transform:translateY(-8px)}#actions button:active{transform:translateY(-2px)}
+#actions button.dim{opacity:1;color:#737d6f;background:#d5dbd0;height:52px;margin-top:14px}#actions button.dim .ic{color:#737d6f}
+
+/* right side */
+#petList{right:20px;top:calc(var(--hdr) + 18px);width:226px;padding:14px;max-height:calc(100vh - var(--hdr) - var(--dock) - 210px)}#petList h4{font:900 var(--s2) var(--print);letter-spacing:0;text-transform:none;color:var(--pencil);margin:0 0 6px}
+#petList .chip{border-left:0;border-bottom:1px solid var(--rule);padding:0 6px;min-height:44px;font-size:var(--s2)}#petList .chip:hover{background:#e6eee2}#petList .chip.on{background:var(--pencil);color:#fff}#petList .chip.on .muted{color:#d5dbd0}
+#petList .row2 button{font-size:var(--s1)!important;min-height:34px;padding:0 9px!important}
+#storyPanel{right:20px;top:calc(var(--hdr) + 18px);width:330px;padding:18px 20px}#storyPanel h3{font:700 var(--s2) var(--print)!important;text-transform:none;color:var(--muted)}#storyPanel .ch{font-size:var(--s4);font-weight:800}
+.goal{font-size:var(--s2)}.goal .ck{border:1.5px solid var(--pencil);width:18px;height:18px}.goal.done .ck{background:var(--leaf);border-color:var(--leaf);color:#fff}.goal .pg{font:700 var(--s1) var(--print)}
+#zoomCtl{right:20px;bottom:calc(var(--dock) + 14px);border:0;background:var(--tag)}#zoomCtl button{border:0;border-bottom:1px solid var(--rule);border-radius:0;font-family:"DejaVu Sans","Segoe UI Symbol",var(--print)}
+
+/* seed-catalogue drawer: store, kitchen, pets, learn */
+#modal{background:rgba(38,28,20,.55)}#modal .win{background:var(--tag);border-radius:0}#modal.drawer .win{height:calc(100vh - var(--hdr));margin:var(--hdr) 0 0;border:0;box-shadow:-8px 0 0 rgba(38,28,20,.2)}
+#modal .head{padding:14px 20px;box-shadow:none;border-bottom:1.5px solid var(--pencil)}#modal .head h2{font-size:30px;font-weight:800}#modal .head button{min-width:44px;min-height:44px;font-family:"Ink Icons",var(--print)}#modal .body{padding:18px 20px}
+.tabs{gap:0 18px;border-bottom:1px solid var(--rule);margin-bottom:16px}.tabs button{font-size:var(--s2);font-weight:700;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 0;min-height:44px;color:var(--muted)}.tabs button:hover{background:none;color:var(--pencil);border-bottom-color:var(--rule)}.tabs button.sel{background:none;color:var(--pencil);border-bottom-color:var(--leaf)}
+.detail{background:#fff;border:1.5px solid var(--pencil);padding:16px 18px}.detail h3{font-size:var(--s4)}
+.cards,.presets,.tools,.slots,.traits{background:none;border:0;gap:0 18px}.card{background:none;border-top:1px solid var(--line2);padding:12px 0}.card:hover{background:none}.card .ic{font:400 26px "Ink Icons",var(--print);color:var(--leaf)}.card .t{font:700 var(--s3)/1.15 var(--hand)}.card .d{font-size:var(--s2);color:var(--muted)}.card.on{outline:3px solid var(--leaf);outline-offset:4px}
+.price{font:900 var(--s3) var(--print);color:var(--marigold)}
+.presets,.tools{gap:8px}.presets button,.tools button{background:none;border:1.5px solid var(--line2);font-size:var(--s2)}.presets button small{font-size:var(--s1)}.presets button.sel{background:var(--pencil);color:#fff}.presets button.sel small{color:#d5dbd0}.tools button .ic{font:400 22px "Ink Icons";color:var(--leaf)}
+.li{border-left:0;padding:0 6px;min-height:46px;font-size:var(--s2)}.li .n{font-size:var(--s2)}.li .m{font:400 var(--s1) var(--print)}.li:hover{background:#e6eee2}.li.on{background:var(--pencil);color:#fff}.li.on *{color:inherit}
+.factgrid{background:none;border:0;gap:0 18px}.factgrid div{background:none;border-top:1px solid var(--rule);padding:8px 0}.factgrid b{font:400 var(--s1) var(--print);letter-spacing:0;text-transform:none;color:var(--muted);margin:0}.factgrid span{font-size:var(--s2);font-weight:900}
+.fact,.note{border:0;padding:0;background:none;font-size:var(--s2);line-height:1.45;color:var(--pencil)}.note{color:var(--poppy)}.steps{color:var(--pencil);font-size:var(--s2)}
+.ing{background:none;border:1px solid var(--line2);border-radius:3px;font-size:var(--s1)}.ing.miss{color:var(--poppy);border-color:var(--poppy);border-style:dashed}
+.swatches{margin:8px 0 10px}.sw{width:44px;height:44px;border:1.5px solid var(--pencil);border-radius:3px}.sw.on{outline:3px solid var(--leaf)}
+.ency{border:0;border-top:1px solid var(--rule)}.setgrid{font-size:var(--s2)}.setgrid .v{font:700 var(--s2) var(--print)}
+.trait,.slot{background:none;padding:10px 0;border-top:1px solid var(--rule)}.slot.on{border-left:0;font-weight:900}.slots>button{background:none}.tr{background:var(--tag-shade)}.tf,.ifill{background:var(--leaf)}.tm{background:var(--pencil)}
+.status-cr,.status-en{color:var(--poppy)}.status-vu,.status-nt{color:var(--marigold)}.status-lc{color:var(--leaf)}
+
+/* care tasks, tool picker, messages */
+#picker{bottom:calc(var(--dock) + 8px);background:var(--tag)}#picker button{border:0;border-right:1px solid var(--rule);border-radius:0;font-size:var(--s2);padding:12px 10px;min-width:104px}#picker button .ic{font:400 24px "Ink Icons",var(--print);color:var(--leaf)}#picker button .c{font:400 var(--s1) var(--print)}
+#ihud{border-top:0;bottom:calc(var(--dock) + 16px);padding:16px 20px}#ihud .ititle{font-size:var(--s4);font-weight:800}#ihud .ihint,.ihint,#paradeHint{color:var(--pencil);font-size:var(--s2);border-left:0}@keyframes nudge{50%{color:var(--poppy)}}.ibar{height:12px;border:1.5px solid var(--pencil);background:none}
+.toast{border:0;border-radius:0;background:var(--pencil);color:#fff;font:700 var(--s2)/1.3 var(--print);padding:12px 16px;box-shadow:none}
+.nametag{background:var(--tag);border:0;border-radius:2px;color:var(--pencil);font:700 var(--s2) var(--hand);padding:3px 9px;box-shadow:2px 2px 0 rgba(38,28,20,.25)}
+.dialog .story{color:var(--pencil);font-size:20px;line-height:1.5}.big{font-family:"Ink Icons";color:var(--leaf)}
+.fl{font-family:"Ink Icons",var(--print);color:var(--pencil);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+.cookStage{background:#dfe6da;border:0}.log{background:#fff;border:1px solid var(--rule);font-size:var(--s2)}
+#vetPanel{right:0;top:var(--hdr);bottom:0;border:0;padding:20px}#vetPanel h3{font-size:var(--s4)}
+#paradeTop{top:var(--hdr);font:700 var(--s2) var(--print)}#paradeTop b{color:var(--leaf)}#paradeBar{background:var(--soil);border-top:6px solid var(--soil-lip);padding:8px;gap:6px}#paradeBar button{background:var(--tag);border:0;font-size:var(--s1);min-width:84px}#paradeBar button.sel{background:var(--leaf);color:#fff}#paradeBar button .ic{font:400 22px "Ink Icons",var(--print)}#paradeBar button .k,#paradeBar button .c{font:700 var(--s1) var(--print);color:inherit}
+#fps,.bestFps{display:none!important}
+
+/* loading */
+#splash.haven{background:var(--soil);color:var(--tag);align-items:flex-start;text-align:left;padding:0 9vw;cursor:default}#splash.haven h1{font-size:clamp(50px,8vw,96px);text-transform:none;line-height:.95;font-weight:800;color:var(--tag)}#splash.haven .load{height:12px;background:none;border:1.5px solid var(--tag);width:min(320px,70vw)}#splash.haven .load i{background:var(--tag)}#splash.haven .sub{color:#eadfd2;font-size:var(--s3)}
+
+/* narrower desktops drop to two rows of labels */
+@media(max-width:1180px){#menu .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}#menu .grid button,#menu .grid button.primary,#menu .grid button:nth-child(3n){height:auto;min-height:112px;font-size:20px;padding-bottom:20px}#menu .grid button.primary small{font-size:var(--s2)}}
+@media(max-height:720px) and (min-width:821px){#menu h1{font-size:50px;padding-top:18px}#menu .tag{font-size:var(--s2)}}
+
+/* phone */
+body.mobile{--hdr:52px;--dock:96px;font-size:var(--s2)}
+body.mobile #menu{background:none;align-items:flex-end;overflow-y:auto}
+body.mobile #menu .box{display:block;padding:0 14px calc(10px + env(safe-area-inset-bottom));margin-top:auto;background:linear-gradient(transparent 0 160px,var(--soil) 160px)}
+body.mobile #menu .box::before,body.mobile #menu .box::after{display:none}
+body.mobile #menu h1{background:var(--tag);font-size:46px;padding:16px 16px 0;margin:0}body.mobile #menu .tag{background:var(--tag);margin:0 0 12px;padding:8px 16px 14px;font-size:var(--s2)}body.mobile #menu .box>.green{margin:0 0 10px!important;width:100%!important}
+body.mobile #menu .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;max-width:none}body.mobile #menu .grid button,body.mobile #menu .grid button.primary,body.mobile #menu .grid button:nth-child(3n){height:auto;min-height:72px;padding:12px;font-size:19px;border-radius:3px;box-shadow:none}body.mobile #menu .grid button.primary{grid-column:1/3;font-size:26px}body.mobile #menu .grid button:last-child{grid-column:1/3}body.mobile #menu .grid button small{font-size:var(--s1);margin-top:4px}
+body.mobile #menu .foot{padding-top:12px;font-size:var(--s1);gap:8px 12px}body.mobile #menu .foot button,body.mobile #menu .foot select{min-height:44px}body.mobile #menu .credit{padding:8px 0 0}
+body.mobile #top{left:0;right:0;top:0;padding:0 0 0 12px}body.mobile #top .mid{font-size:var(--s1)}body.mobile #top .btns button{height:52px;min-width:52px;padding:0;font:700 28px/1 var(--print)}
+body.mobile #petPanel{left:0;right:0;width:auto;top:auto;bottom:calc(var(--dock) - 8px);padding:10px 14px 12px;max-height:46vh}body.mobile #petPanel h2{font-size:22px}body.mobile #petPanel.mini{max-height:62px}
+body.mobile #actions{padding:12px 10px 0;height:calc(var(--dock) + env(safe-area-inset-bottom));gap:6px;z-index:16}body.mobile #actions button{min-width:76px;font-size:var(--s1)}
+body.mobile #modal .win,body.mobile #modal.drawer .win{height:calc(100vh - var(--hdr));margin:var(--hdr) 0 0}
+body.mobile .setgrid{grid-template-columns:1fr 1fr 44px}body.mobile #zoomCtl{right:8px;top:calc(var(--hdr) + 12px)}body.mobile #storyPanel{left:0;right:0;top:var(--hdr);width:auto;padding:10px 14px}body.mobile #vetPanel{top:auto;padding:14px}body.mobile #picker,body.mobile #ihud{bottom:calc(var(--dock) - 8px)}
+body.mobile #mobileMenu button{font-size:var(--s2);min-height:52px;border:0;border-bottom:1px solid var(--rule);border-radius:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.card .badge{align-self:flex-start}

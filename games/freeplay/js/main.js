@@ -1,3 +1,4 @@
+/* FreePlay. Produced by Jack Orville Rose Jr */
 /* FreePlay. Each f file adds its floors to the tower; this puts them in order and opens the doors. */
 import './f1.js'; import './f2.js'; import './f3.js'; import './f4.js'; import './f5.js'; import './f6.js'; import './f7.js'; import './f8.js';
 import { boot, FLOORS, go, load, step, S, $, G, P, save, playGame, quitGame, CAM, W, R3, music, audioOn, I } from './core.js';

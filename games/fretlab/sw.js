@@ -1,5 +1,5 @@
 /* ManicRulesGuitar site service worker: saves every file of both modes so the site works fully offline after one visit. */
-const CACHE='mrg-library-4000';
+const CACHE='mrg-library-4001';
 // Large song and MIDI libraries: not saved up front. Saved when first opened, refreshed in the background, kept across updates.
 const LIB_CACHE='mrg-library-songs';
 const LIBS=["/beta/songlib.js", "/beta/classical-midi.js", "/beta/jbpat.js", "/beta/pg18.js", "/beta/chopin8.js", "/beta/bhcc.js"];

@@ -1,3 +1,4 @@
+/* Play-Along Studio 2. Produced by Jack Orville Rose Jr */
 import { readAny, applySheet, readSheet, redetect, SCALES, keyName, chordTones, rootOf, pcOf, moveChord, moveKey } from './model.js';
 import * as Charts from './charts.js'; import * as Lessons from './lessons.js'; import * as Carols from './carols.js'; import * as Loops from './loops.js'; import * as Studio from './studio.js'; import { shape } from './compose.js';
 import { PANELS, INSTR, defaultLayout, songLayout, lessonLayout, everyInstrument, stateAt, drawFrame, clearCache, dirty, FW, FH } from './panels.js';
