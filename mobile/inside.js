@@ -30,9 +30,9 @@
   /* ---------- the look ---------- */
   const css = document.createElement('style');
   css.textContent = `html.phone-view,html.phone-view body{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-/* Where the controller is: --cb is how high it reaches when upright, --cl and --cr how far in from each side when sideways. */
-html.phone-view{--cb:calc(var(--phone-bottom,0px) + 200px);--cl:8px;--cr:8px}
-@media (orientation:landscape){html.phone-view{--cb:8px;--cl:calc(var(--phone-left,0px) + 112px);--cr:calc(var(--phone-right,0px) + ${conf.look2 || conf.aim ? 244 : 134}px)}}
+/* Where the controller is: --phone-b is how high it reaches when upright, --phone-l and --phone-r how far in from each side when sideways. */
+html.phone-view{--phone-b:calc(var(--phone-bottom,0px) + 200px);--phone-l:8px;--phone-r:8px}
+@media (orientation:landscape){html.phone-view{--phone-b:8px;--phone-l:calc(var(--phone-left,0px) + 112px);--phone-r:calc(var(--phone-right,0px) + ${conf.look2 || conf.aim ? 244 : 134}px)}}
 html.phone-view .phone-hud{left:var(--phone-left,0px)!important;right:var(--phone-right,0px)!important;top:var(--phone-top,0px)!important;width:auto!important}
 html.phone-view .phone-hush{visibility:hidden!important}html.phone-view .phone-gone{display:none!important}
 html.phone-view canvas,html.phone-view button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
