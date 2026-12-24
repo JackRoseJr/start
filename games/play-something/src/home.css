@@ -162,3 +162,7 @@ html.ps2 :is(#advov,#tourov):is(:before,:after){display:none!important}
 html.ps2 #advov .aw>:first-child,html.ps2 #tourov .tw>:first-child{background:linear-gradient(var(--bg) 78%,transparent)!important;border-radius:0!important;box-shadow:none!important}
 html.ps2 :is(#advov,#tourov) input{background:#150d08!important;color:var(--txt)!important}
 #tourov#tourov .cd:after{display:none!important}
+.pscd{opacity:0}
+/* real cloth, oak and a warm lamp on the home table */
+.psmat{border:10px solid transparent!important;background:radial-gradient(90% 80% at 40% 10%,rgba(255,240,196,.26),rgba(0,0,0,0) 62%) padding-box,linear-gradient(rgba(14,96,68,.76),rgba(6,54,38,.88)) padding-box,url(real/t-felt.webp) 0 0/250px padding-box,linear-gradient(180deg,rgba(150,90,46,.25),rgba(40,18,6,.62)) border-box,url(real/t-oak.webp) 0 0/420px border-box!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 4px 16px rgba(0,0,0,.6),0 14px 26px rgba(0,0,0,.45)!important}
+.psg .lb,.psbx .pscv{box-shadow:0 1px 0 rgba(255,240,214,.18),0 5px 10px rgba(0,0,0,.5)}

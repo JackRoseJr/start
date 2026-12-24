@@ -15,7 +15,9 @@ Everything shared by the games and the home screen lives in `src/`:
 |---|---|
 | `store.js`, `early.js`, `game.js`, `game.css`, `hub.js` | Accessibility, layout and robustness fixes |
 | `home.js`, `home.css` | Home screen: deal me three, daily quests, levels, shelves, search |
-| `covers.js` | Cover art for every game, drawn in code. Add one line to `C` for a new game |
+| `covers.js` | Covers: a picture of the real game from `real/c/<id>.webp`, over a drawn label that shows if the picture is missing. Add one line to `C` and one picture for a new game |
+| `arcade.js`, `atlas.json` | Realistic drawing for the 15 arcade games, using the sprite sheets in `real/` |
+| `real.css`, `real.js` | Realistic materials for every table-top game: slate, felt, wood, steel, paper, dice, bulbs, keys |
 | `fx.js`, `fx.css` | In-game effects: particles, streaks, dice, roulette wheel, desktop sizing, number keys |
 | `boards.js` | Board games in wood, stone, glass, chalk and paper, with moving pieces |
 | `deck.js`, `glyphs.json` | The house deck: faces, court portraits, card backs, robot opponents, all drawn as vectors |
@@ -23,3 +25,6 @@ Everything shared by the games and the home screen lives in `src/`:
 | `slab.woff2` | Display font, a subset of Alfa Slab One (SIL Open Font License 1.1), renamed PS Slab |
 
  After editing, run `python3 src/build.py` to write them into `index.html`, then bump the version in `sw.js`.
+
+## Pictures for the realistic look
+`real/` holds the sprite sheets (`a-*`), landscapes (`b-*`), surfaces (`t-*`), single objects (`s-*`) and game covers (`c/`). If they cannot load, each game falls back to its drawn look. The Blender and packing scripts that made them are in `src/blender/`. They read and write a work folder at `/home/claude/work`; change that path to run them elsewhere. A new file in `real/` also needs adding to the offline list in `sw.js`.
