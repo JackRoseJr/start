@@ -19,7 +19,7 @@ A year has four seasons of fourteen days, and each season has its own crops, fis
 $ Every lantern you light on the oak is a step toward the ending. Look at the oak now and then to see how many are burning.
 fig 5
 # Before You Begin
-Pick one of the three save slots, name yourself and choose how you look. The first morning starts at your own front door.
+Pick one of the three save slots, name yourself, choose a male or female farmer, and pick how you look. You can change your looks later at the wardrobe. The first morning starts at your own front door.
 ## Your first week
 - Clear a small patch with your tools, then hoe it, sow it and water it.
 - Water every crop every day, unless it rains.
