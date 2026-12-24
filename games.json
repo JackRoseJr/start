@@ -4061,6 +4061,50 @@
       "credits": "Produced by Jack Orville Rose Jr. Made with Godot Engine (MIT). Lettering: Rubik Wet Paint, Caveat Brush and Patrick Hand (SIL Open Font License)."
     },
     {
+      "id": "inkbound-4k",
+      "title": "Inkbound 4K",
+      "path": "games/inkbound-4k/index.html",
+      "manual": "manuals/books/inkbound-4k.txt",
+      "tagline": "Draw your own platforms in wet, shining ink, through a sketchbook that has turned into real places.",
+      "kind": "game",
+      "categories": ["Platformers"],
+      "keywords": ["4k", "realistic", "3d", "high resolution", "ink", "drawing", "pen", "draw platforms", "storybook", "boss fights", "daily run", "soundtrack"],
+      "genres": ["Platformer", "Drawing"],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": ["Keyboard and mouse", "Controller", "Touch"],
+      "cover": "games/inkbound-4k/art/cover.jpg",
+      "spine": {"bg": "#18369c", "ink": "#fbf4e4", "font": "library/fonts/rubik-wet-paint-latin-400-normal.woff2"},
+      "hero": "games/inkbound-4k/art/hero.jpg",
+      "shots": [
+        ["games/inkbound-4k/art/shot1.jpg", "Halfway over, on a freshly drawn bridge"],
+        ["games/inkbound-4k/art/shot2.jpg", "Footnote Fortress, in the blueprint city"],
+        ["games/inkbound-4k/art/shot3.jpg", "Runaway: the Smudge is right behind you"],
+        ["games/inkbound-4k/art/shot4.jpg", "Crumb Caverns, under neon crystals"],
+        ["games/inkbound-4k/art/shot5.jpg", "Spring Edition, in the thorn wood"],
+        ["games/inkbound-4k/art/shot6.jpg", "The Smudge, on the last page"]
+      ],
+      "about": [
+        "Naught is a glossy drop of real ink now, and the notebook pages are places: an orchard, a thorn wood, a city drawn in blueprint blue, a cavern of neon crystal. Pencil sketches along the way turn real as you walk past them.",
+        "The pages, bosses, story and music are the ones from Inkbound. Every character, object, backdrop and map has been modelled again in 3D and drawn for screens up to 4K. Your lines shine while they are wet, and each of the twelve brushes leaves its own kind of mark."
+      ],
+      "features": ["42 pages in 7 chapters", "7 bosses", "12 brushes that look like what they are", "Pictures drawn for 4K screens", "Picture size set by hand or by itself", "Runaway and Daily run"],
+      "controls": [
+        ["Move", "Left stick", "A / D"],
+        ["Jump", "A", "Space"],
+        ["Draw", "RT, aim with right stick", "Left mouse button"],
+        ["Ink dash", "B", "Shift"],
+        ["Throw a doodle", "LB", "F"],
+        ["Next brush", "D-pad up", "Q"],
+        ["Eraser", "X", "Right mouse button"],
+        ["Clear all ink", "Y", "E"],
+        ["Restart page", "Select", "R"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with Godot Engine (MIT). Pictures modelled and rendered in Blender. Lettering: Rubik Wet Paint, Caveat Brush and Patrick Hand (SIL Open Font License).",
+      "readme": "Inkbound again, with every page, creature and map modelled in 3D and drawn for 4K screens"
+    },
+    {
       "id": "living-rough",
       "title": "Living Rough",
       "path": "games/living-rough/index.html",
