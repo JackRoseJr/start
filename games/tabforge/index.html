@@ -3358,8 +3358,8 @@ return { panel, fxRedraw: () => { if (fxDraw) fxDraw(); }, nameChord, INSTR, QUA
 const LIB = { index: null, parts: {}, cache: new Map(), kind: 'gp', auto: false, cur: null, coll: -1, grp: -1, q: '' };
 window.TF_LIB_INDEX = (ix) => { LIB.index = ix; };
 window.TF_LIB_PART = (id, kind, rawLen, b64) => { LIB.parts[id + '|' + kind] = { rawLen, b64 }; };
-// song packs live on this repository's app-data branch (the website has a size limit); each one is kept on the device after its first download
-const LIB_REMOTE = 'https://raw.githubusercontent.com/jackrose2029/bk/app-data/tabforge/';
+// song packs live in the start-add repository (the website has a size limit); each one is kept on the device after its first download
+const LIB_REMOTE = 'https://raw.githubusercontent.com/JackRoseJr/start-add/main/tabforge/';
 async function libScript(src) {
   if (!/^library\/(?!index\.js)/.test(src)) return libTag(src);
   const url = LIB_REMOTE + src; let r = null, c = null;

@@ -1,6 +1,6 @@
-# Game library
+# J@ck's Projects
 
-A launcher for browser apps and games. Open `index.html`, pick one, press Play. Apps come first, then games, each grouped by letter. A leading "The" or "A" is ignored when filing. Search covers names, categories and keywords. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
+A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `index.html`, pick one, press Play. Apps come first, then games, each grouped by letter. A leading "The" or "A" is ignored when filing. Search covers names, categories and keywords. It tracks play time and favorites, and works with a controller, keyboard, mouse or touch.
 
 ## Apps
 
@@ -171,6 +171,8 @@ The pet games share `games/pets-shared/`, and the newer games share `games/share
 
 The largest files (soundfonts, films, market data, pop-up book pictures, the Acceptable Losses soundtrack) are on the `app-data` branch, because GitHub Pages limits a site to 1 GB. Don't delete that branch.
 
+More large files are in [JackRoseJr/start-add](https://github.com/JackRoseJr/start-add): the 3D shape models, TabForge X's song packs, Pocket Ref's textbooks and the ManicRulesGuitar Theta download. The site loads them from there, so keep that repository public and don't rename its folders.
+
 **Truelight** (`games/shared/truelight.js`) gives the 3D games real surfaces and light. Its script tag comes before a game's own scripts, and `data-look` holds that game's settings. It adds photographed wear and grain to plain three.js materials, shades corners and contact points, and grades the picture. `games/shared/glowfx.js` does the same job for flat 2D games. F8 switches either one on and off in a game. Both step aside on a computer with no graphics card, or add `?truelight=off` to the address. `games/shared/photo.js` puts the photographs in `games/shared/surf/` straight onto a material, and `games/shared/padkeys.js` gives a keyboard-only game a controller. PlaySomething!, Manufacturing Point, The Quiet Within and ! platformer: 62 styles do not use them.
 
 Patch and Frizz both run on `games/twirl-engine/`, so keep it beside them. Its `README.md` explains how to build another game on it.
@@ -262,11 +264,12 @@ On a phone the game fills the screen, with a small controller in the corners: st
 Every game and app has an instruction booklet laid out like the ones that came in the box in the early nineties. Open it with the Instruction book button on its page, or see them all from Instruction books in the side bar. Each booklet is a plain text file in `manuals/books/`, and `manuals/README.md` explains how to write one.
 
 ## Credits
+- Every app and game here, and the library itself, is produced by Jack Orville Rose Jr. What each one borrows, and under which license, is listed below, on its page in the library and in its folder.
 - The surfaces in `games/shared/surf/` are photographs from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com) (CC0), with a few painted in code; see `LICENSES.txt` there.
 - The instruction books are produced by Jack Orville Rose Jr. Their drawings are original, and their pictures are the games' own screenshots. They are set in Bree Serif, Besley, Arimo and Fjalla One, under the SIL Open Font License 1.1, with licenses in `manuals/fonts/`.
 
 - The library's lettering is Radio Canada, and each spine borrows its own game's typeface, cut down to one title. All are under the SIL Open Font License; the ones not already in a game's folder are in `library/fonts/`. One-colour pictures are Noto Emoji (SIL Open Font License, `games/shared/ink-emoji/`).
-- Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from the `shape-models` branch of that repository. Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
+- Layer Shift, PrintLab, PrintFarm, HomeFix 3D, Offcut Workshop, Hollowbrook Library, LabSim, Calculator Museum, Polyglot and Bible Verses are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk). The 3D ones carry their own copies of three.js (MIT). Fonts and other bundled libraries keep their own licenses, in each game's folder. Layer Shift, PrintLab and PrintFarm download shape models from [JackRoseJr/start-add](https://github.com/JackRoseJr/start-add/tree/main/shape-models). Pyodide (MPL 2.0) and Algebrite (MIT) are bundled with Calculator Museum.
 - Gran’s Study Time, Elk River Bandit, Cafe Corner, Stuffing Showdown, the guitar trainers, the animation studios and the other games and apps added on 24 December 2026 are produced by Jack Orville Rose Jr. The originals are in [jackrose2029/bk](https://github.com/jackrose2029/bk), and Resident Not Nice is in [JackRoseJr/rs](https://github.com/JackRoseJr/rs). Bundled libraries and fonts keep their own licenses, in each folder. TurfWarRally and OffCourseRally use the vehicles in `games/street-illegal-rally/`, so keep it beside them. `games/shared/hubpad.js` gives these games a controller, and `games/shared/hubfonts/` holds lettering that several of them share.
 - Manufacturing Point is produced by Jack Orville Rose Jr. It bundles three.js and related open-source libraries, listed in `games/manufacturing-point/CREDITS.md`.
 - Ledgerwell is produced by Jack Orville Rose Jr. Its source is in [JORJ1989F/sb](https://github.com/JORJ1989F/sb).
@@ -276,7 +279,7 @@ Every game and app has an instruction booklet laid out like the ones that came i
 - Music Toolkit by Jack Orville Rose Jr. lamejs, jsPDF and its fonts keep their own licenses, in `games/music-toolkit/`.
 - ManicRulesGuitar by Jack Orville Rose Jr. Third-party notices are in `games/fretlab/THIRD-PARTY-NOTICES.txt`.
 - Fretly by Jack Orville Rose Jr. Its songs are public domain or written for it. The Barlow typeface keeps its own license, in `games/fretly/fonts/OFL.txt`.
-- TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from the `app-data` branch of [jackrose2029/bk](https://github.com/jackrose2029/bk) the first time a song is opened.
+- TabForge X by Jack Orville Rose Jr. Its bundled sounds and amp models keep their own licenses, in `games/tabforge/`. Its song packs download from [JackRoseJr/start-add](https://github.com/JackRoseJr/start-add/tree/main/tabforge) the first time a song is opened.
 - EasyMix Studio is produced by Jack Orville Rose Jr. It includes Pyodide, NumPy, SciPy, lamejs, mp4-muxer, webm-muxer and the Archivo typeface; licenses are in `games/easymix/README.txt`, `games/easymix/vendor/` and `games/easymix/fonts/`.
 - Rally!! uses roads, water and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. `games/rally/wv.json`, `games/rally/more.json`, `games/rally/places.json` and the files in `games/rally/places/` are derived from it.
 - Wild uses rivers, trails, roads, cliffs, buildings and land cover © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License. The map data inside `games/wild/index.html` and `games/wild/maps/` is derived from it. Hill heights are estimates.

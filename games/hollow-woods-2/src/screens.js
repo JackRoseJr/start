@@ -67,6 +67,7 @@
     const rects = list(R, items, opt ? g.optSel : g.sel, x, opt ? 112 : 124, Math.min(470, V.W * 0.5), opt ? 28 : 36);
     if (g.message && !opt) cap(R, g.message, x, V.H - 44, 15, 'left', 0.95, '#ffe6b0');
     cap(R, H.TOUCH ? 'Tap a line to choose it' : opt ? 'Enter changes a line  ·  Esc goes back' : 'Move A D   Jump Space   Run X   Grab E   Crouch S      Delete clears a journey', x, V.H - 20, 13.5, 'left', 0.55);
+    if (!opt) cap(R, 'Produced by Jack Orville Rose Jr', V.W - 20, V.H - 20, 13.5, 'right', 0.75);
     return rects;
   }
 

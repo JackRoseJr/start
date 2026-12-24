@@ -1,3 +1,4 @@
+/* Charlie West. Produced by Jack Orville Rose Jr */
 // Charlie West: main loop, physics, traffic, police, player, missions, HUD.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';

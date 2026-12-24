@@ -1,3 +1,4 @@
+/* Frizz and the Nine Sunshards. Produced by Jack Orville Rose Jr */
 // Frizz and the Nine Sunshards: the demo game for the Twirl engine.
 // Everything this game is made of gets handed to the engine here.
 import { defineGame } from '../../twirl-engine/game.js';

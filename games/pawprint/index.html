@@ -4,6 +4,7 @@
 <script src="../../mobile/inside.js" data-id="pawprint"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>PawPrint — 3D Pet Simulator</title>
+<meta name="author" content="Jack Orville Rose Jr">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#0d1117;font-family:"Segoe UI",system-ui,sans-serif;color:#e8ecf1}
@@ -526,7 +527,7 @@ const UI={autoSpin:true,pick:{sp:"cat",breed:CAT_BREEDS[0]},
  storyBox(){const S=Game.S,b=$("story");if(!S||S.mode!=="story"||!S.story){b.style.display="none";return}const st=S.story,D=STORY[st.sp];b.style.display="block";
   b.innerHTML=`<b>${D[0]}</b><div class="sub" style="color:var(--mut);margin:4px 0">${D[1]}</div>`+D[2].map((g,i)=>`<div>${i<st.step?"☑":i===st.step?"▶":"☐"} ${g[0]}</div>`).join("")+(st.step>=D[2].length?`<div style="margin-top:6px;color:var(--ok)">${D[3]}</div>`:"")},
  open(w){const S=Game.S;
-  if(w==="title"){const has=Game.load()||!!Game.S;this.show(`<div id="title"><div class="big">Paw<br>Print</div><div class="tag">Bring one home. Learn what it needs. Watch it grow.</div>
+  if(w==="title"){const has=Game.load()||!!Game.S;this.show(`<div id="title"><div class="big">Paw<br>Print</div><div class="tag">Bring one home. Learn what it needs. Watch it grow.</div><div class="credit">Produced by Jack Orville Rose Jr</div>
    <div class="modes"><button onclick="UI.start('story')"><b>Story Mode</b><span>A different story for every species, with chapters and rewards.</span></button>
    <button onclick="UI.start('sandbox')"><b>Sandbox Mode</b><span>Everything is free. Freeze their needs if you like.</span></button>
    <button onclick="UI.start('care')"><b>Classic Care</b><span>Earn the money, buy the food, keep them alive.</span></button>

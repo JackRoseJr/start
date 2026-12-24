@@ -47,7 +47,7 @@ function drawTitle(){backdrop(0,t*.22,0,t);const X=W*.7,Y=H*.79,yy=x=>Y+Math.pow
  if(!MN||MN.home)csBoy(X-14,Y+1,2.7,'sit',t,1);const a=t*.02,fx=X+66+Math.cos(a)*26,fy=Y-86+Math.sin(a*1.7)*16;glow(fx,fy,130,FLYC(),.42);glow(fx,fy,24,FLYC(),1);g.fillStyle='#fff';g.beginPath();g.arc(fx,fy,2.4,0,7);g.fill();
  for(let k=0;k<16;k++){const s=Math.abs(Math.sin(k*77.7)),x=(k*173+t*(.1+s*.2)+Math.sin(t*.01+k)*40)%W,y=H*.42+s*H*.4+Math.sin(t*.013+k*2)*24;glow(x,y,9+s*8,[214,255,160],Math.max(0,Math.sin(t*.03+k*3))*.7)}
  {const q=g.createLinearGradient(0,0,Math.max(W*.62,640),0);q.addColorStop(0,'rgba(5,7,8,.88)');q.addColorStop(.55,'rgba(5,7,8,.6)');q.addColorStop(1,'rgba(5,7,8,0)');g.fillStyle=q;g.fillRect(0,0,W,H)}vignette();
- if(MN&&MN.home){g.textAlign='left';g.fillStyle='#fff';g.font=FNT(Math.min(92,W*.088),0);g.fillText('Hollow Woods',W*.08,H*.29);g.font=FNT(22);g.fillStyle='rgba(255,255,255,.72)';g.fillText('A boy, a firefly, and the long way through the dark.',W*.083,H*.355)}}
+ if(MN&&MN.home){g.textAlign='left';g.fillStyle='#fff';g.font=FNT(Math.min(92,W*.088),0);g.fillText('Hollow Woods',W*.08,H*.29);g.font=FNT(22);g.fillStyle='rgba(255,255,255,.72)';g.fillText('A boy, a firefly, and the long way through the dark.',W*.083,H*.355);g.font=FNT(17);g.textAlign='right';g.fillText('Produced by Jack Orville Rose Jr',W-26,H-22);g.textAlign='left'}}
 
 /* ---------- map ---------- */
 function mapPos(k,w){return[W*.12+k*W*.76/(WS[w]-1),282+Math.sin(k*(1+w*.35)*(WS[w]<10?1.8:1)+w*1.7)*Math.min(46+w*7,76)]}

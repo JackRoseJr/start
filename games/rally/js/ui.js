@@ -56,7 +56,7 @@ const UI = {
 
   home() {
     const r = game.data.rally, L = r && (r.list || [0, 1, 2, 3, 4]), n = r ? r.done.length : 0, i = r ? L[n] : 0, ok = r && (i < 5 || game.wv.length), W = game.packList('wv'), done = W.filter(c => game.driven(c.id)).length, others = game.wv.length - W.length;
-    return `<section class="sheet"><header><h1>Rally!!</h1><p>Real roads from West Virginia to Antarctica, and a co-driver who reads them before you see them.</p></header><div class="body">
+    return `<section class="sheet"><header><h1>Rally!!</h1><p>Real roads from West Virginia to Antarctica, and a co-driver who reads them before you see them.</p><p>Produced by Jack Orville Rose Jr</p></header><div class="body">
       ${ok ? `<button class="item" data-go="continue" data-first><span>Continue rally<small>${esc(r.name || 'World rally')}, stage ${n + 1} of ${L.length}: ${esc(game.def(i).name)}</small></span></button>` : ''}
       <button class="item" data-go="counties" ${ok ? '' : 'data-first'}><span>West Virginia<small>${game.wvState === 'failed' ? 'County roads could not load' : 'Real roads in all 55 counties, Clendenin included'}</small></span><em>${game.wv.length ? done + ' / ' + W.length : ''}</em></button>
       ${game.packs.length ? `<button class="item" data-go="places"><span>More places<small>${game.packs.length} more, from Maine to Antarctica</small></span><em>${game.wv.filter(c => c.pack && game.driven(c.id)).length} / ${others}</em></button>` : ''}
