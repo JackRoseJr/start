@@ -1,0 +1,36 @@
+NIGHT AND DAY 4K
+Produced by Jack Orville Rose Jr.
+
+The game, its levels, characters, story, music, sounds and 3D drawing code were
+made for it. The rules and the 96 levels are the ones in Night and Day 5.0.
+What follows was made by others.
+
+
+GODOT ENGINE 4.7 (index.js, and ../inkbound/engine.bin)
+MIT License, Copyright (c) 2014-present Godot Engine contributors, Copyright (c)
+2007-2014 Juan Linietsky, Ariel Manzur. https://godotengine.org/license
+
+
+THREE.JS (inside nd3d.js)
+MIT License, Copyright (c) 2010-present three.js authors. Full text in
+LICENSE-three.txt.
+
+
+EZ-TREE (the shapes of the trees, and some bark and leaves)
+MIT License, Copyright (c) Daniel Greenheck. Full text in LICENSE-ez-tree.txt.
+
+
+TYPEFACES (fonts/, and inside index.pck)
+Caprasimo and Alegreya Sans, under the SIL Open Font License 1.1.
+
+
+PHOTOGRAPHED MATERIALS (assets/tex/) AND SCANNED OBJECTS (assets/kit.bin)
+From Poly Haven (https://polyhaven.com) and ambientCG (https://ambientcg.com),
+all released into the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required.
+It is given here with thanks. They were resized and repacked for this game.
+The soil, grass, sand, ice, planks, plaster and roof tiles were made in code for
+First Loaf and The Last Warm Thing.
+
+
+The clouds, moon, water, snow, fur and scenery shapes are made in code.

@@ -49,6 +49,7 @@ window.PHONE_DECKS = (() => {
   /* ---------- running and jumping ---------- */
   'lantern-row': { move: 'stick', keys: [['X', 'Hit'], ['A', 'Jump'], ['B', 'Dodge'], ['Y', 'Flare']], play: '#hud', menu: '#load,#title,#select,#story,#tally,#panel', hide: '#touch' },
   'night-and-day': { floor: 150, engine: true, mouse: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Day or night'], ['LT', 'Rewind'], ['RT', 'Redo']], more: [['SELECT', 'Restart']] },
+  'night-and-day-4k': { floor: 150, engine: true, mouse: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Day or night'], ['LT', 'Rewind'], ['RT', 'Redo']], more: [['SELECT', 'Restart']] },
   'patch': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide'], ['Y', 'Knock']], more: [['SELECT', 'Map']], play: '#hud', menu: '.sheet,#title,#load', hide: '#stick,#tb,#pz' },
   'frizz': { move: 'stick', keys: [['A', 'Jump'], ['X', 'Twirl'], ['B', 'Slide'], ['Y', 'Enter']], more: [['SELECT', 'Map']], play: '#hud', menu: '.sheet,#title,#load', hide: '#stick,#tb,#pz' },
   'hollow-woods': { wide: true, move: 'stick', keys: [['A', 'Jump'], ['X', 'Hand'], ['Y', 'Light']], hide: '#touch,#turn' },

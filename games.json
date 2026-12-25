@@ -1174,6 +1174,143 @@
       "credits": "Produced by Jack Orville Rose Jr. Made with the Godot Engine (MIT). Lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License."
     },
     {
+      "id": "night-and-day-4k",
+      "title": "Night and Day 4K",
+      "path": "games/night-and-day-4k/index.html",
+      "manual": "manuals/books/night-and-day-4k.txt",
+      "tagline": "All 96 levels again, in realistic 3D lands where the sun and moon really move.",
+      "kind": "game",
+      "categories": [
+        "Platformers"
+      ],
+      "keywords": [
+        "day and night",
+        "puzzle",
+        "rewind",
+        "endless chase",
+        "daily run",
+        "ghosts",
+        "lantern",
+        "3d",
+        "4k",
+        "realistic",
+        "remaster"
+      ],
+      "genres": [
+        "Platformer",
+        "Puzzle"
+      ],
+      "version": "1.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/night-and-day-4k/art/cover.jpg",
+      "spine": {
+        "bg": "#14182f",
+        "ink": "#f0c25a",
+        "font": "games/night-and-day-4k/fonts/caprasimo.woff2"
+      },
+      "hero": "games/night-and-day-4k/art/hero.jpg",
+      "shots": [
+        [
+          "games/night-and-day-4k/art/shot1.jpg",
+          "Night spreads out from Lumi and takes the day with it"
+        ],
+        [
+          "games/night-and-day-4k/art/shot2.jpg",
+          "The 25th Hour: keep ahead of the wall"
+        ],
+        [
+          "games/night-and-day-4k/art/shot3.jpg",
+          "The Great Sundial, with a picture of every land in its ring"
+        ],
+        [
+          "games/night-and-day-4k/art/shot4.jpg",
+          "Glacier Lights by night, under the aurora"
+        ],
+        [
+          "games/night-and-day-4k/art/shot5.jpg",
+          "A temple in the clouds, just before sunset"
+        ],
+        [
+          "games/night-and-day-4k/art/shot6.jpg",
+          "The volcanoes, lit by lava and one lantern"
+        ],
+        [
+          "games/night-and-day-4k/art/shot7.jpg",
+          "Morning in the desert"
+        ]
+      ],
+      "about": [
+        "Night and Day, rebuilt as a 3D world. All 24 lands are real places now: hills and forests, pagodas among the cherry trees, islands in the clouds, volcanoes, reefs, crystal caves and ice.",
+        "The sun and moon cross the sky as the clock turns, and light and shadow follow them. When you switch, the new hour rolls out from where you stand with its own sky, stars and shadows, and for a moment both are on screen.",
+        "The levels, jumps, rules and music are the ones from Night and Day, and so is your progress: both games share the same save. Lumi has fur now, and a lantern that throws real light.",
+        "It draws up to 4K and adjusts itself to your computer. Settings has the quality presets and the limit on sharpness."
+      ],
+      "features": [
+        "24 lands in realistic 3D",
+        "Up to 4K",
+        "Moving sun, moon, light and shadow",
+        "96 levels",
+        "Rewind time",
+        "The 25th Hour, an endless chase",
+        "Daily run",
+        "Shares progress with Night and Day"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "A / D"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Switch day and night",
+          "X",
+          "X, E or click"
+        ],
+        [
+          "Rewind time",
+          "LT",
+          "Q"
+        ],
+        [
+          "Redo",
+          "RT",
+          "F"
+        ],
+        [
+          "Turn the clock",
+          "Right stick",
+          "C / V or mouse wheel"
+        ],
+        [
+          "Drop through a plank",
+          "Down + A",
+          "S + Space"
+        ],
+        [
+          "Restart level",
+          "Back",
+          "R"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Made with the Godot Engine (MIT) and three.js (MIT). Trees from EZ-Tree by Daniel Greenheck (MIT). Photographs and scans from Poly Haven and ambientCG (CC0). Lettering is Caprasimo and Alegreya Sans, under the SIL Open Font License.",
+      "readme": "Night and Day in realistic 3D: the same 96 levels and 25th Hour in 24 lands with a moving sun and moon, up to 4K"
+    },
+    {
       "id": "lockdown",
       "title": "LockDown",
       "path": "games/lockdown/index.html",
