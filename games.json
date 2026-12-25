@@ -2,6 +2,105 @@
   "library": "J@ck's Projects",
   "games": [
     {
+      "id": "seamrippers",
+      "title": "Seamrippers",
+      "path": "games/seamrippers/index.html",
+      "manual": "manuals/books/seamrippers.txt",
+      "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
+      "exit": "own",
+      "tagline": "Plush skateboarding, after bedtime. Twelve stuffed animals, nine giant household places and a lot of loose stuffing.",
+      "kind": "game",
+      "categories": [
+        "Arcade and collections",
+        "Racing"
+      ],
+      "keywords": [
+        "skateboard",
+        "skateboarding",
+        "skating",
+        "skate",
+        "tricks",
+        "combos",
+        "grind",
+        "half pipe",
+        "plush",
+        "teddy bear",
+        "stuffed animals",
+        "toys",
+        "fox",
+        "panda",
+        "penguin",
+        "rabbit",
+        "frog",
+        "elephant",
+        "cat",
+        "dog",
+        "koala",
+        "two players",
+        "split screen",
+        "competition",
+        "replay",
+        "christmas",
+        "snow",
+        "3D",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Sports",
+        "Arcade"
+      ],
+      "version": "1.0",
+      "added": "2026-12-25",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/seamrippers/art/cover.jpg",
+      "spine": {"bg": "#24447a", "ink": "#ffcd2e", "font": "games/seamrippers/fonts/bagel-fat-one.woff2", "size": 1},
+      "hero": "games/seamrippers/art/hero.jpg",
+      "shots": [
+        ["games/seamrippers/art/shot1.jpg", "Juniper holds a grab over the toy train's tunnel"],
+        ["games/seamrippers/art/shot2.jpg", "The attic, with a mattress for a ramp"],
+        ["games/seamrippers/art/shot3.jpg", "Zip grinds the kitchen sink"],
+        ["games/seamrippers/art/shot4.jpg", "Christmas night in the snow pipe"],
+        ["games/seamrippers/art/shot5.jpg", "Raingutter run is downhill from the roof to the patio"],
+        ["games/seamrippers/art/shot6.jpg", "Moss drops in from the velvet curtain"],
+        ["games/seamrippers/art/shot7.jpg", "A five-trick combo on the edge of the paddling pool"],
+        ["games/seamrippers/art/shot8.jpg", "Score duel, on a split screen in the sewing room"],
+        ["games/seamrippers/art/shot9.jpg", "Biscuit, ready for bed"]
+      ],
+      "about": [
+        "The house is asleep and the toys are not. Pick a plush, set up a board, and skate the attic, the kitchen worktop, an empty bathtub, a toy shop, a snowy garden and a grand piano, all at the size of a teddy bear.",
+        "String flips, grabs, grinds, stalls, wallrides and manuals into one long combo, fill the tape measure, and pull off a special trick with your fur standing on end. Land it badly and you lose the combo and some stuffing.",
+        "The career has thirty-six patches to earn, with new levels, boards, stat points and riders to open. Three judged competitions have medals, and two can play side by side."
+      ],
+      "features": [
+        "Twelve plush riders with real-looking fur",
+        "Nine places, three of them competitions",
+        "36 patches, nine boards and two hidden riders",
+        "Flips, grabs, grinds, stalls, wallrides, manuals and specials",
+        "Free skate, single session and high scores",
+        "Three games for two, against a friend or the computer",
+        "Replays with slow motion",
+        "Five original songs",
+        "Up to 4K"
+      ],
+      "controls": [
+        ["Steer, push and brake", "Left stick or D-pad", "W A S D or arrows"],
+        ["Ollie: hold, then let go", "A", "Space"],
+        ["Flip trick, in the air", "X", "J or Z"],
+        ["Grab, held in the air", "B", "K or X"],
+        ["Grind, stall or wallride", "Y", "L or C"],
+        ["Spin faster", "LB and RB", "Q and E"],
+        ["Manual", "Up then down", "Up then down"],
+        ["Pause", "Menu", "P or Esc"],
+        ["Next song", "", "M"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. An original game in the style of late 1990s skateboarding games. Its riders, places, music and sounds were made for it. It carries its own copy of three.js (MIT) and the Bagel Fat One and Hanken Grotesk typefaces (SIL Open Font License 1.1)."
+    },
+    {
       "id": "plush-voltage",
       "title": "Plush Voltage",
       "path": "games/plush-voltage/index.html",

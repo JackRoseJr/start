@@ -1,0 +1,125 @@
+// Procedural PBR textures, synthesised on the GPU at load (up to 2048 x 2048 each).
+import * as THREE from 'three';
+
+const FRAG = /* glsl */`
+precision highp float; uniform int T,P; uniform float N; varying vec2 vUv;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p,vec2 per){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ float a=h21(mod(i,per)),b=h21(mod(i+vec2(1,0),per)),c=h21(mod(i+vec2(0,1),per)),d=h21(mod(i+vec2(1,1),per));
+ return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p,vec2 per){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p,per);p*=2.;per*=2.;a*=.5;}return s;}
+vec3 vor(vec2 p,vec2 per){vec2 i=floor(p),f=fract(p);float d1=9.,d2=9.,id=0.;
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 c=mod(i+g,per);vec2 o=vec2(h21(c),h21(c+17.3));
+  float d=length(g+o-f);if(d<d1){d2=d1;d1=d;id=h21(c+5.1);}else if(d<d2)d2=d;}return vec3(d1,d2,id);}
+float edge(float f,float w){return smoothstep(0.,w,f)*smoothstep(0.,w,1.-f);}
+float wood(vec2 u,vec2 s,float k){vec2 per=s;vec2 q=u*s+floor(k*50.);float w=fbm(q,per);
+ float fine=vn(vec2(u.x*s.x*14.,u.y*s.y*1.),vec2(s.x*14.,s.y));
+ float a=sin((w*4.2+u.x*s.x*.7)*6.28318);return .5+.34*a*(.55+.45*vn(q*.5+3.,max(vec2(1.),floor(per*.5))))+(fine-.5)*.62;}
+void M(vec2 u,out vec3 c,out float h,out float r,out float m){
+ c=vec3(.6);h=0.;r=.7;m=0.;
+ float dirt=fbm(u*6.,vec2(6.));
+ if(T==0||T==1){ // floor boards: 0 varnished oak, 1 dry attic boards
+  float n=T==0?10.:7.;float px=u.x*n,id=floor(px),fx=fract(px);float py=u.y*(T==0?2.:1.)+h21(vec2(id,3.));
+  float iy=mod(floor(py),T==0?2.:1.),fy=fract(py);float k=h21(vec2(id,iy)+7.);
+  float g=wood(u,vec2(n*2.,2.),k);
+  float gap=edge(fx,T==0?.018:.035)*edge(fy,T==0?.004:.006);
+  if(T==0){c=mix(vec3(.30,.155,.07),vec3(.56,.335,.17),clamp(g,0.,1.))*(.78+.4*k);r=.34+.18*g+.2*(dirt-.4);}
+  else{c=mix(vec3(.19,.135,.10),vec3(.46,.36,.27),clamp(g,0.,1.))*(.65+.55*k);c=mix(c,vec3(.36,.33,.30),dirt*.45);r=.78+.12*g;}
+  float nail=smoothstep(.05,.03,length(vec2(fx-.5,(fy-.03)*(T==0?5.:8.))));if(T==1){c*=1.-.7*nail;gap-=nail*.4;}
+  c*=mix(.25,1.,gap);h=gap*.8+g*(T==0?.05:.16);}
+ else if(T==2){ // painted plaster
+  float f=fbm(u*24.,vec2(24.)),g=vn(u*180.,vec2(180.));c=vec3(.80)*(.93+.1*f);h=f*.35+g*.1;r=.85;}
+ else if(T==3){ // striped wallpaper with small sprigs
+  float s=fract(u.x*8.);float st=smoothstep(.03,.05,s)*smoothstep(.5,.48,s);c=mix(vec3(.78,.80,.78),vec3(.93),st);
+  vec2 q=vec2(u.x*8.-.25,u.y*8.+floor(u.x*8.)*.5);vec2 f=fract(q)-.5;f.x=fract(u.x*8.)-.75;float d=length(f*vec2(1.,1.));
+  float pet=smoothstep(.02,.0,d-.09-.035*cos(atan(f.y,f.x)*5.));c=mix(c,vec3(.55,.60,.56),pet);
+  c*=.92+.12*dirt;h=st*.1+pet*.14+vn(u*220.,vec2(220.))*.1;r=.82;}
+ else if(T==4){ // brick
+  float ny=16.;float y=u.y*ny,iy=floor(y);float x=u.x*8.+mod(iy,2.)*.5;float ix=mod(floor(x),8.);float k=h21(vec2(ix,iy));
+  float n=fbm(u*48.,vec2(48.));float e=smoothstep(.02,.07,min(min(fract(x),1.-fract(x))*2.,min(fract(y),1.-fract(y)))+(n-.5)*.06);
+  vec3 b=mix(vec3(.36,.15,.105),vec3(.58,.29,.20),k)*(.7+.6*n);c=mix(vec3(.52,.49,.45)*(.7+.5*n),b,e);h=e*.8+n*.25;r=.88;}
+ else if(T==5){ // worn concrete
+  float n=fbm(u*10.,vec2(10.)),g=fbm(u*64.,vec2(64.));vec3 v=vor(u*40.,vec2(40.));float pit=smoothstep(.13,.04,v.x)*step(.72,v.z);
+  c=mix(vec3(.38,.375,.365),vec3(.62,.61,.59),n)*(.85+.3*g);c*=1.-.45*pit;h=g*.28-pit*.5;r=.62+.3*g;}
+ else if(T==6){ // glazed square tile
+  float n=8.;vec2 q=u*n,f=fract(q),i=floor(q);float k=h21(i);vec2 a=min(f,1.-f);float e=smoothstep(.02,.055,min(a.x,a.y));
+  c=mix(vec3(.50,.49,.47)*(.7+.5*fbm(u*60.,vec2(60.))),vec3(.90)*(.93+.09*k),e);h=e*1.1+vn(q*1.5,vec2(12.))*.06;r=mix(.9,.09+.08*k,e);}
+ else if(T==7){ // honed marble
+  vec2 w=vec2(fbm(u*4.,vec2(4.)),fbm(u*4.+9.,vec2(4.)));float v=abs(fbm(u*3.+floor(w*0.)+w*1.6,vec2(3.))-.5);
+  float n=fbm(u*5.+w,vec2(5.));float ve=smoothstep(.055,.0,v);c=mix(vec3(.88,.88,.87),vec3(.76,.77,.78),n);c=mix(c,vec3(.42,.43,.45),ve*.75);h=0.;r=.13+.08*n;}
+ else if(T==8){ // corduroy
+  float w=fract(u.x*32.);float ri=pow(sin(w*3.14159),.7);float n=fbm(u*vec2(128.,128.),vec2(128.));c=vec3(.80)*(.38+.62*ri)*(.75+.5*n);h=ri*1.+n*.3;r=.95;}
+ else if(T==9){ // woven denim/canvas
+  vec2 q=u*128.;float t=mod(floor(q.x)+floor(q.y)*1.,3.);vec2 f=fract(q);float wv=t<1.?sin(f.x*3.14159):sin(f.y*3.14159);
+  float n=fbm(u*20.,vec2(20.));c=mix(vec3(.45),vec3(.95),wv*(t<1.?1.:.62))*(.75+.45*n);h=wv*.8;r=.92;}
+ else if(T==10){ // knit wool: rows of V stitches
+  vec2 q=u*vec2(24.,32.);float sx=fract(q.x)-.5;float y=fract(q.y+abs(sx)*1.1);float yarn=pow(max(0.,sin(y*3.14159)),.6)*smoothstep(.5,.36,abs(sx))*smoothstep(.0,.09,abs(sx));
+  float n=vn(u*vec2(300.),vec2(300.));c=vec3(.88)*(.30+.7*yarn)*(.8+.35*n);h=yarn*1.2+n*.15;r=.96;}
+ else if(T==11){ // cardboard
+  float fl=.5+.5*sin(u.x*3.14159*2.*72.);float n=fbm(u*vec2(70.,14.),vec2(70.,14.));float n2=fbm(u*5.,vec2(5.));
+  c=mix(vec3(.47,.325,.20),vec3(.66,.48,.315),n)*(.85+.25*n2);h=fl*.07+n*.12;r=.86;}
+ else if(T==12){ // brushed steel
+  float n=vn(vec2(u.x*3.,u.y*420.),vec2(3.,420.));float s=fbm(u*8.,vec2(8.));c=vec3(.74,.745,.76)*(.86+.2*n);h=n*.05;r=.24+.16*n+.16*s;m=1.;}
+ else if(T==13){ // enamel paint with chips
+  vec3 v=vor(u*22.,vec2(22.));float n=fbm(u*48.,vec2(48.));float ch=smoothstep(.13,.08,v.x+(n-.5)*.22)*step(.93,v.z)*.7;c=mix(vec3(.88)*(.95+.08*n),vec3(.33,.30,.28),ch);h=-ch*.5+n*.03;r=mix(.24+.12*n,.62,ch);m=ch*.8;}
+ else if(T==14){ // snow
+  float n=fbm(u*8.,vec2(8.)),g=fbm(u*90.,vec2(90.));c=mix(vec3(.82,.87,.95),vec3(.97),n*.6+g*.5);h=n*1.4+g*.55;r=.62+.25*g-.45*step(.93,h21(floor(u*900.)));}
+ else if(T==15){ // soil and moss
+  float n=fbm(u*7.,vec2(7.)),g=fbm(u*60.,vec2(60.));vec3 v=vor(u*36.,vec2(36.));c=mix(vec3(.16,.105,.07),vec3(.17,.23,.075),smoothstep(.42,.6,n))*(.55+.9*g);c=mix(c,vec3(.42,.40,.36)*(.6+.6*v.z),step(.86,v.z)*smoothstep(.32,.25,v.x));h=g*.9+(1.-v.x)*.35;r=.95;}
+ else if(T==16){ // slate shingles
+  float ny=8.;float y=u.y*ny,iy=floor(y);float x=u.x*8.+mod(iy,2.)*.5;float ix=mod(floor(x),8.);float k=h21(vec2(ix,iy)+3.);vec2 f=vec2(fract(x),fract(y));
+  float n=fbm(u*vec2(40.,20.),vec2(40.,20.));float e=smoothstep(.0,.035,min(f.x,1.-f.x))*smoothstep(0.,.05,f.y);c=mix(vec3(.135,.15,.18),vec3(.26,.27,.30),k)*(.6+.8*n);c*=mix(.2,1.,e);h=(1.-f.y)*1.6*e+n*.35;r=.42+.3*n;}
+ else if(T==17){ // wool felt
+  float a=fbm(u*90.,vec2(90.)),b=vn(vec2(u.x*40.+a*6.,u.y*240.),vec2(40.,240.)),d=vn(vec2(u.x*240.,u.y*40.),vec2(240.,40.));c=vec3(.86)*(.72+.2*a+.12*b+.12*d);h=a*.6+b*.2+d*.2;r=.97;}
+ else if(T==18){ // dark varnished walnut
+  float g=wood(u,vec2(6.,2.),.3);float n=vn(u*vec2(260.,14.),vec2(260.,14.));float br=u.x*6.;c=mix(vec3(.10,.062,.042),vec3(.255,.165,.105),clamp(g*.75+.12,0.,1.))*(.82+.3*n);h=g*.03+n*.02;r=.2+.12*n+.1*dirt;}
+ else if(T==19){ // page edges
+  float n=vn(vec2(u.x*6.,u.y*400.),vec2(6.,400.));c=mix(vec3(.62,.55,.43),vec3(.93,.89,.79),n);h=n*.6;r=.9;}
+ else if(T==20){ // sand
+  float n=fbm(u*9.,vec2(9.)),g=fbm(u*150.,vec2(150.));c=mix(vec3(.55,.43,.28),vec3(.80,.68,.49),n*.4+g*.7);h=n*1.2+g*.5;r=.94;}
+ else if(T==21){ // pebbled leather
+  vec3 v=vor(u*44.,vec2(44.));float n=fbm(u*8.,vec2(8.));float e=smoothstep(.0,.2,v.y-v.x);c=vec3(.75)*(.62+.38*e)*(.8+.35*n);h=e*.6;r=.46+.2*(1.-e)+.12*n;}
+ else if(T==22){ // light plywood / birch
+  float g=wood(u,vec2(5.,2.),.6);float n=vn(u*vec2(300.,10.),vec2(300.,10.));c=mix(vec3(.60,.43,.26),vec3(.80,.64,.44),clamp(g*.7+.3*n,0.,1.))*(.9+.16*dirt);h=g*.03+n*.05;r=.46+.14*n;}
+ else if(T==23){ // green baize / turf
+  float a=fbm(u*120.,vec2(120.)),n=fbm(u*6.,vec2(6.));c=mix(vec3(.10,.19,.05),vec3(.26,.40,.12),a)*(.7+.6*n);h=a*1.3;r=.95;}
+ else if(T==24){ // smooth plastic, faint scuffs
+  float n=vn(u*vec2(12.,300.),vec2(12.,300.));float s=fbm(u*10.,vec2(10.));c=vec3(.9);h=0.;r=.2+.12*s+.08*n;}
+ else if(T==25){ // asphalt / play rubber
+  float g=fbm(u*80.,vec2(80.));vec3 v=vor(u*70.,vec2(70.));c=mix(vec3(.40),vec3(.80),v.z*.55+g*.4)*(.8+.3*dirt);h=(1.-v.x)*.5+g*.4;r=.85;}
+}
+void main(){vec3 c;float h,r,m;M(vUv,c,h,r,m);
+ if(P==0)gl_FragColor=vec4(c,1.);
+ else if(P==1)gl_FragColor=vec4(1.,clamp(r,.04,1.),m,1.);
+ else{float e=1./N;vec3 q;float hx,hy,a,b;M(fract(vUv+vec2(e,0.)),q,hx,a,b);M(fract(vUv+vec2(0.,e)),q,hy,a,b);
+  vec3 n=normalize(vec3((h-hx)*N/512.*2.2,(h-hy)*N/512.*2.2,1.));gl_FragColor=vec4(n*.5+.5,1.);}
+}`;
+
+// name: [shader id, world units covered by one tile, extra material settings]
+export const MATS = {
+  oak:[0,12], attic:[1,11], plaster:[2,14], paper:[3,16], brick:[4,14], concrete:[5,14], tile:[6,14], marble:[7,20],
+  cord:[8,7], canvas:[9,4], knit:[10,5], card:[11,7], steel:[12,5], enamel:[13,10], snow:[14,16], soil:[15,16],
+  slate:[16,14], felt:[17,7], walnut:[18,10], pages:[19,2.4], sand:[20,12], leather:[21,5], birch:[22,8], turf:[23,14],
+  plastic:[24,8], rubber:[25,10],
+  brass:[12,5,{color:0xd9a441,rough:.8}], copper:[12,5,{color:0xe59a68,metal:.55}], gold:[12,5,{color:0xffc04a,rough:.55}],
+  porcelain:[24,8,{physical:1}], lacquer:[24,8,{physical:1}],
+};
+
+export class Tex {
+  constructor(renderer, size){ this.r=renderer; this.size=size; this.cache={}; this.mats={};
+    this.scene=new THREE.Scene(); this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+    this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size}},fragmentShader:FRAG,depthTest:false,
+      vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'});
+    this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.mat)); }
+  maps(id){ if(this.cache[id])return this.cache[id]; const out=[]; const old=this.r.getRenderTarget();
+    for(let p=0;p<3;p++){ const rt=new THREE.WebGLRenderTarget(this.size,this.size,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,
+        wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,depthBuffer:false,anisotropy:Math.min(12,this.r.capabilities.getMaxAnisotropy()),colorSpace:p===0?THREE.SRGBColorSpace:THREE.NoColorSpace});
+      this.mat.uniforms.T.value=id; this.mat.uniforms.P.value=p; this.mat.uniforms.N.value=this.size;
+      this.r.setRenderTarget(rt); this.r.render(this.scene,this.cam); out.push(rt.texture); }
+    this.r.setRenderTarget(old); return this.cache[id]=out; }
+  get(name){ if(this.mats[name])return this.mats[name]; const d=MATS[name]||MATS.oak; const [c,o,n]=this.maps(d[0]); const x=d[2]||{};
+    const m=x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):new THREE.MeshStandardMaterial();
+    m.map=c; m.roughnessMap=o; m.metalnessMap=o; m.normalMap=n; m.roughness=x.rough||1; m.metalness=x.metal??1; m.vertexColors=true; if(x.color)m.color.set(x.color);
+    m.name=name; return this.mats[name]=m; }
+}
+export const tileOf = n => (MATS[n]||MATS.oak)[1];

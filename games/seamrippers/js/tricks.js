@@ -1,0 +1,40 @@
+// Trick tables. d = direction key: '' u d l r ul ur dl dr
+export const FLIPS={
+  '':{n:'Kickflip',p:100,t:.42,roll:1}, l:{n:'Kickflip',p:100,t:.42,roll:1}, r:{n:'Heelflip',p:100,t:.42,roll:-1},
+  u:{n:'Impossible',p:180,t:.52,pitch:1}, d:{n:'Pop shove-it',p:100,t:.4,yaw:.5}, dl:{n:'360 flip',p:250,t:.58,roll:1,yaw:1},
+  dr:{n:'Laser flip',p:280,t:.6,roll:-1,yaw:-1}, ul:{n:'Hardflip',p:200,t:.52,roll:1,yaw:-.5}, ur:{n:'Inward heelflip',p:200,t:.52,roll:-1,yaw:.5}};
+export const FLIP2={'Kickflip':{n:'Double kickflip',p:300,t:.72,roll:2},'Heelflip':{n:'Double heelflip',p:300,t:.72,roll:-2},'Pop shove-it':{n:'360 shove-it',p:280,t:.62,yaw:1},'Impossible':{n:'Double impossible',p:420,t:.82,pitch:2},'Double kickflip':{n:'Triple kickflip',p:600,t:.98,roll:3}};
+// hand: which paw grabs (f front, b back); at: board point [side, along]; tilt: board/body tweak [pitch, roll, yaw]
+export const GRABS={
+  '':{n:'Indy',p:200,hand:'b',at:[1,0],tilt:[0,.15,0]}, r:{n:'Indy nosebone',p:260,hand:'b',at:[1,0],tilt:[.35,.2,0]}, l:{n:'Melon',p:220,hand:'f',at:[-1,0],tilt:[0,-.25,.15]},
+  u:{n:'Nosegrab',p:220,hand:'f',at:[0,1],tilt:[-.35,0,0]}, d:{n:'Tailgrab',p:220,hand:'b',at:[0,-1],tilt:[.4,0,0]}, ul:{n:'Japan',p:320,hand:'f',at:[1,.3],tilt:[.55,.3,.3]},
+  ur:{n:'Stalefish',p:300,hand:'b',at:[-1,-.2],tilt:[.1,-.45,-.2]}, dl:{n:'Mute',p:280,hand:'f',at:[1,.2],tilt:[.1,.4,.35]}, dr:{n:'Method',p:340,hand:'f',at:[-1,0],tilt:[-.75,-.2,.3]}};
+export const GRINDS={
+  '':{n:'50-50',p:100,yaw:0,pitch:0,h:.0}, u:{n:'Nosegrind',p:150,yaw:0,pitch:.3,h:.1}, d:{n:'5-0',p:150,yaw:0,pitch:-.3,h:.1},
+  l:{n:'Boardslide',p:180,yaw:1.57,pitch:0,h:-.1}, r:{n:'Lipslide',p:200,yaw:-1.57,pitch:0,h:-.1}, ul:{n:'Noseslide',p:180,yaw:1.4,pitch:0,h:-.08,off:.32}, ur:{n:'Crooked',p:220,yaw:-.45,pitch:.26,h:.06},
+  dl:{n:'Smith',p:240,yaw:.35,pitch:-.28,h:.04}, dr:{n:'Feeble',p:220,yaw:-.35,pitch:-.24,h:.04}};
+export const LIPS={'':{n:'Axle stall',p:250},u:{n:'Nose stall',p:300},d:{n:'Rock to fakie',p:300},l:{n:'One-paw plant',p:500,plant:1},r:{n:'Paw plant',p:500,plant:1}};
+// special moves: every plush has two; seq is two directions then a button
+export const SPECIALS={
+  tumble:{n:'Tumble dry',p:2600,kind:'flip',t:1.05,anim:'tumble'}, unravel:{n:'Unravel and rewind',p:3000,kind:'flip',t:1.15,anim:'twirl'}, starfish:{n:'Starfish float',p:2800,kind:'grab',tilt:[.2,0,0],anim:'star'},
+  headstand:{n:'Button-nose slide',p:900,kind:'grind',yaw:1.57,pitch:0,h:-.05,anim:'headstand'}, belly:{n:'Belly flop grind',p:850,kind:'grind',yaw:0,pitch:0,h:0,anim:'belly'}, juggle:{n:'Board juggle',p:3200,kind:'flip',t:1.1,anim:'juggle',roll:4,yaw:2},
+  earcopter:{n:'Ear-copter',p:2900,kind:'grab',tilt:[0,0,0],anim:'copter'}, nap:{n:'Power nap',p:800,kind:'grind',yaw:1.57,pitch:0,h:-.05,anim:'nap'}};
+export const SEQ={flip:['l','r'],grab:['u','d'],grind:['d','u']};
+export const PLUSH=[
+ {id:'biscuit',n:'Biscuit',kind:'Teddy bear',sew:'Hand-sewn, 1998',stance:'Regular',st:[5,5,5,6,5],sp:['tumble','belly'],bio:'Owns one scarf and one opinion: naps are for landing on.'},
+ {id:'clover',n:'Clover',kind:'Lop rabbit',sew:'Factory second, lot 14',stance:'Goofy',st:[8,5,6,4,4],sp:['earcopter','headstand'],bio:'Left ear was sewn on longer. Uses it as a rudder.'},
+ {id:'moss',n:'Moss',kind:'Tree frog',sew:'Made from an old curtain',stance:'Regular',st:[7,4,8,3,5],sp:['starfish','belly'],bio:'Sticks to anything taller than a cereal box.'},
+ {id:'juniper',n:'Juniper',kind:'Red fox',sew:'Market stall, Saturday',stance:'Goofy',st:[5,8,5,4,5],sp:['juggle','nap'],bio:'First out of the toy chest and last back in.'},
+ {id:'domino',n:'Domino',kind:'Panda',sew:'Won at a fair',stance:'Regular',st:[4,5,4,9,4],sp:['tumble','nap'],bio:'Bottom-heavy on purpose. Does not fall off rails.'},
+ {id:'zip',n:'Zip',kind:'Penguin',sew:'Aquarium gift shop',stance:'Regular',st:[4,9,4,5,5],sp:['unravel','belly'],bio:'Learned to slide before learning to walk.'},
+ {id:'tuba',n:'Tuba',kind:'Elephant',sew:'Knitted by a neighbour',stance:'Goofy',st:[4,6,7,7,3],sp:['starfish','headstand'],bio:'Heaviest plush in the house, and the loudest landing.'},
+ {id:'pickle',n:'Pickle',kind:'Tabby cat',sew:'Lost and found, unclaimed',stance:'Goofy',st:[6,5,5,7,6],sp:['unravel','nap'],bio:'Always lands feet first, and mentions it often.'},
+ {id:'waffles',n:'Waffles',kind:'Spaniel',sew:'Birthday, third one',stance:'Regular',st:[6,7,5,4,6],sp:['earcopter','belly'],bio:'Will chase the collectible buttons for free.'},
+ {id:'nap',n:'Eucalypta',kind:'Koala',sew:'Airport, gate 22',stance:'Regular',st:[5,3,8,8,4],sp:['starfish','nap'],bio:'Asleep twenty hours a day. Rips for the other four.'},
+ {id:'thread',n:'Old Threadbare',kind:'Antique bear',sew:'Nobody remembers',stance:'Goofy',st:[8,7,8,8,7],sp:['unravel','tumble'],bio:'Three owners, two house moves, one glass eye.',lock:'Win gold at all three competitions'},
+ {id:'moth',n:'The Moth',kind:'Moth, somehow plush',sew:'Unlicensed',stance:'Regular',st:[9,8,10,5,8],sp:['earcopter','juggle'],bio:'Ate a jumper, became one.',lock:'Earn all 36 patches'}];
+export const STATS=['Pop','Speed','Air','Balance','Spin'];
+export const DECKS=[{n:'Ice lolly stick',a:'#e9c48f',b:'#c44a3a',g:'stick',need:0},{n:'School ruler',a:'#f0c94a',b:'#2a2a2a',g:'ruler',need:0},{n:'Gingham',a:'#f6f6f6',b:'#d0344a',g:'gingham',need:3},{n:'Biscuit tin',a:'#254b8f',b:'#f2d38a',g:'tin',need:6},
+ {n:'Night sky',a:'#1b2350',b:'#f5ecb0',g:'stars',need:10},{n:'Zigzag knit',a:'#2f7d6b',b:'#f3efe2',g:'zigzag',need:14},{n:'Watermelon',a:'#e4485a',b:'#2f8f46',g:'melon',need:19},{n:'Patchwork',a:'#d98a3d',b:'#5b78b8',g:'patch',need:24},{n:'Gold leaf',a:'#e3ac3a',b:'#fff1bd',g:'gold',need:32}];
+export const TRUCKS=[{n:'Loose',turn:1.2,bal:-.8},{n:'Medium',turn:1,bal:0},{n:'Tight',turn:.8,bal:.9}];
+export const WHEELS=['#f4f1ea','#e0374a','#2f8fd6','#ffcf33','#37b38a','#f08a2c','#8c5bd0','#22252b'];

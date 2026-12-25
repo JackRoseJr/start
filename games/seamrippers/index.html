@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../mobile/inside.js" data-id="seamrippers"></script>
+<meta charset="utf-8">
+<title>Seamrippers</title>
+<meta name="claude:search" content="Seamrippers is an original 3D skateboarding arcade game for the browser, rendered at up to 4K. Plush bears, rabbits, foxes and other soft toys skate nine household places at toy scale after bedtime. It has a career with goals and patches, judged competitions, free skate, split-screen modes for two players, replays, high scores and upgradable stats.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="split" hidden></div>
+<div id="hud"></div>
+<div id="toast" aria-live="polite"></div>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <div id="pads"><button data-b="grind">Grind</button><button data-b="grab">Grab</button><button data-b="flip">Flip</button><button data-b="jump" class="big">Ollie</button></div>
+  <button id="tpause" aria-label="Pause">II</button>
+</div>
+<main id="ui"></main>
+<div id="boot"><h1>Seamrippers</h1><p id="bootmsg">Loading the toy chest</p><div class="thread"><i id="bootbar"></i></div></div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

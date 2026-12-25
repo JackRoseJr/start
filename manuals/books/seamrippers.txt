@@ -1,0 +1,82 @@
+logo SEAM / RIPPERS
+code smr
+band #ffcd2e
+frame #24447a
+deep #13213f
+icon paw
+save The game saves by itself in this browser. Options has a save code for moving it to another one.
+warn Contains quick movement and camera shake. Camera shake can be switched off in Options.
+= story After Lights Out
+Nobody remembers which toy found the first board. It was an ice lolly stick with four beads for wheels, and it was under the sofa.
+By the end of the week every plush in the house had one. By the end of the month they had learned which stair creaks, how long the kitchen stays empty, and what a mattress is really for.
+The rules are simple. Be back on the bed by morning. Sew up anyone who comes apart. And if you can grind it, it belongs to everybody.
+= quest Earn All the Patches
+fig 1
+Each career level has six patches to earn: two scores, one big combo, five lost buttons, one job and a golden thimble. Patches open new levels, new boards and stat points. Three of the nine levels are judged competitions with medals.
+$ You do not need every goal in one run. A patch you have earned stays earned.
+# Viewing the Screen
+screen 1
+1 8,5 Score: Points you have banked.
+2 6,10 Fluff meter: Fills as you land combos. When the tape is full you are fully fluffed.
+3 50,6 Clock: Two minutes a run. You may finish the combo you are in when it stops.
+4 96,6 Finds: Buttons on top, the level's job below.
+5 50,89 Combo: What you have done since you last rolled away, and what it is worth.
+# Using the Controller
+controls
+& Ollie: Hold to crouch, let go to jump. A longer hold jumps higher.
+& Flip, grab and grind: Hold a direction at the same time to choose the trick.
+! Let go of a grab before you land, or you will not land it.
+# Playing
+## Building a combo
+Every trick you do before rolling away is added together, then multiplied by how many there were. Doing the same trick again and again is worth less each time.
++ star Grind: Come near an edge or a rail in the air and hold grind. Keep the needle upright with left and right.
++ star Manual: Tap up then down, or down then up, as you land. It joins one trick to the next.
++ star Wallride: Hold grind beside a wall. Jump off it for a wallie.
++ star Stall: Ride straight up to the lip of a ramp and hold grind.
++ star Vert: Hold the ollie all the way up a ramp and let go at the lip for the most air.
+## Fully fluffed
+When the tape is full your fur puffs out, you ride faster, and your two special tricks work. Tap the two directions, then the button.
+| Special | Do this |
+| Flip | Left, Right, then flip |
+| Grab | Up, Down, then grab |
+| Grind | Down, Up, then grind |
+! Falling empties the tape.
+## Coming apart
+fig 0 right
+Land sideways, land mid-flip or hit a wall too fast and you lose the combo and some stuffing. You are back on your board in a moment.
+# The Riders
+@ paw Biscuit: Teddy bear. Good at everything, best at balance.
+@ paw Clover: Lop rabbit. The highest jump in the toy chest.
+@ paw Moss: Tree frog. Big air, soft landings.
+@ paw Juniper: Red fox. Very fast.
+@ paw Domino: Panda. Almost never falls off a rail.
+@ paw Zip: Penguin. The fastest of all.
+@ paw Tuba: Elephant. Heavy, steady and loud.
+@ paw Pickle: Tabby cat. Spins and lands feet first.
+@ paw Waffles: Spaniel. Jumps, runs, repeats.
+@ paw Eucalypta: Koala. Slow to start, a long time in the air.
+$ Two more riders are waiting to be stitched. One wants three gold medals. The other wants every patch.
+# The Places
+fig 3
+- **The attic**, where everybody starts.
+- **The kitchen**, with a sink to ride and a robot vacuum to avoid.
+- **Bathtub bowl**, the first competition.
+- **The toy shop**, where the tin train never stops.
+- **Raingutter run**, downhill from the roof to the patio.
+- **Snow day**, a competition on Christmas night.
+- **The playground**, just before dark.
+- **The sewing room**, where you were made.
+- **The concert hall**, where every piano key plays its note.
+# Competitions
+Three heats of one minute, and the best two count. The judges like a high score and a lot of different tricks. They do not like falls.
+# Two Players
+fig 7
++ star Score duel: Two minutes on a split screen. The highest score wins.
++ star Patchwork: Trick on a ramp or rail to claim it in your color. Outscore the other rider to steal it.
++ star Unravel: Take turns. Beat the last combo or lose a stitch. Lose five and you come apart.
+Player two can be a friend or the computer.
+# Hints
+- The meter drains slowly while you are not in a combo, so keep moving.
+- The tape measure in the sewing room is one very long rail.
+- Watch the replay of a good run. It has slow motion and two cameras.
+- Tight trucks balance better. Loose ones turn faster.
