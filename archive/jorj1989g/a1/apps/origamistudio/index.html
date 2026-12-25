@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Origami Studio</title>
+  <meta name="theme-color" content="#f2f2f7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header id="top"><h1 id="title"></h1></header>
+    <main id="stage">
+      <canvas id="view"></canvas>
+      <div id="flash"></div>
+      <button id="play" type="button" aria-label="Play" title="Play (Space)"><span class="ico">▶️</span><span class="word">Play</span></button>
+      <button id="snap" type="button" aria-label="Snap" title="Snap (R)"><span class="ico">📸</span><span class="word">Snap</span><span class="count">1</span></button>
+      <div id="gridlines"></div>
+      <div id="hint" hidden></div>
+      <button id="viewbtn" type="button" aria-label="View" title="View" aria-expanded="false">👁️</button>
+      <div id="viewbar" hidden></div>
+      <button id="pause" type="button" aria-label="Pause" title="Pause (Space)">❚❚</button>
+      <button id="padtoggle" type="button" aria-label="Arrows" hidden>🕹️</button>
+      <div id="pad" hidden></div>
+      <div id="panel" hidden></div>
+    </main>
+    <div id="strip" hidden></div>
+    <div id="tray" class="row" hidden></div>
+    <div id="tools" class="row"></div>
+    <nav id="tabs"></nav>
+  </div>
+  <div id="flat" hidden>
+    <header class="f-top"></header>
+    <main class="f-stage">
+      <canvas class="f-view"></canvas>
+      <div class="f-flash"></div>
+      <div class="f-hint" hidden>Tap ➕ Add to bring in a friend</div>
+      <div class="f-pad" hidden></div>
+      <button type="button" class="f-play" data-id="f-play" aria-label="Play" title="Play (Space)"><span class="ico">▶️</span><span class="word">Play</span></button>
+      <button type="button" class="f-snap" data-id="f-snap" aria-label="Snap" title="Snap (R)"><span class="ico">📸</span><span class="word">Snap</span><span class="count">1</span></button>
+      <button type="button" class="f-pause" aria-label="Pause" title="Pause (Space)">❚❚</button>
+    </main>
+    <div class="f-strip"></div>
+    <div class="f-tray row" hidden></div>
+    <div class="f-tools row"></div>
+  </div>
+  <div id="home" class="layer" role="dialog" aria-modal="true" hidden></div>
+  <div id="menu" class="layer" role="dialog" aria-modal="true" hidden></div>
+  <div id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div id="guide" hidden></div>
+  <div id="hand" hidden>👆</div>
+  <div id="toast" aria-live="polite" role="status" hidden></div>
+  <div id="loading"><div class="big">🕊️</div><p>Folding paper…</p></div>
+  <div id="splash" aria-label="Origami Studio">
+    <div class="paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="name" aria-hidden="true"><span>O</span><span>r</span><span>i</span><span>g</span><span>a</span><span>m</span><span>i</span> <span>S</span><span>t</span><span>u</span><span>d</span><span>i</span><span>o</span></p>
+    <p class="skip">Tap to start</p>
+  </div>
+  <script>window.splashAt = performance.now();</script>
+  <input id="file" type="file" hidden>
+  <script type="module" src="js/main.js"></script>
+<script src="../../hub/version.js"></script><script src="../../hub/stamp-badge.js"></script>
+</body>
+</html>

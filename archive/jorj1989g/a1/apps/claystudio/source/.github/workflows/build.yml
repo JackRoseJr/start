@@ -1,0 +1,121 @@
+name: Build clay and publish
+
+# Every push: install Blender, build all clay models and maps, vendor Three.js,
+# then publish the site to GitHub Pages. Works when the app sits in a subfolder
+# of the repository, and from the https://<user>.github.io/<repo>/ sub-path.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  BLENDER_SERIES: "4.5"        # Blender LTS series; the newest patch release is picked automatically
+  BLENDER_FALLBACK: "4.2"
+  THREE_VERSION: "0.169.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the app folder
+        id: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=$(find . -path ./.git -prune -o -path '*/tools/build_assets.py' -print | head -n 1)
+          if [ -z "$f" ]; then
+            echo "::error title=Clay Studio files not found::Could not find tools/build_assets.py. Upload the CONTENTS of the clay-studio zip (index.html, js/, tools/ ...) to the repository."
+            exit 1
+          fi
+          dir=$(dirname "$(dirname "$f")")
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "App folder: $dir"
+
+      - name: Install Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 libx11-6 > /dev/null
+          pick() {
+            curl -fsSL "https://download.blender.org/release/Blender$1/" \
+              | grep -oE "blender-$1\.[0-9]+-linux-x64\.tar\.xz" | sort -uV | tail -n 1
+          }
+          series="$BLENDER_SERIES"; file=$(pick "$series" || true)
+          if [ -z "$file" ]; then series="$BLENDER_FALLBACK"; file=$(pick "$series"); fi
+          echo "Downloading $file"
+          curl -fsSL "https://download.blender.org/release/Blender$series/$file" -o /tmp/blender.tar.xz
+          mkdir -p /opt/blender && tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version | head -n 1
+
+      - name: Build stock models (tools/build_assets.py)
+        shell: bash
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          if ! /opt/blender/blender --background --factory-startup --python-exit-code 1 --python tools/build_assets.py 2>&1 | tee build-logs/build_assets.log; then
+            echo "::error title=build_assets.py failed::$(grep -E 'FAIL|Error|ERROR' build-logs/build_assets.log | head -n 20 | tr '\n' ' ')"
+            exit 1
+          fi
+
+      - name: Build maps (tools/build_maps.py)
+        shell: bash
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: |
+          set -o pipefail
+          if ! /opt/blender/blender --background --factory-startup --python-exit-code 1 --python tools/build_maps.py 2>&1 | tee build-logs/build_maps.log; then
+            echo "::error title=build_maps.py failed::$(grep -E 'FAIL|Error|ERROR' build-logs/build_maps.log | head -n 20 | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "Manifest:"; head -c 600 assets/manifest.json; echo
+
+      - name: Vendor Three.js (no CDN at runtime)
+        shell: bash
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: bash tools/fetch_vendor.sh --force
+
+      - name: Assemble site
+        shell: bash
+        working-directory: ${{ steps.app.outputs.dir }}
+        run: |
+          set -euo pipefail
+          sed -i "s/const BUILD = 'dev';/const BUILD = '${GITHUB_SHA::8}';/" sw.js
+          mkdir -p "$GITHUB_WORKSPACE/_site"
+          tar --exclude=./.git --exclude=./.github --exclude=./build-logs --exclude=./tests -cf - . | tar -xf - -C "$GITHUB_WORKSPACE/_site"
+          touch "$GITHUB_WORKSPACE/_site/.nojekyll"
+          du -sh "$GITHUB_WORKSPACE/_site"
+
+      - name: Keep the build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-build-logs
+          path: ${{ steps.app.outputs.dir }}/build-logs
+          if-no-files-found: ignore
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

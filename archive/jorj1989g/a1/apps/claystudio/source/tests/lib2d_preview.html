@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#fff"><canvas id="c" width="1500" height="1300"></canvas><script type="module">
+import { library2d, thumb } from '../js/lib2d.js';
+const L = library2d(), g = document.getElementById('c').getContext('2d');
+const pick = []; const per = { figures: 26, animals: 15, vehicles: 10, props: 20, sprites: 14, backgrounds: 10 };
+for (const [cat, n] of Object.entries(per)) { const xs = L.filter((x) => x.cat === cat); const step = Math.floor(xs.length / n); for (let i = 0; i < n; i++) pick.push(xs[i * step]); }
+pick.forEach((it, i) => { const t = thumb(it, 140); g.drawImage(t, (i % 10) * 150, Math.floor(i / 10) * 150); g.strokeStyle = '#ddd'; g.strokeRect((i % 10) * 150, Math.floor(i / 10) * 150, 140, 140); });
+window.done = true;
+</script></body></html>

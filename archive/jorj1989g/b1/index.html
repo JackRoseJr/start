@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="producer" content="Produced by Jack Orville Rose Jr">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#151817" />
+  <title>String Shapes</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="trainer" aria-label="String shape practice">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="String Shapes home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>STRING SHAPES</a>
+      <div class="string-control" aria-label="Number of strings">
+        <span class="control-label">STRINGS</span>
+        <button id="less" class="stepper" aria-label="Use fewer strings">−</button>
+        <output id="string-count" aria-live="polite">6</output>
+        <button id="more" class="stepper" aria-label="Use more strings">+</button>
+      </div>
+    </header>
+    <details class="settings-panel" id="settings-panel">
+      <summary><span class="settings-title">SETTINGS</span><span id="settings-preview" class="settings-preview">Fret patterns · 3 notes · frets 1–4</span></summary>
+      <div class="settings-content">
+    <div class="tuning-strip" role="group" aria-label="Tune each string"><span class="tuning-heading">TUNING</span><div id="tuning-controls" class="tuning-controls"></div></div>
+    <div class="setup-row">
+      <label class="practice-mode-control"><span>MODE</span><select id="practice-mode" aria-label="Practice mode"><option value="fret" selected>Fret patterns</option><option value="3nps">3 notes per string</option><option value="intervals">Intervals</option><option value="chords">Chords</option></select></label>
+      <label id="interval-key-control" class="interval-key-control" hidden><span>KEY</span><select id="interval-key" aria-label="Key"><option value="0" selected>C</option><option value="1">C♯ / D♭</option><option value="2">D</option><option value="3">D♯ / E♭</option><option value="4">E</option><option value="5">F</option><option value="6">F♯ / G♭</option><option value="7">G</option><option value="8">G♯ / A♭</option><option value="9">A</option><option value="10">A♯ / B♭</option><option value="11">B</option></select></label>
+      <label id="interval-swap-control" class="interval-swap-control" hidden><input id="interval-swap" type="checkbox"><span>STEPS ↔ NOTES · 4S</span></label>
+      <label id="note-count-control" class="note-count-control"><span>NOTES</span><select id="pattern-length" aria-label="Pattern length"><option value="2">2 notes</option><option value="3" selected>3 notes</option><option value="4">4 notes</option><option value="mixed">Mix 2–4 notes</option></select></label>
+      <label id="pattern-mode-control" class="pattern-mode-control"><span>RANGE</span><select id="pattern-mode" aria-label="Pattern range"><option value="full" selected>Full range</option><option value="simple">Simple shapes</option></select></label>
+      <label id="start-fret-control" class="fret-count-control"><span id="start-fret-label">START</span><select id="start-fret" aria-label="Starting fret"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option></select></label>
+      <label id="end-fret-control" class="fret-count-control"><span>END</span><select id="end-fret" aria-label="Ending fret"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option></select></label>
+      <div id="shape-mode-wrap" class="shape-mode-wrap" hidden>
+        <label for="shape-mode">SHAPES</label>
+        <select id="shape-mode" aria-label="Pattern layout"><option value="same">Same on every string</option><option value="different">Different per string</option></select>
+      </div>
+      <label class="color-theme-control"><span>COLORS</span><select id="color-theme" aria-label="Note color progression"><option value="lime-tide">Lime tide</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="forest">Forest</option><option value="berry">Berry</option><option value="ember">Ember</option><option value="glacier">Glacier</option><option value="earth">Earth</option><option value="mono">Monochrome</option></select></label>
+    </div>
+      </div>
+    </details>
+
+    <section class="practice" aria-live="polite">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT PATTERN</div>
+      <div id="sequence" class="sequence" aria-label="Pattern sequence"></div>
+      <div class="neck-scroll" aria-label="Fretboard, scroll horizontally for higher frets"><div id="neck-content" class="neck-content"><div id="fret-labels" class="fret-labels" aria-hidden="true"></div><div id="fretboard" class="fretboard" role="img" aria-label="Pattern positioned across the frets on selected strings"></div></div></div>
+      <div class="pattern-meta"><span id="note-caption">THREE NOTES</span><span class="meta-divider"></span><span id="string-caption">1 STRING</span></div>
+      <div class="pattern-nav"><button id="previous-pattern" class="pattern-step" aria-label="Previous pattern">← Prev</button><span id="pattern-progress" class="progress-counter">PATTERN 1 / 24</span><button id="next-pattern" class="pattern-step" aria-label="Next pattern">Next →</button></div>
+      <div class="pattern-log" aria-label="Pattern practice record">
+        <label class="practiced-control"><input id="pattern-practiced" type="checkbox"><span>Practiced</span></label>
+        <span id="practice-tally" class="practice-tally" aria-live="polite">0 practiced</span>
+        <textarea id="pattern-notes" rows="2" placeholder="Notes for this pattern…" aria-label="Notes for this pattern"></textarea>
+      </div>
+      <button id="next" class="next-button">New random pattern <span aria-hidden="true">↗</span></button>
+      <div class="timer-panel" aria-label="Timed practice">
+        <div class="timer-settings">
+          <label class="duration-control"><span>EVERY</span><input id="duration" type="number" min="1" max="600" step="1" value="10" aria-label="Seconds per pattern"><span>SEC</span></label>
+          <select id="advance-mode" aria-label="Pattern order"><option value="random">Random</option><option value="next">In order</option></select>
+          <button id="timer-toggle" class="timer-toggle">Start timer</button>
+        </div>
+        <div class="timer-status"><span id="timer-readout" aria-live="off">READY</span><div class="timer-track"><span id="timer-progress"></span></div></div>
+      </div>
+    </section>
+  </main>
+<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:0;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
+<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
+<script src="version.js"></script><script src="stamp-badge.js"></script>
+</body>
+</html>

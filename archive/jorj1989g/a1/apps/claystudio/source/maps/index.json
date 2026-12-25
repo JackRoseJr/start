@@ -1,0 +1,454 @@
+{
+ "maps": [
+  {
+   "id": "farm",
+   "name": "Farm",
+   "emoji": "\ud83d\ude9c",
+   "sky": "#6fb8ff",
+   "ground": "#7cc455",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "moon",
+   "name": "Moon",
+   "emoji": "\ud83c\udf15",
+   "sky": "#05061a",
+   "ground": "#bdbdbd",
+   "time": "night",
+   "weather": "stars"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen table",
+   "emoji": "\ud83c\udf7d\ufe0f",
+   "sky": "#f8e7c8",
+   "ground": "#c89060",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "pirate",
+   "name": "Pirate beach",
+   "emoji": "\ud83c\udff4\u200d\u2620\ufe0f",
+   "sky": "#57b6ff",
+   "ground": "#f0d79b",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "candy",
+   "name": "Candy land",
+   "emoji": "\ud83c\udf6d",
+   "sky": "#ffd1f0",
+   "ground": "#ffb6d9",
+   "time": "day",
+   "weather": "sparkles"
+  },
+  {
+   "id": "dino",
+   "name": "Dinosaur valley",
+   "emoji": "\ud83e\udd96",
+   "sky": "#ffd18a",
+   "ground": "#6faa3f",
+   "time": "morning",
+   "weather": "none"
+  },
+  {
+   "id": "castle",
+   "name": "Castle",
+   "emoji": "\ud83c\udff0",
+   "sky": "#7fbfff",
+   "ground": "#76b84f",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "city",
+   "name": "City street",
+   "emoji": "\ud83c\udfd9\ufe0f",
+   "sky": "#9fd0ff",
+   "ground": "#7d7d85",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "reef",
+   "name": "Underwater reef",
+   "emoji": "\ud83d\udc20",
+   "sky": "#1c6fb0",
+   "ground": "#e8d29a",
+   "time": "day",
+   "weather": "bubbles"
+  },
+  {
+   "id": "snowy",
+   "name": "Snowy mountain",
+   "emoji": "\ud83c\udfd4\ufe0f",
+   "sky": "#a9cdf0",
+   "ground": "#f4f8fb",
+   "time": "day",
+   "weather": "snow"
+  },
+  {
+   "id": "forest",
+   "name": "Forest",
+   "emoji": "\ud83c\udf32",
+   "sky": "#86c5ff",
+   "ground": "#4f8f3a",
+   "time": "day",
+   "weather": "leaves"
+  },
+  {
+   "id": "desert",
+   "name": "Desert",
+   "emoji": "\ud83c\udfdc\ufe0f",
+   "sky": "#ffbf6b",
+   "ground": "#eac27a",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "space",
+   "name": "Outer space",
+   "emoji": "\ud83d\ude80",
+   "sky": "#02030f",
+   "ground": "#6b4fa0",
+   "time": "night",
+   "weather": "stars"
+  },
+  {
+   "id": "jungle",
+   "name": "Jungle",
+   "emoji": "\ud83c\udf34",
+   "sky": "#8fd49a",
+   "ground": "#3f8f3a",
+   "time": "day",
+   "weather": "rain"
+  },
+  {
+   "id": "pond",
+   "name": "Duck pond",
+   "emoji": "\ud83e\udd86",
+   "sky": "#7ec8ff",
+   "ground": "#7cc455",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "park",
+   "name": "Park",
+   "emoji": "\ud83c\udf33",
+   "sky": "#7ec8ff",
+   "ground": "#86cc5c",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "spooky",
+   "name": "Spooky night",
+   "emoji": "\ud83c\udf83",
+   "sky": "#1b1035",
+   "ground": "#4b4a3a",
+   "time": "night",
+   "weather": "none"
+  },
+  {
+   "id": "arctic",
+   "name": "North Pole",
+   "emoji": "\ud83d\udc27",
+   "sky": "#b9dcff",
+   "ground": "#f4f8fb",
+   "time": "day",
+   "weather": "snow"
+  },
+  {
+   "id": "volcano",
+   "name": "Volcano island",
+   "emoji": "\ud83c\udf0b",
+   "sky": "#ff8a5c",
+   "ground": "#5a4036",
+   "time": "sunset",
+   "weather": "none"
+  },
+  {
+   "id": "camp",
+   "name": "Campsite",
+   "emoji": "\u26fa",
+   "sky": "#ff9e6e",
+   "ground": "#6ba84a",
+   "time": "sunset",
+   "weather": "none"
+  },
+  {
+   "id": "meadow",
+   "name": "Flower meadow",
+   "emoji": "\ud83c\udf3c",
+   "sky": "#8fd0ff",
+   "ground": "#9bd46a",
+   "time": "morning",
+   "weather": "leaves"
+  },
+  {
+   "id": "market",
+   "name": "Market square",
+   "emoji": "\ud83e\uddfa",
+   "sky": "#9fd0ff",
+   "ground": "#c9b49a",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "racetrack",
+   "name": "Race track",
+   "emoji": "\ud83c\udfc1",
+   "sky": "#9fd0ff",
+   "ground": "#5c5c64",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "airport",
+   "name": "Airport",
+   "emoji": "\ud83d\udeeb",
+   "sky": "#9fd0ff",
+   "ground": "#8a8a92",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "trainyard",
+   "name": "Train town",
+   "emoji": "\ud83d\ude82",
+   "sky": "#9fd0ff",
+   "ground": "#9a8f7a",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "bakery",
+   "name": "Bake shop",
+   "emoji": "\ud83e\uddc1",
+   "sky": "#fff0e0",
+   "ground": "#f2d2b0",
+   "time": "day",
+   "weather": "sparkles"
+  },
+  {
+   "id": "pizzeria",
+   "name": "Pizza party",
+   "emoji": "\ud83c\udf55",
+   "sky": "#ffe8c8",
+   "ground": "#c89060",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "sunset_beach",
+   "name": "Sunset beach",
+   "emoji": "\ud83c\udf05",
+   "sky": "#ff7a59",
+   "ground": "#f2cf95",
+   "time": "sunset",
+   "weather": "none"
+  },
+  {
+   "id": "cave",
+   "name": "Crystal cave",
+   "emoji": "\ud83d\udc8e",
+   "sky": "#140d24",
+   "ground": "#4a3d5c",
+   "time": "night",
+   "weather": "sparkles"
+  },
+  {
+   "id": "swamp",
+   "name": "Swamp",
+   "emoji": "\ud83d\udc38",
+   "sky": "#9fb58a",
+   "ground": "#5f7a3a",
+   "time": "morning",
+   "weather": "rain"
+  },
+  {
+   "id": "savanna",
+   "name": "Savanna",
+   "emoji": "\ud83e\udd81",
+   "sky": "#ffc27a",
+   "ground": "#d9c06a",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "ocean",
+   "name": "Open sea",
+   "emoji": "\ud83c\udf0a",
+   "sky": "#7ec8ff",
+   "ground": "#2f8fc4",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "sky",
+   "name": "Cloud kingdom",
+   "emoji": "\u2601\ufe0f",
+   "sky": "#8cc8ff",
+   "ground": "#ffffff",
+   "time": "day",
+   "weather": "sparkles"
+  },
+  {
+   "id": "toyroom",
+   "name": "Toy room",
+   "emoji": "\ud83e\uddf8",
+   "sky": "#ffe9b8",
+   "ground": "#86b7e8",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "school",
+   "name": "School yard",
+   "emoji": "\ud83c\udfeb",
+   "sky": "#9fd0ff",
+   "ground": "#86cc5c",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "garden",
+   "name": "Veggie garden",
+   "emoji": "\ud83e\udd55",
+   "sky": "#9fd0ff",
+   "ground": "#7a5a3a",
+   "time": "morning",
+   "weather": "none"
+  },
+  {
+   "id": "halloween",
+   "name": "Haunted house",
+   "emoji": "\ud83d\udc7b",
+   "sky": "#0f0a20",
+   "ground": "#3e3d33",
+   "time": "night",
+   "weather": "leaves"
+  },
+  {
+   "id": "winter_town",
+   "name": "Winter town",
+   "emoji": "\u2744\ufe0f",
+   "sky": "#b5c9e6",
+   "ground": "#f1f6fa",
+   "time": "sunset",
+   "weather": "snow"
+  },
+  {
+   "id": "mars",
+   "name": "Red planet",
+   "emoji": "\ud83d\udd34",
+   "sky": "#e8a070",
+   "ground": "#c4643a",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "ice_cave",
+   "name": "Ice cave",
+   "emoji": "\ud83e\uddca",
+   "sky": "#5a8fc0",
+   "ground": "#cfe8f6",
+   "time": "day",
+   "weather": "sparkles"
+  },
+  {
+   "id": "monster_land",
+   "name": "Monster land",
+   "emoji": "\ud83d\udc7e",
+   "sky": "#ff9ad6",
+   "ground": "#8a5bc4",
+   "time": "sunset",
+   "weather": "sparkles"
+  },
+  {
+   "id": "dragon_lair",
+   "name": "Dragon lair",
+   "emoji": "\ud83d\udc09",
+   "sky": "#ff8650",
+   "ground": "#6a5a4a",
+   "time": "sunset",
+   "weather": "none"
+  },
+  {
+   "id": "rainforest",
+   "name": "Rain forest",
+   "emoji": "\ud83c\udf27\ufe0f",
+   "sky": "#8fb8a8",
+   "ground": "#3c8a3a",
+   "time": "day",
+   "weather": "rain"
+  },
+  {
+   "id": "autumn",
+   "name": "Autumn woods",
+   "emoji": "\ud83c\udf42",
+   "sky": "#ffc78a",
+   "ground": "#c98a3a",
+   "time": "day",
+   "weather": "leaves"
+  },
+  {
+   "id": "stadium",
+   "name": "Ball field",
+   "emoji": "\u26bd",
+   "sky": "#9fd0ff",
+   "ground": "#5fbf4a",
+   "time": "day",
+   "weather": "none"
+  },
+  {
+   "id": "fair",
+   "name": "Funfair",
+   "emoji": "\ud83c\udfa1",
+   "sky": "#ff9e7a",
+   "ground": "#e0c69a",
+   "time": "sunset",
+   "weather": "sparkles"
+  },
+  {
+   "id": "night_city",
+   "name": "Night city",
+   "emoji": "\ud83c\udf03",
+   "sky": "#0c1030",
+   "ground": "#4a4a58",
+   "time": "night",
+   "weather": "none"
+  },
+  {
+   "id": "moon_base",
+   "name": "Moon base",
+   "emoji": "\ud83d\udef0\ufe0f",
+   "sky": "#000008",
+   "ground": "#c8c8cc",
+   "time": "night",
+   "weather": "stars"
+  },
+  {
+   "id": "lake",
+   "name": "Mountain lake",
+   "emoji": "\ud83c\udfde\ufe0f",
+   "sky": "#7ec8ff",
+   "ground": "#6aa84a",
+   "time": "morning",
+   "weather": "none"
+  },
+  {
+   "id": "empty",
+   "name": "Blank stage",
+   "emoji": "\u2b1c",
+   "sky": "#f6f1e8",
+   "ground": "#e8e2d6",
+   "time": "day",
+   "weather": "none"
+  }
+ ]
+}

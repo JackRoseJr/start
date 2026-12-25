@@ -1,0 +1,5 @@
+_site/
+__pycache__/
+assets/models/
+assets/pieces/
+assets/terrain/

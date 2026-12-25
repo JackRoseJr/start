@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="producer" content="Produced by Jack Orville Rose Jr">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animation Library</title>
+  <link rel="stylesheet" href="hub/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ANIMATION<span>LIBRARY</span></div>
+    <input id="search" class="search" type="search" placeholder="search apps" aria-label="Search apps">
+    <div class="count" id="count"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="library" aria-label="Apps">
+      <ul id="game-list" class="game-list"></ul>
+    </aside>
+
+    <main class="detail" id="detail" aria-live="polite"></main>
+  </div>
+
+  <footer class="updated" id="updated"></footer>
+
+  <script src="hub/version.js"></script>
+  <script src="hub/apps.js"></script>
+  <script src="hub/hub.js"></script>
+<div id="jorj-credit" style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483000;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:0;pointer-events:none;transition:opacity 1.5s;opacity:.9">Produced by Jack Orville Rose Jr</div>
+<script>setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.style.opacity=0},7000);setTimeout(function(){var e=document.getElementById("jorj-credit");if(e)e.remove()},9000);</script>
+</body>
+</html>

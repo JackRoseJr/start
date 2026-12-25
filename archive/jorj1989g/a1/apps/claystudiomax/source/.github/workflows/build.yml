@@ -1,0 +1,83 @@
+name: Build and deploy Clay Studio
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  BLENDER_VERSION: "4.2.3"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      blender: ${{ steps.models.outcome }}-${{ steps.maps.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender
+        id: install
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xz-utils libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6
+          MAJOR="${BLENDER_VERSION%.*}"
+          URL="https://download.blender.org/release/Blender${MAJOR}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          if curl -fsSL "$URL" -o /tmp/blender.tar.xz; then
+            mkdir -p "$HOME/blender"
+            tar -xf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+            echo "$HOME/blender" >> "$GITHUB_PATH"
+          else
+            echo "Could not download $URL, installing the Ubuntu Blender package instead"
+            sudo apt-get install -y blender
+          fi
+
+      # If a Blender step fails, the site still deploys with the built-in stand-in
+      # models, and the "Blender check" job at the end turns the run red.
+      - name: Build clay models with Blender
+        id: models
+        continue-on-error: true
+        run: blender --background --python-exit-code 1 --python tools/build_assets.py
+
+      - name: Build map scenes with Blender
+        id: maps
+        continue-on-error: true
+        run: blender --background --python-exit-code 1 --python tools/build_maps.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  blender-check:
+    name: Blender check
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail loudly if a Blender script had an error
+        run: |
+          echo "Blender result (models-maps): ${{ needs.build.outputs.blender }}"
+          if [ "${{ needs.build.outputs.blender }}" != "success-success" ]; then
+            echo "::error::A Blender script failed. The site was still published with the built-in stand-in models. Open the 'build' job above and read the 'Build clay models with Blender' and 'Build map scenes with Blender' steps for the error."
+            exit 1
+          fi

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clay Studio">
+<title>Clay Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+
+  <header id="top">
+    <button class="btn small" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i>↩️</i><b>Undo</b><span class="key">⌃Z</span></button>
+    <button class="btn small" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><i>↪️</i><b>Redo</b><span class="key">⌃Y</span></button>
+    <div id="title"><div id="modeName"></div><div id="projName"></div></div>
+    <button class="btn small" id="hideBtn" title="Hide all menus (H)" aria-label="Hide menus"><i>🙈</i><b>Hide</b><span class="key">H</span></button>
+    <button class="btn small" id="pauseBtn" title="Menu (Esc)" aria-label="Menu"><i>⏸️</i><b>Menu</b><span class="key">Esc</span></button>
+  </header>
+
+  <div id="bottom">
+    <div id="options" class="row"></div>
+    <div id="frames" class="row hidden"></div>
+    <div id="tools" class="row"></div>
+    <nav id="tabs">
+      <button class="tab" data-mode="make" title="Make (1)" aria-label="Make"><i>🖐️</i><b>Make</b><span class="key">1</span></button>
+      <button class="tab" data-mode="set" title="Set (2)" aria-label="Set"><i>🏞️</i><b>Set</b><span class="key">2</span></button>
+      <button class="tab" data-mode="animate" title="Animate (3)" aria-label="Animate"><i>🎬</i><b>Animate</b><span class="key">3</span></button>
+      <button class="tab" data-mode="share" title="Share (4)" aria-label="Share"><i>🎁</i><b>Share</b><span class="key">4</span></button>
+      <button class="tab" data-mode="d2" title="2D cartoons (5)" aria-label="2D cartoons"><i>✏️</i><b>2D</b><span class="key">5</span></button>
+      <button class="tab fold" id="foldBtn" title="Fold the tool bars away (C)" aria-label="Fold tool bars"><i>⌄</i><b>Less</b><span class="key">C</span></button>
+    </nav>
+  </div>
+
+  <div id="dpad" class="hidden" aria-label="Move pad">
+    <button data-v="0,0,0,1" class="pad tl" aria-label="Turn left" title="Turn left (Q)">↺<span class="key">Q</span></button>
+    <button data-v="0,1,0,0" class="pad tc" aria-label="Forward">▲</button>
+    <button data-v="0,0,0,-1" class="pad tr" aria-label="Turn right" title="Turn right (E)">↻<span class="key">E</span></button>
+    <button data-v="-1,0,0,0" class="pad ml" aria-label="Left">◀</button>
+    <button data-v="0,0,1,0" class="pad mc up" aria-label="Up" title="Up (Page Up)">⤒<span class="key">PgUp</span></button>
+    <button data-v="1,0,0,0" class="pad mr" aria-label="Right">▶</button>
+    <button data-v="0,0,-1,0" class="pad bl down" aria-label="Down" title="Down (Page Down)">⤓<span class="key">PgDn</span></button>
+    <button data-v="0,-1,0,0" class="pad bc" aria-label="Back">▼</button>
+  </div>
+  <button id="snap" class="hidden" aria-label="Snap a frame" title="Snap (R)"><span>📷</span><b>Snap</b><span class="count">0</span><span class="key">R</span></button>
+  <div id="sheet" class="hidden"><div class="sheet-card"><div class="sheet-head"><b id="sheetTitle"></b><button class="btn small" id="sheetClose"><i>✖️</i><b>Close</b></button></div><div id="sheetBody"></div></div></div>
+  <div id="toast" class="hidden"></div>
+  <div id="hand" class="hidden">👆</div>
+  <div id="bubble" class="hidden"></div>
+  <div id="playOverlay" class="hidden"><button class="btn big" id="stopPlay"><i>⏹️</i><b>Stop</b></button></div>
+  <button id="showUI" class="hidden" title="Show menus (H)" aria-label="Show menus"><i>👁️</i><b>Menus</b></button>
+  <div id="flash"></div>
+  <div id="busy" class="hidden"><div id="busyText">Working…</div></div>
+
+  <div id="start" class="panel hidden">
+    <div class="panel-card">
+      <h1><span class="mini"><i style="background:#ffd60a"></i><i style="background:#34c759"></i><i style="background:#007aff"></i></span>Clay Studio</h1>
+      <p class="sub">Make your own clay and brick movies!</p>
+      <div class="menu" id="startMenu"></div>
+      <div class="settings"><button class="toggle" id="startDemoToggle"><i>🎞️</i><span>Play a demo on the start page</span><span class="sw"></span></button>
+        <button class="toggle" id="startDemoPick"><i>🎬</i><span>Start-up demo: <b id="startDemoName">Surprise me</b></span><span class="chev">›</span></button></div>
+    </div>
+  </div>
+
+  <div id="pause" class="panel hidden">
+    <div class="panel-card">
+      <h1>⏸️ Paused</h1>
+      <p class="sub" id="pauseSub">Your movie is saved.</p>
+      <div class="menu" id="pauseMenu"></div>
+      <div class="settings" id="settingsList"><h2>Settings</h2></div>
+    </div>
+  </div>
+
+  <div id="splash" class="hidden">
+    <div class="cubes"><div class="cube"></div><div class="cube"></div><div class="cube"></div></div>
+    <div class="logo" id="logo"></div>
+    <div class="clapper"></div>
+    <div class="tapskip">Tap to start</div>
+  </div>
+
+  <div id="boot"><div class="boot-blob"></div><b>Clay Studio</b><div class="loadbar"></div></div>
+</div>
+
+<script>
+  // If the 3D engine is missing (vendor/ not downloaded yet) show a picture, not an error.
+  window.__clayTimer = setTimeout(function () {
+    if (window.__clayBooted) return;
+    var b = document.getElementById('boot');
+    b.innerHTML = '<div class="boot-blob"></div><b>Almost ready!</b><p>A grown-up needs to open this from a web page or a local web server.</p><button class="btn big" onclick="location.reload()"><i>🔄</i><b>Try again</b></button>';
+  }, 8000);
+</script>
+<script type="module" src="js/main.js" onerror="window.__clayTimer && (document.getElementById('boot').dataset.fail=1)"></script>
+</body>
+</html>

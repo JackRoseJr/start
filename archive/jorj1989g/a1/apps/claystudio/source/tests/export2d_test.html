@@ -1,0 +1,11 @@
+<!doctype html><html><head><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script></head><body><script type="module">
+import { makeAVI, makeFLV } from '../js/export.js';
+import { library2d } from '../js/lib2d.js';
+import { storyDemo } from '../js/demos2d.js';
+import { drawScene } from '../js/mode2d.js';
+const d = storyDemo(3, 'wide');
+const src = { count: d.frames.length, fps: 12, W: 640, H: 360, frames: d.frames, music: 'happy', voices: {},
+  render(i, g) { g.save(); g.scale(0.5, 0.5); drawScene(g, { ...d.frames[i], W: 1280, H: 720 }); g.restore(); } };
+async function b64(blob) { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let k = 0; k < u.length; k += 32768) s += String.fromCharCode.apply(null, u.subarray(k, k + 32768)); return btoa(s); }
+try { window.result = { avi: await b64(await makeAVI(null, null, src)), flv: await b64(await makeFLV(null, null, src)) }; } catch (e) { window.result = { error: String(e.stack || e) }; }
+</script></body></html>

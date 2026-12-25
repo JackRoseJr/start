@@ -1,0 +1,17 @@
+<!doctype html><html><head><script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}</script></head><body><script type="module">
+import { makeAVI, makeFLV } from '../js/export.js';
+// a fake app: the "stage" is a 2D canvas we paint a moving ball on
+const canvas = document.createElement('canvas'); canvas.width = 360; canvas.height = 640;
+const g = canvas.getContext('2d');
+let i = 0;
+const app = {
+  project: { speed: 'normal', music: 'happy', voices: {}, texts: [], frames: Array.from({ length: 24 }, (_, k) => ({ id: 'f' + k, poses: {}, sound: k === 3 ? 'boing' : undefined })) },
+  actors: new Map(), texts: { sync() {} },
+  stage: { canvas, setView() {}, dirty: false, render() { g.fillStyle = '#7cc455'; g.fillRect(0, 0, 360, 640); g.fillStyle = '#ff7b54'; g.beginPath(); g.arc(40 + i * 12, 120, 40, 0, 7); g.fill(); i++; } },
+};
+async function b64(blob) { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let k = 0; k < u.length; k += 32768) s += String.fromCharCode.apply(null, u.subarray(k, k + 32768)); return btoa(s); }
+try {
+  i = 0; const avi = await makeAVI(app); i = 0; const flv = await makeFLV(app);
+  window.result = { avi: await b64(avi), flv: await b64(flv) };
+} catch (e) { window.result = { error: String(e.stack || e) }; }
+</script></body></html>
