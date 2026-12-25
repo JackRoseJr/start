@@ -66,7 +66,7 @@
   #phone :is(.p-ml,.p-mr){position:absolute;top:10px;display:flex;flex-direction:column;gap:7px}#phone .p-ml{left:12px;align-items:flex-start}#phone .p-mr{right:12px;align-items:flex-end}
   #phone .p-ml .p-pill,#phone .p-mr .p-pill{min-width:44px;padding:0 8px;height:26px}
   /* The right stick sits inward of the diamond, where a controller has it */
-  #phone.p-two .p-right{flex-direction:row-reverse;align-items:flex-end;gap:14px}#phone.p-two .p-bumps{position:absolute;right:0;bottom:calc(100% + 8px)}#phone.p-two :is(.p-look,.p-aim){margin-bottom:0}
+  #phone.p-two .p-right{flex-direction:row-reverse;align-items:flex-end;gap:14px}#phone.p-two .p-bumps{position:absolute;right:0;bottom:calc(100% + 8px)}#phone.p-two .p-left .p-bumps:has(:nth-child(2)){right:auto;left:0}#phone.p-two :is(.p-look,.p-aim){margin-bottom:0}
 }
 /* In menus and on pages, the way back is a small tab on the very edge, where no page has anything to read. */
 #phone:not(.is-play) .p-mid{position:static;transform:none}#phone:not(.is-play) .p-ml{position:absolute;left:0;top:66%;bottom:auto;display:block}

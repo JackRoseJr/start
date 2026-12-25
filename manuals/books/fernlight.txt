@@ -1,0 +1,83 @@
+logo FERNLIGHT
+code fernlight
+band #f2c14e
+frame #28402f
+deep #101c15
+icon camera
+save The game saves by itself in this browser: your points, your assignments and the photographs in your field guide.
+= story Six Windows
+Somebody worked out how to open a window. It is not a big one. It is about as wide as a small electric crawler with a camera on a stick.
+There are six of them so far. One opens on a redwood forest in Montana, sixty-six million years ago, at five in the morning. One opens on a night that has lasted for weeks.
+You cannot stay. You cannot bring anything back. But the crawler is quiet, the card holds thirty-six frames, and there is a magazine that would very much like to see them.
+" "What should I look for?"
+" "Whatever it is doing when it thinks nobody is there."
+= quest Bring Back Pictures
+fig 1 right
+Ride the trail from one end to the other and photograph the animals you meet. When you get to the end, the picture desk looks at every frame.
+Good pictures earn points. Points open new places and better lenses.
+$ Nothing here can hurt you, and there is no clock. If you like a spot, stay.
+# Before You Start
++ map Where to?: The six places, youngest rock at the top and oldest at the bottom, the way you would find them in a cliff. Hell Creek is open from the start.
++ page Assignments: Each place has three. They are worth the most points.
++ book Field guide: One page for every species, with a space for each thing it does.
++ gears Settings: Picture quality, look speed, sound, and how much the camera sways.
+# Riding and Shooting
+controls
+& Drive along the trail: Let go and the crawler coasts to a stop.
+& Viewfinder: The view closes in and the display shows your settings. The square turns red when the picture is sharp.
+& Tap the hull: One soft knock and animals look up. It works a few times.
+& Take a fork: Turn toward the side trail as you reach it. It joins the main trail again farther on.
+## On a phone or tablet
+Swipe over the picture to look round. Camera stays up until you tap it again. Hold a phone sideways for the widest view.
+# Keeping Quiet
+Every animal has its own idea of how close is too close.
++ leaf Rolling: Most animals put up with it.
++ horn Hurrying: They hear you long before they see you.
++ moon Stopped: The quietest you can be. Shy animals come back if you wait.
+! Struthiomimus and Sinosauropteryx are the nervous ones. Stop early and let them come to you.
+# The Picture Desk
+fig 11
+Every frame is marked out of a hundred for six things.
+| Mark | What they want |
+| Focus | The eye should be sharp |
+| Size | Fill the frame, but not past the edges |
+| Framing | Leave room in the direction it is looking |
+| Clear view | No branches in front |
+| Light | Low sun, rim light, a good sky |
+| Moment | What it is doing |
+The best picture of each behavior goes into your field guide. A better one later takes its place.
+$ Moment counts for a lot. A sleeping animal is a nice picture. A fight is a cover.
+## The camera
+- **Aperture:** a low number, like f/4, blurs what is behind the animal. A high one keeps everything sharp.
+- **Exposure:** turn it down for a silhouette, up for an animal in shade.
+- **Focus lock:** focus on the animal, lock it, then move the frame.
+# The Six Places
+@ tree Hell Creek: 66 million years ago. Dawn in the redwoods, with mist on the ground.
+@ sun Morrison Plain: 152 million years ago. Midday, dry season, and the biggest animals of all.
+@ snow Yixian Lakes: 125 million years ago. Late autumn, first snow, and feathers on nearly everyone.
+@ wind Djadokhta Dunes: 75 million years ago. Evening, with dust in the air and one waterhole.
+@ wave Bahariya Tidelands: 95 million years ago. A warm sunset and something large in the shallows.
+@ constellation Prince Creek: 70 million years ago. The polar night, a moon, and the northern lights.
+# Who Lived There
+fig 0
+- **Tyrannosaurus:** comes out of the trees when it is ready. Wait for the call.
+- **Triceratops:** two of them have not settled an argument.
+- **Edmontosaurus:** a herd, a river and a long drink.
+- **Diplodocus:** back off. It will not fit up close.
+- **Brachiosaurus:** put the camera low and point it up.
+- **Stegosaurus:** get the plates against the light.
+- **Yutyrannus:** nine meters of feathers, usually in pairs.
+- **Velociraptor:** the size of a turkey, and it knows you are there.
+- **Citipati:** on its nest just off the trail. Go in very quietly.
+- **Spinosaurus:** watch the head. When it stops moving, be ready.
+- **Pachyrhinosaurus:** a herd out on the snow, under the aurora.
+The other nine are for you to find.
+# Is It Real?
+Mostly. Every animal here is known from fossils, and lived in the place and at the time where you meet it, or had a close cousin there. Their size and shape follow their skeletons.
+Where fossils kept skin or feathers, so does the game. Sinosauropteryx really was ginger with a striped tail. Psittacosaurus really was dark on top and pale below. Citipati really was found sitting on its nest.
+Voices, most colors and what they did all day are a careful guess.
+## Last words of advice
+- Look up. Two of the species never land.
+- Low sun is behind you half the time. Turn round and look at the other half.
+- Take the side trail. Somebody is usually asleep on it.
+- If the picture runs slowly, leave Picture quality on Automatic.

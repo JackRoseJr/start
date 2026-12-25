@@ -1,0 +1,25 @@
+FERNLIGHT
+Produced by Jack Orville Rose Jr
+
+The animals, plants, skies, places, voices, ambience, score, words and interface were
+made for this game. It also uses the work below. Nothing is loaded from other servers
+while you play.
+
+======================================================================
+THREE.JS (lib/three.js)
+3D graphics. Copyright three.js authors. MIT License, in lib/LICENSE-three.txt.
+https://threejs.org
+
+======================================================================
+TYPEFACES (fonts/)
+Gloock, SIL Open Font License 1.1, in fonts/OFL-Gloock.txt.
+Familjen Grotesk, SIL Open Font License 1.1, in fonts/OFL-FamiljenGrotesk.txt.
+
+======================================================================
+PHOTOGRAPHED GROUND, BARK, SNOW AND ROCK, AND SCANNED ROCKS AND LOGS
+(assets/tex/g_*, assets/tex/bark_*, assets/tex/water_n.jpg, assets/scan/)
+From Poly Haven, https://polyhaven.com, and ambientCG, https://ambientcg.com,
+released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+They come by way of Jack Orville Rose Jr's own games Cinderglaze and Wanderkith, and were
+retoned, combined and repacked for this one.
