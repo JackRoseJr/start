@@ -11,12 +11,14 @@ class Buf{ constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];} }
 class Curve{ constructor(p){this.c=new THREE.CatmullRomCurve3(p.map(q=>new V(...q)),false,'centripetal');} pts(n){return this.c.getSpacedPoints(n).map(q=>q.toArray());} }
 export class World{
   constructor(){ this.Curve=Curve; this.bufs={}; this.tp=[]; this.tn=[]; this.ts=[]; this.grid=new Map(); this.rails=[]; this.rgrid=new Map(); this.stamp=[]; this.sn=0;
-    this.M=new THREE.Matrix4(); this.pieces=[]; this.cur=-1; this.gaps=[]; this.items=[]; this.movers=[]; this.lights=[]; this.spawns=[]; this.glow=[]; this.kill=-12; this.surf=0; this.keys=[]; this.extra=[]; this.cams=[]; this.belts=[]; this.bumps=[]; }
+    this.M=new THREE.Matrix4(); this.pieces=[]; this.cur=-1; this.gaps=[]; this.items=[]; this.movers=[]; this.lights=[]; this.spawns=[]; this.glow=[]; this.kill=-12; this.surf=0; this.keys=[]; this.extra=[]; this.cams=[]; this.belts=[]; this.bumps=[]; this.fans=[]; this.turns=[]; this.tops=[]; this.grav=1; this.flip=0; this.set=-1; }
   // --- transforms
   at(x,y,z,ry,fn){ const s=this.M; this.M=s.clone().multiply(new THREE.Matrix4().makeRotationY(ry||0).setPosition(x,y,z)); fn(); this.M=s; }
   P(x,y,z){ return new V(x,y,z).applyMatrix4(this.M); }
   D(x,y,z){ return new V(x,y,z).transformDirection(this.M); }
-  buf(m){ return this.bufs[m]||(this.bufs[m]=new Buf()); }
+  buf(m){ const k=this.set<0?m:m+'@'+this.set; return this.bufs[k]||(this.bufs[k]=new Buf()); }
+  // geometry that is only there before (0) or after (1) the dream changes
+  when(n,fn){ const o=this.set; this.set=n; fn(); this.set=o; }
   piece(name,fn){ const old=this.cur; this.cur=this.pieces.length; this.pieces.push({name,parts:[],owner:-1,best:0}); const marks={}; for(const k in this.bufs)marks[k]=this.bufs[k].c.length;
     fn(); const pc=this.pieces[this.cur]; for(const k in this.bufs){const a=marks[k]||0,b=this.bufs[k].c.length; if(b>a)pc.parts.push([k,a,b]);} this.cur=old; return pc; }
   // --- low level: polygon (convex) with per vertex normal
@@ -32,13 +34,13 @@ export class World{
     if(o.solid!==false)this.cpoly(pts,nrm,o.s); }
   cpoly(pts,nrm,s){ for(let k=1;k<pts.length-1;k++){ const N=Array.isArray(nrm)?nrm:null; this.tri(pts[0],pts[k],pts[k+1],N?N[0]:nrm,N?N[k]:nrm,N?N[k+1]:nrm,s); } }
   tri(a,b,c,na,nb,nc,s){ const g=new V().subVectors(b,a).cross(new V().subVectors(c,a)); if(g.lengthSq()<1e-9)return; if(g.dot(na)+g.dot(nb)+g.dot(nc)<0){let t=b;b=c;c=t;t=nb;nb=nc;nc=t;}
-    const id=this.ts.length; this.tp.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z); this.tn.push(na.x,na.y,na.z,nb.x,nb.y,nb.z,nc.x,nc.y,nc.z); this.ts.push({s:s||this.surf,pc:this.cur}); this.stamp.push(0);
+    const id=this.ts.length; this.tp.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z); this.tn.push(na.x,na.y,na.z,nb.x,nb.y,nb.z,nc.x,nc.y,nc.z); this.ts.push({s:s||this.surf,pc:this.cur}); this.tw=this.tw||[]; this.tw.push(this.set); this.stamp.push(0);
     const x0=Math.floor(Math.min(a.x,b.x,c.x)/CELL),x1=Math.floor(Math.max(a.x,b.x,c.x)/CELL),z0=Math.floor(Math.min(a.z,b.z,c.z)/CELL),z1=Math.floor(Math.max(a.z,b.z,c.z)/CELL);
     for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const k=x*4096+z;let l=this.grid.get(k);if(!l)this.grid.set(k,l=[]);l.push(id);} }
   // ray o + d*t, t in (0,max). d must be unit. Back faces are ignored.
   ray(ox,oy,oz,dx,dy,dz,max,out){ const S=++this.sn,tp=this.tp; let best=max,id=-1,bu=0,bv=0; const ex=ox+dx*max,ez=oz+dz*max;
     const x0=Math.floor(Math.min(ox,ex)/CELL),x1=Math.floor(Math.max(ox,ex)/CELL),z0=Math.floor(Math.min(oz,ez)/CELL),z1=Math.floor(Math.max(oz,ez)/CELL);
-    for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){ const l=this.grid.get(x*4096+z); if(!l)continue; for(let q=0;q<l.length;q++){ const t=l[q]; if(this.stamp[t]===S)continue; this.stamp[t]=S; const i=t*9;
+    for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){ const l=this.grid.get(x*4096+z); if(!l)continue; for(let q=0;q<l.length;q++){ const t=l[q]; if(this.stamp[t]===S)continue; this.stamp[t]=S; if(this.tw[t]>=0&&this.tw[t]!==this.flip)continue; const i=t*9;
       const ax=tp[i],ay=tp[i+1],az=tp[i+2],e1x=tp[i+3]-ax,e1y=tp[i+4]-ay,e1z=tp[i+5]-az,e2x=tp[i+6]-ax,e2y=tp[i+7]-ay,e2z=tp[i+8]-az;
       const px=dy*e2z-dz*e2y,py=dz*e2x-dx*e2z,pz=dx*e2y-dy*e2x,det=e1x*px+e1y*py+e1z*pz; if(det<1e-7)continue; const inv=1/det;
       const tx=ox-ax,ty=oy-ay,tz=oz-az; const u=(tx*px+ty*py+tz*pz)*inv; if(u<-1e-4||u>1.0001)continue; const qx=ty*e1z-tz*e1y,qy=tz*e1x-tx*e1z,qz=tx*e1y-ty*e1x; const v=(dx*qx+dy*qy+dz*qz)*inv; if(v<-1e-4||u+v>1.0001)continue;
@@ -50,11 +52,11 @@ export class World{
     if(o.tube!==false)this.tube(pts,o.r||.07,{m:o.m||'steel',c:o.c});
     if(o.posts!==false&&o.tube!==false){ const y0=o.base===undefined?0:o.base; for(let i=0;i<w.length;i++){const p=pts[i]; if(p[1]>y0+.15)this.tube([[p[0],y0,p[2]],[p[0],p[1],p[2]]],(o.r||.07)*.8,{m:o.m||'steel',c:o.c});} } }
   railW(w,o,inn){ const seg=[]; let L=0; for(let i=0;i<w.length-1;i++){const d=new V().subVectors(w[i+1],w[i]);const l=d.length(); if(l<1e-4)continue; seg.push({a:w[i],d:d.multiplyScalar(1/l),l,s:L});L+=l;}
-    const r={seg,L,loop:!!o.loop,name:o.name,k:o.kind||'metal',inn,inns:o.inns,pc:this.cur,id:this.rails.length,tag:o.tag}; this.rails.push(r);
+    const r={seg,L,loop:!!o.loop,name:o.name,k:o.kind||'metal',inn,inns:o.inns,pc:this.cur,id:this.rails.length,tag:o.tag,w:this.set}; this.rails.push(r);
     seg.forEach((s,j)=>{ const b={x:s.a.x+s.d.x*s.l,z:s.a.z+s.d.z*s.l}; const x0=Math.floor((Math.min(s.a.x,b.x)-1)/CELL),x1=Math.floor((Math.max(s.a.x,b.x)+1)/CELL),z0=Math.floor((Math.min(s.a.z,b.z)-1)/CELL),z1=Math.floor((Math.max(s.a.z,b.z)+1)/CELL);
       for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const k=x*4096+z;let l=this.rgrid.get(k);if(!l)this.rgrid.set(k,l=[]);l.push([r,j]);} }); return r; }
   nearRail(p,maxd){ const l=this.rgrid.get(Math.floor(p.x/CELL)*4096+Math.floor(p.z/CELL)); if(!l)return null; let best=maxd,res=null;
-    for(const [r,j] of l){ const s=r.seg[j]; const t=Math.max(0,Math.min(s.l,(p.x-s.a.x)*s.d.x+(p.y-s.a.y)*s.d.y+(p.z-s.a.z)*s.d.z)); const x=s.a.x+s.d.x*t,y=s.a.y+s.d.y*t,z=s.a.z+s.d.z*t; const dy=p.y-y; if(dy<-.75||dy>1.0)continue;
+    for(const [r,j] of l){ if(r.w>=0&&r.w!==this.flip)continue; const s=r.seg[j]; const t=Math.max(0,Math.min(s.l,(p.x-s.a.x)*s.d.x+(p.y-s.a.y)*s.d.y+(p.z-s.a.z)*s.d.z)); const x=s.a.x+s.d.x*t,y=s.a.y+s.d.y*t,z=s.a.z+s.d.z*t; const dy=p.y-y; if(dy<-.75||dy>1.0)continue;
       const d=Math.hypot(p.x-x,(p.y-y)*.6,p.z-z); if(d<best){best=d;res={r,j,s:s.s+t,d};} } return res; }
   // --- shapes
   tube(pts,r,o={}){ const m=o.m||'steel',N=o.n||10; for(let i=0;i<pts.length-1;i++){ const a=this.P(...pts[i]),b=this.P(...pts[i+1]); const d=new V().subVectors(b,a).normalize(); const s=Math.abs(d.y)>.9?new V(1,0,0):new V(0,1,0); const u=new V().crossVectors(d,s).normalize(),w=new V().crossVectors(d,u); const L=a.distanceTo(b); let prev=null;
@@ -65,7 +67,7 @@ export class World{
       if(prev)for(let i=0;i<N;i++){const a=prev[i],b=prev[i+1],q=row[i+1],d=row[i]; if(j===1&&top===0)this.poly([a,q,d].map(t=>t.p),[a,q,d].map(t=>t.n),{...o,solid:false,uv:[a.u,q.u,d.u]}); else this.poly([a,b,q,d].map(t=>t.p),[a,b,q,d].map(t=>t.n),{...o,solid:false,uv:[a.u,b.u,q.u,d.u]});} prev=row; }
     if(o.solid)this.prism(x,y-ry,z,Math.max(rx,rz)*.8,ry*1.8,12); }
   // surface of revolution. pts: [r,y] from bottom to top
-  lathe(x,y,z,pts,o={}){ const N=o.n||32; const nm=[]; for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)]; const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1; nm.push([dy/l,-dx/l]);} let len=0;
+  lathe(x,y,z,pts,o={}){ if(pts.length>1&&Math.max(...pts.map(q=>q[1]))-Math.min(...pts.map(q=>q[1]))<.08&&pts[pts.length-1][0]>pts[0][0])pts=[...pts].reverse(); /* flat discs face up */ const N=o.n||32; const nm=[]; for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)]; const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1; nm.push([dy/l,-dx/l]);} let len=0;
     for(let j=0;j<pts.length-1;j++){ const a=pts[j],b=pts[j+1]; const l=Math.hypot(b[0]-a[0],b[1]-a[1]); let na=nm[j],nb=nm[j+1]; if(o.flat||l>(o.hard||1e9)){const q=[(b[1]-a[1])/l,-(b[0]-a[0])/l];na=q;nb=q;}
       for(let i=0;i<N;i++){const t0=i/N*Math.PI*2,t1=(i+1)/N*Math.PI*2; const f=(q,t)=>this.P(x+q[0]*Math.cos(t),y+q[1],z+q[0]*Math.sin(t)),g=(q,t)=>this.D(q[0]*Math.cos(t),q[1],q[0]*Math.sin(t)); const R=Math.max(a[0],b[0]);
         const P=[f(a,t0),f(a,t1),f(b,t1),f(b,t0)],Q=[g(na,t0),g(na,t1),g(nb,t1),g(nb,t0)],U=[[t0*R,len],[t1*R,len],[t1*R,len+l],[t0*R,len+l]]; if(a[0]<1e-4)this.poly([P[0],P[2],P[3]],[Q[0],Q[2],Q[3]],{...o,solid:false,uv:[U[0],U[2],U[3]]});else if(b[0]<1e-4)this.poly([P[0],P[1],P[2]],[Q[0],Q[1],Q[2]],{...o,solid:false,uv:[U[0],U[1],U[2]]});else this.poly(P,Q,{...o,solid:false,uv:U}); } len+=l; }
@@ -119,7 +121,7 @@ export class World{
   bulb(x,y,z,r,c,i=3){ const p=this.P(x,y,z); this.glow.push({p,r,c,i}); }
   pane(x,y,z,w,h,ry,c,i=2){ this.extra.push({t:'pane',p:this.P(x,y,z),w,h,ry,c,i}); }
   shaft(x,y,z,tx,ty,tz,r0,r1,c,a){ this.extra.push({t:'shaft',a:this.P(x,y,z),b:this.P(tx,ty,tz),r0,r1,c,o:a}); }
-  item(k,x,y,z,o={}){ this.items.push({k,p:this.P(x,y,z),...o}); }
+  item(k,x,y,z,o={}){ this.items.push({k,p:this.P(x,y,z),w:this.set,...o}); }
   start(x,y,z,a){ this.spawns.push({p:this.P(x,y,z),a}); }
   gap(n,pts,a,b,two=true){ this.gaps.push({n,pts,a,b,two}); }
   // full pipe lying along local z, its lowest line at y. Ride in from either end
@@ -128,6 +130,13 @@ export class World{
         for(const s of [-1,1])if(Math.cos((a+b)/2)<.96)this.poly([p(a,s*Z,r),p(b,s*Z,r),p(b,s*Z,R2),p(a,s*Z,R2)],this.D(0,0,s),{...o,m:o.mo||o.m,c:o.co===undefined?o.c:o.co,solid:false}); } })); }
   // moving belt: carries riders along local -z
   belt(x,y,z,w,len,o={}){ this.at(x,y,z,o.ry||0,()=>this.piece(o.name||'Belt',()=>{ const id=20+this.belts.length,sp=o.sp||4.5; const d=this.D(0,0,-1); this.belts.push({x:d.x*sp,z:d.z*sp}); const h=o.h||.5,X=w/2,Z=len/2; this.poly([this.P(-X,h,Z),this.P(X,h,Z),this.P(X,h,-Z),this.P(-X,h,-Z)],this.D(0,1,0),{m:'belt',s:id,uv:[[0,0],[4,0],[4,len],[0,len]]}); for(const s of [-1,1]){this.box(s*(X+.2),0,0,.4,h+.16,len,{m:'steel',rail:'z',name:o.rn||'Belt edge',tag:o.tag,solid:false,bevel:.06});} for(const s of [-1,1])this.poly([this.P(-X,0,s*Z),this.P(X,0,s*Z),this.P(X,h,s*Z),this.P(-X,h,s*Z)],this.D(0,0,s),{m:'steel'}); for(const s of [-1,1])this.cpoly([this.P(s*(X+.4),0,-Z),this.P(s*(X+.4),0,Z),this.P(s*(X+.4),h,Z),this.P(s*(X+.4),h,-Z)],this.D(s,0,0)); })); }
+  // an updraft: a round column of rising air
+  fan(x,z,r,h,pw=34,o={}){ this.fans.push({p:this.P(x,o.y||0,z),r,h,pw,w:this.set,c:o.c||0xffffff}); this.lathe(x,o.y||0,z,[[r*1.05,0],[r*1.05,.1],[r*.92,.14],[r*.9,.05]],{m:o.m||'brass',solid:false}); }
+  // a trampoline: whoever lands on it goes up again
+  tramp(x,y,z,w,d,o={}){ this.at(x,y,z,o.ry||0,()=>this.piece(o.name||'Trampoline',()=>{ const h=o.h||.5,X=w/2,Z=d/2,p=(a,q,c)=>this.P(a,q,c); this.poly([p(-X,h,-Z),p(X,h,-Z),p(X,h,Z),p(-X,h,Z)],this.D(0,1,0),{m:o.m||'canvas',c:o.c||0x3f7fd0,s:13}); for(const s of [-1,1]){this.box(s*(X+.2),0,0,.4,h+.12,d+.8,{m:o.me||'felt',c:o.ce||0xf4f0e6,solid:false,bevel:.12});this.box(0,0,s*(Z+.2),w+.8,h+.12,.4,{m:o.me||'felt',c:o.ce||0xf4f0e6,solid:false,bevel:.12});} for(const [a,b] of [[[-X,-Z],[X,-Z]],[[X,-Z],[X,Z]],[[X,Z],[-X,Z]],[[-X,Z],[-X,-Z]]]){const nx=(a[0]+b[0])/2?Math.sign(a[0]+b[0]):0,nz=(a[1]+b[1])/2?Math.sign(a[1]+b[1]):0;this.cpoly([p(a[0],0,a[1]),p(b[0],0,b[1]),p(b[0],h,b[1]),p(a[0],h,a[1])],this.D(nx,0,nz),13);} })); }
+  // a turning floor: riders are carried round. draw(b) builds what turns, around 0,0
+  turn(x,y,z,r,h,om,draw,o={}){ const c=this.P(x,y,z),id=60+this.tops.length; this.tops.push({x:c.x,z:c.z,om}); this.piece(o.name||'Turntable',()=>{ this.prism(x,y,z,r,h,28,{s:id,rail:o.rail===false?0:(o.rn||o.name||'Turntable rim'),kind:o.kind||'metal',tag:o.tag}); }); this.turns.push({p:c,om,draw,w:this.set}); }
+  gear(x,y,z,r,h,om,o={}){ const n=Math.round(r*3.2),m=o.m||'brass',c=o.c; this.turn(x,y,z,r,h,om,b=>{ b.cyl(0,0,0,r*.93,h,{m,c,bevel:.06,n:44,solid:false}); for(let i=0;i<n;i++){const t=i/n*Math.PI*2;b.box(Math.cos(t)*r*.97,0,Math.sin(t)*r*.97,r*.16,h*.96,Math.PI*r/n*.95,{m,c,ry:-t,bevel:.05,solid:false});} b.lathe(0,h+.001,0,[[r*.8,0],[r*.74,.05],[r*.7,0]],{m:o.m2||'copper',solid:false,n:44}); b.cyl(0,h,0,r*.16,.14,{m:'steel',solid:false}); for(let i=0;i<5;i++){const t=i/5*Math.PI*2;b.lathe(Math.cos(t)*r*.45,h+.004,Math.sin(t)*r*.45,[[0,0],[r*.13,.001]],{m:'plastic',c:0x1c140c,solid:false,n:20});} },{name:o.name||'Gear',tag:o.tag}); }
   bumper(x,z,r,c,o={}){ const y=o.y||0,h=o.h||1.5; this.bumps.push({p:this.P(x,y,z),r,h,c,i:this.bumps.length}); this.lathe(x,y,z,[[r*1.05,0],[r*1.05,.12],[r*.72,.3],[r*.66,h*.62]],{m:'lacquer',c:0xf6f2e8,solid:false}); }
   // --- travel props
   suitcase(x,y,z,w,h,d,c,o={}){ this.box(x,y,z,w,h,d,{m:'leather',c,bevel:.16,ry:o.ry,rail:o.rail===undefined?true:o.rail,name:o.name||'Suitcase',tag:o.tag}); this.at(x,y,z,o.ry||0,()=>{ for(const s of [-1,1]){this.box(s*w*.3,-.005,0,.34,h+.025,d+.025,{m:'leather',c:o.s||0x4a2c1a,bevel:.02,solid:false});for(const q of [-1,1])this.box(s*w*.3,h*.5,q*(d/2+.02),.42,.42,.05,{m:'brass',bevel:.02,solid:false});} for(const q of [-1,1])for(const s of [-1,1])for(const t of [0,h-.3])this.box(s*(w/2-.13),t,q*(d/2-.13),.34,.32,.34,{m:'brass',bevel:.08,solid:false}); }); }
@@ -152,6 +161,6 @@ export class World{
   // room: four inward walls
   walls(x0,z0,x1,z1,y,h,o={}){ const f=(a,b,n)=>this.poly([this.P(a[0],y,a[1]),this.P(b[0],y,b[1]),this.P(b[0],y+h,b[1]),this.P(a[0],y+h,a[1])],this.D(...n),o); f([x0,z0],[x1,z0],[0,0,1]);f([x0,z1],[x1,z1],[0,0,-1]);f([x0,z0],[x0,z1],[1,0,0]);f([x1,z0],[x1,z1],[-1,0,0]); }
   // --- finish: meshes
-  meshes(tex){ const g=new THREE.Group(); this.meshOf={}; for(const m in this.bufs){ const b=this.bufs[m],geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3)); geo.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3)); geo.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2)); geo.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3)); geo.setIndex(b.i); const me=new THREE.Mesh(geo,tex.get(m)); me.castShadow=m!=='glass'; me.receiveShadow=true; me.name=m; if(m==='glass')me.renderOrder=3; g.add(me); this.meshOf[m]=me; } return g; }
+  meshes(tex){ const g=new THREE.Group(); this.meshOf={}; for(const m in this.bufs){ const b=this.bufs[m],geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3)); geo.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3)); geo.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2)); geo.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3)); geo.setIndex(b.i); const [mn,mw]=m.split('@'); const me=new THREE.Mesh(geo,tex.get(mn)); me.userData.w=mw===undefined?-1:+mw; me.castShadow=mn!=='glass'; me.receiveShadow=true; me.name=m; if(mn==='glass')me.renderOrder=3; g.add(me); this.meshOf[m]=me; } return g; }
   tint(pc,color){ const c=new THREE.Color(color); for(const [m,a,b] of pc.parts){ const at=this.meshOf[m].geometry.attributes.color,src=this.bufs[m].c; for(let i=a;i<b;i+=3){ const k=color===null?1:0; at.array[i]=k?src[i]:c.r*(.55+.45*src[i]); at.array[i+1]=k?src[i+1]:c.g*(.55+.45*src[i+1]); at.array[i+2]=k?src[i+2]:c.b*(.55+.45*src[i+2]); } at.needsUpdate=true; } }
 }

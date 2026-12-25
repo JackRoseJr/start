@@ -38,7 +38,9 @@ export const PLUSH=[
 export const STATS=['Pop','Speed','Air','Balance','Spin'];
 export const DECKS=[{n:'Ice lolly stick',a:'#e9c48f',b:'#c44a3a',g:'stick',need:0},{n:'School ruler',a:'#f0c94a',b:'#2a2a2a',g:'ruler',need:0},{n:'Gingham',a:'#f6f6f6',b:'#d0344a',g:'gingham',need:3},{n:'Biscuit tin',a:'#254b8f',b:'#f2d38a',g:'tin',need:6},
  {n:'Night sky',a:'#1b2350',b:'#f5ecb0',g:'stars',need:10},{n:'Zigzag knit',a:'#2f7d6b',b:'#f3efe2',g:'zigzag',need:14},{n:'Watermelon',a:'#e4485a',b:'#2f8f46',g:'melon',need:19},{n:'Patchwork',a:'#d98a3d',b:'#5b78b8',g:'patch',need:24},{n:'Gold leaf',a:'#e3ac3a',b:'#fff1bd',g:'gold',need:32},
- {n:'Luggage tag',a:'#e8d2a6',b:'#c8402c',g:'tag',need:0,g2:1},{n:'Tartan blanket',a:'#7a2434',b:'#24544a',g:'tartan',need:0,g2:1},{n:'Departure board',a:'#15181c',b:'#ffcd2e',g:'board',need:0,g2:1},{n:'Railway map',a:'#f4f4ee',b:'#d8233e',g:'map',need:0,g2:1}];
+ {n:'Luggage tag',a:'#e8d2a6',b:'#c8402c',g:'tag',need:0,g2:1},{n:'Tartan blanket',a:'#7a2434',b:'#24544a',g:'tartan',need:0,g2:1},{n:'Departure board',a:'#15181c',b:'#ffcd2e',g:'board',need:0,g2:1},{n:'Railway map',a:'#f4f4ee',b:'#d8233e',g:'map',need:0,g2:1},
+ {n:'Counting sheep',a:'#8fc4ee',b:'#ffffff',g:'sheep',need:0,g3:'cloud'},{n:'Clockwork',a:'#3a2a1c',b:'#e0a84a',g:'cogs',need:0,g3:'clock'},{n:'Honeycomb',a:'#f2a81e',b:'#8a4a10',g:'hex',need:0,g3:'honey'},{n:'Paper cut-outs',a:'#f4eedc',b:'#d8432e',g:'paper',need:0,g3:'popup'},
+ {n:'Dark side',a:'#1c1f2a',b:'#c8ccd8',g:'moon',need:0,g3:'moon'},{n:'Bubbles',a:'#1a6f8a',b:'#bff0f4',g:'bubble',need:0,g3:'deep'},{n:'Wrong way up',a:'#e8486f',b:'#f8f4ea',g:'arrow',need:0,g3:'upside'},{n:'Good morning',a:'#ffb13a',b:'#fff2c8',g:'sun',need:0,g3:'morning'}];
 export const PRICE=[0,0,400,700,1100,1600,2200,3000,6000,300,900,1800,3600];
 export const TRUCKS=[{n:'Loose',turn:1.2,bal:-.8},{n:'Medium',turn:1,bal:0},{n:'Tight',turn:.8,bal:.9}];
 export const WHEELS=['#f4f1ea','#e0374a','#2f8fd6','#ffcf33','#37b38a','#f08a2c','#8c5bd0','#22252b'];

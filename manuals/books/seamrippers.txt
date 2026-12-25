@@ -101,15 +101,50 @@ fig 12
 - **Tilt**, a competition inside a pinball machine.
 - **The greenhouse**, home of a slow snail.
 - **The night train**, the last competition before home.
+= story Sleepwalking
+They made it home on the last train, tired, damp and very proud of themselves. Somebody tucked them in.
+That should have been the end of it. But a toy that has skated all day keeps skating after it shuts its eyes, and twelve plush were asleep in one bed.
+Whose dream is it? It depends who snores first.
+# The Third Game
+fig 18
+Choose Seamrippers 3: Sleepwalking on the title screen. Every place in it is a dream. The riders and the controls are the same, and it keeps its own goals and progress.
+## Change the dream
+Each of the five career dreams has three night lights shaped like a moon. Skate past all three and the dream changes under you, with no stop and no loading. New ramps and rails appear, and some old ones go.
+$ Some feathers, stars and rails are only there after the change. Others are only there before it.
+## Ten goals
+Three scores, a combo, five dream feathers, a job, three special rails, a flip trick across a gap, the three night lights, and three hidden stars with a present.
+$ Every hidden star is a stat point for all your plush. Every present is a new board. More special tricks open at six goals and at fourteen.
+## New moves
++ star Glide: Hold up and ollie while you are in the air. You hang from your blanket and come down slowly. Steer with left and right.
++ star Revert: Spin just as you come down a ramp. The combo carries on, so go straight into a manual.
++ star Rising air: Ride into it and it lifts you. Glide out of the top to go further.
++ star Bouncers: Mattresses, pillows and jellyfish throw you up. Hold ollie to go higher.
++ star Turning gears: They carry you round. Jump off with the turn for more speed.
+## The Dreams
+fig 22
+- **Pillow clouds**, where night falls and a rainbow comes out.
+- **Inside the clock**, with gears to ride and a pendulum to mind.
+- **Honeycomb hall**, a very sticky competition.
+- **The pop-up book**, where the page turns and a castle stands up.
+- **Moon yard**, at half your weight.
+- **The deep end**, a competition with bubbles and jellyfish.
+- **Upside-down house**, which does not stay that way.
+- **Good morning**, the last competition before the alarm.
+## Ghost race and dream relay
+fig 26
++ star Ghost race: Skate beside a blue copy of your own best single session. Beat its score and you become the ghost.
++ star Dream relay: Three dreams, forty-five seconds in each, one total.
 # Making Things
+The second and third games both have a plush maker and a room builder.
 ## Plush maker
 fig 16
 Pick one of eleven animals, dye the fur, choose a pattern, eyes and clothes, and share out twenty-six stat points. You can keep four.
 ## Room builder
 fig 17
-Three rooms of your own, eighty squares each and seven styles. Click a square, then click again to place the piece. Arrows move, {Space} places, {R} turns, {X} removes, {Q} and {E} change the piece. Skate a room in free skate, a single session or with two players.
+Three rooms of your own, eighty squares each. There are ten styles, the moon among them, and pieces such as trampolines, rising air and turning gears. Click a square, then click again to place the piece. Arrows move, {Space} places, {R} turns, {X} removes, {Q} and {E} change the piece. Skate a room in free skate, a single session or with two players.
 # Hints
 - The meter drains slowly while you are not in a combo, so keep moving.
 - The tape measure in the sewing room is one very long rail.
 - Watch the replay of a good run. It has slow motion and two cameras.
 - Tight trucks balance better. Loose ones turn faster.
+- In the third game, look up. The best things in a dream are usually over your head.

@@ -2,7 +2,7 @@
 
 Produced by Jack Orville Rose Jr.
 
-Two original plush skateboarding games, Seamrippers and Seamrippers 2: Lost Luggage, in the style of late 1990s skateboarding games. Their riders, places, boards, special tricks, story, nine songs and every sound were made for them: the plush are sculpted and given fur in code, the surfaces are painted by the graphics card when a level loads, and the music is synthesised while you play. It is not connected with any skater, brand or other skateboarding game.
+Three original plush skateboarding games, Seamrippers, Seamrippers 2: Lost Luggage and Seamrippers 3: Sleepwalking, in the style of late 1990s skateboarding games. Their riders, places, boards, special tricks, story, thirteen songs and every sound were made for them: the plush are sculpted and given fur in code, the surfaces are painted by the graphics card when a level loads, and the music is synthesised while you play. It is not connected with any skater, brand or other skateboarding game.
 
 It loads nothing from outside.
 

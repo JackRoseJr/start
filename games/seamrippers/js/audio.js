@@ -9,7 +9,11 @@ const TRACKS=[
  {n:'Not on this carousel',bpm:172,root:42,ch:[0,5,3,7,0,5,10,7],ld:[7,10,12,-1,10,7,5,-1,3,5,7,-1,10,-1,5,3],dr:'punk',lead:'square',g:2},
  {n:'Left luggage',bpm:98,root:41,ch:[0,0,3,5,0,0,7,3],ld:[0,3,-1,7,-1,10,7,-1,12,-1,10,7,-1,5,3,-1],dr:'funk',lead:'tri',g:2},
  {n:'Mind the gap',bpm:88,root:39,ch:[0,3,0,1,0,3,6,1],ld:[12,-1,-1,10,-1,7,-1,-1,8,-1,7,-1,3,-1,-1,1],dr:'hop',lead:'saw',g:2},
- {n:'Last stop, home',bpm:160,root:43,ch:[0,9,5,7,0,4,5,7],ld:[4,7,12,11,9,-1,7,-1,5,9,12,14,16,-1,12,-1],dr:'ska',lead:'square',g:2}];
+ {n:'Last stop, home',bpm:160,root:43,ch:[0,9,5,7,0,4,5,7],ld:[4,7,12,11,9,-1,7,-1,5,9,12,14,16,-1,12,-1],dr:'ska',lead:'square',g:2},
+ {n:'Forty winks',bpm:84,root:41,ch:[0,7,5,3,0,7,8,10],ld:[12,-1,-1,14,15,-1,12,-1,10,-1,-1,7,8,-1,7,-1],dr:'hop',lead:'tri',g:3},
+ {n:'Sheep number nine',bpm:180,root:44,ch:[0,3,8,10,0,3,5,7],ld:[0,3,7,12,10,12,15,-1,14,12,10,7,8,-1,7,-1],dr:'punk',lead:'tri',g:3},
+ {n:'Tick, tock, repeat',bpm:112,root:40,ch:[0,0,5,0,3,3,7,5],ld:[7,-1,7,10,-1,7,12,-1,10,-1,10,7,-1,5,3,-1],dr:'funk',lead:'square',g:3},
+ {n:'Five more minutes',bpm:164,root:45,ch:[0,5,9,7,0,5,2,7],ld:[4,-1,7,9,12,-1,11,9,7,-1,4,-1,2,4,0,-1],dr:'ska',lead:'tri',g:3}];
 export const trackNames=TRACKS.map(t=>t.n);
 export const tracksOf=g=>TRACKS.map((t,i)=>i).filter(i=>(TRACKS[i].g||1)===g);
 export class Sound{
@@ -55,6 +59,11 @@ export class Sound{
     if(k==='bank'){const n=Math.min(12,a);for(let i=0;i<Math.min(4,1+n/3|0);i++)this.tone(N(76+i*4),t+i*.045,.18,.08,'triangle');}
     if(k==='lost')this.tone(260,t,.35,.12,'sawtooth',90);
     if(k==='bumper'){this.tone(880,t,.16,.2,'square',1760);this.tone(1320,t+.05,.2,.14,'triangle',660);this.nz(t,.06,.4,'bandpass',2400,2);}
+    if(k==='bounce'){this.tone(150,t,.26,.4,'sine',430);this.tone(300,t+.02,.2,.16,'triangle',860);this.nz(t,.05,.25,'lowpass',700,.6);}
+    if(k==='updraft')this.nz(t,.7,.26,'bandpass',900,.8); if(k==='glide'){this.nz(t,.35,.3,'bandpass',1500,.7);this.nz(t+.05,.12,.25,'lowpass',500,.6);}
+    if(k==='revert'){this.nz(t,.16,.4,'bandpass',2100,1.6);this.tone(420,t,.1,.14,'square',260);}
+    if(k==='star'){[76,83,88,95].forEach((n,i)=>{const g=this.tone(N(n),t+i*.055,.6,.13,'triangle');g.connect(R);});}
+    if(k==='dream'){[60,64,67,71,74,78,81,86].forEach((n,i)=>{const g=this.tone(N(n+12),t+i*.09,1.4,.10,'sine');g.connect(R);});this.nz(t,1.2,.14,'bandpass',2600,.6);this.tone(90,t,1.1,.2,'sine',260);}
     if(k==='coin'){this.tone(N(88),t,.09,.14,'triangle');const g=this.tone(N(95),t+.07,.32,.14,'triangle');g.connect(R);}
     if(k==='ui')this.tone(620,t,.05,.1,'triangle'); if(k==='ok'){this.tone(520,t,.07,.12,'triangle');this.tone(780,t+.05,.1,.12,'triangle');} if(k==='no')this.tone(180,t,.12,.14,'square',150);
     if(k==='tick')this.tone(1500,t,.03,.14,'square'); if(k==='end'){[60,55,48].forEach((n,i)=>this.tone(N(n),t+i*.16,.5,.2,'triangle'));}

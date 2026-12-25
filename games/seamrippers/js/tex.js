@@ -85,6 +85,14 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
   float a=fbm(u*120.,vec2(120.)),n=fbm(u*6.,vec2(6.));c=mix(vec3(.10,.19,.05),vec3(.26,.40,.12),a)*(.7+.6*n);h=a*1.3;r=.95;}
  else if(T==24){ // smooth plastic, faint scuffs
   float n=vn(u*vec2(12.,300.),vec2(12.,300.));float s=fbm(u*10.,vec2(10.));c=vec3(.9);h=0.;r=.2+.12*s+.08*n;}
+ else if(T==29){ // mattress ticking: woven stripes with buttons pressed in
+  vec2 q=u*96.;float wv=sin(fract(q.x)*3.14159)*sin(fract(q.y)*3.14159);float s=fract(u.x*6.);float st=smoothstep(.10,.12,s)*smoothstep(.30,.28,s)+smoothstep(.36,.37,s)*smoothstep(.41,.40,s)+smoothstep(.0,.01,s)*smoothstep(.05,.04,s);vec2 b=fract(u*3.)-.5;float d=length(b);float puff=smoothstep(0.,.42,d);c=mix(vec3(.93,.92,.88),vec3(.30,.43,.66),clamp(st,0.,1.)*.85)*(.72+.34*wv)*(.72+.28*puff);h=puff*2.6+wv*.3;r=.93;}
+ else if(T==30){ // moon dust
+  float n=fbm(u*8.,vec2(8.)),g=fbm(u*110.,vec2(110.));vec3 a=vor(u*9.,vec2(9.)),b2=vor(u*26.+3.,vec2(26.));float cr=smoothstep(.34,.26,a.x)*step(.6,a.z),rm=smoothstep(.08,.0,abs(a.x-.31))*step(.6,a.z);float c2=smoothstep(.3,.2,b2.x)*step(.7,b2.z);c=mix(vec3(.40,.40,.42),vec3(.66,.65,.64),n)*(.78+.4*g)*(1.-.22*cr)*(1.-.15*c2)+rm*.08;h=n*1.2+g*.4-cr*1.8+rm*1.1-c2*.7;r=.95;}
+ else if(T==31){ // honeycomb wax
+  vec2 s=vec2(1.,1.7320508);vec2 p=u*vec2(12.,12.)*vec2(1.,1.7320508)/1.7320508*1.7320508;p=vec2(u.x*12.,u.y*7.*1.7320508);vec2 a=mod(p,s)-s*.5,b=mod(p-s*.5,s)-s*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;vec2 id=p-g;float hx=max(abs(g.x),dot(abs(g),vec2(.5,.8660254)));float wl=smoothstep(.40,.46,hx);float k=h21(floor(id*3.+.5));float n=fbm(u*30.,vec2(30.));c=mix(mix(vec3(.72,.36,.05),vec3(.93,.60,.12),k)*(.8+.3*n),vec3(.86,.62,.26),wl);h=wl*1.7+n*.15;r=mix(.16,.62,wl);}
+ else if(T==32){ // a printed page: lines of made-up type
+  float n=fbm(u*60.,vec2(60.)),g=vn(u*260.,vec2(260.));c=vec3(.93,.90,.82)*(.92+.10*n);vec2 q=u*vec2(3.,34.);float col=fract(q.x),li=fract(q.y),iy=floor(q.y),ix=floor(q.x);float inl=smoothstep(.06,.07,col)*smoothstep(.95-.35*step(.86,h21(vec2(ix,iy)))-.02*h21(vec2(iy,ix)),.93-.35*step(.86,h21(vec2(ix,iy)))-.02*h21(vec2(iy,ix)),col)*step(.3,li)*step(li,.62);float w=vn(vec2(u.x*170.,iy*7.+.5),vec2(170.,1000.));float lt=step(.36,fract(u.x*420.+w*3.));inl*=step(.24,w)*mix(.6,1.,lt)*step(.10,h21(vec2(iy+3.,ix)));c=mix(c,vec3(.20,.19,.22),inl*.72);h=n*.2+g*.1;r=.9;}
  else if(T==26){ // ribbed conveyor belt
   float ri=fract(u.y*16.);float b=smoothstep(.0,.12,ri)*smoothstep(.62,.5,ri);float g=fbm(u*70.,vec2(70.));float st=step(.93,abs(fract(u.x+.5)-.5)*2.);c=mix(vec3(.09,.095,.10),vec3(.17,.175,.18),b)*(.8+.4*g);float ar=step(abs(fract(u.y*2.)-.5+abs(fract(u.x*1.)-.5)*.9),.07)*step(abs(fract(u.x)-.5),.22);c=mix(c,vec3(.95,.72,.12)*(.7+.4*g),ar);h=b*.8+g*.2;r=.8;}
  else if(T==27){ // woven wicker
@@ -107,6 +115,7 @@ export const MATS = {
   cord:[8,7], canvas:[9,4], knit:[10,5], card:[11,7], steel:[12,5], enamel:[13,10], snow:[14,16], soil:[15,16],
   slate:[16,14], felt:[17,7], walnut:[18,10], pages:[19,2.4], sand:[20,12], leather:[21,5], birch:[22,8], turf:[23,14],
   plastic:[24,8], rubber:[25,10],
+  ticking:[29,9], moon:[30,16], wax:[31,10], page:[32,16], cloud:[14,20,{color:0xffffff}],
   belt:[26,4], wicker:[27,4], terra:[28,8], glass:[24,8,{glass:1}],
   brass:[12,5,{color:0xd9a441,rough:.8}], copper:[12,5,{color:0xe59a68,metal:.55}], gold:[12,5,{color:0xffc04a,rough:.55}],
   porcelain:[24,8,{physical:1}], lacquer:[24,8,{physical:1}],
