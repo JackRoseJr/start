@@ -12482,6 +12482,138 @@
       "readme": "Slide a car across the dunes and spend the winnings in the garage"
     },
     {
+      "id": "desert-drift-4k",
+      "title": "Desert Drift 4K",
+      "path": "games/desert-drift-4k/index.html",
+      "manual": "manuals/books/desert-drift-4k.txt",
+      "tagline": "Desert Drift in realistic 3D: five deserts, four cars and a lot of sideways, up to 4K.",
+      "kind": "game",
+      "categories": [
+        "Racing"
+      ],
+      "keywords": [
+        "4k",
+        "realistic",
+        "remaster",
+        "3d",
+        "drifting",
+        "desert",
+        "dunes",
+        "sand",
+        "racing",
+        "garage",
+        "canyon",
+        "rally"
+      ],
+      "genres": [
+        "Driving",
+        "Drifting"
+      ],
+      "version": "1.0.0",
+      "added": "2026-12-25",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/desert-drift-4k/art/cover.jpg",
+      "spine": {
+        "bg": "#8a3f1a",
+        "ink": "#ffd48a",
+        "font": "games/desert-drift-4k/fonts/barlow-condensed-latin-800-italic.woff2",
+        "size": 1.35
+      },
+      "hero": "games/desert-drift-4k/art/hero.jpg",
+      "shots": [
+        [
+          "games/desert-drift-4k/art/shot1.jpg",
+          "Sliding off the road at Oasis Loop"
+        ],
+        [
+          "games/desert-drift-4k/art/shot2.jpg",
+          "Under the arch at Canyon Switchback"
+        ],
+        [
+          "games/desert-drift-4k/art/shot3.jpg",
+          "Nitro across Mirage Flats"
+        ],
+        [
+          "games/desert-drift-4k/art/shot4.jpg",
+          "Scorpion Bend, in somebody else’s dust"
+        ],
+        [
+          "games/desert-drift-4k/art/shot5.jpg",
+          "Midnight Dunes, by headlight"
+        ],
+        [
+          "games/desert-drift-4k/art/shot6.jpg",
+          "The garage"
+        ]
+      ],
+      "about": [
+        "Slide, slide longer, and get paid in Sand Dollars. It plays like Desert Drift, with the same five tracks, four cars, rivals and medals, but everything you see has been rebuilt in 3D.",
+        "Every track is now a real kind of desert at its own hour: palms round a pool, red canyon walls, salt flats at sunset, pale dunes at noon, and a cold night full of stars. Tyres throw dust, leave tracks and carry the color of the sand.",
+        "Drive from behind the car, on the bonnet, down low or from above like the original. Your cars, tracks and Sand Dollars come with you the first time you open it, and the two games keep separate saves after that."
+      ],
+      "features": [
+        "Five tracks, each a different desert",
+        "Four cars to buy and drive",
+        "Races against three rivals, and drift trials",
+        "Up to 3840 x 2160, set by hand or by itself",
+        "Five cameras, one of them from above",
+        "Keyboard, controller and touch, with keys you can change"
+      ],
+      "controls": [
+        [
+          "Steer",
+          "Left stick",
+          "A and D or arrows"
+        ],
+        [
+          "Gas",
+          "RT or A",
+          "W or Up"
+        ],
+        [
+          "Brake and reverse",
+          "LT",
+          "S or Down"
+        ],
+        [
+          "Handbrake",
+          "X or RB",
+          "Space"
+        ],
+        [
+          "Nitro",
+          "B or LB",
+          "Shift"
+        ],
+        [
+          "Look behind",
+          "Right stick",
+          "B"
+        ],
+        [
+          "Change camera",
+          "View",
+          "C"
+        ],
+        [
+          "Reset the car",
+          "Y",
+          "R"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). The Mirage GT is shaped from Car Concept by Eric Chadwick and Darmstadt Graphics Group (CC BY 4.0, changed). Photographed surfaces from Poly Haven and ambientCG (CC0). Leaves from EZ-Tree by Daniel Greenheck (MIT). The Barlow typeface is under the SIL Open Font License 1.1.",
+      "readme": "Desert Drift in realistic 3D: the same five tracks, four cars and drift trials, up to 4K"
+    },
+    {
       "id": "neon-borough",
       "title": "Neon Borough",
       "path": "games/neon-borough/index.html",

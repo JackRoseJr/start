@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../../mobile/inside.js" data-id="desert-drift-4k"></script>
+<!-- Produced by Jack Orville Rose Jr -->
+<meta charset="utf-8">
+<title>Desert Drift 4K</title>
+<meta name="description" content="Slide a car across real dunes. Five desert courses, four cars, three rivals and a drift trial, in realistic 3D up to 4K.">
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="producer" content="Produced by Jack Orville Rose Jr">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a120b">
+<link rel="icon" href="art/icon-192.png"><link rel="apple-touch-icon" href="art/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Desert Drift 4K"></canvas>
+<div id="ui"></div>
+<div id="load" role="status"><div class="shot"></div><div class="in"><b class="logo">Desert Drift<i>4K</i></b><p id="msg">Raising the dunes</p><div id="bar"><span></span></div></div></div>
+<div id="err" role="alert"><h1>The car would not start</h1><p id="why"></p><div class="row2"><button onclick="location.reload()">Try again</button><button class="lib" onclick="if (parent !== window) parent.postMessage({ type: 'library:exit' }, location.origin); else location.href = '../../index.html#desert-drift-4k'">Back to the library</button></div></div>
+<script type="module">
+const err = document.getElementById('err'), fail = (h, t) => { document.getElementById('load').style.display = 'none'; err.querySelector('h1').textContent = h; document.getElementById('why').textContent = t; err.style.display = 'flex'; };
+const g = document.createElement('canvas').getContext('webgl2');
+if (!g) fail('3D graphics are switched off', 'This game needs WebGL 2. Turn on hardware acceleration in your browser settings and reload, or open it in an up-to-date Chrome, Edge, Firefox or Safari.');
+else { const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); import('./src/main.js').then(m => m.boot()).catch(e => { console.error(e); fail('The car would not start', String(e && e.message || e)); }); }
+</script>
+</body>
+</html>

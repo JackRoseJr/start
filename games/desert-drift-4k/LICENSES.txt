@@ -1,0 +1,44 @@
+DESERT DRIFT 4K
+Produced by Jack Orville Rose Jr.
+
+It is Desert Drift with a new picture and new sound. The tracks, cars, rivals,
+medals and prizes are the same. The Dune Buggy, Sand Viper, Scarab Truck, rocks,
+cacti, palms, tents, gates and ruins are modelled for it in code (tools/models/).
+The skies, clouds, Milky Way, sand ripples, dust, desert shrubs, music and sounds
+are made in code too. What follows was made by others.
+
+
+CAR CONCEPT (models/mirage.glb, the body of the Mirage GT)
+"Car Concept" by Eric Chadwick, copyright 2022 Darmstadt Graphics Group GmbH,
+from the Khronos glTF Sample Assets:
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Changed for this game: simplified, repainted, logos removed, and its wheels,
+tyres and driver replaced. The author does not endorse this game.
+
+
+THREE.JS (vendor/three.bundle.min.js)
+MIT License, Copyright (c) 2010-present three.js authors. Full text in
+vendor/LICENSE-three.txt. The file also holds the MeshoptDecoder by Arseny
+Kapoulkine, MIT License, which comes with three.js.
+
+
+EZ-TREE (some of the leaf and bark pictures)
+MIT License, Copyright (c) Daniel Greenheck. Full text in LICENSE-ez-tree.txt.
+
+
+TYPEFACES (fonts/)
+Barlow Condensed and Barlow Semi Condensed by Jeremy Tribby, under the SIL Open
+Font License 1.1. Full text in fonts/OFL-Barlow.txt.
+
+
+PHOTOGRAPHED SURFACES (tex/)
+From Poly Haven (https://polyhaven.com) and ambientCG (https://ambientcg.com),
+all released into the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). Credit is not required.
+It is given here with thanks. They were resized and repacked for this game and
+came by way of other games in this library: Cinderglaze (sand, gravel),
+Wildroot (layered rock), Seven Lanterns and Wanderkith (sandstone).
+The paved road is from FreePlay, the salt flat and reeds are from Pew!-Pew! 4K,
+and the water ripples are from Plush Valley 4K. Those were made in code.
