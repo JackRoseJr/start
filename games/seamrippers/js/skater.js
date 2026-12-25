@@ -1,6 +1,6 @@
 // Skating simulation. Fixed 120 Hz step, no rendering, deterministic for replays.
 import * as THREE from 'three';
-import { FLIPS,FLIP2,GRABS,GRINDS,LIPS,SPECIALS,SEQ } from './tricks.js';
+import { VARIAL,FLIPS,FLIP2,GRABS,GRINDS,LIPS,SPECIALS,SEQ } from './tricks.js';
 const V=THREE.Vector3; const Y=new V(0,1,0);
 export const DT=1/120; const G=23;
 // input bits
@@ -76,8 +76,8 @@ export class Skater{
     // revert: a quick turn as you come off a ramp keeps the combo alive long enough to manual
     this.vl+=dt; if(this.o.revert&&this.vl<.42&&(this.dn&(B.sl|B.sr))&&this.combo){ this.vl=9; this.flipSw(); this.yawJump-=Math.PI*2; this.add('Revert',100,{key:'revert'}); this.combo.t=-.75; this.emit('revert',{}); }
     // manual
-    if(!this.man&&up.y>(this.combo&&this.combo.t<0?.55:.86)){ const hh=this.hist; if(hh.length>1){ const a=hh[hh.length-2],c=hh[hh.length-1]; if(this.t-c[1]<.22&&c[1]-a[1]<.3&&((a[0]==='u'&&c[0]==='d')||(a[0]==='d'&&c[0]==='u'))&&this.cool<0){ this.man=c[0]==='d'?-1:1; this.bal=0; this.balV=(this.rnd()-.5)*.3; this.manT=0; this.add(this.man<0?'Manual':'Nose manual',100,{key:'manual'}); this.hist.length=0; } } }
-    if(this.man){ this.manT+=dt; this.balance(dt,((b&B.u)?1:0)-((b&B.d)?1:0),1.0); this.more(1.4*dt*60*.6|0); this.combo&&(this.combo.t=0); if(this.o.four){ this.pawT-=dt; if(this.pawT<=0&&this.buf.flip<.12){ this.buf.flip=9; this.pawT=.55; this.add('Paw flip',180,{key:'pawflip'}); this.trick={n:'Paw flip',t:.42,k:0,roll:1,ground:1}; this.balV+=(this.rnd()-.5)*1.1; this.emit('flip',{}); } else if(this.pawT<=0&&this.buf.grab<.12){ this.buf.grab=9; this.pawT=.6; this.add('Heel turn',150,{key:'heelturn'}); this.flipSw(); this.man=-this.man; this.balV+=(this.rnd()-.5)*1.3; this.emit('revert',{}); } } if(this.trick){this.trick.k+=dt/this.trick.t;if(this.trick.k>=1)this.trick=null;} if(sp<1.2||up.y<.5){this.man=0;} if(Math.abs(this.bal)>=1){ this.bail('manual'); return; } }
+    if(!this.man&&up.y>(this.combo&&this.combo.t<0?.55:.86)){ const hh=this.hist; if(hh.length>1){ const a=hh[hh.length-2],c=hh[hh.length-1]; if(this.t-c[1]<(this.o.mv?.34:.22)&&c[1]-a[1]<(this.o.mv?.44:.3)&&((a[0]==='u'&&c[0]==='d')||(a[0]==='d'&&c[0]==='u'))&&this.cool<0){ this.man=c[0]==='d'?-1:1; this.bal=0; this.balV=(this.rnd()-.5)*.3; this.manT=0; this.add(this.man<0?'Manual':'Nose manual',100,{key:'manual'}); this.hist.length=0; } } }
+    if(this.man){ this.manT+=dt; this.balance(dt,((b&B.u)?1:0)-((b&B.d)?1:0),1.0); this.more(1.4*dt*60*.6|0); this.combo&&(this.combo.t=0); if(this.o.four){ this.pawT-=dt; if(this.pawT<=0&&this.buf.flip<.12){ this.buf.flip=9; this.pawT=.55; this.add('Paw flip',180,{key:'pawflip'}); this.trick={n:'Paw flip',t:.42,k:0,roll:1,ground:1}; this.balV+=(this.rnd()-.5)*1.1; this.emit('flip',{}); } else if(this.pawT<=0&&this.buf.grab<.12){ this.buf.grab=9; this.pawT=.6; this.add('Heel turn',150,{key:'heelturn'}); this.flipSw(); this.man=-this.man; this.balV+=(this.rnd()-.5)*1.3; this.emit('revert',{}); } } if(this.trick){this.trick.k+=dt/this.trick.t;if(this.trick.k>=1)this.trick=null;} if(this.o.mv&&this.manT>.12&&this.buf.grind<.1){this.buf.grind=9;this.man=0;this.combo&&(this.combo.t=0);this.emit('down',{});} if(sp<1.2||up.y<.5){this.man=0;} if(Math.abs(this.bal)>=1){ this.bail('manual'); return; } }
     else { if(this.trick)this.trick=null; if(this.combo){ this.combo.t+=dt; if(this.combo.t>.16)this.bank(); } }
     // moving belts carry you
     const tt=h.s>=60&&this.w.tops[h.s-60]; if(tt){ const om=tt.om*(this.w.flip?this.w.spinUp||1:1),rx=this.p.x-tt.x,rz=this.p.z-tt.z; this.p.x+=om*rz*dt; this.p.z-=om*rx*dt; rot(this.f,Y,om*dt); rot(v,Y,om*dt); }
@@ -114,7 +114,7 @@ export class Skater{
     v.y-=G*dt*(w.grav||1)*(this.vert?(.93-this.s.air*.018):(1.02-this.s.air*.012)); this.apex=Math.max(this.apex,this.p.y);
     // tricks
     if(this.trick){ this.trick.k+=dt/this.trick.t; if(this.trick.k<.45&&this.buf.flip<.05&&FLIP2[this.trick.n]&&!this.trick.sp){ const q=FLIP2[this.trick.n]; const e=this.trick.e; this.buf.flip=9; if(e){e.n=q.n;this.combo.pts+=q.p-e.p;e.p=q.p;} this.trick={...q,k:this.trick.k*this.trick.t/q.t,e}; this.emit('flip',{}); } else if(this.trick.k>=1)this.trick=null; }
-    if(!this.trick&&!this.grab&&this.air>.04){ if(this.buf.flip<.18){ this.buf.flip=9; const s=this.spec('flip'); const f=s||FLIPS[this.dirKey()]||FLIPS['']; const e=this.add((this.sw?'Switch ':'')+f.n,f.p*(this.sw?1.2:1),{key:f.n,sp:!!s}); e.n=e.n; this.trick={...f,k:0,e:this.sw?null:e,sp:!!s}; this.airT.push(e); this.emit('flip',{sp:!!s}); }
+    if(!this.trick&&!this.grab&&this.air>.04){ if(this.buf.flip<.18){ this.buf.flip=9; const s=this.spec('flip'); const f=s||(this.o.mv&&this.dirKey()==='l'?VARIAL:FLIPS[this.dirKey()])||FLIPS['']; const e=this.add((this.sw?'Switch ':'')+f.n,f.p*(this.sw?1.2:1),{key:f.n,sp:!!s}); e.n=e.n; this.trick={...f,k:0,e:this.sw?null:e,sp:!!s}; this.airT.push(e); this.emit('flip',{sp:!!s}); }
       else if(this.buf.grab<.18||(b&B.grab&&this.air>.1&&!this.grabDone)){ this.buf.grab=9; const s=this.spec('grab'); const g=s||GRABS[this.dirKey()]||GRABS['']; const e=this.add(g.n,g.p,{sp:!!s}); this.grab={...g,sp:!!s,e}; this.grabT=0; this.airT.push(e); this.emit('grab',{sp:!!s}); } }
     if(this.grab){ this.grabT+=dt; if(this.grabT>.2)this.more((this.grab.sp?22:7)*dt*60*.5); if(!(b&B.grab)&&this.grabT>.18){this.grab=null;this.grabDone=0;} }
     // grind, lip, wallride

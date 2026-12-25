@@ -4,6 +4,9 @@ export const FLIPS={
   u:{n:'Impossible',p:180,t:.52,pitch:1}, d:{n:'Pop shove-it',p:100,t:.4,yaw:.5}, dl:{n:'360 flip',p:250,t:.58,roll:1,yaw:1},
   dr:{n:'Laser flip',p:280,t:.6,roll:-1,yaw:-1}, ul:{n:'Hardflip',p:200,t:.52,roll:1,yaw:-.5}, ur:{n:'Inward heelflip',p:200,t:.52,roll:-1,yaw:.5}};
 export const FLIP2={'Kickflip':{n:'Double kickflip',p:300,t:.72,roll:2},'Heelflip':{n:'Double heelflip',p:300,t:.72,roll:-2},'Pop shove-it':{n:'360 shove-it',p:280,t:.62,yaw:1},'Impossible':{n:'Double impossible',p:420,t:.82,pitch:2},'Double kickflip':{n:'Triple kickflip',p:600,t:.98,roll:3}};
+// left and flip had been the same trick as flip alone
+export const VARIAL={n:'Varial kickflip',p:150,t:.46,roll:1,yaw:.5};
+FLIP2['Varial kickflip']={n:'Double varial kickflip',p:380,t:.76,roll:2,yaw:.5};
 // hand: which paw grabs (f front, b back); at: board point [side, along]; tilt: board/body tweak [pitch, roll, yaw]
 export const GRABS={
   '':{n:'Indy',p:200,hand:'b',at:[1,0],tilt:[0,.15,0]}, r:{n:'Indy nosebone',p:260,hand:'b',at:[1,0],tilt:[.35,.2,0]}, l:{n:'Melon',p:220,hand:'f',at:[-1,0],tilt:[0,-.25,.15]},
