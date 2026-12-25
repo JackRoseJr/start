@@ -1,7 +1,7 @@
 /* Pew!-Pew! 4K - the things robots hide behind. Every rectangle in a layout becomes a real object of the same footprint:
    barriers, crates, sandbags, brickwork, boulders, pipes, logs, containers and so on. Corners and tops are modelled, and the surfaces are photographs. */
 import * as THREE from 'three';
-import { Kit, rbox, cyl, pipe, ball, torus, lathe, ext, crease, PI, TAU } from './kit.js';
+import { Detail, Kit, rbox, cyl, pipe, ball, torus, lathe, ext, crease, PI, TAU } from './kit.js';
 export const U = 1 / 40, W = 32, D = 18, X = x => (x - 640) * U, Z = y => (y - 360) * U, HW = 0.92;
 export const rngOf = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const col = new THREE.Color(), lin = c => { col.set(c); return [col.r, col.g, col.b]; }, M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), E3 = new THREE.Euler(), V3 = new THREE.Vector3(), S1 = new THREE.Vector3(1, 1, 1), N3 = new THREE.Vector3();
@@ -24,7 +24,7 @@ const n3 = (x, y, z) => { const f = (a, b, c) => { const s = Math.sin(a * 127.1 
 export const fbm3 = (x, y, z, o = 4) => { let r = 0, a = 0.5, t = 0; for (let i = 0; i < o; i++) { r += a * n3(x, y, z); t += a; a *= 0.5; x *= 2.03; y *= 2.01; z *= 2.07; } return r / t; };
 /* a boulder that fills a box: rounded, broken and layered */
 export function rockGeo(w, h, d, seed = 0, o = {}) {
-  const q = o.q || 0.16, a = Math.max(4, Math.min(26, Math.round(w / q))), b = Math.max(4, Math.min(12, Math.round(h / q))), c = Math.max(4, Math.min(26, Math.round(d / q))); let g = new THREE.BoxGeometry(2, 2, 2, a, b, c); const p = g.attributes.position, pw = o.pw || 5, am = o.am === undefined ? 0.30 : o.am, st = o.strata || 0, f = o.f || 1.4;
+  const q = (o.q || 0.16) / Detail.k, a = Math.max(4, Math.min(26, Math.round(w / q))), b = Math.max(4, Math.min(12, Math.round(h / q))), c = Math.max(4, Math.min(26, Math.round(d / q))); let g = new THREE.BoxGeometry(2, 2, 2, a, b, c); const p = g.attributes.position, pw = o.pw || 5, am = o.am === undefined ? 0.30 : o.am, st = o.strata || 0, f = o.f || 1.4;
   for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const l = Math.pow(Math.pow(Math.abs(x), pw) + Math.pow(Math.abs(y), pw) + Math.pow(Math.abs(z), pw), 1 / pw); x /= l; y /= l; z /= l; const X1 = x * w / 2, Y1 = y * h / 2, Z1 = z * d / 2, m = Math.min(w, h, d); let k = (fbm3(X1 * f + seed, Y1 * f + seed * 1.7, Z1 * f - seed, 4) - 0.5) * am * 2; const cr = Math.abs(fbm3(X1 * f * 1.6 - seed, Y1 * f * 1.6, Z1 * f * 1.6 + seed, 2) - 0.5); k -= Math.max(0, 0.06 - cr) * 1.6 * am; if (st) k += (Math.round((Y1 + (fbm3(X1, seed, Z1, 2) - 0.5) * 0.3) * 7) % 2 ? 0.05 : -0.03) * st; const e = m * 0.5 * k, L = Math.hypot(x, y, z); p.setXYZ(i, X1 + x / L * e, Y1 + y / L * e * 0.8, Z1 + z / L * e); }
   g.computeVertexNormals(); g = crease(g, 40); return g;
 }

@@ -1,8 +1,8 @@
 PEW!-PEW! 4K
 Produced by Jack Orville Rose Jr
 
-The game, robots, arenas, courses, crowd, music and sounds are made in code for this game. The rules, battlers
-and arenas are the ones from Pew!-Pew! (games/pew-pew). Nothing is loaded from other servers while you play.
+The game, robots, arenas, courses, crowd, music and sounds are made in code for this game. The arena rules and
+battlers are the ones from Pew!-Pew! (games/pew-pew); the racing mode was made for this edition. Nothing is loaded from other servers while you play.
 
 three.js 0.180, MIT License. See vendor/THREE-LICENSE.txt.
 

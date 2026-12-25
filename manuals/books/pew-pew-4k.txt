@@ -28,6 +28,7 @@ $ The last shot of a match plays again as an instant replay. Try to deserve it.
 | Daily Duel | The same match for everyone, once a day |
 | Custom Match | Your own rules |
 | Training Room | A short lesson |
+| Racing | Ten courses, eight bots, wheels down |
 **2 PLAYERS** appears on the front page when two controllers are connected. **All Levels** lets you walk straight into any arena.
 There are ten levels of rival, from Training Wheels to Nightmare.
 # Viewing the Screen
@@ -49,6 +50,58 @@ controls
 & Change camera: Four of them. The pause menu has them too.
 On a touch screen the left thumb moves and the right thumb aims and fires. **CAM** changes the camera.
 ! If the keys do nothing, click the arena once. The game may be sitting inside another page that is still listening to them.
+# Racing
+fig 6
+Press **RACING** on the front page. Nobody gets a kart. Your robot folds its legs away, drops its wheels, and is the kart.
+| Race | What it is |
+| Grand Prix | A cup of five races, or all ten in a row. Points for every place |
+| Single Race | One course, eight bots, two, three or five laps |
+| Time Trial | Only you, three nitros and the ghost of your best run |
+Two can race on one screen, on keys or with controllers.
+## Difficulty
+@ star Easy: Slower bots, and a nudge back from the edge.
+@ medal Medium: Proper racing speed. Rivals take the good line.
+@ trophy Hard: Flat out. They slide every corner and save the nasty items for you.
+## Driving
+| | Keyboard | Controller |
+| Go | Up or W | A or RT |
+| Brake and reverse | Down or S | B or LT |
+| Hop and slide | Space or Shift | RB |
+| Use item | E, Enter or click | LB or Y |
+| Look back | Q | Press the right stick |
+| Back on the road | R | |
+On a touch screen the gas looks after itself. Steer with the left thumb, and use **SLIDE**, **ITEM** and **BRAKE** with the right. For a flying start, hold **SLIDE** from "1".
+## Going faster than allowed
+- Hop into a corner and hold the slide. The sparks go blue, orange, then purple. Let go for the boost.
+- Hold the gas from "1" in the countdown for a flying start. Hold it from the beginning on Medium or Hard and you will sit there smoking.
+- Press slide in the air for a boost when you land.
+- Sit behind a rival for a moment and the slipstream pulls you past.
+# The Ten Courses
+fig 7
+| Iron Cup | What to expect |
+| Harbor Run | Concrete, containers and a forklift with right of way |
+| Red Canyon Rally | Dirt, dust and a gap in the road |
+| Glacier Pass | Snow walls and blue ice. Turn early |
+| Timberline | Up through the pines and over the log bridge |
+| Old Town Prix | Cobbles, balconies and nowhere to put a wheel wrong |
+The second cup is the louder one.
+| Thunder Cup | What to expect |
+| Skyline Heights | Rooftop to rooftop |
+| Paradise Cove | Warm sand, a long boardwalk and somebody's duck |
+| Foundry Flats | Under the crane, over the furnace, mind the steam |
+| Jungle Temple | Mud, moss and a tunnel somebody built for giants |
+| Thunder Speedway | Banked corners, a full crowd and rain |
+## What is in the crates
++ bolt Nitro: One long shove. Sometimes three.
++ target Pew Shot: Bounces off walls. Sometimes three.
++ target Seeker: Follows the bot ahead of you.
++ shield Shield: Takes one hit.
+- Oil drums, landmines and giant ducks go behind you.
+- Hold look back while you fire a Pew Shot and it goes that way.
+- Overdrive makes you faster and unhurtable.
+- Blackout slows everyone who is not you.
+- The Crown Buster flies up the road and finds the leader. If you are the leader, keep a shield.
+$ The bots at the back get the better crates. This is considered fair by the bots at the back.
 # Things on the Floor
 + medkit Health: Gives back 40.
 + bolt Rapid Fire: Shoot faster for eight seconds.

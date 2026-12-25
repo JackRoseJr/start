@@ -8982,7 +8982,7 @@
       "path": "games/pew-pew-4k/index.html",
       "manual": "manuals/books/pew-pew-4k.txt",
       "claude": "https://claude.ai/artifact/Brq22cmpH6WfR5rNc4AVRK",
-      "tagline": "The arena shooter rebuilt in realistic 3D: worn steel robots in ports, quarries, ruins and storms, up to 4K.",
+      "tagline": "Battle robots in realistic 3D, up to 4K. Fight in 115 arenas, or drop their wheels and race.",
       "kind": "game",
       "categories": [
         "Action and strategy",
@@ -9000,13 +9000,19 @@
         "tournament",
         "multiplayer",
         "survival",
-        "king of the hill"
+        "king of the hill",
+        "racing",
+        "kart racing",
+        "split screen",
+        "time trial",
+        "drift"
       ],
       "genres": [
         "Shooter",
-        "Arena"
+        "Arena",
+        "Racing"
       ],
-      "version": "6.0.0",
+      "version": "7.0.0",
       "added": "2026-12-24",
       "input": [
         "Keyboard and mouse",
@@ -9045,15 +9051,42 @@
         [
           "games/pew-pew-4k/art/shot6.jpg",
           "The front door"
+        ],
+        [
+          "games/pew-pew-4k/art/shot7.jpg",
+          "Harbor Run: the lights are going out"
+        ],
+        [
+          "games/pew-pew-4k/art/shot8.jpg",
+          "Red Canyon Rally: a disagreement about the lead"
+        ],
+        [
+          "games/pew-pew-4k/art/shot9.jpg",
+          "Skyline Heights, sixty floors up"
+        ],
+        [
+          "games/pew-pew-4k/art/shot10.jpg",
+          "The boardwalk at Paradise Cove"
+        ],
+        [
+          "games/pew-pew-4k/art/shot11.jpg",
+          "Rain at Thunder Speedway"
+        ],
+        [
+          "games/pew-pew-4k/art/shot12.jpg",
+          "The podium at the end of a cup"
         ]
       ],
       "about": [
         "Pick a robot, step into the arena and be the one still standing. It plays like Pew!-Pew!, with the same battlers, arenas, modes and rivals, but everything you see has been rebuilt in 3D. Every arena is now a real kind of place: a container port, a steelworks, a quarry, temple ruins, a polar station, a rooftop, each at its own hour and in its own weather.",
-        "Watch from above, close in, or ride behind your robot and aim with the mouse. The last shot of a match plays again as a 3D replay.",
+        "In Racing the robots fold up their legs, drop their wheels and become the karts. There are ten courses in two cups, three levels of difficulty, crates full of trouble, slides that pay you back in boost, and a podium at the end. Race alone, against the ghost of your best time, or with a friend on a split screen.",
+        "In the arena you can watch from above, close in, or ride behind your robot and aim with the mouse. The last shot of a match plays again as a 3D replay.",
         "Your stars and unlocks from the original come with you the first time you open it, and the two games keep separate saves after that."
       ],
       "features": [
         "106 battlers and 115 arenas",
+        "A full racing mode: 10 courses, 2 cups, 3 levels, time trials with a ghost",
+        "Two-player split-screen racing",
         "Up to 3840 x 2160, set by hand or by itself",
         "Four cameras, with a chase view",
         "Tournament, survival, king of the hill, target practice, a daily duel and custom matches",
@@ -9102,10 +9135,30 @@
           "Pause",
           "Start",
           "P or Esc"
+        ],
+        [
+          "Race: gas and brake",
+          "RT and LT",
+          "Up and Down, or W and S"
+        ],
+        [
+          "Race: hop and slide",
+          "RB",
+          "Space or Shift"
+        ],
+        [
+          "Race: use item",
+          "LB or Y",
+          "E, Enter or click"
+        ],
+        [
+          "Race: look back",
+          "R3",
+          "Q"
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr. The robots, arenas, crowd, music and sounds are made in code. 3D graphics by three.js (MIT). Photographed surfaces and skies from Poly Haven and ambientCG (CC0). Leaves from EZ-Tree by Daniel Greenheck (MIT). The Saira typeface is under the SIL Open Font License 1.1.",
-      "readme": "The arena shooter rebuilt in realistic 3D, with 106 robots, 115 arenas and four cameras, up to 4K"
+      "readme": "Battle robots in realistic 3D, up to 4K: 115 arenas to fight in and ten courses to race on"
     },
     {
       "id": "fretboard",
