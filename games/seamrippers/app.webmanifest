@@ -1,0 +1,14 @@
+{
+  "name": "Seamrippers",
+  "short_name": "Seamrippers",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#24447a",
+  "theme_color": "#24447a",
+  "icons": [
+    { "src": "art/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "art/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

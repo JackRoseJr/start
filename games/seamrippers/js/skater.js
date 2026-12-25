@@ -4,7 +4,7 @@ import { FLIPS,FLIP2,GRABS,GRINDS,LIPS,SPECIALS,SEQ } from './tricks.js';
 const V=THREE.Vector3; const Y=new V(0,1,0);
 export const DT=1/120; const G=23;
 // input bits
-export const B={u:1,d:2,l:4,r:8,jump:16,flip:32,grab:64,grind:128,sl:256,sr:512};
+export const B={u:1,d:2,l:4,r:8,jump:16,flip:32,grab:64,grind:128,sl:256,sr:512,soft:1024,half:2048};
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const wrap=a=>{while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;return a;};
 const rot=(v,ax,a)=>v.applyAxisAngle(ax,a);
@@ -34,7 +34,7 @@ export class Skater{
   step(bits){ const dt=DT; const pr=this.prev,dn=bits&~pr; this.prev=bits; this.t+=dt; this.cool-=dt; this.lastGr+=dt; this.land=Math.max(0,this.land-dt*4); for(const k in this.buf)this.buf[k]+=dt;
     const dirs=dn&15; if(dirs){for(const k of ['u','d','l','r'])if(dirs&B[k]){this.hist.push([k,this.t]);if(this.hist.length>5)this.hist.shift();}}
     for(const k of ['flip','grab','grind','jump'])if(dn&B[k])this.buf[k]=0;
-    this.rel=(pr&B.jump)&&!(bits&B.jump); this.bits=bits; this.dn=dn;
+    this.rel=(pr&B.jump)&&!(bits&B.jump); this.relT=this.rel?0:(this.relT??9)+dt; this.bits=bits; this.dn=dn;
     if(this.special>0&&!this.combo&&this.st!=='bail')this.special=Math.max(0,this.special-dt*(this.full?.03:.022)); this.hot=this.special>.995||(this.hot&&this.special>.02);
     const st=this.st; if(st==='ground')this.ground(dt);else if(st==='air')this.airStep(dt);else if(st==='grind')this.grindStep(dt);else if(st==='lip')this.lipStep(dt);else if(st==='wall')this.wallStep(dt);else this.bailStep(dt);
     if(this.p.y<this.w.kill&&this.st!=='bail'){this.drop();this.special=0;this.bails++;this.emit('fell',{});this.respawn();}
@@ -52,7 +52,7 @@ export class Skater{
   seqHit(kind){ const q=SEQ[kind],h=this.hist; if(h.length<2)return false; const a=h[h.length-2],b=h[h.length-1]; return a[0]===q[0]&&b[0]===q[1]&&this.t-a[1]<.75; }
   spec(kind){ if(!this.full)return null; const l=this.o.specials||['tumble','belly']; const id=l.find(i=>SPECIALS[i].kind===kind); return id&&this.seqHit(kind)?SPECIALS[id]:null; }
   touch(pc){ if(pc>=0)this.pcTouched.add(pc); }
-  ground(dt){ const b=this.bits,w=this.w; const tx=((b&B.r)?1:0)-((b&B.l)?1:0); const v=this.v,up=this.up; let sp=v.length(); const flat=up.y>.86; const down=b&B.d;
+  ground(dt){ const b=this.bits,w=this.w; const tx=(((b&B.r)?1:0)-((b&B.l)?1:0))*(b&B.soft?.34:b&B.half?.66:1); const v=this.v,up=this.up; let sp=v.length(); const flat=up.y>.86; const down=b&B.d;
     if(b&B.jump)this.crouch=Math.min(1,this.crouch+dt*2.6);
     // gravity along the surface
     const gd=v.clone(); const gt=new V(0,-G,0); gt.addScaledVector(up,G*up.y); v.addScaledVector(gt,dt*(flat?.8:this.surfId===11?.25:.42));
@@ -67,7 +67,7 @@ export class Skater{
       if(h&&h.n.dot(up)<.45){ const im=-v.dot(h.n); if(im>0){ if(im>15.5&&!this.o.noSlam){ this.bail('wall'); return; } const flatN=h.n.clone().addScaledVector(up,-h.n.dot(up)).normalize(); v.addScaledVector(flatN,im*(im>5?1.32:1.06)); v.multiplyScalar(im>5?.72:.97); if(v.length()>.3)this.f.copy(v).normalize(); if(im>3)this.emit('bump',{s:im}); this.man=0; } } }
     const np=this.p.clone().addScaledVector(v,dt); const h=w.ray(np.x+up.x*.7,np.y+up.y*.7,np.z+up.z*.7,-up.x,-up.y,-up.z,1.25,this.hit);
     // ollie
-    const olly=this.rel&&this.crouch>0; if(!(b&B.jump)&&!olly)this.crouch=0;
+    let olly=this.rel&&this.crouch>0; if(this.pend){this.pend=0;if(!olly&&!(b&B.jump)){olly=true;this.crouch=.3;}} if(!(b&B.jump)&&!olly)this.crouch=0;
     if(olly){ this.ollie(dt); return; }
     if(!h){ this.p.copy(np); this.launch(false); return; }
     const gap=h.t-.7,conv=v.dot(h.n),dn=h.n.dot(up); if((gap>.03&&conv>1.5)||gap>.42){ this.p.copy(np); this.launch(false); return; }
@@ -146,7 +146,7 @@ export class Skater{
     if(this.combo&&!sketchy&&a<.1&&this.airT.length){ this.more(50); this.emit('clean',{}); } if(sketchy)this.emit('sketchy',{});
     this.stats.air=Math.max(this.stats.air,air); if(a>Math.PI/2)this.flipSw(); this.f.copy(sp>.5?vd:f); this.up.copy(n); this.v.copy(t).multiplyScalar(sketchy?.7:1); const conv=clamp(im*.12*(n.y<.95&&n.y>.3?1:0),0,2.5); if(sp>.5)this.v.addScaledVector(vd,conv);
     this.vl=wasV?0:9; if(h.s===13){ this.bounce(Math.max(8.6,im*.96)); return; }
-    this.st='ground'; this.vert=null; this.trick=null; this.grab=null; this.grabDone=0; this.land=clamp(im/12,.25,1); this.touch(h.pc); if(this.combo)this.combo.t=0; this.emit('land',{s:im,surf:h.s,air,from:this.from,to:this.p.clone()}); this.surfId=h.s; this.pcOn=h.pc; this.crouch=(this.bits&B.jump)?.3:0; }
+    this.st='ground'; this.vert=null; this.trick=null; this.grab=null; this.grabDone=0; this.land=clamp(im/12,.25,1); this.touch(h.pc); if(this.combo)this.combo.t=0; this.emit('land',{s:im,surf:h.s,air,from:this.from,to:this.p.clone()}); this.surfId=h.s; this.pcOn=h.pc; this.crouch=(this.bits&B.jump)?.3:0; this.pend=this.o.late&&!(this.bits&B.jump)&&this.relT<.13&&this.buf.jump<.6?1:0; }
   // --- balance: unstable pendulum
   balance(dt,inp,k){ const t=(this.man?this.manT:this.gt)||0; const st=this.s.bal+(this.o.bal||0); const grow=(2.3+t*.55)*k*(1.25-st*.055)*(this.hot?.75:1); this.balV+=(this.bal*grow*2.1+(this.rnd()-.5)*5.5*k+inp*(5.6+st*.12))*dt; this.balV*=Math.exp(-1.3*dt); this.bal+=this.balV*dt; }
   enterGrind(r,inn){ const s=r.r.seg[r.j],v=this.v; let sp=v.dot(s.d); const sg=Math.abs(sp)>1?Math.sign(sp):(this.f.dot(s.d)>=0?1:-1); const full=Math.hypot(v.x,v.z); sp=Math.max(Math.abs(sp),full*.72,5.5); const spn=Math.round(Math.abs(this.spin)/Math.PI); if(spn>0&&this.airT.length&&this.combo){const e=this.airT[0];e.n=spn*180+' '+e.n;const q=60*spn+Math.round(e.p*.3*spn);e.p+=q;this.combo.pts+=q;}

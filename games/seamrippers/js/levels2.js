@@ -99,7 +99,7 @@ export const LEVELS2=[
     b.ell(0,1.3,-24,1.3,1.3,1.3,{m:'steel',solid:true,n:36}); b.fun(0,0,9.6,6,1.6,4,1.2,4,{m:'plastic',c:0x4ad0c0,cs:0x2a8a80,name:'Launch lane',rail:true});
     [[0,3.6,6.6],[-6.4,3.2,-14],[6.4,3.2,-14],[-17.4,4,0],[17.4,4,0],[-28.8,6.8,0],[28.8,6.8,0],[0,6.8,-36.6],[0,3.7,-24],[0,.8,24]].forEach(p=>b.coin(...p,100)); b.start(0,0,22,PI); b.cams=[[-20,10,14],[20,10,-22],[0,12,20],[0,9,-28]]; } },
 
-{ id:'greenhouse', name:'The greenhouse', where:'Somebody’s allotment, sunrise', kind:'career', need:24, time:120, hue:'#7fa84a', cash:800,
+{ id:'greenhouse', wx:{show:1,leaf:[0xf4d8e4,0xf4f0e6,0x9ac06a],a:{rain:0,wet:0,wind:[1,.6],shade:.5,cloud:.7}}, name:'The greenhouse', where:'Somebody’s allotment, sunrise', kind:'career', need:24, time:120, hue:'#7fa84a', cash:800,
   goals:G(28000,85000,200000,24000,'Say hello to the 5 ladybirds','Grind the 3 garden canes','Do a flip trick over the lily pond','Find the locker key'), tip:'The giant snail is in no hurry. Go round it.',
   sky:{bg:0x9ab8c8,dome:[0x5a8ac8,0xf8d8a8,0xffe8c0],fog:[0xc8d0b8,70,210],exp:.86,sun:[24,22,14],sunC:0xffe2b0,sunI:4.4,hemi:[0xc8e0f0,0x5a6a3a,.75],env:[0xa8c8e8,0xd8d8a8,0x4a5a30],grade:[1.02,1.01,.97],points:[]},
   build(b){ b.bounds=[-37.7,-29.7,37.7,29.7]; b.floor(-38,-30,38,30,0,[[-9,-8,9,8]],{m:'brick',c:0xc8a890}); b.floor(-90,-90,90,90,-.3,[[-38,-30,38,30]],{m:'turf',solid:false}); for(const [x,z,w,d] of [[0,-30.2,77,.8],[0,30.2,77,.8],[-38.2,0,.8,61],[38.2,0,.8,61]])b.box(x,0,z,w,3,d,{m:'brick'});

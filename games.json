@@ -444,7 +444,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "4.0",
+      "version": "4.1",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -514,7 +514,9 @@
         "Three games for two, against a friend or the computer",
         "Replays with slow motion",
         "Seventeen original songs",
-        "Up to 4K"
+        "Reflections, sun rays, lens blur and close-up surface detail in every place, up to 4K",
+        "Xbox, PlayStation and other controllers, with vibration and gentle steering",
+        "Touch controls for iPhone and iPad, upright or sideways"
       ],
       "controls": [
         ["Steer, push and brake", "Left stick or D-pad", "W A S D or arrows"],
@@ -528,6 +530,8 @@
         ["Revert, coming off a ramp (third and fourth games)", "LB or RB", "Q or E"],
         ["Cross over a ramp, or push off a wall (fourth game)", "A, in the air", "Space, in the air"],
         ["Hang from a line (fourth game)", "Y, held", "L or C, held"],
+        ["Look round", "Right stick", ""],
+        ["Camera distance", "View", "V"],
         ["Pause", "Menu", "P or Esc"],
         ["Next song", "", "M"]
       ],

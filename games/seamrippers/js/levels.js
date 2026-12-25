@@ -93,7 +93,7 @@ export const LEVELS=[
     [[-6,0,-19],[22,1.2,8.8],[9,0,5],[-26,0,25],[26,0,-1]].forEach(p=>b.item('task',...p,{m:'tower'}));
     b.gap('Track to track',450,[-34,-32,-2,-24],[-34,-14,-2,-6]); b.gap('Mind the train',350,[-30,2,2,12],[-30,15,2,26]); b.start(2,0,-2,PI); b.start(-4,0,2,PI); b.cams=[[0,9,8],[-20,8,0],[24,9,0],[0,12,-10]]; } },
 
-{ id:'gutter', name:'Raingutter run', where:'Off the roof, in the drizzle', kind:'run', need:11, time:120, hue:'#5f7f96',
+{ id:'gutter', wx:{show:1,leaf:[0x6a5a3a,0x8a7a4a],a:{rain:.7,wet:1,pud:.55,wind:[4,2],cloud:1,lit:.8}}, name:'Raingutter run', where:'Off the roof, in the drizzle', kind:'run', need:11, time:120, hue:'#5f7f96',
   goals:{score:14000,big:40000,combo:10000,task:'Splash through 5 puddles',thimble:'Find the golden thimble'}, tip:'It is downhill all the way to the patio. Grind the gutter lips to keep a combo alive between drops.',
   sky:{bg:0x18222e,fog:[0x263442,50,190],exp:1.2,sun:[-20,34,-14],sunC:0xbcd2f2,sunI:2.8,hemi:[0x8fa9c4,0x2c3036,.85],env:[0x8aa2bc,0x4d5a66,0x20262c],grade:[.96,1.0,1.05],rain:1,points:[[6,-30,196,0xffc27a,240,60]]},
   build(b){ b.bounds=[-25.6,-15.5,25.6,285.6]; b.kill=-70; b.lane=[[-1,0,10],[0,0,6.2],[24,2,6.2],[42,-2,6.2],[60,0,6.2],[62,0,5],[76,4,5],[92,12,5],[110,14,5],[126,8,5],[140,0,5.4],[154,-6,5.2],[170,-10,5.2],[184,-4,5.2],[200,4,5.2],[202,4,6.2],[214,4,6.2],[226,0,6.2],[236.5,0,6.2]]; const wet={m:'slate'};
@@ -128,10 +128,10 @@ export const LEVELS=[
     b.poly([b.P(-60,0,-60),b.P(60,0,-60),b.P(60,14,-60),b.P(-60,14,-60)],b.D(0,0,1),{m:'attic',c:0x7f8aa8,solid:false,rot:1});
     b.start(-17.5,0,10,PI); b.cams=[[-17,9,18],[8,8,0],[20,9,-2],[10,7,24]]; } },
 
-{ id:'playground', name:'The playground', where:'Across the road, just before dark', kind:'career', need:18, time:120, hue:'#e08a4f',
+{ id:'playground', wx:{show:1,leaf:[0xd87a3a,0xe8b83a,0xa85a2a],a:{rain:0,wet:0,wind:[4,1],shade:.7,cloud:.7}}, name:'The playground', where:'Across the road, just before dark', kind:'career', need:18, time:120, hue:'#e08a4f',
   goals:{score:18000,big:55000,combo:14000,task:'Collect the 5 lost mittens',thimble:'Find the golden thimble'}, tip:'Drop down the steel slide for free speed, then carry it into the paddling pool.',
   sky:{bg:0x3a2f55,dome:[0x2b2f66,0xe8804a,0xffc98a],fog:[0xb0765c,70,230],exp:1.02,sun:[-34,17,-18],sunC:0xffb070,sunI:4.2,hemi:[0x8f8ad0,0x7a5a3c,.8],env:[0x5a5aa0,0xf0a06a,0x5a4434],grade:[1.04,.99,.96],points:[]},
-  build(b){ b.bounds=[-39.9,-33.9,39.9,33.9]; b.floor(-70,-70,70,70,-.06,[[-12,-14,12,6]],{m:'turf'}); b.floor(-40,-34,40,34,0,[[-12,-14,12,6]],{m:'rubber',c:0xb8674a}); 
+  build(b){ b.bounds=[-39.9,-33.9,39.9,33.9]; b.floor(-70,-70,70,70,-.06,[[-12,-14,12,6]],{m:'turf'}); b.grass(-46,-46,46,46,4.5,.3,{y:-.06}); b.floor(-40,-34,40,34,0,[[-12,-14,12,6]],{m:'rubber',c:0xb8674a}); 
     b.bowl(0,-3.6,-4,6.2,4.2,4,3.6,{m:'enamel',c:0x6fc3e0,frame:[12,10],md:'concrete',name:'Paddling pool',lip:'Pool edge',cm:'concrete',kind:'stone'}); for(const [x,z] of [[-3,-5],[3,-2],[0,-7]])b.lathe(x,-3.57,z,[[0,0],[.9,0],[.9,.01]],{m:'plastic',c:0xf6e05a,solid:false});
     for(const [x,z,w,d] of [[-40,0,1.2,68],[40,0,1.2,68],[0,-34,80,1.2],[0,34,80,1.2]])b.box(x,0,z,w,1.0,d,{m:'walnut',c:0xd8b898,rail:w>d?'x':'z',name:'Log border'}); for(const s of [-1,1])for(let i=0;i<20;i++){b.tube([[-60+i*6.3,0,s*52],[-60+i*6.3,10,s*52]],.2,{m:'enamel',c:0x2f5a48});} for(const s of [-1,1])b.tube([[-60,9,s*52],[60,9,s*52]],.2,{m:'enamel',c:0x2f5a48});
     // climbing frame deck and slide

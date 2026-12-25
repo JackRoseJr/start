@@ -5,7 +5,15 @@
 <meta charset="utf-8">
 <title>Seamrippers</title>
 <meta name="claude:search" content="Seamrippers is four original 3D plush skateboarding games in one page, rendered at up to 4K. Soft toys skate nine household places after bedtime, eight more on the way home in Lost Luggage, eight dreams that change as you skate in Sleepwalking, and eight places in real weather in Hung Out to Dry. All have careers, judged competitions, free skate, split-screen modes, replays and high scores. There is also a plush maker, a room builder, a ghost race and a dream relay.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Seamrippers">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#24447a">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<link rel="icon" href="art/icon-180.png">
+<link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
@@ -15,8 +23,9 @@
 <div id="hud"></div>
 <div id="toast" aria-live="polite"></div>
 <div id="touch" hidden>
+  <div id="zone"></div>
   <div id="stick"><i></i></div>
-  <div id="pads"><button data-b="grind">Grind</button><button data-b="grab">Grab</button><button data-b="flip">Flip</button><button data-b="jump" class="big">Ollie</button></div>
+  <div id="pads"><button data-b="sl" class="s1" aria-label="Spin left">Spin<br>left</button><button data-b="grind" class="t">Grind</button><button data-b="sr" class="s2" aria-label="Spin right">Spin<br>right</button><button data-b="flip" class="l">Flip</button><button data-b="grab" class="r">Grab</button><button data-b="jump" class="big">Ollie</button></div>
   <button id="tpause" aria-label="Pause">II</button>
 </div>
 <main id="ui"></main>

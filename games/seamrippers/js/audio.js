@@ -26,6 +26,9 @@ export class Sound{
     const ir=c.createBuffer(2,c.sampleRate*1.4,c.sampleRate); for(let k=0;k<2;k++){const q=ir.getChannelData(k);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3.2);} this.rv=c.createConvolver(); this.rv.buffer=ir; const rg=c.createGain(); rg.gain.value=.22; this.rv.connect(rg); rg.connect(this.s);
     const cv=new Float32Array(1024); for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*9)*.8;} this.dist=c.createWaveShaper(); this.dist.curve=cv; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3300; const pk=c.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=900; pk.gain.value=5; this.gg=c.createGain(); this.gg.gain.value=.115; this.dist.connect(pk); pk.connect(lp); lp.connect(this.gg); this.gg.connect(this.m); this.next=c.currentTime+.1; this.step=0; this.tm=setInterval(()=>this.tick(),60);
     this.loop('roll','bandpass',420,.8); this.loop('grind','bandpass',2600,3.2); this.loop('wind','lowpass',500,.4); this.loop('rain','highpass',2400,.3); }
+  // phones suspend sound until a touch, and again after a call
+  wake(){ this.start(); if(this.on&&this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch(()=>{}); }
+  sleep(){ if(this.on&&this.c.state==='running')this.c.suspend?.().catch(()=>{}); }
   vol(){ if(!this.on)return; this.m.gain.value=this.vm*.6; this.s.gain.value=this.vs*.9; }
   loop(n,t,f,q){ const c=this.c,s=c.createBufferSource(); s.buffer=this.nb; s.loop=true; const b=c.createBiquadFilter(); b.type=t; b.frequency.value=f; b.Q.value=q; const g=c.createGain(); g.gain.value=0; s.connect(b); b.connect(g); g.connect(this.s); s.start(0,Math.random()); this.loops[n]={g,b,s}; }
   set(n,g,f,r){ const l=this.loops[n]; if(!l)return; const t=this.c.currentTime; l.g.gain.setTargetAtTime(g,t,.04); if(f)l.b.frequency.setTargetAtTime(f,t,.05); if(r)l.s.playbackRate.setTargetAtTime(r,t,.05); }

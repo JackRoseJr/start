@@ -47,7 +47,7 @@ export const LEVELS3=[
     b.movers.push({m:'bee',r:.9,sp:5.5,loop:true,path:arc(0,.3,0,17,0,6.2,26)}); b.movers.push({m:'bee',r:.9,sp:4.4,loop:true,off:40,path:arc(0,.3,0,20.6,6.2,0,26)});
     extra(b,[[0,-1.2,0],[-28.4,6.2,8]],[0,6.4,24.8]); b.start(-20,0,4,Q); b.cams=[[-20,9,14],[20,9,-12],[0,10,16],[0,12,0]]; } },
 
-{ id:'popup', name:'The pop-up book', where:'Juniper’s dream, chapter two', kind:'career', need:11, time:120, hue:'#d8653f', dream:1,
+{ id:'popup', wx:{show:1,leaf:[0xf4eedc,0xe8d8b0],a:{rain:0,wet:0,wind:[2,1],shade:0,cloud:.6}}, name:'The pop-up book', where:'Juniper’s dream, chapter two', kind:'career', need:11, time:120, hue:'#d8653f', dream:1,
   goals:G(16000,50000,120000,14000,'Fold the 5 paper birds','Grind the 3 paper chains','Do a flip trick over the spine of the book','Pull the 3 night lights'), tip:'When the page turns, the harbor folds away and a castle stands up. Some birds are only on one page.', change:'The page turns. A castle unfolds',
   sky:{bg:0x8fa8b0,fog:[0x8fa8b0,60,170],exp:.8,sun:[18,30,16],sunC:0xfff4e0,sunI:3.6,hemi:[0xd8e4e8,0x8a7a68,.6],env:[0xd8e4ec,0xc8b89c,0x5a5048],grade:[1.01,1,.98],points:[]},
   build(b){ b.bounds=[-38.7,-27.7,38.7,27.7]; b.floor(-39,-28,39,28,0,[],{m:'page'}); for(let k=1;k<5;k++)b.box(0,-.35*k,0,78+k*.5,.3,56+k*.5,{m:'pages',bevel:.02,solid:false}); b.box(0,-2.1,0,84,.5,61,{m:'leather',c:0x7a2a34,solid:false}); b.floor(-140,-140,140,140,-2.2,[],{m:'walnut',c:0xe0c0a0,solid:false}); b.fun(0,0,24,1.6,.9,.01,.01,0,{m:'page',solid:false}); b.piece('Spine of the book',()=>{ b.prof(0.01,[[0,0],[-.01,0]],{m:'page',solid:false}); b.at(3,0,0,Q,()=>b.prof(54,[[0,0],[-1.5,.42],[-3,.7],[-4.5,.42],[-6,0]],{m:'page',c:0xe8e0d0})); });

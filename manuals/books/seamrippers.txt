@@ -26,6 +26,17 @@ controls
 & Ollie: Hold to crouch, let go to jump. A longer hold jumps higher.
 & Flip, grab and grind: Hold a direction at the same time to choose the trick.
 ! Let go of a grab before you land, or you will not land it.
+## Controllers
+Xbox, PlayStation, Switch and most other controllers work, by cable or Bluetooth. Options shows the button names for the one you are holding.
+- Push the stick part of the way to turn gently.
+- The right stick looks round. View, or {V} on a keyboard, moves the camera nearer or further.
+- Vibration can be switched off in Options.
+- Connect two controllers for two players.
+## iPhone and iPad
+- Put your left thumb down anywhere on the left. The stick appears under it.
+- Slide your right thumb from one button to the next without lifting it.
+- Swipe the picture to look round.
+- For full screen, open the game in Safari, press Share, then Add to Home Screen.
 # Playing
 ## Building a combo
 Every trick you do before rolling away is added together, then multiplied by how many there were. Doing the same trick again and again is worth less each time.

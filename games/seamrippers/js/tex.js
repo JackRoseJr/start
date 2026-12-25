@@ -137,21 +137,24 @@ export const MATS = {
 function wetten(s,U){ Object.assign(s.uniforms,U);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP,vWN;').replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 vWP,vWN;uniform float uWet,uPud,uRain,uT,uCl;
+varying vec3 vWP,vWN;uniform float uWet,uPud,uRain,uT,uCl,uPol,uDet;
 float wh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
 float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y);}
 vec2 drop(vec2 p,float t){vec2 i=floor(p),f=fract(p)-.5,o=vec2(0.);float k=wh(i),q=fract(t*(.7+.5*k)+k*9.);vec2 c=(vec2(wh(i+3.1),wh(i+7.7))-.5)*.5;vec2 d=f-c;float l=length(d);float w=(l-q*.42);o=d/(l+.001)*sin(w*62.)*smoothstep(.07,.0,abs(w))*(1.-q)*(1.-q);return o;}
 float mirror=0.;`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ { float upD=normalize(vWN).y; float ds=length(vViewPosition); if(uDet>.01){ float mv=wn(vWP.xz*.085+vWP.y*.11)*.6+wn(vWP.xz*.29+vWP.yy*.2+3.)*.4; diffuseColor.rgb*=1.+(mv-.5)*.20*uDet; roughnessFactor=clamp(roughnessFactor+(mv-.5)*.10*uDet,.03,1.);
+   float nr=smoothstep(8.,1.6,ds)*uDet; if(nr>.01){ vec3 an=abs(vWN); vec2 dp=an.y>.6?vWP.xz:an.x>an.z?vWP.zy:vWP.xy; float g0=wn(dp*46.)*.6+wn(dp*113.+5.)*.4; vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition); vec3 r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(g0)*r1+dFdy(g0)*r2); normal=normalize(abs(dt)*normal-gr*.0035*nr); diffuseColor.rgb*=1.+(g0-.5)*.16*nr; roughnessFactor=clamp(roughnessFactor+(g0-.5)*.16*nr,.03,1.); } }
+  mirror=uPol*smoothstep(.52,.10,roughnessFactor)*smoothstep(.93,.995,upD)*.55; }
  if(uWet>.001){ float up=normalize(vWN).y; float ex=smoothstep(.25,.95,up); vec2 wp=vWP.xz; float n1=wn(wp*.15)*.58+wn(wp*.41+7.)*.3+wn(wp*1.9)*.12; float pu=smoothstep(.63-.22*uPud,.67-.18*uPud,n1)*smoothstep(.982,.998,up)*step(.01,uPud); float w=uWet*mix(.45,1.,ex); float por=(1.-metalnessFactor)*smoothstep(.12,.6,roughnessFactor);
   diffuseColor.rgb*=mix(1.,mix(.55,.42,pu),w*por); roughnessFactor=mix(roughnessFactor,roughnessFactor*.38+.05,w); roughnessFactor=mix(roughnessFactor,.04,pu*uWet);
   vec2 rp=vec2(0.); if(uRain>.01&&up>.9){ rp=(drop(wp*1.7,uT)+drop(wp*2.3+4.,uT*1.13+.4)*.8)*uRain; } rp+=vec2(wn(wp*2.4+uT*.8)-.5,wn(wp*2.4-uT*.7+9.)-.5)*.02;
   vec3 pn=normalize((viewMatrix*vec4(rp.x*.5,1.,rp.y*.5,0.)).xyz); normal=normalize(mix(normal,pn,clamp(pu*uWet,0.,.97))); if(uRain>.01)normal=normalize(normal+(viewMatrix*vec4(rp.x,0.,rp.y,0.)).xyz*.35*ex*(1.-pu));
-  mirror=uWet*mix(.30*ex*ex,.96,pu)*smoothstep(.55,.9,up); }`).replace('#include <opaque_fragment>',`if(uCl>.001){ float cs=wn(vWP.xz*.021+vec2(uT*.05,uT*.031))*.65+wn(vWP.xz*.06+vec2(uT*.05,uT*.03))*.35; outgoingLight*=1.-uCl*.36*smoothstep(.44,.62,cs); }
+  mirror=max(mirror,uWet*mix(.30*ex*ex,.96,pu)*smoothstep(.55,.9,up)); }`).replace('#include <opaque_fragment>',`if(uCl>.001){ float cs=wn(vWP.xz*.021+vec2(uT*.05,uT*.031))*.65+wn(vWP.xz*.06+vec2(uT*.05,uT*.03))*.35; outgoingLight*=1.-uCl*.36*smoothstep(.44,.62,cs); }
 #include <opaque_fragment>
  gl_FragColor.a=1.-mirror;`); }
 
 export class Tex {
-  constructor(renderer, size){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0}}; this.r=renderer; this.size=size; this.cache={}; this.mats={};
+  constructor(renderer, size){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0},uPol:{value:1},uDet:{value:1}}; this.r=renderer; this.size=size; this.cache={}; this.mats={};
     this.scene=new THREE.Scene(); this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
     this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size}},fragmentShader:FRAG,depthTest:false,
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'});
