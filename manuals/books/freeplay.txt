@@ -31,7 +31,7 @@ controls
 @ snow Glacier Run: Floor 23. Push off, steer, and ride high in the bends. Collect the gold lights for speed.
 @ constellation The Planetarium: Study the names, then find each constellation. Look at it and click.
 @ s3:46,59,18 The Lost Valley: Jump the logs, duck the branches and go round the rocks. Do not look back at the T. rex.
-@ ghost The Haunted Cart: Point the lamp and light them up. Bats are worth the most. They never hold still.
+@ ghost The Haunted Cart: Point the lamp and light them up. Bats are worth plenty, and anything gold is worth four times as much. None of it holds still.
 # How to Win at Nearly Everything
 | Game | The trick |
 | Bowling and putting | Hold for power. Less than you think |
@@ -40,6 +40,8 @@ controls
 | Pinball | Hold the plunger. Flip late |
 | Rocks in space | Big ones break up. Five hits and the shield is gone |
 | Stacker | Whatever hangs over is lost |
+## Five things to do
+There is a star under the floor name. Press it, or L, for a list of five things to do there. Tickets for each. Finish all five and the floor gets a star on the tower map. Start with the dog sled.
 ## Prizes
 Quick shoes, a golden kart, or a robot puppy that follows you about. Get the puppy.
 ## Things to make

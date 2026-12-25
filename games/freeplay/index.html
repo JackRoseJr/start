@@ -6,7 +6,7 @@
 <title>FreePlay</title>
 <meta name="author" content="Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
-<meta name="claude:search" content="FreePlay is a first-person 3D arcade tower that runs in the browser. Ride the elevator between 28 floors and a kart track outside, each with its own game: laser tag, pinball, bowling, mini golf, a haunted dark ride, a planetarium, a bobsled run, hang gliding and more. Win tickets, spend them at the prize counter and fill a passport with medals. Works with keyboard and mouse, touch or a game controller.">
+<meta name="claude:search" content="FreePlay is a first-person 3D arcade tower that runs in the browser. Ride the elevator between 28 floors and a kart track outside, each with its own game: laser tag, pinball, bowling, mini golf, a haunted dark ride, a planetarium, a bobsled run, hang gliding and more. Every floor also has a list of five things to do, from curling and a dog sled ride to hatching a dinosaur egg. Win tickets, spend them at the prize counter and fill a passport with medals. Works with keyboard and mouse, touch or a game controller.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -25,7 +25,7 @@
 </main>
 
 <header id="hud">
-  <button id="h-floor" type="button" title="Tower map (M)"><b id="h-no">1</b><span id="h-name"></span></button>
+  <button id="h-floor" type="button" title="Tower map (M)"><b id="h-no">1</b><span id="h-name"></span></button><button id="h-todo" type="button" title="Things to do here (L)" hidden><i aria-hidden="true"></i><b></b><span></span></button>
   <div id="h-right"><span id="h-tix"><i aria-hidden="true"></i><b>0</b><span class="sr">tickets</span></span><button id="h-set" type="button">Menu</button></div>
 </header>
 <section id="ghud" hidden><div id="g-stats"></div><button id="g-quit" type="button">Leave game</button></section>
