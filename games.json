@@ -2,6 +2,176 @@
   "library": "J@ck's Projects",
   "games": [
     {
+      "id": "windhusk",
+      "title": "Windhusk",
+      "path": "games/windhusk/index.html",
+      "manual": "manuals/books/windhusk.txt",
+      "claude": "https://claude.ai/artifact/Sqh3Ev2WbwrhdpNRxm6AfX",
+      "exit": "own",
+      "tagline": "The wind has been stolen, and everything dry and hollow has got up and started to walk. One caracal still has a breeze in his ears.",
+      "kind": "game",
+      "categories": [
+        "Platformers"
+      ],
+      "keywords": [
+        "3D",
+        "platformer",
+        "side-scroller",
+        "caracal",
+        "cat",
+        "wild cat",
+        "animals",
+        "fur",
+        "africa",
+        "savanna",
+        "flowers",
+        "caves",
+        "crystals",
+        "forest",
+        "canyon",
+        "snow",
+        "underwater",
+        "swimming",
+        "sky",
+        "castles",
+        "ghosts",
+        "world map",
+        "secret exits",
+        "hidden levels",
+        "boss fights",
+        "collecting",
+        "power-ups",
+        "realistic",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Platformer",
+        "Side-scroller"
+      ],
+      "version": "1.0",
+      "added": "2026-12-25",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/windhusk/art/cover.jpg",
+      "spine": {"bg": "#2f6f78", "ink": "#ffe2a6", "font": "games/windhusk/f/rakkas.woff2", "size": 1.15},
+      "hero": "games/windhusk/art/hero.jpg",
+      "shots": [
+        [
+          "games/windhusk/art/shot1.jpg",
+          "The Flower Veld, where the trouble starts"
+        ],
+        [
+          "games/windhusk/art/shot2.jpg",
+          "A runaway cart in Whirligig Meadow"
+        ],
+        [
+          "games/windhusk/art/shot3.jpg",
+          "Ring the chime and the bridge holds, for a while"
+        ],
+        [
+          "games/windhusk/art/shot4.jpg",
+          "Swinging over the drop at Twin Spans"
+        ],
+        [
+          "games/windhusk/art/shot5.jpg",
+          "Cold Tarn, and nothing in it is friendly"
+        ],
+        [
+          "games/windhusk/art/shot6.jpg",
+          "Lostwood, where the stumps spit"
+        ],
+        [
+          "games/windhusk/art/shot7.jpg",
+          "Slingers on every step of the Redrock Shelves"
+        ],
+        [
+          "games/windhusk/art/shot8.jpg",
+          "Embers and rams in the Hollow Vale"
+        ],
+        [
+          "games/windhusk/art/shot9.jpg",
+          "A turning wheel under the moon in the Sky Steps"
+        ],
+        [
+          "games/windhusk/art/shot10.jpg",
+          "Black Ice, one of the eight hard stages"
+        ],
+        [
+          "games/windhusk/art/shot11.jpg",
+          "The Listening House: they move while you move"
+        ],
+        [
+          "games/windhusk/art/shot12.jpg",
+          "King Hush, who could not bear noise"
+        ],
+        [
+          "games/windhusk/art/shot13.jpg",
+          "The map, with a flag for every gate you open"
+        ]
+      ],
+      "about": [
+        "In the night King Hush bottled the seven winds and locked them in seven keeps. Gourds, roots, shells and baskets woke up with nothing inside them but stolen breath. Rooi is a caracal with one breeze left, caught in the tufts of his ears, and he is going to let the rest of it out.",
+        "Run, leap, dive, climb and swim through 75 stages in nine regions, from flower fields and crystal caves to rope bridges, a forest that turns you round, red canyons and islands above the clouds. Twenty-one stages have a second, hidden gate, so there are 96 ways out to find, and some of them open whole new paths on the map.",
+        "Fur, leaves, bark and stone are drawn from photographs and scans, with real shadows, mist and sunbeams, up to 4K. Auto keeps it smooth on slower machines, and Gentle mode takes the sting out for younger players."
+      ],
+      "features": [
+        "75 stages in 9 regions, on one big map",
+        "96 ways out, 21 of them hidden",
+        "11 warden fights and two ways to face King Hush",
+        "Nearly 2,000 husks of 16 kinds",
+        "190 hidden feathers",
+        "Ember coat to throw fire, gale coat to double jump and glide",
+        "Four drums that wake sleeping stones all over the world",
+        "Gentle mode with extra health and no end of lives",
+        "Three save slots",
+        "Picture settings from Light to Full 4K",
+        "Works offline"
+      ],
+      "controls": [
+        [
+          "Walk, climb, swim",
+          "Left stick or D-pad",
+          "Arrows or W A S D"
+        ],
+        [
+          "Leap (hold for height)",
+          "A or Y",
+          "Space, Z or K"
+        ],
+        [
+          "Run, carry, throw an ember",
+          "X, B or RT",
+          "X, J or Shift"
+        ],
+        [
+          "Dive (in the air)",
+          "Down",
+          "Down or S"
+        ],
+        [
+          "Duck, or slide down a slope",
+          "Down",
+          "Down or S"
+        ],
+        [
+          "Doors and hollow stumps",
+          "Up or Down",
+          "Up or Down"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Rooi, the husks, the stages, the map, the story, the rules and the music were made for this game. Its surfaces, skies, plants, rocks and objects are photographs and scans from Poly Haven (CC0). The music is played on the FluidR3 GM instruments by Frank Wen (MIT). 3D graphics by three.js (MIT), with meshoptimizer (MIT). Lettering: Rakkas and Alegreya Sans, under the SIL Open Font License 1.1.",
+      "readme": "Run, leap and glide as a caracal through 75 realistic 3D stages with 96 ways out, to free seven stolen winds, up to 4K"
+    },
+    {
       "id": "fernlight",
       "title": "Fernlight",
       "path": "games/fernlight/index.html",

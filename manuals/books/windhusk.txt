@@ -1,0 +1,80 @@
+logo WIND / HUSK
+code wind
+band #f0b23c
+frame #3f7f86
+deep #1d3d4a
+icon wind
+save The game saves by itself in this browser, in three slots. Choose Go on to carry on from the map.
+warn Contains flashing light and screen shake. Screen shake can be turned off in Settings.
+= story The Still Morning
+Rooi woke because it was too quiet. No grass moved. No bird held still on the air.
+In the night King Hush had bottled the seven winds and locked them in seven keeps. Everything dry and hollow had got up and started to walk.
+" "One breeze was left, caught in the tufts of Rooi's ears."
+Rooi is a caracal. He is quick, he is patient, and he can jump three times his own height from a standstill. Somebody has to go and let the weather out.
+= quest Let Out the Seven Winds
+fig 0 right
+Cross nine regions, get to the gate at the end of each stage, and beat the warden in each keep. Every keep holds one stolen wind.
+There are 75 stages, but there are 96 ways out. Twenty-one stages have a second gate that nobody will point out to you.
+$ On the map, "two ways out" means there is something you have not found yet.
+# Before You Start
++ flag New journey: Three slots, so three people can each have a map of their own.
++ gears Picture: Auto keeps the game smooth by itself. Light is for phones and older laptops, and Full 4K needs a strong graphics card.
++ heart Gentle mode: Every stage starts with three ribbons of health, and lives never run out.
+# Moving About
+controls
+& Leap (hold for height): Tap for a hop. A leap from a full run goes higher as well as further.
+& Run, carry, throw an ember: Keep running in a straight line and Rooi finds a second, faster gear.
+& Dive (in the air): Comes straight down, and breaks cracked clay.
+## Jumping on things
+Land on a husk to knock it out. Hold Leap as you land and you will bounce higher. Do not land on anything with spikes.
+! Hold Run and touch an empty bowl to pick it up. Let go of Run to throw it.
+# Things to Pick Up
++ apple Apple: One more ribbon of health, up to three.
++ fire Ember coat: The Run button throws embers that bounce along the ground.
++ wind Gale coat: Leap again in the air, then hold to glide.
++ bolt Storm: Ten seconds when nothing can touch you.
++ cat Stone cat: An extra life.
++ sun Sunseeds: Every hundred is one more life.
++ leaf Feathers: 190 of them, up to three in a stage and never in the easy place. The map remembers how many you have.
++ lantern Lantern stones: Touch one and you start again from there.
+## Baskets
+Baskets hang where you can bump them from below. Most hold sunseeds. Some hold something better.
+# The Husks
+fig 6
+Dry things with the wind inside them. They are not very bright.
+- **Rollers:** round gourds that walk until they meet a wall, or you.
+- **Bowls:** jump on one and it hides. A hiding bowl can be kicked or carried.
+- **Burrs:** spikes all over. Go round, go over, or use an ember.
+- **Stump heads:** rise out of hollow stumps and spit. They stay down while you stand close by.
+- **Slingers:** throw stones in a high curve. Run underneath.
+- **Horned rams:** charge when they see you. Let them run into a wall. They take two hits.
+- **Echoes:** shells that live in dark houses. Most of them only move while you do.
+# The Nine Regions
+@ flower Flower Veld: Where it starts. The Dawnwind is in the first keep.
+@ leaf Goldgrass Reach: Long grass, termite towers and carts that roll.
+@ lantern The Underkloof: Caves, crystals and rivers of embers.
+@ rope Twin Spans: Rope bridges and swings over a very long drop.
+@ tree Lostwood: The path turns you round. Look for another way out.
+@ sun Redrock Shelves: Canyon steps, with a slinger on every one.
+@ fire The Hollow Vale: Ash, dead trees and the front gate of King Hush.
+@ cloud The Sky Steps: Hidden stages that join far parts of the map.
+@ star The Proving: Eight hard stages for people who finished everything else.
+# The Four Drums
+fig 2
+Now and then you will see the outline of stones hanging in the air. They are asleep. Each color belongs to a drum somewhere off the main path. Land on the drum and all the stones of that color wake up, in every stage, for good.
+- Amber, near the start of the Flower Veld
+- Jade, in Goldgrass Reach
+- Rust, in the Underkloof
+- Slate, in the Lostwood
+# The Wardens
+fig 11
+Every keep has a warden, and every warden has a habit. Watch it twice before you do anything. Three good hits will do it.
+@ apple Old Pomgard: Heavy. Stand where he was, not where he is going.
+@ wheel The Rolling Cup: Let it roll. Jump on it when it stops to get its breath.
+@ sprout Mother Ginger: Comes up out of the floor. Not all of those heads are hers.
+@ shield Saltbrow: Do not stand still in front of him.
+@ crown King Hush: He hangs out of reach and rains husks on you. Then he dives, and for a moment he is stuck. It takes six hits.
+## Last words of advice
+- Ice: start stopping early.
+- Ring the chime, then run. The bridge does not last.
+- If a stage feels too quiet, look for a second way out.
