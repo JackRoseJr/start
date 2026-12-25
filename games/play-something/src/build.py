@@ -79,16 +79,20 @@ for ident, (name, kind, body) in blocks.items():
             at = html.rindex('</body>')
         html = html[:at] + block + html[at:]
 
-# Jewels Game is kept as source in src/jewel and stored in the page like every other game
-jewel = read_part('jewel/page.html')
-for mark, name in (('/*LOOK*/', 'jewel/look.css'), ('/*GEMS3D*/', 'jewel/gems3d.js'), ('/*GAME*/', 'jewel/game.js')):
-    if jewel.count(mark) != 1:
-        raise SystemExit('jewel/page.html: ' + mark + ' missing')
-    jewel = jewel.replace(mark, read(name))
-packed = base64.b64encode(jewel.encode('utf-8')).decode()
-html, n = re.subn(r'(<script type="text/plain" id="gd_jewel">)[^<]*(</script>)', lambda m: m.group(1) + packed + m.group(2), html)
-if n != 1:
-    raise SystemExit('gd_jewel not found')
+# these games are kept as source in src/<game> and stored in the page like every other game
+for game, parts in (
+        ('jewel', (('/*LOOK*/', 'look.css'), ('/*GEMS3D*/', 'gems3d.js'), ('/*GAME*/', 'game.js'))),
+        ('mahjong', (('/*LOOK*/', 'look.css'), ('/*ENGINE*/', 'tiles3d.js'), ('/*GAME*/', 'game.js'))),
+        ('mancala', (('/*LOOK*/', 'look.css'), ('/*ENGINE*/', 'board3d.js')))):
+    page = read_part(game + '/page.html')
+    for mark, name in parts:
+        if page.count(mark) != 1:
+            raise SystemExit(game + '/page.html: ' + mark + ' missing')
+        page = page.replace(mark, read(game + '/' + name))
+    packed = base64.b64encode(page.encode('utf-8')).decode()
+    html, n = re.subn(r'(<script type="text/plain" id="gd_%s">)[^<]*(</script>)' % game, lambda m: m.group(1) + packed + m.group(2), html)
+    if n != 1:
+        raise SystemExit('gd_' + game + ' not found')
 
 # the storage repair must run before any other script
 if '<script id="qastore">' in html:

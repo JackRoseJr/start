@@ -10,4 +10,6 @@ Realistic look: the objects and landscapes in `real/` were modelled and rendered
 
 Casino deck: the court cards are Adrian Kennard's (RevK) vector drawings of the traditional English pattern, released into the public domain under CC0 1.0 (me.uk/cards), recoloured here. Card numbers, chips and table lettering are set in Domine, copyright The Domine Project Authors, under the SIL Open Font License 1.1 (real/domine-LICENSE.txt). The leather on the table rails is a CC0 photograph from ambientCG; the felt, walnut, chips, card backs, robots and poker heads were made for the game.
 
+Mahjong Solitaire: the tile faces were drawn for this game. Their Chinese characters are set in LXGW WenKai TC, copyright LXGW and the LXGW WenKai project authors, under the SIL Open Font License 1.1; the numbers and wind letters are set in Domine. Mancala: the board and glass stones are made in the browser by the game's own code.
+
 Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.

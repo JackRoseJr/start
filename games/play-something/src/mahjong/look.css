@@ -1,0 +1,33 @@
+/* 3D tiles on: the canvas is the table */
+#tcv{position:absolute;left:0;top:0;z-index:0;display:block;border-radius:inherit}
+body.t3d #table{position:relative;overflow:hidden!important;background:#1c0f08!important;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 5px #3a2113,0 0 0 6px #8a6232,0 8px 24px rgba(0,0,0,.55)!important;touch-action:manipulation}
+body.t3d #table::before,body.t3d #table::after{display:none!important}
+body.t3d #field{visibility:hidden!important;pointer-events:none!important}
+@media (max-width:639px){body.t3d #table{margin:0 7px 8px!important}}
+/* wide screens and phones on their side: facts left, tools right, the board gets the full height */
+@media (min-width:640px) and (min-aspect-ratio:5/4){
+ html body.t3d #game:not(#_){display:grid!important;grid-template-columns:minmax(120px,210px) minmax(0,1fr) minmax(120px,190px);grid-template-rows:auto 1fr auto auto 1.2fr;column-gap:clamp(10px,1.5vw,24px);padding-left:clamp(6px,1.2vw,22px)!important;padding-right:clamp(6px,1.2vw,22px)!important}
+ html body.t3d #homebar:not(#_){grid-column:1/-1;grid-row:1;margin-left:calc(-1*clamp(6px,1.2vw,22px))!important;margin-right:calc(-1*clamp(6px,1.2vw,22px))!important;width:auto!important}
+ html body.t3d #table:not(#_){grid-column:2;grid-row:2/6;margin:12px 0!important;width:auto!important;min-height:0;min-width:0;height:auto!important}
+ html body.t3d #hud:not(#_),html body.t3d #boardbar:not(#_),html body.t3d #bar:not(#_){position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+ html body.t3d #hud:not(#_),html body.t3d #boardbar:not(#_){grid-column:1;width:100%!important;max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
+ html body.t3d #hud:not(#_){grid-row:3;flex-direction:column!important;display:flex!important;gap:8px!important}
+ html body.t3d #hud:not(#_) .cell{flex:none!important;width:100%!important;max-width:none!important}
+ html body.t3d #boardbar:not(#_){grid-row:4;flex-direction:column!important;height:auto!important;gap:8px!important;margin-top:12px!important}
+ html body.t3d #boardbar:not(#_) button{width:100%!important;flex:none!important;min-height:40px;height:auto!important;padding:8px 10px!important;white-space:normal!important}
+ html body.t3d #bar:not(#_){grid-column:3;grid-row:3/6;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;width:100%!important;max-width:none!important;height:auto!important;gap:8px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ html body.t3d #bar:not(#_) button{flex:none!important;width:100%!important;max-width:none!important;height:clamp(44px,8.2vh,66px)!important;margin:0!important}
+}
+@media (max-height:480px) and (min-width:640px) and (min-aspect-ratio:5/4){
+ html body.t3d #game:not(#_){grid-template-columns:minmax(96px,124px) minmax(0,1fr) minmax(88px,112px);column-gap:10px}
+ html body.t3d #table:not(#_){margin:7px 0!important}
+ html body.t3d #hud:not(#_){gap:4px!important}html body.t3d #boardbar:not(#_){margin-top:6px!important;gap:5px!important}
+ html body.t3d #bar:not(#_){grid-row:2/6;justify-content:center!important;gap:5px!important}html body.t3d #bar:not(#_) button{height:44px!important}
+}
+/* result box */
+html body.t3d #modal:not(#_) .box{background:linear-gradient(#2c231d,#15100e)!important;border:1px solid #b98f4c!important;border-radius:18px!important;box-shadow:0 24px 70px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,235,190,.18)!important;color:#f0e4d0!important}
+html body.t3d #modal:not(#_) .box h2{font-family:'PS Slab',Georgia,serif!important;color:#ffe3a6!important}
+html body.t3d #modal:not(#_) .big{color:#ffcf5a!important;text-shadow:0 0 18px rgba(255,180,60,.55),0 2px 0 #6b4410!important}
+html body.t3d #modal:not(#_) .mbtns button{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#efe3cf!important;border-radius:12px!important}
+html body.t3d #modal:not(#_) .mbtns button.pri{background:linear-gradient(#f0cf8d,#c2903f)!important;border-color:#f6dda8!important;color:#231605!important}
+@media (max-height:480px) and (min-width:560px){html body.t3d #modal:not(#_) .box{width:min(560px,92vw)!important;max-width:none!important;padding:14px 18px!important}html body.t3d #modal:not(#_) .mbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}html body.t3d #modal:not(#_) .mbtns button{margin:0!important;height:44px!important}}

@@ -1,0 +1,4 @@
+/* 3D board on: the canvas under the counts is the table */
+#mcv{position:absolute;left:0;top:0;z-index:0;display:block}
+body.m3d #table{background:#1b1612!important;border-radius:14px;margin:0 7px 8px!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 5px #3a2113,0 0 0 6px #8a6232,0 8px 24px rgba(0,0,0,.55)!important}
+body.m3d #table>#cv{position:relative;z-index:1;background:none!important;box-shadow:none!important;border:0!important}

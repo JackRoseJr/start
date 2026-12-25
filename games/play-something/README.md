@@ -19,6 +19,8 @@ Everything shared by the games and the home screen lives in `src/`:
 | `deck3.js`, `index3.json` | The casino deck: faces, engraved backs. Court cards are in `real/courts.json` |
 | `table3d.js` | The 3D card table (WebGL2). It reads where every card, pile and chip sits on the page and draws it as a lit object, so game code and input stay as they are. Without WebGL2 the flat table shows. `window.__t3._()` lists what it sees |
 | `jewel/` | Jewels Game, kept as source: `page.html`, `look.css`, `game.js` (rules, levels, controls) and `gems3d.js` (the cut stones, WebGL2). `build.py` packs them into the page. `tune.py` sets goals and moves for the 200 levels by letting a robot play them; run it after changing the rules |
+| `mahjong/` | Mahjong Solitaire, kept as source: `page.html`, `look.css`, `game.js` (boards, rules, modes) and `tiles3d.js` (the tiles and table, WebGL2). `faces.py` draws the engraved faces into `real/mj-faces.webp` |
+| `mancala/` | Mancala's page, `look.css` and `board3d.js` (the carved board and glass stones, WebGL2). The rules are in the page; `boards.js` decides where each stone rests |
 | `arcade.js`, `atlas.json` | Realistic drawing for the 15 arcade games, using the sprite sheets in `real/` |
 | `real.css`, `real.js` | Realistic materials for every table-top game: slate, felt, wood, steel, paper, dice, bulbs, keys |
 | `fx.js`, `fx.css` | In-game effects: particles, streaks, dice, roulette wheel, desktop sizing, number keys |
@@ -31,6 +33,11 @@ Everything shared by the games and the home screen lives in `src/`:
 
 ## How the gems are drawn
 Each cut stone in `src/jewel/gems3d.js` is a list of facet planes. When a level opens, a ray is traced through every pixel of every stone at the size it has on that screen (refraction, total internal reflection, distance travelled) and the result is kept in a texture. Each frame only looks up where the ray leaves the stone in a small lighting studio, so facets flash as the light moves and the picture is sharp on any screen. Polished domes, rocks, ore and dynamite are baked the same way as surfaces. Slow devices drop bloom, then samples, then resolution; without WebGL2, or with "3D gems" off, the drawn gems show. Nothing is downloaded for it except the cave backdrop (`real/jw-cave*.webp`, from `src/blender/cave.py`).
+
+## How Mahjong and Mancala are drawn
+`tiles3d.js` draws each tile as a rounded box in two materials, with its face pressed into the surface, and works out soft shadows from a height map of the whole stack. The camera is fixed so every tile stays under the finger that taps it. Settings: 3D tiles on or off, four tile backs, wood or cloth table.
+
+`board3d.js` keeps the Mancala board as a height field cut from a solid block, so the wood grain runs through the hollows the way it does in real carving. Light bouncing in the hollows builds up over the first second or so. The stones are ray-traced glass. Both use the same quality steps as the gems: slow devices get fewer samples, then a lower resolution, and without WebGL2 the drawn boards show.
 
 ## Pictures for the realistic look
 `real/` holds the sprite sheets (`a-*`), landscapes (`b-*`), surfaces (`t-*`), single objects (`s-*`) and game covers (`c/`). If they cannot load, each game falls back to its drawn look. The Blender and packing scripts that made them are in `src/blender/`. They read and write a work folder at `/home/claude/work`; change that path to run them elsewhere. A new file in `real/` also needs adding to the offline list in `sw.js`.
