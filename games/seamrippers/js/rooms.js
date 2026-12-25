@@ -2,8 +2,9 @@
 import { LEVELS } from './levels.js';
 import { LEVELS2 } from './levels2.js';
 import { LEVELS3 } from './levels3.js';
+import { LEVELS4 } from './levels4.js';
 export const CELL=7, GW=10, GH=8;
-const Q=Math.PI/2; const sky=id=>[...LEVELS,...LEVELS2,...LEVELS3].find(l=>l.id===id).sky;
+const Q=Math.PI/2; const sky=id=>[...LEVELS,...LEVELS2,...LEVELS3,...LEVELS4].find(l=>l.id===id).sky;
 // floor, wall, ramp material and colour, trim
 export const THEMES=[
  {n:'Attic',sky:'attic',f:['attic',0xffffff],w:['attic',0xa89b90],r:['card',0xffffff,0xd8c8b4],t:['steel',0xffffff]},
@@ -15,7 +16,8 @@ export const THEMES=[
  {n:'Dining car',sky:'train',f:['felt',0x7a2436],w:['walnut',0xf0c8a0],r:['walnut',0xffd8b0,0xc8a080],t:['brass',0xffffff]},
  {n:'Clouds',sky:'cloud',f:['cloud',0xf4f0fa],w:['cloud',0xffffff],r:['ticking',0xffffff,0xd8dcec],t:['felt',0x4a68a8]},
  {n:'Moon, half gravity',sky:'moon',grav:.52,f:['moon',0xffffff],w:['moon',0xe0e0e4],r:['steel',0xc8d4e8,0x6a7690],t:['gold',0xffffff]},
- {n:'Under the sea',sky:'deep',f:['sand',0xd8e4d0],w:['walnut',0x9ab0a0],r:['porcelain',0xffd0d8,0xd8a8b0],t:['lacquer',0xff7a8a]}];
+ {n:'Under the sea',sky:'deep',f:['sand',0xd8e4d0],w:['walnut',0x9ab0a0],r:['porcelain',0xffd0d8,0xd8a8b0],t:['lacquer',0xff7a8a]},
+ {n:'High street, raining',sky:'high',wet:1,f:['rubber',0x74787e],w:['brick',0xd8a890],r:['corr',0xf4f0e6,0x8a8078],t:['enamel',0xe8402c]}];
 // each piece is drawn around the middle of its square, facing local -z
 export const PIECES=[
  {id:'quarter',n:'Quarter pipe',b:(b,t)=>b.quarter(0,0,1.1,7,3.6,{m:t.r[0],c:t.r[1],cs:t.r[2],deck:1,cm:t.t[0],cc:t.t[1]})},
@@ -38,6 +40,7 @@ export const PIECES=[
  {id:'tramp',n:'Trampoline',b:(b,t)=>b.tramp(0,0,0,5,5,{})},
  {id:'fan',n:'Updraft',b:b=>b.fan(0,0,2.6,9,40,{})},
  {id:'gear',n:'Turning gear',b:b=>b.gear(0,0,0,3,.8,.7,{})},
+ {id:'zip',n:'Washing line',b:b=>b.zip([[0,3.9,3.3],[0,3.4,-3.3]],{})},
  {id:'block',n:'Toy block',b:b=>b.block(0,0,0,3,0x4f9d73,{rail:true,name:'Toy block'})},
  {id:'lamp',n:'Lamp',b:b=>{b.lathe(0,0,0,[[1.1,0],[1.2,.3],[.3,.7],[.25,5]],{m:'brass',cr:.8});b.lathe(0,4.8,0,[[2,0],[1.1,2]],{m:'canvas',c:0xffe2b0,solid:false});b.bulb(0,5.4,0,.5,0xffd09a,6);}},
  {id:'start',n:'Start here',b:b=>{b.box(0,0,0,2.4,.02,3.4,{m:'plastic',c:0xd8233e,bevel:0,solid:false});b.box(0,.02,-1.2,1.2,.02,.6,{m:'plastic',c:0xffffff,bevel:0,solid:false});}}];
@@ -45,7 +48,7 @@ export const pieceOf=id=>PIECES.find(p=>p.id===id);
 export const at=(x,z)=>[(x-GW/2+.5)*CELL,(z-GH/2+.5)*CELL];
 export const blankRoom=i=>({n:'Room '+(i+1),t:i%THEMES.length,c:[]});
 export const sampleRooms=()=>[{n:'First night',t:0,c:[[0,2,'quarter',1],[0,3,'quarter',1],[0,4,'quarter',1],[0,5,'quarter',1],[9,2,'quarter',3],[9,3,'quarter',3],[9,4,'quarter',3],[9,5,'quarter',3],[4,0,'big',0],[5,0,'big',0],[4,3,'bowl',0],[2,5,'rail',1],[6,5,'table',1],[7,2,'books',0],[2,2,'umbrella',1],[5,7,'quarter',2],[4,7,'quarter',2],[2,3,'start',3]]},blankRoom(1),blankRoom(2)];
-export function roomDef(r,i){ const t=THEMES[r.t]||THEMES[0],X=GW*CELL/2,Z=GH*CELL/2; return {id:'room'+i,name:r.n,where:'Built by you',kind:'room',need:0,time:120,hue:'#7a6ab0',par:12000,tip:'',sky:sky(t.sky),grav:t.grav?[t.grav,t.grav]:null,
+export function roomDef(r,i){ const t=THEMES[r.t]||THEMES[0],X=GW*CELL/2,Z=GH*CELL/2; return {id:'room'+i,name:r.n,where:'Built by you',kind:'room',need:0,time:120,hue:'#7a6ab0',par:12000,tip:'',sky:sky(t.sky),grav:t.grav?[t.grav,t.grav]:null,wx:t.wet?{a:LEVELS4[3].wx.a}:null,
   build(b){ b.bounds=[-X+.3,-Z+.3,X-.3,Z-.3]; const holes=r.c.filter(c=>pieceOf(c[2])?.hole).map(c=>{const [x,z]=at(c[0],c[1]);return [x-3.5,z-3.5,x+3.5,z+3.5];}); b.floor(-X,-Z,X,Z,0,holes,{m:t.f[0],c:t.f[1]}); const out=!!sky(t.sky).dome||!!sky(t.sky).snow; if(out){for(const [x,z,w,d] of [[0,-Z-.5,X*2+2,1],[0,Z+.5,X*2+2,1],[-X-.5,0,1,Z*2],[X+.5,0,1,Z*2]])b.box(x,0,z,w,1.6,d,{m:t.w[0],c:t.w[1]});b.floor(-120,-120,120,120,-.4,[[-X,-Z,X,Z]],{m:t.sky==='playground'?'turf':t.f[0],c:t.f[1],solid:false});}else b.walls(-X,-Z,X,Z,0,20,{m:t.w[0],c:t.w[1]});
     let st=null; for(const [x,z,id,ro] of r.c){ const p=pieceOf(id); if(!p)continue; const [px,pz]=at(x,z); b.at(px,0,pz,ro*Q,()=>p.b(b,t)); if(id==='start')st=[px,pz,ro*Q+Math.PI]; }
     if(st)b.start(st[0],0,st[1],st[2]); else b.start(0,0,0,0); b.start((st?st[0]:0)+2.4,0,st?st[1]:0,st?st[2]:0); b.cams=[[-X*.7,11,Z*.8],[X*.7,11,-Z*.7],[0,12,Z*.9],[0,9,0]]; } }; }

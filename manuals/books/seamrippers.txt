@@ -134,14 +134,45 @@ fig 22
 fig 26
 + star Ghost race: Skate beside a blue copy of your own best single session. Beat its score and you become the ghost.
 + star Dream relay: Three dreams, forty-five seconds in each, one total.
+= story Hung Out to Dry
+It was wash day. Twelve plush went round and round, and then somebody pegged them on the line by the ears.
+It was a good drying wind. Then it was rather more than that.
+When it dropped, the line was empty, and it was starting to rain.
+# The Fourth Game
+fig 27
+Choose Seamrippers 4: Hung Out to Dry on the title screen. The riders are the same, and it keeps its own goals and progress.
+## The storm
+In the five career places the weather turns one minute into a run. The label under the clock counts down to it. Wet ground is faster, but you slide. Some ramps blow away and others arrive.
+$ In free skate the storm comes and goes every minute.
+## Ten goals
+Three scores, a combo, the letters P, L, U, S and H, five things to collect, five things to knock over or splash, a flip trick over one gap, a grab over another, and a lost sock.
+## Ranks
+Goals, medals and good runs earn experience. Each new rank is a stat point for every plush. New boards come with lost socks and with some ranks.
+## New moves
++ star Cross over: Come off a spine or a ramp with room behind it, then press ollie again in the air to come down on the other side.
++ star Wall plant: Jump at a wall and press ollie as you reach it.
++ star Line hang: Hold grind in the air under a line. Up goes faster, down slows you.
++ star Umbrella: Hold up and ollie in the air. The wind will carry you.
++ star Boneless: Tap up twice, then ollie, for a higher jump.
++ star Paw flip: Press flip during a manual. Press grab for a heel turn.
+## The Places
+fig 30
+- **Washing day**, in the back garden.
+- **The building site**, with pipes, sand and a swinging hook.
+- **The storm drain**, a competition under the road.
+- **The high street**, shut, wet and lit up.
+- **Crazy golf**, where the windmill makes its own weather.
+- **Over the rooftops**, a competition in the lightning.
+- **After the fair**, switched off until the storm finds it.
+- **The airing cupboard**, the last competition, folded and warm.
 # Making Things
-The second and third games both have a plush maker and a room builder.
+The second, third and fourth games all have a plush maker and a room builder.
 ## Plush maker
 fig 16
 Pick one of eleven animals, dye the fur, choose a pattern, eyes and clothes, and share out twenty-six stat points. You can keep four.
 ## Room builder
 fig 17
-Three rooms of your own, eighty squares each. There are ten styles, the moon among them, and pieces such as trampolines, rising air and turning gears. Click a square, then click again to place the piece. Arrows move, {Space} places, {R} turns, {X} removes, {Q} and {E} change the piece. Skate a room in free skate, a single session or with two players.
+Three rooms of your own, eighty squares each. There are eleven styles, the moon and a rainy street among them, and pieces such as trampolines, rising air and turning gears. Click a square, then click again to place the piece. Arrows move, {Space} places, {R} turns, {X} removes, {Q} and {E} change the piece. Skate a room in free skate, a single session or with two players.
 # Hints
 - The meter drains slowly while you are not in a combo, so keep moving.
 - The tape measure in the sewing room is one very long rail.

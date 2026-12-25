@@ -385,7 +385,7 @@
       "manual": "manuals/books/seamrippers.txt",
       "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
       "exit": "own",
-      "tagline": "Three plush skateboarding games in one box. Twelve stuffed animals, twenty-five giant places and a lot of loose stuffing.",
+      "tagline": "Four plush skateboarding games in one box. Twelve stuffed animals, thirty-three giant places and a lot of loose stuffing.",
       "kind": "game",
       "categories": [
         "Arcade and collections",
@@ -431,6 +431,11 @@
         "clouds",
         "ghost race",
         "gliding",
+        "weather",
+        "rain",
+        "storm",
+        "fairground",
+        "crazy golf",
         "3D",
         "4k",
         "offline"
@@ -439,7 +444,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "3.0",
+      "version": "4.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -476,28 +481,39 @@
         ["games/seamrippers/art/shot24.jpg", "Moss grinds the coral"],
         ["games/seamrippers/art/shot25.jpg", "Waffles skates on the ceiling of the upside-down house"],
         ["games/seamrippers/art/shot26.jpg", "Good morning, the last run before the alarm"],
-        ["games/seamrippers/art/shot27.jpg", "Ghost race: chasing your own best run"]
+        ["games/seamrippers/art/shot27.jpg", "Ghost race: chasing your own best run"],
+        ["games/seamrippers/art/shot28.jpg", "Hung Out to Dry: Biscuit hangs from the washing line"],
+        ["games/seamrippers/art/shot29.jpg", "Tuba on the building site"],
+        ["games/seamrippers/art/shot30.jpg", "The storm drain, where the water carries you along"],
+        ["games/seamrippers/art/shot31.jpg", "Juniper on the high street in a storm"],
+        ["games/seamrippers/art/shot32.jpg", "Clover on the crazy golf course"],
+        ["games/seamrippers/art/shot33.jpg", "Over the rooftops, a competition in the worst of it"],
+        ["games/seamrippers/art/shot34.jpg", "After the fair, once lightning has turned it back on"],
+        ["games/seamrippers/art/shot35.jpg", "Waffles in the airing cupboard, home and dry"],
+        ["games/seamrippers/art/shot36.jpg", "Pickle comes down by umbrella"]
       ],
       "about": [
         "The house is asleep and the toys are not. Pick a plush, set up a board, and skate the attic, the kitchen worktop, an empty bathtub, a toy shop, a snowy garden and a grand piano, all at the size of a teddy bear.",
         "String flips, grabs, grinds, stalls, wallrides and manuals into one long combo, fill the tape measure, and pull off a special trick with your fur standing on end. Land it badly and you lose the combo and some stuffing.",
         "The first game has thirty-six patches to earn, with new levels, boards, stat points and riders to open. Three judged competitions have medals, and two can play side by side.",
         "In the second game, Lost Luggage, the toys fall off the roof rack and have to skate home. Eight new places have ten goals each or a competition: moving belts in a baggage hall, a dinosaur to grind, a pinball machine to bounce around in and a night train. Goals and loose change pay for boards, stats and special tricks, and there is a plush maker and a room builder.",
-        "In the third game, Sleepwalking, everybody is back in bed and skating in their dreams. Switch on three night lights and the dream changes while you ride: night falls on the clouds, a page turns in a pop-up book, a house rolls over. Ride rising air, glide on a blanket, revert out of a ramp to keep a combo going, and race the ghost of your own best run."
+        "In the third game, Sleepwalking, everybody is back in bed and skating in their dreams. Switch on three night lights and the dream changes while you ride: night falls on the clouds, a page turns in a pop-up book, a house rolls over. Ride rising air, glide on a blanket, revert out of a ramp to keep a combo going, and race the ghost of your own best run.",
+        "In the fourth game, Hung Out to Dry, a gust takes the toys off the washing line and they skate home through real weather. Half way through a run the storm arrives: the ground gets wet and quick, drains blow, fences come down and lightning switches a dark fair back on. Hang from lines, cross over the top of ramps, push off walls and come down by umbrella. Goals earn experience, and each rank makes every plush better."
       ],
       "features": [
         "Twelve plush riders with real-looking fur",
-        "Three games, chosen on the title screen",
-        "Twenty-five places, nine of them competitions",
-        "136 goals, twenty-one boards and two hidden riders",
+        "Four games, chosen on the title screen",
+        "Thirty-three places, twelve of them competitions",
+        "186 goals, twenty-nine boards and two hidden riders",
         "Dreams that change while you skate them",
+        "Weather that turns during a run, with reflections in wet ground",
         "A plush maker and a room builder",
-        "Ghost race and dream relay",
+        "Ghost race and relay",
         "Flips, grabs, grinds, stalls, wallrides, manuals and specials",
         "Free skate, single session and high scores",
         "Three games for two, against a friend or the computer",
         "Replays with slow motion",
-        "Thirteen original songs",
+        "Seventeen original songs",
         "Up to 4K"
       ],
       "controls": [
@@ -508,8 +524,10 @@
         ["Grind, stall or wallride", "Y", "L or C"],
         ["Spin faster", "LB and RB", "Q and E"],
         ["Manual", "Up then down", "Up then down"],
-        ["Blanket glide, in the air (third game)", "Up and A, held", "Up and Space, held"],
-        ["Revert, coming off a ramp (third game)", "LB or RB", "Q or E"],
+        ["Blanket or umbrella, in the air (third and fourth games)", "Up and A, held", "Up and Space, held"],
+        ["Revert, coming off a ramp (third and fourth games)", "LB or RB", "Q or E"],
+        ["Cross over a ramp, or push off a wall (fourth game)", "A, in the air", "Space, in the air"],
+        ["Hang from a line (fourth game)", "Y, held", "L or C, held"],
         ["Pause", "Menu", "P or Esc"],
         ["Next song", "", "M"]
       ],

@@ -93,6 +93,16 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
   vec2 s=vec2(1.,1.7320508);vec2 p=u*vec2(12.,12.)*vec2(1.,1.7320508)/1.7320508*1.7320508;p=vec2(u.x*12.,u.y*7.*1.7320508);vec2 a=mod(p,s)-s*.5,b=mod(p-s*.5,s)-s*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;vec2 id=p-g;float hx=max(abs(g.x),dot(abs(g),vec2(.5,.8660254)));float wl=smoothstep(.40,.46,hx);float k=h21(floor(id*3.+.5));float n=fbm(u*30.,vec2(30.));c=mix(mix(vec3(.72,.36,.05),vec3(.93,.60,.12),k)*(.8+.3*n),vec3(.86,.62,.26),wl);h=wl*1.7+n*.15;r=mix(.16,.62,wl);}
  else if(T==32){ // a printed page: lines of made-up type
   float n=fbm(u*60.,vec2(60.)),g=vn(u*260.,vec2(260.));c=vec3(.93,.90,.82)*(.92+.10*n);vec2 q=u*vec2(3.,34.);float col=fract(q.x),li=fract(q.y),iy=floor(q.y),ix=floor(q.x);float inl=smoothstep(.06,.07,col)*smoothstep(.95-.35*step(.86,h21(vec2(ix,iy)))-.02*h21(vec2(iy,ix)),.93-.35*step(.86,h21(vec2(ix,iy)))-.02*h21(vec2(iy,ix)),col)*step(.3,li)*step(li,.62);float w=vn(vec2(u.x*170.,iy*7.+.5),vec2(170.,1000.));float lt=step(.36,fract(u.x*420.+w*3.));inl*=step(.24,w)*mix(.6,1.,lt)*step(.10,h21(vec2(iy+3.,ix)));c=mix(c,vec3(.20,.19,.22),inl*.72);h=n*.2+g*.1;r=.9;}
+ else if(T==33){ // paving slabs, a little uneven, moss in the joints
+  float ny=5.;float y=u.y*ny,iy=floor(y);float x=u.x*4.+mod(iy,2.)*.5;float ix=mod(floor(x),4.);float k=h21(vec2(ix,iy)+11.);float n=fbm(u*22.,vec2(22.)),g=fbm(u*110.,vec2(110.));float e=min(min(fract(x),1.-fract(x))*1.25,min(fract(y),1.-fract(y)));float s=smoothstep(.012,.035,e+(n-.5)*.018);c=mix(vec3(.40,.385,.355),vec3(.60,.575,.53),k*.7+n*.4)*(.78+.34*g);c=mix(mix(vec3(.10,.12,.055),vec3(.24,.22,.18),n),c,s);h=s*1.2+k*.5+g*.32;r=.86;}
+ else if(T==34){ // terry towelling
+  float a=vn(u*230.,vec2(230.)),b=fbm(u*70.,vec2(70.)),l=fbm(u*7.,vec2(7.));float bd=smoothstep(.90,.905,fract(u.y*2.))*smoothstep(.985,.98,fract(u.y*2.));c=vec3(.88)*(.52+.34*a+.26*b)*(.86+.24*l);c=mix(c,vec3(.94)*(.8+.2*sin(u.y*1800.)),bd);h=mix(a*1.5+b*.9,.15,bd);r=.98;}
+ else if(T==35){ // corrugated iron, a little rust
+  float w=sin(u.x*6.28318*16.);float n=fbm(u*9.,vec2(9.)),g=fbm(u*vec2(60.,16.),vec2(60.,16.));float ru=smoothstep(.56,.74,n+.12*g);c=mix(vec3(.66,.68,.70)*(.82+.2*g),vec3(.40,.20,.10)*(.6+.8*g),ru);h=w*2.6+ru*g*.3;r=mix(.36,.85,ru);m=1.-ru;}
+ else if(T==36){ // cobbles
+  vec2 q=u*vec2(14.,18.);q.x+=mod(floor(q.y),2.)*.5;vec2 i=vec2(mod(floor(q.x),14.),floor(q.y)),f=fract(q)-.5;float k=h21(i+4.);float n=fbm(u*50.,vec2(50.));float d=pow(pow(abs(f.x)*2.,3.2)+pow(abs(f.y)*2.,3.2),.3125);float s=smoothstep(1.,.72,d+(n-.5)*.12);c=mix(vec3(.09,.085,.075),mix(vec3(.26,.265,.28),vec3(.46,.44,.41),k)*(.7+.6*n),s);h=s*2.4+n*.25;r=mix(.95,.6,s);}
+ else if(T==37){ // running water
+  float a=fbm(u*vec2(9.,5.)+.3*fbm(u*7.,vec2(7.)),vec2(9.,5.)),b=vn(u*vec2(40.,14.),vec2(40.,14.));float fo=smoothstep(.62,.78,a+.18*b);c=mix(vec3(.05,.13,.15),vec3(.12,.26,.28),a);c=mix(c,vec3(.72,.82,.84),fo*.7);h=a*1.6+b*.5;r=.06+.4*fo;}
  else if(T==26){ // ribbed conveyor belt
   float ri=fract(u.y*16.);float b=smoothstep(.0,.12,ri)*smoothstep(.62,.5,ri);float g=fbm(u*70.,vec2(70.));float st=step(.93,abs(fract(u.x+.5)-.5)*2.);c=mix(vec3(.09,.095,.10),vec3(.17,.175,.18),b)*(.8+.4*g);float ar=step(abs(fract(u.y*2.)-.5+abs(fract(u.x*1.)-.5)*.9),.07)*step(abs(fract(u.x)-.5),.22);c=mix(c,vec3(.95,.72,.12)*(.7+.4*g),ar);h=b*.8+g*.2;r=.8;}
  else if(T==27){ // woven wicker
@@ -116,13 +126,32 @@ export const MATS = {
   slate:[16,14], felt:[17,7], walnut:[18,10], pages:[19,2.4], sand:[20,12], leather:[21,5], birch:[22,8], turf:[23,14],
   plastic:[24,8], rubber:[25,10],
   ticking:[29,9], moon:[30,16], wax:[31,10], page:[32,16], cloud:[14,20,{color:0xffffff}],
+  paving:[33,12], towel:[34,7], corr:[35,8], cobble:[36,9], stream:[37,6],
   belt:[26,4], wicker:[27,4], terra:[28,8], glass:[24,8,{glass:1}],
   brass:[12,5,{color:0xd9a441,rough:.8}], copper:[12,5,{color:0xe59a68,metal:.55}], gold:[12,5,{color:0xffc04a,rough:.55}],
   porcelain:[24,8,{physical:1}], lacquer:[24,8,{physical:1}],
 };
 
+// rain on every surface: darker, shinier, with puddles that gather on flat ground, drop rings and passing cloud shade.
+// How mirror-like a pixel is goes into alpha, for the reflection pass.
+function wetten(s,U){ Object.assign(s.uniforms,U);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP,vWN;').replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal);');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vWP,vWN;uniform float uWet,uPud,uRain,uT,uCl;
+float wh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
+float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y);}
+vec2 drop(vec2 p,float t){vec2 i=floor(p),f=fract(p)-.5,o=vec2(0.);float k=wh(i),q=fract(t*(.7+.5*k)+k*9.);vec2 c=(vec2(wh(i+3.1),wh(i+7.7))-.5)*.5;vec2 d=f-c;float l=length(d);float w=(l-q*.42);o=d/(l+.001)*sin(w*62.)*smoothstep(.07,.0,abs(w))*(1.-q)*(1.-q);return o;}
+float mirror=0.;`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ if(uWet>.001){ float up=normalize(vWN).y; float ex=smoothstep(.25,.95,up); vec2 wp=vWP.xz; float n1=wn(wp*.15)*.58+wn(wp*.41+7.)*.3+wn(wp*1.9)*.12; float pu=smoothstep(.63-.22*uPud,.67-.18*uPud,n1)*smoothstep(.982,.998,up)*step(.01,uPud); float w=uWet*mix(.45,1.,ex); float por=(1.-metalnessFactor)*smoothstep(.12,.6,roughnessFactor);
+  diffuseColor.rgb*=mix(1.,mix(.55,.42,pu),w*por); roughnessFactor=mix(roughnessFactor,roughnessFactor*.38+.05,w); roughnessFactor=mix(roughnessFactor,.04,pu*uWet);
+  vec2 rp=vec2(0.); if(uRain>.01&&up>.9){ rp=(drop(wp*1.7,uT)+drop(wp*2.3+4.,uT*1.13+.4)*.8)*uRain; } rp+=vec2(wn(wp*2.4+uT*.8)-.5,wn(wp*2.4-uT*.7+9.)-.5)*.02;
+  vec3 pn=normalize((viewMatrix*vec4(rp.x*.5,1.,rp.y*.5,0.)).xyz); normal=normalize(mix(normal,pn,clamp(pu*uWet,0.,.97))); if(uRain>.01)normal=normalize(normal+(viewMatrix*vec4(rp.x,0.,rp.y,0.)).xyz*.35*ex*(1.-pu));
+  mirror=uWet*mix(.30*ex*ex,.96,pu)*smoothstep(.55,.9,up); }`).replace('#include <opaque_fragment>',`if(uCl>.001){ float cs=wn(vWP.xz*.021+vec2(uT*.05,uT*.031))*.65+wn(vWP.xz*.06+vec2(uT*.05,uT*.03))*.35; outgoingLight*=1.-uCl*.36*smoothstep(.44,.62,cs); }
+#include <opaque_fragment>
+ gl_FragColor.a=1.-mirror;`); }
+
 export class Tex {
-  constructor(renderer, size){ this.r=renderer; this.size=size; this.cache={}; this.mats={};
+  constructor(renderer, size){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0}}; this.r=renderer; this.size=size; this.cache={}; this.mats={};
     this.scene=new THREE.Scene(); this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
     this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size}},fragmentShader:FRAG,depthTest:false,
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'});
@@ -136,6 +165,6 @@ export class Tex {
   get(name){ if(this.mats[name])return this.mats[name]; const d=MATS[name]||MATS.oak; const [c,o,n]=this.maps(d[0]); const x=d[2]||{};
     const m=x.glass?new THREE.MeshPhysicalMaterial({transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide}):x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):new THREE.MeshStandardMaterial();
     m.map=c; m.roughnessMap=o; m.metalnessMap=o; m.normalMap=n; m.roughness=x.rough||1; m.metalness=x.metal??1; m.vertexColors=true; if(x.color)m.color.set(x.color);
-    m.name=name; if(name==='belt'){ this.scroll={value:0}; m.onBeforeCompile=s=>{ s.uniforms.uSc=this.scroll; s.vertexShader='uniform float uSc;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vMapUv.y-=uSc; vNormalMapUv.y-=uSc; vRoughnessMapUv.y-=uSc; vMetalnessMapUv.y-=uSc;'); }; } if(x.glass){m.metalnessMap=null;m.metalness=0;m.roughnessMap=null;m.roughness=.05;m.map=null;} return this.mats[name]=m; }
+    m.name=name; if(!x.glass)m.onBeforeCompile=s=>wetten(s,this.wet); if(name==='belt'||name==='stream'){ this.scroll=this.scroll||{value:0}; m.onBeforeCompile=s=>{ wetten(s,this.wet); s.uniforms.uSc=this.scroll; s.vertexShader='uniform float uSc;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vMapUv.y-=uSc; vNormalMapUv.y-=uSc; vRoughnessMapUv.y-=uSc; vMetalnessMapUv.y-=uSc;'); }; } if(x.glass){m.metalnessMap=null;m.metalness=0;m.roughnessMap=null;m.roughness=.05;m.map=null;} return this.mats[name]=m; }
 }
 export const tileOf = n => (MATS[n]||MATS.oak)[1];
