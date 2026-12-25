@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script src="../../mobile/inside.js" data-id="fernlight"></script>
+<title>Fernlight</title>
+<meta name="claude:search" content="Fernlight is a realistic 3D dinosaur photography game. You ride a quiet electric crawler through six real fossil formations, frame living dinosaurs with a working camera, and earn stars from a picture desk. It has photographic forests, dunes, snow and an Arctic night, twenty species, a field guide and assignments. Also described as a dinosaur photo safari or wildlife camera game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Produced by Jack Orville Rose Jr">
+<!-- Fernlight. Produced by Jack Orville Rose Jr -->
+<link rel="stylesheet" href="css/fernlight.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="hud" hidden>
+  <div id="vf" aria-hidden="true"><i class="c a"></i><i class="c b"></i><i class="c d"></i><i class="c e"></i><i class="t v1"></i><i class="t v2"></i><i class="t h1"></i><i class="t h2"></i></div>
+  <div id="af" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="dot" aria-hidden="true"></div>
+  <div id="name" aria-live="polite"></div>
+  <div id="fork" hidden><span></span>Side trail</div>
+  <div id="read"><span id="rs"></span><span id="rn"></span><span id="ri"></span><span id="rf"></span><span id="re"></span><span id="rl"></span></div>
+  <div id="trail" aria-hidden="true"><div class="bar"><i id="tp"></i><b id="t1"></b><b id="t2"></b></div><small id="tl"></small></div>
+  <div id="count"><b id="cl">36</b><small>frames left</small></div>
+  <div id="job"></div>
+  <div id="toast" role="status"></div>
+  <div id="shot"></div>
+  <div id="fin" hidden><p>End of the trail</p><button class="btn" id="finb">Develop the pictures</button></div>
+  <div id="help"></div>
+  <div id="pads"><button data-hold="up" aria-label="Raise the camera">▲</button><button data-hold="down" aria-label="Lower the camera">▼</button><button data-hold="back" aria-label="Reverse">Back</button><button data-hold="fwd" aria-label="Drive forward">Drive</button><button data-hold="knock" aria-label="Tap the hull">Tap</button><button data-hold="aim" aria-label="Viewfinder">View</button><button data-hold="shoot" class="rel" aria-label="Take the picture"></button><button id="pbt" aria-label="Pause">Ⅱ</button></div>
+</div>
+<div id="black" aria-hidden="true"></div>
+<main id="ui"></main>
+<noscript>Fernlight needs JavaScript and WebGL 2.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

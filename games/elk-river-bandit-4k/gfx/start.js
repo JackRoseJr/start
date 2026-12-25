@@ -1,0 +1,6 @@
+/* Opens the show: picks a picture quality, then hands over to the rules in app.js. Produced by Jack Orville Rose Jr. */
+import { Show } from './engine.js';
+const fail = e => { console.error(e); document.getElementById('nogl').hidden = false; };
+try { const cv = document.getElementById('gl'), t = document.createElement('canvas').getContext('webgl2'); if (!t) throw new Error('no WebGL 2'); const x = t.getExtension('WEBGL_lose_context'); x && x.loseContext(); const s = new Show(cv), q = new URLSearchParams(location.search), o = window.erbGfx ? window.erbGfx() : { gfx: 'auto', view: 'side' };
+  s.setGfx = n => { const was = s.st.qname; s.quality(n); if (was && was !== s.st.qname) s.again(); }; s.size = () => { const v = s.st.lens.size || {}; return [v.x || cv.width, v.y || cv.height]; }; s.about = () => { let g = ''; try { const c = s.st.r.getContext(), e = c.getExtension('WEBGL_debug_renderer_info'); g = e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; } catch (_) { } const z = s.size(); return s.qn + ' ' + z[0] + 'x' + z[1] + ', ' + g; };
+  s.quality(q.get('gfx') || o.gfx); s.view = o.view; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); s.busy = true; }); cv.addEventListener('webglcontextrestored', () => location.reload()); window.erb3d = s; } catch (e) { fail(e); }

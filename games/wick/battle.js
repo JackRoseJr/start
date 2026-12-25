@@ -80,7 +80,7 @@ const over = (u, y = 1.3) => u.m.position.clone().add(new V3(0, y * (u.big ? 1.8
 
 function card(u) {
   const c = u.card; c.querySelector('i').style.width = clamp(u.hp / u.max, 0, 1) * 100 + '%'; const em = c.querySelector('em'), mx = document.createElement('span'); em.textContent = Math.max(0, u.hp); mx.textContent = '/' + u.max; if (u.hero) em.append(mx);
-  const st = []; if (u.dim > 0) st.push('Snuffed'); if (u.veil > 0) st.push('Cosy'); if (u.pep > 0) st.push('Pepped'); if (u.brace) st.push('Braced'); if (u.taunt > 0) st.push('Guarding'); if (u.soggy > 0) st.push('Soggy'); if (u.sleepy > 0) st.push('Sleepy'); if (u.toasty > 0) st.push('Toasty'); if (u.stun > 0) st.push('Dizzy');
+  const st = [], put = (k, n) => { if (u[k] > 0) st.push(n + ' ' + u[k]); }; put('dim', 'Snuffed'); put('veil', 'Cosy'); put('pep', 'Pepped'); if (u.brace) st.push('Braced'); put('taunt', 'Guarding'); put('soggy', 'Soggy'); put('sleepy', 'Sleepy'); put('toasty', 'Toasty'); put('stun', 'Dizzy');
   c.querySelector('small').textContent = u.hero ? st.join(', ') : (u.known ? 'Weak: ' + EL[u.d.weak] : '') + (st.length ? ' ' + st.join(', ') : ''); c.classList.toggle('low', u.hero && u.hp <= u.max * .3); c.classList.toggle('out', u.hp <= 0);
   $('glow').textContent = `Glow ${S.glow}/${S.maxGlow}`; $('glowBar').style.width = S.glow / S.maxGlow * 100 + '%';
 }
@@ -106,9 +106,23 @@ const hitFor = (u, t, base, pow, mult, el) => {
 };
 const MULT = [.8, 1.25, 1.7], CHEER = ['', 'Good!', 'Perfect!'];
 
-async function aim(list, title) {
-  if (list.length === 1) return list[0]; const mk = $('mark'); mk.hidden = false; let cur = list[0]; const f = () => pin(mk, over(cur, 1.75)); runs.add(f);
-  const i = await choose({ place: 'fight', title, cancel: true, items: list.map(u => ({ label: u.name, note: u.hp + ' HP' })), focus: n => cur = list[n] }); runs.delete(f); mk.hidden = true; return i < 0 ? null : list[i];
+let aimAt = null; // lets a tap on a foe choose it
+async function aim(list, title, el, last) {
+  if (list.length === 1) return list[0]; const mk = $('mark'), ours = !!list[0].hero, api = {}; mk.hidden = false;
+  const at = ours ? list.reduce((b, u, n) => u.hp / u.max < list[b].hp / list[b].max ? n : b, 0) : Math.max(0, list.findIndex(u => u.name === last)); let cur = list[at]; const f = () => pin(mk, over(cur, 1.75)); runs.add(f);
+  aimAt = e => { const d = list.map((u, n) => { const [x, y] = project(over(u, .7)); return [Math.hypot(x - e.clientX, y - e.clientY) / (u.big ? 2 : 1), n]; }).sort((a, b) => a[0] - b[0])[0]; if (d[0] < 95 && api.pick) api.pick(d[1]); };
+  const i = await choose({ place: 'fight', title, cancel: true, at, api, items: list.map(u => ({ label: u.name, note: u.hp + ' HP' + (el && u.known && u.d && u.d.weak === el ? ' · weak!' : '') })), focus: n => cur = list[n] }); aimAt = null; runs.delete(f); mk.hidden = true; return i < 0 ? null : list[i];
+}
+$('stage').addEventListener('pointerdown', e => { if (aimAt) aimAt(e); });
+
+/* Each hero remembers what they did last. Auto-battle strikes, heals and blocks by itself until somebody presses back. */
+const mem = {}, recall = id => mem[id] = mem[id] || {};
+function stopAuto() { B.auto = false; $('autoStop').hidden = true; toast('Over to you.'); }
+$('autoStop').addEventListener('click', () => { if (B && B.auto) stopAuto(); });
+const NEEDY = ['honey', 'bighoney', 'pudding'];
+async function autoTurn(u) {
+  await wait(.25); if (!B.auto) return false; const low = teamUp().filter(x => x.hp < x.max * .4).sort((a, b) => a.hp / a.max - b.hp / b.max)[0], out = B.team.find(x => !alive(x) && !x.gone), m = ARTS.find(a => a.id === 'mend');
+  if (out && S.bag.kindling > 0) await useItem(u, 'kindling', out); else if (low && u.id === 'oona' && knows('oona', m) && cost(m) <= S.glow && !(u.dim > 0)) await art(u, m, low); else if (low && (S.bag.honey > 0 || S.bag.bighoney > 0)) await useItem(u, S.bag.honey > 0 && low.max - low.hp < 110 || !(S.bag.bighoney > 0) ? 'honey' : 'bighoney', low); else await strike(u, foesUp().sort((a, b) => a.hp - b.hp)[0]); return true;
 }
 
 const wears = (u, fx) => (CHARMS[S.worn[u.id]] || {}).fx === fx;
@@ -153,29 +167,38 @@ async function useItem(u, k, t) {
 }
 async function heroTurn(u) {
   u.brace = false; card(u); if (await suffer(u)) return;
-  u.card.classList.add('turn'); BV.look.set(-.45, .5, 0); BV.zoom = .97; let last = 0;
+  const M = recall(u.id); u.card.classList.add('turn'); BV.look.set(-.45, .5, 0); BV.zoom = .97; let last = 0;
   try {
+    if (B.auto && await autoTurn(u)) return;
     for (; ;) {
       const foes = foesUp(), team = B.team, bench = S.team.filter(id => !team.some(x => x.id === id) && S.hp[id] > 0);
       const cmd = [
         ['strike', { label: 'Strike', tip: 'Press as the ring closes for extra damage.' }],
-        ['arts', { label: 'Arts', note: S.glow + ' Glow', off: u.dim > 0 && 'Snuffed! No Arts until it wears off.', tip: 'Special moves that spend Glow.' }],
+        ['arts', { label: 'Arts', note: S.glow + '', off: u.dim > 0 && 'Snuffed! No Arts until it wears off.', tip: 'Special moves that spend Glow.' }],
         ['bag', { label: 'Satchel', tip: 'Use an item.' }],
         ['brace', { label: 'Brace', tip: 'Take half damage and recover 5 Glow.' }],
         ['team', { label: 'Team-Up', off: S.gauge < 100 && 'Fill the gauge with well-timed presses first.', tip: 'Spend the full gauge on something ridiculous.' }],
         ...(bench.length ? [['swap', { label: 'Swap', tip: 'Tag in a friend. Uses this turn.' }]] : []),
-        ['run', { label: B.o.practice ? 'Finish' : 'Run away', off: B.o.boss && 'It would only follow you home.', tip: B.o.practice ? 'Stop practising.' : 'Heroically, in the other direction.' }]];
-      last = await choose({ place: 'fight main', title: u.name, at: last, items: cmd.map(c => c[1]) }); const c = cmd[last][0];
-      if (c === 'strike') { const t = await aim(foes, 'Strike whom?'); if (t) return await strike(u, t); }
+        ['run', { label: B.o.practice ? 'Finish' : 'Run away', off: B.o.boss && 'It would only follow you home.', tip: B.o.practice ? 'Stop practising.' : 'Heroically, in the other direction.' }],
+        ['again', { label: 'Again', tip: M.redo ? 'The same as last time: ' + M.redo.n + '.' : ' ', off: !M.redo && 'Nothing to repeat yet.' }], ['auto', { label: 'Auto', tip: 'Fights for you: good presses, never perfect ones. Press back to stop.' }]]; if (M.cmd) last = Math.max(0, cmd.findIndex(c => c[0] === M.cmd));
+      last = await choose({ place: 'fight main', title: u.name, at: last, items: cmd.map(c => c[1]) }); const c = cmd[last][0]; if (c !== 'auto' && c !== 'run') M.cmd = c;
+      const tg = (t, n, redo) => { if (t && t.d) B.last = t.name; M.redo = { ...redo, n }; return t; };
+      if (c === 'auto') { B.auto = true; $('autoStop').hidden = false; toast(small ? 'Auto-battle. Tap Stop to take over.' : 'Auto-battle. Press back to take over.'); if (await autoTurn(u)) return; continue; }
+      if (c === 'again') {
+        const r = M.redo, foe = foes.find(x => x.name === B.last) || foes[0], frail = teamUp().sort((a, b) => a.hp / a.max - b.hp / b.max)[0]; if (r.k === 'strike') return await strike(u, foe);
+        if (r.k === 'art') { const a = ARTS.find(a => a.id === r.id); if (cost(a) > S.glow || u.dim > 0 || (a.once && B.used[a.id])) { toast('Not this turn.'); continue; } return await art(u, a, a.at === 'foe' ? foe : a.at === 'ally' ? frail : a); }
+        const it = ITEMS[r.id], t = it.at === 'foe' ? foe : it.at === 'party' ? 1 : it.at === 'fallen' ? team.find(x => !alive(x)) : frail; if (!(S.bag[r.id] > 0) || !t || (r.id === 'gerald' && B.gerald) || (NEEDY.includes(r.id) && t.hp >= t.max)) { toast('Not this turn.'); continue; } return await useItem(u, r.id, t);
+      }
+      if (c === 'strike') { const t = await aim(foes, 'Strike whom?', '', B.last); if (t) { tg(t, 'Strike', { k: 'strike' }); return await strike(u, t); } }
       if (c === 'arts') {
-        const arts = ARTS.filter(a => knows(u.id, a));
-        const i = await choose({ place: 'fight', title: 'Arts', cancel: true, items: arts.map(a => ({ label: a.name, note: cost(a) + (a.el ? ' · ' + EL[a.el] : ''), tip: a.tip, off: (cost(a) > S.glow && 'Not enough Glow.') || (a.once && B.used[a.id] && 'The mug is empty.') })) }); if (i < 0) continue;
-        const a = arts[i], t = a.at === 'foe' ? await aim(foes, a.name) : a.at === 'ally' ? await aim(teamUp(), a.name) : a; if (t) return await art(u, a, t);
+        const arts = ARTS.filter(a => knows(u.id, a)), weak = a => a.el && foes.some(x => x.known && x.d.weak === a.el);
+        const i = await choose({ place: 'fight', title: 'Arts', cancel: true, at: Math.max(0, arts.findIndex(a => a.id === M.art)), items: arts.map(a => ({ label: a.name, note: cost(a) + (a.el ? ' · ' + EL[a.el] + (weak(a) ? ' ★' : '') : ''), tip: a.tip + (weak(a) ? ' ★ A foe here is weak to it.' : ''), off: (cost(a) > S.glow && 'Not enough Glow.') || (a.once && B.used[a.id] && 'The mug is empty.') })) }); if (i < 0) continue;
+        const a = arts[i], t = a.at === 'foe' ? await aim(foes, a.name, a.el, B.last) : a.at === 'ally' ? await aim(teamUp(), a.name) : a; M.art = a.id; if (t) { tg(t, a.name, { k: 'art', id: a.id }); return await art(u, a, t); }
       }
       if (c === 'bag') {
         const ks = Object.keys(ITEMS).filter(k => S.bag[k] > 0); if (!ks.length) { toast('The satchel contains lint, and a second, older lint.'); continue; }
-        const i = await choose({ place: 'fight', title: 'Satchel', cancel: true, items: ks.map(k => ({ label: ITEMS[k].name, note: k === 'gerald' ? '' : '×' + S.bag[k], tip: ITEMS[k].tip, off: (k === 'gerald' && B.gerald && 'Gerald is resting.') || (k === 'kindling' && team.every(alive) && 'Nobody has fainted. Yet.') })) }); if (i < 0) continue;
-        const k = ks[i], it = ITEMS[k], t = it.at === 'foe' ? await aim(foes, 'Throw it at?') : it.at === 'party' ? 1 : await aim(team.filter(x => it.at === 'fallen' ? !alive(x) : alive(x)), it.name); if (t) return await useItem(u, k, t);
+        const i = await choose({ place: 'fight', title: 'Satchel', cancel: true, at: Math.max(0, ks.indexOf(M.bag)), items: ks.map(k => ({ label: ITEMS[k].name, note: k === 'gerald' ? '' : '×' + S.bag[k], tip: ITEMS[k].tip, off: (k === 'gerald' && B.gerald && 'Gerald is resting.') || (k === 'kindling' && team.every(alive) && 'Nobody has fainted. Yet.') || (NEEDY.includes(k) && team.every(x => !alive(x) || x.hp >= x.max) && 'Nobody is hurt.') })) }); if (i < 0) continue;
+        const k = ks[i], it = ITEMS[k], t = it.at === 'foe' ? await aim(foes, 'Throw it at?', '', B.last) : it.at === 'party' ? 1 : await aim(team.filter(x => it.at === 'fallen' ? !alive(x) : alive(x)), it.name); M.bag = k; if (t) { tg(t, it.name, { k: 'item', id: k }); return await useItem(u, k, t); }
       }
       if (c === 'brace') { u.brace = true; S.glow = Math.min(S.maxGlow, S.glow + 5); popText(over(u), '+5 Glow', 'heal'); B.team.forEach(card); Snd.fx('block'); await wait(.45); return; }
       if (c === 'team') { const i = await choose({ place: 'fight', title: 'Team-Up', cancel: true, items: TEAM.map(t => ({ label: t.name, tip: t.tip })) }); if (i >= 0) return await together(u, TEAM[i].id); }
@@ -283,12 +306,12 @@ const DIFF = [[.62, .85, 1], [1, 1, 1], [1.3, 1.25, 1.25]];
 /* Runs a whole battle. Resolves to 'win', 'ran' or 'lost'. */
 async function battle(types, o = {}) {
   busy++; skipScene = false; Snd.fx('encounter'); Snd.play(o.practice ? 'jig' : ['yawn', 'landlord', 'blanc', 'threeam', 'crease', 'gull'].includes(types[0]) ? 'finale' : o.boss ? 'boss' : 'battle'); if (!o.quick) await iris(false, .4);
-  B = { o, team: [], foes: [], used: {}, streak: 0, hurt: 0 }; battleSet(L.id); const old = view, tally = { ...S.stats }; $('hud').hidden = true; $('fight').hidden = false; $('cards').textContent = $('plates').textContent = $('order').textContent = ''; $('streak').hidden = true; gauge(0);
+  B = { o, team: [], foes: [], used: {}, streak: 0, hurt: 0 }; battleSet(L.id); const old = view, tally = { ...S.stats }; $('hud').hidden = true; $('fight').hidden = false; $('cards').textContent = $('plates').textContent = $('order').textContent = ''; $('streak').hidden = $('autoStop').hidden = true; gauge(0);
   const FP = { 1: [[2.45, .3]], 2: [[2.1, 1.3], [3.1, -.8]], 3: [[1.9, 1.7], [3.2, .4], [2.2, -1.1]] }[types.length], [ma, mh, mx] = o.practice ? [1, 1, 1] : DIFF[S.opts.diff], ng = o.practice ? 1 : 1 + S.ng * .55;
   S.team.slice(0, 3).forEach((id, i) => { const u = makeHero(id, i); B.team.push(u); makeCard(u); });
   types.forEach((id, i) => {
-    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1) * (o.hx || 1)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
-    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng * (o.ax || 1), def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
+    const d = FOE[id], m = MODELS[d.model || id](d.big), gold = !!o.gold && !i, hp = Math.round(d.hp * mh * ng * (gold ? 1.3 : 1) * (o.hx || 1) * .8 ** (o.help || 0)), same = types.filter(x => x === id).length > 1, nth = types.slice(0, i + 1).filter(x => x === id).length - 1;
+    const u = { id, d, gold, name: (gold ? 'Golden ' : '') + d.name + (same ? ' ' + 'ABC'[nth] : ''), max: hp, hp, atk: d.atk * ma * ng * (o.ax || 1) * .8 ** (o.help || 0), def: d.def * (1 + S.ng * .3), spd: d.spd, big: d.big, known: (S.seen[id] || 0) >= 5, m, sc: m.scale.x, home: new V3(FP[i][0], 0, FP[i][1]), mode: 'idle' };
     if (gold) m.mat.color.set('#ffcf3f'); m.position.copy(u.home); m.rotation.y = -1.1; BV.scene.add(m); B.foes.push(u); makeCard(u); if (u.big) u.card.classList.add('big');
   });
   view = { scene: BV.scene, cam: BV.cam }; mode = 'battle'; BV.look.set(1.4, .5, 0); BV.zoom = .85; const plates = () => { for (const u of B.foes) if (!u.big) pin(u.card, u.m.position.clone().add(new V3(0, -.12, .3))); }; runs.add(plates);
@@ -296,7 +319,7 @@ async function battle(types, o = {}) {
   if (o.floor) toast(`Floor ${o.floor}`); if (o.encore) toast(`Encore: ${o.encore} of 6`);
   if (o.first) { toast('You got the first bonk in!'); for (const f of B.foes) harm(f, f.max * .22); await wait(.5); }
   if (!S.flags.taught) { S.flags.taught = 1; await say('wick', 'Right. Fighting. A ring closes in on the target, and I press just as it touches the circle.', 'Do it when I attack to hit harder. Do it when THEY attack to block. Press ' + (Pad.on ? 'A, or whatever your controller calls the bottom button.' : small ? 'anywhere on screen.' : 'Space or Enter, or click.')); }
-  let res = '', retry = false; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
+  let res = '', retry = false, won = '', help = false; const check = () => { if (B.ran) res = 'ran'; else if (!B.foes.some(alive)) res = 'win'; else if (!B.team.some(alive)) res = 'lost'; return res; };
   while (!check()) {
     const q = [...B.team, ...B.foes].map(u => [u, u.spd + Math.random() * .5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     while (q.length) { order(q); const u = q.shift(); if (!alive(u) || u.gone) continue; await (u.hero ? heroTurn(u) : foeTurn(u)); if (check()) break; if (u.hero && !u.gone && alive(u) && wears(u, 'again') && Math.random() < .25) { popText(over(u, 1.8), 'Again!', 'great'); await heroTurn(u); if (check()) break; } }
@@ -310,20 +333,21 @@ async function battle(types, o = {}) {
     const xp = Math.round(types.reduce((a, t) => a + FOE[t].xp, 0) * mx * (1 + S.ng * .4) * (gold ? 1.5 : 1) * (B.team.some(h => wears(h, 'xp')) ? 1.25 : 1)), coin = Math.round(types.reduce((a, t) => a + FOE[t].coin, 0) * (gold ? 4 : 1) * [1.6, 1.3, 1.1, 1][gr] * (B.team.some(h => wears(h, 'coins')) ? 1.5 : 1));
     S.xp += xp; S.coins += coin; S.stats.coins += coin; S.glow = Math.min(S.maxGlow, S.glow + 4); const loot = [];
     for (const t of types) { S.seen[t] = (S.seen[t] || 0) + 1; const d = DROP[t]; if (d && Math.random() < .6) { S.pantry[d] = (S.pantry[d] || 0) + 1; loot.push(PANTRY[d]); } } await wait(.7);
-    if (!o.final) await choose({ title: pick(['Victory!', 'You did a fight!', 'Bonk complete!']), text: [`Timing: ${['Dazzling', 'Bright', 'Glowing', 'Flickering'][gr]}. ${perf} perfect, ${good} good, ${miss} missed.`, `${xp} experience and ${coin} coins`, ...(loot.length ? ['Picked up: ' + loot.join(', ')] : []), pick(['Wick did a small dance. Nobody saw.', 'The satchel smells of victory, and honey.', 'A nearby frog applauded.', 'Oona is writing this down incorrectly.', 'Somebody sneezed. Nobody admits it.', 'The foe left a two-star review.'])], items: [{ label: 'Onwards' }] });
+    if (S.opts.rest && !o.practice && !o.once) { const k = [0, .35, 1][S.opts.rest]; for (const id of S.team) S.hp[id] = Math.min(stat(id, 'hp'), Math.max(1, S.hp[id]) + Math.round(stat(id, 'hp') * k)); S.glow = Math.min(S.maxGlow, S.glow + Math.round(S.maxGlow * k)); }
+    if (!o.final && S.opts.quick && !o.practice) { won = `${xp} XP and ${coin} coins` + (loot.length ? '. Picked up: ' + loot.join(', ') : ''); await wait(.5); } else if (!o.final) await choose({ title: pick(['Victory!', 'You did a fight!', 'Bonk complete!']), text: [`Timing: ${['Dazzling', 'Bright', 'Glowing', 'Flickering'][gr]}. ${perf} perfect, ${good} good, ${miss} missed.`, `${xp} experience and ${coin} coins. ${S.xp >= need() ? 'Enough for a new level!' : need() - S.xp + ' XP to level ' + (S.lvl + 1) + '.'}`, ...(S.bounty && types.includes(S.bounty.f) ? [`Bounty: ${bountyCount()}` + ((S.seen[S.bounty.f] || 0) - S.bounty.s >= S.bounty.n ? '. Done! Collect your pay at the board in Wickhaven.' : '.')] : []), ...(loot.length ? ['Picked up: ' + loot.join(', ')] : []), pick(['Wick did a small dance. Nobody saw.', 'The satchel smells of victory, and honey.', 'A nearby frog applauded.', 'Oona is writing this down incorrectly.', 'Somebody sneezed. Nobody admits it.', 'The foe left a two-star review.'])], items: [{ label: 'Onwards' }] });
     while (S.xp >= need()) { S.xp -= need(); S.lvl++; Snd.fx('level'); await levelUp(); } runs.delete(cheer);
   }
-  if (res === 'lost') { S.stats.lost++; await wait(.6); const i = await choose({ title: 'Oh dear', text: ['Everyone fell over.', ...(o.once ? [] : ['Dust yourselves off, or wake at the last lamp with a blanket and a strongly worded note.']), ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: o.once ? [{ label: 'Take a bow' }] : [{ label: 'Try this fight again' }, { label: 'Wake at the last lamp' }] }); retry = !o.once && i === 0; }
+  if (res === 'lost') { S.stats.lost++; await wait(.6); const i = await choose({ title: 'Oh dear', text: ['Everyone fell over.', ...(o.once ? [] : ['Dust yourselves off, or wake at the last lamp with a blanket and a strongly worded note.']), ...(S.opts.diff ? ['The Menu has a gentler difficulty and relaxed timing, if you fancy it.'] : [])], items: o.once ? [{ label: 'Take a bow' }] : [{ label: 'Try this fight again' }, { label: 'Try again with a head start', tip: 'Foes have a fifth less HP and hit a fifth softer, just this once.' }, { label: 'Wake at the last lamp' }] }); retry = !o.once && i < 2; help = i === 1; }
   await iris(false, .4); runs.delete(plates); for (const u of [...B.team, ...B.foes]) { BV.scene.remove(u.m); u.m.traverse(q => q.geometry && q.geometry.dispose()); }
   $('fight').hidden = true; $('hud').hidden = false; view = old; mode = 'field'; B = null; Snd.play(AREAS[L.id].music);
-  if (retry) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); busy--; return battle(types, { ...o, first: false, quick: true }); }
+  if (retry) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); busy--; return battle(types, { ...o, first: false, quick: true, help: (o.help || 0) + (help ? 1 : 0) }); }
   if (res === 'lost' && !o.once) { S.glow = S.maxGlow; for (const id of S.team) S.hp[id] = stat(id, 'hp'); const c = S.lamp; load(c.area, c.x, c.z, c.f); }
-  hud(); save(); await iris(true, .4); busy--; return res;
+  hud(); save(); if (won) toast(won); const worn = S.team.slice(0, 3).filter(id => S.hp[id] <= stat(id, 'hp') * .3); if (!worn.length) lowSaid = false; else if (!lowSaid) { lowSaid = true; toast(`${HERO[worn[0]].name} is worn out. Try "Patch everyone up" in the satchel, or a lamp.`); } await iris(true, .4); busy--; return res;
 }
 const need = () => 22 + S.lvl * 20;
 async function levelUp() {
-  const news = ARTS.filter(a => a.lvl === S.lvl && !a.need && S.team.includes(a.who)).map(a => HERO[a.who].name + ' learned ' + a.name + '!');
-  const i = await choose({ title: 'Level ' + S.lvl + '!', text: [...news, 'Everyone gets better at everything. Pick a bonus:'], items: [{ label: 'Hearty', note: '+8 HP each' }, { label: 'Bonky', note: '+2 attack and Arts' }, { label: 'Glowy', note: '+6 max Glow' }, { label: 'Zippy', note: '+1 speed, +1 defence' }] });
+  const news = ARTS.filter(a => a.lvl === S.lvl && !a.need && S.team.includes(a.who)).map(a => `${HERO[a.who].name} learned ${a.name}! ${a.tip}`), was = (k, d) => S.team.slice(0, 3).map(id => `${HERO[id].name} ${Math.round(stat(id, k))} → ${Math.round(stat(id, k)) + d}`).join(', ') + '.';
+  const i = await choose({ title: 'Level ' + S.lvl + '!', text: [...news, 'Everyone gets better at everything. Pick a bonus:'], items: [{ label: 'Hearty', note: '+8 HP each', tip: 'HP: ' + was('hp', 8) }, { label: 'Bonky', note: '+2 attack and Arts', tip: 'Attack: ' + was('atk', 2) }, { label: 'Glowy', note: '+6 max Glow', tip: `Glow: ${S.maxGlow + 2} → ${S.maxGlow + 8}.` }, { label: 'Zippy', note: '+1 speed, +1 defence', tip: 'Defence: ' + was('def', 1) }] });
   if (i === 0) S.boost.hp += 8; if (i === 1) S.boost.atk += 2; if (i === 2) S.maxGlow += 6; if (i === 3) { S.boost.spd = (S.boost.spd || 0) + 1; S.boost.def += 1; }
   S.maxGlow += 2; for (const id of S.team) S.hp[id] = stat(id, 'hp'); S.glow = S.maxGlow;
 }

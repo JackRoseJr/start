@@ -1,0 +1,24 @@
+from folk import *
+import sys
+FJ='male_casualsuit05';SW='male_casualsuit02';SH='male_casualsuit03';ST='male_casualsuit01';J='male_casualsuit01';J2='female_casualsuit01';EL='male_elegantsuit01'
+CA=(0,0,1);AF=(1,0,0);P={}
+def A(id,**k): k['h']=round(1.76*k.pop('hh'),3);k.setdefault('tris',5200);P[id]=k
+A('cop',m=1,mus=.7,wei=.62,race=CA,old=.15,seed=301,hh=1.03,skin='middleage_caucasian_male',tone='#c89c82',eyes='blue',brow='eyebrow003',browc='#4a3626',stub='#4a3a2c',beard=('#5a4636',.25),top=(FJ,'#1c2742','lum'),puff=.010,zip=1,bot=(J,'#171c2e'),shoe='shoes04',shoec='#121214',dirt=.08,text='POLICE',textc='#e8e4d8',x=[('peak','#1b2744',dict(bill='#0d0e12'))])
+A('ranger',m=1,mus=.62,wei=.55,race=(.1,.1,.8),old=.3,seed=302,hh=1.02,skin='middleage_caucasian_male',tone='#bf9074',eyes='brown',brow='eyebrow003',browc='#5a4a3a',beard=('#6a5a48',.7),top=(FJ,'#5d5a3a','lum'),puff=.010,bot=(J,'#6b6248'),shoe='shoes04',shoec='#3a281a',dirt=.2,x=[('fedora','#6b5334'),('satchel','#4a3522',dict(side=1))])
+A('docker',m=1,mus=.85,wei=.72,race=CA,old=.2,seed=303,hh=1.04,skin='middleage_caucasian_male',tone='#c08e72',eyes='grey',brow='eyebrow003',browc='#3a2a1e',beard=('#4a3424',.85),top=(SW,'#3c4250'),bot=(J,'#28303f'),shoe='shoes04',shoec='#5a3f24',dirt=.45,x=[('helmet','#d8a81c'),('vest','#e2651a',dict(stripe='#d9dcc8'))])
+A('skater',m=1,mus=.42,wei=.34,race=(.3,.2,.5),child=.25,seed=304,hh=.95,skin='young_caucasian_male2',tone='#b98a6a',eyes='brown',brow='eyebrow001',hair='short03',hairc='#2a1c14',top=(FJ,'#5a3a8c','lum'),puff=.014,bot=(J2,'#39485e'),shoe='shoes02',shoec='#d8d4ca',dirt=.15,x=[('beanie','#1c1c22')])
+A('hiker',m=0,mus=.5,wei=.42,race=(.1,.2,.7),old=.1,seed=305,hh=.97,skin='young_caucasian_female2',tone='#c89a78',eyes='green',brow='eyebrow004',hair='ponytail01',hairc='#5a3a22',top=(FJ,'#2f6f58','lum'),puff=.012,bot=(J2,'#5a5140'),shoe='shoes04',shoec='#5a3c22',dirt=.3,x=[('beanie','#b8622a'),('pack','#b04a22')])
+A('lumberjack',m=1,mus=.95,wei=.75,race=CA,old=.2,seed=306,hh=1.08,skin='young_caucasian_male2',tone='#c79478',eyes='brown',brow='eyebrow003',browc='#5a3218',beard=('#7a4420',1.),hair='short02',hairc='#6a3a1c',top=(SH,'#a3211c'),topk=dict(plaid='#1a1312'),bot=(J,'#33425c'),shoe='shoes04',shoec='#6a4422',dirt=.3,x=[('beanie','#2f4a34')])
+A('pirate',m=1,mus=.7,wei=.5,race=(.2,.1,.7),old=.4,seed=307,hh=1.03,skin='middleage_caucasian_male',tone='#a8745a',eyes='brown',brow='eyebrow003',browc='#241812',beard=('#241812',1.),hair='culturalibre_hair_01',hairc='#1c130e',top=(SW,'#d8d0bc'),topk=dict(stripe='#8e2420'),bot=(J,'#2b2622'),coat=('#5a1f1c',.34),shoe='shoes04',shoec='#201812',dirt=.4,x=[('fedora','#17141a',dict(feather=1)),('scarf','#8e2420')])
+A('clown',m=1,mus=.4,wei=.7,race=CA,old=.3,seed=308,hh=1.0,skin='middleage_caucasian_male',tone='#ece2dc',eyes='green',brow='eyebrow001',browc='#2a4a9a',hair='afro01',hairc='#e0581a',top=(SW,'#e8b82a'),topk=dict(stripe='#c23a3a'),puff=.03,bot=(J,'#2f5fb0'),bpuff=.03,shoe='shoes02',shoec='#c42a24',dirt=.05,x=[('scarf','#3aa04a')])
+A('zombie',m=1,mus=.35,wei=.35,race=CA,old=.5,seed=309,hh=1.02,worn=1,skin='old_caucasian_male',tone='#7f8f68',eyes='ice',brow='eyebrow003',browc='#2a2a20',hair='short04',hairc='#3a3a2c',top=(SW,'#55604a'),bot=(J,'#3a3834'),shoe='shoes04',shoec='#2a2420',dirt=1.5,x=[])
+A('mummy',m=1,mus=.45,wei=.4,race=CA,old=.3,seed=310,hh=1.02,skin='old_caucasian_male',tone='#b3a582',eyes='ice',brow='eyebrow003',browc='#8a7d60',top=(SW,'#cfc3a0'),topk=dict(stripe='#8d8060'),puff=.012,bot=(SW,'#c7ba96'),shoe='shoes02',shoec='#b0a27c',dirt=.9,x=[('beanie','#c9bd98'),('bandana','#c2b58e'),('scarf','#cfc3a0')])
+A('gnome',m=1,mus=.4,wei=.98,race=CA,old=1,seed=311,hh=.62,child=.0,skin='old_caucasian_male',tone='#d39a80',eyes='blue',brow='eyebrow003',browc='#eae6dc',beard=('#f0ece2',1.),hair='short04',hairc='#eae6dc',top=(SW,'#2a5a9a'),puff=.02,bot=(J,'#6a4a2a'),shoe='shoes04',shoec='#4a2f1a',dirt=.15,x=[])
+A('scarecrow',m=1,mus=.2,wei=.25,race=CA,old=.6,seed=312,hh=1.02,skin='old_caucasian_male',tone='#c2a062',eyes='darkbrown',brow='eyebrow003',browc='#6a4a22',hair='bob01',hairc='#c9a03e',top=(SH,'#7a4a3a'),topk=dict(plaid='#2f3a5a'),puff=.03,bot=(J,'#4a5a74'),bpuff=.02,shoe='shoes04',shoec='#4a3622',dirt=1.,x=[('fedora','#c2983e'),('scarf','#a03a26')])
+A('owner',m=1,mus=.4,wei=.8,race=CA,old=.5,seed=313,hh=1.0,skin='middleage_caucasian_male',tone='#d3a48a',eyes='brown',brow='eyebrow003',browc='#4a3a2c',stub='#4a3a2c',beard=('#5a4a3a',.45),hair='short04',hairc='#4a3828',top=(SW,'#7f9cc0'),topk=dict(stripe='#e4e8ee'),puff=.014,bot=(J,'#7f9cc0'),shoe='shoes02',shoec='#d8b04a',dirt=.05,x=[])
+if __name__=='__main__':
+    out='./work/ppl/out'
+    for id in(sys.argv[1:] or list(P)):
+        try: export(id,P[id],out)
+        except Exception as e:
+            import traceback;print('FAIL',id,repr(e)[:300],traceback.extract_tb(e.__traceback__)[-1][:3],flush=True)

@@ -1,0 +1,86 @@
+logo ELK RIVER / BANDIT // The 4K edition
+code erb4
+band #c98a2b
+frame #3d5a3c
+deep #1f3326
+icon paw
+save The game saves by itself in this browser, apart from the first Elk River Bandit. Your best score, cleared maps and trash are copied over the first time you open it.
+warn A few maps have lightning, sirens and flickering lamps.
+= story Nine Friends and One Bin
+It is past midnight on the Elk River. The fireflies are out, the frogs are arguing, and at the end of somebody's yard stands a steel bin that has not been emptied since Tuesday.
+A raccoon puts one paw on the lid. A possum holds the lookout. A bear, who said he would only watch, has his whole head in it.
+" "I smell pie crust," says the dog.
+" "That is a shoe," says the cat.
+Then the porch light comes on.
+What follows is sixty stretches of river, sixty walks through the woods, one broom, and a great deal of running.
+= quest Get Away With It
+fig 1 right
+Run right. Jump what is on the ground, slide under what hangs, and spin into anything that is coming the other way.
+Coins are loot. The pink stone is worth five. Green bags are more trash to throw.
+$ Every map you finish leaves a gold star in the Map Gallery, and you can start from any of them.
+# Before You Start
+| Mode | What it is |
+| Infinite Runner | The river, all sixty maps in a row. The bandit runs by itself |
+| Platformer | Ten climbing levels with springs, saws and moving planks |
+| Free Run | Sixty walks through the woods, at your own pace |
+| Spelling Test | A classroom, a blackboard and your own list of words |
+Pick an animal and a difficulty on the title screen. All ten animals run the same. Choose the one you would like to be seen with.
+## Spelling mode
+Turn on **Spelling Mode**, type or paste your words with commas between them, and start any game. Now glowing letters float along the way. Collect them in order to spell each word.
+# Viewing the Screen
+screen 0
+1 12,9 Loot: Coins this run, the map you are on, and how much of it is left.
+2 50,4 The river: One mark for every map. Yellow ones are behind you.
+3 90,9 Distance: And your best score.
+4 24,70 You: Holding on to everything you own.
+5 88,90 Moves: Spin, throw and slide. The ring fills as they come back.
+## Cameras
+**Side on** shows you what is coming. **Chase** runs along behind your animal. Press B at any time to change.
+## Picture settings
+Settings has **Picture**. Auto starts from what your graphics card can do and eases off if the game slows down. If the card is strong, choose 4K Ultra. On an older laptop, choose Low.
+# Using the Controller
+controls
+& Jump: Up to three times before you land.
+& Slide: Also brings you down in a hurry when you are in the air.
+& Spin: Knocks out anything alive. It needs a second to come back.
+& Throw trash: Bags, cans and boots. They clear obstacles as well as enemies.
+# Things in the Way
++ crate Crates and clutter: Jump them. Or throw something at them.
++ rope Things that hang: Hooks, lanterns, icicles, wasp nests and tires. Slide.
++ fire Jets: Fire, steam and geysers go off in turns. Watch for the wisp before the blast.
++ barrel Things that roll: Barrels by the river, logs in the woods. Jump or spin.
++ badge Officers and rangers: They have a torch and a long shift. Spin.
+## Sixty kinds of trouble
+Foxes, boars, crabs, a moose calf, hawks, bats, pirates, a clown, garden gnomes, drones, a robot, a bowling ball. If it is moving toward you, it did not come to help.
+- Birds dive. Stay low or be somewhere else.
+- Frogs and toads hop. Run under them.
+- Tumbleweeds, bowling balls and cannonballs are fast. Jump early.
+# The Climbing Levels
++ spring Springs: Land on the red pad to go up a long way.
++ sawblade Saws: They ride up and down. Dash goes straight through.
++ rope Hanging planks: These swing from side to side and take you with them.
++ wall Rotten planks: They shake, then they fall. Do not stop to think.
++ flag The red flag: That is the way out.
+You can also jump on most animals. Not the spiky ones.
+# The Bandits
+@ paw Rita Raccoon: Retired trash-can sommelier.
+@ paw Pogo Possum: Plays dead when the group chat asks who ate the snacks.
+@ cat Mochi Cat: A parkour expert when nobody is watching.
+@ dog Benny Bandit: Loyal, with the confidence of a much larger dog.
+@ bird Cora Crow: Collects bottle caps and grudges.
+@ shield Darla Dillo: Her personal space has its own personal space.
+@ paw Pip Squeak: A tiny map and enormous confidence.
+@ paw Barry Bear: Big paws, deeply suspicious of picnic baskets.
+@ moon Yap Coyote: Powered by moonlight and questionable choices.
+@ bird Quackers Duck: Has never once apologized for the pond.
+# Places Worth Seeing
+- **Kelp Forest**, **Sunken Galleon**, **Abyss Terrace** and **Pearl Lagoon** are under the water. Nobody has explained the breathing.
+- **Lantern Festival** at full dark, with the paper lights drifting past.
+- **Volcano Dock**. Do not miss the jumps.
+- **Redwood Cathedral**, for the quiet.
+- **The Great Garbage Gala**, if you were invited.
+## Hints from the gang
+- You can jump again in the air, twice.
+- Keep a bag of trash for the thing you do not see until late.
+- In Free Run nothing chases you until it is on the screen.
+- M turns the sound off. The accordion was somebody's choice.

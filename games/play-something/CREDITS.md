@@ -14,4 +14,6 @@ Mahjong Solitaire: the tile faces were drawn for this game. Their Chinese charac
 
 Chess, Checkers and Chinese Checkers: the pieces, boards and marbles were modelled for this game (src/board3d). The chess set follows the traditional Staunton pattern. The letters on the board are set in Domine.
 
+Sudoku, Sudoku Shapes, Word Search and the Brain Teasers: the tiles, marbles, bulbs, pipes, tubes and boards are made in the browser by the game's own code (src/blocks3d). The queens are from the chess set above. Numbers and letters are set in Domine.
+
 Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.

@@ -1,0 +1,75 @@
+logo DESERT / DRIFT // The 4K edition
+code ddr4
+band #d98a3d
+frame #9a5a2c
+deep #6b2f16
+icon car
+save The game saves by itself in this browser, apart from the first Desert Drift. Your cars, tracks, records and Sand Dollars are copied over the first time you open it.
+warn Moves fast. Settings can turn off motion blur and camera shake.
+= story The Only Traffic for Miles
+There is one road out here, and it goes in a circle.
+It was graded on a Tuesday by a man named Hollis, who has a plow, a thermos and opinions. By Wednesday the wind had moved a dune onto it. By Thursday somebody had driven through the dune sideways, and everyone agreed it looked wonderful.
+So now there are flags. There is a tent that sells water, and another that sells the idea of water. Three regulars are already on the grid with their engines running.
+" "You can go round the corners the normal way," says Hollis,
+" "but nobody will pay you for it."
+= quest Go Sideways, Get Paid
+fig 3 right
+Slide the car through the corners. The longer the slide, the more it is worth, and every point you bank turns into **Sand Dollars** and fills your nitro.
+There are five tracks. Finish in the top three, or earn a medal in a drift trial, and the next one opens.
+$ A slide only counts once it ends cleanly. Hit something first and the points are gone.
+# Before You Start
+| Mode | What it is |
+| Race | Three laps against three rivals |
+| Drift trial | Two laps alone, for the highest score you can bank |
+Pick a track, choose **Race** or **Drift trial** at the top, and press **Start**.
+Settings has three levels of rival: Easy, Normal and Hard.
+# Viewing the Screen
+screen 0
+1 7,9 Position and lap: Third is still a medal.
+2 18,5 Time: Your best lap shows under it.
+3 50,19 Drift: The points you have not banked yet, and what they are multiplied by.
+4 91,10 Map: You are the yellow dot.
+5 88,85 Speed and nitro: The yellow ring is nitro. Slide to fill it.
+## Picture settings
+Settings has **Picture size** and **Detail**. Auto goes up to 3840 x 2160 and eases off by itself to keep the car moving smoothly. With a strong graphics card, choose 4K and Ultra. If it feels slow, choose a smaller size first, then lower the detail.
+# Using the Controller
+controls
+& Handbrake: Hold it while turning at speed to start a slide.
+& Nitro: Best saved for a straight.
+& Reset the car: Puts you back on the road, pointing the right way.
+& Change camera: Chase, Far, Bonnet, Low and From above, which is how the first game looked.
+On a touch screen, steering is on the left and the pedals are on the right. Settings can change the size of the buttons, or let you drag to steer.
+Every key can be changed in Settings.
+# How to Slide
+- Arrive fast. A slow car only turns.
+- Turn in, then hold the handbrake.
+- When the back steps out, let go and steer into the slide.
+- Stay on the gas. If you slow right down, the slide is over.
+- Straighten up to bank the points.
+| Slide for | Multiplier |
+| A second and a half | x2 |
+| Three seconds | x3 |
+| Four and a half | x4 |
+| Six seconds | x5 |
+Swing straight from one corner into the next and it counts as one slide.
+## Out on the sand
+The road is firm. The dunes are soft, tall and slow, and cutting across them rarely pays. Riding down the back of one does.
+# The Tracks
+@ s0:53,64,36 Oasis Loop: Wide, friendly sweepers around the only water for miles. Start here.
+@ s1:50,62,40 Canyon Switchback: Red rock and tight hairpins. Handbrake early, power out late.
+@ s2:52,70,36 Mirage Flats: Huge, fast bends into a low sun. Keep the nitro full.
+@ s3:50,58,36 Scorpion Bend: A long curl of corners on pale, soft dunes.
+@ s4:53,62,36 Midnight Dunes: By headlight, under the stars. The corners arrive before they look like they will.
+# The Garage
+fig 5
+| Car | Price | Good at |
+| Dune Buggy | Yours | Soft sand, and forgiving you |
+| Sand Viper | 1,500 | Long, smoky slides |
+| Scarab Truck | 3,000 | Bumps, sand and being heavy |
+| Mirage GT | 6,000 | Going very fast on the road |
+## Hints from the water tent
+- Races on the later tracks pay more.
+- The truck is slow to start a slide and slow to stop one.
+- Leave the Mirage GT on the road. It does not like sand and it will tell you.
+- In a drift trial nobody is behind you. Take the wide line.
+- If you are stuck, reset. Nobody is counting.

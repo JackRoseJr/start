@@ -1,0 +1,19 @@
+{
+  "name": "Elk River Bandit 4K",
+  "short_name": "River Bandit 4K",
+  "description": "Run, jump and spell your way down the river as a raccoon trash bandit, in realistic 3D.",
+  "id": "./",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0b0a1a",
+  "theme_color": "#0b0a1a",
+  "categories": ["games", "education", "kids"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

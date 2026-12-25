@@ -80,11 +80,11 @@ function freeSet(s) { if (s.rt) s.rt.dispose(); else if (s.a) { s.a.dispose(); s
 
 /* what the weather and the lamps of a place do to every surface in it, shared by the floor, the walls and the robots */
 const flat = c => { const t = new THREE.DataTexture(new Uint8Array(c), 1, 1); t.needsUpdate = true; return t; };
-export const AIR = { uTopC: { value: new THREE.Color(1, 1, 1) }, uTopK: { value: new THREE.Vector4(0, .9, .5, .5) }, uRain: { value: 0 }, uLampT: { value: flat([0, 0, 0, 255]) }, uLampK: { value: 0 }, uDustC: { value: new THREE.Color('#6b6256') }, uLit: { value: 0 }, uClock: { value: 0 } };
-export const AIR_GLSL = /* glsl */`uniform vec3 uTopC, uDustC; uniform vec4 uTopK; uniform float uRain, uLampK, uLit, uClock; uniform sampler2D uLampT;
+export const AIR = { uTopC: { value: new THREE.Color(1, 1, 1) }, uTopK: { value: new THREE.Vector4(0, .9, .5, .5) }, uRain: { value: 0 }, uLampT: { value: flat([0, 0, 0, 255]) }, uLampK: { value: 0 }, uLampR: { value: new THREE.Vector4(1 / 40, 1 / 26, 0.5, 0.5) }, uLampH: { value: 0 }, uDustC: { value: new THREE.Color('#6b6256') }, uLit: { value: 0 }, uClock: { value: 0 } };
+export const AIR_GLSL = /* glsl */`uniform vec3 uTopC, uDustC; uniform vec4 uTopK; uniform float uRain, uLampK, uLampH, uLit, uClock; uniform vec4 uLampR; uniform sampler2D uLampT;
 /* snow, dust or moss that settles on whatever faces up: amount, roughness, patchiness, how level it must be */
 float topK(vec3 n, float ns){ return uTopK.x <= 0.0 ? 0.0 : clamp(smoothstep(uTopK.w, uTopK.w + 0.35, n.y) * smoothstep(1.0 - uTopK.x, 1.0 - uTopK.x + max(0.02, uTopK.z), ns + 0.25), 0.0, 1.0); }
-vec3 lampF(vec3 p, vec3 n){ return uLampK <= 0.0 ? vec3(0.0) : texture2D(uLampT, vec2(p.x / 40.0 + 0.5, p.z / 26.0 + 0.5)).rgb * uLampK * (0.45 + 0.55 * max(n.y, 0.0)) * exp(-max(p.y - 1.2, 0.0) * 0.35); }
+vec3 lampF(vec3 p, vec3 n){ if (uLampK <= 0.0) return vec3(0.0); vec4 t = texture2D(uLampT, p.xz * uLampR.xy + uLampR.zw); return t.rgb * uLampK * (0.45 + 0.55 * max(n.y, 0.0)) * exp(-max(p.y - t.a * uLampH - 1.2, 0.0) * 0.35); }
 `;
 
 
@@ -108,7 +108,7 @@ export function patch(mat, o) {
     let f = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (o.fHead || ''));
     f = f.replace('#include <map_fragment>', (o.fSurf || ''));
     if (o.fSurf) f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = sRo;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = sMe;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(sNw, 0.0)).xyz); if (!gl_FrontFacing) normal = -normal;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += sEm;');
-    if (o.coat) f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= sCc;');
+    if (o.ownColor) f = f.replace('#include <color_fragment>', ''); if (o.coat) f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= sCc;');
     if (o.ao) f = f.replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= sAo; reflectedLight.indirectSpecular *= mix(1.0, sAo, 0.7)' + (o.aoX ? ' * (' + o.aoX + ')' : '') + ';');
     if (o.fEnd) f = f.replace('#include <opaque_fragment>', o.fEnd + '\n#include <opaque_fragment>');
     sh.fragmentShader = f; mat.userData.shader = sh;
@@ -123,7 +123,7 @@ export function surfMat(set, o = {}) {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, clearcoat: o.coat || 0, clearcoatRoughness: 0.2, envMapIntensity: o.env || 1, side: o.side || THREE.FrontSide });
   const f = n => { if (n === set) { u.uA.value = SETS[n].a; u.uN.value = SETS[n].n; } if (n === 'grunge') u.uG.value = SETS[n].a; }; users.add(f); m.addEventListener('dispose', () => users.delete(f));
   return patch(m, {
-    uniforms: u, key: 'surf2' + (o.coat ? 'c' : ''), coat: !!o.coat, ao: true,
+    uniforms: u, key: 'surf2' + (o.coat ? 'c' : ''), ownColor: 1, coat: !!o.coat, ao: true,
     vHead: 'attribute vec4 aP; attribute vec4 aT; varying vec4 vAP, vT; varying vec3 vWp, vWn;',
     vBody: 'vAP = aP; vT = aT; if (aT.r + aT.g + aT.b <= 0.0) vT = vec4(1.0, 1.0, 1.0, 0.0); vec4 wpT = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wpT = instanceMatrix * wpT;\n#endif\n vWp = (modelMatrix * wpT).xyz; vec3 wnT = objectNormal;\n#ifdef USE_INSTANCING\n wnT = mat3(instanceMatrix) * wnT;\n#ifdef USE_INSTANCING_COLOR\n vT.rgb *= instanceColor;\n#endif\n#endif\n vWn = normalize(mat3(modelMatrix) * wnT);',
     fHead: 'varying vec4 vAP, vT; varying vec3 vWp, vWn; uniform sampler2D uA, uN, uG; uniform float uSc, uTintK, uRoK, uPaint, uWear, uDirt, uBr; uniform vec3 uTint, uGlow;\n' + TRI + AIR_GLSL + `float h1(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`,
