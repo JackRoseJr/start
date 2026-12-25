@@ -1,0 +1,51 @@
+WINDHUSK
+Produced by Jack Orville Rose Jr
+
+Rooi, the husks, the wardens, the seven winds, every stage, the map, the rules, the words, the
+interface and the music were made for this game. It also uses the work below. Nothing is loaded
+from other servers while you play.
+
+======================================================================
+THREE.JS (lib/three.core.min.js, lib/three.module.min.js, lib/GLTFLoader.js,
+lib/BufferGeometryUtils.js)
+3D graphics. Copyright three.js authors. MIT License, in lib/LICENSE-three.txt.
+https://threejs.org
+
+======================================================================
+MESHOPTIMIZER (lib/meshopt_decoder.module.js, lib/meshopt_simplifier.module.js)
+Unpacks and simplifies 3D shapes. Copyright Arseny Kapoulkine. MIT License, in
+lib/LICENSE-meshoptimizer.txt.
+https://github.com/zeux/meshoptimizer
+
+======================================================================
+TYPEFACES (f/)
+Rakkas, SIL Open Font License 1.1, in f/OFL-Rakkas.txt.
+Alegreya Sans, SIL Open Font License 1.1, in f/OFL-AlegreyaSans.txt.
+
+======================================================================
+PHOTOGRAPHED SURFACES AND SKIES, SCANNED PLANTS, ROCKS AND OBJECTS (t/, s/, m/)
+From Poly Haven, https://polyhaven.com, released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+They were retoned, cut down and repacked for this game. The husks and wardens are built from
+scanned fruit, roots, shells, baskets and statues. Rooi (m/rooi.json, m/rooi_hi.json) was
+sculpted for the game and is not a scan.
+
+======================================================================
+INSTRUMENT SAMPLES (heard in a/)
+The music was written for this game and played on FluidR3 GM.
+Copyright (c) 2000-2002, 2008 Frank Wen. MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software 
+and associated documentation files (the "Software"), to deal in the Software without 
+restriction, including without limitation the rights to use, copy, modify, merge, publish, 
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the 
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or 
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING 
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND 
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, 
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
