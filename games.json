@@ -4990,7 +4990,7 @@
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "3.6",
+      "version": "3.7",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
@@ -5001,6 +5001,13 @@
         ["games/play-something/art/shot17.jpg", "Chess with carved boxwood and ebony pieces; captured pieces stand beside the board"],
         ["games/play-something/art/shot26.jpg", "Snakes & Ladders with wooden ladders, coiled snakes and a rolling die"],
         ["games/play-something/art/shot27.jpg", "Property Tycoon with green houses, red hotels and pewter pieces"],
+        ["games/play-something/art/shot33.jpg", "Shut the Box: numbered wooden tiles that flip shut"],
+        ["games/play-something/art/shot34.jpg", "Yacht with dice in a lined tray and a handwritten score sheet"],
+        ["games/play-something/art/shot35.jpg", "Beetle: every roll adds a piece to yours"],
+        ["games/play-something/art/shot36.jpg", "Dice Race Ludo on a round wooden board"],
+        ["games/play-something/art/shot37.jpg", "Dice Golf: roll the ball towards the flag"],
+        ["games/play-something/art/shot38.jpg", "Qwixx Solo with lacquered number tiles"],
+        ["games/play-something/art/shot39.jpg", "Liar's Dice after the cups are lifted"],
         ["games/play-something/art/shot28.jpg", "Four Drop: discs fall into a blue rack"],
         ["games/play-something/art/shot30.jpg", "Pentago: glass marbles in four wooden blocks that lift and turn"],
         ["games/play-something/art/shot29.jpg", "Fox & Geese on a drilled wooden cross"],
@@ -5030,11 +5037,11 @@
         ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Mahjong Solitaire is stacked in real tiles with engraved faces, and Mancala is played with glass stones on a carved wooden board. Chess, Checkers and Chinese Checkers have solid 3D pieces you can tap or drag. Sudoku, Word Search and all 25 Brain Teasers are real objects too: wooden and ivory tiles, glass bulbs and tubes, marbles, copper pipes and brick walls. The other 15 board games have solid boards and pieces as well, from the falling discs of Four Drop to the ladders, snakes and rolling dice. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Mahjong Solitaire is stacked in real tiles with engraved faces, and Mancala is played with glass stones on a carved wooden board. Chess, Checkers and Chinese Checkers have solid 3D pieces you can tap or drag. Sudoku, Word Search and all 25 Brain Teasers are real objects too: wooden and ivory tiles, glass bulbs and tubes, marbles, copper pipes and brick walls. The other 15 board games have solid boards and pieces as well, from the falling discs of Four Drop to the ladders, snakes and rolling dice. All 25 dice games are played with real tumbling dice in lined wooden trays, with leather cups, chips, score sheets and beetles to build. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with 61 decks, all sharp at 4K", "Jewels Game: 27 cut stones in 3D, 200 levels", "Mahjong Solitaire: 251 boards in 3D tiles", "Mancala in glass and carved wood", "Chess, Checkers and Chinese Checkers in 3D", "Sudoku, Word Search and 25 Brain Teasers as real objects", "All 19 board games on solid 3D boards", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with 61 decks, all sharp at 4K", "Jewels Game: 27 cut stones in 3D, 200 levels", "Mahjong Solitaire: 251 boards in 3D tiles", "Mancala in glass and carved wood", "Chess, Checkers and Chinese Checkers in 3D", "Sudoku, Word Search and 25 Brain Teasers as real objects", "All 19 board games on solid 3D boards", "25 dice games with real rolling dice", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],

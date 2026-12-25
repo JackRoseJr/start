@@ -18,4 +18,6 @@ Sudoku, Sudoku Shapes, Word Search and the Brain Teasers: the tiles, marbles, bu
 
 The other 15 board games: the boards, pieces, snakes, ladders, dice, houses and pewter tokens are made in the browser by the game's own code (src/blocks3d/boards.js).
 
+The dice games: the dice, trays, cups, chips, score boards and figures are made in the browser by the game's own code (src/blocks3d/dice.js). The handwriting on the Yacht score sheet is Patrick Hand.
+
 Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.
