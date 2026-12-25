@@ -1,0 +1,92 @@
+logo LODGEPOLE
+code lodgepole
+band #c9d3bd
+frame #2d4633
+deep #16211a
+icon tree
+save The game saves by itself every minute and a half, when you sleep, and when you leave.
+warn Winter can kill you. So can the wrong mushroom.
+= story Ten Feet by Ten
+The truck made it as far as the washout. After that it was on foot, and it was mostly at night.
+It is government land. Nobody gave you leave to build here, so you built small. No road, and no light you can see from the ridge.
+That was a few years back. Now there is the cabin, and the lake, and a black and white dog named Tick who thinks this was all his idea.
+The aspens will turn. Then it will snow. Everything you do before that, you will be glad of in January.
+= quest Get Through One Winter
+fig 1 right
+Lay in wood, food and warm clothes while the days are long. Keep the stove lit and the dog fed when they are not.
+There is a journal in your pack with a short list of what to do next. Nobody will hurry you through it except the weather.
+$ New to this? Start in summer, on Gentle. Winter is the hard way in.
+# Before You Start
++ snow Start in: Any of the four seasons. Each one lasts three, four, six or ten days, as you like.
++ heart How hard: Gentle, Honest or Brutal. It changes how fast you tire, hunger and bleed.
++ map Free roam: No hunger and no danger. Set the season, the hour and the weather, and go for a walk.
++ gears Settings: Picture size up to 4K, detail, mouse speed and how long a day takes.
+# Hands and Feet
+controls
+& Do what the prompt says: Two prompts can show at once. The second one has its own button.
+& Use what you are holding: Hold it to draw the bow, and let go to shoot.
+& Crouch: Deer and hares hear you half as far.
+## On a phone
+Swipe over the picture to look round. Hold the phone sideways for the widest view.
+# Staying Alive
+Eight bars, in the corner of the picture. They stay faint while they are fine.
+| Bar | What it wants |
+| Health | Everything else to be all right |
+| Warmth | The stove, dry clothes, a fur coat |
+| Energy | Sleep. Coffee helps for a while |
+| Spirits | Tick, a fire, a hot meal, somebody to talk to |
+| Water | Boiled. Creek water can make you sick |
+| Carbs | Berries, roots, beans, skillet bread |
+| Fat | Bear, trout, rendered fat |
+| Protein | Meat, fish, mushrooms |
+! Wet is worse than cold. Get out of the rain, or stand by a fire until you dry.
+## Hurt or sick
+- **A cut** bleeds until you bandage it. Leave it and it goes bad, and then it needs arnica salve.
+- **A sprain** slows you down. Rest, or use salve.
+- **A bad stomach** passes sooner with pine-needle tea.
+# Wood
+fig 2 right
+- Take the axe to a tree until it falls. Stand to one side.
+- Cut the fallen trunk into logs.
+- Carry logs to the chopping block in the yard and split them.
+- Stack firewood on the porch. You can feed the stove straight from the stack.
+$ Fifty split pieces on the porch is a good sight in the last week of autumn.
+# Food
++ leaf Gathering: Huckleberries ripen in summer. Fireweed greens and cattail roots come earlier.
++ fire Cooking: Raw meat is a gamble. Cook it on the stove or a campfire.
++ sun Drying: Hang raw meat on a drying rack for about a day. Dried meat keeps and weighs almost nothing.
++ wave Fishing: Sunrise and sunset are best. When the line jumps, pull. In winter, chop a hole in the ice first.
+! In this game the brown mushrooms are food and the red ones with white flecks are not. Never go by that in a real forest.
+# Tick
+fig 0 right
+He is not a pet so much as a partner with opinions.
+- **Whistle** and he comes. **Stay** and he sits where he is.
+- **Send him tracking** and he leads you to deer or hare, and points when you are close. Hares he may catch himself.
+- **Feed him** dog food, raw meat, fish or dried meat. A hungry dog is a slow one.
+- **When he goes stiff,** look where he is looking.
+He will fight wolves for you. If he goes down, get to him with a bandage.
+# What Else Lives Here
+fig 5
+- **Deer** graze in the meadows and run when they hear you. Aim behind the shoulder.
+- **Hares** go white in winter.
+- **Wolves** come in the dark, and for raw meat. They will not come close to a fire.
+- **The bear** keeps to itself and sleeps through winter. If it stands up, back away slowly.
+# Company
+Being alone out here wears on you as surely as the cold does. When your spirits are low the color goes out of things.
+There is paper on the table. After a while there may be something else to talk to as well. It does not talk back.
+# Things to Make
+| Make | From |
+| Cord | 4 plant fiber |
+| Bow | 3 sticks, 2 cord |
+| Four arrows | 2 sticks, 1 stone, 1 fiber |
+| Fishing pole | 2 sticks, 1 cord |
+| Campfire | 4 sticks, 4 stones |
+| Snare | 2 sticks, 1 cord |
+| Drying rack | 6 sticks, 1 cord |
+| Snowshoes | 4 sticks, 2 cord, 1 hide |
+| Fur coat | 3 hides, 2 cord |
+## Last words of advice
+- Dry grass and fireweed both give you fiber. You will want a lot of it.
+- Rendered fat fills the lantern.
+- Look up at sunset. The lake is right there.
+- If the picture runs slowly, choose a smaller size or less detail in Settings.

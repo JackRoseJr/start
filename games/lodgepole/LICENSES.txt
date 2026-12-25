@@ -1,0 +1,30 @@
+LODGEPOLE
+Produced by Jack Orville Rose Jr
+
+The story, words, cabin, animals, hands, spruce, ferns, flowers, water, clouds, sounds
+and interface were made for this game. It also uses the work below. Nothing is loaded
+from other servers while you play.
+
+======================================================================
+THREE.JS (vendor/three.module.min.js)
+3D graphics. Copyright three.js authors. MIT License, in vendor/LICENSE-three.txt.
+https://threejs.org
+
+======================================================================
+EZ-TREE (parts of tex/ and mdl/rocks.json)
+Pine, aspen and shrub sprays, and two of the rock shapes, by Daniel Greenheck.
+MIT License, in vendor/LICENSE-ez-tree.txt.
+https://github.com/dgreenheck/ez-tree
+
+======================================================================
+PHOTOGRAPHED SURFACES (tex/bark_*, tex/g0 to g6, tex/log_*, tex/floor_*, tex/wool_*)
+AND ONE SCANNED ROCK (mdl/rocks.json)
+From Poly Haven, https://polyhaven.com, and ambientCG, https://ambientcg.com,
+released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+They were retoned, combined and repacked for this game.
+
+======================================================================
+TYPEFACES (fonts/)
+Barlow and Barlow Condensed, SIL Open Font License 1.1, in fonts/LICENSE-Barlow.txt.
+Kalam, SIL Open Font License 1.1, in fonts/LICENSE-Kalam.txt.

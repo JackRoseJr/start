@@ -2,6 +2,204 @@
   "library": "J@ck's Projects",
   "games": [
     {
+      "id": "lodgepole",
+      "title": "Lodgepole",
+      "path": "games/lodgepole/index.html",
+      "manual": "manuals/books/lodgepole.txt",
+      "claude": "https://claude.ai/artifact/Tvrm5fLbYS296WiaR8y8ib",
+      "exit": "own",
+      "tagline": "One winter, one dog, ten feet by ten.",
+      "kind": "game",
+      "categories": [
+        "Survival and horror",
+        "Pets and animals"
+      ],
+      "keywords": [
+        "wilderness",
+        "cabin",
+        "dog",
+        "tick",
+        "forest",
+        "mountains",
+        "lake",
+        "hunting",
+        "fishing",
+        "bow",
+        "axe",
+        "chopping wood",
+        "crafting",
+        "wolves",
+        "bear",
+        "deer",
+        "snow",
+        "winter",
+        "seasons",
+        "weather",
+        "first person",
+        "off grid",
+        "alone",
+        "realistic",
+        "3d",
+        "4k",
+        "free roam"
+      ],
+      "genres": [
+        "Survival",
+        "Life sim",
+        "Exploration"
+      ],
+      "version": "1.0",
+      "added": "2026-12-25",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/lodgepole/art/cover.jpg",
+      "spine": {
+        "bg": "#2d4633",
+        "ink": "#f2f1e8",
+        "font": "games/lodgepole/fonts/barlow-condensed-latin-700-normal.woff2",
+        "size": 1.2
+      },
+      "hero": "games/lodgepole/art/hero.jpg",
+      "shots": [
+        [
+          "games/lodgepole/art/shot1.jpg",
+          "Tick, who thinks this was all his idea"
+        ],
+        [
+          "games/lodgepole/art/shot2.jpg",
+          "Ten feet by ten, with a lake"
+        ],
+        [
+          "games/lodgepole/art/shot3.jpg",
+          "Wood for the winter, one log at a time"
+        ],
+        [
+          "games/lodgepole/art/shot4.jpg",
+          "The stove lit and nowhere to be"
+        ],
+        [
+          "games/lodgepole/art/shot5.jpg",
+          "The aspens go yellow all at once"
+        ],
+        [
+          "games/lodgepole/art/shot6.jpg",
+          "Wolves come in the dark"
+        ],
+        [
+          "games/lodgepole/art/shot7.jpg",
+          "The first clear morning after the snow"
+        ],
+        [
+          "games/lodgepole/art/shot8.jpg",
+          "Trout rise at sunset"
+        ]
+      ],
+      "about": [
+        "You live alone in a ten-by-ten log cabin above a mountain lake, with no road, no neighbors and a black and white dog named Tick. Start in any season. Snow is always coming, and everything you put by before then will matter in January.",
+        "Fell trees and split them on the block, stalk deer with a bow, fish the lake at dusk, pick berries, dry meat, sew hides into a coat. Keep an eye on warmth, food, water, sleep and your spirits, which wear down as surely as the rest. Tick sits when you ask, tracks game, warns you of trouble and stands up to wolves.",
+        "Spring, summer, autumn and winter each change the whole valley, with sun, storms, fog and falling snow. If you only want to walk the dog, free roam takes away the hunger and lets you set the season, the hour and the weather."
+      ],
+      "features": [
+        "Four full seasons, each three to ten days long",
+        "Tick, a dog who comes, stays, tracks and fights beside you",
+        "A cabin with a working stove, a bunk and a porch to stack with wood",
+        "Deer, hares, trout, wolves and a bear",
+        "Eight needs to look after, from warmth to spirits",
+        "Three levels of difficulty, and a free roam with no danger",
+        "Up to 4K, with automatic detail",
+        "Full controller support, in every menu",
+        "Works on phones and tablets, with lighter pictures",
+        "Saves in your browser by itself"
+      ],
+      "controls": [
+        [
+          "Walk",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse"
+        ],
+        [
+          "Do what the prompt says",
+          "A, or X for the second one",
+          "E, or R for the second one"
+        ],
+        [
+          "Use what you are holding",
+          "RT",
+          "Left click"
+        ],
+        [
+          "Look closer",
+          "Hold LT",
+          "Hold right click"
+        ],
+        [
+          "Run",
+          "L3",
+          "Hold Shift"
+        ],
+        [
+          "Jump",
+          "A",
+          "Space"
+        ],
+        [
+          "Crouch",
+          "B",
+          "C"
+        ],
+        [
+          "Change tool",
+          "LB / RB",
+          "1 to 6, or the wheel"
+        ],
+        [
+          "Lantern",
+          "R3",
+          "F"
+        ],
+        [
+          "Whistle for Tick",
+          "D-pad up",
+          "Q"
+        ],
+        [
+          "Tell Tick to stay",
+          "D-pad left",
+          "Z"
+        ],
+        [
+          "Send Tick to track",
+          "D-pad right",
+          "X"
+        ],
+        [
+          "Pack, making things, body, journal",
+          "Y",
+          "Tab"
+        ],
+        [
+          "Map",
+          "Back",
+          "M"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The story, cabin, animals, hands, water, weather, sounds and interface were made for this game. Ground, bark, logs and wool are photographs from Poly Haven and ambientCG (CC0), and some leaves and rocks come from EZ-Tree (MIT). 3D graphics by three.js (MIT). Lettering: Barlow and Kalam (SIL Open Font License).",
+      "readme": "First-person wilderness survival in a ten-by-ten cabin with a dog named Tick, through four seasons, up to 4K"
+    },
+    {
       "id": "glazewick",
       "title": "Glazewick",
       "path": "games/glazewick/index.html",
