@@ -5138,7 +5138,7 @@ class SplashScene {
     if (a2 > 0) {
       ctx.globalAlpha = a2; ctx.fillStyle = grey(140); ctx.fillRect(cx - 150 * a2, cy + 82, 300 * a2, 1.5);
       txt(ctx, 'p r e s e n t s', cx, cy + 104, 13, G.bone, 'center', { outline: false });
-      txt(ctx, 'DoingTime', cx, cy + 144, 22, G.paper, 'center', { serif: true, rot: -0.01 });
+      txt(ctx, 'DoingTime 4K', cx, cy + 144, 22, G.paper, 'center', { serif: true, rot: -0.01 });
       txt(ctx, 'one year, five jails', cx, cy + 168, 11, G.dust, 'center', { outline: false, normal: true });
       ctx.globalAlpha = 1;
     }
@@ -16654,7 +16654,7 @@ Object.assign(RX, {
     for (const d of T.doors || []) R(d); return Math.max(0.05, k - 0.02);
   },
   /* ---------- one place decides how much the picture costs ---------- */
-  LV: [{ i: 0, q: 'high', aa: 4, ao: 1, hz: 1, rf: 0.5, sh: 2048, bs: 1, gr: 1, sc: 1 }, { i: 1, q: 'high', aa: 4, ao: 1, hz: 1, rf: 0.34, sh: 2048, bs: 1, gr: 1, sc: 0.86 }, { i: 2, q: 'medium', aa: 4, ao: 1, hz: 1, rf: 0.25, sh: 1024, bs: 1, gr: 1, sc: 0.72 }, { i: 3, q: 'medium', aa: 2, ao: 0, hz: 1, rf: 0, sh: 1024, bs: 0, gr: 1, sc: 0.62 }, { i: 4, q: 'medium', aa: 2, ao: 0, hz: 0, rf: 0, sh: 1024, bs: 0, gr: 0, sc: 0.5 }, { i: 5, q: 'low', aa: 0, ao: 0, hz: 0, rf: 0, sh: 0, bs: 0, gr: 0, sc: 0.4 }],
+  LV: [{ i: 0, q: 'high', aa: 4, ao: 1, hz: 1, rf: 0.5, sh: 2048, bs: 1, gr: 1, sc: 1 }, { i: 1, q: 'high', aa: 4, ao: 1, hz: 1, rf: 0.34, sh: 2048, bs: 1, gr: 1, sc: 0.86 }, { i: 2, q: 'medium', aa: 4, ao: 1, hz: 1, rf: 0.25, sh: 1024, bs: 1, gr: 1, sc: 0.72 }, { i: 3, q: 'medium', aa: 2, ao: 0, hz: 1, rf: 0, sh: 1024, bs: 0, gr: 1, sc: 0.62 }, { i: 4, q: 'medium', aa: 2, ao: 0, hz: 0, rf: 0, sh: 1024, bs: 0, gr: 0, sc: 0.5 }, { i: 5, q: 'low', aa: 4, ao: 0, hz: 0, rf: 0, sh: 0, bs: 0, gr: 0, sc: 0.4 }],
   PIC: { auto: [0, 5], ultra: [0, 0], high: [0, 0], medium: [2, 2], low: [4, 4] },
   card() { if (this.cardS != null) return this.cardS; let s = ''; try { const g = R3.r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); s = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''); } catch (e) { /* hidden */ } this.soft = /swiftshader|llvmpipe|softpipe|basic render|software/i.test(s); return (this.cardS = s); },
   level() { if (this.lv == null) { this.card(); let v = null; try { v = JSON.parse(localStorage.getItem('dt4k.lv')); } catch (e) { /* private */ } this.lv = v && v.c === this.cardS ? clamp(v.lv | 0, 0, 5) : this.soft ? 5 : this.gentle ? 4 : this.small() ? 3 : 1; } const [a, b] = this.PIC[Save.s.dtPic || 'auto'] || this.PIC.auto; return this.LV[clamp(this.lv, a, b)]; },
@@ -18330,7 +18330,13 @@ class BigNight {
 function dtFonts(go0) { const go = () => { go0(); setTimeout(() => { if (R3.on()) R3.init(); }, 0); }; let done = false; const f = () => { if (!done) { done = true; go(); } }; try { Promise.all(['400 20px "Barlow Semi Condensed"', '600 20px "Barlow Semi Condensed"', '400 20px "Saira Stencil One"'].map(q => document.fonts.load(q))).then(f, f); } catch (e) { f(); } setTimeout(f, 2500); }
 const Lib = { on: /[?&]library\b/.test(location.search) && window.parent !== window, shown: null, post(t, o) { if (!this.on) return; try { window.parent.postMessage(Object.assign({ type: 'library:' + t }, o || {}), location.origin); } catch (e) { /* not there */ } }, exit() { this.post('exit'); }, back(v) { if (this.shown === v) return; this.shown = v; this.post('back', { show: v }); } };
 (() => {
-  const te = DTTitle.prototype.enter; let told = false; DTTitle.prototype.enter = function () { te.call(this); if (!told && R3.on() && R3.init() && RX.card() && RX.soft) { told = true; Game.toast('Your graphics card is not in use', 'Turn on graphics acceleration in your browser.', 'warn'); } if (!told && Save.s.dtGfx !== '2d' && !R3.init()) { told = true; Game.toast('3D graphics did not start', 'Close other game tabs, or turn on graphics acceleration.', 'warn'); } if (Lib.on) this.menu.items.push({ label: 'Exit to library', sub: 'Back to all the games.', act: () => Lib.exit() }); };
+  /* no 3D is the one thing a player has to be told, so it stays on the title for as long as it is true */
+  const why3 = () => (Save.s.dtGfx === '2d' ? null : !R3.on() || !R3.init() ? ['3D is off, so this is the flat version of the game', 'Turn on graphics acceleration in your browser settings, close other game tabs, then reload.'] : RX.card() && RX.soft ? ['Your graphics card is not in use, so the picture is at its lowest', 'Turn on graphics acceleration in your browser settings, then reload.'] : null);
+  const tr = DTTitle.prototype.render; DTTitle.prototype.render = function (ctx) {
+    tr.call(this, ctx); if (!this.no3 && R3.ok === false) this.no3 = why3(); const n = this.no3; if (!n) return; const T0 = { outline: false, normal: true }, x = 48, w = W - 88, y = 20;
+    HX.pane(ctx, x, y, w, 46, 0.92); ctx.fillStyle = '#ff7a5a'; ctx.fillRect(x, y, 3, 46); txt(ctx, dtFit(ctx, n[0], 13.5, w - 34), x + 17, y + 20, 13.5, '#fff', 'left', { outline: false }); txt(ctx, dtFit(ctx, n[1], 11.5, w - 34), x + 17, y + 37, 11.5, '#e2dccb', 'left', T0);
+  };
+  const te = DTTitle.prototype.enter; DTTitle.prototype.enter = function () { te.call(this); this.no3 = why3(); if (Lib.on) this.menu.items.push({ label: 'Exit to library', sub: 'Back to all the games.', act: () => Lib.exit() }); };
   const P = PodScene.prototype, pm = P.pauseMenu; P.pauseMenu = function () { pm.call(this); if (!Lib.on) return; const m = Game.ov[Game.ov.length - 1]; if (m && Array.isArray(m.rows)) m.rows.push({ label: 'Exit to library', sub: this.st.year ? 'Your year is saved first.' : 'Short sentences are not saved.', act: () => { if (this.st.year) try { Year.save(this.st); } catch (e) { /* full */ } Lib.exit(); } }); };
   if (Lib.on) setInterval(() => Lib.back(!(Game.scene instanceof PodScene) || Game.ov.length > 0), 300);
 })();
