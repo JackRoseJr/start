@@ -67,6 +67,8 @@ if(typeof W.die==='function'&&typeof W.K_run==='function'){
 if(casino&&cur!=='tycoon'&&W.DIE&&W.DIE.length===7){var dc=D.createElement('style');dc.textContent='.psd{display:inline-grid!important;grid-template:repeat(3,1fr)/repeat(3,1fr);width:1em;height:1em;--d:1em;padding:.12em;box-sizing:border-box;vertical-align:middle;margin:0 .06em}.psd i{display:block;margin:auto;width:72%;height:72%}';D.head.appendChild(dc);
  var PP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};for(var q=1;q<7;q++){var h='';for(var i=0;i<9;i++)h+='<i'+(PP[q].indexOf(i)>=0?' class="p"':'')+'></i>';W.DIE[q]='<span class="die psd'+(q===1?' one':'')+'" aria-label="'+q+'">'+h+'</span>'}}
 /* ---- roulette gets a real wheel ---- */
+/* Anagram Rush: after a shuffle the tiles kept their old numbers, so a tap could pick up another letter than the one touched */
+if(cur==='anagram'&&W.K&&K.G&&typeof W.draw==='function'){var an0=K.G.act;K.G.act=function(d){var r=an0.apply(this,arguments);if(d&&d.a==='shuf'&&P&&P.tiles){P.tiles.forEach(function(t,i){t.i=i});W.draw()}return r}}
 if(cur==='roulette'&&typeof W.render==='function'&&typeof W.spin==='function'){(function(){
  var ORD=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RD=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36],N=37,ns='';
  function pt(a,r){return (100+Math.sin(a)*r).toFixed(2)+' '+(100-Math.cos(a)*r).toFixed(2)}

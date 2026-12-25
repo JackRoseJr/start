@@ -20,4 +20,6 @@ The other 15 board games: the boards, pieces, snakes, ladders, dice, houses and 
 
 The dice games: the dice, trays, cups, chips, score boards and figures are made in the browser by the game's own code (src/blocks3d/dice.js). The handwriting on the Yacht score sheet is Patrick Hand.
 
+The Reflex & Focus games: the lamps, moles, targets, darts, typewriter, drum, cranes, scales, cars, road and trees are made in the browser by the game's own code (src/blocks3d/reflex.js).
+
 Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.
