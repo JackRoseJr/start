@@ -1,0 +1,83 @@
+logo PLUSH / VALLEY // The 4K edition
+code plushv4k
+band #d8544f
+frame #6f9a52
+deep #2c4a2a
+icon needle
+save The game saves when you go to bed, in this browser, apart from the original Plush Valley. Settings can save every farm to a file, so you can carry them to another computer.
+= story Everyone Was Made of Felt
+In the sleepy valley of Stitchwick, everyone is made of felt, fluff and good intentions. In the middle of the village square hangs the Great Quilt, and as long as it is bright, so is the valley.
+It is not bright now. The Heart Spool is unraveling, and the colours are leaking out of the quilt, one patch at a time.
+You have just inherited Patchwork Farm. It has weeds. It has rocks. It has potential.
+" "Grow, mend, befriend,"
+" says Granny Thimble.
+" "And maybe we can save it."
+= quest Mend the Great Quilt
+fig 1 right
+The story has five chapters. Each one gives you a short list of jobs: clear land, grow things, cook, make friends. Finish the list and a golden star appears. Walk to it to begin the chapter's big event.
+Every event you win puts one patch of colour back in the quilt.
+$ There is no hurry. Nothing on the farm can hurt you, and every season comes round again.
+# Your First Morning
+Choose **Story Mode**, or **Quick Start** if you would like to be planting within a minute.
+- Take the hoe, face some grass and till it.
+- Choose a packet of seeds and plant them in the soil.
+- Water them every day, unless it rains.
+- When they are ripe, pick them and drop them in the shipping bin beside the house. You are paid overnight.
+- Go to bed before you fall over.
+Farm School shows you all of this as you go.
+# Viewing the Screen
+screen 0 This is the farm in spring. Everything you do costs a little Fluff.
+1 11,9 The day: Date, weather and the time. The pin moves along the tape measure.
+2 14,25 What to do next: Press H for a longer answer.
+3 90,6 Purse: Your gold, and your Golden Stitches for new hats and colours.
+4 92,25 Map: You are the arrow.
+5 97,52 Fluff: Your energy. Eat something, or sleep, to fill it up.
+6 50,93 Hotbar: The things you can use straight away.
+# Using the Controller
+controls
+& Use a tool: It works on the glowing square in front of you.
+& Talk, open, pick up: The little key over someone's head means you are close enough.
+& Change the camera: Tilted, low or from above. The low one is best for looking at the view.
+# The Farm
++ sprout Crops: Each one has its season. The packet tells you which, and how many days it needs.
++ can Water: Dark soil is wet. A blue drop floats over anything thirsty.
++ paw Animals: Build a coop or a barn, then buy animals at the ranch. Pet them every day.
++ axe Tools: The smith can make every tool better, right up to gold.
++ hammer Buildables: Fences, paths, benches, lamps and machines. Press the pack button and choose Craft.
++ fish Fishing: Cast, wait for the !, then hold and let go to keep the fish inside the bar.
+# The Village
+fig 3 right
+Fifteen neighbours live in Stitchwick, and each keeps their own hours. Walk in while a shop is open and somebody will be behind the counter.
+@ needle Granny Thimble: Sews in the square. Loves cloth, wool and pie.
+@ bread Juniper: Her bakery has the only oven in the valley hotter than the summer.
+@ badge Mayor Marmalade: Says everything is perfectly normal.
+@ hat Captain Flapjack: His dock is his ship. It does not move.
+Give people things they like and their hearts fill up. Good friends have stories to tell you.
+# Under the Wooly Wilds
+fig 6
+Thimble Cave goes down and down. Swing the pickaxe at rocks for stone and ore. The dust bunnies are only bouncy. Ladders lead deeper, and the lift remembers how far you have been.
+# Four Seasons, Four Festivals
+| Day 14 of | Festival |
+| Spring | Seed Swap: catch the right colour |
+| Summer | Splash Day: grab the rubber ducks |
+| Fall | Harvest Fair: pick what pops up |
+| Winter | Lantern Night: collect the stars |
+fig 5
+# Other Ways to Play
+| Mode | What it is |
+| Free Farm | The valley, with no story to finish |
+| Co-op Farm | Up to four on one screen, and one bin |
+| Festival Frenzy | One festival game after another |
+| Cook-Off, Fishing Tournament | Against the clock |
+| Hot Potato, Food Fight | Party games, with bots if you are short of friends |
+| Daily Farm | The same two days for everybody |
+| Practice Playground | Anything you like, free |
+# How Sharp Is Your Screen?
+**3D resolution** in Settings can be 720p, 1080p, 1440p or 4K. Automatic uses the size of your own screen, and steps down by itself if the computer cannot keep up.
+**3D detail** changes how much grass, shadow and fur is drawn. It restarts the game, and your farm is saved first.
+$ Do you have a farm in the original Plush Valley? The first time you open the 4K edition in the same browser, it copies your farms across. After that the two are separate.
+## Hints from the crier
+- Rain waters everything. Use the day to go fishing.
+- If a tree is in the way, it turns see-through as you walk behind it.
+- Someone's favourite present is worth ten ordinary ones.
+- The Sleeping Giant snores. That is normal.

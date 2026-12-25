@@ -8622,6 +8622,154 @@
       "readme": "A cozy farming story made of felt and thread"
     },
     {
+      "id": "plush-valley-4k",
+      "title": "Plush Valley 4K",
+      "path": "games/plush-valley-4k/index.html",
+      "manual": "manuals/books/plush-valley-4k.txt",
+      "tagline": "The felt-and-thread farm made real: fur, grass, water and weather in 3D, up to 4K.",
+      "kind": "game",
+      "categories": [
+        "Life sims"
+      ],
+      "keywords": [
+        "4K",
+        "realistic",
+        "remaster",
+        "3d",
+        "farming",
+        "cozy",
+        "felt",
+        "plush",
+        "animals",
+        "crops",
+        "fishing",
+        "festivals",
+        "co-op",
+        "local multiplayer",
+        "story"
+      ],
+      "genres": [
+        "Farming",
+        "Cozy"
+      ],
+      "version": "2.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/plush-valley-4k/art/cover.jpg",
+      "spine": {
+        "bg": "#4f7a3a",
+        "ink": "#fff4df",
+        "font": "games/plush-valley-4k/fonts/gluten-800.woff2"
+      },
+      "hero": "games/plush-valley-4k/art/hero.jpg",
+      "shots": [
+        [
+          "games/plush-valley-4k/art/shot1.jpg",
+          "A spring morning on Patchwork Farm"
+        ],
+        [
+          "games/plush-valley-4k/art/shot2.jpg",
+          "The village square and the Great Quilt"
+        ],
+        [
+          "games/plush-valley-4k/art/shot3.jpg",
+          "The Wooly Wilds in fall"
+        ],
+        [
+          "games/plush-valley-4k/art/shot4.jpg",
+          "Juniper's Bakery"
+        ],
+        [
+          "games/plush-valley-4k/art/shot5.jpg",
+          "A snowy evening in Stitchwick"
+        ],
+        [
+          "games/plush-valley-4k/art/shot6.jpg",
+          "Summer Splash Day"
+        ],
+        [
+          "games/plush-valley-4k/art/shot7.jpg",
+          "Dust bunnies in Thimble Cave"
+        ]
+      ],
+      "about": [
+        "This is Plush Valley with its whole picture rebuilt. The plushies have real fur, the grass bends as you walk through it, and the light moves from dawn to lamplight. Every map is new: the farm, the village, the wilds, the cave, eight shops, the barns and the greenhouse.",
+        "The story, villagers, festivals, music and sounds are the ones you know. Farms from the original come along the first time you open it, and after that the two keep separate saves."
+      ],
+      "features": [
+        "Every map, character, building, crop and item in 3D",
+        "Four seasons with rain, snow, storms and nightfall",
+        "Five-chapter story and 12 other ways to play",
+        "12 festival and party games",
+        "1 to 4 players on one screen",
+        "Three cameras",
+        "720p to 4K, set by hand or by itself"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "WASD or arrows"
+        ],
+        [
+          "Use a tool",
+          "A",
+          "Space or Z"
+        ],
+        [
+          "Talk, open, pick up",
+          "A",
+          "E or Enter"
+        ],
+        [
+          "Eat",
+          "X",
+          "F"
+        ],
+        [
+          "Change tool",
+          "LB / RB",
+          "Q / R or 1 to 0"
+        ],
+        [
+          "Run",
+          "LT",
+          "Shift"
+        ],
+        [
+          "Bag, craft, map",
+          "Y",
+          "Tab"
+        ],
+        [
+          "Change the camera",
+          "",
+          "B"
+        ],
+        [
+          "Closer or further",
+          "",
+          "V"
+        ],
+        [
+          "What should I do?",
+          "",
+          "H"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The plush cast, animals, buildings, furniture and items are modelled in code; music and sound are made in code. Photographed surfaces and some plants and rocks are from Poly Haven and ambientCG (CC0), and some leaves are from EZ-Tree (MIT). 3D by three.js (MIT). Lettering: Gluten, Nunito and Barlow Semi Condensed, under the SIL Open Font License.",
+      "readme": "The cozy farming story again, with every map, plushie, building and turnip rebuilt in realistic 3D, up to 4K"
+    },
+    {
       "id": "pew-pew",
       "title": "Pew!-Pew!",
       "path": "games/pew-pew/index.html",

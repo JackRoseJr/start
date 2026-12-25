@@ -149,6 +149,7 @@ window.PHONE_DECKS = (() => {
   'elk-river-bandit': { noPad: true, keys: [['k:Space', 'Jump'], ['k:ArrowDown', 'Slide']], pause: 'k:Escape', hide: '#rotate' },
   'stuffing-showdown': { wide: true, move: 'stick', dpad: true, keys: [['A', 'Bonk']], hide: MM + ',#rotate' },
   'plush-valley': { wide: true, move: 'stick', keys: [['A', 'Use tool'], ['B', 'Back'], ['X', 'Talk']], hide: MM },
+  'plush-valley-4k': { wide: true, move: 'stick', keys: [['A', 'Use tool'], ['B', 'Back'], ['X', 'Talk']], hide: MM },
   'turf-war-rally': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['A', 'Handbrake']], play: '#hud', menu: '.screen.show,#screen,#boot,#loading', hide: '#touch,#atr-vb,#atr-reset,#atr-lite' },
   'off-course-rally': { view: ['Y'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['A', 'Handbrake']], menu: '#ui .menu,.overlay,.loader,.title-screen', hide: '#touch,.touch,#atr-vb,#atr-reset,#atr-lite,#rkHow' },
   'omni-race': { view: ['k:KeyC'], move: 'steer', keys: [['RT', 'Gas'], ['LT', 'Brake'], ['k:Space', 'Drift'], ['k:ShiftLeft', 'Boost']], more: [['k:KeyF', 'Fire'], ['k:KeyG', 'Item']], pause: 'k:Escape', menu: '#menu,#results,#pause,#dlg', hide: '#touch',
