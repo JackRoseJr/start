@@ -13,7 +13,7 @@ window.__mmPlaying = function () { return (game.sceneName === 'world' && game.wo
 /* =====================================================================
    SECTION: CONFIG & UTILS
    ===================================================================== */
-const VERSION = '4K 2.0';
+const VERSION = '4K 3.0';
 let VIEW_W = 960;
 const VIEW_H = 540, TILE = 32;
 /* ----- play-area zoom (V key, or ZOOM on the phone controller) ----- */
@@ -65,7 +65,7 @@ try { if (document.fonts && document.fonts.load) ['800 16px "PV Gluten"', '700 1
    cloth   menu tablecloth (navy)   */
 const UIK = {
   cotton: '#fff4dc', card: '#f6e3bf', ink: '#4a3346', soft: '#6d5468', tomato: '#e8574a', tape: '#f7cf5a', cloth: '#2b2f5a',
-  seam: 'rgba(74,51,70,0.16)', dim: 'rgba(43,47,90,0.5)',
+  seam: 'rgba(74,51,70,0.16)', dim: 'rgba(36,22,26,0.5)',
   // type scale (view px, before the player's text-size setting)
   fs: { tiny: 10, small: 12, body: 14, row: 15, lead: 17, title: 30, hero: 60 },
   // radius by job: a tag is woven tape, a sheet is cut cloth, a button is a felt piece, a slot is a sewn pocket
@@ -3236,7 +3236,7 @@ function drawTracker(ctx, W) {
   else if (W.objective) lines.push({ t: (W.objective.title || 'Objective') + ': ' + fmtMoney(W.stats.shipped) + ' / ' + fmtMoney(W.objective.target), h: 1 }, { t: 'Day ' + (W.stats.daysPlayed + 1) + ' of ' + W.objective.days, c: PAL.cream });
   const rq = W.requests.find(q => q.taken && !q.done); if (rq) lines.push({ t: '✉ ' + VILLAGER_BY_ID[rq.giver].name.split(' ')[0] + ': ' + rq.qty + ' ' + ITEMS[rq.item].name + ' (' + W.inv.count(rq.item) + ')', c: PAL.sky });
   if (W.festivalNow) lines.push({ t: '♪ ' + W.festival.name + ' in the village!', c: PAL.butter });
-  if (!lines.length) return; const h = lines.length * 17 + 14; ctx.save(); ctx.globalAlpha = 0.92; ctx.fillStyle = 'rgba(43,47,90,0.55)'; rr(ctx, 10, 80, 290, h, 10); ctx.fill(); ctx.restore();
+  if (!lines.length) return; const h = lines.length * 17 + 14; ctx.save(); ctx.globalAlpha = 0.92; ctx.fillStyle = 'rgba(36,22,26,0.55)'; rr(ctx, 10, 80, 290, h, 10); ctx.fill(); ctx.restore();
   lines.forEach((l, i) => drawText(ctx, l.t, 20, 96 + i * 17, { size: l.h ? 13 : 12, col: l.h ? PAL.butter : l.c, maxW: 272 }));
 }
 /** hint text + whether to highlight the faced tile */
@@ -3310,7 +3310,7 @@ class ListMenu extends Modal {
   render(ctx) {
     const o = this.o, n = this.items.length, rows = Math.min(this.maxRows, n), w = this.w, h = 70 + rows * this.rowH + (o.footer ? 26 : 0) + (o.tabs ? 34 : 0); const x = (VIEW_W - w) / 2, y = Math.max(20, (VIEW_H - h) / 2 - 10);
     const k = this.t < 0.25 ? Ease.outBack(this.t / 0.25) : 1; ctx.save(); ctx.translate(VIEW_W / 2, y + h / 2); ctx.scale(k, k); ctx.translate(-VIEW_W / 2, -(y + h / 2));
-    ctx.fillStyle = 'rgba(43,47,90,0.35)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, x, y, w, h, o.col || PAL.cream);
+    ctx.fillStyle = 'rgba(36,22,26,0.35)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, x, y, w, h, o.col || PAL.cream);
     let yy = y + 28; if (o.portrait) drawPlushie(ctx, x - 36, y + 80, o.portrait.look, { t: game.time, dir: 0, mouth: 'smile', eyes: 'happy', seed: 2 });
     drawText(ctx, o.title || '', VIEW_W / 2, yy, { size: 17, align: 'center', col: PAL.ink, outline: null, maxW: w - 40 }); yy += 22;
     if (o.tabs) { const tw = (w - 40) / o.tabs.length; o.tabs.forEach((tb, i) => { const tx = x + 20 + i * tw, act = i === o.tab; ctx.fillStyle = act ? PAL.tomato : 'rgba(74,51,70,0.1)'; rr(ctx, tx + 2, yy, tw - 4, 26, 8); ctx.fill(); drawText(ctx, tb, tx + tw / 2, yy + 13, { size: 12, align: 'center', col: act ? '#fff' : PAL.ink, outline: null }); game.ui.hit(tx, yy, tw, 26, () => o.onTab(i - o.tab), null); }); drawText(ctx, game.ui.glyph('tabL') + '/' + game.ui.glyph('tabR'), x + w - 20, y + 28, { size: 9, align: 'right', col: PAL.inkSoft, outline: null }); yy += 34; }
@@ -3338,7 +3338,7 @@ class Dialogue extends Modal {
   render(ctx) {
     const L = this.lines[this.i]; if (!L) return; const v = VILLAGER_BY_ID[L.who]; const k = this.t < 0.2 ? Ease.outBack(this.t / 0.2) : 1; const x = 90, y = VIEW_H - 190, w = VIEW_W - 180, h = 130;
     ctx.save(); ctx.translate(0, (1 - k) * 60);
-    if (this.opts.comic) { ctx.fillStyle = 'rgba(43,47,90,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, VIEW_W / 2 - 220, 40, 440, 240, '#fff8e8'); drawText(ctx, this.opts.title || '', VIEW_W / 2, 64, { size: 15, align: 'center', col: PAL.tomato, outline: null });
+    if (this.opts.comic) { ctx.fillStyle = 'rgba(36,22,26,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, VIEW_W / 2 - 220, 40, 440, 240, '#fff8e8'); drawText(ctx, this.opts.title || '', VIEW_W / 2, 64, { size: 15, align: 'center', col: PAL.tomato, outline: null });
       for (let i = 0; i < 18; i++) drawHeart(ctx, VIEW_W / 2 - 200 + hash2(i, 1) * 400, 90 + hash2(i, 2) * 170, 4 + hash2(i, 3) * 4, 'rgba(244,166,184,0.4)');
       if (v) drawPlushie(ctx, VIEW_W / 2 - 70, 250, Object.assign({}, v ? { species: v.species, body: v.col[0], belly: v.col[1], acc: v.acc, hat: v.hat || 'none', npc: 1 } : {}), { t: game.time, dir: 0, eyes: 'happy', mouth: Math.sin(game.time * 14) > 0 ? 'o' : 'smile', seed: 1, sx: 1.6, sy: 1.6 });
       const pl = this.W.players[0]; drawPlushie(ctx, VIEW_W / 2 + 70, 250, Object.assign({}, pl.look, { hat: pl.hat }), { t: game.time, dir: 1, eyes: 'happy', seed: 2, sx: 1.6, sy: 1.6 }); }
@@ -3354,7 +3354,7 @@ class Dialogue extends Modal {
 class FridgeGag extends Modal {
   constructor(W, p) { super(W); this.p = p; if (!W.flags['sand' + W.day]) { W.flags['sand' + W.day] = 1; p.fluff = Math.min(p.maxFluff, p.fluff + 5); this.bonus = true; } game.audio.sfx('door'); }
   update(dt, m) { if ((m.ok || m.back || m.interact || m.use) && this.t > 0.3) this.close(); if (this.t > 0.2 && Math.floor(this.t * 4) !== Math.floor((this.t - STEP) * 4)) game.audio.sfx('blip', { f: 700 + Math.sin(this.t * 3) * 200 }); }
-  render(ctx) { const t = this.t; ctx.fillStyle = 'rgba(43,47,90,0.4)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, VIEW_W / 2 - 150, 120, 300, 260, '#e8f4fa'); ctx.save(); ctx.translate(VIEW_W / 2, 280 - Math.abs(Math.sin(t * 6)) * 20); ctx.rotate(Math.sin(t * 6) * 0.3);
+  render(ctx) { const t = this.t; ctx.fillStyle = 'rgba(36,22,26,0.4)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, VIEW_W / 2 - 150, 120, 300, 260, '#e8f4fa'); ctx.save(); ctx.translate(VIEW_W / 2, 280 - Math.abs(Math.sin(t * 6)) * 20); ctx.rotate(Math.sin(t * 6) * 0.3);
     ctx.fillStyle = '#e8b060'; rr(ctx, -40, -10, 80, 14, 6); ctx.fill(); ctx.fillStyle = '#7cc65f'; ctx.fillRect(-42, -16, 84, 6); ctx.fillStyle = '#e8574a'; ctx.fillRect(-38, -22, 76, 6); ctx.fillStyle = '#f7cf5a'; ctx.fillRect(-40, -28, 80, 6); ctx.fillStyle = '#e8b060'; ctx.beginPath(); ctx.ellipse(0, -36, 42, 12, 0, Math.PI, 0); ctx.fill(); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = PAL.ink; ctx.beginPath(); ctx.arc(-12, -38, 3, 0, TAU); ctx.arc(12, -38, 3, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(0, -34, 5, 0.2, Math.PI - 0.2); ctx.stroke(); for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(k * 40, -20); ctx.lineTo(k * 56, -40 + Math.sin(t * 12 + k) * 10); ctx.stroke(); ctx.beginPath(); ctx.moveTo(k * 16, 4); ctx.lineTo(k * 20 + Math.sin(t * 12) * 6, 26); ctx.stroke(); } ctx.restore();
     drawText(ctx, 'A tiny sandwich is dancing in your fridge!', VIEW_W / 2, 150, { size: 14, align: 'center', col: PAL.ink, outline: null }); if (this.bonus) drawText(ctx, 'It shares a crumb. +5 Fluff', VIEW_W / 2, 350, { size: 13, align: 'center', col: PAL.good, outline: null }); game.ui.hit(0, 0, VIEW_W, VIEW_H, () => this.close()); }
@@ -3447,7 +3447,7 @@ class PauseMenu extends Modal {
     }
   }
   render(ctx) {
-    const W = this.W, x = 70, y = 40, w = VIEW_W - 140, h = VIEW_H - 90; const k = uiIn(this.t, 0.16); ctx.fillStyle = 'rgba(43,47,90,' + 0.5 * k + ')'; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    const W = this.W, x = 70, y = 40, w = VIEW_W - 140, h = VIEW_H - 90; const k = uiIn(this.t, 0.16); ctx.fillStyle = 'rgba(36,22,26,' + 0.5 * k + ')'; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
     ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 10); panel(ctx, x, y, w, h, PAL.cream, { kind: 'sheet' });
     const tw = (w - 40) / PAUSE_TABS.length; PAUSE_TABS.forEach((tb, i) => { const tx = x + 20 + i * tw, act = i === this.tab; if (act) { ctx.fillStyle = '#fffdf6'; rr(ctx, tx + 2, y + 14, tw - 4, 30, 5); ctx.fill(); ctx.strokeStyle = PAL.tomato; ctx.lineWidth = 2; ctx.stroke(); } else if (i) { ctx.fillStyle = UIK.seam; ctx.fillRect(tx, y + 20, 1, 18); } drawText(ctx, tb, tx + tw / 2, y + 29, { size: 14, align: 'center', col: act ? PAL.ink : UIK.soft, outline: null, weight: act ? '800' : '700' }); game.ui.hit(tx, y + 14, tw, 28, () => { this.tab = i; this.focus = 0; this.scroll = 0; }); });
     drawText(ctx, game.ui.glyph('tabL') + ' ' + game.ui.glyph('tabR') + ' tabs · ' + game.ui.glyph('back') + ' close', x + w - 24, y + h - 16, { size: 10, align: 'right', col: PAL.inkSoft, outline: null }); game.ui.hit(x + w - 140, y + h - 30, 130, 28, () => this.close());
@@ -3750,6 +3750,7 @@ class JoinScene extends Scene {
     drawBackBtn(ctx, () => game.setScene('modes'));
   }
 }
+let slot3 = null;
 const STAGEK = {}; const stageKey = k => STAGEK[k] || (STAGEK[k] = {});
 /* ---------- Comic cutscenes (typewriter + mumble beeps, skippable) ---------- */
 class CutsceneScene extends Scene {
@@ -4135,7 +4136,7 @@ class GuideScene extends Scene {
 class GuideModal extends Modal {
   constructor(W) { super(W); this.v = new GuideView(); game.audio.sfx('page'); }
   update(dt, m) { if (m.back || m.pause || (m.inv && this.t > 0.2)) { game.audio.sfx('ui_back'); this.close(); return; } this.v.update(m); }
-  render(ctx) { ctx.fillStyle = 'rgba(43,47,90,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); this.v.draw(ctx, 70, 40, VIEW_W - 140, VIEW_H - 90); drawText(ctx, "Player's Guide", VIEW_W / 2, 30, { size: 18, align: 'center', col: PAL.butter, outline: PAL.ink, ow: 5 }); }
+  render(ctx) { ctx.fillStyle = 'rgba(36,22,26,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); this.v.draw(ctx, 70, 40, VIEW_W - 140, VIEW_H - 90); drawText(ctx, "Player's Guide", VIEW_W / 2, 30, { size: 18, align: 'center', col: PAL.butter, outline: PAL.ink, ow: 5 }); }
 }
 /* GUIDE:END */
 /* ---------- How to Play ---------- */
@@ -4461,7 +4462,7 @@ class MinigameScene extends Scene {
   finish(r) { if (this.arg.onResult) this.arg.onResult(r); }
   get name() { return 'Minigame'; }
   update(dt, m) { if (m.pause && this.g.state !== 'end') { this.paused = !this.paused; game.audio.sfx('page'); return; } if (this.paused) { if (m.ok) this.paused = false; else if (m.eat) { this.paused = false; this.g.time = 0; } return; } this.g.update(dt); }
-  render(ctx) { this.g.render(ctx); if (this.paused) { ctx.fillStyle = 'rgba(43,47,90,0.6)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); drawText(ctx, 'PAUSED', VIEW_W / 2, VIEW_H / 2 - 20, { size: 40, align: 'center', col: PAL.butter }); drawText(ctx, game.ui.glyph('ok') + ' resume · ' + game.ui.glyph('eat') + ' end now', VIEW_W / 2, VIEW_H / 2 + 26, { size: 15, align: 'center' }); game.ui.hit(0, 0, VIEW_W, VIEW_H, () => { this.paused = false; }); } }
+  render(ctx) { this.g.render(ctx); if (this.paused) { ctx.fillStyle = 'rgba(36,22,26,0.6)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); drawText(ctx, 'PAUSED', VIEW_W / 2, VIEW_H / 2 - 20, { size: 40, align: 'center', col: PAL.butter }); drawText(ctx, game.ui.glyph('ok') + ' resume · ' + game.ui.glyph('eat') + ' end now', VIEW_W / 2, VIEW_H / 2 + 26, { size: 15, align: 'center' }); game.ui.hit(0, 0, VIEW_W, VIEW_H, () => { this.paused = false; }); } }
 }
 /* =====================================================================
    SECTION: GAME STATE MANAGER & MAIN LOOP
@@ -4708,7 +4709,7 @@ class HelpPanel extends Modal {
   update(dt, m) { if ((m.ok || m.back || m.pause || m.interact || m.use) && this.t > 0.2) this.close(); }
   render(ctx) {
     const k = this.t < 0.25 ? Ease.outBack(this.t / 0.25) : 1, w = 600, h = 96 + this.list.length * 50, x = (VIEW_W - w) / 2, y = (VIEW_H - h) / 2;
-    ctx.fillStyle = 'rgba(43,47,90,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.save(); ctx.translate(VIEW_W / 2, VIEW_H / 2); ctx.scale(k, k); ctx.translate(-VIEW_W / 2, -VIEW_H / 2);
+    ctx.fillStyle = 'rgba(36,22,26,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.save(); ctx.translate(VIEW_W / 2, VIEW_H / 2); ctx.scale(k, k); ctx.translate(-VIEW_W / 2, -VIEW_H / 2);
     panel(ctx, x, y, w, h, PAL.cream); ctx.save(); ctx.translate(x + 40, y + 34); drawPlushie(ctx, 0, 18, { species: 'bunny', body: '#e8e0d0', belly: '#fff', hat: 'straw', npc: 1, scale: 0.75 }, { t: game.time, dir: 0, eyes: 'happy', seed: 4 }); ctx.restore();
     drawText(ctx, 'What should I do now?', VIEW_W / 2, y + 30, { size: 19, align: 'center', col: PAL.tomato, outline: null });
     this.list.forEach((s, i) => { const ry = y + 62 + i * 50, a = clamp((this.t - 0.08 * i) / 0.25, 0, 1); ctx.save(); ctx.globalAlpha = a; ctx.translate((1 - a) * 30, 0);
@@ -4744,7 +4745,7 @@ function drawGuideArrow(ctx, W) {
   const ex = cx + dx * k, ey = cy + dy * k, pulse = 1 + Math.sin(t * 6) * 0.08;
   ctx.save(); ctx.translate(ex, ey); ctx.rotate(a); ctx.scale(pulse, pulse); ctx.fillStyle = g.col || PAL.butter; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-8, -16); ctx.lineTo(-2, 0); ctx.lineTo(-8, 16); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
   const lw = textW(ctx, g.label, 11) + 18, lx = clamp(ex - Math.cos(a) * 40, lw / 2 + 6, VIEW_W - lw / 2 - 6), ly = clamp(ey - Math.sin(a) * 34, 96, VIEW_H - 96);
-  ctx.save(); ctx.fillStyle = 'rgba(43,47,90,0.8)'; rr(ctx, lx - lw / 2, ly - 11, lw, 22, 11); ctx.fill(); drawText(ctx, g.label, lx, ly, { size: 11, align: 'center', col: g.col || PAL.butter, outline: null }); ctx.restore();
+  ctx.save(); ctx.fillStyle = 'rgba(36,22,26,0.8)'; rr(ctx, lx - lw / 2, ly - 11, lw, 22, 11); ctx.fill(); drawText(ctx, g.label, lx, ly, { size: 11, align: 'center', col: g.col || PAL.butter, outline: null }); ctx.restore();
 }
 
 /* =====================================================================
@@ -4907,7 +4908,7 @@ function polishAbove(ctx, W, map, t) {
     let ang = 0; if (w.x >= map.w - 1) ang = 0; else if (w.x <= 0) ang = Math.PI; else if (w.y >= map.h - 1) ang = Math.PI / 2; else ang = -Math.PI / 2; const inset = 30;
     const ax = cx - Math.cos(ang) * inset, ay = cy - Math.sin(ang) * inset; ctx.save(); ctx.translate(ax, ay); for (let i = 0; i < 3; i++) { const o = ((t * 1.4 + i / 3) % 1); ctx.save(); ctx.rotate(ang); ctx.translate(-10 + o * 20, 0); ctx.globalAlpha = Math.sin(o * Math.PI) * 0.9; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-4, -7); ctx.lineTo(4, 0); ctx.lineTo(-4, 7); ctx.stroke(); ctx.restore(); }
     ctx.restore(); const label = dest ? dest.name : w.to; const lw = textW(ctx, label, 10) + 14, ly = ay - (Math.abs(Math.sin(ang)) > 0.5 ? 0 : 26), lx = clamp(ax - Math.cos(ang) * (lw / 2 - 4), lw / 2 + 4, map.w * TILE - lw / 2 - 4);
-    ctx.fillStyle = 'rgba(43,47,90,0.7)'; rr(ctx, lx - lw / 2, ly - 9 - (Math.sin(ang) > 0.5 ? 22 : 0), lw, 18, 9); ctx.fill(); drawText(ctx, label, lx, ly - (Math.sin(ang) > 0.5 ? 22 : 0), { size: 10, align: 'center', col: PAL.cream, outline: null }); }
+    ctx.fillStyle = 'rgba(36,22,26,0.7)'; rr(ctx, lx - lw / 2, ly - 9 - (Math.sin(ang) > 0.5 ? 22 : 0), lw, 18, 9); ctx.fill(); drawText(ctx, label, lx, ly - (Math.sin(ang) > 0.5 ? 22 : 0), { size: 10, align: 'center', col: PAL.cream, outline: null }); }
   // story marker beacon
   const mk = W.markerHere(); if (mk) { ctx.save(); const gr = ctx.createLinearGradient(0, mk.y - 220, 0, mk.y); gr.addColorStop(0, 'rgba(255,207,58,0)'); gr.addColorStop(1, 'rgba(255,207,58,0.35)'); ctx.fillStyle = gr; const bw = 22 + Math.sin(t * 3) * 4; ctx.fillRect(mk.x - bw / 2, mk.y - 220, bw, 220); ctx.restore(); }
   // per-object overlays: bin lid & badge, mailbox glow, machine progress
@@ -4919,7 +4920,7 @@ function polishAbove(ctx, W, map, t) {
       else if (W.absDay() <= 2) drawText(ctx, 'SHIP', cx, by - 46 + Math.sin(t * 3) * 2, { size: 11, align: 'center', col: PAL.butter }); }
     if (o.type === 'mailbox' && W.mail.length) { ctx.save(); ctx.globalAlpha = 0.4 + Math.sin(t * 4) * 0.25; ctx.strokeStyle = PAL.butter; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, by - 4, 16 + Math.sin(t * 4) * 2, 6, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
     if (MACHINES[o.type] && (o.proc || o.ready)) { const yy = by - 52; if (o.ready) { const b = Math.abs(Math.sin(t * 4)) * 4; panel(ctx, cx - 14, yy - 16 - b, 28, 26, '#fff', { r: 10 }); drawIcon(ctx, o.ready, cx, yy - 3 - b, 18); }
-      else { const k = 1 - o.proc.left / (o.proc.total || 1); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(43,47,90,0.5)'; ctx.beginPath(); ctx.arc(cx, yy, 9, 0, TAU); ctx.stroke(); ctx.strokeStyle = PAL.mint; ctx.beginPath(); ctx.arc(cx, yy, 9, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(k, 0, 1)); ctx.stroke(); } }
+      else { const k = 1 - o.proc.left / (o.proc.total || 1); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(36,22,26,0.5)'; ctx.beginPath(); ctx.arc(cx, yy, 9, 0, TAU); ctx.stroke(); ctx.strokeStyle = PAL.mint; ctx.beginPath(); ctx.arc(cx, yy, 9, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(k, 0, 1)); ctx.stroke(); } }
   }
   // thirsty-crop droplets (only near the player so the field stays calm)
   if (!W.raining && p0) for (const k in map.soil) { const s = map.soil[k]; if (!s.crop || s.water || s.crop.withered || s.crop.stage >= 4) continue; const x = (k % map.w) * TILE + 16, y = Math.floor(k / map.w) * TILE; if (dist(x, y, p0.x, p0.y) > 200) continue; const b = Math.sin(t * 3 + x) * 1.5; ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = PAL.sky; ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x + 9, y - 2 + b); ctx.quadraticCurveTo(x + 14, y + 5 + b, x + 9, y + 7 + b); ctx.quadraticCurveTo(x + 4, y + 5 + b, x + 9, y - 2 + b); ctx.fill(); ctx.stroke(); ctx.restore(); }
@@ -4927,7 +4928,7 @@ function polishAbove(ctx, W, map, t) {
   if (p0) for (const v of W.villagers) { if (v.hidden || v.map !== map.id) continue; const d = dist(v.x, v.y, p0.x, p0.y); const deliver = W.requests.some(q => q.taken && !q.done && q.giver === v.id && W.inv.has(q.item, q.qty)); const head = v.y - 66 * ACTOR_SCALE - 26;
     if (deliver) { const b = Math.abs(Math.sin(t * 4)) * 5; blob(ctx, v.x, head - 16 - b, 9, 9, PAL.butter, PAL.ink, 2); drawText(ctx, '!', v.x, head - 16 - b, { size: 13, align: 'center', col: PAL.ink, outline: null }); }
     if (d < 110 && !(v.bubbleT > 0) && !(v.emoteT > 0) && !W.ui.modal) { const a = clamp((110 - d) / 40, 0, 1), f = W.friends[v.id], hearts = W.friendHearts(v.id), nm = v.def.name.split(' ')[0] + (f && !f.met ? ' (new!)' : ''); const w = Math.max(textW(ctx, nm, 10) + 14, 64); ctx.save(); ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgba(43,47,90,0.75)'; rr(ctx, v.x - w / 2, head - 4, w, 26, 9); ctx.fill(); drawText(ctx, nm, v.x, head + 4, { size: 10, align: 'center', col: f && !f.met ? PAL.butter : PAL.cream, outline: null });
+      ctx.fillStyle = 'rgba(36,22,26,0.75)'; rr(ctx, v.x - w / 2, head - 4, w, 26, 9); ctx.fill(); drawText(ctx, nm, v.x, head + 4, { size: 10, align: 'center', col: f && !f.met ? PAL.butter : PAL.cream, outline: null });
       for (let i = 0; i < 5; i++) drawHeart(ctx, v.x - 20 + i * 10, head + 17, 4, hearts >= (i + 1) * 2 ? PAL.tomato : hearts >= i * 2 + 1 ? PAL.pink : 'rgba(255,255,255,0.3)'); if (f && f.talked) drawText(ctx, '✓', v.x + w / 2 - 6, head + 2, { size: 9, align: 'center', col: PAL.mint, outline: null }); ctx.restore(); } }
   // animals: "pet me" heart outline if not petted today
   if (p0) for (const a of W.animals.concat(W.pet ? [W.pet] : [])) { if (a.map !== map.id || a.hidden || a.petted || a.state === 'sleep' || a.ready) continue; if (dist(a.x, a.y, p0.x, p0.y) > 180) continue; const b = Math.sin(t * 3 + a.seed) * 2; ctx.save(); ctx.globalAlpha = 0.85; drawHeart(ctx, a.x, a.y - 40 + b, 6, '#fff'); drawHeart(ctx, a.x, a.y - 40 + b, 4, PAL.pink); ctx.restore(); }
@@ -5024,24 +5025,24 @@ function drawFluffMeters(ctx, W, t) {
 /** the hotbar is a shop button-card: ten items sewn onto kraft card. The selected one is ringed in tomato thread. */
 function drawHotbar(ctx, W, t) {
   const p = W.players[0], hb = 10, sw = 46, hx = VIEW_W / 2 - hb * sw / 2, hy = VIEW_H - 58; const full = W.inv.slots.indexOf(null) < 0;
-  panel(ctx, hx - 8, hy - 8, hb * sw + 16, sw + 12, full ? '#ffe2d6' : PAL.cream2, { r: UIK.r.sheet, border: full ? PAL.tomato : undefined });
+  panel(ctx, hx - 8, hy - 8, hb * sw + 16, sw + 12, full ? '#ffe2d6' : PAL.cream2, { r: G3 ? 14 : UIK.r.sheet, kind: G3 ? 'wood' : undefined, border: full ? PAL.tomato : undefined });
   for (let i = 0; i < hb; i++) { const s = W.inv.slots[i], owner = W.players.find(q => q.sel === i), sel = !!owner; const x = hx + i * sw, yy = hy; const pulse = PV.hbPulse[i] || 0; if (pulse > 0) PV.hbPulse[i] = pulse - 1 / 25;
     ctx.save(); if (pulse > 0 && !RM) { ctx.translate(x + sw / 2, yy + sw / 2); ctx.scale(1 + pulse * 0.12, 1 + pulse * 0.12); ctx.translate(-x - sw / 2, -yy - sw / 2); }
     // the pocket each item is sewn into
-    ctx.fillStyle = sel ? '#fffdf6' : 'rgba(74,51,70,0.07)'; rr(ctx, x + 2, yy, sw - 4, sw - 4, UIK.r.slot); ctx.fill();
-    if (sel) { ctx.strokeStyle = W.players.length > 1 ? owner.color : PAL.tomato; ctx.lineWidth = 2.5; ctx.stroke(); } else { rr(ctx, x + 4, yy + 2, sw - 8, sw - 8, UIK.r.slot - 2); stitch(ctx, 'rgba(74,51,70,0.18)', 1, [3, 3]); }
+    if (slot3) slot3(ctx, x + 2, yy, sw - 4, sw - 4, sel); else { ctx.fillStyle = sel ? '#fffdf6' : 'rgba(74,51,70,0.07)'; rr(ctx, x + 2, yy, sw - 4, sw - 4, UIK.r.slot); ctx.fill(); }
+    if (slot3 && !sel) { } else if (sel) { rr(ctx, x + 2, yy, sw - 4, sw - 4, UIK.r.slot); ctx.strokeStyle = W.players.length > 1 ? owner.color : PAL.tomato; ctx.lineWidth = 2.5; ctx.stroke(); } else { rr(ctx, x + 4, yy + 2, sw - 8, sw - 8, UIK.r.slot - 2); stitch(ctx, 'rgba(74,51,70,0.18)', 1, [3, 3]); }
     if (pulse > 0) { ctx.strokeStyle = 'rgba(255,207,58,' + pulse + ')'; ctx.lineWidth = 3; rr(ctx, x + 2, yy, sw - 4, sw - 4, UIK.r.slot); ctx.stroke(); }
     game.ui.hit(x, hy, sw, sw, () => { p.lastSel = p.sel; p.sel = i; game.audio.sfx('ui_move'); }, null);
     if (s) { const it = ITEMS[s.id];
       if (it.cat === 'tool' && it.id !== 'hand') { const tier = W.toolTiers[s.id] || 0; if (tier) { ctx.strokeStyle = TOOL_TIER_COL[tier]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x + sw / 2 - 2, yy + sw / 2 - 2, 17, 0, TAU); ctx.stroke(); }
         ctx.save(); ctx.translate(x + sw / 2 - 2, yy + sw / 2 - 2); ctx.rotate(0.6); ctx.translate(0, 9); drawTool(ctx, s.id, tier); ctx.restore();
-        if (s.id === 'can') { const cap = TUNING.canCapacity[W.toolTiers.can], k = clamp(W.canWater / cap, 0, 1); ctx.fillStyle = 'rgba(43,47,90,0.35)'; rr(ctx, x + sw - 12, yy + 6, 5, sw - 16, 2); ctx.fill(); ctx.fillStyle = k > 0.25 ? PAL.sky : PAL.tomato; rr(ctx, x + sw - 12, yy + 6 + (sw - 16) * (1 - k), 5, (sw - 16) * k, 2); ctx.fill(); if (k <= 0) drawText(ctx, '!', x + sw - 10, yy + 10, { size: 12, align: 'center', col: PAL.tomato }); } }
+        if (s.id === 'can') { const cap = TUNING.canCapacity[W.toolTiers.can], k = clamp(W.canWater / cap, 0, 1); ctx.fillStyle = 'rgba(36,22,26,0.35)'; rr(ctx, x + sw - 12, yy + 6, 5, sw - 16, 2); ctx.fill(); ctx.fillStyle = k > 0.25 ? PAL.sky : PAL.tomato; rr(ctx, x + sw - 12, yy + 6 + (sw - 16) * (1 - k), 5, (sw - 16) * k, 2); ctx.fill(); if (k <= 0) drawText(ctx, '!', x + sw - 10, yy + 10, { size: 12, align: 'center', col: PAL.tomato }); } }
       else drawIcon(ctx, s.id, x + sw / 2 - 2, yy + sw / 2 - 2, 30);
       if (s.q > 1) drawText(ctx, s.q, x + sw - 6, yy + sw - 11, { size: 12, align: 'right', col: PAL.ink, outline: '#fffdf6', ow: 3, face: 'num' });
       if (s.ql) drawText(ctx, qualityStars(s.ql), x + 6, yy + 8, { size: 8, col: PAL.gold }); }
-    drawText(ctx, (i + 1) % 10, x + 7, yy + 8, { size: 10, col: sel ? PAL.tomato : 'rgba(74,51,70,0.45)', outline: null, face: 'num', noScale: true }); ctx.restore(); }
+    drawText(ctx, (i + 1) % 10, x + 7, yy + 8, { size: 10, col: sel ? PAL.tomato : slot3 ? 'rgba(255,226,186,0.72)' : 'rgba(74,51,70,0.45)', outline: null, face: 'num', noScale: true }); ctx.restore(); }
   const cur = W.inv.slots[p.sel]; let topY = hy - 22;
-  if (cur) { const it = ITEMS[cur.id]; const nm = it.name + (W.toolTiers[cur.id] ? ' (' + TOOL_UPGRADES[W.toolTiers[cur.id]].name + ')' : '') + (cur.ql ? ' ' + qualityStars(cur.ql) : '') + (cur.q > 1 ? '  ×' + cur.q : ''); const nw = textW(ctx, nm, 12) + 20; ctx.save(); ctx.fillStyle = 'rgba(43,47,90,0.85)'; rr(ctx, VIEW_W / 2 - nw / 2, topY - 11, nw, 22, UIK.r.tag); ctx.fill(); drawText(ctx, nm, VIEW_W / 2, topY, { size: 12, align: 'center', col: PAL.cream, outline: null }); ctx.restore(); topY -= 30; }
+  if (cur) { const it = ITEMS[cur.id]; const nm = it.name + (W.toolTiers[cur.id] ? ' (' + TOOL_UPGRADES[W.toolTiers[cur.id]].name + ')' : '') + (cur.ql ? ' ' + qualityStars(cur.ql) : '') + (cur.q > 1 ? '  ×' + cur.q : ''); const nw = textW(ctx, nm, 12) + 20; ctx.save(); ctx.fillStyle = 'rgba(36,22,26,0.85)'; rr(ctx, VIEW_W / 2 - nw / 2, topY - 11, nw, 22, UIK.r.tag); ctx.fill(); drawText(ctx, nm, VIEW_W / 2, topY, { size: 12, align: 'center', col: PAL.cream, outline: null }); ctx.restore(); topY -= 30; }
   if (full) drawText(ctx, 'Pack full: ship or store something', hx + hb * sw + 4, hy - 16, { size: 11, align: 'right', col: PAL.tomato });
   return topY;
 }
@@ -5065,7 +5066,7 @@ function drawTracker2(ctx, W, y0) {
   if (!PV.sugg || game.time - PV.suggT > 1) { PV.suggT = game.time; const sg = W.suggestions(); PV.sugg = sg[0]; }
   if (PV.sugg && game.settings.nextTip !== false) lines.push({ t: 'Next: ' + PV.sugg[1].replace(/\s*\(.*?\)/g, ''), c: '#ffe9b0', icon: PV.sugg[0], small: 1 });
   const w = 250, x = 10; let h = 12; for (const l of lines) h += l.head ? 20 : l.prog !== undefined && l.prog !== null ? 26 + (l.pend ? 8 : 0) : l.small ? 18 + (wrapText(ctx, l.t, w - 44, 10).length > 1 ? 13 : 0) : 18; h += 22;
-  ctx.save(); ctx.fillStyle = 'rgba(43,47,90,0.72)'; rr(ctx, x, y0, w, h, UIK.r.tag); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.fillStyle = 'rgba(36,22,26,0.72)'; rr(ctx, x, y0, w, h, UIK.r.tag); ctx.fill(); ctx.restore();
   let y = y0 + 14; const t = game.time;
   for (const l of lines) {
     if (l.head) { ctx.fillStyle = l.col || PAL.butter; ctx.beginPath(); ctx.arc(x + 16, y, 5, 0, TAU); ctx.fill(); drawText(ctx, l.head, x + 26, y, { size: 12, col: PAL.butter, maxW: w - 36 }); y += 20; continue; }
@@ -5148,7 +5149,7 @@ UI.prototype.drawOverlays = function (ctx) {
 ListMenu.prototype.render = function (ctx) {
   const o = this.o, n = this.items.length, rows = Math.min(this.maxRows, n), w = this.w, rh = this.rowH, h = 92 + rows * rh + (o.footer ? 24 : 0) + (o.tabs ? 38 : 0) + (o.sub ? 16 : 0); const x = (VIEW_W - w) / 2, y = Math.max(26, (VIEW_H - h) / 2 - 6);
   const k = uiIn(this.t, 0.16); const isTop = this.ui && this.ui.modal === this;
-  if (isTop) { ctx.fillStyle = 'rgba(43,47,90,' + (0.5 * k) + ')'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
+  if (isTop) { ctx.fillStyle = 'rgba(36,22,26,' + (0.5 * k) + ')'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); }
   ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 10);
   // tabs are cloth tabs sewn to the sheet's top edge; the open one is the same cloth as the sheet
   let tabY = y; if (o.tabs) { const tbw = Math.min(150, (w - 40) / o.tabs.length); o.tabs.forEach((tb, i) => { const tx = x + 20 + i * tbw, act = i === o.tab; if (act) return; panel(ctx, tx + 2, y - 26, tbw - 4, 32, PAL.cream2, { kind: 'tag' }); drawText(ctx, tb, tx + tbw / 2, y - 11, { size: 13, align: 'center', col: UIK.soft, outline: null, weight: '700' }); game.ui.hit(tx, y - 30, tbw, 36, () => o.onTab(i - o.tab), null); }); }
@@ -5184,7 +5185,7 @@ Dialogue.prototype.render = function (ctx) {
   const L = this.lines[this.i]; if (!L) return; const v = VILLAGER_BY_ID[L.who]; const k = uiIn(this.t, 0.18); const x = 90, y = VIEW_H - 190, w = VIEW_W - 180, h = 130; const t = game.time;
   if (this.lastI !== this.i) { this.lastI = this.i; this.lineT = t; } const lk = RM ? 1 : clamp((t - (this.lineT || 0)) / 0.25, 0, 1);
   ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 24);
-  if (this.opts.comic) { ctx.fillStyle = 'rgba(43,47,90,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, VIEW_W / 2 - 220, 40, 440, 240, '#fff8e8'); drawText(ctx, this.opts.title || '', VIEW_W / 2, 64, { size: 15, align: 'center', col: PAL.tomato, outline: null });
+  if (this.opts.comic) { ctx.fillStyle = 'rgba(36,22,26,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); panel(ctx, VIEW_W / 2 - 220, 40, 440, 240, '#fff8e8'); drawText(ctx, this.opts.title || '', VIEW_W / 2, 64, { size: 15, align: 'center', col: PAL.tomato, outline: null });
     for (let i = 0; i < 18; i++) drawHeart(ctx, VIEW_W / 2 - 200 + hash2(i, 1) * 400, 90 + hash2(i, 2) * 170 - ((t * 10 + i * 13) % 30), 4 + hash2(i, 3) * 4, 'rgba(244,166,184,0.4)');
     if (v) drawPlushie(ctx, VIEW_W / 2 - 70, 250, { species: v.species, body: v.col[0], belly: v.col[1], acc: v.acc, hat: v.hat || 'none', npc: 1 }, { t, dir: 0, eyes: 'happy', mouth: Math.sin(t * 14) > 0 ? 'o' : 'smile', seed: 1, sx: 1.6, sy: 1.6 });
     const pl = this.W.players[0]; drawPlushie(ctx, VIEW_W / 2 + 70, 250, Object.assign({}, pl.look, { hat: pl.hat }), { t, dir: 1, eyes: 'happy', seed: 2, sx: 1.6, sy: 1.6 }); }
@@ -5651,7 +5652,7 @@ class JobsModal extends Modal {
     this.focus = clamp(this.focus, 0, n - 1); const rows = 8; if (this.focus < this.scroll) this.scroll = this.focus; if (this.focus >= this.scroll + rows) this.scroll = this.focus - rows + 1;
     if (game.input.pointer.wheel) this.scroll = clamp(this.scroll + game.input.pointer.wheel, 0, Math.max(0, L.length - rows)); if (m.ok) this.act(L[this.focus]); }
   render(ctx) {
-    const W = this.W, x = 70, y = 40, w = VIEW_W - 140, h = VIEW_H - 90, L = this.list(); ctx.fillStyle = 'rgba(43,47,90,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); const k = this.t < 0.25 ? Ease.outBack(this.t / 0.25) : 1;
+    const W = this.W, x = 70, y = 40, w = VIEW_W - 140, h = VIEW_H - 90, L = this.list(); ctx.fillStyle = 'rgba(36,22,26,0.45)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); const k = this.t < 0.25 ? Ease.outBack(this.t / 0.25) : 1;
     ctx.save(); ctx.translate(VIEW_W / 2, VIEW_H / 2); ctx.scale(k, k); ctx.translate(-VIEW_W / 2, -VIEW_H / 2); panel(ctx, x, y, w, h, PAL.cream);
     const done = Object.keys(jobsOf(W).done).length; drawText(ctx, this.giver ? gname(this.giver) + "'s Odd Jobs" : 'Odd Jobs · ' + done + '/' + JOBS.length + ' done', x + 24, y + 28, { size: 19, col: PAL.tomato, outline: null });
     if (!this.giver) ['Active', 'Open', 'Done', 'All'].forEach((tb, i) => { const tx = x + 330 + i * 80; ctx.fillStyle = i === this.tab ? PAL.tomato : 'rgba(74,51,70,0.08)'; rr(ctx, tx, y + 12, 74, 26, 8); ctx.fill(); drawText(ctx, tb, tx + 37, y + 26, { size: 12, align: 'center', col: i === this.tab ? '#fff' : PAL.ink, outline: null }); game.ui.hit(tx, y + 12, 74, 26, () => { this.tab = i; this.focus = 0; this.scroll = 0; }); });
@@ -5834,6 +5835,27 @@ const EXTRA3 = {
   baron(g, ctx) { if (g.flash > 0) drawText(ctx, 'PHASE ' + (g.phase + 1) + '!', VIEW_W / 2, VIEW_H / 2, { size: 54 * Ease.outElastic(1 - g.flash), align: 'center', col: PAL.butter, outline: PAL.tomato, ow: 9 }); }
 };
 if (G3) for (const id in MINIGAMES) MINIGAMES[id].prototype.id3 = id;
+/* cards of real cloth and wood: each size is drawn once with weave, hem, thread and shadow, then reused */
+const CARD3 = new Map(), IMG3 = {}; const img3 = n => { let i = IMG3[n]; if (!i) { i = IMG3[n] = new Image(); i.onload = () => { i.ok = 1; CARD3.clear(); }; i.src = 'tex/' + n + '.webp'; } return i.ok ? i : null; };
+function card3(key, w, h, pad, s, paint) { let c = CARD3.get(key); if (c) { CARD3.delete(key); CARD3.set(key, c); return c; } c = mkCanvas(Math.ceil((w + pad * 2) * s), Math.ceil((h + pad * 2) * s)); const g = c.getContext('2d'); g.scale(s, s); g.translate(pad, pad); paint(g); CARD3.set(key, c); if (CARD3.size > 260) CARD3.delete(CARD3.keys().next().value); return c; }
+const tile3 = (g, im, k, w, h, a, op) => { g.save(); g.globalCompositeOperation = op; g.globalAlpha = a; const p = g.createPattern(im, 'repeat'); p.setTransform(new DOMMatrix().scale(k)); g.fillStyle = p; g.fillRect(-4, -4, w + 8, h + 8); g.restore(); };
+const thread3 = (g, path, col, w, dash) => { g.save(); g.lineCap = 'round'; g.setLineDash(dash); g.save(); g.translate(0, 0.9); path(); g.strokeStyle = 'rgba(50,24,20,0.38)'; g.lineWidth = w + 0.5; g.stroke(); g.restore(); path(); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.restore(); };
+function wood3(g, path, w, h) { g.save(); g.shadowColor = 'rgba(10,5,8,0.6)'; g.shadowBlur = 16 * (g.getTransform().a || 1); g.shadowOffsetY = 5 * (g.getTransform().a || 1); g.fillStyle = '#7d4d2c'; path(); g.fill(); g.restore(); g.save(); path(); g.clip(); const im = img3('oak_c'); if (im) { tile3(g, im, 0.34, w, h, 0.95, 'source-over'); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#b8794c'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; } const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, 'rgba(255,226,180,0.30)'); l.addColorStop(0.2, 'rgba(255,226,180,0.05)'); l.addColorStop(1, 'rgba(30,10,4,0.42)'); g.fillStyle = l; g.fillRect(0, 0, w, h); g.lineWidth = 3; g.save(); g.translate(0, 1.4); path(); g.strokeStyle = 'rgba(255,224,176,0.42)'; g.stroke(); g.restore(); g.save(); g.translate(0, -1.4); path(); g.strokeStyle = 'rgba(30,10,4,0.55)'; g.stroke(); g.restore(); g.restore(); }
+if (G3) {
+  img3('weave'); img3('oak_c'); const flatPanel = panel, flatKey = keycap;
+  panel = function (ctx, x, y, w, h, col = PAL.cream, opts = {}) {
+    if (!(w > 8 && h > 8) || w > 1400) return flatPanel(ctx, x, y, w, h, col, opts); const kind = opts.kind || 'card', W = Math.round(w), H = Math.round(h), s = clamp(Math.round((game.scale || 1) * 4) / 4, 1, 3), sheet = kind === 'sheet', tag = kind === 'tag', wood = kind === 'wood', r = opts.r !== undefined ? opts.r : tag ? UIK.r.tag + 2 : UIK.r.button, pad = 22;
+    const c = card3([kind, W, H, col, r, opts.border || '', opts.seam || '', s].join('|'), W, H, pad, s, g => {
+      const path = () => sheet ? pinked(g, 0, 0, W, H) : rr(g, 0, 0, W, H, r); if (wood) { wood3(g, path, W, H); return; }
+      g.save(); g.shadowColor = 'rgba(12,6,14,' + (tag ? 0.42 : 0.55) + ')'; g.shadowBlur = (tag ? 8 : 16) * s; g.shadowOffsetY = (tag ? 3 : 6) * s; g.fillStyle = col; path(); g.fill(); g.restore();
+      g.save(); path(); g.clip(); const im = img3('weave'); if (im) tile3(g, im, 0.42, W, H, tag ? 0.75 : 0.95, 'overlay'); const l = g.createLinearGradient(0, 0, 0, H); l.addColorStop(0, 'rgba(255,255,255,0.34)'); l.addColorStop(0.4, 'rgba(255,255,255,0)'); l.addColorStop(1, 'rgba(96,52,30,0.20)'); g.fillStyle = l; g.fillRect(-4, -4, W + 8, H + 8);
+      g.lineWidth = 3; g.save(); g.translate(0, 1.3); path(); g.strokeStyle = 'rgba(255,255,255,0.62)'; g.stroke(); g.restore(); g.save(); g.translate(0, -1.3); path(); g.strokeStyle = 'rgba(84,44,30,0.40)'; g.stroke(); g.restore(); g.restore(); path(); g.strokeStyle = 'rgba(84,48,36,0.55)'; g.lineWidth = 0.9; g.stroke();
+      const m = Math.min(W, H); if (m > 24) { const q = sheet ? 9 : m > 60 ? 6 : 4; thread3(g, () => rr(g, q, q, W - q * 2, H - q * 2, sheet ? 3 : Math.max(2, r - q * 0.7)), opts.border && opts.border !== PAL.ink ? opts.border : opts.seam && opts.seam[0] === '#' ? opts.seam : 'rgba(205,104,84,0.78)', m > 60 ? 1.7 : 1.15, m > 60 ? [7, 5] : [4.5, 3.6]); }
+    }); ctx.drawImage(c, x - pad, y - pad, W + pad * 2, H + pad * 2);
+  };
+  slot3 = function (ctx, x, y, w, h, sel) { const s = clamp(Math.round((game.scale || 1) * 4) / 4, 1, 3), c = card3(['slot', w, h, sel ? 1 : 0, s].join('|'), w, h, 8, s, g => { const p = () => rr(g, 0, 0, w, h, 7); if (sel) { g.save(); g.shadowColor = 'rgba(255,214,120,0.95)'; g.shadowBlur = 9 * s; g.fillStyle = '#fff3d6'; p(); g.fill(); g.restore(); g.save(); p(); g.clip(); const im = img3('weave'); if (im) tile3(g, im, 0.3, w, h, 0.5, 'overlay'); g.restore(); return; } p(); { const q = g.createRadialGradient(w / 2, h * 0.55, 2, w / 2, h / 2, w * 0.75); q.addColorStop(0, 'rgba(226,172,116,0.62)'); q.addColorStop(1, 'rgba(70,34,16,0.55)'); g.fillStyle = q; } g.fill(); g.save(); p(); g.clip(); g.shadowColor = 'rgba(12,4,2,0.9)'; g.shadowBlur = 7 * s; g.shadowOffsetY = 3 * s; g.lineWidth = 6; g.strokeStyle = 'rgba(20,8,4,0.7)'; rr(g, -3, -3, w + 6, h + 6, 9); g.stroke(); g.restore(); g.save(); g.translate(0, 0.8); p(); g.strokeStyle = 'rgba(255,214,164,0.28)'; g.lineWidth = 1.1; g.stroke(); g.restore(); }); ctx.drawImage(c, x - 8, y - 8, w + 16, h + 16); };
+  keycap = function (ctx, label, x, y, o = {}) { const sz = o.size || 11, w = Math.max(22, textW(ctx, label, sz, '700', 'num') + 12), h = sz * (game.settings.textSize || 1) + 10, col = o.col || '#fff'; ctx.save(); ctx.fillStyle = 'rgba(20,8,14,0.45)'; rr(ctx, x - w / 2 - 0.5, y - h / 2 + 3.4, w + 1, h, 5); ctx.fill(); ctx.fillStyle = '#a8702c'; rr(ctx, x - w / 2, y - h / 2 + 2, w, h, 5); ctx.fill(); ctx.fillStyle = col; rr(ctx, x - w / 2, y - h / 2 - 0.6, w, h, 5); ctx.fill(); const l = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); l.addColorStop(0, 'rgba(255,255,255,0.65)'); l.addColorStop(0.5, 'rgba(255,255,255,0.05)'); l.addColorStop(1, 'rgba(120,60,10,0.22)'); ctx.fillStyle = l; ctx.fill(); drawText(ctx, label, x, y - 0.4, { size: sz, align: 'center', col: PAL.ink, outline: null, face: 'num' }); ctx.restore(); return w; };
+}
 /* menus lie on real cloth */
 let CLOTH = null; function cloth3() { if (!CLOTH) { CLOTH = new Image(); CLOTH.src = 'tex/cloth.webp'; } return CLOTH.complete && CLOTH.naturalWidth ? CLOTH : null; }
 if (G3) { cloth3(); drawQuiltBG = function (ctx, t, tint) { const im = cloth3(); ctx.fillStyle = '#272a4c'; ctx.fillRect(0, 0, VIEW_W, VIEW_H); if (im) { const s = Math.max(VIEW_W / im.width, VIEW_H / im.height); ctx.drawImage(im, (VIEW_W - im.width * s) / 2, (VIEW_H - im.height * s) / 2, im.width * s, im.height * s); } if (tint && tint[0]) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.35; ctx.fillStyle = tint[0]; ctx.fillRect(0, 0, VIEW_W, VIEW_H); ctx.restore(); } }; }

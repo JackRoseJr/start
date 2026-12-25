@@ -16,7 +16,7 @@ export const col = (c, k = 1, sat = 1) => { const q = new THREE.Color(c); if (sa
 /* uniforms every material shares */
 export const U = {
   uT: { value: 0 }, uWind: { value: .2 }, uSnow: { value: 0 }, uWet: { value: 0 }, uFade: { value: new THREE.Vector4(0, 0, 0, 0) }, uRes: { value: new THREE.Vector2(1, 1) },
-  uNz: { value: null }, uSunDir: { value: new V3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uFall: { value: 0 }, uNight: { value: 0 }, uBend: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, -99, 0, 0)) }
+  uNz: { value: null }, uSunDir: { value: new V3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uFall: { value: 0 }, uScene: { value: null }, uProj: { value: new THREE.Matrix4() }, uNight: { value: 0 }, uBend: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, -99, 0, 0)) }
 };
 export const Q = { tier: 'high', tex: 1024, aniso: 8, maxTex: 4096 };
 
@@ -69,9 +69,9 @@ float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.
 {float wa=texture2D(uNz,vW.xz*.19+vW.y*.13).r,wb=texture2D(uNz,vec2(vW.x+vW.z,vW.y)*.53).g;diffuseColor.rgb*=1.+${o.wear.toFixed(3)}*((wa-.5)*1.8+(wb-.5)*1.4);}`);
     f = f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 ${o.wet ? `if(uWet>.01){float wu=clamp(vWN.y*.6+.4,0.,1.)*uWet;diffuseColor.rgb*=mix(1.,.66,wu);roughnessFactor=mix(roughnessFactor,.22,wu*.8);}` : ''}
-${o.snow ? `if(uSnow>.01){vec3 gn=normalize(${o.leaf ? 'vWN*vec3(1.,1.4,1.)' : 'vWN'});float sn=texture2D(uNz,vW.xz*.43).g*.6+texture2D(uNz,vW.xz*1.7).g*.4;float sa=uSnow*smoothstep(${o.leaf ? '.05,.55' : '.42,.68'},gn.y+(sn-.5)*.9)*${o.snow.toFixed(2)};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.85,.93),sa);roughnessFactor=mix(roughnessFactor,.72,sa);${o.leaf ? '' : 'normal=normalize(mix(normal,(viewMatrix*vec4(gn,0.)).xyz,sa*.75));'}}` : ''}`);
+${o.snow ? `if(uSnow>.01){vec3 gn=normalize(${o.leaf ? 'vWN*vec3(1.,1.4,1.)' : 'vWN'});float sn=texture2D(uNz,vW.xz*.43).g*.6+texture2D(uNz,vW.xz*1.7).g*.4;float sa=uSnow*smoothstep(${o.leaf ? '-.45,.10' : '.42,.68'},gn.y+(sn-.5)*.9)*${o.snow.toFixed(2)};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.85,.93),sa);roughnessFactor=mix(roughnessFactor,.72,sa);${o.leaf ? '' : 'normal=normalize(mix(normal,(viewMatrix*vec4(gn,0.)).xyz,sa*.75));'}}` : ''}`);
     if (o.leaf) f = f.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-{vec3 vd=normalize(vViewPosition);vec3 ld=normalize((viewMatrix*vec4(uSunDir,0.)).xyz);float tb=pow(clamp(dot(-vd,ld)*.5+.5,0.,1.),2.)*${o.trans.toFixed(2)};reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.1,1.15,.55)*uSunCol*tb*.16;}`);
+{vec3 vd=normalize(vViewPosition);vec3 ld=normalize((viewMatrix*vec4(uSunDir,0.)).xyz);float bk=clamp(dot(-vd,ld)*.5+.5,0.,1.);float tb=(pow(bk,2.)+pow(bk,6.)*2.2)*${o.trans.toFixed(2)};reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.15,1.05,.34)*uSunCol*tb*.16;}`);
     if (o.frag) f = o.frag(f); if (o.vert) s.vertexShader = o.vert(s.vertexShader); if (o.uni) Object.assign(s.uniforms, o.uni);
     s.fragmentShader = f;
   };

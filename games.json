@@ -8789,7 +8789,7 @@
         "Farming",
         "Cozy"
       ],
-      "version": "2.0",
+      "version": "3.0",
       "added": "2026-12-24",
       "input": [
         "Keyboard",
@@ -8814,7 +8814,7 @@
         ],
         [
           "games/plush-valley-4k/art/shot3.jpg",
-          "The Wooly Wilds in fall"
+          "Summer evening by the lake"
         ],
         [
           "games/plush-valley-4k/art/shot4.jpg",
@@ -8830,16 +8830,22 @@
         ],
         [
           "games/plush-valley-4k/art/shot7.jpg",
-          "Dust bunnies in Thimble Cave"
+          "Glowing crystals in Thimble Cave"
+        ],
+        [
+          "games/plush-valley-4k/art/shot8.jpg",
+          "Fireflies over the Wooly Wilds"
         ]
       ],
       "about": [
-        "This is Plush Valley with its whole picture rebuilt. The plushies have real fur, the grass bends as you walk through it, and the light moves from dawn to lamplight. Every map is new: the farm, the village, the wilds, the cave, eight shops, the barns and the greenhouse.",
+        "This is Plush Valley with its whole picture rebuilt. The plushies have real fur, the grass bends as you walk through it, and sunbeams slant through the trees. The lake is clear to the bottom and mirrors the shore, and fireflies come out after dark. Every map is new: the farm, the village, the wilds, the cave, eight shops, the barns and the greenhouse.",
         "The story, villagers, festivals, music and sounds are the ones you know. Farms from the original come along the first time you open it, and after that the two keep separate saves."
       ],
       "features": [
         "Every map, character, building, crop and item in 3D",
-        "Four seasons with rain, snow, storms and nightfall",
+        "Four seasons with rain, snow, fog, storms and nightfall",
+        "Flower meadows, falling leaves, butterflies and fireflies",
+        "Caves lit by glowing crystals and mushrooms",
         "Five-chapter story and 12 other ways to play",
         "12 festival and party games",
         "1 to 4 players on one screen",

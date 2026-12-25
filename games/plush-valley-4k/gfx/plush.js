@@ -6,17 +6,17 @@ import { heartShape } from './items.js';
 const PI = Math.PI, INK = 0x17120f;
 export const PX = { SPECIES: null, HATS: null, ITEMS: null };
 /* ---------- fur ---------- */
-const FU = { fur: { value: null } }; const DEN = { value: 1.15 };
+const FU = { fur: { value: null } }; const DEN = { value: 1.62 };
 function furMat(len, shells, o = {}) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0, envMapIntensity: .8 }); FU.fur.value = FU.fur.value || tx('fur.webp'); const uL = { value: len };
   m.onBeforeCompile = s => { Object.assign(s.uniforms, U, FU, { uL, uDen: DEN });
     s.vertexShader = `attribute float aLen;${shells ? 'attribute float aS;' : ''}varying vec3 vP,vN0,vW;varying float vS;uniform float uL;\n` + s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed=position;float fs=${shells ? 'aS' : '0.'};transformed+=normal*fs*uL*aLen;transformed.y-=fs*fs*uL*aLen*.45;vP=position;vN0=normal;vS=fs;`).replace('#include <project_vertex>', '#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
     s.fragmentShader = `varying vec3 vP,vN0,vW;varying float vS;uniform sampler2D fur;uniform float uDen,uSnow,uWet,uT;uniform vec3 uSunDir,uSunCol;\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 vec3 an=abs(vN0),px=dFdx(vP),py=dFdy(vP);vec2 q,gx,gy;if(an.x>an.y&&an.x>an.z){q=vP.zy;gx=px.zy;gy=py.zy;}else if(an.y>an.z){q=vP.xz;gx=px.xz;gy=py.xz;}else{q=vP.xy;gx=px.xy;gy=py.xy;}
-vec4 fu=textureGrad(fur,q*uDen,gx*uDen*.7,gy*uDen*.7);float cl=texture2D(fur,q*.9+.3).b;${shells ? 'if(fu.r<vS*(.86+.3*cl)*1.02)discard;' : ''}
-diffuseColor.rgb*=mix(${shells ? '.50' : '.46'},1.16,pow(vS,.7))*(.80+.36*fu.g)*(.84+.32*cl);`)
+vec4 fu=textureGrad(fur,q*uDen,gx*uDen*.7,gy*uDen*.7);float cl=texture2D(fur,q*.9+.3).b;${shells ? 'if(fu.r<vS*(.78+.30*cl))discard;' : ''}
+diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.34)),diffuseColor.rgb,smoothstep(0.,.75,vS));diffuseColor.rgb*=mix(${shells ? '.66' : '.60'},1.17,pow(vS,.8))*(.90+.20*fu.g)*(.90+.20*cl);`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-{vec3 fv=normalize(vViewPosition);float rim=pow(1.-clamp(dot(fv,normal),0.,1.),2.6);vec3 ld=normalize((viewMatrix*vec4(uSunDir,0.)).xyz);reflectedLight.indirectDiffuse+=diffuseColor.rgb*irradiance*RECIPROCAL_PI*rim*.75;reflectedLight.directDiffuse+=diffuseColor.rgb*uSunCol*rim*(.10+.5*pow(clamp(dot(-fv,ld),0.,1.),2.))*(.3+vS)*.5;}`); };
+{vec3 fv=normalize(vViewPosition);float rim=pow(1.-clamp(dot(fv,normal),0.,1.),2.6);vec3 ld=normalize((viewMatrix*vec4(uSunDir,0.)).xyz);reflectedLight.indirectDiffuse+=diffuseColor.rgb*irradiance*RECIPROCAL_PI*rim*1.15;reflectedLight.directDiffuse+=diffuseColor.rgb*uSunCol*rim*(.13+.75*pow(clamp(dot(-fv,ld),0.,1.),2.))*(.3+vS)*.5;}`); };
   m.customProgramCacheKey = () => 'fur' + (shells ? 1 : 0); return m;
 }
 export const SHELLS = () => Q.tier === 'high' ? 20 : Q.tier === 'medium' ? 11 : 5;

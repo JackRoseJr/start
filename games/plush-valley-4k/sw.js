@@ -1,7 +1,7 @@
 /* Offline copy of Plush Valley 4K. Pages and code are checked online first, so updates arrive; pictures and models are kept once loaded. */
-const C = 'plushvalley4k-1';
+const C = 'plushvalley4k-2';
 const CORE = ['./', 'index.html', 'game.js', 'mobile-mode.js', 'manifest.webmanifest', 'pwa-icons/icon-192.png', 'fonts/gluten-800.woff2', 'fonts/nunito-700.woff2', 'fonts/nunito-800.woff2', 'fonts/barlow-sc-600.woff2', 'fonts/barlow-sc-700.woff2',
-  'vendor/three.module.min.js', 'vendor/three.core.min.js', 'vendor/addons/loaders/GLTFLoader.js', 'vendor/addons/utils/BufferGeometryUtils.js', ...['main', 'kit', 'post', 'land', 'nature', 'items', 'build', 'props', 'rooms', 'plush', 'world', 'sets'].map(f => 'gfx/' + f + '.js')];
+  'vendor/three.module.min.js', 'vendor/three.core.min.js', 'vendor/addons/loaders/GLTFLoader.js', 'vendor/addons/utils/BufferGeometryUtils.js', ...['main', 'kit', 'post', 'land', 'nature', 'items', 'build', 'props', 'rooms', 'plush', 'world', 'sets', 'life', 'deep'].map(f => 'gfx/' + f + '.js')];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x.startsWith('plushvalley4k-')).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

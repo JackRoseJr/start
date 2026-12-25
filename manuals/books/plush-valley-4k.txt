@@ -55,7 +55,7 @@ Fifteen neighbours live in Stitchwick, and each keeps their own hours. Walk in w
 Give people things they like and their hearts fill up. Good friends have stories to tell you.
 # Under the Wooly Wilds
 fig 6
-Thimble Cave goes down and down. Swing the pickaxe at rocks for stone and ore. The dust bunnies are only bouncy. Ladders lead deeper, and the lift remembers how far you have been.
+Thimble Cave goes down and down. Swing the pickaxe at rocks for stone and ore. The dust bunnies are only bouncy. Ladders lead deeper, and the lift remembers how far you have been. The crystals and mushrooms glow, so the dark is never very dark.
 # Four Seasons, Four Festivals
 | Day 14 of | Festival |
 | Spring | Seed Swap: catch the right colour |
@@ -80,4 +80,5 @@ $ Do you have a farm in the original Plush Valley? The first time you open the 4
 - Rain waters everything. Use the day to go fishing.
 - If a tree is in the way, it turns see-through as you walk behind it.
 - Someone's favourite present is worth ten ordinary ones.
+- Stay up on a warm night. The fireflies come out over the meadows.
 - The Sleeping Giant snores. That is normal.
