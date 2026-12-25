@@ -38,8 +38,10 @@ export class Skater{
     if(this.special>0&&!this.combo&&this.st!=='bail')this.special=Math.max(0,this.special-dt*(this.full?.03:.022)); this.hot=this.special>.995||(this.hot&&this.special>.02);
     const st=this.st; if(st==='ground')this.ground(dt);else if(st==='air')this.airStep(dt);else if(st==='grind')this.grindStep(dt);else if(st==='lip')this.lipStep(dt);else if(st==='wall')this.wallStep(dt);else this.bailStep(dt);
     if(this.p.y<this.w.kill&&this.st!=='bail'){this.drop();this.special=0;this.bails++;this.emit('fell',{});this.respawn();}
-    this.fence();
+    this.fence(); if(this.w.bumps.length&&this.st!=='bail')this.bumpers();
     const k=1-Math.exp(-dt*(this.st==='air'?7:16)); this.vu.lerp(this.up,k).normalize(); }
+  // pinball bumpers: kick outward and up, and count as a trick
+  bumpers(){ const p=this.p; for(const b of this.w.bumps){ const dx=p.x-b.p.x,dz=p.z-b.p.z,d=Math.hypot(dx,dz); if(d>b.r+.3||p.y>b.p.y+b.h||p.y<b.p.y-.4)continue; const nx=d>.01?dx/d:1,nz=d>.01?dz/d:0; const v=this.v; const sp=Math.max(9.5,Math.hypot(v.x,v.z)*.95); const dot=v.x*nx+v.z*nz; let x=v.x-2*Math.min(0,dot)*nx,z=v.z-2*Math.min(0,dot)*nz; const l=Math.hypot(x,z)||1; x=x/l*.45+nx;z=z/l*.45+nz; const m=Math.hypot(x,z)||1; p.x=b.p.x+nx*(b.r+.34);p.z=b.p.z+nz*(b.r+.34); v.set(x/m*sp,6.2,z/m*sp); const T=this.airT||[]; this.up.copy(Y); this.crouch=0; this.vert=null; this.st='ground'; this.launch(false); this.f.set(v.x,0,v.z).normalize(); this.v.y=6.2; this.airT=T.slice(0,0); this.add('Bumper',150,{key:'bumper'}); this.emit('bumper',{i:b.i}); return; } }
   // keep riders inside the level, and catch falls into nothing quickly
   fence(){ const p=this.p,v=this.v,w=this.w; let b=w.bounds; if(w.lane){ const l=w.lane; for(let i=0;i<l.length-1;i++){ const a=l[i],c=l[i+1]; if(p.z>=a[0]&&p.z<=c[0]){ const t=(p.z-a[0])/(c[0]-a[0]||1),x=a[1]+(c[1]-a[1])*t,h=a[2]+(c[2]-a[2])*t; b=[x-h,-1e4,x+h,1e4]; break; } } }
     if(b){ if(p.x<b[0]){p.x=b[0];if(v.x<0)v.x*=-.35;} if(p.x>b[2]){p.x=b[2];if(v.x>0)v.x*=-.35;} if(p.z<b[1]){p.z=b[1];if(v.z<0)v.z*=-.35;} if(p.z>b[3]){p.z=b[3];if(v.z>0)v.z*=-.35;} }
@@ -50,7 +52,7 @@ export class Skater{
   ground(dt){ const b=this.bits,w=this.w; const tx=((b&B.r)?1:0)-((b&B.l)?1:0); const v=this.v,up=this.up; let sp=v.length(); const flat=up.y>.86; const down=b&B.d;
     if(b&B.jump)this.crouch=Math.min(1,this.crouch+dt*2.6);
     // gravity along the surface
-    const gd=v.clone(); const gt=new V(0,-G,0); gt.addScaledVector(up,G*up.y); v.addScaledVector(gt,dt*(flat?.8:.42));
+    const gd=v.clone(); const gt=new V(0,-G,0); gt.addScaledVector(up,G*up.y); v.addScaledVector(gt,dt*(flat?.8:this.surfId===11?.25:.42));
     const top=(12.2+this.s.speed*.42)*(this.hot?1.12:1)*(b&B.jump?1.08:1); sp=v.length();
     if(flat&&!this.man){ if(down){ if(sp>2.2)v.multiplyScalar(Math.exp(-1.9*dt)); this.push=0; } else if(sp<top){ const a=((b&B.u)?10.5:7.5)*(1-sp/top*.75); if(sp<.2)v.addScaledVector(this.f,a*dt*4);else v.addScaledVector(v.clone().normalize(),a*dt); this.push+=dt; } else this.push=0; } else this.push=0;
     v.multiplyScalar(Math.exp(-((flat?.05:.02)+(sp>top?.32:0))*dt)); sp=v.length(); if(sp>25)v.multiplyScalar(25/sp);
@@ -72,6 +74,9 @@ export class Skater{
     if(!this.man&&flat){ const hh=this.hist; if(hh.length>1){ const a=hh[hh.length-2],c=hh[hh.length-1]; if(this.t-c[1]<.22&&c[1]-a[1]<.3&&((a[0]==='u'&&c[0]==='d')||(a[0]==='d'&&c[0]==='u'))&&this.cool<0){ this.man=c[0]==='d'?-1:1; this.bal=0; this.balV=(this.rnd()-.5)*.3; this.manT=0; this.add(this.man<0?'Manual':'Nose manual',100,{key:'manual'}); this.hist.length=0; } } }
     if(this.man){ this.manT+=dt; this.balance(dt,((b&B.u)?1:0)-((b&B.d)?1:0),1.0); this.more(1.4*dt*60*.6|0); this.combo&&(this.combo.t=0); if(sp<1.2||!flat){this.man=0;} if(Math.abs(this.bal)>=1){ this.bail('manual'); return; } }
     else if(this.combo){ this.combo.t+=dt; if(this.combo.t>.16)this.bank(); }
+    // moving belts carry you
+    const bl=h.s>=20&&this.w.belts[h.s-20]; if(bl){ this.p.x+=bl.x*dt; this.p.z+=bl.z*dt; v.x+=bl.x*dt*.9; v.z+=bl.z*dt*.9; }
+    if(up.y<-.15&&v.length()<6.5){ this.p.addScaledVector(up,.3); this.up.copy(Y).multiplyScalar(1); this.st='air'; this.vert=null; this.air=0; this.airT=[]; this.spin=0; this.spinV=0; this.trick=null; this.grab=null; this.f.set(v.x,0,v.z); if(this.f.lengthSq()<.01)this.f.set(0,0,1); this.f.normalize(); this.launchY=this.p.y; this.from=this.p.clone(); return; }
     // safe spot memory
     this.safeT+=dt; if(this.safeT>.4&&flat&&up.y>.98&&!this.man&&sp>2){ this.safeT=0; const a=this.p; let ok=true; for(const [x,z] of [[1.2,0],[-1.2,0],[0,1.2],[0,-1.2]]){const q=w.ray(a.x+x,a.y+.8,a.z+z,0,-1,0,1.2,this.hit2);if(!q||Math.abs(q.p.y-a.y)>.3)ok=false;} if(ok){this.safe.p.copy(a);this.safe.f.copy(this.f);} } }
   flipSw(){ this.sw^=1; this.yawJump+=Math.PI; this.emit('switch',{}); }

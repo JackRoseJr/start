@@ -75,6 +75,39 @@ fig 7
 + star Patchwork: Trick on a ramp or rail to claim it in your color. Outscore the other rider to steal it.
 + star Unravel: Take turns. Beat the last combo or lose a stitch. Lose five and you come apart.
 Player two can be a friend or the computer.
+= story Lost Luggage
+Somebody packed the toys for the holidays. Somebody else did not tie the bag down.
+It came off the roof rack at the third roundabout. By the time the car reached the sea, the bag was on a shelf in a lost property office with a paper label on it, and twelve plush were looking at each other in the dark.
+It is a long way home. There is a baggage hall in it, and a dinosaur.
+# The Second Game
+fig 9
+Choose Seamrippers 2: Lost Luggage on the title screen. The riders and the controls are the same. The places, goals and progress are its own.
+## Ten goals
+Each of the five career places has ten: three scores, a combo, five luggage tags, a job, three special rails, a flip trick across a gap, a locker key, and all the loose change. Three more places are competitions.
+$ Goals and medals open the next place. A bronze counts for two goals, a silver for four and a gold for six.
+## Money
+Goals, medals and loose change pay in pence. Spend it in the shop on boards, stats and new special tricks. A coin you have found stays found.
+## New things to ride
++ star Belts: They carry you along. Ride with one for speed.
++ star Full pipes: Go in fast and steer up the side. You can go all the way round.
++ star Bumpers: They throw you up and count as a trick.
+## The Places
+fig 12
+- **Lost property**, where the umbrellas make good rails.
+- **Baggage hall**, with a carousel that never stops.
+- **Cake window**, a competition in a bakery.
+- **The launderette**, with a dryer to loop.
+- **The museum**, and one very long dinosaur.
+- **Tilt**, a competition inside a pinball machine.
+- **The greenhouse**, home of a slow snail.
+- **The night train**, the last competition before home.
+# Making Things
+## Plush maker
+fig 16
+Pick one of eleven animals, dye the fur, choose a pattern, eyes and clothes, and share out twenty-six stat points. You can keep four.
+## Room builder
+fig 17
+Three rooms of your own, eighty squares each and seven styles. Click a square, then click again to place the piece. Arrows move, {Space} places, {R} turns, {X} removes, {Q} and {E} change the piece. Skate a room in free skate, a single session or with two players.
 # Hints
 - The meter drains slowly while you are not in a combo, so keep moving.
 - The tape measure in the sewing room is one very long rail.

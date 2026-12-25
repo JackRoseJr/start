@@ -5,8 +5,13 @@ const TRACKS=[
  {n:'Past bedtime',bpm:104,root:38,ch:[0,3,5,3,0,3,7,5],ld:[12,-1,10,-1,7,-1,10,7,5,-1,7,-1,3,-1,0,-1],dr:'funk',lead:'tri'},
  {n:'Button mash',bpm:166,root:43,ch:[0,7,9,5,0,7,5,7],ld:[7,7,9,7,12,-1,11,9,7,-1,4,5,7,-1,2,-1],dr:'ska',lead:'square'},
  {n:'Lint trap',bpm:92,root:36,ch:[0,0,1,0,0,0,6,5],ld:[0,-1,-1,1,0,-1,6,-1,5,-1,-1,1,0,-1,-1,-1],dr:'hop',lead:'saw'},
- {n:'Seam to seam',bpm:188,root:45,ch:[0,8,3,10,0,8,5,7],ld:[12,15,14,12,10,-1,7,-1,8,10,12,-1,15,14,10,-1],dr:'punk',lead:'tri'}];
+ {n:'Seam to seam',bpm:188,root:45,ch:[0,8,3,10,0,8,5,7],ld:[12,15,14,12,10,-1,7,-1,8,10,12,-1,15,14,10,-1],dr:'punk',lead:'tri'},
+ {n:'Not on this carousel',bpm:172,root:42,ch:[0,5,3,7,0,5,10,7],ld:[7,10,12,-1,10,7,5,-1,3,5,7,-1,10,-1,5,3],dr:'punk',lead:'square',g:2},
+ {n:'Left luggage',bpm:98,root:41,ch:[0,0,3,5,0,0,7,3],ld:[0,3,-1,7,-1,10,7,-1,12,-1,10,7,-1,5,3,-1],dr:'funk',lead:'tri',g:2},
+ {n:'Mind the gap',bpm:88,root:39,ch:[0,3,0,1,0,3,6,1],ld:[12,-1,-1,10,-1,7,-1,-1,8,-1,7,-1,3,-1,-1,1],dr:'hop',lead:'saw',g:2},
+ {n:'Last stop, home',bpm:160,root:43,ch:[0,9,5,7,0,4,5,7],ld:[4,7,12,11,9,-1,7,-1,5,9,12,14,16,-1,12,-1],dr:'ska',lead:'square',g:2}];
 export const trackNames=TRACKS.map(t=>t.n);
+export const tracksOf=g=>TRACKS.map((t,i)=>i).filter(i=>(TRACKS[i].g||1)===g);
 export class Sound{
   constructor(){ this.on=false; this.vm=.55; this.vs=.8; this.tr=0; this.loops={}; }
   start(){ if(this.on)return; try{ const C=window.AudioContext||window.webkitAudioContext; this.c=new C(); }catch(e){return;} const c=this.c; this.on=true; this.out=c.createDynamicsCompressor(); this.out.threshold.value=-14; this.out.connect(c.destination); this.m=c.createGain(); this.s=c.createGain(); this.m.connect(this.out); this.s.connect(this.out); this.vol(); const L=c.sampleRate*2; this.nb=c.createBuffer(1,L,c.sampleRate); const d=this.nb.getChannelData(0); for(let i=0;i<L;i++)d[i]=Math.random()*2-1;
@@ -19,8 +24,10 @@ export class Sound{
   hush(){ for(const k in this.loops)this.set(k,0); }
   tone(f,t,d,v,type='sine',f2,dst,at=.004){ if(!this.on)return; const c=this.c,o=c.createOscillator(),g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+at); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); g.connect(dst||this.s); o.start(t); o.stop(t+d+.05); return g; }
   nz(t,d,v,type,f,q=1,dst){ if(!this.on)return; const c=this.c,s=c.createBufferSource(); s.buffer=this.nb; const b=c.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; const g=c.createGain(); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0008,t+d); s.connect(b); b.connect(g); g.connect(dst||this.s); s.start(t,Math.random()*1.5,d+.05); return g; }
-  tick(){ if(!this.on||this.c.state!=='running'){ if(this.on)this.next=this.c.currentTime+.1; return; } const T=TRACKS[this.tr]; const sp=60/T.bpm/4; if(this.next<this.c.currentTime-.3)this.next=this.c.currentTime+.05; while(this.next<this.c.currentTime+.18){ if(this.vm>0)this.beat(T,this.step,this.next,sp); this.step++; this.next+=sp; if(this.step>=16*48){this.step=0;this.tr=(this.tr+1)%TRACKS.length;this.onTrack&&this.onTrack(this.tr);break;} } }
-  skip(){ this.tr=(this.tr+1)%TRACKS.length; this.step=0; this.onTrack&&this.onTrack(this.tr); }
+  tick(){ if(!this.on||this.c.state!=='running'){ if(this.on)this.next=this.c.currentTime+.1; return; } const T=TRACKS[this.tr]; const sp=60/T.bpm/4; if(this.next<this.c.currentTime-.3)this.next=this.c.currentTime+.05; while(this.next<this.c.currentTime+.18){ if(this.vm>0)this.beat(T,this.step,this.next,sp); this.step++; this.next+=sp; if(this.step>=16*48){this.step=0;this.tr=this.after();this.onTrack&&this.onTrack(this.tr);break;} } }
+  after(){ const l=tracksOf(this.game||1); return l[(l.indexOf(this.tr)+1)%l.length]; }
+  play(g){ this.game=g; if((TRACKS[this.tr].g||1)!==g){this.tr=tracksOf(g)[0];this.step=0;} }
+  skip(){ this.tr=this.after(); this.step=0; this.onTrack&&this.onTrack(this.tr); }
   beat(T,s,t,sp){ const m=this.m,b=s%16,bar=Math.floor(s/16),cd=T.ch[bar%8],r=T.root+cd; const sec=Math.floor(bar/8)%6; const quiet=sec===0||sec===3; const k=v=>{this.tone(150,t,.16,v,'sine',42,m);this.nz(t,.02,v*.3,'highpass',2500,1,m);},sn=v=>{this.nz(t,.15,v,'bandpass',1900,.6,m);this.tone(210,t,.09,v*.6,'triangle',130,m);},hh=(v,d=.04)=>this.nz(t,d,v,'highpass',7800,1,m);
     const bass=(n,d)=>{const c=this.c,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=N(n);f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(240,t+d);g.gain.setValueAtTime(.34,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f);f.connect(g);g.connect(m);o.start(t);o.stop(t+d+.03);};
     const gt=(n,d,v=.3)=>{for(const i of [0,7,12]){const c=this.c,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=N(n+i);o.detune.value=(i-6)*1.2;g.gain.setValueAtTime(v*.33,t);g.gain.setTargetAtTime(0,t+d*.8,.02);o.connect(g);g.connect(this.dist);o.start(t);o.stop(t+d+.15);}};
@@ -47,6 +54,8 @@ export class Sound{
     if(k==='special'){this.tone(180,t,.7,.16,'sawtooth',1500);this.nz(t,.7,.12,'bandpass',3000,1);}
     if(k==='bank'){const n=Math.min(12,a);for(let i=0;i<Math.min(4,1+n/3|0);i++)this.tone(N(76+i*4),t+i*.045,.18,.08,'triangle');}
     if(k==='lost')this.tone(260,t,.35,.12,'sawtooth',90);
+    if(k==='bumper'){this.tone(880,t,.16,.2,'square',1760);this.tone(1320,t+.05,.2,.14,'triangle',660);this.nz(t,.06,.4,'bandpass',2400,2);}
+    if(k==='coin'){this.tone(N(88),t,.09,.14,'triangle');const g=this.tone(N(95),t+.07,.32,.14,'triangle');g.connect(R);}
     if(k==='ui')this.tone(620,t,.05,.1,'triangle'); if(k==='ok'){this.tone(520,t,.07,.12,'triangle');this.tone(780,t+.05,.1,.12,'triangle');} if(k==='no')this.tone(180,t,.12,.14,'square',150);
     if(k==='tick')this.tone(1500,t,.03,.14,'square'); if(k==='end'){[60,55,48].forEach((n,i)=>this.tone(N(n),t+i*.16,.5,.2,'triangle'));}
     if(k==='splash'){this.nz(t,.4,.45,'bandpass',1400,.6);this.nz(t+.05,.3,.25,'highpass',3500,.6);} if(k==='tumble')for(let i=0;i<7;i++){const q=t+i*.05+Math.random()*.04;this.tone(500+Math.random()*700,q,.06,.16,'triangle');}

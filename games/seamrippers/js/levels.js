@@ -30,7 +30,7 @@ export const LEVELS=[
     for(let i=0;i<22;i++){const t=i/21; b.bulb(-26+t*52,12.9-Math.sin(t*PI*4%PI)*1.6,-1.2,.15,[0xffc46b,0xff7a5c,0x8fd0ff,0xb6ff9a][i%4],3);}
     b.item('button',0,2.7,10.5); b.item('button',4,7.1,-19.9); b.item('button',-29,6.2,-6); b.item('button',-1,2.2,-8.25); b.item('button',29,6.4,8); b.item('thimble',20.5,4.6,20.5);
     [[-13,2.7,-16],[17.5,2.5,-14.5],[11,4.3,22.2],[2,2.2,-1.2],[-26.4,4.5,9.4]].forEach(p=>b.item('task',...p,{m:'musicbox'}));
-    b.gap('Trunk hop',300,[-13,7,-9,14],[9,7,16,14]); b.gap('Off the books',350,[-17,-19,-9,-13],[-8,-14,8,-4],false); b.start(-16,0,2,Q); b.start(16,0,4,-Q); b.cams=[[-20,8,18],[20,9,-10],[0,11,20],[10,3,4]]; } },
+    b.gap('Trunk hop',300,[-22,6,-10.5,15],[-4.5,6,8,15]); b.gap('Off the books',350,[-17,-19,-9,-13],[-8,-14,8,-4],false); b.start(-16,0,2,Q); b.start(16,0,4,-Q); b.cams=[[-20,8,18],[20,9,-10],[0,11,20],[10,3,4]]; } },
 
 { id:'kitchen', name:'The kitchen', where:'Two flights down, 10:15 pm', kind:'career', need:2, time:120, hue:'#d9a05a',
   goals:{score:7000,big:20000,combo:4500,task:'Ring the 5 egg timers',thimble:'Find the golden thimble'}, tip:'The baking tray by the bin takes you from the floor back up to the worktop.',
@@ -144,7 +144,7 @@ export const LEVELS=[
     for(let i=0;i<18;i++){const a=i/18*2*PI,r=74+((i*7)%5)*6;b.lathe(Math.cos(a)*r,-2,Math.sin(a)*r,[[1.6,0],[1.3,12],[9,16],[12,26],[8,38],[0,44]],{m:'turf',c:0x4a4a38,solid:false,n:14});}
     b.item('button',0,-1.4,-4); b.item('button',-27,8,-24); b.item('button',38,6.6,-10); b.item('button',24,3.2,-13.4); b.item('button',6,4.4,20); b.item('thimble',-10,4.0,-25);
     [[-6,2.5,16],[14,2.8,-24],[27,2.5,23],[-38,6.4,14],[-20,2,2]].forEach(p=>b.item('task',...p,{m:'mitten'}));
-    b.gap('Pool jump',600,[-14,-16,-9,8],[9,-16,16,8]); b.gap('Frame drop',500,[-34,-30,-20,-18],[-20,-18,-10,2]); b.start(-18,0,8,PI*.75); b.start(16,0,6,-PI*.75); b.cams=[[-18,8,6],[18,9,-14],[4,8,10],[24,7,8]]; } },
+    b.gap('Seesaw hop',400,[21,-13,27,-5],[21,-28,27,-15]); b.gap('Frame drop',500,[-34,-30,-20,-18],[-20,-18,-10,2]); b.start(-18,0,8,PI*.75); b.start(16,0,6,-PI*.75); b.cams=[[-18,8,6],[18,9,-14],[4,8,10],[24,7,8]]; } },
 
 { id:'sewing', name:'The sewing room', where:'Where you were made, 3 am', kind:'career', need:22, time:120, hue:'#8c5bd0',
   goals:{score:25000,big:80000,combo:20000,task:'Collect the 5 bobbins',thimble:'Find the golden thimble'}, tip:'The tape measure runs almost the length of the table. Grind all of it.',
@@ -165,7 +165,7 @@ export const LEVELS=[
     b.lathe(-34,0,-22,[[2,0],[2,.4],[.4,.8],[.4,11]],{m:'brass',cr:1}); b.lathe(-34,10,-22,[[4,0],[1.6,4]],{m:'canvas',c:0xffe2b0,solid:false}); b.bulb(-34,11,-22,.8,0xffd9a0,7);
     b.item('button',4,2.8,13); b.item('button',8,4.6,-3.4); b.item('button',-35,6.8,0); b.item('button',-20,2.6,-20); b.item('button',35,7,4); b.item('thimble',8,3.4,-19);
     [[-12,2,-6],[26,3.1,-22],[24.5,2.7,-2],[4,6.4,26],[-15,3.6,-22]].forEach(p=>b.item('task',...p,{m:'bobbin'}));
-    b.gap('Under the needle',700,[-12,-24,-5,-14],[-3,-24,12,-14]); b.gap('Button to button',500,[-15,-9,-9,-3],[15,-6,22,2]); b.start(-18,0,-4,Q); b.start(20,0,6,-Q); b.cams=[[-22,9,12],[20,10,-8],[0,8,16],[-6,7,-14]]; } },
+    b.gap('Under the needle',700,[-12,-24,-5,-14],[-3,-24,12,-14]); b.gap('Fabric roll hop',500,[2,-3.2,14,4],[2,-13,14,-3.6]); b.start(-18,0,-4,Q); b.start(20,0,6,-Q); b.cams=[[-22,9,12],[20,10,-8],[0,8,16],[-6,7,-14]]; } },
 
 { id:'hall', name:'The concert hall', where:'Town, long after the encore', kind:'comp', need:26, time:60, hue:'#d8a23a', comp:'The Grand Finale', par:42000,
   tip:'Every piano key plays its note when you roll over it. The judges have ears.',

@@ -8,7 +8,7 @@
       "manual": "manuals/books/seamrippers.txt",
       "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
       "exit": "own",
-      "tagline": "Plush skateboarding, after bedtime. Twelve stuffed animals, nine giant household places and a lot of loose stuffing.",
+      "tagline": "Two plush skateboarding games in one box. Twelve stuffed animals, seventeen giant places and a lot of loose stuffing.",
       "kind": "game",
       "categories": [
         "Arcade and collections",
@@ -42,6 +42,13 @@
         "replay",
         "christmas",
         "snow",
+        "sequel",
+        "level editor",
+        "park builder",
+        "character creator",
+        "pinball",
+        "train",
+        "dinosaur",
         "3D",
         "4k",
         "offline"
@@ -50,7 +57,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "1.0",
+      "version": "2.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -69,22 +76,34 @@
         ["games/seamrippers/art/shot6.jpg", "Moss drops in from the velvet curtain"],
         ["games/seamrippers/art/shot7.jpg", "A five-trick combo on the edge of the paddling pool"],
         ["games/seamrippers/art/shot8.jpg", "Score duel, on a split screen in the sewing room"],
-        ["games/seamrippers/art/shot9.jpg", "Biscuit, ready for bed"]
+        ["games/seamrippers/art/shot9.jpg", "Biscuit, ready for bed"],
+        ["games/seamrippers/art/shot10.jpg", "Lost Luggage starts in the lost property office"],
+        ["games/seamrippers/art/shot11.jpg", "Riding the carousel in the baggage hall"],
+        ["games/seamrippers/art/shot12.jpg", "The launderette, with a dryer big enough to loop"],
+        ["games/seamrippers/art/shot13.jpg", "Domino grinds a dinosaur, tail to nose"],
+        ["games/seamrippers/art/shot14.jpg", "Tilt is the inside of a pinball machine"],
+        ["games/seamrippers/art/shot15.jpg", "Waffles over the lily pond in the greenhouse"],
+        ["games/seamrippers/art/shot16.jpg", "The night train, one long half pipe"],
+        ["games/seamrippers/art/shot17.jpg", "The plush maker"],
+        ["games/seamrippers/art/shot18.jpg", "The room builder"]
       ],
       "about": [
         "The house is asleep and the toys are not. Pick a plush, set up a board, and skate the attic, the kitchen worktop, an empty bathtub, a toy shop, a snowy garden and a grand piano, all at the size of a teddy bear.",
         "String flips, grabs, grinds, stalls, wallrides and manuals into one long combo, fill the tape measure, and pull off a special trick with your fur standing on end. Land it badly and you lose the combo and some stuffing.",
-        "The career has thirty-six patches to earn, with new levels, boards, stat points and riders to open. Three judged competitions have medals, and two can play side by side."
+        "The first game has thirty-six patches to earn, with new levels, boards, stat points and riders to open. Three judged competitions have medals, and two can play side by side.",
+        "In the second game, Lost Luggage, the toys fall off the roof rack and have to skate home. Eight new places have ten goals each or a competition: moving belts in a baggage hall, a dinosaur to grind, a pinball machine to bounce around in and a night train. Goals and loose change pay for boards, stats and special tricks, and there is a plush maker and a room builder."
       ],
       "features": [
         "Twelve plush riders with real-looking fur",
-        "Nine places, three of them competitions",
-        "36 patches, nine boards and two hidden riders",
+        "Two games, chosen on the title screen",
+        "Seventeen places, six of them competitions",
+        "86 goals, thirteen boards and two hidden riders",
+        "A plush maker and a room builder",
         "Flips, grabs, grinds, stalls, wallrides, manuals and specials",
         "Free skate, single session and high scores",
         "Three games for two, against a friend or the computer",
         "Replays with slow motion",
-        "Five original songs",
+        "Nine original songs",
         "Up to 4K"
       ],
       "controls": [

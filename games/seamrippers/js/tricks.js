@@ -18,6 +18,8 @@ export const LIPS={'':{n:'Axle stall',p:250},u:{n:'Nose stall',p:300},d:{n:'Rock
 export const SPECIALS={
   tumble:{n:'Tumble dry',p:2600,kind:'flip',t:1.05,anim:'tumble'}, unravel:{n:'Unravel and rewind',p:3000,kind:'flip',t:1.15,anim:'twirl'}, starfish:{n:'Starfish float',p:2800,kind:'grab',tilt:[.2,0,0],anim:'star'},
   headstand:{n:'Button-nose slide',p:900,kind:'grind',yaw:1.57,pitch:0,h:-.05,anim:'headstand'}, belly:{n:'Belly flop grind',p:850,kind:'grind',yaw:0,pitch:0,h:0,anim:'belly'}, juggle:{n:'Board juggle',p:3200,kind:'flip',t:1.1,anim:'juggle',roll:4,yaw:2},
+  spincycle:{n:'Spin cycle',p:3800,kind:'flip',t:1.2,anim:'twirl',cost:1200}, carryon:{n:'Carry-on juggle',p:4200,kind:'flip',t:1.2,anim:'juggle',roll:5,yaw:3,cost:2000}, airmail:{n:'Airmail',p:3600,kind:'grab',tilt:[.5,0,0],anim:'star',cost:1200},
+  windowseat:{n:'Window seat',p:1100,kind:'grind',yaw:1.57,pitch:0,h:-.05,anim:'nap',cost:1200}, lostfound:{n:'Lost and found',p:1300,kind:'grind',yaw:0,pitch:0,h:0,anim:'headstand',cost:2000},
   earcopter:{n:'Ear-copter',p:2900,kind:'grab',tilt:[0,0,0],anim:'copter'}, nap:{n:'Power nap',p:800,kind:'grind',yaw:1.57,pitch:0,h:-.05,anim:'nap'}};
 export const SEQ={flip:['l','r'],grab:['u','d'],grind:['d','u']};
 export const PLUSH=[
@@ -35,6 +37,8 @@ export const PLUSH=[
  {id:'moth',n:'The Moth',kind:'Moth, somehow plush',sew:'Unlicensed',stance:'Regular',st:[9,8,10,5,8],sp:['earcopter','juggle'],bio:'Ate a jumper, became one.',lock:'Earn all 36 patches'}];
 export const STATS=['Pop','Speed','Air','Balance','Spin'];
 export const DECKS=[{n:'Ice lolly stick',a:'#e9c48f',b:'#c44a3a',g:'stick',need:0},{n:'School ruler',a:'#f0c94a',b:'#2a2a2a',g:'ruler',need:0},{n:'Gingham',a:'#f6f6f6',b:'#d0344a',g:'gingham',need:3},{n:'Biscuit tin',a:'#254b8f',b:'#f2d38a',g:'tin',need:6},
- {n:'Night sky',a:'#1b2350',b:'#f5ecb0',g:'stars',need:10},{n:'Zigzag knit',a:'#2f7d6b',b:'#f3efe2',g:'zigzag',need:14},{n:'Watermelon',a:'#e4485a',b:'#2f8f46',g:'melon',need:19},{n:'Patchwork',a:'#d98a3d',b:'#5b78b8',g:'patch',need:24},{n:'Gold leaf',a:'#e3ac3a',b:'#fff1bd',g:'gold',need:32}];
+ {n:'Night sky',a:'#1b2350',b:'#f5ecb0',g:'stars',need:10},{n:'Zigzag knit',a:'#2f7d6b',b:'#f3efe2',g:'zigzag',need:14},{n:'Watermelon',a:'#e4485a',b:'#2f8f46',g:'melon',need:19},{n:'Patchwork',a:'#d98a3d',b:'#5b78b8',g:'patch',need:24},{n:'Gold leaf',a:'#e3ac3a',b:'#fff1bd',g:'gold',need:32},
+ {n:'Luggage tag',a:'#e8d2a6',b:'#c8402c',g:'tag',need:0,g2:1},{n:'Tartan blanket',a:'#7a2434',b:'#24544a',g:'tartan',need:0,g2:1},{n:'Departure board',a:'#15181c',b:'#ffcd2e',g:'board',need:0,g2:1},{n:'Railway map',a:'#f4f4ee',b:'#d8233e',g:'map',need:0,g2:1}];
+export const PRICE=[0,0,400,700,1100,1600,2200,3000,6000,300,900,1800,3600];
 export const TRUCKS=[{n:'Loose',turn:1.2,bal:-.8},{n:'Medium',turn:1,bal:0},{n:'Tight',turn:.8,bal:.9}];
 export const WHEELS=['#f4f1ea','#e0374a','#2f8fd6','#ffcf33','#37b38a','#f08a2c','#8c5bd0','#22252b'];

@@ -156,7 +156,7 @@ A launcher for browser apps and games. Produced by Jack Orville Rose Jr. Open `i
 | **P** | **Post** A storybook role-playing adventure about a postwoman, 38 levels, evolving heroes and one very late letter | Adventure | `games/post/` |
 | **R** | **Resident Not Nice** You have just moved in. The neighbours are not nice, and not human | Survival and horror | `games/resident-not-nice/` |
 |  | **Ridgeline Roads** Drive, walk or fly across six states on real map data | Racing, Walking and exploring | `games/ridgeline-roads/` |
-| **S** | **Seamrippers** Twelve plush animals skateboard through giant household places after bedtime | Arcade and collections, Racing | `games/seamrippers/` |
+| **S** | **Seamrippers** Two plush skateboarding games in one: around the house after bedtime, then all the way home from lost property | Arcade and collections, Racing | `games/seamrippers/` |
 |  | **Seven Lanterns** A torchlit tomb adventure: climb, swim and fight down through seven chapters to relight the lanterns under a mountain | Adventure | `games/seven-lanterns/` |
 |  | **Splitline Rally** Real West Virginia roads, with a co-driver calling every bend | Racing | `games/splitline-rally/` |
 |  | **Steeped · 500 Doors** A first-person hallway of 500 doors into endless rooms, after a cup of tea | Survival and horror, Walking and exploring | `games/steeped-500-doors/` |

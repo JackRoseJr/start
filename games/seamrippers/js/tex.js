@@ -85,6 +85,12 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
   float a=fbm(u*120.,vec2(120.)),n=fbm(u*6.,vec2(6.));c=mix(vec3(.10,.19,.05),vec3(.26,.40,.12),a)*(.7+.6*n);h=a*1.3;r=.95;}
  else if(T==24){ // smooth plastic, faint scuffs
   float n=vn(u*vec2(12.,300.),vec2(12.,300.));float s=fbm(u*10.,vec2(10.));c=vec3(.9);h=0.;r=.2+.12*s+.08*n;}
+ else if(T==26){ // ribbed conveyor belt
+  float ri=fract(u.y*16.);float b=smoothstep(.0,.12,ri)*smoothstep(.62,.5,ri);float g=fbm(u*70.,vec2(70.));float st=step(.93,abs(fract(u.x+.5)-.5)*2.);c=mix(vec3(.09,.095,.10),vec3(.17,.175,.18),b)*(.8+.4*g);float ar=step(abs(fract(u.y*2.)-.5+abs(fract(u.x*1.)-.5)*.9),.07)*step(abs(fract(u.x)-.5),.22);c=mix(c,vec3(.95,.72,.12)*(.7+.4*g),ar);h=b*.8+g*.2;r=.8;}
+ else if(T==27){ // woven wicker
+  vec2 q=u*vec2(20.,40.);float o=mod(floor(q.y),2.);float a=fract(q.x*.5+o*.5);float hx=sin(a*3.14159);float hy=sin(fract(q.y)*3.14159);float n=fbm(u*vec2(90.,20.),vec2(90.,20.));float w=pow(hx,.5)*pow(hy,.6);c=mix(vec3(.17,.09,.04),vec3(.72,.50,.28),w)*(.72+.5*n);h=w*1.3+n*.2;r=.72;}
+ else if(T==28){ // terracotta
+  float n=fbm(u*12.,vec2(12.)),g=fbm(u*80.,vec2(80.));c=mix(vec3(.52,.25,.15),vec3(.70,.40,.26),n)*(.82+.3*g);c=mix(c,vec3(.72,.66,.58),smoothstep(.58,.75,n)*.5);h=g*.25+.05*sin(u.y*300.);r=.86;}
  else if(T==25){ // asphalt / play rubber
   float g=fbm(u*80.,vec2(80.));vec3 v=vor(u*70.,vec2(70.));c=mix(vec3(.40),vec3(.80),v.z*.55+g*.4)*(.8+.3*dirt);h=(1.-v.x)*.5+g*.4;r=.85;}
 }
@@ -101,6 +107,7 @@ export const MATS = {
   cord:[8,7], canvas:[9,4], knit:[10,5], card:[11,7], steel:[12,5], enamel:[13,10], snow:[14,16], soil:[15,16],
   slate:[16,14], felt:[17,7], walnut:[18,10], pages:[19,2.4], sand:[20,12], leather:[21,5], birch:[22,8], turf:[23,14],
   plastic:[24,8], rubber:[25,10],
+  belt:[26,4], wicker:[27,4], terra:[28,8], glass:[24,8,{glass:1}],
   brass:[12,5,{color:0xd9a441,rough:.8}], copper:[12,5,{color:0xe59a68,metal:.55}], gold:[12,5,{color:0xffc04a,rough:.55}],
   porcelain:[24,8,{physical:1}], lacquer:[24,8,{physical:1}],
 };
@@ -118,8 +125,8 @@ export class Tex {
       this.r.setRenderTarget(rt); this.r.render(this.scene,this.cam); out.push(rt.texture); }
     this.r.setRenderTarget(old); return this.cache[id]=out; }
   get(name){ if(this.mats[name])return this.mats[name]; const d=MATS[name]||MATS.oak; const [c,o,n]=this.maps(d[0]); const x=d[2]||{};
-    const m=x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):new THREE.MeshStandardMaterial();
+    const m=x.glass?new THREE.MeshPhysicalMaterial({transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide}):x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):new THREE.MeshStandardMaterial();
     m.map=c; m.roughnessMap=o; m.metalnessMap=o; m.normalMap=n; m.roughness=x.rough||1; m.metalness=x.metal??1; m.vertexColors=true; if(x.color)m.color.set(x.color);
-    m.name=name; return this.mats[name]=m; }
+    m.name=name; if(name==='belt'){ this.scroll={value:0}; m.onBeforeCompile=s=>{ s.uniforms.uSc=this.scroll; s.vertexShader='uniform float uSc;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vMapUv.y-=uSc; vNormalMapUv.y-=uSc; vRoughnessMapUv.y-=uSc; vMetalnessMapUv.y-=uSc;'); }; } if(x.glass){m.metalnessMap=null;m.metalness=0;m.roughnessMap=null;m.roughness=.05;m.map=null;} return this.mats[name]=m; }
 }
 export const tileOf = n => (MATS[n]||MATS.oak)[1];
