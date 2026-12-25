@@ -8629,24 +8629,33 @@
       "id": "stuffing-showdown",
       "title": "Stuffing Showdown",
       "path": "games/stuffing-showdown/index.html",
-      "tagline": "Chaos in the kitchen: a cartoon cooking party game.",
+      "tagline": "Plush toys brawl in 109 realistic 3D kitchens and stranger places.",
       "kind": "game",
       "categories": [
         "Arcade and collections"
       ],
       "keywords": [
-        "cooking",
-        "kitchen",
+        "plush",
+        "toys",
+        "brawler",
+        "fighting",
         "party",
         "multiplayer",
-        "cartoon",
-        "food",
-        "thanksgiving"
+        "co-op",
+        "food fight",
+        "kitchen",
+        "cooking",
+        "thanksgiving",
+        "3d",
+        "4k",
+        "realistic",
+        "offline"
       ],
       "genres": [
         "Party",
-        "Cooking"
+        "Brawler"
       ],
+      "version": "2.0.0",
       "added": "2026-12-24",
       "input": [
         "Keyboard",
@@ -8663,17 +8672,46 @@
       "shots": [
         [
           "games/stuffing-showdown/art/shot1.jpg",
-          "The whole cast in the kitchen"
+          "Sunny Diner: the tomato is not on the menu"
+        ],
+        [
+          "games/stuffing-showdown/art/shot2.jpg",
+          "A dragon and a pig settle it in the castle"
+        ],
+        [
+          "games/stuffing-showdown/art/shot3.jpg",
+          "Neon Night Market after rain"
+        ],
+        [
+          "games/stuffing-showdown/art/shot4.jpg",
+          "Out on the beach deck"
+        ],
+        [
+          "games/stuffing-showdown/art/shot5.jpg",
+          "Frosty the Waffle Golem, boss of chapter three"
+        ],
+        [
+          "games/stuffing-showdown/art/shot6.jpg",
+          "Every plushie has a story and a weapon"
+        ],
+        [
+          "games/stuffing-showdown/art/shot7.jpg",
+          "The gang in the kitchen after midnight"
         ]
       ],
       "about": [
-        "Grab ingredients, race round the kitchen and bonk whoever is in the way. Play the story, a quick match, or go to cooking school first."
+        "The humans are asleep and the toys have found the kitchen. Pick a plushie, grab whatever is lying about, and knock the stuffing out of everybody else. There are pans, eggs, a cake cannon and a rubber chicken, and the toaster takes sides.",
+        "Version 2 rebuilds the whole game in realistic 3D. Every toy has real fur, felt and stitching, and every room is a place with its own furniture, light and weather, in pictures up to 4K. The fights, story and saves are the same as before. The original cartoon look is still there, in Settings."
       ],
       "features": [
-        "Story mode and quick play",
-        "Cooking school",
-        "Wardrobe and stickers",
-        "Keyboard, controller and touch"
+        "109 rooms in realistic 3D",
+        "Over 60 plushies, fruits and vegetables",
+        "Story with five chapters and five bosses",
+        "Brawls, teams, survival, hot potato and more",
+        "Up to four players on one screen",
+        "3D resolution up to 4K",
+        "Wardrobe, stickers and a daily match",
+        "Switch back to the original cartoon look any time"
       ],
       "controls": [
         [
@@ -8687,13 +8725,38 @@
           "Space"
         ],
         [
+          "Dash",
+          "X or RT",
+          "K or Shift"
+        ],
+        [
+          "Grab and throw",
+          "B",
+          "L or E"
+        ],
+        [
+          "Special move",
+          "Y or LT",
+          "Q"
+        ],
+        [
+          "Taunt",
+          "LB or RB",
+          "T"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ],
+        [
           "Sound on or off",
           "",
           "M"
         ]
       ],
-      "credits": "Produced by Jack Orville Rose Jr.",
-      "readme": "Chaos in the kitchen: a cartoon cooking party game"
+      "credits": "Produced by Jack Orville Rose Jr. 3D graphics by three.js (MIT). Surfaces are from Poly Haven and ambientCG (CC0). Full notes are in games/stuffing-showdown/CREDITS.md.",
+      "readme": "Plush toys brawl in 109 realistic 3D kitchens and stranger places"
     },
     {
       "id": "plush-valley",
