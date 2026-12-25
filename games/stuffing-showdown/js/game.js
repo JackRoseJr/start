@@ -3035,7 +3035,7 @@ class SplashScene extends Scene {
 // ---------------- TITLE ----------------
 class TitleScene extends Scene {
   constructor() { super(); this.taps = 0; this.puppets = shuffle(CHARS.filter(c => !c.locked || G.save.data.sock)).slice(0, 12).map((c, i) => { const p = new Plushie(c, { pal: 0, x: 80 + i * 95, y: rr(600, 690) }); p.tx = p.x; p.ty = p.y; return p; }); this.build(); }
-  enter() { G.audio.play('menu'); }
+  enter() { G.audio.play('menu'); if (window.SS3D && window.SS3D.failed && !G.told3 && G.save.data.settings.graphics !== 'classic') { G.told3 = true; G.toast('No 3D in this browser', 'Showing Classic Cartoon'); } }
   build() {
     const S = G.save.data, items = [];
     if (S.story.next > 0 && !S.story.done) items.push({ label: 'Continue Story (Ch. ' + (S.story.next + 1) + ')', act: () => G.go(new LobbyScene('story', { chapter: S.story.next })) });
