@@ -1,6 +1,7 @@
 /* FreePlay. Produced by Jack Orville Rose Jr */
 /* FreePlay. Each f file adds its floors to the tower; this puts them in order and opens the doors. */
 import './f1.js'; import './f2.js'; import './f3.js'; import './f4.js'; import './f5.js'; import './f6.js'; import './f7.js'; import './f8.js';
+import './x1.js'; import './x2.js'; import './x3.js'; import './x4.js'; import './x5.js';
 import { texReady } from './look.js';
 import { boot, FLOORS, go, load, step, S, $, G, P, save, playGame, quitGame, CAM, W, R3, music, audioOn, I, shadows } from './core.js';
 const ORDER = ['bunk', 'haunt', 'laser', 'main', 'arcade', 'cine3', 'cine4', 'maker', 'midway', 'chill', 'lights', 'comp', 'wonder', 'office', 'planet', 'silent', 'noel', 'sleigh', 'bounce', 'beach', 'golf', 'bowl', 'aqua', 'dino', 'space', 'ice', 'candy', 'sky', 'out'];
