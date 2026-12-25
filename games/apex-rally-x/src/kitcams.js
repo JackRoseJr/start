@@ -1,0 +1,17 @@
+// Apex Rally X: seven film cameras from the kit games: a corner scout, a drone, fly-bys, a crane, a dolly, the wheel arch, and
+// a director who cuts between them. s: { x, y, z, yaw, v, L, W, H } with y on the ground. Produced by Jack Orville Rose Jr
+const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+export const FILM = ['Corner scout', 'Drone chase', 'Fly-by', 'Crane', 'Tracking dolly', 'Wheel arch', 'Film director'];
+const cs = { t: 0, n: '', p: null, a: null, yaw: 0, k: 0, sh: 0 }; const CUT = ['Fly-by', 'Tracking dolly', 'Crane', 'Wheel arch', 'Drone chase'];
+export const filmView = (name, cam, s, dt, ground, road) => {
+  const sy = Math.sin(s.yaw), cy = Math.cos(s.yaw), set = (x, y, z) => { const g = ground(x, z) + 0.5; cam.position.set(x, Math.max(y, g), z); }; cam.up.set(0, 1, 0); cam.rotation.order = 'XYZ'; let fresh = false;
+  if (name === 'Film director') { cs.sh -= dt; if (cs.sh <= 0 || cs.n2 !== name) { cs.sh = 4.5 + Math.random() * 3; let q; do q = CUT[Math.floor(Math.random() * CUT.length)]; while (q === cs.shot); cs.shot = q; cs.n = ''; } cs.n2 = name; name = cs.shot; } else cs.n2 = name;
+  if (cs.n !== name || dt > 0.5 || !cs.p || Math.hypot(cs.p[0] - s.x, cs.p[2] - s.z) > 160) { cs.n = name; cs.t = 0; cs.p = null; cs.yaw = s.yaw; fresh = true; } cs.t += dt;
+  const ease = (x, y, z, k) => { if (!cs.p) cs.p = [x, y, z]; const f = Math.min(1, dt * k); cs.p[0] += (x - cs.p[0]) * f; cs.p[1] += (y - cs.p[1]) * f; cs.p[2] += (z - cs.p[2]) * f; set(cs.p[0], cs.p[1], cs.p[2]); };
+  if (name === 'Corner scout') { const a = road(14 + s.v * 1.15, 0), b = s.L * 1.5 + 5.5; ease(s.x - sy * b, s.y + 4.4 + s.v * 0.03, s.z - cy * b, 8); if (!cs.a || fresh) cs.a = a.slice(); for (let i = 0; i < 3; i++) cs.a[i] += (a[i] - cs.a[i]) * Math.min(1, dt * 4); cam.lookAt(s.x * 0.45 + cs.a[0] * 0.55, (s.y + 0.8) * 0.45 + cs.a[1] * 0.55, s.z * 0.45 + cs.a[2] * 0.55); return 66; }
+  if (name === 'Drone chase') { let d = s.yaw - cs.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); cs.yaw += d * Math.min(1, dt * 1.6); const b = 12 + s.v * 0.12; ease(s.x - Math.sin(cs.yaw) * b, s.y + 6.5 + Math.sin(cs.t * 0.5) * 1.2, s.z - Math.cos(cs.yaw) * b, 3.2); cam.lookAt(s.x + sy * 3, s.y + 0.7, s.z + cy * 3); cam.rotateZ(cl(-d * 0.5, -0.22, 0.22)); return 58; }
+  if (name === 'Fly-by') { const pass = cs.p && ((s.x - cs.p[0]) * sy + (s.z - cs.p[2]) * cy) > 14 + s.v * 0.5; if (!cs.p || pass || cs.t > 12) { cs.t = 0; cs.k = cs.k > 0 ? -1 : 1; cs.p = road(22 + s.v * 1.6, cs.k * 5.5); cs.p[1] += 0.9 + Math.random() * 1.4; } set(cs.p[0], cs.p[1], cs.p[2]); cam.lookAt(s.x, s.y + 0.6, s.z); return cl(2 * Math.atan(3.4 / Math.max(3, Math.hypot(s.x - cs.p[0], s.z - cs.p[2]))) * 57.3, 16, 62); }
+  if (name === 'Crane') { if (!cs.p || cs.t > 8 || fresh) { cs.t = 0; cs.k = cs.k > 0 ? -1 : 1; cs.p = road(16 + s.v * 1.1, cs.k * 8); } const u = cl(cs.t / 6, 0, 1), e = u * u * (3 - 2 * u); set(cs.p[0], cs.p[1] + 1.2 + e * 15, cs.p[2]); cam.lookAt(s.x, s.y + 0.6, s.z); return cl(2 * Math.atan(6.5 / Math.max(4, Math.hypot(s.x - cs.p[0], s.z - cs.p[2]))) * 57.3, 18, 60); }
+  if (name === 'Tracking dolly') { const q = 8.5 + s.L * 0.6; ease(s.x + cy * q + sy * 2.4, s.y + 1.75, s.z - sy * q + cy * 2.4, 6); cam.lookAt(s.x + sy * 0.6, s.y + 0.65, s.z + cy * 0.6); return 32; }
+  const w = s.W * 0.5 + 0.62, f = s.L * 0.5 + 0.5; set(s.x + cy * w - sy * f, s.y + 0.55, s.z - sy * w - cy * f); cam.lookAt(s.x + cy * s.W * 0.35 + sy * s.L * 0.5, s.y + 0.4, s.z - sy * s.W * 0.35 + cy * s.L * 0.5); return 68;
+};

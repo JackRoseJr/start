@@ -1,6 +1,6 @@
 // Settings > Loading and offline: download every stage, the 3D engine and the game itself in one go, so stages load
 // at once and the game works without a connection. sw.js keeps the copy and refreshes it in the background.
-const CACHE = 'apex-rally-x-v1', $ = (id) => document.getElementById(id);
+const CACHE = 'apex-rally-x-v2', $ = (id) => document.getElementById(id);
 const mb = (n) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + ' MB';
 export function setupOffline(store) {
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

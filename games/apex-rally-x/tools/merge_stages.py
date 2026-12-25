@@ -12,7 +12,7 @@ Produced by Jack Orville Rose Jr
 import json, gzip, math, os, re, base64, sys, glob, unicodedata
 from collections import defaultdict, Counter
 
-G = '/home/claude/jackrosejr/start/games/'
+G = '/home/claude/start/games/'
 OUT = G + 'apex-rally-x/data/'
 SRC_APEX = G + 'apex-rally/data/'   # pristine copies, so the script can be run again
 STEP = 4.0
@@ -88,6 +88,85 @@ def record(name, near, P, surface, src, **kw):
         if v is not None: r[k] = v
     return r
 
+# ---------- what stands and runs beside a real road ----------
+# det: b buildings [x, z, length, width, yaw in degrees of the long side, kind] ; c water lines [half width dm, x, z, dx, dz...] ;
+# s side roads [half width dm, paved, x, z, dx, dz...] ; r railways [disused, x, z, ...] ; p power lines [x, z, ...] ; w a grid of open water ;
+# t place names [[name, metres along]]. Everything in decimetres from the start of the road.
+# kinds: 0 house 1 chapel 2 commercial 3 shed or trailer 4 big shed 5 outbuilding 6 shop
+def near_fn(P, r=330.0, cell=60.0):
+    S = set()
+    n = int(r // cell) + 1
+    for p in P[::8]:
+        a, b = int(p[0] // cell), int(p[1] // cell)
+        for i in range(-n, n + 1):
+            for j in range(-n, n + 1): S.add((a + i, b + j))
+    return lambda x, z: (int(x // cell), int(z // cell)) in S
+def clip_line(L, near):
+    runs = []; cur = []
+    for i, q in enumerate(L):
+        if near(*q): cur.append(q)
+        else:
+            if len(cur) > 1: runs.append(cur)
+            cur = []
+    if len(cur) > 1: runs.append(cur)
+    return runs
+def dm_line(L):
+    out = []; px = pz = 0
+    for i, (x, z) in enumerate(L):
+        X, Z = round(x * 10), round(z * 10); out += [X - px, Z - pz] if i else [X, Z]; px, pz = X, Z
+    return out
+def rally_det(r, x0, z0, P):
+    near = near_fn(P); tr = lambda c: [(-c[i] / 10 - x0, c[i + 1] / 10 - z0) for i in range(0, len(c) - 1, 2)]
+    d = {'b': [], 'c': [], 's': []}
+    for b in r.get('bld') or []:
+        x, z = -b[0] / 10 - x0, b[1] / 10 - z0
+        if near(x, z): d['b'].append([round(x * 10), round(z * 10), b[2], b[3], round(b[4] - 90) % 360, {0: 0, 1: 4, 2: 1, 3: 3, 4: 6}.get(b[5], 0)])
+    for wide, c in r.get('creeks') or []:
+        for L in clip_line(tr(c), near): d['c'].append([17] + dm_line(L))
+    for wide, c in r.get('rivers') or []:
+        for L in clip_line(tr(c), near): d['c'].append([round((wide or 12) * 5)] + dm_line(L))
+    for paved, c in r.get('side') or []:
+        for L in clip_line(tr(c), near): d['s'].append([20, 1 if paved else 0] + dm_line(L))
+    return {k: v for k, v in d.items() if v} or None
+def wild_det(j, x0, z0, P):
+    near = near_fn(P); d = {'b': [], 'c': [], 's': [], 'r': [], 'p': []}
+    def tr(l, f):
+        x = z = 0; o = []
+        for i in range(f, len(l) - 1, 2): x += l[i]; z += l[i + 1]; o.append((x / 10 - x0, z / 10 - z0))
+        return o
+    for b in j['bld']:
+        x, z = b[0] / 10 - x0, b[1] / 10 - z0
+        if near(x, z): d['b'].append([round(x * 10), round(z * 10), b[2], b[3], round(b[4]) % 360, b[5]])
+    for l in j['cr']:
+        for L in clip_line(tr(l, 1), near): d['c'].append([26 if l[0] else 15] + dm_line(L))
+    for l in j['side']:
+        for L in clip_line(tr(l, 2), near): d['s'].append([l[1], 1 if l[0] == 0 else 0] + dm_line(L))
+    for l in j['rail']:
+        for L in clip_line(tr(l, 1), near): d['r'].append([1 if l[0] else 0] + dm_line(L))
+    for l in j['pow']:
+        for L in clip_line(tr(l, 0), near): d['p'].append(dm_line(L))
+    C = j['cov']; g = []; 
+    for i in range(0, len(C['r']), 2): g += [C['r'][i]] * C['r'][i + 1]
+    if 2 in g:
+        # rows of open water as [row, first column, how many]
+        w = C['w']; rows = []
+        for y in range(C['h']):
+            x = 0
+            while x < w:
+                if g[y * w + x] == 2:
+                    a = x
+                    while x < w and g[y * w + x] == 2: x += 1
+                    rows += [y, a, x - a]
+                else: x += 1
+        d['w'] = {'x': round(C['x'] - x0, 1), 'z': round(C['z'] - z0, 1), 's': C['s'], 'w': w, 'h': C['h'], 'r': rows}
+    i = 0; k = []
+    for q in range(0, len(j['br']), 2):
+        if j['br'][q]: k.append([i * 2, (i + j['br'][q + 1]) * 2])
+        i += j['br'][q + 1]
+    if k: d['k'] = k  # where the map says the road is on a bridge, in metres along it
+    if j.get('town'): d['t'] = [[t[0], round(t[2] * 2)] for t in j['town']]
+    return {k: v for k, v in d.items() if v} or None
+
 # ---------- packs on disk ----------
 class Pack:
     def __init__(self, d, fresh=False):
@@ -116,6 +195,7 @@ class Pack:
         c = self.county(county)
         self.files[c['file']].append(rec)
         e = {'name': rec['name'], 'near': rec['near'], 'km': rec['km'], 'surface': rec['surface'], 'src': rec['src']}
+        if rec.get('pic'): e['pic'] = rec['pic']
         c['stages'].append(e)
     def save(self):
         os.makedirs(OUT + self.dir, exist_ok=True)
@@ -158,7 +238,7 @@ def rally_rec(r, near=None):
             dem = {'x0': round(-(gx0 + (w - 1) * cell) - x0, 1), 'z0': round(gy0 - z0, 1), 'cell': cell, 'w': w, 'h': h, 'lo': lo, 'hi': hi, 'b': b64(out)}
     surf = {'p': 'tarmac', 'u': 'gravel', 'i': 'snow'}.get(r.get('surf'), 'gravel')
     if r.get('sky') == 'winter' and surf != 'tarmac': surf = 'snow'
-    return record(r.get('road') or r['id'], near or r.get('near') or r.get('county'), P, surf, 'rally', lonlat=ll, dem=dem, tod=SKY.get(r.get('sky')))
+    return record(r.get('road') or r['id'], near or r.get('near') or r.get('county'), P, surf, 'rally', lonlat=ll, dem=dem, tod=SKY.get(r.get('sky')), det=rally_det(r, x0, z0, P))
 
 def do_rally():
     R = G + 'rally/'
@@ -236,8 +316,8 @@ def do_wild(inter_out):
             u = min(max((px - H['x']) / H['s'], 0), hw - 1.001); v = min(max((pz - H['z']) / H['s'], 0), hh - 1.001)
             i0, j0 = int(u), int(v); fx, fy = u - i0, v - j0; k = j0 * hw + i0
             return (hs[k] * (1 - fx) + hs[k + 1] * fx) * (1 - fy) + (hs[k + hw] * (1 - fx) + hs[k + hw + 1] * fx) * fy
-        # Wild & Wonderful's baked hills are a made-up stand-in (the game fetches the real ones as it loads), so they are
-        # left behind: the road keeps its place on the map and gets real hills from the elevation tiles instead
+        # Wild & Wonderful fetches the real hills as it loads and falls back on the ones in its own file, graded through as a
+        # road crew would. Its hills come along for the same job (soft: the game grades them the same way)
         P = resample(P)
         x0, z0 = P[0][0], P[0][1]
         u = -(x0 + cx); v = z0 + cz; e = u * ca - v * sa; n = u * sa + v * ca
@@ -245,7 +325,8 @@ def do_wild(inter_out):
         hlo, hhi = min(hs), max(hs); rng = max(1e-6, hhi - hlo)
         dem = {'x0': round(H['x'] - x0, 1), 'z0': round(H['z'] - z0, 1), 'cell': H['s'], 'w': hw, 'h': hh, 'lo': round(hlo, 1), 'hi': round(hhi, 1), 'b': b64(bytearray(min(255, max(0, round((h - hlo) / rng * 255))) for h in hs))}
         surf = 'tarmac' if st.get('sf', 0) == 0 else 'gravel'
-        rec = record(st['n'], st.get('pl'), P, surf, 'wild', lonlat=ll, rot=round(a, 5) if abs(a) > 1e-6 else None, tod=tod(st))
+        rec = record(st['n'], st.get('pl'), P, surf, 'wild', lonlat=ll, rot=round(a, 5) if abs(a) > 1e-6 else None, dem=dem, tod=tod(st), det=wild_det(j, x0, z0, P), pic='wild-' + st['id'], season=st.get('se'))
+        rec['dem']['soft'] = 1
         if st.get('b'): rec['blurb'] = st['b']
         if j.get('inter') or st.get('r') == 'inter':
             inter_out.append((rec, st)); STATS['wild interstate'] += 1
@@ -300,7 +381,7 @@ def street_tod(td, wx, snow):
     if wx in ('fog', 'mist', 'groundfog'): return 'spring_mist' if td in ('dawn', 'morning') else 'autumn_mist'
     return {'night': 'summer_night', 'dusk': 'autumn_golden', 'dawn': 'spring_dawn', 'morning': 'summer_sunrise', 'overcast': 'autumn_afternoon'}.get(td, 'noon')
 
-def kit_rec(r, name, near, src, default_surf='gravel', tod=None):
+def kit_rec(r, name, near, src, default_surf='gravel', tod=None, pic=None):
     p = r['p']; P = [(float(p[i]), float(p[i + 1])) for i in range(0, len(p), 2)]
     h = r.get('h') or []
     if len(h) > 1:
@@ -315,7 +396,7 @@ def kit_rec(r, name, near, src, default_surf='gravel', tod=None):
     P = resample(catmull(P, 4))
     d = r.get('d') or {}
     surf = surface_of(d.get('sf'), default_surf)
-    rec = record(name, near, P, surf, src, w=round(min(9.0, max(4.6, d['w'] + 1.0)), 1) if d.get('w') else None, tod=tod)
+    rec = record(name, near, P, surf, src, w=round(min(9.0, max(4.6, d['w'] + 1.0)), 1) if d.get('w') else None, tod=tod, pic=pic)
     facts = []
     if d.get('c'): facts.append('%d corners' % d['c'])
     if d.get('hp'): facts.append('%d hairpins' % d['hp'])
@@ -325,6 +406,63 @@ def kit_rec(r, name, near, src, default_surf='gravel', tod=None):
     if facts: rec['near'] = ' · '.join(facts)
     return rec
 
+# ---- each kit stage's own name, words, time of day and scenery, read out of the running games by kitmeta.py
+KM = json.load(open('/home/claude/work/out/kitmeta.json')); SCENES = {}
+KBIO = dict(monaco='alpine', sweden='snow', mexico='desert', portugal='med', kenya='savanna', finland='forest', greece='med', wales='forest', japan='forest', australia='desert', scotland='links', montana='meadow', iceland='volcanic', chile='desert', norway='snow', croatia='med', argentina='savanna', newzealand='meadow', morocco='desert', canada='forest', ireland='meadow', egypt='desert', italy='med', brazil='jungle', switzerland='alpine', florida='meadow',
+  usa='links', sco='links', fin='forest', ken='savanna', fra='alpine', swe='snow', aus='desert', jpn='forest', mex='desert', nzl='meadow', isl='volcanic', ita='med', arg='savanna', can='forest', gre='med', mar='desert', nor='snow', tha='jungle', bra='jungle', irl='meadow', uaz='desert', uco='alpine', ufl='meadow', uak='snow', uhi='jungle')
+KBLD = dict(monaco='villa', sweden='redcottage', mexico='adobe', portugal='villa', kenya='hut', finland='redcottage', greece='villa', wales='farmhouse', japan='jhouse', australia='shed', scotland='farmhouse', montana='cabin', iceland='shed', chile='adobe', norway='redcottage', croatia='villa', argentina='shed', newzealand='farmhouse', morocco='adobe', canada='cabin', ireland='farmhouse', egypt='adobe', italy='villa', brazil='hut', switzerland='chalet', florida='villa',
+  usa='house', sco='farmhouse', fin='redcottage', ken='hut', fra='chalet', swe='redcottage', aus='shed', jpn='jhouse', mex='adobe', nzl='farmhouse', isl='shed', ita='villa', arg='shed', can='cabin', gre='villa', mar='adobe', nor='redcottage', tha='hut', bra='hut', irl='farmhouse', uaz='adobe', uco='cabin', ufl='villa', uak='cabin', uhi='hut')
+REALM = {'fx-mush': ('jungle', 'hut'), 'fx-crystal': ('desert', 'adobe'), 'fx-ember': ('volcanic', 'hut'), 'fx-frost': ('snow', 'cabin'), 'fx-gold': ('meadow', 'chalet')}
+FX = {'fmh': 'fx-mush', 'fcw': 'fx-crystal', 'fep': 'fx-ember', 'fff': 'fx-frost', 'fgv': 'fx-gold'}
+TREE = {'pine', 'larch', 'spruce', 'snowpine', 'cedar', 'birch', 'gum', 'cypress', 'olive', 'acacia', 'saguaro', 'cherry', 'maple', 'bamboo', 'oak', 'broadleaf', 'palm', 'deadtree', 'toadstool', 'crystal', 'glowleaf', 'emberleaf', 'frostleaf', 'goldleaf'}
+ALIAS = {'eucalyptus': 'gum', 'gumtree': 'gum', 'cactus': 'saguaro', 'sakura': 'cherry'}
+EXTRA = {'golfflag': 'flag', 'flagpin': 'flag', 'bunker': 'bunker', 'lantern': 'lantern', 'torii': 'torii', 'termite': 'termite'}
+def hexof(v): return v if isinstance(v, str) else '#%06x' % int(v)
+def linhex(h):  # OffCourseRally keeps its colours the other way round
+    f = lambda v: (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+    return '#%02x%02x%02x' % tuple(min(255, round(f(int(h[i:i + 2], 16) / 255) * 255)) for i in (1, 3, 5))
+def kit_scene(src, w):
+    wid = FX.get(w['id'], w['id']); key = src + ':' + wid
+    if key in SCENES: return key
+    kt = w.get('ktree') or {}; t, ex = {}, set()
+    items = [(f['t'], f['d'] * 0.5) for f in w['flora']] if src == 'turf' else [(f['t'], f.get('n', 0) / 100) for f in w['props']] if src == 'off' else [(f[0], f[1] * 0.9) for f in w['flora']]
+    if src == 'street': ex |= {EXTRA[e] for e in w.get('extras', []) if e in EXTRA}
+    for n, d in items:
+        n = kt.get(n, n); n = ALIAS.get(n, n)
+        if n in EXTRA: ex.add(EXTRA[n])
+        if n in TREE: t[n] = round(t.get(n, 0) + d, 3)
+    if wid == 'japan' or wid == 'jpn': ex.add('torii')
+    if src == 'turf': c = w['colors']; cc = [c['ground'], c['ground2'], c['rock'], c['verge']]
+    elif src == 'off': p = w['palette']; cc = [linhex(p[k]) for k in ('grass', 'grass2', 'rock', 'shoulder')]
+    else: g = w['ground']; cc = [hexof(g[k]) for k in ('a', 'b', 'rock', 'dirt')]
+    bio, bld = REALM[wid] if wid in REALM else (KBIO.get(wid, 'meadow'), KBLD.get(wid, 'farmhouse'))
+    SCENES[key] = {'name': w.get('name'), 'bio': bio, 'bld': bld, 'trees': t, 'ex': sorted(ex), 'col': cc, **({'fx': wid} if wid in REALM else {})}
+    return key
+def kit_tod(td, wx, snow):
+    if td in ('faerie', 'ember', 'moonlit') or wx in ('faerie', 'ember', 'moonlit', 'aurora'): return wx if wx in ('faerie', 'ember', 'moonlit', 'aurora') else td
+    td = {'afternoon': 'day', 'sunset': 'dusk'}.get(td, td)
+    if td == 'day' and wx in ('night', 'dusk', 'dawn'): td = wx
+    if wx in ('golden',): td = 'dusk'
+    if snow or wx in ('snow', 'snowfall', 'arctic', 'blizzard', 'hail'):
+        return street_tod(td, 'blizzard' if wx == 'blizzard' else 'snow' if wx in ('snow', 'snowfall', 'hail') else wx, True) if wx not in ('clear', 'arctic', 'dawn', 'golden') or td != 'day' else 'winter_frost'
+    if wx in ('storm', 'monsoon', 'gale'): return street_tod(td, 'storm', False)
+    if wx in ('rain', 'drizzle'): return 'autumn_night_rain' if td == 'night' else 'autumn_drizzle' if wx == 'drizzle' else 'spring_showers'
+    if wx in ('fog', 'mist'): return street_tod(td, 'fog', False)
+    if wx in ('dust', 'haze', 'heatwave', 'sandstorm', 'safari') and td == 'day': return 'summer_heat'
+    if wx == 'overcast' and td == 'day': return 'autumn_afternoon'
+    return {'night': 'summer_night', 'dusk': 'summer_evening', 'dawn': 'spring_dawn', 'morning': 'summer_sunrise'}.get(td, 'noon')
+TURFC = {c['id']: (c, c.get('land') or w) for w in KM['turf']['W'] for c in w['courses']}
+STREETC = {s['id']: (s, KM['street']['W'][s['world']]) for s in KM['street']['L']}
+def own(rec, src, k):
+    if src == 'turf': c, w = TURFC[k]; w = dict(w, id=c['realm']) if c.get('realm') else w; td, wx = c.get('tod', 'day'), c.get('weather', 'clear')
+    elif src == 'off': c = KM['off']['C'][k]; w = c.get('land') or KM['off']['W'][c['world']]; td, wx = 'day', c.get('weather', 'clear')
+    else: c, w = STREETC[k]; td, wx = c.get('tod', 'day'), c.get('wx', 'clear')
+    rec['name'] = c['name']; rec['kit'] = kit_scene(src, w); rec['tod'] = kit_tod(td, wx, rec.get('surface') == 'snow')
+    if rec['kit'].endswith('fx-frost') and rec['tod'] in ('winter_night_snow', 'summer_night'): rec['tod'] = 'aurora'  # the realm's own lights in the sky
+    if c.get('blurb') and not rec.get('blurb'): rec['blurb'] = c['blurb']
+    return rec
+
+OUT_SCENES = G + 'apex-rally-x/data/scenes.json'
 def do_kit():
     K = json.load(open('/home/claude/work/out/kit.json'))
     # the Apex rallies' own stage names, for the first group of a merged rally
@@ -346,11 +484,11 @@ def do_kit():
         if t:
             ids = sorted([k for k in K['turf']['routes'] if re.sub(r'-\d+$', '', k) == t], key=lambda k: int(k.split('-')[-1]))
             for k in ids:
-                P.add('TurfWarRally', kit_rec(K['turf']['routes'][k], 'Stage %d' % int(k.split('-')[-1]), '', 'turf')); STATS['turf'] += 1
+                P.add('TurfWarRally', own(kit_rec(K['turf']['routes'][k], '', '', 'turf', pic='turf-' + k), 'turf', k)); STATS['turf'] += 1
         if o:
             ids = sorted([k for k in K['off']['routes'] if re.sub(r'-\d+$', '', k) == o], key=lambda k: int(k.split('-')[-1]))
             for k in ids:
-                P.add('OffCourseRally', kit_rec(K['off']['routes'][k], 'Stage %d' % int(k.split('-')[-1]), '', 'off', default_surf='snow' if o in ('sweden', 'norway') else 'gravel')); STATS['off'] += 1
+                P.add('OffCourseRally', own(kit_rec(K['off']['routes'][k], 'Stage %d' % int(k.split('-')[-1]), '', 'off', default_surf='snow' if o in ('sweden', 'norway') else 'gravel', pic='off-' + k), 'off', k)); STATS['off'] += 1
         if s:
             ids = sorted([k for k in K['street']['routes'] if re.sub(r'\d+$', '', k) == s], key=lambda k: int(re.search(r'\d+$', k).group()))
             names = street_names.get(s, [])
@@ -358,9 +496,22 @@ def do_kit():
                 r = K['street']['routes'][k]; dd = r.get('d') or {}
                 nm = names[n][0] if n < len(names) else 'Stage %d' % (n + 1)
                 surf = surface_of(dd.get('sf'))
-                P.add('StreetIllegalRally', kit_rec(r, nm, '', 'street', tod=street_tod(dd.get('tod', 'day'), dd.get('wx', 'clear'), surf == 'snow'))); STATS['street'] += 1
+                P.add('StreetIllegalRally', own(kit_rec(r, nm, '', 'street', tod=street_tod(dd.get('tod', 'day'), dd.get('wx', 'clear'), surf == 'snow'), pic='street-' + k), 'street', k)); STATS['street'] += 1
         meta[cid] = d
+    json.dump(SCENES, open(OUT_SCENES, 'w'), separators=(',', ':'), ensure_ascii=False)
     return meta
+
+def do_invented():
+    where = {'kaarna': ('k_fin', 'gravel', None), 'brume': ('k_fra', 'tarmac', 'autumn_mist'), 'vinter': ('k_nor', 'snow', 'winter_frost'), 'soda': ('k_ken', 'gravel', 'sunset'), 'nos': ('k_wal', 'gravel', 'autumn_night_rain')}
+    for s in json.load(open('/home/claude/work/out/invented.json')):
+        d, surf, tod = where[s['id']]; P = resample([tuple(p) for p in s['p']])
+        rec = record(s['name'], s['region'], P, surf, 'rally', w=round(s['hw'] * 2, 1), tod=tod); rec['blurb'] = s['blurb']
+        pack(d, fresh=True).add('Rally!!', rec); STATS['rally invented'] += 1
+def do_pics():
+    import shutil
+    dst = G + 'apex-rally-x/stages/'; os.makedirs(dst, exist_ok=True)
+    for tag, g in (('turf', 'turf-war-rally'), ('off', 'off-course-rally'), ('street', 'street-illegal-rally'), ('wild', 'wild-and-wonderful')):
+        for f in glob.glob(G + g + '/stages/*.webp'): shutil.copy(f, dst + tag + '-' + os.path.basename(f)); STATS['pictures'] += 1
 
 if __name__ == '__main__':
     do_rally()
@@ -369,6 +520,8 @@ if __name__ == '__main__':
     do_wild(wi)
     do_inter(si, wi)
     do_kit()
+    do_invented()
+    do_pics()
     tot = {}
     for d, P in PACKS.items(): tot[d] = P.save()
     print(json.dumps(STATS, indent=0).replace('\n', ' '))

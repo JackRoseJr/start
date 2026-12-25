@@ -4647,16 +4647,21 @@
       "title": "Apex Rally X",
       "path": "games/apex-rally-x/index.html",
       "manual": "manuals/books/apex-rally-x.txt",
-      "tagline": "Seven rally games in one: every stage, every real road and all 505 vehicles.",
+      "tagline": "Seven rally games in one: every stage, every real road, all 505 vehicles, and the police.",
       "kind": "game",
       "categories": ["Racing"],
-      "keywords": ["rally", "cars", "real roads", "West Virginia", "golf carts", "tanks", "co-driver", "championship", "real hills", "road of the day", "replays", "photo mode"],
+      "keywords": ["rally", "cars", "real roads", "West Virginia", "golf carts", "tanks", "co-driver", "championship", "real hills", "road of the day", "replays", "photo mode", "police chase", "garage", "tuning", "county quilt", "postcards"],
       "genres": ["Racing", "Rally"],
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-25",
       "input": ["Controller", "Keyboard", "Touch"],
       "cover": "games/apex-rally-x/art/cover.jpg",
-      "spine": {"bg": "#14161a", "ink": "#ff5a36", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.2},
+      "spine": {
+        "bg": "#14161a",
+        "ink": "#ff5a36",
+        "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2",
+        "size": 1.2
+      },
       "hero": "games/apex-rally-x/art/hero.jpg",
       "shots": [
         ["games/apex-rally-x/art/shot1.jpg", "Sweden on snow in a Rally1 car, from TurfWarRally's stages"],
@@ -4664,14 +4669,14 @@
         ["games/apex-rally-x/art/shot3.jpg", "A 1936 coupe in the Fantasy rally"],
         ["games/apex-rally-x/art/shot4.jpg", "A coal truck on a real West Virginia road, over its real hills"],
         ["games/apex-rally-x/art/shot5.jpg", "A golf cart leading at Pinehollow Country Club"],
-        ["games/apex-rally-x/art/shot6.jpg", "Maine after dark, on a real road from Rally!!"]
+        ["games/apex-rally-x/art/shot6.jpg", "Maine after dark, on a real road from Rally!!"],
+        ["games/apex-rally-x/art/shot7.jpg", "A patrol car alongside in Kanawha County, among its real houses"],
+        ["games/apex-rally-x/art/shot8.jpg", "Spore Lantern Lane, in a fantasy realm from TurfWarRally"],
+        ["games/apex-rally-x/art/shot9.jpg", "A golf cart in team colours, with lamps, a bull bar and rockets"],
+        ["games/apex-rally-x/art/shot10.jpg", "Northern lights over the Aurora Sledway"]
       ],
-      "about": [
-        "Apex Rally, Rally!!, Splitline Rally, Wild & Wonderful!, TurfWarRally, OffCourseRally and Street Illegal Rally, merged. Apex Rally's driving and championship run all of it.",
-        "Over 11,200 stages: 36 world rallies with every game's stages for each country, and twenty maps of real roads from West Virginia to Antarctica, laid over the real hills.",
-        "505 vehicles in one garage, from Rally1 cars to golf carts, mowers, a 1900 doctor's buggy, hoverboards, tanks and a coal truck. A new road of the day, in a new vehicle, every midnight."
-      ],
-      "features": ["11,200+ stages and real roads", "505 vehicles", "Real hills under real roads", "Championship and rivals", "Road of the day", "Ghosts, replays and photo mode", "Snow, storms, fog and night"],
+      "about": ["Apex Rally, Rally!!, Splitline Rally, Wild & Wonderful!, TurfWarRally, OffCourseRally and Street Illegal Rally, merged. Apex Rally's driving and championship run all of it.", "Over 11,200 stages: 36 world rallies with every game's stages for each country in their own scenery, and twenty maps of real roads from West Virginia to Antarctica, over real hills with their real houses, rivers and railways.", "505 vehicles in one garage, from Rally1 cars to golf carts, mowers, a 1900 doctor's buggy, hoverboards, tanks and a coal truck. A new road of the day, in a new vehicle, every midnight.", "Outrun the police for a wanted poster in 56 places, tune and paint anything in the garage, drive for one of twelve teams, bolt a cannon to a golf cart, and sew all 55 West Virginia counties into a quilt."],
+      "features": ["11,200+ stages and real roads", "505 vehicles", "Real hills under real roads", "Police chases, roadblocks and wanted posters", "Garage, tuning parts, paint and teams", "County quilt and postcards", "632 camera views", "Championship and rivals", "Road of the day", "Ghosts, replays and photo mode", "Snow, storms, fog and night"],
       "controls": [
         ["Steer", "Left stick", "A / D"],
         ["Throttle", "RT", "W"],
@@ -4683,6 +4688,7 @@
         ["Reset to road", "Click left stick", "R"],
         ["Shift up, down", "A, X", "E, Q"],
         ["Headlights", "RB", "L"],
+        ["Fire a fitted weapon", "RB", "G"],
         ["2D or 3D", "D-pad right", "T"],
         ["Pause", "Start", "Esc"]
       ],

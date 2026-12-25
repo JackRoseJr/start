@@ -19,10 +19,12 @@
 
 <div id="menu" hidden>
   <header><h1>Apex Rally X</h1><p>Seven rally games in one: Apex Rally, Rally!!, Splitline Rally, Wild &amp; Wonderful!, TurfWarRally, OffCourseRally and Street Illegal Rally. <span id="xCount">Every stage, every real road and every vehicle from all of them.</span> Produced by Jack Orville Rose Jr.</p><p id="padHint" class="padhint" hidden>Controller: D-pad or stick to move · A select · B back · LB / RB tabs · Y random stage · Start to drive</p></header>
-  <nav id="tabs"><button data-tab="stage" class="on">Stage</button><button data-tab="champ">Season</button><button data-tab="car">Car</button><button data-tab="opts">Settings</button></nav>
+  <nav id="tabs"><button data-tab="stage" class="on">Stage</button><button data-tab="champ">Season</button><button data-tab="car">Car</button><button data-tab="garage">Garage</button><button data-tab="opts">Settings</button></nav>
   <section class="pane" id="tab-stage">
     <div class="lbl">Road of the day</div><div class="chips"><button class="chip" id="rotdBtn" style="text-align:left;white-space:normal;line-height:1.25;padding-top:8px;padding-bottom:8px">Finding today's road…</button></div>
     <div class="lbl">Mode</div><div class="chips modes" id="modeRow"></div>
+    <div class="lbl">Police</div><div class="chips" id="lawRow"></div><p class="hint">Get to the finish before they stop you. Standing still beside a patrol car is how you lose. The fines become the price on your head, paid to you.</p>
+    <div class="lbl">Collections</div><div class="chips"><button class="chip" id="wallBtn">Warrants</button><button class="chip" id="quiltBtn">County quilt</button></div>
     <div class="lbl">Rally</div><input id="locFind" class="find" placeholder="Find a rally, a country or a state" aria-label="Find a rally" autocomplete="off"><div class="locs" id="locList"></div>
     <div id="wvBox" hidden>
       <div class="lbl">County</div>
@@ -45,6 +47,7 @@
     <div class="stats" id="carStats"></div>
     <p class="credit">Street, Sports, Open-wheel, Kart, Motorbike, Service, Stadium Truck, Farm and Sci-fi cars are free 3D models: Kenney (kenney.nl, CC0 and MIT), Kay Lousberg (KayKit, CC0), Quaternius (CC0), Cesium Milk Truck by Cesium (CC BY 4.0), Car Concept by Eric Chadwick / Darmstadt Graphics Group (CC BY 4.0), Toy Car by Guido Odendahl and Eric Chadwick (CC0), Truck Town meshes by Godot Engine contributors (MIT). <a href="models/CREDITS.txt" target="_blank" rel="noopener">Credits and licences</a>.</p>
   </section>
+  <section class="pane" id="tab-garage" hidden><div id="garageBody"></div></section>
   <section class="pane" id="tab-opts" hidden>
     <div class="lbl">Mode</div><div class="chips modes" id="modeRow2"></div>
     <div class="lbl">Time of day</div><div class="chips" id="todRow2"></div>
@@ -64,7 +67,7 @@
     <div class="chips" id="camGroups"></div>
     <div class="chips counties" id="camList" style="margin-top:8px"></div>
     <div class="lbl">Real hills</div>
-    <div class="chips"><button class="chip" id="optHills">Real hills: On</button></div>
+    <div class="chips"><button class="chip" id="optHills">Real hills: On</button><button class="chip" id="optScen">Merged stages: their own scenery</button></div>
     <p id="hillInfo" style="color:var(--dim);font-size:13px;margin:6px 0 0">Real roads are laid over the real shape of the land, from public elevation tiles (<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener" style="color:var(--ink)">Terrain Tiles</a>: USGS 3DEP, SRTM and others). Each road's hills are kept after the first visit, so they work offline afterwards. Without a connection a road uses the hills saved in its own file, or generated ones.</p>
     <div class="lbl">Stage generation</div>
     <p id="gpuInfo" style="color:var(--dim);font-size:13px;margin:0">Checking for WebGPU…</p>
@@ -89,7 +92,7 @@
     <div class="lbl">Controls</div>
     <div class="keys">
       <kbd>W / ↑</kbd><span>Throttle</span><kbd>S / ↓</kbd><span>Brake, hold to reverse</span><kbd>A D / ← →</kbd><span>Steer</span>
-      <kbd>Space</kbd><span>Handbrake</span><kbd>V or C / Shift</kbd><span>Next / previous camera (325 views in 3D, including the TV drone; 2D has the same 325 plus 6 flat ones</span><kbd>0 / Home</kbd><span>Back to the first view)</span><kbd>[ ]</kbd><span>Previous / next film style</span><kbd>T</kbd><span>Switch between 3D and 2D</span><kbd>R</kbd><span>Reset to road (+5 s)</span>
+      <kbd>Space</kbd><span>Handbrake</span><kbd>V or C / Shift</kbd><span>Next / previous camera (632 views in 3D, including the TV drone; 2D has the same 632 plus 6 flat ones</span><kbd>0 / Home</kbd><span>Back to the first view)</span><kbd>[ ]</kbd><span>Previous / next film style</span><kbd>T</kbd><span>Switch between 3D and 2D</span><kbd>R</kbd><span>Reset to road (+5 s)</span><kbd>G</kbd><span>Fire, if a weapon is fitted</span>
       <kbd>Esc / P</kbd><span>Pause</span><kbd>H</kbd><span>Hide the HUD</span><kbd>F</kbd><span>Show the frame rate</span><kbd>E / Q</kbd><span>Shift up / down (manual gears)</span><kbd>L</kbd><span>Headlights</span><kbd>I</kbd><span>Wipers</span><kbd>J</kbd><span>Change a punctured tyre (stopped)</span><kbd>B (hold)</kbd><span>Look back</span><kbd>K</kbd><span>Cutaway: see the cockpit, boot and engine bay</span><kbd>Controller</kbd><span>Left stick steer · RT accelerate · LT brake / reverse · B handbrake · A / X shift up / down · D-pad up / down next / previous view · D-pad left back to the default view · Y change view, or fit the spare when stopped with a puncture · right stick move camera · click right stick look back · click left stick reset to the road · RB headlights · LB wipers · Menu pause · View hide HUD · D-pad right 2D / 3D</span><kbd>Replays</kbd><span>A pause · LT / RT rewind / forward · D-pad left / right slower / faster · B exit</span><kbd>Photo mode</kbd><span>Left stick move · right stick look · LT / RT down / up · LB / RB roll · X camera mode · Y reset camera · D-pad down cutaway · View show or hide help · B exit</span><kbd>Gamepad menus</kbd><span>D-pad/stick move, A select, B back, LB/RB tabs, Start drive</span>
     </div>
     <p style="color:var(--dim);font-size:13px;margin:16px 0 0">Produced by Jack Orville Rose Jr</p>
@@ -104,7 +107,9 @@
   <div id="hPos" class="hbox" hidden></div>
   <div id="hProg"><i id="hBar"></i><b id="hGhost"></b></div>
   <div id="hNotes"></div>
-  <svg id="hMini" class="hbox" viewBox="0 0 100 100"><path id="hMiniPath"/><circle id="hMiniG" r="2.6"/><circle id="hMiniC" r="3.4"/></svg>
+  <div id="lawHeat" class="hbox"><span>Heat</span><i></i><i></i><i></i><i></i><i></i></div><div id="lawRadio" role="status"></div><div id="lawBust"><u></u><b>Move! They have you</b></div>
+  <div id="hGun" class="hbox" hidden></div>
+  <svg id="hMini" class="hbox" viewBox="0 0 100 100"><path id="hMiniPath"/><circle id="hMiniG" r="2.6"/><circle id="hMiniC" r="3.4"/><circle class="cop" r="3" cx="-20"/><circle class="cop" r="3" cx="-20"/><circle class="cop" r="3" cx="-20"/><circle class="cop" r="3" cx="-20"/><circle class="cop" r="3" cx="-20"/><circle class="cop" r="3" cx="-20"/></svg>
   <div id="hSpeedo"><div id="hShift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <svg id="hRpm" viewBox="0 0 120 120"><path d="M24 96 A48 48 0 1 1 96 96" stroke="rgba(255,255,255,.16)"/><path id="hRpmArc" d="M24 96 A48 48 0 1 1 96 96" stroke="#fff" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
     <div id="hSpd">0</div><div id="hUnit">KM/H</div><div id="hGear">1</div>
@@ -116,11 +121,11 @@
   <div id="hBtns"><button id="hCam" aria-label="Change camera">CAM</button><button id="hPause" aria-label="Pause">II</button></div>
 </div>
 
-<div id="touch" hidden><button id="tL" data-k="left">◀</button><button id="tR" data-k="right">▶</button><button id="tB" data-k="brake">BRAKE</button><button id="tG" data-k="gas">GAS</button><button id="tH" data-k="hb">HAND</button></div>
+<div id="touch" hidden><button id="tL" data-k="left">◀</button><button id="tR" data-k="right">▶</button><button id="tB" data-k="brake">BRAKE</button><button id="tG" data-k="gas">GAS</button><button id="tH" data-k="hb">HAND</button><button id="tF" data-k="fire" hidden>FIRE</button></div>
 
 <div id="pause" class="modal" hidden><div class="card" id="pMain">
   <h2>Paused</h2><p class="sub" id="pauseSub"></p>
-  <div class="btns"><button class="go" id="pResume">Resume</button><button class="ghostbtn" id="pRestart">Restart stage</button><button class="ghostbtn" id="pSettings">Settings</button><button class="ghostbtn" id="pPhoto">Photo mode</button><button class="ghostbtn" id="pMenu">Main menu</button></div>
+  <div class="btns"><button class="go" id="pResume">Resume</button><button class="ghostbtn" id="pRestart">Restart stage</button><button class="ghostbtn" id="pSettings">Settings</button><button class="ghostbtn" id="pPhoto">Photo mode</button><button class="ghostbtn" id="pCard">Make a postcard</button><button class="ghostbtn" id="pMenu">Main menu</button></div>
   <div class="chips modes" id="pMode" style="margin-top:14px"></div>
   <div class="chips" style="margin-top:8px"><button class="chip" id="pVoice">Co-driver voice</button><button class="chip" id="pSound">Sound</button></div>
 </div>
@@ -129,8 +134,9 @@
   <h2 id="resTitle">Stage complete</h2><p class="sub" id="resStage"></p>
   <div class="res-time" id="resTime"></div><div class="res-d" id="resDelta"></div>
   <div class="chips" id="resTabs"></div><div id="resBoard"></div>
+  <div id="resExtra"></div>
   <div class="rows" id="resRows"></div>
-  <div class="btns two"><button class="go" id="rRetry">Retry</button><button class="ghostbtn" id="rNext">Next stage</button><button class="ghostbtn" id="rReplay">Watch replay</button><button class="ghostbtn" id="rMenu">Menu</button></div>
+  <div class="btns two"><button class="go" id="rRetry">Retry</button><button class="ghostbtn" id="rNext">Next stage</button><button class="ghostbtn" id="rReplay">Watch replay</button><button class="ghostbtn" id="rPoster" hidden>Wanted poster</button><button class="ghostbtn" id="rCard">Make a postcard</button><button class="ghostbtn" id="rMenu">Menu</button></div>
 </div></div>
 <div id="pin" class="modal" style="display:none"><div class="card" id="pinCard">
   <h2>APEX <span>RALLY</span></h2><p class="sub">Enter the PIN to play</p>
@@ -138,12 +144,15 @@
   <div id="pinPad"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button class="k" data-k="clear">Clear</button><button>0</button><button class="k" data-k="back">Delete</button></div>
   <p id="pinMsg" role="alert"></p>
 </div></div>
-<div id="photoHint" class="hbox" hidden>Photo mode · drag to orbit · scroll or pinch to zoom · Esc to return</div>
+<div id="photoHint" class="hbox" hidden>Photo mode · drag to orbit · scroll or pinch to zoom · Esc to return <button class="chip" id="photoCard">Make a postcard</button></div>
+<div id="sheet" class="modal" hidden><div class="card"><header><h2 id="sheetT"></h2><button class="ghostbtn" id="sheetX">Close</button></header><div id="sheetB"></div></div></div>
 <div id="replayBar" class="hbox" hidden><b>REPLAY</b><span id="replayCam" style="color:var(--dim);font-size:14px">Trackside</span><button class="chip" id="replayExit">Done</button></div>
 
 <script src="src/looks.js"></script>
 <script src="src/extras.js"></script>
 <script>window.ATR_ENGINE="";window.ATR_BASE=""</script>
+<script src="kit/rich.js"></script>
+<script src="kit/views.js"></script>
 <script src="kit/classics.js"></script>
 <script src="kit/military.js"></script>
 <script src="kit/guests.js"></script>

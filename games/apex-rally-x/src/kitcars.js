@@ -101,7 +101,7 @@ function materials(s, ghost) {
 // Builds one kit machine in the shape buildCar gives: { root, model, wheels[4], pod, headMat, tailMat, dims, ... }
 export function buildKitCar(def, opts = {}) {
   const K = Kit(), s = kitSpec(def.kit);
-  const mats = materials(s, opts.ghost);
+  const mats = materials(opts.paint ? { ...s, c1: opts.paint[0], c2: opts.paint[1] } : s, opts.ghost); // paint: a colour from the garage, or a police car
   const b = (s.heavy ? K.buildHeavy : K.buildClassic)(THREE, s, mats.mat);
   const root = new THREE.Group(), model = new THREE.Group(); root.add(model);
   const body = new THREE.Group(); model.add(body); body.add(b.body);

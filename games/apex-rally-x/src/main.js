@@ -1,5 +1,10 @@
 // Apex Rally: renderer, atmosphere, menus, race flow, pace notes, ghosts, replays, adaptive quality.
 import * as THREE from 'three/webgpu';
+import { Law, PATROL, rankOf, nextRank, poster } from './law.js';
+import { Club, cr, quiltSVG, fitAccessories } from './club.js';
+import { Guns, gunOf, WEAPONS } from './weapons.js';
+import { filmView } from './kitcams.js';
+import { kitScenes, sceneLoc, aurora } from './kitscene.js';
 import { pass, mrt, output, normalView, screenUV, vec2, vec3, vec4, float, uniform, luminance, mix, dot, min, max, select, renderOutput, fog, positionWorld, positionView, cameraPosition, normalize, exp, pow, smoothstep } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
@@ -23,7 +28,7 @@ import { CarPicture, LAYER_CAR, LAYER_HIDDEN, LAYER_GHOST, skyLight, flatSkidMat
 import { clamp, lerp, hashStr, wrapAngle } from './util.js';
 import { stageLoc, SOURCES } from './packs.js';
 import { reliefFor, reliefState } from './relief.js';
-import { registerKit, isKitCar, buildKitCar, classFor, kitLoad, kitReady } from './kitcars.js';
+import { kitSpec, registerKit, isKitCar, buildKitCar, classFor, kitLoad, kitReady } from './kitcars.js';
 import { registerMore, isMoreCar, buildMoreCar } from './morecars.js';
 const GARAGE = { kit: registerKit(CLASSES, CARS), more: registerMore(CLASSES, CARS) }; // every vehicle from the other rally games, in the one list
 
@@ -72,12 +77,14 @@ const ALL2D = [...CAMS, ...VIEWS2D.map(v => ({ ...v, group: 'Flat map' }))];
 const isFlat = () => is2D() && S.v2 >= CAMS.length;      // a flat view from above (flat2d.js)
 const isDrawn = () => is2D() && !isFlat();                // one of the 3D views, drawn with flat pictures (sprites.js)
 const flatView = () => VIEWS2D[S.v2 - CAMS.length] || VIEWS2D[0];
+const inCar = () => { const c = CAMS[camNow()] || {}; return c.t === 'mount' || !!c.in; }; // a view from inside or on the vehicle
 const camNow = () => isDrawn() ? S.v2 : S.cam;            // which of the shared views is on
 // new defaults (v2): a rally car rather than the motorhome, co-driver voice off, Low graphics. Applied once to saved settings too.
 if ((S.defv || 0) < 2) { S.defv = 2; S.voice = false; S.quality = 'low'; if (CARS[S.car]?.cls === 'rv' || !CARS[S.car]) S.car = 0; store.set('settings', S); }
 // v3: the default stage is the road from the Kanawha River up Hillcrest Drive East in Charleston, WV. Applied once to saved settings too.
 if ((S.defv || 0) < 3) { const i = LOCATIONS.findIndex(l => l.id === 'chs'); if (i >= 0) { S.defv = 3; S.loc = i; S.county = 0; S.stage = 0; S.seed = null; S.countyBy = { ...(S.countyBy || {}), chs: 0 }; store.set('settings', S); } }
 const saveSettings = () => store.set('settings', S);
+if ((S.camN || 325) !== CAMS.length) { if (S.v2 >= (S.camN || 325)) S.v2 += CAMS.length - (S.camN || 325); S.camN = CAMS.length; } // the flat views sit after all the others, and there are more others now
 // film looks (Lemo-Opuscar): off by default, chosen in Settings
 const Looks = window.OpuscarLooks || null;
 function renderLooks() { const sel = $('lookSel'); if (!sel || !Looks) return; if (!sel.options.length) sel.innerHTML = '<option value="off">Off</option>' + Looks.list.map((l) => `<option value="${l.id}">${String(l.num).padStart(2, '0')} · ${l.name}</option>`).join(''); sel.value = Looks.id || 'off'; }
@@ -199,6 +206,7 @@ function applyPR() { renderer.setPixelRatio(pr); texelU.value.set(1 / (innerWidt
 const sky = new SkyMesh(); sky.scale.setScalar(12000); scene.add(sky);
 const envScene = new THREE.Scene(); const envSky = new SkyMesh(); envSky.scale.setScalar(1000); envScene.add(envSky);
 const pmrem = new THREE.PMREMGenerator(renderer); let envRT = null;
+let northern = null; // the northern lights, made the first time they are wanted
 const stars = makeStars(); stars.visible = false; scene.add(stars);
 sky.showSunDisc.value = 0; // the sky shader's sun is twice the real size: sky.js draws a true-size, limb-darkened one
 const sunMoon = new SunMoon(scene);
@@ -264,6 +272,7 @@ function applyAtmosphere() {
   { const warm = loc.overcast || tk === 'night' ? 0 : tk === 'noon' ? 0.25 : 0.45; fogU.sun.value.copy(fogc).lerp(new THREE.Color(T.sun), warm); }
   renderer.toneMappingExposure = T.exp * (loc.surface === 'snow' ? 0.82 : 1) * (loc.overcast && tk !== 'night' ? 0.88 - 0.28 * (wx.rain || 0) : 1);
   stars.visible = tk === 'night' && !isFlat();
+  { const on = !!TIMES[timeId()].aurora && !isFlat(); if (on && !northern) scene.add(northern = aurora()); if (northern) northern.visible = on; }
   world.nightU.value = tk === 'night' ? 1 : tk === 'sunset' ? 0.35 : 0;
   nightLevel = tk === 'night' ? 1 : T.el < 0 ? 0.7 : tk === 'sunset' ? 0.25 : wx.snow > 0.8 || wx.rain > 0.8 ? 0.6 : 0;
   if (envRT) envRT.dispose();
@@ -310,8 +319,8 @@ function setStuds() { if (!carMesh || !window.RallyParts) return; const l = LOCA
 function updateHeadlights() {
   if (!carMesh) return;
   const on = lightsSet ?? nightLevel > 0.5;
-  headL[0].intensity = headL[1].intensity = on ? (LOCATIONS[S.loc].surface === 'snow' ? 520 : 1000) : 0;
-  headL[2].intensity = on ? (LOCATIONS[S.loc].surface === 'snow' ? 320 : 650) : 0;
+  headL[0].intensity = headL[1].intensity = on ? (LOCATIONS[S.loc].surface === 'snow' ? 520 : 1000) * club.lamps(CARS[S.car].name) : 0;
+  headL[2].intensity = on ? (LOCATIONS[S.loc].surface === 'snow' ? 320 : 650) * club.lamps(CARS[S.car].name) : 0;
   // the lights stay in the scene with their shadow switched on and only their brightness changes: adding or removing
   // a light, or a shadow, recompiles every shader in view, which was a visible stutter on L or at dusk
   headL[0].visible = headL[1].visible = headL[2].visible = true; headL[0].castShadow = true;
@@ -320,6 +329,7 @@ function updateHeadlights() {
   carMesh.headMat.emissiveIntensity = on ? 3 : 0.25;
 }
 // cars built from a 3D model load their file first; anything chosen meanwhile wins
+const club = new Club(store); let law = null, guns = null, gun = null, accs = null; // what is kept between stages; the police; what fires; what is bolted on
 let spawnTok = 0;
 async function spawnCar() {
   const tok = ++spawnTok, def = CARS[S.car];
@@ -331,9 +341,9 @@ async function spawnCar() {
   }
   if (isKitCar(def) && !kitReady(def)) { if (carMesh) showMsg(`<small>LOADING ${esc(def.name).toUpperCase()}</small>`, 1500); await Promise.race([kitLoad(def), new Promise(r => setTimeout(r, 8000))]); if (tok !== spawnTok) return; }
   if (carMesh) { scene.remove(carMesh.root); disposeObj(carMesh.root); }
-  carDef = def; carCls = classFor(carDef, CLASSES);
+  const own = club.peek(def.name), paint = own.paint; carDef = paint && !fromModel ? { ...def, colors: [paint[0], paint[1], def.colors[2]] } : def; carCls = club.figures(classFor(def, CLASSES), def.name);
   const fwdBias = classModel(carCls.key).fwdBias;
-  carMesh = fromModel ? buildModelCar(carDef, { fwdBias }) : isKitCar(carDef) ? buildKitCar(carDef, { fwdBias }) : isMoreCar(carDef) ? buildMoreCar(carDef, { fwdBias }) : buildCar(carDef, { fwdBias });
+  carMesh = fromModel ? buildModelCar(carDef, { fwdBias }) : isKitCar(carDef) ? buildKitCar(carDef, { fwdBias, paint }) : isMoreCar(carDef) ? buildMoreCar(carDef, { fwdBias }) : buildCar(carDef, { fwdBias });
   // light versions: the whole body becomes one mesh per material, tiny parts left out; the wheels still turn and steer
   if (S.liteCars && window.RallyLife) {
     const vis = () => { let n = 0; carMesh.root.traverse(o => { if (!o.isMesh) return; for (let p = o; p; p = p.parent) if (!p.visible) return; n++; }); return n; }, before = vis(), L = window.RallyLife.liteVehicle;
@@ -341,8 +351,9 @@ async function spawnCar() {
     for (const w of carMesh.wheels) { if (w.spin) L(THREE, w.spin, () => false, 0.03); if (w.pivot) L(THREE, w.pivot, (o) => o === w.spin, 0.03); }
     carMesh.lite = { before, after: vis() };
   }
-  scene.add(carMesh.root);
-  veh = new Vehicle(carDef, carCls, carMesh.dims);
+  scene.add(carMesh.root); if (guns) { guns.dispose(); guns = null; }
+  accs = fitAccessories(carMesh, own.acc, carDef.colors[1]); gun = gunOf(carMesh, (kitSpec(def.kit) || {}).weapon, own.gun);
+  veh = new Vehicle(carDef, carCls, carMesh.dims); club.fit(veh, def.name, stageKinds());
   veh.pitchMul = carCls.pitch || 1;
   if (audio.ctx) audio.setEngine(carCls.sound, carCls);
   const d = carMesh.dims;
@@ -352,7 +363,7 @@ async function spawnCar() {
     l.target.position.set(x * 0.6, k === 2 ? -1.6 : -1.2, d.frontZ + 30);
     carMesh.root.add(l, l.target);
   });
-  updateHeadlights(); cutOn = false; setStuds(); mudSetup(); try { liteLabel(); } catch (e) { /* the menu isn't built yet */ }
+  updateHeadlights(); renderGarage(); cutOn = false; setStuds(); mudSetup(); try { liteLabel(); } catch (e) { /* the menu isn't built yet */ }
   if (world.T) placeAtStart();
 }
 // mud (or slush) that builds up on the bodywork over a stage: the paint fades towards the colour of the road
@@ -400,6 +411,7 @@ function syncCar(dt, steerVis) {
     m.spin.rotation.x = w.spin;
   }
   if (carMesh.steer) { carMesh.steer((steerVis ?? veh.steerAngle) * 2.6); if ((dashT -= dt) <= 0) { dashT = 0.08; const v = Math.abs(veh.speed); carMesh.dash(String(Math.round(v * (S.units === 'mph' ? 2.237 : 3.6))), veh.gear < 0 || veh.speed < -0.5 ? 'R' : String(veh.gear), clamp((veh.rpm || 0) / (veh.redline || 8000), 0, 1)); } }
+  if (accs) accs.update(clockT);
   if (carMesh.pose) carMesh.pose(veh, dt, steerVis ?? veh.steerAngle);
   carMesh.tailMat.emissiveIntensity = veh.brakeIn > 0.1 ? 4 : nightLevel > 0.5 ? 1.4 : 0.5;
 }
@@ -450,6 +462,7 @@ async function wvStage() {
   return r;
 }
 const stageSeed = () => isWVI() ? (hashStr('wvi:' + S.stage) % 90000) + 10000 : fixedSet() ? (hashStr(realKey() + ':' + S.county + ':' + S.stage) % 90000) + 10000 : S.seed != null ? S.seed : (hashStr(LOCATIONS[S.loc].id + ':' + S.stage) % 90000) + 10000;
+const fullStage = () => { const n = LOCATIONS[S.loc].name, s = stageName(); return s.startsWith(n) ? s.replace(': ', ' · ') : `${n} · ${s}`; };
 const stageName = () => isWVI() ? (WVI ? WVI[S.stage]?.name ?? '' : 'Interstate') : fixedSet() ? (WV ? `${LOCATIONS[S.loc].kit ? LOCATIONS[S.loc].name : WV[S.county].county}: ${WV[S.county].stages[S.stage]?.name ?? ''}` : LOCATIONS[S.loc].name) : S.seed != null ? `Stage ${S.seed}` : LOCATIONS[S.loc].stages[S.stage];
 const stageKey = () => isWVI() ? `wvi-${S.stage}` : fixedSet() ? `${realKey()}-${S.county}-${S.stage}` : LOCATIONS[S.loc].id + '-' + stageSeed();
 let building = false, pending = false, stageRec = null, xStages = 0;
@@ -467,11 +480,12 @@ async function loadStage() {
   }
   stageTod = sr && sr.tod ? sr.tod : null; stageRec = sr;
   if (loc.kit) loc = { ...loc, real: false }; // a rally's fixed stages are dressed like its generated ones
+  if (sr && sr.kit && S.scenery !== 'apex') { const K = (await kitScenes())[sr.kit]; if (K) loc = sceneLoc(loc, K); } // the scenery the stage had in its own game
   loc = seasonLoc(loc);
   // the real shape of the land, where the road knows where it is
   const relief = sr ? await reliefFor(sr, route, { live: S.hills !== false, onText: (t) => { $('genTxt').textContent = t; if (!booted) bootProg(0.2, t); } }).catch((e) => { console.warn('real hills failed', e); return null; }) : null;
   if (!sr) reliefState.last = 'none';
-  await world.build({ loc, seed: stageSeed(), quality: Q, route, relief }, (p, t) => { $('genBar').style.width = (p * 100) + '%'; $('genTxt').textContent = t; if (!booted) bootProg(0.25 + p * 0.7, t); });
+  await world.build({ loc, seed: stageSeed(), quality: Q, route, relief, detail: sr && S.detail !== false ? sr.det : null }, (p, t) => { $('genBar').style.width = (p * 100) + '%'; $('genTxt').textContent = t; if (!booted) bootProg(0.25 + p * 0.7, t); });
   if (pending) { pending = false; building = false; return loadStage(); }
   { const k = reliefState.last, el = $('hillCredit'); if (el) el.textContent = k === 'live' ? 'The hills are the real ones too, from public elevation tiles. Scenery and traffic are generated.' : k === 'baked' ? "The hills are the real ones too, from the road's own file. Scenery and traffic are generated." : 'Hills, scenery and traffic are generated.'; }
   $('gpuInfo').textContent = world.gpu && world.gpu.ok
@@ -506,7 +520,7 @@ const input = {
     const k = this.keys, t = this.touch;
     let left = k.has('ArrowLeft') || k.has('KeyA') || t.left, right = k.has('ArrowRight') || k.has('KeyD') || t.right;
     let up = k.has('ArrowUp') || k.has('KeyW') || t.gas, down = k.has('ArrowDown') || k.has('KeyS') || t.brake;
-    let hb = k.has('Space') || t.hb;
+    let hb = k.has('Space') || t.hb, fire = k.has('KeyG') || t.fire;
     let gs = 0, gt = 0, gb = 0, ga = false;
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     for (const p of pads) {
@@ -531,7 +545,7 @@ const input = {
         if (btn(3)) { this.yT = (this.yT || 0) + dt; if (this.yT > 0.7 && !this.yDone) { this.yDone = true; firstView(); } } else { this.yT = 0; this.yDone = false; }
         this.camX = dz(p.axes[2] || 0); this.camY = dz(p.axes[3] || 0); // right stick: move the camera
         this.lookBack = btn(11);                                 // click right stick: look back
-        if (pressed(5)) onKey('KeyL');                           // RB: headlights
+        if (guns) { if (btn(5)) fire = true; } else if (pressed(5)) onKey('KeyL'); // RB: headlights, or fire if there is something to fire
         if (pressed(4)) onKey('KeyI');                           // LB: wipers
         if (pressed(12)) stepCam(1);                             // D-pad up: next view
         if (pressed(13)) stepCam(-1);                            // D-pad down: previous view
@@ -555,7 +569,7 @@ const input = {
     const thrT = Math.max(up ? 1 : 0, gt), brkT = Math.max(down ? 1 : 0, gb);
     this.throttle += clamp(thrT - this.throttle, -dt * 8, dt * 6);
     this.brake += clamp(brkT - this.brake, -dt * 10, dt * 8);
-    this.hb = hb;
+    this.hb = hb; this.fire = !!fire;
   },
 };
 addEventListener('keydown', e => {
@@ -577,6 +591,7 @@ for (const b of document.querySelectorAll('#touch button')) {
 let padSeen = false, padFocus = null;
 const padNav = { dir: null, t: 0 };
 function padUI() {
+  if (!$('sheet').hidden) return $('sheet');
   if (!$('results').hidden) return $('results');
   if (!$('pause').hidden) return $('pause');
   if (state === 'menu' && !$('menu').hidden) return $('menu');
@@ -656,6 +671,8 @@ function padMenu(p, root, pressed, dt) {
   } else if (root.id === 'pause') {
     if (pressed(1) && pauseSet) pauseSettings(false);
     else if (pressed(1) || pressed(9)) { padSetFocus(null); setPaused(false); }
+  } else if (root.id === 'sheet') {
+    if (pressed(1) || pressed(9)) { padSetFocus(null); closeSheet(); }
   } else if (root.id === 'results') {
     if (pressed(9)) { padSetFocus(null); $('rRetry').click(); }
     if (pressed(1)) { padSetFocus(null); $('rMenu').click(); }
@@ -733,6 +750,11 @@ const rig = {
         camera.position.copy(this.trk.pos); camera.lookAt(p.x, p.y + 0.3, p.z);
         fov = clamp(2 * Math.atan(spec.zoom / camera.position.distanceTo(p)) * 180 / Math.PI, 6, 60);
         break;
+      }
+      case 'kit': { // the other games' views (kit/views.js)
+        const D = veh.dims, s = { x: p.x, y: p.y - D.cogH, z: p.z, yaw: yawCar, v: sp, L: D.L, W: D.W, H: D.H }, ground = (x, z) => world.height(x, z), road = (m, lat) => { const at = clamp(world.along(p.x, p.z, carIdx) / 2 + m / 2, 1, world.n - 3), i = Math.floor(at), u = at - i, h = world.HD[i], x = lerp(world.X[i], world.X[i + 1], u) - Math.cos(h) * (lat || 0), z = lerp(world.Z[i], world.Z[i + 1], u) + Math.sin(h) * (lat || 0); return [x, world.surfaceY(x, z, i), z]; };
+        fov = spec.film ? filmView(spec.film, camera, s, this.init ? dt : 1, ground, road) : window.RallyKit.flyView(spec.v, camera, s, this.init ? dt : 1, ground, road); camera.up.set(0, 1, 0); this.pos.copy(camera.position);
+        this.init = true; this.setFov(fov); return;
       }
       default: { // onboard mounts, rigid to the body
         let mq = this.mountQ.get(spec);
@@ -825,8 +847,9 @@ function startRace() {
   placeAtStart();
   race = { t: 0, pen: 0, splits: [], top: 0, s: world.startS - 10, resets: 0 };
   rec = []; recT = 0; noteIdx = 0; finT = 0; flipT = 0;
-  field = null; $('hPos').hidden = true; posT = 0;
-  if (S.level !== 'off' || champ) try { const par = parTimes(world, carCls, carDef, (wxNow().grip || 1) * (world.loc.wet || (wxNow().rain || 0) > 0.2 ? 0.95 : 1)); field = makeField(par, world, champ ? champ.level : S.level, stageSeed() + (champ ? champ.seed : 0)); race.par = par.total; $('hPos').hidden = false; $('hPos').textContent = ''; } catch (e) { console.warn('rivals', e); }
+  field = null; $('hPos').hidden = true; posT = 0; clearDuty(); club.fit(veh, CARS[S.car].name, stageKinds());
+  const stock = classFor(CARS[S.car], CLASSES); // rivals and par go by the vehicle as it left the factory
+  if (S.level !== 'off' || champ) try { const par = parTimes(world, stock, CARS[S.car], (wxNow().grip || 1) * (world.loc.wet || (wxNow().rain || 0) > 0.2 ? 0.95 : 1)); field = makeField(par, world, champ ? champ.level : S.level, stageSeed() + (champ ? champ.seed : 0)); race.par = par.total; $('hPos').hidden = false; $('hPos').textContent = ''; } catch (e) { console.warn('rivals', e); }
   const b = bestFor(stageKey());
   ghost = b && b.g ? b : null;
   if (ghost) {
@@ -839,11 +862,12 @@ function startRace() {
     ghostMesh.root.visible = true;
   } else if (ghostMesh) ghostMesh.root.visible = false;
   $('hGhost').style.display = ghost ? 'block' : 'none';
-  $('hStage').textContent = `${LOCATIONS[S.loc].name} · ${stageName()}`;
+  $('hStage').textContent = `${fullStage()}`;
   $('hDelta').textContent = ''; $('hNotes').innerHTML = ''; lastNotesKey = '';
   for (const u of $('hProg').querySelectorAll('u')) u.remove();
   for (const s of world.splits) { const u = document.createElement('u'); u.style.left = ((s - world.startS) / (world.finishS - world.startS) * 100) + '%'; $('hProg').appendChild(u); }
   $('hHint').textContent = isTouch ? '' : 'Space handbrake · V camera · 0 first view · [ ] style · T 2D / 3D · R reset · Esc pause';
+  setUpDuty();
   rig.init = false; flat.reset(); state = 'countdown'; cdT = 3.6; lastBeep = 4;
   // the first time a stage is driven, a camera flies down the opening stretch towards the start before the countdown
   flyT = 0; if (!isFlat() && lastFly !== stageKey()) { lastFly = stageKey(); flyT = 4.2; cdT += flyT; } paused = false;
@@ -864,14 +888,15 @@ function finishRace() {
     for (let k = 0; k < rec.length; k += 11 * 2) for (let j = 0; j < 11; j++) g.push(Math.round(rec[k + j] * 100) / 100);
     saveBest(key, { t: total, splits: race.splits, car: S.car, g, rate: 10 });
   }
+  if (law) law.finish();
   champLast = null; if (champ && field) { champLast = record(champ, field, total); champLast.points = pointsTable(champ); store.set('season', champ); }
   setTimeout(showResults, 2600);
 }
 function showResults() {
   if (state !== 'finished') return;
-  state = 'results';
+  state = 'results'; settle(); if (race.busted) { bustedResults(); return; }
   const r = race, b = r.best;
-  $('resStage').textContent = `${LOCATIONS[S.loc].name} · ${stageName()} · ${CARS[S.car].name}`;
+  $('resStage').textContent = `${fullStage()} · ${CARS[S.car].name}`;
   $('resTime').textContent = fmt(r.total);
   $('resDelta').innerHTML = !b ? '<span class="good">First time on this stage</span>' : r.isBest ? `<span class="good">New stage record ${fmtD(r.total - b.t)}</span>` : `<span class="bad">${fmtD(r.total - b.t)} off your best ${fmt(b.t)}</span>`;
   const rows = [];
@@ -885,10 +910,12 @@ function showResults() {
   if (field) { const rows2 = stageRows(r.total), me = rows2.find(x => x.id === 'me'); tabs.push(['Stage', timeBoard(rows2)]); title = me.p === 1 ? 'Stage win' : `P${me.p} on this stage`; }
   if (champLast) { const L = champLast, me = L.rally.find(x => x.id === 'me'); tabs.push([L.ended ? 'Rally result' : 'Rally so far', timeBoard(L.rally)]); tabs.push(['Championship', board(L.points, x => x.pts + ' pts')]); if (L.ended) title = me.p === 1 ? `You won ${LOCATIONS[S.loc].name}` : `P${me.p} in ${LOCATIONS[S.loc].name}`; if (champ.done) { const c = L.points.find(x => x.id === 'me'); title = c.p === 1 ? 'You are the champion' : `P${c.p} in the championship`; } }
   $('resTitle').textContent = title; let at = champLast ? (champ.done ? 2 : 1) : 0;
-  const draw = () => { $('resTabs').innerHTML = tabs.length > 1 ? tabs.map(([n], i) => `<button class="chip${i === at ? ' on' : ''}" data-i="${i}">${n}</button>`).join('') : ''; $('resBoard').innerHTML = tabs[at] ? tabs[at][1] : ''; const mine = $('resBoard').querySelector('.me'); if (mine) $('resBoard').scrollTop = Math.max(0, mine.offsetTop - $('resBoard').clientHeight / 2); };
+  const draw = () => { $('resTabs').innerHTML = tabs.length > 1 ? tabs.map(([n], i) => `<button class="chip${i === at ? ' on' : ''}" data-i="${i}">${n}</button>`).join('') : ''; $('resBoard').innerHTML = tabs[at] ? tabs[at][1] : ''; const mine = $('resBoard').querySelector('.me'); $('resBoard').scrollTop = 0; if (mine && !mine.closest('.bill')) $('resBoard').scrollTop = Math.max(0, mine.offsetTop - $('resBoard').clientHeight / 2); };
   $('resTabs').onclick = (e) => { const b2 = e.target.closest('button'); if (b2) { at = +b2.dataset.i; draw(); } }; draw();
   $('rRetry').hidden = !!champLast; $('rNext').className = champLast ? 'go' : 'ghostbtn'; $('rNext').textContent = !champLast ? 'Next stage' : champ.done ? 'Season finished' : champLast.ended ? 'Next rally' : 'Next stage';
   $('results').hidden = false; $('touch').hidden = true;
+  if (race.charges) { tabs.push(['Charges', race.charges]); if (law) title = 'Clean getaway'; $('resTitle').textContent = title; at = champLast ? at : tabs.length - 1; draw(); }
+  $('rPoster').hidden = !race.bill; $('rPoster').textContent = 'Wanted poster'; $('resExtra').innerHTML = race.extra || ''; $('results').querySelector('.card').scrollTop = 0;
   renderStageList();
 }
 const spdText = v => S.units === 'mph' ? Math.round(v * 2.237) + ' mph' : Math.round(v * 3.6) + ' km/h';
@@ -901,10 +928,11 @@ function resetCar(pen = 5) {
   ip.prevP.copy(veh.pos); ip.prevQ.copy(veh.q); acc = 0;
   carIdx = i; flipT = 0;
   for (let w = 0; w < 4; w++) skids.lift(w);
-  if (race && state === 'race' && pen) { race.pen += pen; race.resets++; showMsg(`+${pen}s<small>RESET</small>`, 1200); }
+  if (race && state === 'race' && pen) { race.pen += pen; race.resets++; if (law) law.reset(); showMsg(`+${pen}s<small>RESET</small>`, 1200); }
 }
 
 function toMenu() {
+  clearDuty();
   tyreT = 0;
   if (pauseSet) pauseSettings(false);
   state = 'menu'; paused = false; photo = false;
@@ -1023,7 +1051,7 @@ function changeTyre() {
   if (!w) { showMsg('<small>NO PUNCTURE</small>', 900); return; }
   if (veh.spares <= 0) { showMsg('<small>NO SPARE TYRES LEFT</small>', 1400); return; }
   if (Math.abs(veh.speed) > 2) { showMsg('<small>STOP TO CHANGE THE TYRE</small>', 1200); return; }
-  tyreT = 8;
+  tyreT = club.crew.tyre || 8;
 }
 const tyreName = w => `${w.front ? 'front' : 'rear'} ${w.left ? 'left' : 'right'}`;
 function tyreTick(dt) {
@@ -1081,6 +1109,7 @@ function turnCamera(dt) {
   const g = world.height(camera.position.x, camera.position.z) + 0.35; if (camera.position.y < g) camera.position.y = g;
 }
 function onKey(code) {
+  if (!$('sheet').hidden) { if (code === 'Escape' || code === 'KeyP') closeSheet(); return; }
   if (code === 'Escape' || code === 'KeyP') {
     if (photo) { photo = false; $('photoHint').hidden = true; $('pause').hidden = false; $('hud').classList.toggle('off', hudOff); return; }
     if (state === 'replay') { endReplay(); return; }
@@ -1103,6 +1132,88 @@ function onKey(code) {
   if (code === 'KeyF') { const f = $('hFps'); f.hidden = !f.hidden; }
   if (code === 'Enter' && state === 'menu' && !building) startRace();
 }
+
+// ---------------- the police, weapons, garage, warrants, quilt and postcards (from the other rally games) ----------------
+// what the stage is like, for the teams' perks
+function stageKinds() {
+  const l = world.loc || LOCATIONS[S.loc], w = wxNow(), k = new Set([l.surface]), bio = l.kitScene && l.kitScene.bio; if (l.wet || (w.rain || 0) > 0.2) k.add('wet'); if (timeKey() === 'night') k.add('night'); if (bio ? ['desert', 'savanna'].includes(bio) : ((l.trees || {}).density ?? 1) < 0.25 && l.surface !== 'snow') k.add('desert'); return k;
+}
+const placeName = () => { const l = LOCATIONS[S.loc]; return l.id === 'wva' && WV && WV[S.county] ? WV[S.county].county + ' County' : l.name; };
+const theCar = (n) => n.replace(/ \((19|20)\d\d\)$/, '');
+function clearDuty() { if (law) { law.dispose(); law = null; } if (guns) { guns.dispose(); guns = null; } input.fire = false; document.body.classList.remove('law'); $('tF').hidden = true; }
+function setUpDuty() {
+  const name = theCar(CARS[S.car].name), on = PATROL[S.law] && !champ;
+  if (on) try { law = new Law({ scene, world, veh, race, level: S.law, small: veh.dims.L < 2.35 || veh.dims.W < 1.05, cls: carCls, name, audio, msg: showMsg, spd: spdText, night: () => nightLevel, still: matchMedia('(prefers-reduced-motion:reduce)').matches, el: $, mini: () => mini, onBust: bust }); document.body.classList.add('law'); } catch (e) { console.error('police', e); law = null; }
+  else if (gun) { guns = new Guns({ scene, world, veh, gun, audio, el: $('hGun'), onHit: (n, all) => { audio.beep(980, 0.07); if (n === all) showMsg('<small>EVERY BOARD IS DOWN</small>', 1600); } }); $('tF').hidden = false; }
+}
+function bust() { state = 'finished'; finT = 0; race.busted = true; race.total = race.t + race.pen; showMsg('BUSTED<small>THEY READ YOU THE LIST</small>', 2500); setTimeout(showResults, 2700); }
+const chargeTable = (l, last) => `<table class="board bill">${l.map((c) => `<tr><td><b>${esc(c[0])}</b><small>${esc(c[1])}</small></td><td class="v">${c[2].toLocaleString('en-US')}</td></tr>`).join('')}<tr class="me"><td>${last}</td><td class="v">${race.bill.total.toLocaleString('en-US')} cr</td></tr></table>`;
+// what the stage paid: by place, by the police, and by the quilt. Worked out once for each run
+function settle() {
+  if (race.paid) return; race.paid = true; const name = CARS[S.car].name, km = (world.finishS - world.startS) / 1000, clean = !race.resets && veh.damage < 0.05, lines = []; let p = 0; const line = (t, v) => lines.push(`<div><span>${t}</span><b>${v}</b></div>`);
+  if (!race.busted) { p = field ? stageRows(race.total).find((x) => x.id === 'me').p : 0; const pay = club.stagePay(name, p, clean); club.pay(pay); club.logStage(name, km, race.top, p === 1); line(`Stage pay${p ? `, place ${p}` : ''}${clean ? ', clean run' : ''}`, '+' + cr(pay)); if (guns) { const b = guns.hits * 15 + (guns.hits === guns.tg.length ? 200 : 0); if (b) { club.pay(b); line(`Target boards, ${guns.hits} of ${guns.tg.length}`, '+' + cr(b)); } } }
+  if (law) {
+    const away = !race.busted, l = law.charges(stageName()), total = law.total(l), L = LOCATIONS[S.loc], n0 = club.wanted, q = club.book({ id: L.id, place: L.name, stage: stageName(), car: theCar(name), total, away, heat: law.heat, pic: stageRec && stageRec.pic }), n = club.wanted; race.bill = { list: l, total, away, place: placeName(), name: theCar(name) };
+    race.charges = chargeTable(l, away ? 'Price on your head' : 'Would have been'); const r1 = rankOf(n), said = away ? (q.first ? `You are now wanted in ${L.name}. That makes ${n} of ${LOCATIONS.length} places${rankOf(n0) !== r1 ? `, and they have started calling you “${r1}”` : ''}.` : q.better ? `The price on your head in ${L.name} just went up.` : `They wanted you more last time: ${cr(q.had.r)} in ${L.name}.`) : 'They took their tow fee and let the vehicle go. No warrant this time.';
+    line(away ? 'Price on your head' : 'Tow fee', away ? '+' + cr(total) : '−' + cr(q.tow)); race.said = said;
+  }
+  if (!race.busted && LOCATIONS[S.loc].id === 'wva' && fixedSet() && WV) { const co = WV[S.county].county, q = club.sew(co, S.county + '-' + S.stage, p === 1 ? 2 : p && p <= 3 ? 1 : 0, 55); if (q.first) { line(`${co} County is sewn into the quilt, ${q.n} of 55`, '+' + cr(q.paid)); race.patch = co; } }
+  club.save(); line('In the bank', cr(club.S.bank)); race.extra = (race.said ? `<p class="said">${esc(race.said)}</p>` : '') + `<div class="patch" id="resPatch"></div><div class="pay">${lines.join('')}</div>`;
+  if (race.patch) quiltData().then((W) => { const e = $('resPatch'); if (W && W.c[race.patch] && e) e.innerHTML = quiltSVG(W, {}, race.patch); });
+}
+function bustedResults() {
+  $('resTitle').textContent = 'Busted'; $('resStage').textContent = `${fullStage()} · ${CARS[S.car].name}`; $('resTime').textContent = '–'; $('resDelta').innerHTML = `<span class="bad">Stopped after ${fmt(race.t)}. The time does not count.</span>`; $('resTabs').innerHTML = ''; $('resTabs').onclick = null; $('resBoard').innerHTML = race.charges; $('resBoard').scrollTop = 0;
+  $('resRows').innerHTML = [['Top speed', spdText(race.top)], ['Police cars', law ? law.n.units : 0], ['Heat', law ? Math.floor(law.heat) + ' of 5' : 0]].map(([a, c]) => `<div><span>${a}</span><span>${c}</span></div>`).join(''); $('resExtra').innerHTML = race.extra; $('rPoster').hidden = false; $('rPoster').textContent = 'Print the mugshot'; $('rRetry').hidden = false; $('rNext').className = 'ghostbtn'; $('rNext').textContent = 'Next stage'; champLast = null; $('results').hidden = false; $('touch').hidden = true;
+}
+
+// ---- one page over everything else
+let sheetClick = null, sheetURL = null;
+function openSheet(title, html, cls, click) { $('sheetT').textContent = title; $('sheetB').innerHTML = html; $('sheet').className = 'modal ' + (cls || ''); sheetClick = click || null; $('sheet').hidden = false; $('sheet').querySelector('.card').scrollTop = 0; padSetFocus(padSeen ? $('sheetX') : null); }
+function closeSheet() { $('sheet').hidden = true; $('sheetB').innerHTML = ''; sheetClick = null; if (sheetURL) { URL.revokeObjectURL(sheetURL); sheetURL = null; } }
+$('sheetX').onclick = closeSheet; $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) { closeSheet(); return; } const b = e.target.closest('button, [data-co]'); if (b && sheetClick) sheetClick(b); });
+function goStage(loc, county, stage) { const prev = S.loc; if (loc !== prev) { S.loc = loc; useReal(prev); } S.county = county ?? S.county; S.stage = stage ?? 0; S.seed = null; saveSettings(); $('tabs').querySelector('[data-tab="stage"]').click(); renderMenu(); renderSelInfo(); scheduleLoad(); }
+
+// ---- the wall of warrants
+function openWall() {
+  const n = club.wanted, B = club.S.law, nx = nextRank(n), all = LOCATIONS.length;
+  openSheet('Warrants', `<p class="sub">${n ? `${rankOf(n)}. Wanted in ${n} of ${all} places, ${cr(B.owed)} in all.${nx ? ` ${nx[0] - n} more and they call you “${nx[1]}”.` : ''}` : `Turn the police on, then outrun them to the finish on any stage, and that place puts out a warrant. There are ${all}.`}</p><div class="wall">${LOCATIONS.map((l, i) => { const w = B.w[l.id]; return `<button class="wt${w ? ' yes' : ''}" data-l="${i}">${w ? `<b>Wanted</b>${w.pic ? `<img src="stages/${w.pic}.webp" alt="" loading="lazy">` : `<i style="background:${l.road.base}"></i>`}<span>${esc(l.name)}</span><em>${cr(w.r)}</em><small>${esc(w.car)}</small>` : `<span>${esc(l.name)}</span><small>No warrant yet</small>`}</button>`; }).join('')}</div>`, 'wide', (b) => { if (!b.dataset.l) return; if (!PATROL[S.law]) S.law = 'rookie'; closeSheet(); goStage(+b.dataset.l, null, 0); });
+}
+// ---- the county quilt
+let quiltW = null; const quiltData = async () => { if (!quiltW) try { quiltW = await (await fetch('data/wvquilt.json')).json(); } catch (e) { return null; } return quiltW; };
+async function openQuilt(co) {
+  const W = await quiltData(), at = LOCATIONS.findIndex((l) => l.id === 'wva'), idx = REAL.wv; if (!W || !idx) { showMsg('<small>THE QUILT NEEDS WEST VIRGINIA’S ROADS</small>', 1600); return; } const Q = club.S.quilt, n = Object.keys(Q).length;
+  const side = () => { if (!co) return `<p>${n === 55 ? 'Every county is sewn. The whole quilt is yours.' : n ? `${55 - n} to go. A ring on a patch is a podium, a gold one is a win.` : 'Finish any real road in a West Virginia county and its patch is sewn into the quilt. The first road in each one pays 250 credits, and the last county 10,000.'}</p>${n < 55 ? '<button class="go" data-next="1">Find me the next patch</button>' : ''}<p class="hint">Or pick a county on the map.</p>`; const k = idx.findIndex((c) => c.county === co), q = Q[co], G = idx[k]; return `<h3>${esc(co)} County</h3><p>${q ? `Sewn in on ${new Date(q.d).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}. ${q.roads.length} of ${G.stages.length} roads driven.` : `Not sewn yet. Finish any of its ${G.stages.length} roads.`}</p><div class="stages">${G.stages.map((s, i) => `<button class="stg" data-road="${i}" data-k="${k}">${s.pic ? `<img class="pic" src="stages/${s.pic}.webp" alt="" loading="lazy">` : ''}<span class="t">${esc(s.name)}<br><small style="color:var(--dim);font-weight:400">${s.near ? 'near ' + esc(s.near) + ' · ' : ''}${s.surface}</small></span><span class="m">${q && q.roads.includes(k + '-' + i) ? 'Driven' : s.km.toFixed(1) + ' km'}</span></button>`).join('')}</div>`; };
+  openSheet('The county quilt', `<p class="sub">${n} of 55 counties sewn</p><div class="quiltp"><div class="qmap">${quiltSVG(W, Q)}</div><div class="qside"></div></div>`, 'wide', (b) => { if (b.dataset.next) { const l = Object.keys(W.c).filter((c) => !Q[c]); co = l[Math.floor(Math.random() * l.length)]; draw(); } else if (b.dataset.road) { closeSheet(); goStage(at, +b.dataset.k, +b.dataset.road); } else if (b.dataset.co) { co = b.dataset.co === co ? null : b.dataset.co; draw(); } });
+  const draw = () => { $('sheetB').querySelector('.qside').innerHTML = side(); for (const e of $('sheetB').querySelectorAll('.co')) e.classList.toggle('pick', e.dataset.co === co); $('sheetB').querySelector('.qside').scrollTop = 0; }; draw();
+}
+// ---- pictures: the vehicle where it stands, on a poster or a postcard
+function snapCar(w, h, side = 0.62, free = false) {
+  const keep = [camera.position.clone(), camera.quaternion.clone(), camera.fov, camera.aspect], D = veh.dims, off = []; camera.clearViewOffset();
+  if (!free) { const f = veh.fwdFlat, a = Math.atan2(f.x, f.z) + side, m = Math.max(D.L, D.W * 1.6), d = 1.9 + m * 1.45; camera.up.set(0, 1, 0); camera.position.set(veh.pos.x + Math.sin(a) * d, veh.pos.y + 0.35 + m * 0.2, veh.pos.z + Math.cos(a) * d); const g = world.height(camera.position.x, camera.position.z) + 0.5; if (camera.position.y < g) camera.position.y = g; camera.lookAt(veh.pos.x, veh.pos.y + D.H * 0.12, veh.pos.z); camera.fov = 40; }
+  if (law) { for (const o of [law.heli.beam, law.heli.pool]) if (o.visible) off.push(o); if (!free) { const near = camera.position.distanceTo(veh.pos); for (const c of [...law.cops, ...law.wall]) if (c.root.visible && c.root.position.distanceTo(camera.position) < near + 0.6) off.push(c.root); } for (const o of off) o.visible = false; }
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld(); world.update(clockT, camera); carMesh.root.visible = true; pipeline.render(); const src = renderer.domElement, c = document.createElement('canvas'); c.width = w; c.height = h; const k = Math.max(w / src.width, h / src.height), sw = w / k, sh = h / k; c.getContext('2d').drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, w, h);
+  for (const o of off) o.visible = true; camera.position.copy(keep[0]); camera.quaternion.copy(keep[1]); camera.fov = keep[2]; camera.aspect = keep[3]; camera.updateProjectionMatrix(); return c;
+}
+const fileName = (t) => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function showPicture(title, c, name, cls) { c.toBlob((b) => { if (!b) { showMsg('<small>THE PICTURE DID NOT COME OUT</small>', 1500); return; } const u = URL.createObjectURL(b); openSheet(title, `<img class="shot" src="${u}" alt="${esc(title)}"><div class="btns"><a class="go" download="${name}.jpg" href="${u}">Save the picture</a></div>`, cls); sheetURL = u; }, 'image/jpeg', 0.92); }
+function openPoster() { const b = race && race.bill; if (!b) return; showPicture(b.away ? 'Wanted poster' : 'Mugshot', poster({ photo: snapCar(876, 560), place: b.place, charges: b.list, total: b.total, away: b.away, name: b.name, date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) }), `${b.away ? 'wanted' : 'busted'}-in-${fileName(b.place)}`, 'tall'); }
+function postcard(free) {
+  const W = 1800, H = 1200, B = 54, iw = W - B * 2, ih = H - B - 132, c = document.createElement('canvas'), x = c.getContext('2d'), l = LOCATIONS[S.loc]; c.width = W; c.height = H; x.fillStyle = '#f3efe4'; x.fillRect(0, 0, W, H); x.drawImage(snapCar(iw, ih, Math.PI - 0.7, free), B, B); const g = x.createLinearGradient(0, B + ih * 0.45, 0, B + ih); g.addColorStop(0, 'rgba(10,14,20,0)'); g.addColorStop(1, 'rgba(10,14,20,.72)'); x.fillStyle = g; x.fillRect(B, B, iw, ih);
+  const font = (w, px) => { x.font = `${w} ${px}px "Barlow Condensed", "Arial Narrow", sans-serif`; }, big = placeName().toUpperCase(), lap = B + ih - 46; let px = 250; font(800, px); px = Math.min(px, px * (iw - 130) / x.measureText(big).width); font(800, px); x.fillStyle = '#16181c'; for (let i = 9; i > 0; i--) x.fillText(big, B + 62 + i, lap + i); x.fillStyle = '#ffb21a'; x.fillText(big, B + 62, lap); font(600, 60); x.fillStyle = '#fff'; x.fillText('Greetings from', B + 68, lap - px * 0.78 - 20);
+  font(600, 40); x.fillStyle = '#16181c'; const road = stageName().replace(/^[^:]+: /, '') + (stageRec && stageRec.near && !l.kit ? ', near ' + stageRec.near : '') + (l.id === 'wva' ? ', West Virginia' : ''); x.fillText(road, B + 4, H - 62, iw * 0.72); x.textAlign = 'right'; font(600, 32); x.fillStyle = '#5a5c60'; x.fillText('Apex Rally X', W - B - 4, H - 62); showPicture('Postcard', c, 'postcard-' + fileName(big));
+}
+$('rPoster').onclick = () => openPoster(); $('rCard').onclick = () => postcard(false); $('pCard').onclick = () => postcard(false); $('photoCard').onclick = () => postcard(true);
+
+// ---- the stage tab's police and collections, and the garage tab
+function renderDuty() {
+  $('lawRow').innerHTML = [['off', 'No police'], ...Object.entries(PATROL)].map(([k, t]) => `<button class="chip${(PATROL[S.law] ? S.law : 'off') === k ? ' on' : ''}" data-v="${k}">${t}</button>`).join('');
+  $('wallBtn').textContent = `Warrants: ${club.wanted} of ${LOCATIONS.length}`; $('quiltBtn').textContent = `County quilt: ${Object.keys(club.S.quilt).length} of 55`;
+}
+$('lawRow').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.law = b.dataset.v; saveSettings(); renderDuty(); });
+$('wallBtn').onclick = openWall; $('quiltBtn').onclick = () => openQuilt();
+const garageInfo = () => { const def = CARS[S.car]; return { stock: def.colors.slice(0, 2), paintable: !isModelCar(def) && !isMoreCar(def), own: (kitSpec(def.kit) || {}).weapon && kitSpec(def.kit).weapon !== 'none' ? kitSpec(def.kit).weapon : '', weapons: WEAPONS }; };
+function renderGarage() { if ($('tab-garage').hidden) return; const def = CARS[S.car]; $('garageBody').innerHTML = club.html(def, classFor(def, CLASSES), garageInfo()); }
+$('garageBody').addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; const sel = Object.entries(b.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join(''), r = club.click(b, CARS[S.car], garageInfo()); if (!r) return; audio.beep(620, 0.06); await spawnCar(); renderGarage(); renderStats(); if (padSeen) { const again = $('garageBody').querySelector('button' + sel); if (again && !again.disabled) padSetFocus(again); } });
 
 // ---------------- ghost & replay ----------------
 function samplePose(data, rate, t, out) {
@@ -1167,7 +1278,7 @@ function noteSVG(nt) {
   return `<svg viewBox="0 0 100 100"><path d="M${sx} 92 L${sx} ${cy} A${R} ${R} 0 0 ${L ? 0 : 1} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${tip[0].toFixed(1)} ${tip[1].toFixed(1)} L${b1[0].toFixed(1)} ${b1[1].toFixed(1)} L${b2[0].toFixed(1)} ${b2[1].toFixed(1)} Z" fill="${col}"/></svg>`;
 }
 function updateNotes(s, speed) {
-  const notes = world.notes, lead = Math.max(75, speed * 3 + 35) * (S.snd.notes === 'early' ? 1.35 : S.snd.notes === 'late' ? 0.7 : 1);
+  const notes = world.notes, lead = Math.max(75, speed * 3 + 35) * (S.snd.notes === 'early' ? 1.35 : S.snd.notes === 'late' ? 0.7 : 1) * (club.crew.lead || 1);
   while (noteIdx < notes.length && notes[noteIdx].s - s < lead) { const nt = notes[noteIdx++]; if (nt.s > s - 10) audio.say(nt.text); }
   const show = [];
   for (let k = 0; k < noteIdx && show.length < 2; k++) if (notes[k].end > s) show.push(notes[k]);
@@ -1273,9 +1384,9 @@ function frame(now) {
 let gpuBusy = 0;
 function tick(dt, draw) {
   clockT += dt;
-  blurU.value = S.blur !== false && (state === 'race' || state === 'finished') && !paused && veh ? clamp((Math.abs(veh.speed) - 16) / 45, 0, 1) * ((CAMS[camNow()] || {}).t === 'mount' ? 0.03 : 0.075) : 0;
-  input.update(dt); tyreTick(dt); audio.setInside(!isFlat() && !photo && state !== 'menu' && (CAMS[camNow()] || {}).t === 'mount');
-  if (window.RallyExtras) RallyExtras.setInside(!isFlat() && state !== 'menu' && !photo && (CAMS[camNow()] || {}).t === 'mount' && !/back|rear/i.test((CAMS[camNow()] || {}).name || '') && !camTurn.yaw);
+  blurU.value = S.blur !== false && (state === 'race' || state === 'finished') && !paused && veh ? clamp((Math.abs(veh.speed) - 16) / 45, 0, 1) * (inCar() ? 0.03 : 0.075) : 0;
+  input.update(dt); tyreTick(dt); audio.setInside(!isFlat() && !photo && state !== 'menu' && inCar());
+  if (window.RallyExtras) RallyExtras.setInside(!isFlat() && state !== 'menu' && !photo && inCar() && !/back|rear/i.test((CAMS[camNow()] || {}).name || '') && !camTurn.yaw);
   const loc = world.loc;
   if (!world.T || !veh || building) { if (draw) pipeline.render(); return; }
 
@@ -1310,7 +1421,7 @@ function tick(dt, draw) {
     if (!ip.started) { ip.prevP.copy(veh.pos); ip.prevQ.copy(veh.q); ip.started = true; }
     while (acc >= DT && steps < 40) { ip.prevP.copy(veh.pos); ip.prevQ.copy(veh.q); veh.step(DT, world); acc -= DT; steps++; }
     if (steps >= 40) acc = 0;
-    const hit = Math.max(world.collide(veh), world.trafficHit(veh));
+    const hit = Math.max(world.collide(veh), world.trafficHit(veh), law && state === 'race' ? law.hit(veh) : 0);
     showInterpolated();
     if (hit > 3) { audio.impact(hit); if (life) life.impact(hit); rig.shake = Math.min(3, rig.shake + hit * 0.15); }
     // suspension jolts feed the camera shake
@@ -1358,6 +1469,8 @@ function tick(dt, draw) {
     } else if (state === 'finished') finT += dt;
 
     flyDrone(dt);
+    if (law && ['race', 'finished', 'results'].includes(state)) law.tick(dt, camera, state === 'race');
+    if (guns && state === 'race') guns.tick(dt, input.fire);
     // camera
     if (state === 'menu') {
       rig.orbit += dt * 0.12;
@@ -1421,7 +1534,7 @@ function tick(dt, draw) {
     world.updateTraffic(state === 'replay' ? 0 : dt, ps, world.T ? world.lateral(veh.pos.x, veh.pos.z, carIdx) : 0, veh ? veh.speed : 0, veh.pos.x, veh.pos.z);
   }
   sky.position.copy(camera.position);
-  stars.position.copy(camera.position); sunMoon.update(camera);
+  if (northern) northern.position.copy(camera.position); stars.position.copy(camera.position); sunMoon.update(camera);
   audio.update(veh, dt, state === 'race' || state === 'countdown' || state === 'finished' || state === 'replay');
 
   // HUD
@@ -1503,7 +1616,7 @@ renderer.domElement.addEventListener('pointerup', ptrUp); renderer.domElement.ad
 renderer.domElement.addEventListener('wheel', e => { if (!photo) return; e.preventDefault(); photoCam.dist = clamp(photoCam.dist * (1 + Math.sign(e.deltaY) * 0.08), 3, 40); }, { passive: false });
 
 // ---------------- menu ----------------
-function renderMenu() { renderRotd(); renderLevel(); renderChamp(); goLabel(); renderModes(); renderLooks(); renderCams(); renderLocs(); renderStageList(); renderTod(); renderCls(); renderCars(); renderStats(); renderQ(); syncChips(); renderSelInfo(); }
+function renderMenu() { renderRotd(); renderLevel(); renderDuty(); renderGarage(); renderChamp(); goLabel(); renderModes(); renderLooks(); renderCams(); renderLocs(); renderStageList(); renderTod(); renderCls(); renderCars(); renderStats(); renderQ(); syncChips(); renderSelInfo(); }
 function renderLocs() {
   const q = ($('locFind') ? $('locFind').value : '').trim().toLowerCase();
   const item = (l, i) => (l.real === true && !REAL[l.dir || 'wv']) || (l.real === 'interstate' && !WVI) || (q && !(l.name + ' ' + l.title).toLowerCase().includes(q)) ? '' : `<button class="loc${i === S.loc ? ' on' : ''}" data-i="${i}"><i style="background:${l.road.base}"></i><b>${l.name}</b><small>${l.real === 'interstate' && WVI ? WVI.length + ' real runs · no speed limit' : l.title}</small></button>`;
@@ -1524,7 +1637,7 @@ function renderStageList() {
   if (wvi) {
     $('stageList').innerHTML = WVI.map((st, i) => {
       const b = bestFor(`wvi-${i}`);
-      return `<button class="stg${i === S.stage ? ' on' : ''}" data-i="${i}"><span class="n">${i + 1}</span><span class="t">${esc(st.name)}<br><small style="color:var(--dim);font-weight:400">${tag(st)}${st.county ? esc(st.county) + ' County · ' : ''}oncoming traffic · no speed limit</small></span><span class="m">${b ? 'Best ' + fmt(b.t) : st.km.toFixed(1) + ' km'}</span></button>`;
+      return `<button class="stg${i === S.stage ? ' on' : ''}" data-i="${i}"><span class="n">${i + 1}</span>${st.pic ? `<img class="pic" src="stages/${st.pic}.webp" alt="" loading="lazy">` : ''}<span class="t">${esc(st.name)}<br><small style="color:var(--dim);font-weight:400">${tag(st)}${st.county ? esc(st.county) + ' County · ' : ''}oncoming traffic · no speed limit</small></span><span class="m">${b ? 'Best ' + fmt(b.t) : st.km.toFixed(1) + ' km'}</span></button>`;
     }).join('');
     return;
   }
@@ -1532,7 +1645,7 @@ function renderStageList() {
   if (wv && !gen) {
     $('stageList').innerHTML = WV[S.county].stages.map((st, i) => {
       const b = bestFor(`${realKey()}-${S.county}-${i}`);
-      return `<button class="stg${i === S.stage ? ' on' : ''}" data-i="${i}"><span class="n">${i + 1}</span><span class="t">${esc(st.name)}<br><small style="color:var(--dim);font-weight:400">${tag(st)}${st.near ? (loc.kit ? '' : 'near ') + esc(st.near) + ' · ' : ''}${st.surface}</small></span><span class="m">${b ? 'Best ' + fmt(b.t) : st.km.toFixed(1) + ' km'}</span></button>`;
+      return `<button class="stg${i === S.stage ? ' on' : ''}" data-i="${i}"><span class="n">${i + 1}</span>${st.pic ? `<img class="pic" src="stages/${st.pic}.webp" alt="" loading="lazy">` : ''}<span class="t">${esc(st.name)}<br><small style="color:var(--dim);font-weight:400">${tag(st)}${st.near ? (loc.kit ? '' : 'near ') + esc(st.near) + ' · ' : ''}${st.surface}</small></span><span class="m">${b ? 'Best ' + fmt(b.t) : st.km.toFixed(1) + ' km'}</span></button>`;
     }).join('');
     return;
   }
@@ -1584,15 +1697,16 @@ function renderSelInfo() {
   const len = here ? ((world.finishS - world.startS) / 1000).toFixed(1) + ' km' : '';
   // the trip meter: stage name, then distance and best time in seven-segment digits
   const best = bestFor(stageKey()), km = here ? ((world.finishS - world.startS) / 1000).toFixed(2) : null;
-  $('selInfo').innerHTML = `<b>${esc(loc.name)} · ${esc(stageName())}</b><div class="trip">${km ? `<em>${km}</em><span>km</span>` : ''}<em>${best ? fmt(best.t) : '-:--.--'}</em><span>best</span></div><div>${esc(CARS[S.car].name)} · ${esc(here ? world.loc.surface : loc.surface)}</div>`;
+  $('selInfo').innerHTML = `<b>${esc(fullStage())}</b><div class="trip">${km ? `<em>${km}</em><span>km</span>` : ''}<em>${best ? fmt(best.t) : '-:--.--'}</em><span>best</span></div><div>${esc(CARS[S.car].name)} · ${esc(here ? world.loc.surface : loc.surface)}</div>`;
 }
 let loadTimer = 0;
 const scheduleLoad = () => { clearTimeout(loadTimer); loadTimer = setTimeout(loadStage, 220); };
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of $('tabs').children) x.classList.toggle('on', x === b);
-  for (const t of ['stage', 'champ', 'car', 'opts']) $('tab-' + t).hidden = t !== b.dataset.tab;
+  for (const t of ['stage', 'champ', 'car', 'garage', 'opts']) $('tab-' + t).hidden = t !== b.dataset.tab;
   if (b.dataset.tab === 'champ') renderChamp(); goLabel();
+  renderGarage();
 });
 $('locList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const prev = S.loc; S.loc = +b.dataset.i; useReal(prev); S.stage = 0; S.seed = null; saveSettings(); renderMenu(); scheduleLoad(); });
 $('countyList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.county = +b.dataset.c; S.stage = 0; saveSettings(); renderStageList(); renderSelInfo(); scheduleLoad(); });
@@ -1615,7 +1729,9 @@ function renderRotd() {
   b.innerHTML = `<span style="display:block;flex:1"><b>${esc(r.st.name)}</b> · ${esc(r.area)}, ${esc(r.place)} · ${r.st.km.toFixed(1)} km ${r.st.surface}<br><small style="opacity:.75">in the ${esc(CARS[r.car].name)}${best ? ' · your time today ' + fmt(best) : ' · the same road and vehicle for everyone today'}</small></span>`;
 }
 $('rotdBtn').addEventListener('click', () => { const r = roadOfDay(); if (!r) return; const prev = S.loc; S.loc = r.loc; useReal(prev); S.county = r.county; S.stage = r.stage; S.seed = null; S.car = r.car; clsSel = CARS[S.car].cls; saveSettings(); renderMenu(); spawnCar(); scheduleLoad(); });
-const renderHills = () => { $('optHills').textContent = 'Real hills: ' + (S.hills !== false ? 'On' : 'Off'); $('optHills').classList.toggle('on', S.hills !== false); };
+const renderScen = () => { const on = S.scenery !== 'apex'; $('optScen').textContent = on ? "Merged stages: their own scenery" : "Merged stages: Apex's scenery"; $('optScen').classList.toggle('on', on); };
+$('optScen').addEventListener('click', () => { S.scenery = S.scenery === 'apex' ? 'own' : 'apex'; saveSettings(); renderScen(); if (stageRec && stageRec.kit) scheduleLoad(); });
+const renderHills = () => { renderScen(); $('optHills').textContent = 'Real hills: ' + (S.hills !== false ? 'On' : 'Off'); $('optHills').classList.toggle('on', S.hills !== false); };
 $('optHills').addEventListener('click', () => { S.hills = S.hills === false; saveSettings(); renderHills(); scheduleLoad(); });
 renderHills();
 $('stageList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.stage = +b.dataset.i; S.seed = null; saveSettings(); renderStageList(); renderSelInfo(); scheduleLoad(); });
@@ -1686,8 +1802,8 @@ $('hPause').onclick = () => setPaused(true);
   hc.onclick = () => { if (camLong) { camLong = false; return; } onKey('KeyC'); }; }
 // Settings > Reset: everything back as it was the first time the game opened (best times, ghosts and downloaded data stay)
 $('resetAll').onclick = () => {
-  if (!confirm('Reset every setting to its default? Your best times, ghosts and downloaded stages are kept.')) return;
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('apexrallyx.') && !/^apexrallyx\.(best\.|ghostKeys|offline|season)/.test(k)) localStorage.removeItem(k); } catch (e) {}
+  if (!confirm('Reset every setting to its default? Your best times, ghosts, garage, credits, warrants, quilt and downloaded stages are kept.')) return;
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('apexrallyx.') && !/^apexrallyx\.(best\.|ghostKeys|offline|season|club)/.test(k)) localStorage.removeItem(k); } catch (e) {}
   location.reload();
 };
 $('firstView').onclick = () => { firstView(); renderCams(); };
@@ -1738,6 +1854,7 @@ async function start(data) {
   window.__apex = { world, get veh() { return veh; }, get lights() { return lightsSet; }, get tyreT() { return tyreT; }, input, startRace, get state() { return state; }, renderer, camera, scene, get pipeline() { return pipeline; }, webgpu, setQ: k => { S.quality = k; },
     advance(sec, draw = true, h = 1 / 60) { manual = true; const n = Math.round(sec / h); for (let i = 0; i < n; i++) tick(h, false); if (draw) tick(h, true); },
     resume() { manual = false; }, setCamForTest: i => setCam(i), pickCar: i => { S.car = i; return spawnCar(); }, set interp(v) { ip.disabled = !v; }, look: v => { testLook = v; }, get carMesh() { return carMesh; }, camName: i => CAMS[i].name, setMode, flat, sun, get race() { return race; }, get field() { return field; }, get champ() { return champ; }, champGo, showResults, initGPU,
+    club, get law() { return law; }, get guns() { return guns; }, get race() { return race; }, openWall, openQuilt, openPoster, postcard, showResults,
     S, LOCATIONS, CARS, reliefState, get REAL() { return REAL; }, get rec() { return stageRec; }, stageName: () => stageName(),
     pickStage: async (id, county = 0, stage = 0) => { const prev = S.loc; S.loc = LOCATIONS.findIndex(l => l.id === id); useReal(prev); S.county = county; S.stage = stage; S.seed = null; renderMenu(); await loadStage(); return stageName(); } };
 }

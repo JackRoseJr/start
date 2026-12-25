@@ -269,6 +269,12 @@ tod('winter_snow', 'Winter snowfall', 'noon', 'winter', { snow: 0.6, overcast: t
 tod('winter_blizzard', 'Winter blizzard', 'noon', 'winter', { snow: 1, overcast: true, fog: 6, grip: 0.62 }, { el: 12, exp: 0.9 });
 tod('winter_night_snow', 'Winter night snow', 'night', 'winter', { snow: 0.5, overcast: true, fog: 1.6, grip: 0.7 }, {});
 tod('winter_sunset', 'Winter sunset', 'sunset', 'winter', { grip: 0.8, clouds: 0.2 }, { el: 3, az: 235, sun: '#ff9a70', fog: '#e7c2b4' });
+// Apex Rally X: the evenings and the made-up skies the kit rallies are driven under
+tod('summer_evening', 'Summer evening', 'sunset', 'summer', { clouds: 0.25 }, { el: 8, sun: '#ffb070', sunI: 2.7, fog: '#dcb9a0' });
+tod('faerie', 'Faerie light', 'sunset', 'summer', { fog: 1.6, clouds: 0.4 }, { el: 9, sun: '#ffa8e0', sunI: 2.2, hemi: '#d8b0ff', hemiI: 0.6, fog: '#c79ad6', exp: 1.1 });
+tod('ember', 'Ember sky', 'sunset', 'summer', { fog: 1.5, clouds: 0.5 }, { el: 6, sun: '#ff7a30', sunI: 2.6, hemi: '#ff9a6a', hemiI: 0.45, fog: '#c65a34', exp: 1.05 });
+tod('moonlit', 'Moonlit', 'night', 'summer', { clouds: 0.15 }, { moon: { el: 44, az: 160 }, sunI: 1.5, hemi: '#6a78b8', hemiI: 0.75, fog: '#1a2140', exp: 1.7 });
+tod('aurora', 'Aurora night', 'night', 'winter', { clouds: 0.05, grip: 0.8 }, { sunI: 1.1, hemi: '#4a9a94', hemiI: 0.7, fog: '#142a34', exp: 1.6, aurora: true });
 tod('blue_hour', 'Twilight after rain', 'sunset', 'summer', { fog: 1.4, grip: 0.88, clouds: 0.6 }, { el: -3, sun: '#8ea0d8', sunI: 0.9, hemi: '#56628a', hemiI: 0.3, fog: '#4f5872', exp: 1.25 });
 
 export const CLASSES = {

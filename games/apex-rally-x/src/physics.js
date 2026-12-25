@@ -94,7 +94,7 @@ export class Vehicle {
     this.vel.set(0, 0, 0); this.ang.set(0, 0, 0);
     for (const w of this.wheels) { w.comp = 0; w.compVel = 0; w.contact = false; w.alpha = 0; w.lock = 0; if (!keep) { w.temp = GL.tyreStartTemp; w.wear = 0; } }
     this.gear = 1; this.rpm = 900; this.shiftT = 0; this.boost = 0; this.thrL = 0; this.brkL = 0;
-    if (!keep) { this.brakeT[0] = this.brakeT[1] = 0; this.fade = 1; this.damage = 0; this.pull = 0; this.pullSide = 0; this.spares = 2; for (const w of this.wheels) w.flat = false; }
+    if (!keep) { this.brakeT[0] = this.brakeT[1] = 0; this.fade = 1; this.damage = 0; this.pull = 0; this.pullSide = 0; this.spares = this.spareMax || 2; for (const w of this.wheels) w.flat = false; }
   }
 
   // per-frame: inputs, engine, surfaces
@@ -278,7 +278,7 @@ export class Vehicle {
       const wearF = 1 - R.wearMax * Math.min(1, w.wear);
       const mu = w.mu * this.grip * loadF * tempF * wearF * (1 - this.damage * 0.06) * (w.flat ? 0.42 : 1);
       // punctures: sharp stones and big hits at speed; a flat tyre drags and pulls the car to its side
-      if (!w.flat && w.contact && !this.hold && Math.abs(this.speed) > 14 && Math.random() < dt * (w.rough || 0) * 0.005) this.puncture(w);
+      if (!w.flat && w.contact && !this.hold && Math.abs(this.speed) > 14 && Math.random() < dt * (w.rough || 0) * 0.005 * (this.punctureRes ?? 1)) this.puncture(w);
       // slip angle with relaxation length: the tyre needs to roll a little before it builds cornering force
       const slipT = Math.atan2(vs, Math.abs(vl) + 1.5);
       w.alpha += (slipT - w.alpha) * (1 - Math.exp(-Math.max(Math.abs(vl), GL.minSlipSpeed) * dt / R.relax));

@@ -405,7 +405,7 @@ const STYLE = {
 // b: { x, y, z, yaw, kind: 'barn' | 'house' | 'shed', style, snow, rnd: () => number }
 export function addBuilding(out, b) {
   const r = b.rnd, st = STYLE[b.style] || STYLE.barn, K = { barn: [9, 14, 4.4, 3.4], house: [7, 9.5, 2.9, 2.5], shed: [4, 5.2, 2.3, 1.1] }[b.kind];
-  const w = K[0] * (0.9 + r() * 0.2), d = K[1] * (0.88 + r() * 0.24), wh = K[2], rh = K[3], ov = 0.45, base = -1.6;
+  const dm = b.dim, w = dm ? dm[0] : K[0] * (0.9 + r() * 0.2), d = dm ? dm[1] : K[1] * (0.88 + r() * 0.24), wh = dm ? dm[2] : K[2], rh = dm ? dm[3] : K[3], ov = 0.45, base = dm ? dm[4] : -1.6;
   const tint = (list, k = 1) => { const c = new THREE.Color(list[(r() * list.length) | 0]); return [c.r * k, c.g * k, c.b * k]; };
   const wallC = tint(st.walls), roofC = b.snow ? [0.9, 0.93, 0.96] : tint(st.roofs), trim = [0.8, 0.8, 0.78];
   const cy = Math.cos(b.yaw), sy = Math.sin(b.yaw);

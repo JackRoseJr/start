@@ -110,6 +110,7 @@ export async function reliefFor(rec, pts, { live = true, onText = () => {} } = {
   let grid = null;
   if (live && rec.lonlat) { onText('Fetching the real hills'); grid = await liveGrid(rec, box).catch(() => null); }
   if (!grid && rec.dem) grid = bakedGrid(rec.dem);
+  const soft = !!(grid && !grid.live && rec.dem && rec.dem.soft); // hills that were worked out rather than surveyed
   const profile = profileOf(rec);
   if (!grid && !profile) { reliefState.last = 'none'; return null; }
   reliefState.last = grid ? (grid.live ? 'live' : 'baked') : 'profile';
@@ -120,5 +121,5 @@ export async function reliefFor(rec, pts, { live = true, onText = () => {} } = {
   // a road that carries its own heights keeps them only when the land under it is its own too (the baked grid): against live
   // tiles the road is laid on the tiles, so the two always agree
   if (profile && !grid.live) { prof = new Float32Array(profile.length); const p0 = profile[0]; for (let i = 0; i < prof.length; i++) prof[i] = profile[i] - p0; }
-  return { field: fieldOf(grid, zero), profile: prof, kind: grid.live ? 'live' : 'baked', grid };
+  return { field: fieldOf(grid, zero), profile: prof, kind: grid.live ? 'live' : 'baked', soft, grid };
 }

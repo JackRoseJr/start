@@ -2,10 +2,10 @@
 // Every request is answered from the copy when there is one, and refreshed from the network in the background, so
 // updates arrive on the next visit. The Settings "Download all game data" button fills the copy in one go.
 // Produced by Jack Orville Rose Jr
-const CACHE = 'apex-rally-x-v1';
+const CACHE = 'apex-rally-x-v2';
 const ours = (u) => u.origin === self.location.origin || u.host === 'cdn.jsdelivr.net';
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('apex-rally-x-') && k !== CACHE) await caches.delete(k); await self.clients.claim(); })())); // a new version throws the old copy away
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || !ours(u) || u.pathname.endsWith('/offline.json')) return;

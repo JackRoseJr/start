@@ -307,10 +307,10 @@
             K.bake(g); place(g, p.s, p.side * (hw() + 2.2), 0, Math.PI); root.add(g); return g; }, (o) => root.remove(o));
 
         // ---- puddles on the road that splash as the car goes through
-        const wetP = o.wet ? 0.5 : region === 'desert' || region === 'snow' ? 0 : 0.14;
+        const wetP = o.wet ? 0.5 : region === 'desert' || region === 'snow' ? 0 : 0.04; // Apex Rally X: a dry road has few of them, and they lie flat on it with a soft edge
         along('puddle', 60, 40, 200, (k) => hash(k, 71) < wetP && k > 1 ? { s: k * 60 + hash(k, 72) * 40, lat: (hash(k, 73) - 0.5) * hw() * 1.2, r: 0.8 + hash(k, 74) * 1.4 } : null,
-          (p, k) => { const pts = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, r = p.r * (0.75 + hash(k, 80 + i) * 0.4); pts.push(Math.cos(a) * r * 1.4, Math.sin(a) * r); }
-            const m = K.M(K.flat(pts), K.mat(o.night > 0.5 ? 0x101418 : 0x353b40, 0.12)); place(m, p.s, p.lat, S.opts.roadLift ?? 0.14); m.userData = { s: p.s, lat: p.lat, r: p.r, wet: 0 }; root.add(m); return m; }, (o) => root.remove(o));
+          (p, k) => { const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, r = p.r * 0.8 * (0.9 + 0.14 * Math.sin(a * 2 + k) + 0.09 * Math.sin(a * 3 + k * 2.3) + 0.05 * Math.sin(a * 5 + k * 1.7)); pts.push(Math.cos(a) * r * 1.4, Math.sin(a) * r); }
+            const m = K.M(K.flat(pts), K.mat(o.night > 0.5 ? 0x101418 : 0x353b40, 0.12)); m.material = m.material.clone(); Object.assign(m.material, { transparent: true, opacity: 0.72, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); place(m, p.s, p.lat, 0.045); m.userData = { s: p.s, lat: p.lat, r: p.r, wet: 0 }; root.add(m); return m; }, (o) => root.remove(o));
         for (const m of (slots.get('puddle') || new Map()).values()) { if (!m) continue; const d = Math.hypot(m.position.x - c.x, m.position.z - c.z); if (d < m.userData.r * 1.4 + 0.8 && c.v > 4 && !c.air) for (let i = 0; i < 3; i++) { const a = Math.random() * TAU; emit(Math.random() < 0.3 ? 'mud' : 'water', c.x + Math.cos(a), c.y + 0.1, c.z + Math.sin(a), Math.cos(a) * (2 + c.v * 0.12) + fx * c.v * 0.3, 2 + Math.random() * c.v * 0.12, Math.sin(a) * (2 + c.v * 0.12) + fz * c.v * 0.3, 0.6 + Math.random() * 0.4); } }
 
         // ---- brake discs that glow after hard braking from speed

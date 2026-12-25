@@ -4,7 +4,7 @@ band #c9c4b4
 frame #6b7d5a
 deep #8a1a1a
 icon helmet
-save Best times, ghosts and your season are kept in this browser. The game needs the internet the first time; "Download all game data" in Settings lets it run offline. Real hills are fetched the first time you drive a road and kept after that.
+save Best times, ghosts, your season, credits, garage, warrants and quilt are kept in this browser. The game needs the internet the first time; "Download all game data" in Settings lets it run offline. Real hills are fetched the first time you drive a road and kept after that.
 = story Seven Games, One Start Line
 There used to be seven rally games on this shelf. One had the championship. One had a co-driver who never stopped talking. Three shared a shed full of golf carts, and one was sewing a quilt.
 They have been put in the same box. Every road is here, and every machine, and the same clock times all of them.
@@ -21,11 +21,29 @@ Choose **Stage** for a single run, or **Season** for four or eight rallies. The 
 | Interstates | 61 real runs with oncoming traffic and no speed limit |
 Every stage carries a small tag saying which game it came from.
 ## Stages from
-Inside a world rally, **Stages from** picks the set: Apex stages are generated fresh from a code, and the others are the fixed stages of TurfWarRally, OffCourseRally and Street Illegal Rally.
+Inside a world rally, **Stages from** picks the set: Apex stages are generated fresh from a code, and the others are the fixed stages of TurfWarRally, OffCourseRally and Street Illegal Rally. Those bring their own trees, houses, people and weather. Settings can give them Apex's scenery instead.
 ## Real hills
 Real roads sit on the real shape of the land. It is fetched from public elevation data the first time, so the first load of a road takes a little longer. Real hills can be turned off in Settings.
 ## Choosing a vehicle
 There are 505. Rally cars, golf carts, mowers, karts, tractors, a century of old cars, motorbikes, pedal bikes, balancers, hoverboards, tanks and trucks. Slow machines are quicker here than in life, or nobody would finish.
+# Outrunning the Police
+Set **Police** to Rookie, Pro or Legend on the Stage page. A patrol car is waiting beside the road. Once you pass it, get to the finish: that is the county line, and they have to stop there.
+- **Do not stop near them.** The bar fills while a patrol car is beside you and you are standing still. When it is full, you are busted.
+- **Roadblocks leave a gap on one side,** marked by a flare. The striped boards break. The cars do not.
+- **Steer round the spike strip,** or lose a tyre.
+- **Pull far enough ahead** and they lose you for a while.
+Get away and the fines become the price on your head, paid to you. Each of the 56 places puts out one warrant. Print the poster.
+# The Garage
+Stages, target boards, the police and the quilt all pay credits. The **Garage** page spends them on the vehicle you have picked.
+| What | What it does |
+| Tuning parts | Nine kinds, three levels each, kept with that one vehicle |
+| Set-up | Gearing, differential, brakes, steering and springs. Free, and there are presets |
+| Paint and accessories | Two colours and thirteen things to bolt on, golf bag included |
+| Weapon | Tanks bring their own. Anything else can carry one. **G** or RB fires at the target boards |
+| Team | Twelve, each good at one thing |
+$ Rivals are timed against the vehicle as it was built, so parts really do move you up the field.
+# The County Quilt
+Finish any real road in a West Virginia county and its patch is sewn in. There are 55. The first road in each pays 250 credits, and the last county 10,000. **Make a postcard** is on the pause and results pages.
 # Viewing the Screen
 screen 4
 1 50,7 Stage clock: Your time. The small number is how far you are ahead or behind.
@@ -38,7 +56,7 @@ screen 4
 # Using the Controller
 controls
 & Handbrake: For hairpins. Pull, wait, throttle.
-& Next, previous view: There are 325 of them. The default view is one press away.
+& Next, previous view: There are 632 of them. The default view is one press away.
 # Reading Pace Notes
 Notes come in the same order every time: direction, then number, then anything you ought to know.
 | Number | How fast |

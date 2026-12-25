@@ -111,3 +111,11 @@ for (const [spacing, zoom, n] of [[110, 4.2, 'corner marshal'], [150, 7, 'photog
 add('Drone', 'TV drone · its own camera', { t: 'drone' });
 
 export const CAM_GROUPS = ['Classic', 'Chase', 'Cinematic', 'Onboard', 'Cockpit', 'Orbit', 'Drone', 'Ground', 'Helicopter', 'Top-down', 'Trackside'];
+
+// Apex Rally X: the 307 views the other rally games share (kit/views.js, and the seven film cameras in kitcams.js).
+// They come after Apex's own, so a saved view still means the same one.
+import { FILM } from './kitcams.js';
+const VIEWS = (globalThis.RallyKit && globalThis.RallyKit.VIEWS) || [];
+for (const v of VIEWS) add('Kit: ' + v.g, v.n, { t: 'kit', v, in: v.t === 'mount' && v.g !== 'Low to the ground' });
+for (const n of FILM) add('Kit: Film', n, { t: 'kit', film: n });
+for (const g of new Set(CAMS.filter((k) => k.t === 'kit').map((k) => k.group))) CAM_GROUPS.push(g);

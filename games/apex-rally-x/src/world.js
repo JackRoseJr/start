@@ -8,6 +8,8 @@ import { trafficModels } from './traffic.js';
 import { SpriteSet, flatTerrainMaterial, flatRoadMaterial, LAYER_HIDDEN, skyLight } from './sprites.js';
 import { buildPeople, peopleFigures } from './people.js';
 import { groundAtlas, foliageAtlas, treeModels, makePNoise, buildingTextures, addBuilding } from './scenery.js';
+import { kitTree, kitHouse, kitHouses, kitPeople, kitDress } from './kitscene.js';
+import { readDetail, levelWater, shore, bridgeRoad, carve, blockedAt, realBuildings, buildDetail } from './mapdetail.js';
 
 const col = s => new THREE.Color(s);
 const c3 = c => vec3(c.r, c.g, c.b); // a colour as a shader constant (vec3(colour) itself comes out black)
@@ -45,7 +47,7 @@ export class World {
     this.usePictures(false); // hand the 3D materials back first, so everything is freed below
     if (this.pictures) { for (const s of this.pictures.sets) s.dispose(); this.pictures.terrain.dispose(); this.pictures.road.dispose(); this.pictures = null; }
     this.group.traverse(o => {
-      if (o.geometry) o.geometry.dispose();
+      if (o.geometry && !o.userData.keepGeo) o.geometry.dispose(); // (the kit's models are shared between stages)
       const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
       for (const m of ms) {
         for (const k of ['map', 'normalMap', 'roughnessMap', 'alphaMap']) if (m[k]) m[k].dispose();
@@ -54,10 +56,11 @@ export class World {
       }
     });
     if (this.picGeos) for (const g of this.picGeos.values()) g.geo.dispose();
+    if (this.kitDress) { this.kitDress.dispose(); this.kitDress = null; } this.kitStat = null;
     this.scene.remove(this.group); this.group = null;
   }
 
-  async build({ loc, seed, quality, route = null, relief = null }, progress = () => {}) {
+  async build({ loc, seed, quality, route = null, relief = null, detail = null }, progress = () => {}) {
     this.dispose(); this.traffic = null; this.treeMeshes = []; this.nearTiles = []; this.farMeshes = []; this.treeList = []; this.flatOnly = []; this.ground = []; this.roads = []; this.standing = []; this.crowdMeshes = []; this.crowdData = null; this.pictures = null; this.art = '3d';
     this.picGeos = new Map(); this.flatOn = false; this.buildings = [];
     this.group = new THREE.Group(); this.scene.add(this.group);
@@ -77,6 +80,8 @@ export class World {
       this.low = f; this.nat0 = f;
       this.nat = (x, z) => f(x, z) + loc.detail * fbm(nC, x / 55, z / 55, 3) + soft * fbm(nA, x / 150, z / 150, 2);
     }
+    this.detail = route && detail ? readDetail(detail) : null; this.blk = null; this.bridge = null;
+    if (this.detail) { levelWater(this.detail, this.nat0); if (this.detail.open) { const D = this.detail; for (const k of ['nat0', 'nat', 'low']) { const f = this[k]; this[k] = (x, z) => shore(D, x, z, f(x, z)); } } }
     this.noisePerms = [nA.perm, nB.perm, nC.perm];
     this.hw = loc.roadW / 2; this.roadVlen = 2 * this.hw * 8; // metres of road before its surface picture repeats
     this.bare = loc.surface === 'snow' ? 0 : clamp(0.95 - (loc.grass.density || 0) * 0.75, 0.12, 0.8);
@@ -86,6 +91,7 @@ export class World {
     if (this.relief && !this.relief.field) this.fitTrend();
     await pause();
     this.genElevation(rng);
+    if (this.relief && this.relief.soft) this.easeLand();
     this.genNotes();
     progress(0.12, 'Shaping terrain');
     await this.genTerrain(progress);
@@ -99,7 +105,9 @@ export class World {
     this.buildTrees(rng); await pause();
     progress(0.86, 'Placing marshals and fans');
     this.buildProps(rng);
-    this.buildBuildings(); if (quality.ground !== 0) this.buildFurniture();
+    this.buildBuildings(); if (quality.ground !== 0 && !(loc.kitScene && loc.kitScene.fx)) this.buildFurniture();
+    if (loc.kitScene) kitDress(this, loc.kitScene);
+    if (this.detail) { progress(0.9, 'Laying out the real map'); buildDetail(this); }
     this.buildGrass();
     progress(0.95, 'Lighting the landscape');
     this.bakeStatic(); this.bakeSun(this.sunDir);
@@ -196,6 +204,19 @@ export class World {
     this.length = (n - 1) * DS;
   }
 
+  // Apex Rally X: a fixed thing the car can hit: a post, a parapet, a wall
+  solid(x, z, r) { const k = this.rkey(Math.floor(x / this.TC), Math.floor(z / this.TC)); let c = this.treeHash.get(k); if (!c) this.treeHash.set(k, c = []); c.push(x, z, r); }
+  // the road was graded through hills it did not follow exactly, so the hillside is eased to it over 200 m: no walls beside the road
+  easeLand() {
+    const X = this.X, Z = this.Z, Y = this.Y, n = this.n, f = this.nat0, st = 5, S = 24, R = 200, m = Math.floor((n - 1) / st) + 1, d = new Float32Array(m);
+    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < n; i++) { x0 = Math.min(x0, X[i]); x1 = Math.max(x1, X[i]); z0 = Math.min(z0, Z[i]); z1 = Math.max(z1, Z[i]); }
+    x0 -= R + S; z0 -= R + S; const w = Math.ceil((x1 + R + S - x0) / S) + 1, h = Math.ceil((z1 + R + S - z0) / S) + 1, G = new Float32Array(w * h), B = new Float32Array(w * h).fill(1e18);
+    for (let k = 0; k < m; k++) { const i = k * st; d[k] = Y[i] - f(X[i], Z[i]); }
+    for (let k = 0; k < m; k++) { const x = X[k * st], z = Z[k * st], q = (d[Math.max(0, k - 1)] + d[k] + d[Math.min(m - 1, k + 1)]) / 3; for (let j = Math.max(0, Math.floor((z - R - z0) / S)); j <= Math.min(h - 1, Math.ceil((z + R - z0) / S)); j++) for (let i = Math.max(0, Math.floor((x - R - x0) / S)); i <= Math.min(w - 1, Math.ceil((x + R - x0) / S)); i++) { const e = (x0 + i * S - x) ** 2 + (z0 + j * S - z) ** 2, c = j * w + i; if (e < B[c]) { B[c] = e; G[c] = q; } } }
+    for (let c = 0; c < G.length; c++) G[c] *= 1 - smooth(26, 195, Math.sqrt(B[c]));
+    const corr = (x, z) => { const u = (x - x0) / S, v = (z - z0) / S, i = Math.floor(u), j = Math.floor(v); if (i < 0 || j < 0 || i >= w - 1 || j >= h - 1) return 0; const a = u - i, b = v - j, c = j * w + i; return lerp(lerp(G[c], G[c + 1], a), lerp(G[c + w], G[c + w + 1], a), b); };
+    const n0 = this.nat, l0 = this.low; this.nat0 = (x, z) => f(x, z) + corr(x, z); this.nat = (x, z) => n0(x, z) + corr(x, z); this.low = (x, z) => l0(x, z) + corr(x, z);
+  }
   // Apex Rally X: the road's own heights, one for each sample of the route
   profileY() {
     const P = this.relief.profile, n = this.n, m = P.length, out = new Float32Array(n);
@@ -225,6 +246,9 @@ export class World {
     for (let i = 0; i < n; i++) Y[i] = Math.max(this.nat0(X[i], Z[i]), this.wl + 1.8);
     const rel = this.relief; if (rel && rel.profile) Y = this.profileY();
     const blur = (A, w) => { const B = new Float32Array(n); let acc = 0; const c = []; for (let i = 0; i < n; i++) { let s = 0, m = 0; for (let j = Math.max(0, i - w); j <= Math.min(n - 1, i + w); j++) { s += A[j]; m++; } B[i] = s / m; } return B; };
+    // worked-out hills: grade the road through them as a road crew would, the way Wild & Wonderful does
+    if (rel && rel.soft) { let a = Y, b = Y; for (let p = 0; p < 3; p++) { a = blur(a, 110); b = blur(b, 26); } Y = a.map((v, i) => v * 0.55 + b[i] * 0.45); }
+    if (this.detail) { this.bridge = loc.dual ? null : bridgeRoad(this.detail, X, Z, Y); }
     const w = Math.max(2, Math.round((rel && !loc.dual ? Math.min(loc.smoothM, rel.profile ? 8 : 16) : loc.smoothM) / DS)); // an interstate stays as smooth as it was built
     for (let p = 0; p < 3; p++) Y = blur(Y, w);
     const g = (rel ? (loc.dual ? loc.maxGrade * 1.4 : Math.max(loc.maxGrade, 0.17)) : loc.maxGrade) * DS;
@@ -400,6 +424,7 @@ export class World {
       if (j < nz - 1) { v = Math.min(v, D[k + nx] + s1); if (i < nx - 1) v = Math.min(v, D[k + nx + 1] + s2); if (i > 0) v = Math.min(v, D[k + nx - 1] + s2); }
       D[k] = v;
     }
+    if (this.detail) carve(this);
     progress(0.54, 'Painting the landscape');
     await pause();
     this.buildTerrainMeshes();
@@ -781,9 +806,9 @@ export class World {
   // ---------- forest & rocks ----------
   // One material for every tree: the foliage atlas, cut out along the leaves, tinted by each tree's own colour.
   // 'near' models are drawn inside lodD of the camera and 'far' models beyond it; each tree shrinks to nothing in the other.
-  treeMaterial(mode) {
+  treeMaterial(mode, plain = false) { // plain: solid models with their own colours, no leaf pictures
     const atlas = foliageAtlas(Math.min(4, this.aniso));
-    const m = new THREE.MeshLambertNodeMaterial({ side: THREE.DoubleSide, alphaTest: 0.36, reflectivity: 0 }); // matte: a glossy model picks up the sky and turns dark needles grey
+    const m = new THREE.MeshLambertNodeMaterial({ side: THREE.DoubleSide, alphaTest: plain ? 0 : 0.36, reflectivity: 0 }); // matte: a glossy model picks up the sky and turns dark needles grey
     const a = attribute('iA', 'vec4'), b = attribute('iB', 'vec4'), tint = attribute('iC', 'vec3'), fx = attribute('aFx', 'vec2'), p = positionGeometry, n = normalGeometry;
     const dist = length(a.xz.sub(this.lodCam.xz));
     const keep = mode === 'near' ? step(dist, this.lodD) : mode === 'far' ? step(this.lodD, dist) : float(1).sub(smoothstep(this.shrubD.mul(0.65), this.shrubD, dist));
@@ -794,7 +819,7 @@ export class World {
     const local = vec3(c.mul(lx).add(s.mul(lz)).add(sin(ph).mul(sw)).add(fl), ly, c.mul(lz).sub(s.mul(lx)).add(cos(ph.mul(0.8)).mul(sw).mul(0.67)).add(fl.mul(0.7)));
     m.positionNode = a.xyz.add(local.mul(keep));
     m.normalNode = normalize(varying(cameraViewMatrix.mul(vec4(c.mul(n.x).add(s.mul(n.z)), n.y, c.mul(n.z).sub(s.mul(n.x)), 0)).xyz));
-    const tex = texture(atlas, uv()).bias(-0.6);
+    const tex = plain ? vec4(1) : texture(atlas, uv()).bias(-0.6);
     const shade = varying(mix(vec3(1), tint, fx.y).mul(attribute('color', 'vec3')).mul(b.w));
     // far away the cut-out thins as the picture shrinks: let more of it through with distance
     const alpha = tex.a.mul(min(varying(dist).div(140).add(1), 2));
@@ -831,6 +856,7 @@ export class World {
   // the simple solid tree shapes that 2D mode photographs for its flat pictures
   pictureGeo(kind) {
     let g = this.picGeos.get(kind);
+    if (!g && kind.startsWith('k:')) this.picGeos.set(kind, g = { geo: kitTree(kind, !!this.loc.trees.snowy).near.clone() });
     if (!g) this.picGeos.set(kind, g = treeGeo(kind, !!this.loc.trees.snowy));
     return g.geo;
   }
@@ -841,7 +867,7 @@ export class World {
     const types = loc.trees.types, opt = { snowy: !!loc.trees.snowy, season: loc.trees.season || '' };
     const farSize = 480, nearSize = 80, far = new Map(), near = new Map(), models = {}, dims = {}, tintV = [1, 1, 1];
     const model = (kind) => {
-      if (!models[kind]) { const M = models[kind] = treeModels(kind, opt); M.near.computeBoundingBox(); const bb = M.near.boundingBox; dims[kind] = { h: bb.max.y, r: Math.max(bb.max.x, -bb.min.x, bb.max.z, -bb.min.z) * 0.8 }; }
+      if (!models[kind]) { const M = models[kind] = kind.startsWith('k:') ? kitTree(kind, opt.snowy) : treeModels(kind, opt); M.near.computeBoundingBox(); const bb = M.near.boundingBox; dims[kind] = { h: bb.max.y, r: Math.max(bb.max.x, -bb.min.x, bb.max.z, -bb.min.z) * 0.8 }; }
       return models[kind];
     };
     const tiles = new Map(); // rocks, as before
@@ -851,7 +877,9 @@ export class World {
       t.items.push([x, y, z, s, rot, tint]);
       if (colR > 0) { const hk = this.rkey(Math.floor(x / this.TC), Math.floor(z / this.TC)); let a = this.treeHash.get(hk); if (!a) this.treeHash.set(hk, a = []); a.push(x, z, colR); }
     };
+    const kitV = loc.kitScene ? (loc.kitScene.fx ? 3 : 2) : 0;
     const addTree = (kind, x, z, s, tintMul = null) => {
+      if (kind.startsWith('k:')) kind += ':' + ((rng() * kitV) | 0);
       const M = model(kind), y = this.height(x, z) - 0.12, rot = rng() * 6.283, sy = s * (0.88 + rng() * 0.26), shade = 0.86 + rng() * 0.26;
       M.tint(rng, tintV); if (tintMul && opt.season !== 'autumn') { tintV[0] *= tintMul[0]; tintV[1] *= tintMul[1]; tintV[2] *= tintMul[2]; } // (autumn already recolours the undergrowth)
       for (let k = 0; k < 3; k++) tintV[k] = Math.min(tintV[k], 3.2); // never brighter than a leaf can be: an over-bright tint glowed in the headlights
@@ -866,6 +894,7 @@ export class World {
     const nT = this.nT;
     const okSpot = (x, z, minD) => {
       const d = this.roadDist(x, z); if (d < minD) return -1;
+      if (this.blk && blockedAt(this, x, z)) return -1;
       const h = this.height(x, z); if (h < this.wl + 0.6) return -1;
       for (const b of this.buildings) if ((x - b.x) ** 2 + (z - b.z) ** 2 < (b.clear + 3) ** 2) return -1;
       return d;
@@ -903,7 +932,7 @@ export class World {
       }
     }
     // undergrowth along the road: only ever drawn close to the camera, so it is placed where the car will pass
-    const nShrub = loc.surface === 'snow' || loc.trees.snowy || loc.dual ? 0 : Math.round((this.Q.shrubs || 0) * clamp((loc.grass.density || 0) * 0.8 + loc.trees.density * 0.5, 0, 1.3) * this.length / 5000);
+    const nShrub = loc.kitScene || loc.surface === 'snow' || loc.trees.snowy || loc.dual ? 0 : Math.round((this.Q.shrubs || 0) * clamp((loc.grass.density || 0) * 0.8 + loc.trees.density * 0.5, 0, 1.3) * this.length / 5000);
     if (nShrub) {
       const base = new THREE.Color('#587233'), want = new THREE.Color(loc.grass.tip || '#8a9a4a').lerp(new THREE.Color(loc.col.g1), 0.5), tm = [want.r / base.r, want.g / base.g, want.b / base.b];
       for (let a = 0, placed = 0; a < nShrub * 4 && placed < nShrub; a++) {
@@ -916,20 +945,20 @@ export class World {
         placed++;
       }
     }
-    const matNear = this.treeMaterial('near'), matFar = this.treeMaterial('far'), matShrub = this.treeMaterial('shrub');
+    const matNear = this.treeMaterial('near'), matFar = this.treeMaterial('far'), matShrub = this.treeMaterial('shrub'), kNear = kitV ? this.treeMaterial('near', true) : null, kFar = kitV ? this.treeMaterial('far', true) : null;
     for (const t of near.values()) {
-      const M = models[t.kind], m = this.treeMesh(M.near, t.items, M.far ? matNear : matShrub);
+      const M = models[t.kind], m = this.treeMesh(M.near, t.items, M.plain ? kNear : M.far ? matNear : matShrub);
       m.userData.shrub = !M.far; m.castShadow = this.Q.treeShadow && !!M.far; m.visible = false;
       this.treeMeshes.push(m); this.nearTiles.push({ mesh: m, shrub: !M.far, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius });
     }
     for (const t of far.values()) {
-      const m = this.treeMesh(models[t.kind].far, t.items, matFar);
+      const m = this.treeMesh(models[t.kind].far, t.items, models[t.kind].plain ? kFar : matFar);
       this.farMeshes.push(m);
       this.standing.push({ kind: t.kind, items: t.pics, sphere: m.geometry.boundingSphere, mesh: m });
     }
     // rocks
     const rock = rockGeo(this.loc), rockV = this.Q.ground !== 0 ? [rock, rockGeo(this.loc, 1), rockGeo(this.loc, 2)] : [rock];
-    const rc = Math.round(this.Q.rocks * loc.rocks);
+    const rc = loc.kitScene ? 0 : Math.round(this.Q.rocks * loc.rocks); // (the kit scatters its own)
     for (let a = 0, placed = 0; a < rc * 4 && placed < rc; a++) {
       const nearRoad = rng() < 0.55;
       let x, z;
@@ -1152,7 +1181,7 @@ export class World {
       else if (nt.sev <= 2 && rng() < 0.55) crowd(Math.round((nt.s + nt.end) / 2 / DS), nt.dir === 'L' ? 1 : -1, 6 + (rng() * 16) | 0, 9, 18, 12);
     }
     if (people.length) {
-      for (const im of buildPeople(people, this.timeN, this.Q.treeShadow !== false || this.Q.ground !== 0)) { this.group.add(im); this.crowdMeshes.push(im); }
+      for (const im of loc.kitScene ? kitPeople(this, people) : buildPeople(people, this.timeN, this.Q.treeShadow !== false || this.Q.ground !== 0)) { this.group.add(im); this.crowdMeshes.push(im); }
       this.crowdData = { people, figures: peopleFigures };
     }
   }
@@ -1162,30 +1191,33 @@ export class World {
   planBuildings() {
     const loc = this.loc, hw = this.hw, T = this.T, list = this.buildings = [];
     const per = loc.dual ? 0 : { fin: 0.8, swe: 0.7, mon: 1.0, wal: 0.8, ken: 0.25, gre: 0.8, jap: 1.1, chl: 0.6, sar: 0.8, isl: 0.3, sd: 0.6, wy: 0.5, gl: 0.9, aq: 0, hi: 1.0 }[loc.id] ?? (loc.real ? 2.0 : 0.7);
-    const want = Math.round(per * this.length / 1000); if (!want) return;
     const r = mulberry32(this.seed * 23 + 9);
     const style = loc.surface === 'snow' || ['fin', 'swe', 'gl', 'isl'].includes(loc.id) ? 'cabin' : ['gre', 'sar', 'mon', 'hi'].includes(loc.id) ? 'stone' : ['wal', 'jap', 'chl', 'ken'].includes(loc.id) ? 'white' : 'barn';
+    if (this.detail && this.detail.bld.length) for (const b of realBuildings(this, r, style)) list.push(b); // the real ones, at their true places
+    const KS = loc.kitScene && !this.detail ? loc.kitScene : null;
+    const real = list.length, want = real >= 4 ? real : real + Math.round(per * this.length / 1000); if (want <= real) return;
     for (let a = 0; a < want * 14 && list.length < want; a++) {
       const i = this.startIdx + 30 + ((r() * (this.finishIdx - this.startIdx - 60)) | 0), side = r() < 0.5 ? -1 : 1, lat = side * (hw + 13 + r() * 24), h = this.HD[i];
       const x = this.X[i] - Math.cos(h) * lat, z = this.Z[i] + Math.sin(h) * lat;
       if (x < T.x0 + 40 || x > T.x1 - 40 || z < T.z0 + 40 || z > T.z1 - 40) continue;
       if (this.roadDist(x, z) < Math.abs(lat) - 4) continue; // another part of the road comes too close
-      const kind = style === 'barn' ? (r() < 0.45 ? 'barn' : r() < 0.7 ? 'house' : 'shed') : r() < 0.7 ? 'house' : 'shed', clear = kind === 'barn' ? 9.5 : kind === 'house' ? 7 : 4;
+      const kind = style === 'barn' ? (r() < 0.45 ? 'barn' : r() < 0.7 ? 'house' : 'shed') : r() < 0.7 ? 'house' : 'shed', clear = KS ? kitHouse(KS.bld).clear : kind === 'barn' ? 9.5 : kind === 'house' ? 7 : 4;
       // level enough ground, and dry
       let lo = 1e9, hi = -1e9; for (const [dx, dz] of [[0, 0], [clear, 0], [-clear, 0], [0, clear], [0, -clear]]) { const y = this.height(x + dx * 0.8, z + dz * 0.8); lo = Math.min(lo, y); hi = Math.max(hi, y); }
       if (hi - lo > 1.3 || lo < this.wl + 1) continue;
       if (list.some(b => (b.x - x) ** 2 + (b.z - z) ** 2 < 30 * 30)) continue;
       // facing the road, give or take; a house's barn or shed may stand beside it
-      list.push({ x, y: (lo + hi) / 2 + 0.05, z, yaw: h + (side > 0 ? -Math.PI / 2 : Math.PI / 2) + (r() - 0.5) * 0.5, kind, style: kind === 'house' || style !== 'barn' ? (style === 'barn' ? (r() < 0.5 ? 'white' : 'cabin') : style) : 'barn', clear });
+      list.push({ x, y: (lo + hi) / 2 + 0.05, z, yaw: h + (side > 0 ? -Math.PI / 2 : Math.PI / 2) + (r() - 0.5) * 0.5, kind, kit: KS && KS.bld, style: kind === 'house' || style !== 'barn' ? (style === 'barn' ? (r() < 0.5 ? 'white' : 'cabin') : style) : 'barn', clear });
     }
   }
 
   buildBuildings() {
-    const list = this.buildings; if (!list || !list.length) return;
+    let list = this.buildings; if (!list || !list.length) return;
+    const kits = list.filter(b => b.kit); if (kits.length) kitHouses(this, kits);
     const tex = buildingTextures(Math.min(4, this.aniso)), mk = () => ({ p: [], n: [], c: [], uv: [] }), out = { planks: mk(), stone: mk(), roof: mk(), detail: mk() };
     const r = mulberry32(this.seed * 29 + 1), snow = this.loc.surface === 'snow' || !!this.loc.trees.snowy;
     for (const b of list) {
-      const dim = addBuilding(out, { ...b, snow, rnd: r });
+      const dim = b.kit ? kitHouse(b.kit) : addBuilding(out, { ...b, snow, rnd: r });
       // solid to the car: a row of circles along the building; and it shades and wears the ground round it as a tree does
       const cy = Math.cos(b.yaw), sy = Math.sin(b.yaw), rad = dim.w / 2 + 0.2, nC = Math.max(1, Math.ceil(dim.d / (rad * 1.2)));
       for (let k = 0; k < nC; k++) { const t = nC > 1 ? (k / (nC - 1) - 0.5) * (dim.d - dim.w) : 0, x = b.x + t * sy, z = b.z + t * cy, hk = this.rkey(Math.floor(x / this.TC), Math.floor(z / this.TC)); let c = this.treeHash.get(hk); if (!c) this.treeHash.set(hk, c = []); c.push(x, z, rad); }
@@ -1399,7 +1431,7 @@ export class World {
       let dens = gd * clamp(fbm(nG, x / 70, z / 70, 3) * 0.8 + 0.7, 0, 1) * smooth(0.78, 0.92, ny);
       const g0 = this.loc.dual ? 3 * hw + this.loc.dual + 2 : hw + 1.6;
       if (D[k] < g0) dens = 0; else dens *= smooth(g0, g0 + 1.9, D[k]);
-      if (H[k] < this.wl + 0.4) dens = 0;
+      if (H[k] < this.wl + 0.4 || (this.blk && this.blk[k])) dens = 0;
       if (this.loc.snowLine != null && H[k] > this.loc.snowLine) dens = 0;
       for (const b of this.buildings) if ((x - b.x) ** 2 + (z - b.z) ** 2 < (b.clear + 1) ** 2) dens = 0;
       data[k * 4] = H[k]; data[k * 4 + 1] = D[k]; data[k * 4 + 2] = dens;
@@ -1471,6 +1503,7 @@ export class World {
     const cx = this.flatOn && this.flatFocus ? this.flatFocus.x : cam.position.x, cz = this.flatOn && this.flatFocus ? this.flatFocus.z : cam.position.z;
     this.lodCam.value.set(cx, cam.position.y, cz);
     const reach = Math.min(this.lodD.value, 420), sh = this.shrubD.value;
+    if (this.kitDress) this.kitDress.update(t, { x: cx, z: cz });
     for (const n of this.nearTiles) { const d = Math.hypot(n.c.x - cx, n.c.z - cz) - n.r; n.mesh.visible = d < (n.shrub ? sh : reach); }
   }
 }

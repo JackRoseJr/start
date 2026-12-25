@@ -15,7 +15,19 @@ Seven rally games merged into one. Produced by Jack Orville Rose Jr.
 
 New in X: real hills under every real road (`src/relief.js`), 26 more countries with their own look (`src/packs.js`), eight more kinds of tree, a road of the day, and search boxes for rallies and vehicles.
 
-Not merged yet: Street Illegal Rally's police chases, Wild & Wonderful!'s county quilt and postcards, the garage and parts shop of TurfWarRally and OffCourseRally, the real buildings, creeks and side roads that Rally!! and Wild & Wonderful! carry, and Rally!!'s five invented world stages.
+Added in 1.1:
+
+- **Real map detail** (`src/mapdetail.js`): the real buildings, creeks, rivers, railways, power lines, side roads and marked bridges that Rally!! and Wild & Wonderful! carry, and Wild & Wonderful!'s own hills.
+- **Each merged stage's own scenery** (`src/kitscene.js`, `kit/rich.js`): the kit's trees, rocks, plants, houses, people and set pieces, five fantasy realms, and northern lights. Settings can switch back to Apex's scenery.
+- **Names**: all 525 kit stages carry the names and words they had in their own games, with their times of day.
+- **Police** (`src/law.js`): speed trap, chases, roadblocks, spike strips, helicopter, charge sheet, one warrant a place, wanted posters.
+- **Garage** (`src/club.js`): credits, nine tuning parts, set-up, paint, thirteen accessories, twelve teams with a perk each. Rivals and par always go by the vehicle as it was built.
+- **Weapons** (`src/weapons.js`): the six kit weapons, on tanks or bolted to anything, with target boards. Off while the police are out.
+- **County quilt and postcards**: a patch for each West Virginia county you finish a road in.
+- **Cameras** (`kit/views.js`, `src/kitcams.js`): 307 more views, 632 in all.
+- **Preview pictures** (`stages/`) for 721 merged stages, and Rally!!'s five invented stages.
+
+Left in their own games: the music (Street Illegal Rally's surf band, Wild & Wonderful!'s string band), landmarks and most animals of the kit games (Apex's own roadside life stands in), and knocking scenery down with a weapon.
 
 ## Layout
 
@@ -23,11 +35,12 @@ Not merged yet: Street Illegal Rally's police chases, Wild & Wonderful!'s county
 - `src/packs.js`: the merged rallies. `src/relief.js`: real hills. `src/kitcars.js`, `src/morecars.js`: the merged garages.
 - `kit/`: the shared garage's builders and baked shapes, copied from TurfWarRally and Street Illegal Rally.
 - `data/<map>/index.json` lists groups of stages; each group is one file of roads. `k_*` folders are a country's fixed stages.
-- `tools/merge_stages.py` rebuilds every merged pack from the other games' folders. `tools/manifest.py` rebuilds `offline.json`.
+- `data/scenes.json` is what each merged stage's scenery is made of; `data/wvquilt.json` the county outlines; `stages/` the preview pictures.
+- `tools/merge_stages.py` rebuilds every merged pack from the other games' folders, from what `tools/kit_routes.mjs`, `tools/kit_meta.py` and `tools/invented.mjs` read out of them. `tools/manifest.py` rebuilds `offline.json`.
 
 ## Credits
 
-Real roads are derived from OpenStreetMap data, © OpenStreetMap contributors, Open Database License. Real hills come from
+County outlines: US Census Bureau (public domain), via us-atlas. Real roads are derived from OpenStreetMap data, © OpenStreetMap contributors, Open Database License. Real hills come from
 Terrain Tiles on AWS (USGS 3DEP, SRTM and others; see https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 3D graphics by three.js (MIT). Some vehicles by Kenney, KayKit, Quaternius, Cesium and others: `models/CREDITS.txt`.
 Film looks from Lemo-Opuscar by Lemomo: `lemo-opuscar/`.
