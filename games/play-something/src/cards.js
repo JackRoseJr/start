@@ -5,7 +5,7 @@ var W=window,D=document,H=D.documentElement,cur=W.__cur||'',$=function(i){return
 var SOL='klondike freecell golf spider yukon thieves scorpion bakers canfield eightoff castle calc simon'.split(' '),SM='acesup gin oldmaid gofish war'.split(' '),
  KT='hearts sevens cheat crazy8 colorrush thirty1 beggar slapjack snap memory hilo accordion pyramid tripeaks clock vpoker deuces baccarat tcpoker caribbean letitride casinowar reddog'.split(' '),PK='holdem omaha draw stud slots blackjack'.split(' ');
 var fam=SOL.indexOf(cur)>=0?'sol':SM.indexOf(cur)>=0?'sm':KT.indexOf(cur)>=0?'kit':PK.indexOf(cur)>=0?'pk':'';if(!fam)return;
-W.__pscards=1;H.classList.add('ps-cards','pc-'+fam,'ps-g-'+cur);
+W.__pscards=1;H.classList.add('ps-cards','pc-'+fam,'ps-g-'+cur,'gx-cl','gx-bd');
 var st=D.createElement('style');st.id='pscardcss';st.textContent=__CARDCSS__;D.body.appendChild(st);
 try{var sl=W.parent!==W&&W.parent.document.getElementById('psslab');if(sl&&!$('psslab')){var s2=D.createElement('style');s2.id='psslab';s2.textContent=sl.textContent;D.head.appendChild(s2)}}catch(e){}
 var dyn=D.createElement('style');D.body.appendChild(dyn);var sheet=dyn.sheet;
@@ -23,19 +23,28 @@ function rule(key,svg){if(svg)SRC[key]=svg;if(made[key])return;made[key]=1;if(T3
 function faces(){if(W.__ring)W.__ring();else if(W.__redrawCards)W.__redrawCards()}
 function rerule(){made={};while(sheet.cssRules.length)sheet.deleteRule(0);[].forEach.call(D.querySelectorAll('[data-f]'),function(e){rule(e.getAttribute('data-f'))});backs()}
 var bigN=LG('deck.bignum','0')==='1';
+/* ---- the player's deck and table from "More decks and backgrounds": same drawings, same 3D table, that deck's colours ---- */
+function deckId(){return W.__deck&&W.__deck.t||'classic'}
+function deckOf(){var t=deckId(),L=W.__deckTH||[],i;for(i=0;i<L.length;i++)if(L[i][0]===t)return L[i][2]||null;return null}
+function tableOf(){var b=W.__deck&&W.__deck.bg,L=W.__deckBG||[],i;if(!b||b==='default')return null;for(i=0;i<L.length;i++)if(L[i][0]===b)return L[i];return null}
+function skin(){var t=deckOf();A3&&A3.skin&&A3.skin(t);A.skin&&A.skin(t)}
+skin();
 function fkey(s,r,kind){if(bigN&&kind!=='hand')kind='big';var f=D.body.classList.contains('four')?1:0,k=S4[s]+r+kind+f;rule(k);return k}
 /* six engraved casino backs, then the six illustrated ones */
 var BACKS=(A3?A3.backs.map(function(b){return [b[0],b[1]]}):[]).concat(A.backs);
-function backKey(){var b=LG('deck.back',A3?'red':'fans');return b}
-function backSvg(b){return A3&&A3.ready()&&A3.backs.some(function(x){return x[0]===b})?A3.back(b):A.back(b)}
+function backKey(){if(A3&&A3.skin&&deckOf()&&LG('deck.backfor','classic')!==deckId())return'own';return LG('deck.back',A3?'red':'fans')}
+function backSvg(b){return A3&&A3.ready()&&b==='own'?A3.back(b):A3&&A3.ready()&&A3.backs.some(function(x){return x[0]===b})?A3.back(b):A.back(b)}
 function backs(){if(cur==='colorrush'&&A.rushBack)H.style.setProperty('--ps-back','url("'+uri(A.rushBack())+'")');else H.style.setProperty('--ps-back','url("'+uri(backSvg(backKey()))+'")')}
 backs();
 /* ---- the table: cloth colour is the player's choice, otherwise each room keeps its own ---- */
 var CLOTH={jade:['#2f8573','#1f5f53','#12392f'],green:['#2c8452','#1b6139','#0d3a22'],ruby:['#8d2f3b','#66202b','#360f16'],night:['#335089','#213661','#111d38'],plum:['#6d3f78','#4c2856','#2a1431'],slate:['#5b616b','#3e434c','#20242a'],amber:['#b0762c','#85551b','#4b2e0d']},
  HOUSE=(/^(sol)$/.test(fam)||cur==='acesup'||/^(accordion|pyramid|tripeaks|clock)$/.test(cur))?'jade':cur==='blackjack'?'green':(fam==='pk'||/^(vpoker|deuces|baccarat|tcpoker|caribbean|letitride|casinowar|reddog)$/.test(cur))?'ruby':'green';
-function cloth(){var k=LG('deck.cloth','house'),c=CLOTH[k]||CLOTH[HOUSE];H.style.setProperty('--c1',c[0]);H.style.setProperty('--c2',c[1]);H.style.setProperty('--c3',c[2])}
+/* cloth colours: the player's own choice, else a table from the backgrounds sheet, else the casino "Table look", else the house cloth */
+var LOOK=null;function shade(h,t){return hexmix(h,'#000000',t)}
+function clothOf(){var k=LG('deck.cloth','house'),b;if(CLOTH[k])return CLOTH[k];b=tableOf();if(b)return[b[2],hexmix(b[2],b[3],.5),b[3]];return LOOK||CLOTH[HOUSE]}
+function cloth(){var c=clothOf();H.style.setProperty('--c1',c[0]);H.style.setProperty('--c2',c[1]);H.style.setProperty('--c3',c[2])}
 cloth();
-if(fam==='pk'){var room=function(){var g=$('game');if(!g)return;var v=g.style.getPropertyValue('background')||g.style.getPropertyValue('background-image')||'',own=!v||/gx-noise|ps-room|29,\s*122,\s*74|#1d7a4a/i.test(v);H.classList.toggle('pc-own',!own);if(own&&v.indexOf('ps-room')<0)g.style.setProperty('background','var(--ps-room)','important')};
+if(fam==='pk'){var room=function(){var g=$('game');if(!g)return;var v=g.style.getPropertyValue('background')||g.style.getPropertyValue('background-image')||'',own=!v||/gx-noise|29,\s*122,\s*74|#1d7a4a/i.test(v);if(v.indexOf('ps-room')>=0)return;var q=own?[]:(v.match(/#[0-9a-f]{6}\b|rgba?\([^)]*\)/ig)||[]).map(function(x){if(x.charAt(0)==='#')return x;var p=x.match(/[\d.]+/g);return p&&(p[3]==null||+p[3]>.6)?'#'+p.slice(0,3).map(function(n){return('0'+Math.min(255,Math.round(+n)).toString(16)).slice(-2)}).join(''):null}).filter(Boolean);LOOK=q.length?[q[0],q.length>2?q[1]:hexmix(q[0],q[q.length-1],.5),q[q.length-1]]:null;g.style.setProperty('background','var(--ps-room)','important');cloth();if(T3&&T3.on)T3.restyle()};
  room();var gm=$('game');if(gm)new MutationObserver(room).observe(gm,{attributes:true,attributeFilter:['style']})}
 /* ---- put the art on cards that other code creates ---- */
 var RV={A:1,J:11,Q:12,K:13},SV={'♠':0,'♥':1,'♦':2,'♣':3};
@@ -62,14 +71,12 @@ if(fam!=='kit'){
 /* ---- cards & table chooser ---- */
 (function(){var pop=null;
  function draw(){var b0=backKey(),c0=LG('deck.cloth','house'),names={house:'House',jade:'Jade',green:'Green',ruby:'Ruby',night:'Night',plum:'Plum',slate:'Slate',amber:'Amber'};
-  pop.innerHTML='<div class="pcp" role="dialog" aria-label="Cards and table"><div class="pch"><b>Cards and table</b><button type="button" data-x="1" aria-label="Close">✕</button></div>'+(A3?'<h4>Card faces</h4><div class="pcs">'+[['casino','Casino'],['art','Illustrated']].map(function(x){var on=LG('deck.face','casino')===x[0];return '<button type="button" data-s="'+x[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div>':'')+'<h4>Card back</h4><div class="pcb">'+BACKS.map(function(b){return '<button type="button" data-b="'+b[0]+'" class="'+(b[0]===b0?'on':'')+'" aria-label="'+b[1]+'" aria-pressed="'+(b[0]===b0)+'"><i style="background-image:url(&quot;'+uri(backSvg(b[0]))+'&quot;)"></i>'+b[1]+'</button>'}).join('')+'</div><h4>Table cloth</h4><div class="pcc">'+Object.keys(names).map(function(k){var c=CLOTH[k]||CLOTH[HOUSE];return '<button type="button" data-t="'+k+'" class="'+(k===c0?'on':'')+'" aria-pressed="'+(k===c0)+'"><i style="background:radial-gradient(circle at 40% 30%,'+c[0]+','+c[1]+' 60%,'+c[2]+')"></i>'+names[k]+'</button>'}).join('')+'</div><label class="pcn"><input type="checkbox"'+(bigN?' checked':'')+'> Extra large numbers</label>'+(T3?'<label class="pcn"><input type="checkbox" data-k="t3"'+(LG('deck.t3','on')!=='off'?' checked':'')+'> 3D table</label>':'')+($('deckbtn')?'<button type="button" class="pcm" data-m="1">More decks and backgrounds</button>':'')+'</div>'}
+  pop.innerHTML='<div class="pcp" role="dialog" aria-label="Cards and table"><div class="pch"><b>Cards and table</b><button type="button" data-x="1" aria-label="Close">✕</button></div>'+(A3?'<h4>Card faces</h4><div class="pcs">'+[['casino','Casino'],['art','Illustrated']].map(function(x){var on=LG('deck.face','casino')===x[0];return '<button type="button" data-s="'+x[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div>':'')+'<h4>Card back</h4><div class="pcb">'+(deckOf()&&A3&&A3.ready()?[['own','This deck’s own']]:[]).concat(BACKS).map(function(b){return '<button type="button" data-b="'+b[0]+'" class="'+(b[0]===b0?'on':'')+'" aria-label="'+b[1]+'" aria-pressed="'+(b[0]===b0)+'"><i style="background-image:url(&quot;'+uri(backSvg(b[0]))+'&quot;)"></i>'+b[1]+'</button>'}).join('')+'</div><h4>Table cloth</h4><div class="pcc">'+Object.keys(names).map(function(k){var c=CLOTH[k]||(k==='house'&&LG('deck.cloth','house')==='house'?clothOf():CLOTH[HOUSE]);return '<button type="button" data-t="'+k+'" class="'+(k===c0?'on':'')+'" aria-pressed="'+(k===c0)+'"><i style="background:radial-gradient(circle at 40% 30%,'+c[0]+','+c[1]+' 60%,'+c[2]+')"></i>'+names[k]+'</button>'}).join('')+'</div><label class="pcn"><input type="checkbox"'+(bigN?' checked':'')+'> Extra large numbers</label>'+(T3?'<label class="pcn"><input type="checkbox" data-k="t3"'+(LG('deck.t3','on')!=='off'?' checked':'')+'> 3D table</label>':'')+($('deckbtn')?'<button type="button" class="pcm" data-m="1">More decks and backgrounds</button>':'')+'</div>'}
  function open(){if(pop){shut();return}pop=D.createElement('div');pop.id='pscpop';D.body.appendChild(pop);draw();
   pop.addEventListener('click',function(e){e.stopPropagation();var t=e.target.closest('button');if(e.target===pop||t&&t.dataset.x){shut();return}if(!t)return;
-   if(t.dataset.b){LSet('deck.back',t.dataset.b);classic();backs();draw();T3&&T3.on&&T3.restyle()}else if(t.dataset.s){LSet('deck.face',t.dataset.s);classic();if(T3&&T3.on)T3.fresh();else rerule();draw();faces()}else if(t.dataset.t){LSet('deck.cloth',t.dataset.t);cloth();draw();T3&&T3.on&&T3.restyle()}else if(t.dataset.m){shut();$('deckbtn').click()}});
-  pop.addEventListener('change',function(e){if(e.target.dataset.k==='t3'){LSet('deck.t3',e.target.checked?'on':'off');if(e.target.checked){classic();go3()}else if(T3.on)T3.stop('choice');return}bigN=e.target.checked;LSet('deck.bignum',bigN?'1':'0');classic();if(fam==='kit')redraw();else dressAll()});
+   if(t.dataset.b){LSet('deck.back',t.dataset.b);LSet('deck.backfor',deckId());backs();draw();T3&&T3.on&&T3.restyle()}else if(t.dataset.s){LSet('deck.face',t.dataset.s);if(T3&&T3.on)T3.fresh();else rerule();draw();faces()}else if(t.dataset.t){LSet('deck.cloth',t.dataset.t);cloth();draw();T3&&T3.on&&T3.restyle()}else if(t.dataset.m){shut();$('deckbtn').click()}});
+  pop.addEventListener('change',function(e){if(e.target.dataset.k==='t3'){LSet('deck.t3',e.target.checked?'on':'off');if(e.target.checked)go3();else if(T3.on)T3.stop('choice');return}bigN=e.target.checked;LSet('deck.bignum',bigN?'1':'0');if(fam==='kit')redraw();else dressAll()});
   var f=pop.querySelector('button.on');f&&f.focus()}
- /* picking a back only shows on the house deck, so go back to it */
- function classic(){if(W.__deck&&W.__deck.t&&W.__deck.t!=='classic'){try{$('deckbtn').click();var b=D.querySelector('#decksheet [data-t=classic]');b&&b.click();var d=$('dclose');d&&d.click()}catch(e){}}}
  function shut(){if(pop){pop.remove();pop=null;var b=$('pscardb');b&&b.focus()}}
  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop){e.stopPropagation();shut()}},true);
  function btn(){var nav=D.querySelector('#homebar .nav');if(!nav||$('pscardb'))return;var b=D.createElement('button');b.type='button';b.id='pscardb';b.title='Cards and table';b.setAttribute('aria-label','Cards and table style');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="4" width="11" height="15.4" rx="2" transform="rotate(9 14 12)"/><path d="M7.6 5.6L4.4 6.4A1.8 1.8 0 0 0 3.1 8.6L6 19.4A1.8 1.8 0 0 0 8.2 20.7L9.4 20.4"/><path d="M14.6 8.6L17 12L13.9 15L11.7 11.4Z" fill="currentColor" stroke="none"/></svg>';b.addEventListener('click',function(e){e.stopPropagation();open()});nav.insertBefore(b,nav.querySelector('#msv')||nav.querySelector('#toolsb')||null)}
@@ -85,10 +92,14 @@ function cloth3(q,t){var p=A3&&A3.ready()&&A3.path,x=t.x,y=t.y,w=t.w,h=t.h,i,j;
  if(fam==='pk'&&cur!=='slots'&&cur!=='blackjack'){var r=Math.max(20,t.rad-10),m=w<700?7:Math.min(w,h)*.045+8;[[m,2,.42],[m+6,1,.26]].forEach(function(z){q.strokeStyle='rgba(255,226,158,'+z[2]+')';q.lineWidth=z[1];q.beginPath();if(q.roundRect)q.roundRect(x+z[0],y+z[0],w-2*z[0],h-2*z[0],r);else q.rect(x+z[0],y+z[0],w-2*z[0],h-2*z[0]);q.stroke()})}
  if(cur==='blackjack'){var ws=bjWords(),R=Math.max(w*1.5,h*1.7),cx=x+w/2,fs=Math.max(14,Math.min(30,w*.0215)),line=function(tx,yy,f,al){var rad=R,cy=yy-R,sp=f*.12,W0=0,k;q.save();q.font='700 '+f+'px "PS Domine",Georgia,serif';q.fillStyle='rgba(255,226,158,'+al+')';q.textAlign='center';q.textBaseline='middle';for(k=0;k<tx.length;k++)W0+=q.measureText(tx[k]).width+sp;var a=W0/2/rad;for(k=0;k<tx.length;k++){var cw=q.measureText(tx[k]).width+sp;a-=cw/2/rad;q.save();q.translate(cx+Math.sin(-a)*rad,cy+Math.cos(a)*rad);q.rotate(a);q.fillText(tx[k],0,0);q.restore();a-=cw/2/rad}q.restore();return W0},arc=function(yy,al,lw,cut){var sp=Math.min(.6,w*.44/R);q.strokeStyle='rgba(255,226,158,'+al+')';q.lineWidth=lw;[[Math.PI/2-sp,Math.PI/2-(cut||0)],[Math.PI/2+(cut||0),Math.PI/2+sp]].forEach(function(z){q.beginPath();q.arc(cx,yy-R,R,z[0],z[1]);q.stroke()})};
   var y1=y+h*.428,y2=y+h*.560,W1=line(ws[0],y1,fs,.80);if(h>640&&w>700)line(ws[1],y2,fs*.60,.50);arc(y1,.42,1.6,(W1/2+22)/R);arc(y1+6,.24,.9,(W1/2+22)/R);arc(y1-6,.24,.9,(W1/2+22)/R)}}
-function okTheme(){var c=H.classList;return c.contains('gx-cl')&&(c.contains('gx-bd')||!c.contains('gx'))&&!c.contains('pc-own')}
+function okTheme(){return true}
+/* another deck or table was picked: print it and carry on, whatever the game is doing */
+var DK0=deckId()+'|'+(W.__deck&&W.__deck.bg);
+function redeck(){var k=deckId()+'|'+(W.__deck&&W.__deck.bg);if(k===DK0)return;if(k.split('|')[1]!==DK0.split('|')[1])LSet('deck.cloth','house');DK0=k;H.classList.add('gx-cl','gx-bd');skin();cloth();rerule();if(T3&&T3.on){T3.fresh();T3.restyle()}faces()}
+(function(){var s=$('decksty');if(s)new MutationObserver(redeck).observe(s,{childList:true,characterData:true,subtree:true});D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#decksheet'))setTimeout(redeck,30)});setInterval(redeck,1500)})();
 function go3(){H.classList.remove('t3w');if(!T3||T3.on||LG('deck.t3','on')==='off'||!okTheme())return;
  var k=T3.start({fam:fam,cur:cur,root:rootEl,table:rootEl,host:function(){return $('game')||D.body},svg:svgOf,back:function(){return cur==='colorrush'&&A.rushBack?A.rushBack():backSvg(backKey())},path:function(s){return A3&&A3.ready()?A3.path(s):''},words:bjWords,pattern:cloth3,
-  look:function(){var c=CLOTH[LG('deck.cloth','house')]||CLOTH[HOUSE],r=RAIL[fam];return {cloth:hexmix(c[1],c[0],.42),rail:CASINO.test(cur)?'#2b1712':r[0],wood:!!r[1]&&!CASINO.test(cur),seed:(cur.length*7+cur.charCodeAt(0))%19/19}},
+  look:function(){var c=clothOf(),r=RAIL[fam];return {cloth:hexmix(c[1],c[0],.42),rail:CASINO.test(cur)?'#2b1712':r[0],wood:!!r[1]&&!CASINO.test(cur),seed:(cur.length*7+cur.charCodeAt(0))%19/19}},
   shoe:function(){var r=rootEl().getBoundingClientRect();return {x:r.left+r.width*.80,y:r.top-30}},noDeal:function(){try{return W.eval('typeof ST!=="undefined"&&ST.dealfx==="off"')}catch(e){return false}},
   off:function(why){if(why!=='theme')rerule();else backs()}});
  if(k){while(sheet.cssRules.length)sheet.deleteRule(0)}else rerule();faces()}

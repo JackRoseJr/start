@@ -12,4 +12,6 @@ Casino deck: the court cards are Adrian Kennard's (RevK) vector drawings of the 
 
 Mahjong Solitaire: the tile faces were drawn for this game. Their Chinese characters are set in LXGW WenKai TC, copyright LXGW and the LXGW WenKai project authors, under the SIL Open Font License 1.1; the numbers and wind letters are set in Domine. Mancala: the board and glass stones are made in the browser by the game's own code.
 
+Chess, Checkers and Chinese Checkers: the pieces, boards and marbles were modelled for this game (src/board3d). The chess set follows the traditional Staunton pattern. The letters on the board are set in Domine.
+
 Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.

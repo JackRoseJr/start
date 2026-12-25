@@ -149,7 +149,7 @@ html.ps-cards.gx-cl .cd.held{box-shadow:0 0 0 3px #ffd778,0 8px 16px rgba(0,0,0,
 .plab.me{color:#ffd778}
 .pline{display:flex;justify-content:center}
 .pvs{display:flex;flex-direction:column;gap:clamp(8px,2.4vh,26px)}
-.pshoe{position:absolute;right:18px;top:14px;transform:rotate(12deg)}.pshoe .cd{box-shadow:0 2px 0 #c9bb9d,0 4px 0 #fff8ea,0 6px 0 #c9bb9d,0 8px 0 #fff8ea,0 14px 14px rgba(0,0,0,.5)!important}
+.pshoe{position:absolute;right:18px;top:14px}.pshoe .cd{box-shadow:0 2px 0 #c9bb9d,0 4px 0 #fff8ea,0 6px 0 #c9bb9d,0 8px 0 #fff8ea,0 14px 14px rgba(0,0,0,.5)!important}
 html.pc-kit #table{position:relative}
 .pbacs{display:flex;gap:clamp(8px,2.4vw,30px);justify-content:center}
 .pbac{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px clamp(8px,1.6vw,22px) 12px;border-radius:20px;border:1.5px solid rgba(255,226,160,.32)}
@@ -258,3 +258,5 @@ html.pc-pk .seat .por.real{background-size:100% 100%,cover}
  html.pc-pk:not(.ps-g-blackjack) #msg{min-height:0!important;padding:0 8px!important;font-size:14px!important;line-height:1.25!important;margin:0!important}
  html.pc-pk #potl{padding:2px 12px!important;font-size:14px!important;margin:0!important}html.pc-pk #board{gap:4px!important}html.pc-pk #me .hn{line-height:1.1!important;min-height:0!important}html.pc-pk #felt{padding:5px 5px 4px!important}
 }
+/* messages stay readable when a hand reaches up to them */
+html:is(.ps-g-gin,.ps-g-gofish) #msg:not(:empty){left:50%!important;right:auto!important;width:max-content;max-width:88%;transform:translateX(-50%);background:rgba(8,26,18,.80);border-radius:14px;padding:4px 14px!important;z-index:400}

@@ -79,11 +79,14 @@ for ident, (name, kind, body) in blocks.items():
             at = html.rindex('</body>')
         html = html[:at] + block + html[at:]
 
-# these games are kept as source in src/<game> and stored in the page like every other game
+# these games are kept as source in src/<game> and stored in the page like every other game;
+# chess, checkers and Chinese checkers share the 3D table in src/board3d
+TABLE = (('/*LOOK*/', '../board3d/look.css'), ('/*ENGINE*/', '../board3d/stage.js'), ('/*GAME*/', '../board3d/play.js'))
 for game, parts in (
         ('jewel', (('/*LOOK*/', 'look.css'), ('/*GEMS3D*/', 'gems3d.js'), ('/*GAME*/', 'game.js'))),
         ('mahjong', (('/*LOOK*/', 'look.css'), ('/*ENGINE*/', 'tiles3d.js'), ('/*GAME*/', 'game.js'))),
-        ('mancala', (('/*LOOK*/', 'look.css'), ('/*ENGINE*/', 'board3d.js')))):
+        ('mancala', (('/*LOOK*/', 'look.css'), ('/*ENGINE*/', 'board3d.js'))),
+        ('chess', TABLE), ('checkers', TABLE), ('chinese', TABLE)):
     page = read_part(game + '/page.html')
     for mark, name in parts:
         if page.count(mark) != 1:
@@ -146,6 +149,16 @@ arcade = (r"""/*real>*/if(t.indexOf('/* ---------- arcade framework')>=0){t=t.re
           r"""var qr=document.getElementById('gd__qr');if(qr){var rs='<script>'+qr.textContent+'<\/script>',ri=t.lastIndexOf('</body>');t=ri>=0?t.slice(0,ri)+rs+t.slice(ri):t+rs}}/*<real*/""")
 html = re.sub(r'/\*real>\*/.*?/\*<real\*/', '', html, flags=re.S)
 html = html.replace(hook, arcade + hook, 1)
+
+# the deck sheet: share its lists of decks and tables, so card games can print every deck themselves
+found = re.search(r"DECKB='([A-Za-z0-9+/=]+)'", html)
+sheet = base64.b64decode(found.group(1)).decode('utf-8')
+if 'window.__deckTH=' not in sheet:
+    mark = "var P={t:'classic',m:false"
+    if sheet.count(mark) != 1:
+        raise SystemExit('deck sheet not found')
+    sheet = sheet.replace(mark, 'window.__deckTH=TH;window.__deckBG=BGS;' + mark)
+    html = html[:found.start(1)] + base64.b64encode(sheet.encode('utf-8')).decode() + html[found.end(1):]
 
 today = datetime.datetime.now().strftime('%Y-%m-%d')
 html = re.sub(r'Last updated: \d{4}-\d\d-\d\d[^<]*', 'Last updated: ' + today, html, count=1)

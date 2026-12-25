@@ -1,0 +1,11 @@
+/* 3D table on: the canvas is the table; the page's own squares lie unseen over it for taps, keyboards and controllers */
+#scv{position:absolute;left:0;top:0;z-index:0;display:block}
+body.b3d #table{background:#160e09!important;border-radius:14px;margin:0 7px 8px!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 5px #3a2113,0 0 0 6px #8a6232,0 8px 24px rgba(0,0,0,.55)!important;touch-action:none;-webkit-user-select:none;user-select:none}
+body.b3d #table>#cv,body.b3d #table .pcs{opacity:0!important;pointer-events:none!important}
+body.b3d #board,body.b3d #sqs{position:absolute!important;left:0!important;top:0!important;width:800px!important;height:800px!important;margin:0!important;border:0!important;transform-origin:0 0!important;transform:var(--lay,none)!important;opacity:0!important;box-shadow:none!important;z-index:1!important}
+body.b3d #sqs .q{width:auto!important;height:auto!important}
+body.b3d #msg{z-index:4;text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.8)}
+body.b3d #table:after{display:none!important}
+body.b3d #fxc{display:none!important}
+body.b3d #board{grid-template:repeat(8,100px)/repeat(8,100px)!important}
+body.b3d #board .sq{min-width:0;min-height:0;overflow:hidden}

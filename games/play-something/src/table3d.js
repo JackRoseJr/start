@@ -109,7 +109,7 @@ function inlay(){var s=256,c=D.createElement('canvas');c.width=s*3;c.height=s*3;
  if(!X.inlay)X.inlay=gl.createTexture();upload(X.inlay,c,true,false)}
 /* =============================== what is on the table =============================== */
 function rc(e){return e.getBoundingClientRect()}
-function rotOf(e){var r=0,k,c=getComputedStyle(e).rotate;if(c&&c!=='none'){k=/(-?[\d.]+)deg/.exec(c);if(k)r=+k[1]}var p=e.parentNode;if(p&&p.classList&&p.classList.contains('pshoe'))r+=12;return r*Math.PI/180}
+function rotOf(e){var r=0,k,c=getComputedStyle(e).rotate;if(c&&c!=='none'){k=/(-?[\d.]+)deg/.exec(c);if(k)r=+k[1]}return r*Math.PI/180}
 function faceOf(e){
  if(e.classList.contains('card')){var f=e.querySelector('.face'),k=f&&f.getAttribute('data-f');if(!k&&e.classList.contains('joker'))k='e:🃏';return{f:k||null,b:e.classList.contains('down')}}
  if(e.classList.contains('pc')){if(e.classList.contains('dn'))return{f:null,b:true};if(e.classList.contains('jk'))return{f:'e:🃏',b:false};return{f:e.getAttribute('data-f'),b:false}}
@@ -218,9 +218,13 @@ function drawChips(c,t){var a=clamp((t-c.born)/420,0,1),R=c.R,T1=X.chipT*R,k,fal
  var u=use(P.chip);bindT(0,X.inlay,u.uInlay);bindT(1,X.leather,u.uLeather);gl.uniform1f(u.uTk,X.chipT);gl.uniform1f(u.uDim,c.dim);
  for(k=0;k<m;k++){var v=c.n[k],q=CC[v]||CC[5],i=DEN.indexOf(v),j=hash(k*7+R*3+c.x*.01),f=fall*(1+k*.25)*(a<1?1:0),x=c.x+(j-.5)*R*.07*(k?1:0),y=c.y+(hash(k*13+5)-.5)*R*.07*(k?1:0);gl.uniform4f(u.uC,x,y,k*T1+f,R);gl.uniform3f(u.uK,(v==='D'||k===m-1?0:j*6.28)+(k===m-1&&v!=='D'?(j-.5)*.5:0),v==='D'?1:8,q[2]?.0:0);var A=lin(q[0]),E=lin(q[1]);gl.uniform3fv(u.uA,A);gl.uniform3fv(u.uE,v==='D'?A:E);gl.uniform4f(u.uLab,(i%3)/3,(i/3|0)/3,1/3,1/3);gl.uniform4f(u.uGlow,1,.72,.26,c.g?.8:0);mesh(B.chip)}}
 /* =============================== every frame =============================== */
-function pose(c,t,dt){var e=c.e,r=rc(e);if(!r.width&&!r.height){c.gone=1;return 0}c.gone=0;var ca=Math.abs(Math.cos(c.rot)),sa=Math.abs(Math.sin(c.rot)),x=r.left+r.width/2,y=r.top+r.height/2,s=clamp((c.rot?(r.width+r.height)/((c.ow+c.oh)*(ca+sa)):r.height/c.oh),.05,3),mv=0,air=0;
+function pose(c,t,dt){var e=c.e,r=rc(e),turned=0;if(!r.width&&!r.height){c.gone=1;return 0}c.gone=0;
+ /* the deal turns cards as it moves them, so read the turn every frame, not only when the table changes */
+ var ro=rotOf(e);var fly=null;if(e.style.transitionDuration&&e.offsetParent){/* dealt cards fly straight to their place and tilt only while they travel: a card already in its place, like the stock, lies straight */var to=/translate\((-?[\d.]+)px, ?(-?[\d.]+)px/.exec(e.style.transform),cs=to&&getComputedStyle(e),mt=cs&&cs.transform.match(/-?[\d.]+(?:e-?\d+)?/g);if(mt&&mt.length===6){ro=clamp(Math.atan2(Math.sin(ro),Math.cos(ro)),-.32,.32)*Math.min(1,Math.hypot(mt[4]-to[1],mt[5]-to[2])/(c.ow*1.2));var pr=rc(e.offsetParent),sc=parseFloat(cs.scale);fly=[pr.left+e.offsetParent.clientLeft+e.offsetLeft+c.ow/2+ +mt[4],pr.top+e.offsetParent.clientTop+e.offsetTop+c.oh/2+ +mt[5],sc===sc?sc:1]}}if(Math.abs(ro-c.rot)>.0004){c.rot=ro;turned=1}var ca=Math.abs(Math.cos(c.rot)),sa=Math.abs(Math.sin(c.rot)),x=r.left+r.width/2,y=r.top+r.height/2,s=clamp((c.rot?(r.width+r.height)/((c.ow+c.oh)*(ca+sa)):r.height/c.oh),.05,3),mv=turned,air=0;if(fly){x=fly[0];y=fly[1];s=clamp(fly[2],.05,3)}
  c.r=c.rot+(c.pack||c.drag?0:(c.seed-.5)*.016);c.w=c.ow*s;
  if(c.of){var k=clamp((t-c.of.t)/c.of.d,0,1),q=1-Math.pow(1-k,3);x+=c.of.x*(1-q);y+=c.of.y*(1-q);c.r=c.rot+c.of.r*(1-q);air=Math.sin(k*Math.PI)*22+(k<=0?0:0);c.hide=t<c.of.t;if(k>=1)c.of=null;mv=1}else c.hide=false;
+ /* a card still waiting for its turn in the deal is not on the table yet */
+ if(e.style.transitionDuration){if(+getComputedStyle(e).opacity<.04)c.hide=true;if(c.hide!==c.wh){c.wh=c.hide;mv=1}}else c.wh=false;
  if(c.ft){var f=clamp((t-c.ft.t)/c.ft.d,0,1);c.fp=c.ft.a+(c.ft.b-c.ft.a)*smooth(f);air=Math.max(air,Math.sin(f*Math.PI)*c.w*.16);if(f>=1){c.fp=c.ft.b;c.ft=null}mv=1}
  var vx=0,vy=0;if(c.lx!=null&&dt>0){vx=(x-c.lx)/dt;vy=(y-c.ly)/dt}if(Math.abs(x-(c.lx==null?x:c.lx))+Math.abs(y-(c.ly==null?y:c.ly))>.05)mv=1;c.lx=c.x=x;c.ly=c.y=y;
  var sp=Math.min(1,Math.hypot(vx,vy)/900),goal=c.up+air+(c.of?0:sp*16)+(c.hv?4:0),ez=1-Math.exp(-dt*(goal>c.z?16:11)),et=1-Math.exp(-dt*12),still=calm();

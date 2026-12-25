@@ -28,6 +28,8 @@ if(fam==='sol'&&!LSg('gx.v1')){LSs('ui2.bar','1');LSs('gx.v1','1')}
 
 /* deck / table state -> classes (our cards & felt only on Classic deck + default table) */
 function deckState(){var p=W.__deck||{};var t=p.t||'classic',bg=p.bg||'default';
+  /* card games draw every deck and table themselves (src/cards.js) */
+  if(H.classList.contains('ps-cards')){H.classList.add('gx-cl','gx-bd');return}
   H.classList.toggle('gx-cl',t==='classic'||t==='random'||t==='matchbg'&&bg==='default');
   H.classList.toggle('gx-bd',bg==='default'||bg==='random'||bg==='match'&&t==='classic')}
 deckState();

@@ -150,8 +150,11 @@ function court(s,r,x,y,w,h,id){var c=CO[s],o='',cx=x+w/2,k=w/100*(h/w>1.5?1.22:1
  o+='<g clip-path="url(#'+id+'b)"><g transform="translate('+n(cx-50*k)+' '+n(y+h-114*k)+') scale('+n(k)+')" stroke-linejoin="round" stroke-linecap="round">'+bust+'</g></g>';
  o+='<path d="M'+x+' '+(y+h)+'V'+(y+w*.2)+'Q'+x+' '+y+' '+(x+w*.2)+' '+y+'M'+(x+w*.8)+' '+y+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+w*.2)+'V'+(y+h)+'H'+x+'" fill="none" stroke="'+K+'" stroke-width="1.1"/>';
  return o}
+var SK=null,DEF=[PAPER,INK.S,INK.H,FOUR.D,FOUR.C];
+function skin(t){SK=t||null;var g=t&&t.f.match(/#[0-9a-fA-F]{3,6}/g);PAPER=t?g[0]:DEF[0];INK.S=INK.C=FOUR.S=t?t.i:DEF[1];INK.H=INK.D=FOUR.H=t?t.r:DEF[2];var h=PAPER.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var d=t&&parseInt(h.substr(2,2),16)<110;FOUR.D=d?'#7fb4ff':DEF[3];FOUR.C=d?'#6fdc9a':DEF[4]}
 function face(s,r,kind,four){var col=(four?FOUR:INK)[s],o='',id='c'+s+r+kind[0],i;
- o+='<rect width="100" height="140" fill="'+PAPER+'"/>';
+ if(SK){var g=SK.f.match(/#[0-9a-fA-F]{3,6}/g);o+='<defs><linearGradient id="pp" x2="0" y2="1"><stop stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+(g[1]||g[0])+'"/></linearGradient></defs><rect width="100" height="140" fill="url(#pp)"/><rect x="1.5" y="1.5" width="97" height="137" rx="5" fill="none" stroke="'+SK.b+'" stroke-width=".7" stroke-opacity=".75"/>'}
+ else o+='<rect width="100" height="140" fill="'+PAPER+'"/>';
  if(kind==='hand'){
   var mw=r>10?20:25,tw=rankW(r,25,mw),ic=r>10?15.5:18.5;
   if(r>10){o+=court(s,r,30,12,64,122,id)}
@@ -220,5 +223,5 @@ function bot(i){var C=[['#e7b04a','#7d4d12'],['#5fc7b0','#17574b'],['#ef7f63','#
  return o+'</svg>'}
 /* head and shoulders only, for the poker seats */
 function portrait(s,r){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 2 84 84" width="168" height="168"><rect x="0" y="0" width="100" height="100" fill="'+CO[s].p+'"/><g stroke-linejoin="round" stroke-linecap="round">'+(r===13?king:r===12?queen:jack)(s)+'</g></svg>'}
-window.__deckart={portrait:portrait,face:face,back:back,backs:BACKS.map(function(b){return [b[0],b[1]]}),rush:rush,rushBack:rushBack,bot:bot,suit:SP,ink:INK};
+window.__deckart={portrait:portrait,face:face,back:back,backs:BACKS.map(function(b){return [b[0],b[1]]}),rush:rush,rushBack:rushBack,bot:bot,suit:SP,ink:INK,skin:skin};
 })();
