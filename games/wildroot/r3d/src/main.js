@@ -13,6 +13,7 @@ import * as PE from './folk.js';
 import * as FX from './fx.js';
 import * as UI from './ui.js';
 import { g } from './game.js';
+import { vista } from './vista.js';
 const R3D = window.R3D = window.R3D || {}; Object.assign(R3D, { on: false, ready: false, v: '5.0' });
 export const SET = Object.assign({ on: 1, q: 'auto', res: 'auto', view: 0, autocam: 1, sens: 1, shake: 1, hud: 1, fov: 52 }, (() => { try { return JSON.parse(localStorage.getItem('wildroot_3d') || '{}'); } catch (e) { return {}; } })()); R3D.set = SET; export const save = () => { try { localStorage.setItem('wildroot_3d', JSON.stringify(SET)); } catch (e) {} };
 let rn, cvs, scene, wet, cam, sun, probe, th = THEMES.base, W = null; const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), v0 = V(), v1 = V(), ray = new THREE.Raycaster();
@@ -90,7 +91,18 @@ function camera(dt) {
   cam.updateMatrixWorld(); C.pos.copy(cam.position); cam.getWorldDirection(C.fwd); U.uP.value.set(P.x, P._y3 ?? C.ty, P.y); U.uSee.value = SET.view === 3 ? 0 : 1;
 }
 /* title: a slow flight over the chosen land */
-let ta = 0, tv = null; function titleCam(dt) { ta += dt; const s = g.spawn || { x: 100, y: 100 }; if (!tv || first) { tv = { x: s.x, z: s.y }; ta = h2(g.seed | 0, 3, 3) * 40; } const a = ta * .028 + 1, r = 15 + 5 * sin(ta * .05), x = clamp(tv.x + sin(a) * r, 3, 197), z = clamp(tv.z + cos(a) * r, 3, 197); let y = max(TR.hAt(x, z), 0); for (let i = 1; i < 5; i++) y = max(y, TR.hAt(clamp(lerp(x, tv.x, i / 8), 0, 200), clamp(lerp(z, tv.z, i / 8), 0, 200))); const ty = max(TR.hAt(tv.x, tv.z), 0) + 1.9; C.ty0 = first ? y : lerp(C.ty0, y, min(1, dt * .5)); cam.fov = 46; cam.updateProjectionMatrix(); cam.position.set(x, C.ty0 + 3.4, z); cam.lookAt(tv.x, ty + .6, tv.z); cam.updateMatrixWorld(); cam.getWorldDirection(C.fwd); C.yaw = atan2(-C.fwd.x, -C.fwd.z); U.uP.value.set(tv.x, ty - 1.9, tv.z); U.uSee.value = 0; }
+const v3a = new THREE.Vector3();
+let ta = 0, tv = null, tp = null, ang = null; const T3 = { p: V(), l: V(), f: 46 };
+/* choosing a survivor brings the camera down to the person standing in that land; otherwise it drifts over it */
+function facing(s) { let best = 0, bs = -1; const gy = max(TR.hAt(s.x, s.y), 0); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; let k = 6 + cos(a - atan2(sunD.x, sunD.z)) * 1.6; for (let q = .8; q <= 4.4; q += .4) { const x = s.x + sin(a) * q, z = s.y + cos(a) * q; if (x < 2 || z < 2 || x > 198 || z > 198) { k -= 5; break; } if (BU.solidAt(x, z, gy + 1.3)) k -= 3; const h = TR.hAt(x, z); if (abs(h - gy) > .9) k -= .8; for (const o of g.objs) if (!o.dead && o.k === 'tree' && abs(o.x + .5 - x) < 1.1 && abs(o.y + .5 - z) < 1.1) k -= 1.1; } if (k > bs) { bs = k; best = a; } } return best; }
+let rest = null; function titleCam(dt) {
+  ta += dt; const s0 = g.spawn || { x: 100, y: 100 }; if (!tv || first) { const M = g.MAPS && g.MAPS[-g.seed - 1]; const t0 = performance.now(); rest = vista(sunD.x, sunD.z, M && M.lm); g.vp = rest; R3D.look = [rest, performance.now() - t0]; } const s = rest || s0, who = !!(window.H5 && H5.view === 'who'), side = window.H5 && H5.side ? H5.side() : [0, 0]; if (!tv || first) { tv = { x: s.x, z: s.y }; ta = 0; tp = null; ang = null; } const gy = max(TR.hAt(tv.x, tv.z), 0); let fov, x, y, z, lx = tv.x, ly, lz = tv.z;
+  if (who) { if (ang === null) ang = facing(s); const a = ang, q = cam.aspect < .8 ? 5.0 : 4.1; x = tv.x + sin(a) * q; z = tv.z + cos(a) * q; y = max(gy + 1.42, TR.hAt(clamp(x, 0, 200), clamp(z, 0, 200)) + 1.0); ly = gy + .98; fov = 34; C.yaw = a; }
+  else { const a = (rest ? rest.a : 1) + .09 * sin(ta * .11), r = (rest ? rest.r : 13) + .5 * sin(ta * .083); x = clamp(tv.x + sin(a) * r, 2, 198); z = clamp(tv.z + cos(a) * r, 2, 198); y = max(max(TR.hAt(x, z), 0) + 2.5, gy + 2.2) + .12 * sin(ta * .13); ly = gy + 2.15; fov = 46; C.yaw = a; }
+  /* leave room for the menu: aim to its side, or above it on a tall screen */
+  const ds = hypot(x - tv.x, z - tv.z), th2 = tan(fov * PI / 360), sx = side[0] * th2 * cam.aspect * ds * .92, sy = side[1] * th2 * ds; lx -= cos(C.yaw) * sx; lz += sin(C.yaw) * sx; ly -= sy * 1.0; x -= cos(C.yaw) * sx * .35; z += sin(C.yaw) * sx * .35;
+  const k = !tp || first ? 1 : 1 - Math.exp(-dt * (who || T3.w ? 2.6 : 60)); if (who) T3.w = 1.2; else if (T3.w > 0) T3.w = max(0, T3.w - dt); T3.p.lerp(v3a.set(x, y, z), k); T3.l.lerp(v3a.set(lx, ly, lz), k); T3.f = lerp(T3.f, fov, k); tp = 1;
+  cam.fov = T3.f; cam.updateProjectionMatrix(); cam.position.copy(T3.p); cam.position.y = max(cam.position.y, max(0, TR.hAt(clamp(cam.position.x, 0, 200), clamp(cam.position.z, 0, 200))) + .5); cam.lookAt(T3.l); cam.updateMatrixWorld(); cam.getWorldDirection(C.fwd); C.yaw = atan2(-C.fwd.x, -C.fwd.z); U.uP.value.set(tv.x, gy, tv.z); U.uSee.value = who ? 1 : 0; }
 /* ---------- one frame ---------- */
 let fpsT = 0, fpsN = 0, bad = 0, good = 0, shF = 0; export let fps = 60; const pvp = V();
 function render(dt) {
@@ -119,4 +131,6 @@ class Late { constructor(x) { this.x = x; this.y = Late.y; this.v = null; } valu
 R3D.safe = dt => { if (STEP) { if (!(R3D.go > 0)) return; R3D.go--; } try { R3D.frame(dt); } catch (e) { fail(e); } };
 R3D.C = C; R3D.U = U; R3D.TR = TR; R3D.PO = PO; R3D.FI = FI; R3D.WU = WU; R3D.ENV = ENV; R3D.THREE = THREE; R3D.apply = applyQuality; R3D.resize = resize; R3D.Q = QL; R3D.q = () => qn; R3D.auto = () => { const o = SET.q; SET.q = 'auto'; const k = pickQuality(); SET.q = o; return k; }; R3D.rebuild = () => { W = null; }; R3D.shot = () => cvs.toDataURL('image/png'); R3D.ripple = ripple; R3D.snap = () => { render(0); const c = document.createElement('canvas'); c.width = cvs.width; c.height = cvs.height; const x = c.getContext('2d'); x.drawImage(cvs, 0, 0); x.drawImage(g.cv, 0, 0, c.width, c.height); return c.toDataURL('image/png'); }; R3D.SK = SK;
 export { ripple, cam, scene, boot, titleLoop, fail };
-if (qs.get('view') !== '2d') { UI.loading(0); boot().then(() => requestAnimationFrame(titleLoop)).catch(fail); } else UI.loading(1);
+let begun = 0; R3D.start = () => { if (begun || R3D.failed) return; begun = 1; UI.loading(0); boot().then(() => requestAnimationFrame(titleLoop)).catch(fail); };
+/* people who chose the classic view don't download the 3D world until they ask for it */
+if (qs.get('view') !== '2d' && SET.on) R3D.start(); else UI.loading(1);

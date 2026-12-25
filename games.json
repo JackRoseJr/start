@@ -10797,7 +10797,7 @@
         "Survival",
         "Crafting"
       ],
-      "version": "5.0",
+      "version": "5.1",
       "added": "2026-12-24",
       "input": [
         "Keyboard",
@@ -10835,11 +10835,20 @@
         [
           "games/wildroot/art/shot6.jpg",
           "Mist and rain on the jungle shore"
+        ],
+        [
+          "games/wildroot/art/shot7.jpg",
+          "The start screen at Sunscorch Mesa"
+        ],
+        [
+          "games/wildroot/art/shot8.jpg",
+          "Choosing a survivor"
         ]
       ],
       "about": [
         "Washed ashore after a storm, you follow the story from first fire to rescue. Or skip the story and survive, build freely, or just farm.",
-        "Version 5 turns all 190 maps into real 3D places, from farm valleys and jungles to the Arctic, the Moon and Mars. The people are full human figures, all 50 kinds of animals have been remade, and the picture goes up to 4K. Old saves carry on, and the classic 2D look is one setting away."
+        "Version 5 turns all 190 maps into real 3D places, from farm valleys and jungles to the Arctic, the Moon and Mars. The people are full human figures, all 50 kinds of animals have been remade, and the picture goes up to 4K. Old saves carry on, and the classic 2D look is one setting away.",
+        "5.1 brings a new start screen, where you choose a game, a place and a survivor and see each one in 3D before you begin, and a pause menu to match."
       ],
       "features": [
         "Realistic 3D, up to 4K",

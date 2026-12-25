@@ -8,7 +8,7 @@
 <!-- Set owner/repo so the Downloads tab links to your releases. On github.io project pages it is detected automatically. -->
 <meta name="wildroot-repo" content="">
 <meta name="wildroot-ios" content="">
-<title>Wildroot — 3D Survival (v5.0)</title>
+<title>Wildroot — 3D Survival (v5.1)</title>
 <meta name="author" content="Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
 <style>
@@ -97,7 +97,8 @@ input[type=text],input[type=number]{background:#0b0e09;color:var(--ink);border:2
 #joy{position:fixed;left:24px;bottom:96px;width:130px;height:130px;border:2px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);pointer-events:auto;border-radius:0}
 #joy i{position:absolute;left:41px;top:41px;width:48px;height:48px;background:rgba(255,255,255,.35);border-radius:0}
 @media(max-width:760px){.screen h1{font-size:34px}#pbody{flex-direction:column}.pr{border-left:0;border-top:2px solid var(--line)}#quest{display:none}.slot{width:36px;height:36px;font-size:18px}}
-</style></head><body><noscript><div style="padding:24px;font:16px system-ui;color:#e6edd6;background:#0a0e08">Wildroot needs JavaScript to run. Please enable it in your browser settings and reload.</div></noscript>
+</style><link rel="stylesheet" href="menu.css">
+</head><body><noscript><div style="padding:24px;font:16px system-ui;color:#e6edd6;background:#0a0e08">Wildroot needs JavaScript to run. Please enable it in your browser settings and reload.</div></noscript>
 <canvas id="c"></canvas>
 <div id="hud" class="hidden">
  <div id="bars"></div><div id="status"></div>
@@ -111,12 +112,13 @@ input[type=text],input[type=number]{background:#0b0e09;color:var(--ink);border:2
  <div class="tb" id="tbUse" style="right:94px;bottom:150px">E</div>
  <div class="tb" id="tbRun" style="right:94px;bottom:76px;width:50px;height:50px;font-size:12px">RUN</div></div>
 <div id="title" class="screen"></div>
+<script>document.body.classList.add("h5on")</script>
 <div id="panel" class="hidden"><div id="pbox"><div id="phead"></div><div id="pbody"></div></div></div>
 <div id="death" class="screen hidden"></div>
 <script>
 'use strict';
 /* =====================  WILDROOT v0.1 beta  ===================== */
-const VERSION='5.0';
+const VERSION='5.1';
 const W=200,H=200,DAY=600;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const rows=s=>s.trim().split('\n').map(l=>l.trim().split('|'));
@@ -4206,7 +4208,7 @@ v10Overlay=function(dt){
 let fAvg=16,slowT=0,autoQ=false;
 function v12Perf(ms){
  fAvg=fAvg*.95+ms*.05;
- if(QL!=='low'&&fAvg>30){slowT+=ms/1000;if(slowT>3&&!autoQ){autoQ=true;QL='low';try{localStorage.setItem('wildroot_q','low')}catch(e){}toast('Frame rate was low — switched to Low quality. Change it in the Menu.')}}
+ if(QL!=='low'&&fAvg>30){slowT+=ms/1000;if(slowT>3&&!autoQ){autoQ=true;QL='low';try{localStorage.setItem('wildroot_q','low')}catch(e){}toast('Frame rate was low — switched to Low quality. Change it in Settings.')}}
  else slowT=Math.max(0,slowT-ms/2000);
 }
 let _lastTs=0;
@@ -8805,7 +8807,7 @@ renderPause=function(){_rp40b.apply(null,arguments);const bx=document.getElement
 document.addEventListener('click',e=>{if(e.target.id==='sfp40b')sfUI()});
 const _mr40=typeof mobRender==='function'?mobRender:null;
 if(_mr40){mobRender=function(){const r=_mr40.apply(null,arguments);try{const h=document.getElementById('mhome');if(h&&!h.querySelector('#msf40')){const bt=document.createElement('button');bt.id='msf40';bt.textContent='💾 Save files';bt.style.cssText='display:block;margin:10px auto;min-height:48px;padding:8px 18px;font-size:16px';bt.onclick=sfUI;h.appendChild(bt)}}catch(e){}return r}}
-if(typeof GUIDE32!=='undefined'){const i=GUIDE32.findIndex(g=>g[0]==='v40');GUIDE32.splice(i<0?GUIDE32.length:i+1,0,['v40s','Save to file','<p>Browser saves live in that one browser. To move your game, open <b>Save files</b> (title screen, mobile start page, or Esc menu). <b>Save to file</b> gives you a .json file; on another device choose <b>Load from file</b>. If downloads are blocked, use <b>Copy save code</b> and paste it on the other device. Files are checked for damage before loading.</p>'])}
+if(typeof GUIDE32!=='undefined'){const i=GUIDE32.findIndex(g=>g[0]==='v40');GUIDE32.splice(i<0?GUIDE32.length:i+1,0,['v40s','Save to file','<p>Browser saves live in that one browser. To move your game, open <b>Save files</b> (Load game on the start screen, then All saves in one file). <b>Save to file</b> gives you a .json file; on another device choose <b>Load from file</b>. If downloads are blocked, use <b>Copy save code</b> and paste it on the other device. Files are checked for damage before loading.</p>'])}
 if(typeof screen!=='undefined'&&screen==='title')showTitle();
 // square edges everywhere in the UI
 (function(){const st=document.createElement('style');st.id='sq40';st.textContent='html body *,html body *::before,html body *::after,html *{border-radius:0}input[type=range]::-webkit-slider-thumb{border-radius:0}input[type=range]::-moz-range-thumb{border-radius:0}input[type=range]::-webkit-slider-runnable-track{border-radius:0}input[type=checkbox],input[type=radio]{border-radius:0}::-webkit-scrollbar-thumb,::-webkit-scrollbar-track{border-radius:0}';document.head.appendChild(st)})();
@@ -11903,7 +11905,7 @@ item('any','Web-app manifest (install to home screen / fullscreen)',()=>{const l
 // =========================================================================== error log + diagnostics (4-6)
 let lastErrToast=0;
 const logErr=(msg,src,line)=>{const r={t:Date.now(),m:String(msg).slice(0,200),s:String(src||'').slice(-60),l:line|0};L.err.push(r);if(L.err.length>20)L.err.shift();LS.set('wildroot_err416',L.err);
- const n=performance.now();if(n-lastErrToast>30000&&typeof screen!=='undefined'&&screen==='game'){lastErrToast=n;say('A minor error was logged. It will not stop the game. See Help › Report a problem.','bad')}};
+ const n=performance.now();if(n-lastErrToast>30000&&typeof screen!=='undefined'&&screen==='game'){lastErrToast=n;say('A minor error was logged. It will not stop the game. How to play has a Copy report button.','bad')}};
 L.err=LS.get('wildroot_err416',[]);
 window.addEventListener('error',e=>{logErr(e.message||'error',e.filename,e.lineno)});
 window.addEventListener('unhandledrejection',e=>{logErr('promise: '+(e.reason&&e.reason.message||e.reason),'',0)});
@@ -12024,6 +12026,7 @@ const _sd=showDeath;showDeath=function(){const r=_sd.apply(this,arguments);STATS
 document.addEventListener('click',async e=>{if(e.target.id==='dCopy416'){const t=P.ch.name+' survived '+dayNum()+' day'+(dayNum()>1?'s':'')+' in Wildroot ('+(typeof MODES!=='undefined'&&MODES[G.mode]?MODES[G.mode][0]:G.mode)+', seed '+G.seed+').';const ok=await copy(t);e.target.textContent=ok?'Copied!':'Copy failed'}});
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+'h '+m+'m':m+'m'};
 const CHG=[
+ ['5.1','A new start screen and menu','The start screen is now the land itself, with one clear menu beside it. Choose a game, then a place, then a survivor, and see each one in 3D before you begin. Continue and Load show the day, the survivor and the land of every save. The pause menu matches it: resume, this world, achievements and one Settings screen that gathers what used to be spread over three. Everything works with a keyboard, a controller or a phone. Also in this version: rocks on the Moon show above the ground again, ore sits in the rock instead of floating around it, the 3D picture lost a haze it should never have had, and the classic look no longer downloads the 3D files.'],
  ['5.0','The whole world in realistic 3D','Every one of the 190 maps, from the farms to Mars, is now a real 3D place: photographed ground and rock, trees that move in the wind, water that reflects, weather, sunrise, stars and firelight. People are full human figures with their own faces and clothes, and all 50 animals have been remade. Drag with the right mouse button to look around, press O to change the view, and choose the picture size up to 4K in Settings. Your saves carry on as they were, and the classic 2D look is still there in Settings.'],
  ['4.18','Demo mode and launch polish','A guided demo tours every feature (what it is, how to use it, when to use it), you now start with bare hands, and 50 more launch additions: shortcuts sheet (press ?), settings export, storage readout, wake lock, deep links and more.'],
  ['4.17','Speed and release','Adaptive resolution for a steadier frame rate, smoother and faster double-click walking, and a Downloads tab for desktop and mobile installs.'],
@@ -12035,7 +12038,7 @@ const CHG=[
 const HELP=[
  ['Controls','<div class="card"><b>Keyboard and mouse</b><br><kbd>W A S D</kbd> move · <kbd>Shift</kbd> run · mouse aims · click or <kbd>Space</kbd> uses the held item · <kbd>E</kbd> interact · <kbd>F</kbd> eat or drink held item · <kbd>Z</kbd> sleep · <kbd>R</kbd> rest · <kbd>1</kbd>–<kbd>0</kbd> hotbar · <kbd>I</kbd> pack · <kbd>N</kbd> notebook · <kbd>J</kbd> journal · <kbd>M</kbd> map · <kbd>Esc</kbd> menu · <kbd>F9</kbd> screenshot · <kbd>F10</kbd> hide UI</div><div class="card"><b>Touch</b><br>Left stick moves. ACT uses the held item, E interacts, RUN toggles running. Tap a hotbar slot to select it. The eye button hides the interface.</div><div class="card"><b>Controller</b><br>Left stick or d-pad moves · A use · X interact · Y eat · B run · bumpers change slot · Start menu · Back pack.</div>'],
  ['Survival basics','<div class="card">Hunger, thirst, warmth and rest all drain. Forage berries and roots first, find clean water, and build a campfire before night. Sticks and stones craft your first tools in the Notebook <kbd>N</kbd>. Check the Journal <kbd>J</kbd> Body tab when you feel unwell: it names each ailment and its cure.</div>'],
- ['FAQ','<details><summary>How do I save?</summary>The game autosaves about every 45 seconds, when you leave the tab, and when you choose Save &amp; quit. Use Help › Saves to export a backup file.</details><details><summary>My progress vanished.</summary>Saves live in this browser. Clearing site data, private windows and some privacy modes remove them. Export a save file to keep a copy.</details><details><summary>The game runs slowly.</summary>Open Settings and lower render scale or turn the terrain-detail layer off. Low quality is also in the Menu.</details><details><summary>Can I share a world?</summary>Yes. In the Menu choose Copy seed link, or use the Daily world button on the title screen so everyone plays the same map today.</details><details><summary>Is anything sent to a server?</summary>No. Wildroot runs entirely in your browser and has no accounts or tracking.</details>']];
+ ['FAQ','<details><summary>How do I save?</summary>The game autosaves about every 45 seconds, when you leave the tab, and when you choose Save &amp; quit. Load game on the start screen can export a copy.</details><details><summary>My progress vanished.</summary>Saves live in this browser. Clearing site data, private windows and some privacy modes remove them. Export a save file to keep a copy.</details><details><summary>The game runs slowly.</summary>Open Settings, then Picture, and lower the quality or the resolution. The classic 2D look runs on almost anything.</details><details><summary>Can I share a world?</summary>Yes. Pause, open This world and copy the link. Or start a new game, open Place and use today’s world, which is the same for everyone.</details><details><summary>Is anything sent to a server?</summary>No. Wildroot runs entirely in your browser and has no accounts or tracking.</details>']];
 function renderHub(tab){
  const tabs=[['settings','Settings'],['demo','Demo'],['dl','Downloads'],['saves','Saves'],['help','Help'],['stats','Stats'],['new','What\'s new'],['about','About']];
  let body='';
@@ -12078,7 +12081,7 @@ function renderHub(tab){
  }else if(tab==='new'){
   body='<h3>WHAT\'S NEW</h3>'+CHG.map(c=>'<div class="card"><b>v'+c[0]+' · '+c[1]+'</b><br>'+c[2]+'</div>').join('');
  }else{
-  body='<h3>ABOUT</h3><div class="card"><b style="font-size:20px">WILDROOT</b> v'+VERSION+'<br>A realistic 3D survival game for the browser.</div><div class="card"><b>Credits</b><br>Design and direction: Jeck<br>Programming, art and sound: Claude (Anthropic)<br>3D people from MakeHuman (CC0), walking from the CMU motion capture library, ground and rock photographs from Poly Haven and ambientCG (CC0), tree pictures from EZ-Tree (MIT), drawn with three.js (MIT). The full list is in LICENSES.txt next to the game.</div><div class="card"><b>Privacy</b><br>Wildroot loads only its own files from this site, has no accounts and collects no data. Saves, settings and statistics stay in this browser\'s local storage.</div><div class="card"><b>Support</b><br>Open Help › Report a problem to copy a diagnostics report.</div>';
+  body='<h3>ABOUT</h3><div class="card"><b style="font-size:20px">WILDROOT</b> v'+VERSION+'<br>A realistic 3D survival game for the browser.</div><div class="card"><b>Credits</b><br>Design and direction: Jeck<br>Programming, art and sound: Claude (Anthropic)<br>3D people from MakeHuman (CC0), walking from the CMU motion capture library, ground and rock photographs from Poly Haven and ambientCG (CC0), tree pictures from EZ-Tree (MIT), drawn with three.js (MIT). The full list is in LICENSES.txt next to the game.</div><div class="card"><b>Privacy</b><br>Wildroot loads only its own files from this site, has no accounts and collects no data. Saves, settings and statistics stay in this browser\'s local storage.</div><div class="card"><b>Support</b><br>How to play has a Copy report button.</div>';
  }
  $e('hb416').innerHTML='<div class="th" role="tablist">'+tabs.map(t=>'<button role="tab" data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>').join('')+'<button class="x" data-close="1" aria-label="Close">✕ Close</button></div><div class="bd">'+body+'</div>';
  L.tab=tab}
@@ -12244,7 +12247,7 @@ L.dlBody=()=>{
 document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-dl]');if(!t)return;
  const msg=document.getElementById('dlMsg416'),say=(m,c)=>{if(msg){msg.textContent=m;msg.style.color=c||'#8a9a78'}};
  if(t.dataset.dl==='install'){if(!installEv){say('Not available in this browser.');return}installEv.prompt();try{const r=await installEv.userChoice;say(r.outcome==='accepted'?'Installing…':'Cancelled.')}catch(x){}installEv=null;return}
- if(t.dataset.dl==='offline'){say('Preparing…');try{const r=await fetch(location.href.split('#')[0],{cache:'no-cache'});if(!r.ok)throw new Error('http '+r.status);const txt=await r.text();if(txt.length<200000||txt.indexOf('WILDROOT')<0)throw new Error('unexpected page');D.save('Wildroot-v'+VERSION+'.html',txt);say('Saved '+(txt.length/1048576).toFixed(1)+' MB. Open the file in any browser; it needs no internet.','#7ac45a')}catch(x){say('Could not fetch the page here. Use your browser\'s Save Page As (Ctrl/Cmd+S) instead.','#e0a030')}}});
+ if(t.dataset.dl==='offline'){say('Preparing…');try{const r=await fetch(location.href.split('#')[0],{cache:'no-cache'});if(!r.ok)throw new Error('http '+r.status);const txt=await r.text();if(txt.length<200000||txt.indexOf('WILDROOT')<0)throw new Error('unexpected page');let one=txt;for(const f of ['menu.css','menu.js']){const q=await fetch(f,{cache:'no-cache'});if(!q.ok)continue;const c=await q.text();one=f==='menu.css'?one.replace('<link rel="stylesheet" href="menu.css">',()=>'<style>'+c+'</style>'):one.replace(/<script src="menu\.js"[^>]*><\/script>/,()=>'<script>'+c.replace(/<\/script/gi,'<\\/script')+'<\/script>')}one=one.replace(/<script defer src="r3d[^>]*><\/script>/,'');D.save('Wildroot-v'+VERSION+'.html',one);say('Saved '+(txt.length/1048576).toFixed(1)+' MB. Open the file in any browser; it needs no internet and uses the classic 2D look.','#7ac45a')}catch(x){say('Could not fetch the page here. Use your browser\'s Save Page As (Ctrl/Cmd+S) instead.','#e0a030')}}});
 D.save=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 // offline support when hosted (the release zip adds <meta name="wildroot-sw">)
 try{if(mm('wildroot-sw')&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
@@ -12436,7 +12439,7 @@ function inject(){
  if(!hb)return;const t=hb.innerText||'';
   if(/PLAY/.test(t)&&hb.querySelector('[data-reset]')&&!hb.querySelector('[data-x418=exp]')){const p=hb.querySelector('[data-reset]').parentNode;const s=document.createElement('span');s.className='x418';s.innerHTML=' <button data-x418="exp">Export settings</button><button data-x418="imp">Import settings</button><input type="file" accept="application/json,.json" id="impf418" style="display:none">';p.appendChild(s)}
  if(/LIFETIME/.test(t)&&!hb.querySelector('#stor418')){const d=document.createElement('div');d.id='stor418';d.className='card';d.innerHTML='<b>Storage</b><br><small id="storTx418" style="color:#8a9a78">Measuring…</small>';hb.querySelector('.bd').appendChild(d);L.storage().then(s=>{const e=$e('storTx418');if(e)e.textContent='Saves, settings and stats use '+(s.used/1024).toFixed(0)+' KB'+(s.quota?' of about '+Math.round(s.quota/1048576)+' MB available':'')+(s.persisted===true?'. Protected from automatic clean-up.':s.persisted===false?'. The browser may clear this if disk space runs low: export a backup (Saves tab).':'.')})}
- if(/ABOUT/.test(t)&&/Credits/.test(t)&&!hb.querySelector('#abx418')){const d=document.createElement('div');d.id='abx418';d.className='card';d.innerHTML='<b>Licence and software</b><br><small style="color:#8a9a78">Wildroot contains no third-party code, fonts, images or sounds. Everything is generated in the page. All rights reserved by the author.</small><p class="x418"><button data-x418="link">Copy link to the game</button><button data-x418="cache">Reload and refresh cache</button> <span id="abMsg418" style="font-size:12px"></span></p>';hb.querySelector('.bd').appendChild(d)}
+ if(/ABOUT/.test(t)&&/Credits/.test(t)&&!hb.querySelector('#abx418')){const d=document.createElement('div');d.id='abx418';d.className='card';d.innerHTML='<b>Licence and software</b><br><small style="color:#8a9a78">The 3D engine, people, photographs, trees and lettering come from free libraries, each listed in LICENSES.txt next to the game. Everything else is original. All rights reserved by the author.</small><p class="x418"><button data-x418="link">Copy link to the game</button><button data-x418="cache">Reload and refresh cache</button> <span id="abMsg418" style="font-size:12px"></span></p>';hb.querySelector('.bd').appendChild(d)}
  if(/REPORT A PROBLEM/.test(t)&&!hb.querySelector('#hpx418')){const d=document.createElement('div');d.id='hpx418';d.className='card';d.innerHTML='<b>Learn the game</b><br><small style="color:#8a9a78">Replay the guided tour or see every key.</small><p class="x418"><button data-demo="1">Watch the demo</button><button data-x418="keys">Keyboard shortcuts</button></p>';hb.querySelector('.bd').appendChild(d)}
 }
 if(hb)new MutationObserver(inject).observe(hb,{childList:true});
@@ -12517,7 +12520,7 @@ const NOTE=(title,what,how,when,run,opt)=>S(title,what,how,when,run,Object.assig
 
 // ============================================================ 1. FIRST STEPS
 CH('start','First steps','Moving, aiming and the hotbar.');
-S('Welcome to Wildroot','A 3D survival game. You wake with nothing, in a procedurally generated world, and have to stay fed, watered, warm and rested.','This tour plays itself. Use Next, Back, Auto and the chapter list below, or the arrow keys. Esc leaves the demo.','Replay it any time from the title screen (Demo) or Help.',async h=>{h.home();h.bare();for(let i=0;i<4;i++){P.fx=Math.cos(i*1.57);P.fy=Math.sin(i*1.57);await wait(350)}P.fx=1;P.fy=0},{dwell:6500});
+S('Welcome to Wildroot','A 3D survival game. You wake with nothing, in a procedurally generated world, and have to stay fed, watered, warm and rested.','This tour plays itself. Use Next, Back, Auto and the chapter list below, or the arrow keys. Esc leaves the demo.','Replay it any time from the start screen or How to play.',async h=>{h.home();h.bare();for(let i=0;i<4;i++){P.fx=Math.cos(i*1.57);P.fy=Math.sin(i*1.57);await wait(350)}P.fx=1;P.fy=0},{dwell:6500});
 S('Walking','Your character walks in eight directions.','Hold W A S D or the arrow keys. On touch, drag the left stick.','Any time. Slow, quiet steps scare animals less.',async h=>{h.home(-3,0);kb('KeyD',true);await wait(1600);kb('KeyD',false);kb('KeyS',true);await wait(700);kb('KeyS',false)});
 S('Running and stamina','Running is faster but drains stamina. Empty stamina leaves you exhausted and slow.','Hold Shift while moving (the RUN button on touch). Release to recover.','To escape a predator or beat nightfall. Not for long trips: you will tire.',async h=>{h.home(-3,1);kb('ShiftLeft',true);kb('KeyD',true);await wait(1800);kb('KeyD',false);kb('ShiftLeft',false)});
 S('Click to walk','Double-click (or double-tap) any spot and your character finds a path there by itself, running when the trip is long.','Double-click the ground. Any key or a single click cancels the walk.','Crossing the map, carrying a heavy load, or when you want a hand free.',async h=>{h.home(-4,-3);AW411.stop&&AW411.stop();walkTo411(sx+6,sy+3);await wait(2800)});
@@ -12616,17 +12619,17 @@ S('Skills and XP','Doing a thing trains it: foraging, crafting, hunting, farming
 S('The journal','A living encyclopedia of everything you have found: plants, flowers, edibles, trees, animals, fish and items.','Press J and flip through the tabs. Each shows how many you have discovered.','To identify something before you eat it or fight it.',async h=>{for(const t of ['Plants','Edibles','Animals','Fish','Items']){panel('journal',t);await wait(1000)}closePanel()});
 S('Goals and story','Story mode gives a trail of goals from first fire to rescue. The Goals tab lists them with hints.','Open Journal › Goals. The current goal also sits in the top-right.','If you are not sure what to do next.',async h=>{panel('journal','Goals');await wait(2800);closePanel()});
 S('Radio and rescue','Find a radio and flare, call for help, and hold out. That is the way home.','Use the radio, light a signal fire, and fire the flare when the plane comes.','When you are strong enough to survive the wait.',async h=>{h.home();addInv('flare',1,true);try{useRadio()}catch(e){}await wait(2600)});
-S('Characters','Each survivor starts differently: a hunter, a forager, a builder. Perks change how you play.','Choose one on the title screen before a new game.','Pick the one that fits your style, or a weakness you want to fight.',async h=>{await wait(1800)},{narr:true});
-S('Modes','Story is gentle. Survival is hard and permanent. Sandbox gives you everything. Special rule modes add siege, trial and peace.','Pick on the title screen. Each keeps its own save.','Learn in Sandbox, play Story first, graduate to Survival.',async h=>{await wait(1800)},{narr:true});
+S('Characters','Each survivor starts differently: a hunter, a forager, a builder. Perks change how you play.','New game has a Survivor step. Pick a face to meet them.','Pick the one that fits your style, or a weakness you want to fight.',async h=>{await wait(1800)},{narr:true});
+S('Modes','Story is gentle. Survival is hard and permanent. Sandbox gives you everything. Special rule modes add siege, trial and peace.','New game starts with the list. Each kind of game keeps its own save.','Learn in Sandbox, play Story first, graduate to Survival.',async h=>{await wait(1800)},{narr:true});
 
 // ============================================================ 10. THE GAME ITSELF
 CH('sys','The game itself','Saving, settings, accessibility and installing.');
-S('Pause menu','Save and quit, change volume and quality, copy your seed, view stats.','Press Esc, or the Menu button on touch.','Any time. The world pauses while it is open.',async h=>{openPanel('pause');await wait(2800);closePanel()});
-S('Saving','The game autosaves about every 45 seconds, when you leave the tab, and on Save and quit. Demo mode never touches your saves.','Help › Saves lets you export a backup file or import one.','Export before you clear browser data or switch devices.',async h=>{await wait(1500)},{narr:true});
-S('Settings','Quality, text size, colour-blind filters, reduce motion, controller, idle pause and more.','Settings sits on the bottom bar of the title screen.','Change anything that makes the game easier to see or run.',async h=>{LAUNCH416.open('settings');await wait(2600);LAUNCH416.close()});
-S('Seeds and daily world','Every world comes from a seed. Share it and a friend gets the same map.','Type a seed on the title screen, or use Copy seed link in the pause menu.','Race a friend, or revisit a map you loved.',async h=>{await wait(1500)},{narr:true});
-S('Performance and quality','The game scales its own resolution to keep the frame rate smooth.','Settings › Render scale, or Menu › Low quality.','If it stutters on your device.',async h=>{await wait(1500)},{narr:true});
-S('Install and download','Play in the browser, or install Wildroot as an app on Windows, Mac, Linux, Android or iPhone.','Settings › Downloads.','To play offline, or full screen without a browser frame.',async h=>{LAUNCH416.open('dl');await wait(2600);LAUNCH416.close()});
+S('Pause menu','Resume, save, change this world, see your achievements, and open Settings.','Press Esc, or the Menu button on touch.','Any time. The world pauses while it is open.',async h=>{openPanel('pause');await wait(2800);closePanel()});
+S('Saving','The game autosaves about every 45 seconds, when you leave the tab, and on Save and quit. Demo mode never touches your saves.','Load game on the start screen lets you export a save or bring one in.','Export before you clear browser data or switch devices.',async h=>{await wait(1500)},{narr:true});
+S('Settings','Quality, text size, colour-blind filters, reduce motion, controller, idle pause and more.','Settings is on the start screen and in the pause menu.','Change anything that makes the game easier to see or run.',async h=>{openPanel('pause');if(window.H5&&H5.pause)H5.pause('settings');await wait(2600);closePanel()});
+S('Seeds and daily world','Every world comes from a seed. Share it and a friend gets the same map.','New game has a Place step with a box for a world code. Pause and open This world to copy a link.','Race a friend, or revisit a map you loved.',async h=>{await wait(1500)},{narr:true});
+S('Performance and quality','The game scales its own resolution to keep the frame rate smooth.','Settings, then Picture.','If it stutters on your device.',async h=>{await wait(1500)},{narr:true});
+S('Install and download','Play in the browser, or install Wildroot as an app on Windows, Mac, Linux, Android or iPhone.','Credits on the start screen has the install and offline buttons.','To play offline, or full screen without a browser frame.',async h=>{await wait(1800)},{narr:true});
 S('You are ready','That is the whole game. Take only what you need, build before dark, and never trust an unfamiliar mushroom.','Press Exit to leave the demo and start a real game.','Good luck out there.',async h=>{h.home();h.bare();await wait(1500)},{dwell:5000});
 
 // ------------------------------------------------------------------ overlay UI
@@ -12893,5 +12896,6 @@ body:has(#mhome) #htp416,body:has(#mhome) #wel418,body:has(#mhome) #lbar416{disp
  addEventListener('resize',fit);setInterval(fit,1500);fit();
 })();
 </script>
+<script src="menu.js" onerror="document.body.classList.remove('h5on')"></script>
 <script defer src="r3d/wildroot3d.js"></script>
 </body></html>
