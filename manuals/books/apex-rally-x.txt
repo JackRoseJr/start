@@ -1,0 +1,60 @@
+logo APEX / RALLY X
+code apexx
+band #c9c4b4
+frame #6b7d5a
+deep #8a1a1a
+icon helmet
+save Best times, ghosts and your season are kept in this browser. The game needs the internet the first time; "Download all game data" in Settings lets it run offline. Real hills are fetched the first time you drive a road and kept after that.
+= story Seven Games, One Start Line
+There used to be seven rally games on this shelf. One had the championship. One had a co-driver who never stopped talking. Three shared a shed full of golf carts, and one was sewing a quilt.
+They have been put in the same box. Every road is here, and every machine, and the same clock times all of them.
+You may now take a tank up a real West Virginia hollow, or a golf cart down a Swedish snow stage. Nobody will stop you. Eleven rivals will simply do it faster.
+= quest Drive Everything, Everywhere
+fig 3
+Pick a rally or a real map, pick a road, pick something to drive. Then beat your own time, the field's, or today's road.
+$ The Road of the Day is one real road in one vehicle, the same for everyone. It changes at midnight.
+# Before You Start
+Choose **Stage** for a single run, or **Season** for four or eight rallies. The search boxes find a rally, a county or a vehicle by name.
+| Where | What is there |
+| World rallies | 36 countries and places. Each has stages from every game that went there |
+| Real roads | Twenty maps, from West Virginia to Antarctica, taken from OpenStreetMap |
+| Interstates | 61 real runs with oncoming traffic and no speed limit |
+Every stage carries a small tag saying which game it came from.
+## Stages from
+Inside a world rally, **Stages from** picks the set: Apex stages are generated fresh from a code, and the others are the fixed stages of TurfWarRally, OffCourseRally and Street Illegal Rally.
+## Real hills
+Real roads sit on the real shape of the land. It is fetched from public elevation data the first time, so the first load of a road takes a little longer. Real hills can be turned off in Settings.
+## Choosing a vehicle
+There are 505. Rally cars, golf carts, mowers, karts, tractors, a century of old cars, motorbikes, pedal bikes, balancers, hoverboards, tanks and trucks. Slow machines are quicker here than in life, or nobody would finish.
+# Viewing the Screen
+screen 4
+1 50,7 Stage clock: Your time. The small number is how far you are ahead or behind.
+2 66,6 Position: Your place in the field, and the gap to the next driver.
+3 7,43 This corner: Direction and number, called out before you get there.
+4 7,55 Next corner: The one after. LONG and OPENS mean what they say.
+5 92,14 Map: The whole stage.
+6 78,89 Tyres: And your brakes and damage.
+7 92,90 Speed and gear: The lights fill as the engine revs.
+# Using the Controller
+controls
+& Handbrake: For hairpins. Pull, wait, throttle.
+& Next, previous view: There are 325 of them. The default view is one press away.
+# Reading Pace Notes
+Notes come in the same order every time: direction, then number, then anything you ought to know.
+| Number | How fast |
+| 1 and 2 | Slow. Brake early |
+| 3 and 4 | Middling. Brake a little, then drive through |
+| 5 and 6 | Fast. A lift may be enough |
+Listen to the note **after** the one you are driving. By the time you hear a corner you are in, it is history.
+# What the Machine Is Doing
++ tire Tyres: Each surface wants its own. A hoverboard has none and does not care.
++ spring Suspension: Let it settle before you ask for anything else. A tank settles slowly.
++ fan Power: A mower has very little. Keep your speed through the corner, because you will not get it back.
++ wrench Damage: It is not only for show. Look after it until service.
++ rain Weather: Many roads arrive with their own time of day and weather. Change it in Settings if you would rather see.
+# Hints for the Service Park
+- Slow in, fast out. It is boring, and it is quicker.
+- Try each road in something sensible first. Then try it in a mobility scooter.
+- Three-wheelers and bikes lean. Lean with them.
+- The interstates have traffic coming the other way. It is not looking for you.
+- Race your ghost on a stage you like until you know it by heart.

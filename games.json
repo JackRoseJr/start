@@ -4621,6 +4621,52 @@
       "credits": "Produced by Jack Orville Rose Jr."
     },
     {
+      "id": "apex-rally-x",
+      "title": "Apex Rally X",
+      "path": "games/apex-rally-x/index.html",
+      "manual": "manuals/books/apex-rally-x.txt",
+      "tagline": "Seven rally games in one: every stage, every real road and all 505 vehicles.",
+      "kind": "game",
+      "categories": ["Racing"],
+      "keywords": ["rally", "cars", "real roads", "West Virginia", "golf carts", "tanks", "co-driver", "championship", "real hills", "road of the day", "replays", "photo mode"],
+      "genres": ["Racing", "Rally"],
+      "version": "1.0",
+      "added": "2026-12-25",
+      "input": ["Controller", "Keyboard", "Touch"],
+      "cover": "games/apex-rally-x/art/cover.jpg",
+      "spine": {"bg": "#14161a", "ink": "#ff5a36", "font": "games/street-illegal-rally/fonts/barlow-condensed-latin-800-italic.woff2", "size": 1.2},
+      "hero": "games/apex-rally-x/art/hero.jpg",
+      "shots": [
+        ["games/apex-rally-x/art/shot1.jpg", "Sweden on snow in a Rally1 car, from TurfWarRally's stages"],
+        ["games/apex-rally-x/art/shot2.jpg", "A tank on Kenya's red gravel"],
+        ["games/apex-rally-x/art/shot3.jpg", "A 1936 coupe in the Fantasy rally"],
+        ["games/apex-rally-x/art/shot4.jpg", "A coal truck on a real West Virginia road, over its real hills"],
+        ["games/apex-rally-x/art/shot5.jpg", "A golf cart leading at Pinehollow Country Club"],
+        ["games/apex-rally-x/art/shot6.jpg", "Maine after dark, on a real road from Rally!!"]
+      ],
+      "about": [
+        "Apex Rally, Rally!!, Splitline Rally, Wild & Wonderful!, TurfWarRally, OffCourseRally and Street Illegal Rally, merged. Apex Rally's driving and championship run all of it.",
+        "Over 11,200 stages: 36 world rallies with every game's stages for each country, and twenty maps of real roads from West Virginia to Antarctica, laid over the real hills.",
+        "505 vehicles in one garage, from Rally1 cars to golf carts, mowers, a 1900 doctor's buggy, hoverboards, tanks and a coal truck. A new road of the day, in a new vehicle, every midnight."
+      ],
+      "features": ["11,200+ stages and real roads", "505 vehicles", "Real hills under real roads", "Championship and rivals", "Road of the day", "Ghosts, replays and photo mode", "Snow, storms, fog and night"],
+      "controls": [
+        ["Steer", "Left stick", "A / D"],
+        ["Throttle", "RT", "W"],
+        ["Brake, reverse", "LT", "S"],
+        ["Handbrake", "B", "Space"],
+        ["Next, previous view", "D-pad up, down", "V, Shift+V"],
+        ["Default view", "D-pad left", "0"],
+        ["Look back", "Click right stick", "B"],
+        ["Reset to road", "Click left stick", "R"],
+        ["Shift up, down", "A, X", "E, Q"],
+        ["Headlights", "RB", "L"],
+        ["2D or 3D", "D-pad right", "T"],
+        ["Pause", "Start", "Esc"]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Real roads © OpenStreetMap contributors, under the Open Database License. Real hills from Terrain Tiles on AWS (USGS 3DEP, SRTM and others). 3D graphics by three.js (MIT). Some vehicles by Kenney, KayKit, Quaternius, Cesium and others, listed in games/apex-rally-x/models/CREDITS.txt. Film looks from Lemo-Opuscar by Lemomo."
+    },
+    {
       "id": "apex-rally",
       "title": "Apex Rally",
       "path": "games/apex-rally/index.html",
