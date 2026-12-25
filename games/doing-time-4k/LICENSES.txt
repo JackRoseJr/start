@@ -1,0 +1,45 @@
+DOINGTIME 4K
+Produced by Jack Orville Rose Jr
+
+The game, its story, characters, places, music and sounds were made for this game. The jails, their
+furniture and fittings, the yard and the town are modelled in code (src/26_maps.js and src/27_yard.js).
+The light in every map was traced ahead of time by tools/bake.c. It also uses the work below. Nothing
+is loaded from other servers while you play.
+
+======================================================================
+CODE
+three.js, Copyright (c) 2010-2024 three.js authors, MIT License (licenses/three-LICENSE.txt)
+
+======================================================================
+TYPEFACES (inside index.html)
+Barlow Semi Condensed, by Jeremy Tribby (licenses/barlow-OFL.txt)
+Saira Stencil One, by Hector Gatti, Omnibus-Type (licenses/saira-stencil-one-OFL.txt)
+SIL Open Font License 1.1.
+
+======================================================================
+PEOPLE (gfx/people.bin, gfx/people.pack)
+Bodies, faces, skins, hair and clothes are derived from MakeHuman
+(http://www.makehumancommunity.org), released under CC0 1.0 Universal.
+They were reshaped, dressed, coloured and repacked for this game.
+
+How they stand, talk, walk and run (gfx/motion.bin) comes from the Carnegie Mellon University
+Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu, by way of Wanderkith.
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created
+with funding from NSF EIA-0196217.
+
+======================================================================
+PHOTOGRAPHED SURFACES AND SKIES (gfx/surf.pack, gfx/sky_*.webp)
+Released under CC0 1.0 Universal (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Poly Haven, https://polyhaven.com
+ambientCG, https://ambientcg.com, by Lennart Demes
+
+Most of these were already in this library, in Bedlam '99, Cinderglaze, Cafe Corner, Wanderkith,
+Night and Day 4K and Plush Valley 4K, whose own license files name each one. They were evened out,
+recoloured and repacked for this game by tools/surf4k.py.
+
+======================================================================
+TREES (gfx/trees.bin, gfx/leaf.pack)
+Grown with EZ-Tree, Copyright (c) Daniel Greenheck, MIT License (licenses/ez-tree-LICENSE.txt).
+https://github.com/dgreenheck/ez-tree

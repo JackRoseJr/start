@@ -94,6 +94,7 @@ window.PHONE_DECKS = (() => {
   'lockdown': { wide: true, move: 'stick', keys: [['A', 'Use'], ['X', 'Throw'], ['B', 'Crouch'], ['RT', 'Run'], ['LT', 'Light']], more: [['UP', 'Jump'], ['RB', 'Switch'], ['Y', 'Journal']], hide: MM },
   'lockdown-4k': { wide: true, move: 'stick', keys: [['A', 'Use'], ['X', 'Throw'], ['B', 'Crouch'], ['RT', 'Run'], ['LT', 'Light']], more: [['UP', 'Jump'], ['RB', 'Switch'], ['Y', 'Journal']], hide: MM },
   'doing-time': { view: ['SELECT'], wide: true, move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Punch'], ['B', 'Block'], ['Y', 'Pockets'], ['RT', 'Run', true]], more: [['R3', 'Clock']], hide: MM },
+  'doing-time-4k': { view: ['SELECT'], wide: true, move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Punch'], ['B', 'Block'], ['Y', 'Pockets'], ['RT', 'Run', true]], more: [['R3', 'Clock']], hide: MM },
   'time-served': { lift: 54, view: ['RB', 'LB'], move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['LT', 'Crouch', true], ['RT', 'Run', true]], play: '#hud', menu: '#modal,#title,#daycard,#court,#splash', hide: '#touch,#rotate',
     css: '#prompt{bottom:calc(var(--phone-b) + 60px)!important}@media(orientation:landscape){#prompt{bottom:84px!important}}' },
   'living-rough': { move: 'stick', look: 'stick', look2: true, keys: [['A', 'Use'], ['X', 'Here'], ['RT', 'Run', true]], more: [['Y', 'Bag'], ['RB', 'Map'], ['RIGHT', 'Go']], play: '#hud', menu: '#panel.on,#card,#dlg', hide: '#touch',

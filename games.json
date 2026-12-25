@@ -4904,6 +4904,161 @@
       "exit": "own"
     },
     {
+      "id": "doing-time-4k",
+      "title": "DoingTime 4K",
+      "path": "games/doing-time-4k/index.html",
+      "manual": "manuals/books/doing-time-4k.txt",
+      "tagline": "The same year inside, made real: five jails, a hundred neighbours and one long night, in 3D up to 4K.",
+      "kind": "game",
+      "categories": [
+        "Life sims"
+      ],
+      "keywords": [
+        "4K",
+        "realistic",
+        "remaster",
+        "prison",
+        "jail",
+        "escape",
+        "stealth",
+        "fighting",
+        "inmates",
+        "parole",
+        "trading",
+        "comedy"
+      ],
+      "genres": [
+        "Life sim",
+        "Stealth",
+        "Fighting"
+      ],
+      "version": "1.0",
+      "added": "2026-12-25",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/doing-time-4k/art/cover.jpg",
+      "spine": {
+        "bg": "#1c2026",
+        "ink": "#f0a53c",
+        "font": "games/acceptable-losses/fonts/saira-stencil-one-latin-400-normal.woff2"
+      },
+      "hero": "games/doing-time-4k/art/hero.jpg",
+      "shots": [
+        [
+          "games/doing-time-4k/art/shot1.jpg",
+          "The Big Night: across the gym, under the torches"
+        ],
+        [
+          "games/doing-time-4k/art/shot2.jpg",
+          "Fights, up close, with officers on the way"
+        ],
+        [
+          "games/doing-time-4k/art/shot3.jpg",
+          "The dayroom at County, five tiers high"
+        ],
+        [
+          "games/doing-time-4k/art/shot4.jpg",
+          "Rec in the yard: laps, hoops and actual sky"
+        ],
+        [
+          "games/doing-time-4k/art/shot5.jpg",
+          "A gallery in The Old Armoury"
+        ],
+        [
+          "games/doing-time-4k/art/shot6.jpg",
+          "The gym on a bright morning"
+        ],
+        [
+          "games/doing-time-4k/art/shot7.jpg",
+          "Visiting hours"
+        ],
+        [
+          "games/doing-time-4k/art/shot8.jpg",
+          "Lights out"
+        ]
+      ],
+      "about": [
+        "A judge gives you a year. You serve it across five jails with ninety-nine other people who all have names, tempers and opinions about soup. Work a job, take classes, trade ramen, play War, write home, go before the parole board, and be in your cell when the doors roll.",
+        "Or do not wait. In The Big Night you break out in person: down the tier, through the dayroom for the keys, across the gym for the bolt cutters and over the yard under two searchlights.",
+        "This edition makes every picture again. The five jails, the gym, segregation, the infirmary, the visiting room and the yard are modelled in 3D with photographed surfaces, and the light in each one was traced ahead of time from its real lamps and windows. Everyone has a realistic body, face, hair and uniform. It draws at up to 3840 by 2160. The rules and the people are those of DoingTime 4.0, which is still on the shelf, and your progress there is copied over the first time you open this one."
+      ],
+      "features": [
+        "Realistic pictures, up to 3840 x 2160",
+        "Five jails, each built and lit differently",
+        "A full year with parole and visits",
+        "100 inmates",
+        "The Big Night: five escapes",
+        "Torches and searchlights that cast real shadows",
+        "A yard with sky, grass, pull-ups and laps",
+        "Up-close fights",
+        "22 cameras",
+        "Saves every morning"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick",
+          "W A S D"
+        ],
+        [
+          "Look",
+          "Right stick",
+          "Mouse (click first)"
+        ],
+        [
+          "Talk, use, jab",
+          "A",
+          "E"
+        ],
+        [
+          "Heavy punch, throw soap",
+          "X",
+          "F"
+        ],
+        [
+          "Crouch, block",
+          "B",
+          "C"
+        ],
+        [
+          "Dodge",
+          "Y",
+          "Space"
+        ],
+        [
+          "Run",
+          "RT",
+          "Shift"
+        ],
+        [
+          "Pockets and people",
+          "Y",
+          "Tab"
+        ],
+        [
+          "Change camera",
+          "Select",
+          "V"
+        ],
+        [
+          "Clock speed",
+          "R3",
+          "T"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Built on the jail from LockDown. The jails, furniture and yard are modelled in code; music and sound are made in code. Photographed surfaces and skies are from Poly Haven and ambientCG, and the people are made from MakeHuman data (all CC0). Movement is from the CMU motion capture database. Trees are grown with EZ-Tree and 3D is drawn by three.js (both MIT). Lettering: Barlow Semi Condensed and Saira Stencil One, under the SIL Open Font License. All characters are fictional.",
+      "readme": "The same year inside, with every jail, cell, yard and neighbour rebuilt in realistic 3D, up to 4K",
+      "exit": "own"
+    },
+    {
       "id": "doing-time",
       "title": "DoingTime",
       "path": "games/doing-time/index.html",
