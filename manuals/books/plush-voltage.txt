@@ -1,0 +1,80 @@
+logo PLUSH / VOLTAGE
+code plv
+band #e2a33e
+frame #7a63c9
+deep #2b1650
+icon paw
+save Your best score for each game and your settings are kept in this browser.
+warn Contains flashing light and screen shake. Screen shake can be switched off in Settings.
+= story The Night Shift
+The toy workshop had been quiet for hours when the power surged.
+Every lamp flared. Every wire sang. And on the shelves, one hundred small stuffed animals opened their eyes at once, with no idea at all how to behave.
+Biscuit opened his eyes too. He looked at the walls, which were crackling, and at the ducks, which were marching, and he picked up the cork blaster.
+= quest Get Out of the Maze
+fig 0
+Every room is a maze of live wire full of haywire plushies. Pop what you can, then leave by any open side. The door you came in by is shut. There is another maze behind the one you pick, and another behind that.
+$ There is no last room. The aim is the highest score you can make.
+# Viewing the Screen
+screen 0
+1 16,44 Biscuit: That is you.
+2 27,42 A plushie: All of one kind in each maze.
+3 58,37 A pop: Fifty points and a cloud of stuffing.
+4 40,20 Live wire: Every wall. Do not touch.
+5 7,96 Spare teddies: The lives you have left.
+6 50,96 Score: Your points so far.
+7 70,96 Where you are: Game, maze and who is in it.
+# Using the Controller
+controls
+& Fire, standing still: Biscuit stops to shoot. He has **one** shot in the air at a time.
+& Aim and fire: Point the right stick, or hold a direction while firing.
+! You can walk in eight directions and fire in eight. With both side doors open, a shot leaves one side and comes back in at the other.
+# Playing
+## Three ways to lose a teddy
+- Touching a wall.
+- Being hit by a plushie's shot.
+- Bumping into a plushie, or being caught by the Gobbler.
+You start with three. After losing one you carry on in a new maze.
+## Plushies are not careful
+They walk into walls, into each other and into each other's shots. Every one that pops counts for you, however it happens, so a clever walk can be worth more than a good aim.
++ target Pop a plushie: 50 points.
++ star Clear the maze: 10 more for every plushie that started in it.
++ shield Extra stuffed: A golden ring means two hits. The first only makes it dizzy. They turn up from the third maze.
+! From the second maze they shoot back, only in straight lines, and they stop to aim first. The further you get, the faster they walk and the more shots they have in the air.
+## The Gobbler
+fig 2 right
+Stay in a room too long and a runaway vacuum cleaner comes in where you did. You will hear the alarm first. It floats over walls, swallows plushies in its way, and speeds up a lot once the room is empty.
+In some games a shot knocks it out for a few seconds. In others nothing stops it, and the only answer is the door.
+# Who You Will Meet
+The plushies take turns, a new kind in every maze.
+| Maze | Plushies | Maze | Plushies |
+| 1 | Ducks | 5 | Piglets |
+| 2 | Foxes | 6 | Turtles |
+| 3 | Bunnies | 7 | Kittens |
+| 4 | Frogs | 8 | Elephants |
+After the eighth they start round again.
+# Twelve Games
+fig 7
+Choose a game on the title screen. **Game 2** is the one the big Play button starts with.
+| Game | Spare teddy every | The Gobbler | Plushies shoot |
+| 1 | 1,000 | Stays away | Yes |
+| 2 | 1,000 | Can be knocked out | Yes |
+| 3 | 1,000 | Cannot be stopped | Yes |
+| 4 | 2,000 | Stays away | Yes |
+| 5 | 2,000 | Can be knocked out | Yes |
+| 6 | 2,000 | Cannot be stopped | Yes |
+| 7 | Never | Stays away | Yes |
+| 8 | Never | Can be knocked out | Yes |
+| 9 | Never | Cannot be stopped | Yes |
+| 10 | 1,000 | Cannot be stopped | No |
+| 11 | 1,000 | Can be knocked out | No |
+| 12 | 1,000 | Stays away | No |
+$ Game 12 is the gentle one: no vacuum, no shooting, and a spare teddy every thousand points.
+# Settings
+- Sound and music can be turned off separately.
+- Screen shake can be turned off.
+- The picture can be drawn in 4K, 1440p or 1080p. Try a smaller one if the game runs slowly.
+## Hints
+- Stand still near a wall and let them come. Some will not stop in time.
+- Get two plushies on the same path and they will pop each other.
+- Fire is also the brake: hold it to stop dead beside a wire.
+- When the room is clear, leave at once.
