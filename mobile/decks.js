@@ -148,6 +148,7 @@ window.PHONE_DECKS = (() => {
 
   /* ---------- from the older libraries ---------- */
   'elk-river-bandit': { noPad: true, keys: [['k:Space', 'Jump'], ['k:ArrowDown', 'Slide']], pause: 'k:Escape', hide: '#rotate' },
+  'elk-river-bandit-4k': { view: ['k:KeyB'], wide: true, noPad: true, moveKeys: true, move: 'arrows', keys: [['k:Space', 'Jump'], ['k:KeyV', 'Slide'], ['k:KeyX', 'Spin'], ['k:KeyT', 'Throw']], pause: 'k:Escape', hide: '#rotate,#mobUI,#rotUI' },
   'stuffing-showdown': { wide: true, move: 'stick', dpad: true, keys: [['A', 'Bonk']], hide: MM + ',#rotate' },
   'plush-valley': { wide: true, move: 'stick', keys: [['A', 'Use tool'], ['B', 'Back'], ['X', 'Talk']], hide: MM },
   'plush-valley-4k': { wide: true, move: 'stick', keys: [['A', 'Use tool'], ['B', 'Back'], ['X', 'Talk']], hide: MM },

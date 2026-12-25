@@ -8476,6 +8476,144 @@
       "readme": "Run, jump and spell your way down the river as a trash-loving raccoon"
     },
     {
+      "id": "elk-river-bandit-4k",
+      "title": "Elk River Bandit 4K",
+      "path": "games/elk-river-bandit-4k/index.html",
+      "manual": "manuals/books/elk-river-bandit-4k.txt",
+      "tagline": "The river heist again, with every map, animal and mossy log made real in 3D, up to 4K.",
+      "kind": "game",
+      "categories": [
+        "Platformers",
+        "Arcade and collections"
+      ],
+      "keywords": [
+        "4k",
+        "realistic",
+        "remaster",
+        "3d",
+        "raccoon",
+        "runner",
+        "endless runner",
+        "platformer",
+        "spelling",
+        "west virginia",
+        "trash",
+        "animals",
+        "forest",
+        "river"
+      ],
+      "genres": [
+        "Runner",
+        "Platformer",
+        "Arcade"
+      ],
+      "version": "4.0",
+      "added": "2026-12-24",
+      "input": [
+        "Keyboard",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/elk-river-bandit-4k/art/cover.jpg",
+      "spine": {
+        "bg": "#17261c",
+        "ink": "#ffcf6a",
+        "font": "games/elk-river-bandit-4k/fonts/display.woff2",
+        "size": 1.25
+      },
+      "hero": "games/elk-river-bandit-4k/art/hero.jpg",
+      "shots": [
+        [
+          "games/elk-river-bandit-4k/art/shot1.jpg",
+          "Sunset Pier, map one of sixty"
+        ],
+        [
+          "games/elk-river-bandit-4k/art/shot2.jpg",
+          "The gang and the bin"
+        ],
+        [
+          "games/elk-river-bandit-4k/art/shot3.jpg",
+          "Free Run through Maple Mile"
+        ],
+        [
+          "games/elk-river-bandit-4k/art/shot4.jpg",
+          "Kelp Forest, under the river"
+        ],
+        [
+          "games/elk-river-bandit-4k/art/shot5.jpg",
+          "Mushroom Mile, one of ten climbing levels"
+        ],
+        [
+          "games/elk-river-bandit-4k/art/shot6.jpg",
+          "The spelling test"
+        ]
+      ],
+      "about": [
+        "Nine friends, one bin and a man with a broom. It plays like Elk River Bandit, with the same rules, maps, levels and songs, but everything you see has been made again in 3D: animals with real fur, wooden piers over moving water, woods you can nearly smell.",
+        "All 120 maps have their own hour and weather, from fog on the bay to a kelp forest under the river. Ten climbing levels have springs, saws and rotten planks, and the spelling test is held in a proper classroom.",
+        "Watch from the side or run along behind with the chase camera. Your best score, cleared maps and trash from the original come with you the first time you open it, and the two games keep separate saves after that."
+      ],
+      "features": [
+        "Realistic 3D, up to 3840 x 2160",
+        "60 river maps and 60 forest maps",
+        "10 climbing levels",
+        "10 bandits with real fur, feathers and scales",
+        "60 kinds of trouble",
+        "Two cameras",
+        "Spelling games with your own words",
+        "A 21-song soundtrack"
+      ],
+      "controls": [
+        [
+          "Move",
+          "Left stick or D-pad",
+          "Left / Right or A / D"
+        ],
+        [
+          "Jump, up to three times",
+          "A",
+          "Space, W or Up"
+        ],
+        [
+          "Slide or dash",
+          "B",
+          "S, Down, V or Q"
+        ],
+        [
+          "Spin",
+          "X",
+          "X, Z or Shift"
+        ],
+        [
+          "Throw trash",
+          "Y",
+          "T or F"
+        ],
+        [
+          "Change camera",
+          "View",
+          "B"
+        ],
+        [
+          "Change animal",
+          "LB / RB on the title screen",
+          "C"
+        ],
+        [
+          "Pause",
+          "Menu",
+          "P or Esc"
+        ],
+        [
+          "Sound on or off",
+          "",
+          "M"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. The animals, props, places, skies and water are made for the game. The people are made from MakeHuman data, and the photographed surfaces, scanned rocks and some plants are from Poly Haven and ambientCG (all CC0). Bark and some leaves from EZ-Tree by Daniel Greenheck (MIT). 3D graphics by three.js (MIT). Lettering: Sofia Sans, under the SIL Open Font License 1.1.",
+      "readme": "The river heist with every map, animal and object made real in 3D, up to 4K"
+    },
+    {
       "id": "cafe-corner",
       "title": "Cafe Corner",
       "path": "games/cafe-corner/index.html",

@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:transparent}canvas{display:block}</style><canvas id=c width=512 height=512></canvas>
+<script type=importmap>{"imports":{"three":"/start/games/elk-river-bandit-4k/vendor/three.module.js","three/addons/":"/start/games/elk-river-bandit-4k/vendor/addons/"}}</script>
+<script type=module>
+import {THREE,AIR} from '/start/games/elk-river-bandit-4k/gfx/base.js';import * as P from '/start/games/elk-river-bandit-4k/gfx/props.js';import {texReady} from '/start/games/elk-river-bandit-4k/gfx/mats.js';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true,preserveDrawingBuffer:true});r.toneMapping=THREE.AgXToneMapping;r.toneMappingExposure=1.5;r.setClearColor(0,0);
+AIR.uFogD.value=0;
+const env=new THREE.Scene(),box=(x,y,z,w,h,d,c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i)}));m.position.set(x,y,z);env.add(m)};
+env.background=new THREE.Color('#2a3038');box(-6,3,5,.2,7,5,'#fff1d8',7);box(6,3,1,.2,6,3,'#bcd4ff',4);box(0,8,0,8,.2,8,'#ffffff',2.4);box(0,-3,0,16,.2,16,'#4a3e30',1);box(2,2,8,2,5,.2,'#ffffff',2);
+const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(env,.02).texture;const k=new THREE.DirectionalLight('#fff0d8',3.4);k.position.set(-3,5,5);s.add(k);const q=new THREE.DirectionalLight('#cfe0ff',1.4);q.position.set(5,2,-3);s.add(q);
+const cam=new THREE.PerspectiveCamera(22,1,.1,50);
+window.shot=async()=>{await P.loadProps();const g=new THREE.Group(),b=P.make('bin'),l=P.make('binlid');l.position.set(.03,.955,0);l.rotation.z=-.07;g.add(b,l);s.add(g);await texReady();cam.position.set(.55,1.25,3.25);cam.lookAt(0,.54,0);for(let i=0;i<3;i++)r.render(s,cam);return document.getElementById('c').toDataURL('image/png')};window.ok=1;
+</script>
