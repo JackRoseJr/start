@@ -12,6 +12,7 @@ Run:  python3 src/build.py      then bump the cache version in sw.js.
   table3d.js                                  the 3D card table: draws every card, chip and pile as a lit object (WebGL2)
   cards.js cards.css                          solitaire, card and casino-card tables
   real.js real.css                            wood, slate, felt, paper and rendered objects for the rest
+  blocks3d/                                   Sudoku, Word Search and the Brain Teasers as real objects: engine.js draws, scenes.js lays each board out
   arcade.js atlas.json                        realistic pictures for the arcade games (files in ../real)
 """
 import base64
@@ -52,6 +53,7 @@ blocks = {  # id: (tag, type, body)
                 + '\n' + read('table3d.js')
                 + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))
                 + '\n' + read('real.js').replace('__REALCSS__', as_js('real.css'))),
+    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js')),
     'gd__qr': ('script', 'text/plain', read('arcade.js').replace('__ATLAS__', read('atlas.json').strip())),
     'psslab': ('style', None, slab),
     'pshome': ('style', None, read('home.css')),
