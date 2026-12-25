@@ -1,0 +1,90 @@
+logo GLAZEWICK // the Midnight Studio
+code glazewick
+band #c9431d
+frame #1f4a48
+deep #163836
+icon lantern
+save Unfinished paintings are kept by themselves. Fire a picture in the kiln to keep it for good. Everything stays in this browser.
+warn Lantern Loop has bright, moving lights.
+= story After the Last Firing
+The potter goes home at ten. The kiln takes until morning to cool, so somebody has to sit up with it, and three somebodies always do.
+@ shell Tansy: A snail who moved into a teapot and will not discuss it. When she is startled she goes inside and puts the lid on.
+@ windkey Bodge: A walnut beetle with a brass key in his back. He is quick for as long as the spring lasts.
+@ brush Quill: A felt hedgehog with paintbrushes for spines. He is the reason there is paint on the ceiling.
+They have left the lamps on and the paint open. Mind the wet bit.
+= quest What Would You Like to Make?
+fig 2 right
+There is nothing to win at the bench. Paint, colour in, write a tune, make a film, and keep the ones you like.
+If you want a game with an ending, take the lantern outside.
+$ Every letter of the sign does something when you press it. So does everybody on the bench.
+# Around the Studio
+controls
+& Draw, press or hold the light: The arrow keys move your hand and Space presses. Settings has three speeds for it.
+& Brush size: The slider under the sheet does the same.
+& Undo and redo: Or the two arrows at the end of the tool tray.
+# The Painting Table
+fig 0
+The sheet is 3840 by 2160, whatever size your screen is. Zoom in to do the small parts.
+* brush Three brushes: Turn up Dry brush and the bristles start to show.
+* pencil Ink pen: One clean line.
+* bottle Spray bottle: Droplets, or a fine mist.
+* palette Palette knife: Drags wet paint about and leaves a ridge.
+* paint Pour: Fills an area up to the next colour.
+* block Shapes: Outlined, filled or raised, drawn with a brush, the pen or the spray.
+* star Stamps: Forty-two in the drawer, and any you make.
+* letter Lettering: Type it, turn it, press it into the sheet.
+* rope Cut and paste: Drag a box, then copy or cut. A piece can be kept as a stamp.
+* soap Sponge: Takes paint off.
+## Paint sets
+Oils, Glazes, Earths and Vivid have sixteen paints each. Materials has eighteen things that are not really paint, such as gold leaf, brick, moss, water and knitted wool.
+## The lamp
++ lantern Move the lamp: Drag it over the sheet and thick paint throws shadows. Lower it to see every bristle.
++ moon Lights out: Turn the room dark. Anything painted in Firefly glow stays lit.
+! The lamp stays where you leave it when you export the picture.
+## Starting again
+Clear the sheet has six ways to do it, from a sponge to a slow burn. You can undo all of them.
+# The Colouring Book
+fig 3
+Five pages. The ink always stays on top, so you cannot spoil the lines.
+Pour fills one outline at a time. Any brush or material works too, and nobody will stop you giving the owl a brick jumper.
+$ Hold the button under the page to see it finished.
+# The Music Strip
+fig 4
+Pick a bead, then press the paper to thread it. Higher on the strip is a higher note. Press a bead again to take it off.
+Six beads fit in one column. Tempo, length and 3/4 or 4/4 time are along the bottom.
+## Twelve voices
+Music box, marimba, harp, hum, kalimba, flute, glass, strings, kettle, bass, drum and shaker.
++ book Songbook: Kiln Lullaby, Clockwork Morning, Harbour Hop and Night Garden. Load one and change what you like.
+# The Tile Maker
+fig 7
+Lay glazed tiles in a square, 16 to 48 across. Twelve are kept on the shelf at the side. Trace a stamp copies one from the drawer for you to change.
+Press Use in painting and your tiles go on the brush.
+# The Film Table
+fig 6
+Up to three actors, each with 4, 6, 8 or 12 frames. Draw them yourself, or press Animate a stamp and choose Hop, Wobble, Spin, Flap or Float.
+Drag across the stage to show the actor where to walk. Any painting of yours can be the backdrop, and the tune on the music strip plays along.
++ filmcan Save film: Ten seconds, 1920 by 1080, with the music.
+# Lantern Loop
+fig 1
+Hold and draw a ribbon of light. Close it into a loop around the glow-bugs to bring them home.
+- More bugs in one loop are worth a lot more.
+- If every lamp in the loop is the same shape, the score doubles.
+- Finish a night quickly for a bonus.
+## What is out there
++ bug Glow-bugs: Four lamps: round, square, pointed and ringed.
++ moth Soot-moths: If one touches your ribbon it snaps, and you lose a flame. Loop them and they are gone.
+## Caught in a loop
+| Falling thing | What it does |
+| Cup of tea | One more flame |
+| Candle | A longer ribbon for a while |
+| Bell | Everything slows down |
+## Three places
+| Place | After three nights |
+| Moonlit garden | The Snuffer |
+| Lily pond | Old Damp |
+| Chimney tops | Clinker |
+fig 5
+! A boss can only be looped while it glows. Wait for it, and keep the ribbon away from whatever it throws.
+# The Kiln
+Fire puts the painting, the music, the tiles and the film on one of four shelves, all together. Take down brings them back.
+Export saves the picture by itself, at 3840 by 2160 or 1920 by 1080.

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Produced by Jack Orville Rose Jr --><meta charset="utf-8">
+<script src="../../mobile/inside.js" data-id="glazewick"></script><script src="../shared/hubpad.js" data-app="glazewick"></script>
+<title>Glazewick</title>
+<link rel="icon" href="img/s_tansy.webp">
+<meta name="author" content="Jack Orville Rose Jr">
+<meta name="description" content="A 4K creative studio set in a midnight pottery workshop: paint, colour, compose, animate and play.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="boot">
+<div id="boot"><h1>Glazewick</h1><p>Lighting the lamps…</p></div>
+
+<main data-view="title" hidden>
+  <div id="room"><img id="roombg" alt="A pottery studio with a teapot-shelled snail, a wind-up beetle and a brush-quilled hedgehog on the workbench"><div id="roomparts"></div><canvas id="roomfx"></canvas></div>
+  <nav id="doors" aria-label="Choose a table">
+    <button type="button" class="big" data-go="paint">Start painting</button>
+    <button type="button" id="resume" hidden>Resume last painting</button>
+    <button type="button" data-go="music">Music</button>
+    <button type="button" data-go="tiles">Tile maker</button>
+    <button type="button" data-go="film">Film</button>
+    <button type="button" data-go="arcade">Lantern Loop</button>
+    <button type="button" id="toLib" hidden>Back to the library</button>
+  </nav>
+</main>
+
+<header id="top">
+  <button type="button" id="mark" data-go="title" aria-label="Glazewick, back to the front room">Glazewick</button>
+  <nav id="tabs" aria-label="Tables">
+    <button type="button" data-go="paint"><img src="img/t_big.webp" alt=""><span>Paint</span></button>
+    <button type="button" id="bBook"><img src="img/t_book.webp" alt=""><span>Colouring</span></button>
+    <button type="button" data-go="tiles"><img src="img/t_tile.webp" alt=""><span>Tiles</span></button>
+    <button type="button" data-go="music"><img src="img/t_music.webp" alt=""><span>Music</span></button>
+    <button type="button" data-go="film"><img src="img/t_reel.webp" alt=""><span>Film</span></button>
+    <button type="button" data-go="arcade"><img src="img/s_lantern.webp" alt=""><span>Arcade</span></button>
+  </nav>
+  <div id="side">
+    <button type="button" id="bKiln"><img src="img/t_kiln.webp" alt=""><span>Save</span></button>
+    <button type="button" id="bExport">Export</button>
+    <button type="button" id="full">Full screen</button>
+    <button type="button" id="bSet" aria-label="Settings" title="Settings"><img src="img/t_gear.webp" alt=""></button>
+  </div>
+</header>
+
+<main data-view="paint" hidden>
+  <div id="tools" role="toolbar" aria-label="Painting tools"></div>
+  <div id="mid">
+    <div id="board"><div id="frame"><canvas id="sheet"></canvas><canvas id="over" tabindex="0" aria-label="Painting sheet"></canvas><img id="ref" alt="Finished reference picture" hidden></div>
+      <p id="noGL" hidden>The painting table needs WebGL 2, which this browser has turned off. Every other table still works.</p></div>
+    <div id="zoom"><button type="button" id="peek" hidden>Hold to see it finished</button><button type="button" id="zout" aria-label="Zoom out">−</button><output id="zoomv">100%</output><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zfit">Fit</button></div>
+    <div id="opts" class="opts"></div>
+  </div>
+  <aside id="paints" aria-label="Paints"><canvas id="now" width="160" height="160" aria-label="Paint on the brush"></canvas><div id="pages" role="group" aria-label="Paint sets"></div><div id="wells"></div></aside>
+</main>
+
+<main data-view="tiles" hidden>
+  <div id="tslots" aria-label="Your tile stamps"></div>
+  <div id="tmid"><div class="hold"><canvas id="tilecv" tabindex="0" aria-label="Tile grid"></canvas></div></div>
+  <div id="tside"><div id="tcols"></div><div id="tOpts" class="opts"></div></div>
+</main>
+
+<main data-view="music" hidden>
+  <div id="beads" role="group" aria-label="Instruments"></div>
+  <div class="hold strip"><canvas id="strip" tabindex="0" aria-label="Music strip"></canvas></div>
+  <input type="range" id="mScroll" min="0" max="1" step="0.01" value="0" aria-label="Scroll the strip">
+  <h2 id="mName"></h2>
+  <div id="mBar" class="opts"></div>
+</main>
+
+<main data-view="film" hidden>
+  <div id="fmain"><div class="hold"><canvas id="stage" aria-label="Film stage. Drag to record a path."></canvas></div><p class="hint">Drag across the stage to record where this actor travels.</p><div id="fPlay" class="opts"></div></div>
+  <div id="fside"><div id="fActs" class="opts"></div><canvas id="cell" aria-label="Frame drawing table"></canvas><div id="fcols"></div><div id="frames"></div><div id="fEdit" class="opts"></div></div>
+</main>
+
+<main data-view="arcade" hidden>
+  <div class="hold sky"><div id="skybox"><canvas id="sky" tabindex="0" aria-label="Lantern Loop play field"></canvas>
+    <div id="hud" hidden><div id="hudL" role="img"></div><b id="hudG"></b><b id="hudS"></b><button type="button" id="pauseB">Pause</button></div><div id="bossbar" hidden><i></i></div>
+    <div id="card" hidden></div></div></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT"><header><h2 id="dlgT"></h2><button type="button" id="dlgX">Close</button></header><div id="dlgB"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="js/core.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/music.js"></script>
+<script src="js/film.js"></script>
+<script src="js/arcade.js"></script>
+<script src="js/title.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

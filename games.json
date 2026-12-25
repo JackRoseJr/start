@@ -2,6 +2,185 @@
   "library": "J@ck's Projects",
   "games": [
     {
+      "id": "glazewick",
+      "title": "Glazewick",
+      "path": "games/glazewick/index.html",
+      "manual": "manuals/books/glazewick.txt",
+      "claude": "https://claude.ai/artifact/KNm7KAcZnZMo4xaqP8WMAo",
+      "exit": "own",
+      "tagline": "A midnight pottery studio where you paint in 4K, write tunes, make films and catch glow-bugs with a ribbon of light.",
+      "kind": "game",
+      "categories": [
+        "Art and animation",
+        "Arcade and collections",
+        "Music"
+      ],
+      "keywords": [
+        "painting",
+        "paint",
+        "drawing",
+        "colouring",
+        "coloring",
+        "coloring book",
+        "stamps",
+        "stickers",
+        "tiles",
+        "mosaic",
+        "pixel art",
+        "music maker",
+        "composer",
+        "music box",
+        "animation",
+        "cartoon",
+        "movie maker",
+        "glow bugs",
+        "fireflies",
+        "lantern",
+        "boss fights",
+        "snail",
+        "hedgehog",
+        "beetle",
+        "teapot",
+        "pottery",
+        "kiln",
+        "cozy",
+        "kids",
+        "4k",
+        "offline"
+      ],
+      "genres": [
+        "Drawing",
+        "Animation",
+        "Music",
+        "Arcade"
+      ],
+      "version": "1.0",
+      "added": "2026-12-25",
+      "input": [
+        "Mouse",
+        "Touch",
+        "Keyboard"
+      ],
+      "cover": "games/glazewick/art/cover.jpg",
+      "spine": {
+        "bg": "#1f4a48",
+        "ink": "#f6ead0",
+        "font": "games/glazewick/fonts/caprasimo-latin-400-normal.woff2",
+        "size": 1
+      },
+      "hero": "games/glazewick/art/hero.jpg",
+      "shots": [
+        [
+          "games/glazewick/art/shot1.jpg",
+          "A picture made with the brushes, stamps, moss, sand and water"
+        ],
+        [
+          "games/glazewick/art/shot2.jpg",
+          "Lantern Loop: closing a ring of light around the glow-bugs"
+        ],
+        [
+          "games/glazewick/art/shot3.jpg",
+          "The front room at night"
+        ],
+        [
+          "games/glazewick/art/shot4.jpg",
+          "Balloon regatta, half coloured in"
+        ],
+        [
+          "games/glazewick/art/shot5.jpg",
+          "Clockwork Morning on the music strip"
+        ],
+        [
+          "games/glazewick/art/shot6.jpg",
+          "Clinker stops to breathe over the chimney tops"
+        ],
+        [
+          "games/glazewick/art/shot7.jpg",
+          "Tansy and a butterfly on the film stage"
+        ],
+        [
+          "games/glazewick/art/shot8.jpg",
+          "A stamp made of glazed tiles"
+        ],
+        [
+          "games/glazewick/art/shot9.jpg",
+          "Old Damp leaps out of the lily pond"
+        ],
+        [
+          "games/glazewick/art/shot10.jpg",
+          "Press the G and it is morning"
+        ]
+      ],
+      "about": [
+        "After the last pot is fired, three small creatures run the studio: Tansy, a snail who lives in a teapot, Bodge, a wind-up beetle, and Quill, a hedgehog with paintbrushes for spines. They have left the lamps on for you.",
+        "Paint on a 3840 by 2160 sheet with paint that has real thickness and shine, then drag the lamp across it. Colour in five pages, thread a tune onto a paper strip, build stamps from glazed tiles, and send your own actors walking through your picture.",
+        "When your hands need a rest, take the lantern outside. In Lantern Loop you draw rings of light around the glow-bugs, and keep the soot-moths off your ribbon."
+      ],
+      "features": [
+        "A 4K painting sheet with brushes, ink, spray, a palette knife, shapes, lettering, and cut and paste",
+        "64 paints and 18 materials, from gold leaf to moss, water and firefly glow",
+        "42 stamps, and a tile maker for your own",
+        "Five colouring pages, each with a finished picture to peek at",
+        "A music strip with twelve instruments and four original tunes",
+        "Films with up to three actors, twelve frames each and your own music",
+        "Lantern Loop: three places, nine nights and three bosses",
+        "A kiln with four shelves for saving everything"
+      ],
+      "controls": [
+        [
+          "Draw, press or hold the light",
+          "—",
+          "Mouse, touch, or arrows and Space"
+        ],
+        [
+          "Brushes",
+          "—",
+          "1 2 3"
+        ],
+        [
+          "Pen, spray, knife, pour",
+          "—",
+          "P S K F"
+        ],
+        [
+          "Shapes, stamps, lettering, cut",
+          "—",
+          "R A T C"
+        ],
+        [
+          "Sponge, clear, lamp",
+          "—",
+          "E X L"
+        ],
+        [
+          "Brush size",
+          "—",
+          "[ and ]"
+        ],
+        [
+          "Zoom in, out, fit",
+          "—",
+          "+ - 0"
+        ],
+        [
+          "Undo and redo",
+          "—",
+          "Ctrl Z, Ctrl Shift Z"
+        ],
+        [
+          "Play the music or film",
+          "—",
+          "Enter"
+        ],
+        [
+          "Pause Lantern Loop",
+          "—",
+          "Esc or P"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its characters, places, tunes and sounds are original. The pictures were modelled and rendered for it in Blender, and the music is synthesised while you play. Lettering is Caprasimo, Albert Sans, Kalam and Limelight (SIL Open Font License 1.1)."
+    },
+    {
       "id": "seamrippers",
       "title": "Seamrippers",
       "path": "games/seamrippers/index.html",
