@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 
 const FRAG = /* glsl */`
-precision highp float; uniform int T,P; uniform float N; varying vec2 vUv;
+precision highp float; uniform int T,P; uniform float N,Lo,Hi; uniform sampler2D Hm; varying vec2 vUv;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p,vec2 per){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  float a=h21(mod(i,per)),b=h21(mod(i+vec2(1,0),per)),c=h21(mod(i+vec2(0,1),per)),d=h21(mod(i+vec2(1,1),per));
@@ -28,7 +28,7 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
   float nail=smoothstep(.05,.03,length(vec2(fx-.5,(fy-.03)*(T==0?5.:8.))));if(T==1){c*=1.-.7*nail;gap-=nail*.4;}
   c*=mix(.25,1.,gap);h=gap*.8+g*(T==0?.05:.16);}
  else if(T==2){ // painted plaster
-  float f=fbm(u*24.,vec2(24.)),g=vn(u*180.,vec2(180.));c=vec3(.80)*(.93+.1*f);h=f*.35+g*.1;r=.85;}
+  float f=fbm(u*24.,vec2(24.)),g=vn(u*180.,vec2(180.));float tw=fbm(vec2(u.x*5.+f*.6,u.y*16.),vec2(5.,16.));vec3 k=vor(u*5.+f*.35,vec2(5.));float cr=smoothstep(.022,.0,k.y-k.x)*step(.55,fbm(u*3.,vec2(3.)));c=vec3(.80)*(.90+.1*f+.10*tw)*(1.-.30*cr);h=f*.35+g*.12+tw*.5-cr*.5;r=.80+.12*tw;}
  else if(T==3){ // striped wallpaper with small sprigs
   float s=fract(u.x*8.);float st=smoothstep(.03,.05,s)*smoothstep(.5,.48,s);c=mix(vec3(.78,.80,.78),vec3(.93),st);
   vec2 q=vec2(u.x*8.-.25,u.y*8.+floor(u.x*8.)*.5);vec2 f=fract(q)-.5;f.x=fract(u.x*8.)-.75;float d=length(f*vec2(1.,1.));
@@ -61,7 +61,7 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
  else if(T==12){ // brushed steel
   float n=vn(vec2(u.x*3.,u.y*420.),vec2(3.,420.));float s=fbm(u*8.,vec2(8.));c=vec3(.74,.745,.76)*(.86+.2*n);h=n*.05;r=.24+.16*n+.16*s;m=1.;}
  else if(T==13){ // enamel paint with chips
-  vec3 v=vor(u*22.,vec2(22.));float n=fbm(u*48.,vec2(48.));float ch=smoothstep(.13,.08,v.x+(n-.5)*.22)*step(.93,v.z)*.7;c=mix(vec3(.88)*(.95+.08*n),vec3(.33,.30,.28),ch);h=-ch*.5+n*.03;r=mix(.24+.12*n,.62,ch);m=ch*.8;}
+  vec3 v=vor(u*22.,vec2(22.));float n=fbm(u*48.,vec2(48.));float bs=vn(vec2(u.x*150.,u.y*5.),vec2(150.,5.))*.6+vn(vec2(u.x*320.,u.y*9.),vec2(320.,9.))*.4;float ch=smoothstep(.13,.08,v.x+(n-.5)*.22)*step(.93,v.z)*.7;c=mix(vec3(.88)*(.95+.08*n),vec3(.33,.30,.28),ch);c*=.95+.09*bs;h=-ch*.5+n*.03+bs*.10;r=mix(.22+.12*n+.08*bs,.62,ch);m=ch*.8;}
  else if(T==14){ // snow
   float n=fbm(u*8.,vec2(8.)),g=fbm(u*90.,vec2(90.));c=mix(vec3(.82,.87,.95),vec3(.97),n*.6+g*.5);h=n*1.4+g*.55;r=.62+.25*g-.45*step(.93,h21(floor(u*900.)));}
  else if(T==15){ // soil and moss
@@ -114,10 +114,14 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
 }
 void main(){vec3 c;float h,r,m;M(vUv,c,h,r,m);
  if(P==0)gl_FragColor=vec4(c,1.);
- else if(P==1)gl_FragColor=vec4(1.,clamp(r,.04,1.),m,1.);
+ else if(P==1){float h0=texture2D(Hm,vUv).a,b1=textureLod(Hm,vUv,2.6).a,b2=textureLod(Hm,vUv,4.6).a;float ca=clamp(1.-max(0.,b1-h0)*2.6-max(0.,b2-h0)*1.5,.22,1.);gl_FragColor=vec4(ca,clamp(r-max(0.,h0-b2)*.10,.04,1.),m,1.);}
  else{float e=1./N;vec3 q;float hx,hy,a,b;M(fract(vUv+vec2(e,0.)),q,hx,a,b);M(fract(vUv+vec2(0.,e)),q,hy,a,b);
-  vec3 n=normalize(vec3((h-hx)*N/512.*2.2,(h-hy)*N/512.*2.2,1.));gl_FragColor=vec4(n*.5+.5,1.);}
+  vec3 n=normalize(vec3((h-hx)*N/512.*2.2,(h-hy)*N/512.*2.2,1.));gl_FragColor=vec4(n*.5+.5,clamp((h-Lo)/(Hi-Lo),0.,1.));}
 }`;
+
+// how high the bumps of each surface go: [lowest, highest, depth in world units]. No third number: bumps are only shaded, not raised
+const HT={0:[0,.85,.022],1:[0,.96,.05],2:[0,1.0],4:[.02,1.05,.11],5:[-.5,.3],6:[0,1.17,.035],8:[0,1.3,.05],9:[0,.8,.018],10:[0,1.4,.07],11:[0,.2],13:[-.5,.14],14:[.2,1.9],15:[.2,1.2,.08],16:[0,1.9,.10],17:[0,1],19:[0,.6],20:[.2,1.6],21:[0,.6,.02],23:[0,1.3],25:[-.6,1.8],26:[0,1,.06],27:[0,1.5,.10],28:[0,.3],29:[0,2.9,.10],30:[-1.8,3,.18],31:[0,1.85,.10],32:[0,.3],33:[0,2,.07],34:[0,2.4],35:[-2.6,2.9,.16],36:[0,2.65,.18],37:[0,2.1]};
+const FAB={felt:1,canvas:1,knit:1,towel:1,cord:1,ticking:1};
 
 // name: [shader id, world units covered by one tile, extra material settings]
 export const MATS = {
@@ -134,10 +138,10 @@ export const MATS = {
 
 // rain on every surface: darker, shinier, with puddles that gather on flat ground, drop rings and passing cloud shade.
 // How mirror-like a pixel is goes into alpha, for the reflection pass.
-function wetten(s,U){ Object.assign(s.uniforms,U);
+function wetten(s,U,dep){ Object.assign(s.uniforms,U);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP,vWN;').replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 vWP,vWN;uniform float uWet,uPud,uRain,uT,uCl,uPol,uDet;
+varying vec3 vWP,vWN;uniform sampler2D uGT;uniform vec4 uGB;uniform float uGK;uniform float uWet,uPud,uRain,uT,uCl,uPol,uDet;
 float wh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
 float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y);}
 vec2 drop(vec2 p,float t){vec2 i=floor(p),f=fract(p)-.5,o=vec2(0.);float k=wh(i),q=fract(t*(.7+.5*k)+k*9.);vec2 c=(vec2(wh(i+3.1),wh(i+7.7))-.5)*.5;vec2 d=f-c;float l=length(d);float w=(l-q*.42);o=d/(l+.001)*sin(w*62.)*smoothstep(.07,.0,abs(w))*(1.-q)*(1.-q);return o;}
@@ -146,28 +150,34 @@ float mirror=0.;`).replace('#include <normal_fragment_maps>',`#include <normal_f
    float nr=smoothstep(8.,1.6,ds)*uDet; if(nr>.01){ vec3 an=abs(vWN); vec2 dp=an.y>.6?vWP.xz:an.x>an.z?vWP.zy:vWP.xy; float g0=wn(dp*46.)*.6+wn(dp*113.+5.)*.4; vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition); vec3 r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(g0)*r1+dFdy(g0)*r2); normal=normalize(abs(dt)*normal-gr*.0035*nr); diffuseColor.rgb*=1.+(g0-.5)*.16*nr; roughnessFactor=clamp(roughnessFactor+(g0-.5)*.16*nr,.03,1.); } }
   mirror=uPol*smoothstep(.52,.10,roughnessFactor)*smoothstep(.93,.995,upD)*.55; }
  if(uWet>.001){ float up=normalize(vWN).y; float ex=smoothstep(.25,.95,up); vec2 wp=vWP.xz; float n1=wn(wp*.15)*.58+wn(wp*.41+7.)*.3+wn(wp*1.9)*.12; float pu=smoothstep(.63-.22*uPud,.67-.18*uPud,n1)*smoothstep(.982,.998,up)*step(.01,uPud); float w=uWet*mix(.45,1.,ex); float por=(1.-metalnessFactor)*smoothstep(.12,.6,roughnessFactor);
-  diffuseColor.rgb*=mix(1.,mix(.55,.42,pu),w*por); roughnessFactor=mix(roughnessFactor,roughnessFactor*.38+.05,w); roughnessFactor=mix(roughnessFactor,.04,pu*uWet);
+  float pk2=smoothstep(.02,.22,uWet); w=max(w,pu*pk2); diffuseColor.rgb*=mix(1.,mix(.55,.36,pu),w*por); roughnessFactor=mix(roughnessFactor,roughnessFactor*.38+.05,w); roughnessFactor=mix(roughnessFactor,.04,pu*pk2);
   vec2 rp=vec2(0.); if(uRain>.01&&up>.9){ rp=(drop(wp*1.7,uT)+drop(wp*2.3+4.,uT*1.13+.4)*.8)*uRain; } rp+=vec2(wn(wp*2.4+uT*.8)-.5,wn(wp*2.4-uT*.7+9.)-.5)*.02;
-  vec3 pn=normalize((viewMatrix*vec4(rp.x*.5,1.,rp.y*.5,0.)).xyz); normal=normalize(mix(normal,pn,clamp(pu*uWet,0.,.97))); if(uRain>.01)normal=normalize(normal+(viewMatrix*vec4(rp.x,0.,rp.y,0.)).xyz*.35*ex*(1.-pu));
-  mirror=max(mirror,uWet*mix(.30*ex*ex,.96,pu)*smoothstep(.55,.9,up)); }`).replace('#include <opaque_fragment>',`if(uCl>.001){ float cs=wn(vWP.xz*.021+vec2(uT*.05,uT*.031))*.65+wn(vWP.xz*.06+vec2(uT*.05,uT*.03))*.35; outgoingLight*=1.-uCl*.36*smoothstep(.44,.62,cs); }
+  vec3 pn=normalize((viewMatrix*vec4(rp.x*.5,1.,rp.y*.5,0.)).xyz); normal=normalize(mix(normal,pn,clamp(pu*pk2,0.,.97))); if(uRain>.01)normal=normalize(normal+(viewMatrix*vec4(rp.x,0.,rp.y,0.)).xyz*.35*ex*(1.-pu));
+  mirror=max(mirror,mix(uWet*.30*ex*ex,.94*pk2,pu)*smoothstep(.55,.9,up)); }`).replace('#include <opaque_fragment>',`if(uCl>.001){ float cs=wn(vWP.xz*.021+vec2(uT*.05,uT*.031))*.65+wn(vWP.xz*.06+vec2(uT*.05,uT*.03))*.35; outgoingLight*=1.-uCl*.36*smoothstep(.44,.62,cs); }
 #include <opaque_fragment>
- gl_FragColor.a=1.-mirror;`); }
+ gl_FragColor.a=1.-mirror;`).replace('#include <aomap_fragment>',`#include <aomap_fragment>
+ if(uGK>.01){ vec2 gq=(vWP.xz-uGB.xy)*uGB.zw; vec2 ge=smoothstep(vec2(0.),vec2(.04),gq)*smoothstep(vec2(0.),vec2(.04),1.-gq); float gm=ge.x*ge.y*uGK; if(gm>.01){ vec4 g=texture2D(uGT,gq); float up=normalize(vWN).y; float a1=mix(1.,g.r,smoothstep(1.1,.2,abs(vWP.y-g.g))*smoothstep(.15,.8,up)); float a2=1.-.45*exp(-max(vWP.y-g.b,0.)*.8)*smoothstep(.75,.1,abs(up)); float ga=mix(1.,a1*a2,gm); reflectedLight.indirectDiffuse*=ga; reflectedLight.directDiffuse*=mix(1.,ga,.42); reflectedLight.indirectSpecular*=mix(1.,ga,.7); } }`);
+  // depth: slide the lookup along the view until it meets the bumps, then read every map from there
+  if(dep){ const C=THREE.ShaderChunk,G=t=>t.replace(/texture2D\( (\w+), v\w+Uv \)/g,'textureGrad( $1, pUv, pDx, pDy )'); s.uniforms.uDep={value:dep}; s.uniforms.uPom=U.uPom; s.fragmentShader='uniform float uDep,uPom;\n'+s.fragmentShader.replace('#include <map_fragment>',`vec2 pUv=vMapUv,pDx=dFdx(vMapUv),pDy=dFdy(vMapUv);
+ { float pd=length(vViewPosition),pk=smoothstep(30.,7.,pd)*uPom; if(pk>.02){ vec3 pn=normalize(vNormal); mat3 tb=getTangentFrame(-vViewPosition,pn,vMapUv); vec3 ev=normalize(vViewPosition); vec3 vt=vec3(dot(ev,tb[0]),dot(ev,tb[1]),max(dot(ev,pn),.16)); vec2 sl=-vt.xy/vt.z*uDep*pk; const float NS=14.; float hy=1.,la=0.,ph=1.; vec2 u0=pUv; float jt=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*.6;
+  for(float i=0.;i<NS;i++){ float t=(i+jt)/NS; hy=1.-t; vec2 q=u0+sl*t; float hh=textureGrad(normalMap,q,pDx,pDy).a; if(hh>=hy){ float b=hh-hy,a=ph-la; float w=a/(a+b+1e-4); pUv=u0+sl*mix(max(t-1./NS,0.),t,w); break; } ph=hy; la=hh; pUv=q; } } }
+`+G(C.map_fragment)).replace('#include <roughnessmap_fragment>',G(C.roughnessmap_fragment)).replace('#include <metalnessmap_fragment>',G(C.metalnessmap_fragment)).replace('#include <normal_fragment_maps>',G(C.normal_fragment_maps)).replace('#include <aomap_fragment>',G(C.aomap_fragment)); } }
 
 export class Tex {
-  constructor(renderer, size){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0},uPol:{value:1},uDet:{value:1}}; this.r=renderer; this.size=size; this.cache={}; this.mats={};
+  constructor(renderer, size, lv=2){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0},uPol:{value:1},uDet:{value:1},uGT:{value:null},uGB:{value:new THREE.Vector4(0,0,1,1)},uGK:{value:0},uPom:{value:1}}; this.hq=lv>1; this.r=renderer; this.size=size; this.cache={}; this.mats={};
     this.scene=new THREE.Scene(); this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-    this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size}},fragmentShader:FRAG,depthTest:false,
+    this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size},Lo:{value:0},Hi:{value:1},Hm:{value:null}},fragmentShader:FRAG,depthTest:false,
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'});
     this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.mat)); }
-  maps(id){ if(this.cache[id])return this.cache[id]; const out=[]; const old=this.r.getRenderTarget();
-    for(let p=0;p<3;p++){ const rt=new THREE.WebGLRenderTarget(this.size,this.size,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,
+  maps(id){ if(this.cache[id])return this.cache[id]; const out=[]; const old=this.r.getRenderTarget(),ht=HT[id]||[0,1]; this.mat.uniforms.Lo.value=ht[0]; this.mat.uniforms.Hi.value=ht[1];
+    for(const p of [0,2,1]){ const rt=new THREE.WebGLRenderTarget(this.size,this.size,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,
         wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,depthBuffer:false,anisotropy:Math.min(12,this.r.capabilities.getMaxAnisotropy()),colorSpace:p===0?THREE.SRGBColorSpace:THREE.NoColorSpace});
-      this.mat.uniforms.T.value=id; this.mat.uniforms.P.value=p; this.mat.uniforms.N.value=this.size;
-      this.r.setRenderTarget(rt); this.r.render(this.scene,this.cam); out.push(rt.texture); }
+      this.mat.uniforms.T.value=id; this.mat.uniforms.P.value=p; this.mat.uniforms.N.value=this.size; this.mat.uniforms.Hm.value=p===1?out[2]:null;
+      this.r.setRenderTarget(rt); this.r.render(this.scene,this.cam); out[p]=rt.texture; }
     this.r.setRenderTarget(old); return this.cache[id]=out; }
   get(name){ if(this.mats[name])return this.mats[name]; const d=MATS[name]||MATS.oak; const [c,o,n]=this.maps(d[0]); const x=d[2]||{};
-    const m=x.glass?new THREE.MeshPhysicalMaterial({transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide}):x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):new THREE.MeshStandardMaterial();
-    m.map=c; m.roughnessMap=o; m.metalnessMap=o; m.normalMap=n; m.roughness=x.rough||1; m.metalness=x.metal??1; m.vertexColors=true; if(x.color)m.color.set(x.color);
-    m.name=name; if(!x.glass)m.onBeforeCompile=s=>wetten(s,this.wet); if(name==='belt'||name==='stream'){ this.scroll=this.scroll||{value:0}; m.onBeforeCompile=s=>{ wetten(s,this.wet); s.uniforms.uSc=this.scroll; s.vertexShader='uniform float uSc;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vMapUv.y-=uSc; vNormalMapUv.y-=uSc; vRoughnessMapUv.y-=uSc; vMetalnessMapUv.y-=uSc;'); }; } if(x.glass){m.metalnessMap=null;m.metalness=0;m.roughnessMap=null;m.roughness=.05;m.map=null;} return this.mats[name]=m; }
+    const m=x.glass?new THREE.MeshPhysicalMaterial({transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide}):x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):FAB[name]&&this.hq?new THREE.MeshPhysicalMaterial({sheen:1,sheenRoughness:.48,sheenColor:new THREE.Color(.20,.19,.18)}):new THREE.MeshStandardMaterial();
+    m.map=c; m.roughnessMap=o; m.metalnessMap=o; m.normalMap=n; m.aoMap=o; m.aoMapIntensity=1; const dep=this.hq&&!x.glass&&HT[d[0]]?.[2]?HT[d[0]][2]/d[1]:0; m.roughness=x.rough||1; m.metalness=x.metal??1; m.vertexColors=true; if(x.color)m.color.set(x.color);
+    m.name=name; if(!x.glass)m.onBeforeCompile=s=>wetten(s,this.wet,dep); const ck=(x.glass?'g':'w')+(dep>0?'d':'')+(name==='belt'||name==='stream'?'b':''); m.customProgramCacheKey=()=>ck; if(name==='belt'||name==='stream'){ this.scroll=this.scroll||{value:0}; m.onBeforeCompile=s=>{ wetten(s,this.wet,0); s.uniforms.uSc=this.scroll; s.vertexShader='uniform float uSc;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vMapUv.y-=uSc; vNormalMapUv.y-=uSc; vRoughnessMapUv.y-=uSc; vMetalnessMapUv.y-=uSc; vAoMapUv.y-=uSc;'); }; } if(x.glass){m.metalnessMap=null;m.metalness=0;m.roughnessMap=null;m.roughness=.05;m.map=null;m.aoMap=null;} return this.mats[name]=m; }
 }
 export const tileOf = n => (MATS[n]||MATS.oak)[1];
