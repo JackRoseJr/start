@@ -25,39 +25,50 @@
   #gl{position:absolute;left:0;top:0;visibility:hidden}
   #game{position:relative}
   #game:focus-visible{box-shadow:0 0 0 3px #f7cf5a}
-  #load{position:fixed;inset:0;z-index:5;background:#1f2140 url(tex/cloth.webp) center/cover;color:#fff4dc;display:flex;align-items:center;justify-content:center;transition:opacity .5s;font:700 15px/1.4 "PV Nunito",system-ui,sans-serif}
-  #load.gone{opacity:0;pointer-events:none}
-  #tagc{width:min(440px,82vw);text-align:left}
-  #tagc h1{font:800 clamp(38px,8.6vw,62px)/1 "PV Gluten","PV Nunito",system-ui,sans-serif;margin:0 0 20px;color:#fff4dc;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-  #bar{height:10px;border-radius:5px;background:rgba(0,0,0,.38);overflow:hidden}
-  #bar i{display:block;height:100%;width:0;background:#e8574a;border-radius:5px;transition:width .25s}
-  #say{margin-top:10px;min-height:1.4em;color:#e9dcc4}
-  #err{display:none;position:fixed;inset:0;background:#2b2f5a;color:#fff4dc;font:800 20px/1.4 "PV Nunito",system-ui,sans-serif;
+  /* the loading pages (hoop.js): a sewing table, the world, and the needlework on top of both */
+  #wrap{z-index:2} body{background:#2b1a12}
+  #lp-tab,#lp-over{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+  #lp-tab{z-index:1} #lp-over{z-index:3} #lp *{-webkit-user-drag:none}
+  #lp-over img{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+  #lp-rim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;opacity:0;box-shadow:inset calc(var(--u)*.10) calc(var(--u)*.13) calc(var(--u)*.22) rgba(24,10,2,.72),inset 0 0 calc(var(--u)*.10) rgba(24,10,2,.8)}
+  #lp-tab,#lp-over{transition:opacity .4s} .boot:not(.painted) #lp-tab,.boot:not(.painted) #lp-over{opacity:0}
+  #lp-needle{transition:opacity .5s} #lp-needle.gone{opacity:0!important}
+  .go #lp-needle{animation:lp-sew 2.8s linear infinite;transition:none} @keyframes lp-sew{to{transform:rotate(360deg)}}
+  #lp-tag{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:4vh;pointer-events:none;text-align:center;color:#4a2c22;font:800 15px/1.35 "PV Nunito",system-ui,sans-serif;padding:7px 18px;border-radius:3px;width:max-content;max-width:84vw;box-sizing:border-box;
+    background:#f3e6cd url(tex/linen_c.webp) center/420px;background-blend-mode:soft-light;box-shadow:0 1px 1px rgba(30,12,4,.45),0 5px 12px rgba(30,12,4,.42);outline:1.5px dashed rgba(196,74,60,.75);outline-offset:-4px;transition:opacity .25s}
+  #lp:not(.boot):not(.splash) #lp-tag{opacity:0}
+  #lp-by{display:none;font:inherit;font-size:12.5px;color:#a13f34;background:none;border:0;padding:0;margin:0 auto;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .splash #lp-by{display:block;pointer-events:auto} .splash #lp-say{animation:lp-nod 2.4s ease-in-out infinite} @keyframes lp-nod{50%{opacity:.55}}
+  #err{display:none;position:fixed;inset:0;background:#2b1a12 url(art/load/table-day.webp) center/cover;color:#4a2c22;font:800 20px/1.4 "PV Nunito",system-ui,sans-serif;
     align-items:center;justify-content:center;text-align:center;flex-direction:column;z-index:9}
-  #err b{font:800 40px/1.1 "PV Gluten","PV Nunito",system-ui,sans-serif;color:#f7cf5a}
-  #err small{opacity:.6;font-size:12px;max-width:80%;margin-top:14px;word-break:break-all}
-  @media (prefers-reduced-motion:reduce){#load,#bar i{transition:none}}
+  #err b{font:800 40px/1.1 "PV Gluten","PV Nunito",system-ui,sans-serif;color:#cf3f36}
+  #err>*{max-width:min(58vh,86vw)} #err p{margin:12px 0 0}
+  #err small{opacity:.75;font-size:11px;max-height:9vh;overflow:hidden;margin-top:14px;word-break:break-all}
+  @media (prefers-reduced-motion:reduce){.go #lp-needle,.splash #lp-say{animation:none}}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="pwa-icons/icon-192.png">
+<link rel="preload" as="image" href="art/load/logo.webp"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="pwa-icons/icon-192.png">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <div id="wrap"><div id="stage"><canvas id="gl" aria-hidden="true"></canvas><canvas id="game" tabindex="0" aria-label="Plush Valley 4K game"></canvas></div></div>
-<div id="load" role="status"><div id="tagc"><h1>Plush Valley</h1><div id="bar"><i></i></div><div id="say">Unpacking the valley</div></div></div>
+<div id="lp" class="boot" role="status">
+  <canvas id="lp-tab" aria-hidden="true"></canvas>
+  <div id="lp-over"><div id="lp-rim"></div><img id="lp-ring" src="art/load/ring.webp" alt="" style="-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)"><img id="lp-sign" src="art/load/logo.webp" alt="Plush Valley 4K"><img id="lp-needle" src="art/load/needle.webp" alt=""></div>
+  <div id="lp-tag"><div id="lp-say">Unpacking the valley</div><button id="lp-by" type="button"></button></div>
+</div>
 <div id="err"><b>The farm caught a cold!</b><p>Something broke while drawing the game. Your last save is safe.<br>Press R or tap anywhere to reload.</p><small id="errmsg"></small></div>
+<script src="hoop.js"></script>
 <script type="module">
 /* Load the 3D engine, then the game. Where 3D graphics are not available the game still runs with its original drawings. */
-const bar = document.querySelector('#bar i'), say = document.getElementById('say'), load = document.getElementById('load');
+const page = window.LoadPage;
 const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load ' + src)); document.body.appendChild(s); });
 const lines = ['Unpacking the valley', 'Rolling out the grass', 'Planting the trees', 'Brushing the fur', 'Lighting the lamps'];
 let shown = 0;
 try {
   const { default: _ } = await import('./gfx/main.js').then(m => ({ default: m }));
-  await PV3D.start(document.getElementById('gl'), (d, n) => { const k = n ? d / Math.max(n, 70) : 0; shown = Math.max(shown, k); bar.style.width = Math.min(96, shown * 100) + '%'; say.textContent = lines[Math.min(lines.length - 1, Math.floor(shown * lines.length))]; });
+  await PV3D.start(document.getElementById('gl'), (d, n) => { const k = n ? d / Math.max(n, 70) : 0; shown = Math.max(shown, k); page.progress(Math.min(.96, shown)); page.say(lines[Math.min(lines.length - 1, Math.floor(shown * lines.length))]); });
   PV3D.started = true;
-} catch (e) { console.warn('3D is not available here:', e); PV3D && (PV3D.failed = e); say.textContent = 'No 3D graphics here, so the original drawings will be used'; await new Promise(r => setTimeout(r, 900)); }
-const done = () => { bar.style.width = '100%'; load.classList.add('gone'); setTimeout(() => load.remove(), 700); };
-if (window.PV3D && PV3D.started) PV3D.up = done; else done();
+} catch (e) { console.warn('3D is not available here:', e); PV3D && (PV3D.failed = e); page.say('No 3D graphics here, so the original drawings will be used'); await new Promise(r => setTimeout(r, 900)); }
 await add('game.js'); await add('mobile-mode.js');
 </script>
 <script>window.PV3D = null; try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&]debug/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}</script>

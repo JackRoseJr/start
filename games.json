@@ -8792,7 +8792,7 @@
         "Farming",
         "Cozy"
       ],
-      "version": "3.0",
+      "version": "3.1",
       "added": "2026-12-24",
       "input": [
         "Keyboard",
@@ -8838,6 +8838,10 @@
         [
           "games/plush-valley-4k/art/shot8.jpg",
           "Fireflies over the Wooly Wilds"
+        ],
+        [
+          "games/plush-valley-4k/art/shot9.jpg",
+          "Each place is sewn in the hoop while it loads"
         ]
       ],
       "about": [
@@ -8849,6 +8853,7 @@
         "Four seasons with rain, snow, fog, storms and nightfall",
         "Flower meadows, falling leaves, butterflies and fireflies",
         "Caves lit by glowing crystals and mushrooms",
+        "Loading pages on a real-looking sewing table, with every place name stitched by hand",
         "Five-chapter story and 12 other ways to play",
         "12 festival and party games",
         "1 to 4 players on one screen",

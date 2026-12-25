@@ -36,6 +36,12 @@ limestone, shingle, slate, plaster, boards, brick, bread crust and skies from
 First Loaf, were made in code for those games.
 
 
+LOADING PAGES (art/load/)
+The sewing table, the bear, the hoop and every sewn sign were modelled and
+stitched in code for this game and rendered with Blender. The oak and the
+flowered cloth are the ones the rest of the game uses.
+
+
 LEAVES (tex/foliage.webp)
 Oak, aspen and pine leaf pictures from EZ-Tree, Copyright (c) Daniel Greenheck,
 MIT License. https://github.com/dgreenheck/ez-tree

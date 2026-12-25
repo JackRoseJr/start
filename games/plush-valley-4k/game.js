@@ -13,7 +13,7 @@ window.__mmPlaying = function () { return (game.sceneName === 'world' && game.wo
 /* =====================================================================
    SECTION: CONFIG & UTILS
    ===================================================================== */
-const VERSION = '4K 3.0';
+const VERSION = '4K 3.1';
 let VIEW_W = 960;
 const VIEW_H = 540, TILE = 32;
 /* ----- play-area zoom (V key, or ZOOM on the phone controller) ----- */
@@ -72,6 +72,7 @@ const UIK = {
   r: { tag: 4, slot: 7, button: 10, sheet: 6 },
   space: { tight: 4, group: 8, block: 18, section: 32 }
 };
+const LP = window.LoadPage || null; // the loading pages
 // Respect the OS "reduce motion" setting for UI movement (world animation is gameplay and stays).
 let RM = false; try { const mq = matchMedia('(prefers-reduced-motion: reduce)'); RM = mq.matches; if (mq.addEventListener) mq.addEventListener('change', e => { RM = e.matches; }); } catch (e) { }
 const uiIn = (t, dur, ease = Ease.outQuad) => RM ? 1 : ease(clamp(t / dur, 0, 1)); // entrance progress 0..1
@@ -1144,10 +1145,24 @@ class FloatTexts {
 /* ---------- scene transitions: frying pan, checkered tablecloth, iris ---------- */
 class Transition {
   constructor() { this.active = false; this.t = 0; this.dur = 0.7; this.type = 'cloth'; this.mid = null; this.fired = false; this.cx = VIEW_W / 2; this.cy = VIEW_H / 2; }
-  start(type, mid, cx, cy) { if (this.active) { if (mid) mid(); return; } this.active = true; this.t = 0; this.type = type || 'cloth'; this.mid = mid; this.fired = false; this.cx = cx || VIEW_W / 2; this.cy = cy || VIEW_H / 2; game.audio.sfx('swish'); }
-  update(dt) { if (!this.active) return; this.t += dt / this.dur; if (this.t >= 0.5 && !this.fired) { this.fired = true; if (this.mid) { try { this.mid(); } catch (e) { console.warn(e); } } } if (this.t >= 1) this.active = false; }
+  box() { const s = game.canvas.style, w = parseFloat(s.width) || innerWidth, h = parseFloat(s.height) || innerHeight; return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h }; }
+  light(sign) { const h = game.world && game.sceneName !== 'title' ? game.world.time / 60 : 12; return sign === 'morning' ? 'day' : h < 5.5 || h >= 20 || /cave|night|nap/.test(sign || '') ? 'night' : h < 7 || h >= 17 ? 'eve' : 'day'; }
+  get waiting() { return this.active && !this.fired; } // closing: what comes next is already chosen
+  /** the first page is already closed: load what comes next behind it, then go in */
+  leave(mid) { if (!LP) return mid(); this.active = true; this.t = 0.25; this.mid = mid; this.fired = false; this.wait = 0; LP.leave(this.box()); }
+  start(type, mid, cx, cy, sign, map) {
+    if (this.active) { if (mid) mid(); return; } this.active = true; this.t = 0;
+    if (LP) { const b = this.box(), light = this.light(sign); this.wait = 0; LP.close({ x: b.x + (cx || VIEW_W / 2) / VIEW_W * b.w, y: b.y + (cy || VIEW_H / 2) / VIEW_H * b.h, box: b, sign: sign || (type === 'pan' ? 'nap' : 'stitch'), light, fast: map ? !G3 || G3.knows(map) : false }); } this.type = type || 'cloth'; this.mid = mid; this.fired = false; this.cx = cx || VIEW_W / 2; this.cy = cy || VIEW_H / 2; game.audio.sfx('swish'); }
+  update(dt) {
+    if (LP) {
+      if (!LP.busy()) { if (game.sceneName === 'world' && (this.idle = (this.idle || 0) + dt) > 2) { this.idle = 0; LP.setLight(this.light()); } return; } LP.step(dt, !G3 || G3.drawnSince()); if (LP.state === 'shut') { this.wait += dt; if (!this.fired && (LP.settled() || this.wait > 0.5)) { this.fired = true; if (this.mid) { try { this.mid(); } catch (e) { console.warn(e); } } LP.held(); if (G3) G3.watch(); } }
+      this.t = LP.state === 'closing' ? 0.25 : LP.state === 'opening' ? 0.75 : 0.5; if (LP.free()) { this.active = false; this.t = 1; } return;
+    }
+    if (!this.active) return;
+    this.t += dt / this.dur; if (this.t >= 0.5 && !this.fired) { this.fired = true; if (this.mid) { try { this.mid(); } catch (e) { console.warn(e); } } } if (this.t >= 1) this.active = false; }
   get covering() { return this.active && this.t > 0.35 && this.t < 0.65; }
   draw(ctx) {
+    if (LP) return LP.frame();
     if (!this.active) return; const p = this.t < 0.5 ? Ease.inOutQuad(this.t * 2) : 1 - Ease.inOutQuad((this.t - 0.5) * 2);
     ctx.save();
     if (this.type === 'iris') {
@@ -2454,9 +2469,10 @@ class World {
     if (o && o.type === 'trampoline' && p.lift === 0 && p.anim !== 'faint') { p.vlift = 420; o.boing = 0.6; game.audio.sfx('boing'); game.floats.add(p.x, p.y - 50, 'BOING!', PAL.butter, 18, p.map); p.ghostT = 1.2; const d = DIRV[p.dir]; p.vx += d[0] * 120; p.vy += d[1] * 120; }
   }
   warp(w, p) {
+    const signOf = id => id.replace(/^in_/, '').replace(/^(cave|coop|barn)\d*.*$/, '$1');
     const dest = this.warpDest(w, p.map); this.warping = true; game.audio.sfx('door');
     const go = () => { this.warping = false; this.changeMap(dest.map, dest.x, dest.y); };
-    if (w.bld || w.exit) game.transition.start('iris', go, worldToScreen(this, p.x, p.y - 20).x, worldToScreen(this, p.x, p.y - 20).y); else game.transition.start('cloth', go);
+    if (w.bld || w.exit) game.transition.start('iris', go, worldToScreen(this, p.x, p.y - 20).x, worldToScreen(this, p.x, p.y - 20).y, signOf(dest.map), dest.map); else game.transition.start('cloth', go, 0, 0, signOf(dest.map), dest.map);
   }
   changeMap(mapId, tx, ty) {
     if (!this.maps[mapId]) { if (mapId.startsWith('cave')) this.maps[mapId] = genCave(+mapId.slice(4) || 1, this.seed + this.day * 7); else return; }
@@ -2657,7 +2673,7 @@ class World {
   /* ----- day cycle ----- */
   sleep() {
     const late = this.time >= DAY_SLEEPY; for (const p of this.players) p.setAnim('sleep');
-    game.audio.sfx('snore'); this.frozen = true; game.transition.start('iris', () => { this.frozen = false; this.endDay(late ? 'late' : 'bed'); }, VIEW_W / 2, VIEW_H / 2);
+    game.audio.sfx('snore'); this.frozen = true; game.transition.start('iris', () => { this.frozen = false; this.endDay(late ? 'late' : 'bed'); }, VIEW_W / 2, VIEW_H / 2, 'night');
   }
   endDay(reason) {
     this.ending = false; this.frozen = false; if (game.scene !== game.scenes.world) return;
@@ -3569,18 +3585,20 @@ class BootScene extends Scene {
 }
 /* ---------- Splash: first screen on load; auto-advances to title ---------- */
 class SplashScene extends Scene {
-  enter() { this.t = 0; this.done = false; this.dur = 5.5; this.bits = Array.from({ length: 14 }, (_, i) => ({ x: R.next() * VIEW_W, y: R.next() * VIEW_H, s: 2 + R.next() * 3, ph: i * 0.9, col: [PAL.pink, PAL.butter, PAL.mint, PAL.navy][i % 4] })); }
-  finish() { if (this.done) return; this.done = true; game.setScene('title'); }
-  openJorj() { if (!JORJ_URL) { game.ui.toast('JORJ link not set yet'); return; } try { window.open(JORJ_URL, '_blank', 'noopener'); } catch (e) { /* popup blocked */ } }
+  enter() { this.t = 0; this.done = false; this.dur = 5.5; this.bits = Array.from({ length: 14 }, (_, i) => ({ x: R.next() * VIEW_W, y: R.next() * VIEW_H, s: 2 + R.next() * 3, ph: i * 0.9, col: [PAL.pink, PAL.butter, PAL.mint, PAL.navy][i % 4] })); if (LP) LP.splash({ text: 'Press any key or tap to start', by: 'a JORJ production', click: () => this.openJorj() }); }
+  exit() { if (LP && !this.sewn) { this.sewn = true; setTimeout(() => LP.preload(['pillows', 'house', 'village', 'wilds', 'farm', 'night', 'morning', 'stitch', 'cave', 'bakery', 'store', 'library', 'smithy', 'workshop', 'noodle', 'ranch', 'townhall', 'greenhouse', 'coop', 'barn', 'nap', 'party']), 1500); } }
+  finish() { if (this.done) return; this.done = true; game.transition.leave(() => game.setScene('title')); }
+  openJorj() { if (!JORJ_URL) { if (LP) LP.say('JORJ link not set yet'); game.ui.toast('JORJ link not set yet'); return; } try { window.open(JORJ_URL, '_blank', 'noopener'); } catch (e) { /* popup blocked */ } }
   update(dt, m) {
     this.t += dt;
     this.overJorj = false;
     const tp = game.input.pointer.tapped;
-    if (tp && tp.x > VIEW_W / 2 - 140 && tp.x < VIEW_W / 2 + 140 && tp.y > 290 && tp.y < 334) return; // tap on the JORJ link opens it, does not skip
+    if (!LP && tp && tp.x > VIEW_W / 2 - 140 && tp.x < VIEW_W / 2 + 140 && tp.y > 290 && tp.y < 334) return; // tap on the JORJ link opens it, does not skip
     if (m && m.ok || tp) { game.audio.sfx('ui_ok'); return this.finish(); }
     if (this.t > this.dur) this.finish();
   }
   render(ctx) {
+    if (LP) return;
     const t = this.t, fade = Math.min(1, t / 0.6), out = Math.max(0, Math.min(1, (this.dur - t) / 0.5));
     ctx.fillStyle = PAL.navy; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
     ctx.globalAlpha = fade * out;
@@ -3827,7 +3845,7 @@ class WorldScene extends Scene {
 /* ---------- End-of-day recap ---------- */
 class RecapScene extends Scene {
   enter(r) { this.r = r; this.t = 0; this.focus = 0; this.journal = false; game.audio.setMusic('victory'); game.audio.sfx('fanfare'); this.items = [{ label: 'Next Day ▶', fn: () => this.next() }, { label: 'Save & Menu', fn: () => { game.saveSlotAuto(); game.setScene('title'); } }, { label: 'Journal', fn: () => { this.journal = !this.journal; } }]; }
-  next() { game.transition.start('cloth', () => { game.setScene('world'); game.world.startDay(); }); }
+  next() { game.transition.start('cloth', () => { game.setScene('world'); game.world.startDay(); }, 0, 0, 'morning'); }
   update(dt, m) { this.t += dt; if (this.t < 0.4) return; const i = navMenu(this, this.items.length, m); if (i >= 0) { game.audio.sfx('ui_ok'); this.items[i].fn(); } }
   render(ctx) {
     const r = this.r, W = game.world; drawQuiltBG(ctx, game.time, [SEASON_ACCENT[r.season], '#fff4dc', '#f6e3bf']); drawTitleBar(ctx, 'Day ' + r.day + ' complete!', SEASONS[r.season] + ' · Year ' + r.year);
@@ -4491,7 +4509,7 @@ class Game {
     this.canvas.style.width = cw + 'px'; this.canvas.style.height = ch + 'px'; const dpr = Math.min(2.5, window.devicePixelRatio || 1); this.scale = s * dpr * this.renderScale;
     this.canvas.width = Math.max(1, Math.floor(VIEW_W * this.scale)); this.canvas.height = Math.max(1, Math.floor(VIEW_H * this.scale)); this.ctx.imageSmoothingEnabled = true; this.ctx.imageSmoothingQuality = 'high'; if (G3) G3.resize(cw, ch);
   }
-  setScene(name, arg) { const sc = this.scenes[name]; if (!sc) return; if (this.scene && this.scene.exit) { try { this.scene.exit(); } catch (e) { console.warn(e); } } this.scene = sc; this.sceneName = name; sc.t = 0; sc.enter(arg); this.input.pointer.tapped = null; }
+  setScene(name, arg) { const sc = this.scenes[name]; if (!sc) return; if (LP && name === 'boot') return this.transition.waiting ? undefined : this.transition.start('cloth', () => arg && arg.next ? arg.next() : this.setScene('title'), 0, 0, 'pillows'); if (this.scene && this.scene.exit) { try { this.scene.exit(); } catch (e) { console.warn(e); } } this.scene = sc; this.sceneName = name; sc.t = 0; sc.enter(arg); this.input.pointer.tapped = null; }
   touchUIActive() { return !(window.MobileMode && window.MobileMode.on) && this.input.touchMode && (this.sceneName === 'world' && this.world && !this.world.ui.modal || this.sceneName === 'minigame'); }
   autoPause() { this.input.clearAll(); if (this.sceneName === 'world' && this.world && !this.world.ui.modal && !this.world.frozen) this.world.ui.open(new PauseMenu(this.world, 7)); if (this.sceneName === 'minigame' && this.scenes.minigame.g && this.scenes.minigame.g.state === 'play') this.scenes.minigame.paused = true; }
   fullscreen() { try { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); else if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) { /* not supported */ } }
@@ -4576,6 +4594,7 @@ class Game {
     next();
   }
   playMinigame(id, o) {
+    if (LP && this.transition.waiting) return; if (LP && !this.transition.active) return this.transition.start('cloth', () => this.playMinigame(id, o), 0, 0, o.festival ? 'party' : 'stitch');
     const W = o.world; const players = o.players || (W ? W.players.map((p, k) => ({ char: p.charId, color: p.colorIdx, name: p.name, hat: p.hat, slot: k })) : [{ char: 'bear', name: 'You', slot: 0 }]);
     const festival = !!o.festival; const cfg = { players, bots: o.bots !== undefined ? o.bots : (festival ? 3 - Math.min(2, players.length - 1) : 0), title: o.title, story: o.story, duration: o.duration, mods: W ? W.dayMods : this.mods, ice: false };
     const launch = (gid, extra = {}) => this.setScene('minigame', { game: gid, cfg: Object.assign({}, cfg, extra), onResult: r => {
@@ -4588,7 +4607,7 @@ class Game {
     launch(id);
   }
   firstDev() { return this.input.last === 'pad' && this.input.lastPad !== undefined ? 'pad' + this.input.lastPad : this.input.last === 'touch' ? 'touch' : 'kb'; }
-  playCutscenes(ids, done) { this.setScene('cutscene', { ids, done }); }
+  playCutscenes(ids, done) { if (LP && this.transition.waiting) return; if (LP && !this.transition.active) return this.transition.start('cloth', () => this.playCutscenes(ids, done), 0, 0, 'stitch'); this.setScene('cutscene', { ids, done }); }
   gotoResults(res) { this.setScene('results', res); }
 }
 
