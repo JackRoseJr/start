@@ -24,7 +24,7 @@ $ New to this? Start in summer, on Gentle. Winter is the hard way in.
 # Hands and Feet
 controls
 & Do what the prompt says: Two prompts can show at once. The second one has its own button.
-& Use what you are holding: Hold it to draw the bow, and let go to shoot.
+& Use what you are holding: Hold it to draw the bow, cast farther or wind up the spear, then let go.
 & Crouch: Deer and hares hear you half as far.
 ## On a phone
 Swipe over the picture to look round. Hold the phone sideways for the widest view.
@@ -53,21 +53,40 @@ fig 2 right
 $ Fifty split pieces on the porch is a good sight in the last week of autumn.
 # Food
 + leaf Gathering: Huckleberries ripen in summer. Fireweed greens and cattail roots come earlier.
-+ fire Cooking: Raw meat is a gamble. Cook it on the stove or a campfire.
-+ sun Drying: Hang raw meat on a drying rack for about a day. Dried meat keeps and weighs almost nothing.
-+ wave Fishing: Sunrise and sunset are best. When the line jumps, pull. In winter, chop a hole in the ice first.
++ fire Cooking: Raw meat is a gamble. Three things fit on the stove or a campfire. Take them off when they are done, or they burn.
++ sun Drying: Hang raw meat or fish on a rack for about a day. Beside a fire it smokes in half that.
++ heart Hot meals: A cooked meal keeps you going for hours. Stew and chowder do it longest.
 ! In this game the brown mushrooms are food and the red ones with white flecks are not. Never go by that in a real forest.
+# Fishing
+Your pole is in your pack from the first morning, with a few grubs. There are more under the bark of rotten logs.
+1. Hold to cast farther. Let go.
+2. Wait. When the float goes under, click.
+3. Hold to pull him in. When he runs, let go, or the line breaks.
+$ Sunrise and sunset are best. In winter, chop a hole in the ice first.
+A spear works in the shallows too, and a willow basket staked in the creek fishes by itself.
+# Trapping
+- Look for droppings and small tracks along the brush at the edge of a meadow, or by the creek. That is a hare run.
+- Set the snare right on it, from your pack. The prompt tells you how good the spot is.
+- Hares move at dusk and in the dark. Stay away, and look every morning. Something else will if you do not.
+- Rest a run for a few days after a catch.
+# Hunting
+- Deer smell you before they see you. The wind shows while you hold the bow. Come at them with it in your face.
+- Crouch, and stop when a head comes up.
+- Aim just behind the shoulder. A gut shot spoils meat and means a long walk.
+- Follow the blood, or send Tick to follow it. You can get most of your arrows back.
+- Ducks sit on the lake until the ice comes. Tick swims out for them.
 # Tick
 fig 0 right
 He is not a pet so much as a partner with opinions.
 - **Whistle** and he comes. **Stay** and he sits where he is.
 - **Send him tracking** and he leads you to deer or hare, and points when you are close. Hares he may catch himself.
+- **Throw him a stick** when you both need it.
 - **Feed him** dog food, raw meat, fish or dried meat. A hungry dog is a slow one.
 - **When he goes stiff,** look where he is looking.
 He will fight wolves for you. If he goes down, get to him with a bandage.
 # What Else Lives Here
 fig 5
-- **Deer** graze in the meadows and run when they hear you. Aim behind the shoulder.
+- **Deer** graze in the meadows and run when they hear or smell you.
 - **Hares** go white in winter.
 - **Wolves** come in the dark, and for raw meat. They will not come close to a fire.
 - **The bear** keeps to itself and sleeps through winter. If it stands up, back away slowly.
@@ -82,6 +101,9 @@ There is paper on the table. After a while there may be something else to talk t
 | Fishing pole | 2 sticks, 1 cord |
 | Campfire | 4 sticks, 4 stones |
 | Snare | 2 sticks, 1 cord |
+| Fish basket | 5 sticks, 5 fiber, 1 cord |
+| Spear | 2 sticks, 1 stone, 1 cord |
+| Two pemmican | 2 dried meat, 1 fat, 3 berries |
 | Drying rack | 6 sticks, 1 cord |
 | Snowshoes | 4 sticks, 2 cord, 1 hide |
 | Fur coat | 3 hides, 2 cord |

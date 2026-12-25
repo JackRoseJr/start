@@ -24,6 +24,8 @@
         "lake",
         "hunting",
         "fishing",
+        "trapping",
+        "cooking",
         "bow",
         "axe",
         "chopping wood",
@@ -48,7 +50,7 @@
         "Life sim",
         "Exploration"
       ],
-      "version": "1.0",
+      "version": "2.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard and mouse",
@@ -74,7 +76,7 @@
         ],
         [
           "games/lodgepole/art/shot3.jpg",
-          "Wood for the winter, one log at a time"
+          "Supper over the fire, and the rest of it drying"
         ],
         [
           "games/lodgepole/art/shot4.jpg",
@@ -94,19 +96,22 @@
         ],
         [
           "games/lodgepole/art/shot8.jpg",
-          "Trout rise at sunset"
+          "He has your line and the whole lake"
         ]
       ],
       "about": [
         "You live alone in a ten-by-ten log cabin above a mountain lake, with no road, no neighbors and a black and white dog named Tick. Start in any season. Snow is always coming, and everything you put by before then will matter in January.",
-        "Fell trees and split them on the block, stalk deer with a bow, fish the lake at dusk, pick berries, dry meat, sew hides into a coat. Keep an eye on warmth, food, water, sleep and your spirits, which wear down as surely as the rest. Tick sits when you ask, tracks game, warns you of trouble and stands up to wolves.",
+        "Fell trees and split them on the block, come up on deer from downwind and follow the blood afterward, set snares on the hare runs, fight a trout in without breaking the line, and cook it before it burns. Keep an eye on warmth, food, water, sleep and your spirits, which wear down as surely as the rest. Tick sits when you ask, tracks game, warns you of trouble and stands up to wolves.",
         "Spring, summer, autumn and winter each change the whole valley, with sun, storms, fog and falling snow. If you only want to walk the dog, free roam takes away the hunger and lets you set the season, the hour and the weather."
       ],
       "features": [
         "Four full seasons, each three to ten days long",
         "Tick, a dog who comes, stays, tracks and fights beside you",
         "A cabin with a working stove, a bunk and a porch to stack with wood",
-        "Deer, hares, trout, wolves and a bear",
+        "Fishing you have to fight for: four kinds of fish, a line that breaks, and ice to chop through",
+        "Hunting with wind, scent, blood trails and a dog who can follow them",
+        "Snares on hare runs and willow baskets in the creek",
+        "Food that browns, burns and smokes in front of you, with fourteen things to cook",
         "Eight needs to look after, from warmth to spirits",
         "Three levels of difficulty, and a free roam with no danger",
         "Up to 4K, with automatic detail",
@@ -179,6 +184,11 @@
           "Send Tick to track",
           "D-pad right",
           "X"
+        ],
+        [
+          "Throw a stick for Tick",
+          "D-pad down",
+          "T"
         ],
         [
           "Pack, making things, body, journal",
