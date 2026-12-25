@@ -36,7 +36,7 @@ function label(){
 function title(){var t=D.querySelector('#homebar .ttl');return t?t.textContent.replace(/^[^A-Za-z0-9]+/,'').trim():(D.title||'Game')}
 /* shrink text that does not fit instead of cutting it off */
 function shrink(e,min){
- if(!e.clientWidth)return;
+ if(!e.clientWidth)return;e.style.setProperty('transition','none','important');
  if(e.__qaF){e.style.removeProperty('font-size');e.__qaF=0}
  var s=parseFloat(getComputedStyle(e).fontSize),n=0;
  while(e.scrollWidth>e.clientWidth+1&&s>min&&n++<14){s-=1;e.style.setProperty('font-size',s+'px','important');e.__qaF=1}

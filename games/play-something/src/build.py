@@ -53,7 +53,7 @@ blocks = {  # id: (tag, type, body)
                 + '\n' + read('table3d.js')
                 + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))
                 + '\n' + read('real.js').replace('__REALCSS__', as_js('real.css'))),
-    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js')),
+    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js').replace('/*BOARDS*/', read('blocks3d/boards.js'))),
     'gd__qr': ('script', 'text/plain', read('arcade.js').replace('__ATLAS__', read('atlas.json').strip())),
     'psslab': ('style', None, slab),
     'pshome': ('style', None, read('home.css')),

@@ -23,7 +23,7 @@ Everything shared by the games and the home screen lives in `src/`:
 | `mahjong/` | Mahjong Solitaire, kept as source: `page.html`, `look.css`, `game.js` (boards, rules, modes) and `tiles3d.js` (the tiles and table, WebGL2). `faces.py` draws the engraved faces into `real/mj-faces.webp` |
 | `mancala/` | Mancala's page, `look.css` and `board3d.js` (the carved board and glass stones, WebGL2). The rules are in the page; `boards.js` decides where each stone rests |
 | `board3d/` | The 3D table shared by Chess, Checkers and Chinese Checkers: `stage.js` (light, boards, pieces and marbles, WebGL2), `play.js` (reads the position from each game, moves the pieces, taps and dragging), `look.css`, and `pieces.py`, which models the chess set and the draughts into `real/ch-set.bin` and `real/ck-set.bin` |
-| `blocks3d/` | Sudoku, Sudoku Shapes, Word Search and the 25 Brain Teasers as real objects: `engine.js` (tiles, balls, rods, glass and light, WebGL2) and `scenes.js` (what lies on the table in each game). `build.py` stores them once, as `gd__qb`; `real.js` loads them only into those 28 games |
+| `blocks3d/` | Sudoku, Sudoku Shapes, Word Search, the 25 Brain Teasers and 15 board games as real objects: `engine.js` (tiles, balls, rods, turned shapes, glass and light, WebGL2), `scenes.js` (what lies on the table in each puzzle) and `boards.js` (the same for the board games). `build.py` puts `boards.js` into `scenes.js` and stores all of it once, as `gd__qb`; `real.js` loads it only into those 43 games |
 | `chess/`, `checkers/`, `chinese/` | The pages of those three games: rules, computer player, menus |
 | `arcade.js`, `atlas.json` | Realistic drawing for the 15 arcade games, using the sprite sheets in `real/` |
 | `real.css`, `real.js` | Realistic materials for every table-top game: slate, felt, wood, steel, paper, dice, bulbs, keys |
@@ -56,6 +56,11 @@ Each of these games still builds its own page after every move. `scenes.js` read
 The camera looks straight down through a shifted lens. Whatever lies on the table is exactly where the page has it, and things with height show their fronts. Materials are painted by the graphics chip: wood, bone, stone, marble, glass, metal, brick, sand, bulbs, liquid. Numbers and letters are drawn once into a sheet and pressed into the tiles. Moving frames are quick; at rest 40 passes add up to soft shadows and smooth edges, and then drawing stops.
 
 Slow devices get smaller moving frames, then fewer passes and a lower resolution, and at last the drawn look. That look also shows without WebGL2 and when "Real-life 3D" is off in a game's menu. On bigger screens `roomy()` tries a few board sizes and keeps the largest that fits.
+
+## How the other board games are drawn
+`boards.js` does the same for Tic-Tac-Toe Plus, Ultimate Tic-Tac-Toe, Four Drop, Disc Flip, Five in a Row, Dots & Boxes, Nine Men's Morris, Hex, Breakthrough, Fox & Geese, Snakes & Ladders, Nim Stones, Konane, Pentago and Property Tycoon. The first 14 used to paint a canvas on every frame. That canvas is now invisible and only takes the taps; a scene reads the position in `B.s` and lists the pieces. `aim()` stretches the canvas so that the board fills the table, and taps follow along.
+
+`men()` gives every piece a name that stays with it from one position to the next, so moves, captures, undo and redo all glide. Pentago keeps each block's marbles in the block's own frame, so a turn carries them round. Pawns, draughtsmen, rings, cones, hexagons, houses and the holed plates of Four Drop are small meshes that `engine.js` builds when they are first needed.
 
 ## Pictures for the realistic look
 `real/` holds the sprite sheets (`a-*`), landscapes (`b-*`), surfaces (`t-*`), single objects (`s-*`) and game covers (`c/`). If they cannot load, each game falls back to its drawn look. The Blender and packing scripts that made them are in `src/blender/`. They read and write a work folder at `/home/claude/work`; change that path to run them elsewhere. A new file in `real/` also needs adding to the offline list in `sw.js`.
