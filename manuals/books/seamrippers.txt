@@ -54,10 +54,17 @@ Every trick you do before rolling away is added together, then multiplied by how
 + star Boneless: Tap up twice, then ollie, for a higher jump.
 + star Transfer: Ollie again in the air off a ramp to cross over to the far side.
 + star Wall plant: Ollie as you meet a wall head on in the air.
++ star Power slide: Hold down and a direction while rolling fast. The board kicks sideways and the combo carries on while you slide.
++ star Pump: Hold up through the curve of a ramp to climb higher each time.
 + star Paw flip: Press flip during a manual. Press grab for a heel turn.
 + star Wallride: Hold grind beside a wall. Jump off it for a wallie.
 + star Stall: Ride straight up to the lip of a ramp and hold grind.
 + star Vert: Hold the ollie all the way up a ramp and let go at the lip for the most air.
+## How it rides
+- Every floor feels different. Carpet grips and slows you, marble and enamel are quick and run wide, snow and ice drift.
+- Land a little crooked and you slide straight again. Land right across and you fall.
+- The edge of a rug or a book knocks the wheels and costs a little speed.
+- Stacks, skittles, cans and balls can be ridden through. They never slow you down.
 ## Fully fluffed
 When the tape is full your fur puffs out, you ride faster, and your two special tricks work. Tap the two directions, then the button.
 | Special | Do this |
@@ -67,7 +74,7 @@ When the tape is full your fur puffs out, you ride faster, and your two special 
 ! Falling empties the tape.
 ## Coming apart
 fig 0 right
-Land sideways, land mid-flip or hit a wall too fast and you lose the combo and some stuffing. You are back on your board in a moment.
+Land sideways, land mid-flip or hit a wall too fast and you lose the combo and some stuffing. You tumble until you stop, then get up where you are.
 # The Riders
 @ paw Biscuit: Teddy bear. Good at everything, best at balance.
 @ paw Clover: Lop rabbit. The highest jump in the toy chest.

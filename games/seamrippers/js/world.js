@@ -5,6 +5,10 @@ const V=THREE.Vector3, CELL=4;
 const col=new THREE.Color();
 export const v3=(x=0,y=0,z=0)=>new V(x,y,z);
 
+// what a floor feels like under four wheels: [grip, drag, top speed, gap between joints, roughness, pitch of the rolling sound]
+const WOOD=[1,.004,1,0,.25,1],SMOOTH=[.86,0,1.02,0,.08,1.35],SOFT=[1.2,.045,.975,0,.1,.55],STONE=[1.04,.01,1,0,.5,1.15];
+export const FEEL={oak:WOOD,birch:[1,0,1.01,3.7,.16,1.05],walnut:WOOD,attic:[1.02,.012,.99,1.25,.4,.9],lacquer:[.8,0,1.03,0,.05,1.4],enamel:[.88,0,1.02,3.7,.1,1.25],plastic:[.9,0,1.02,0,.08,1.3],porcelain:[.8,0,1.03,0,.05,1.5],tile:[.92,.004,1.01,1.25,.18,1.45],marble:[.84,0,1.03,8,.06,1.5],concrete:[1.08,.006,1,3.7,.45,1.1],paving:[1.06,.012,.99,2.5,.45,1.1],slate:[1,.02,.99,1.3,.5,1.2],brick:[1.08,.03,.985,.8,.7,1],cobble:[1.02,.05,.97,.6,1,.85],terra:STONE,plaster:STONE,steel:[.8,0,1.02,3.7,.2,1.8],brass:[.8,0,1.02,0,.15,1.7],copper:[.8,0,1.02,0,.15,1.7],gold:[.8,0,1.02,0,.15,1.7],corr:[.9,.05,.98,.36,1,1.5],belt:[1.15,.01,1,.5,.5,.7],wicker:[1.05,.04,.98,.4,.8,.8],rubber:[1.3,.03,.985,0,.3,.6],felt:SOFT,knit:[1.2,.055,.97,0,.2,.5],towel:[1.2,.06,.97,0,.2,.45],canvas:[1.12,.02,.99,0,.15,.7],cord:[1.15,.04,.98,.3,.5,.6],ticking:SOFT,leather:[1.1,.015,.99,0,.1,.8],card:[1,.012,1,0,.15,.8],paper:[.95,.01,1,0,.1,.9],page:[.95,.01,1,0,.1,.9],cloud:[.95,.02,1,0,0,.35],turf:[1.12,.07,.96,0,.45,.45],soil:[.95,.08,.955,0,.6,.5],sand:[.8,.12,.94,0,.5,.4],snow:[.55,.01,1.02,0,.15,.6],ice:[.3,0,1.05,0,.03,1.6],wax:[.72,.01,1.01,1.6,.25,.8],moon:[.95,.02,.99,0,.5,.6]};
+const FID=['oak'],FIX={oak:0}; export const FEELS=[WOOD]; const feelId=m=>{ if(FIX[m]===undefined){FIX[m]=FID.length;FID.push(m);FEELS.push(FEEL[m]||WOOD);} return FIX[m]; }; export const matName=i=>FID[i]||'oak';
 class Buf{ constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];} }
 
 // small helper for levels: a smooth path through points
@@ -19,7 +23,7 @@ export class World{
   at(x,y,z,ry,fn){ const s=this.M; this.M=s.clone().multiply(new THREE.Matrix4().makeRotationY(ry||0).setPosition(x,y,z)); fn(); this.M=s; }
   P(x,y,z){ return new V(x,y,z).applyMatrix4(this.M); }
   D(x,y,z){ return new V(x,y,z).transformDirection(this.M); }
-  buf(m){ const k=this.set<0?m:m+'@'+this.set; return this.bufs[k]||(this.bufs[k]=new Buf()); }
+  buf(m){ this.cm=feelId(m); const k=this.set<0?m:m+'@'+this.set; return this.bufs[k]||(this.bufs[k]=new Buf()); }
   // geometry that is only there before (0) or after (1) the dream changes
   when(n,fn){ const o=this.set; this.set=n; fn(); this.set=o; }
   piece(name,fn){ const old=this.cur; this.cur=this.pieces.length; this.pieces.push({name,parts:[],owner:-1,best:0}); const marks={}; for(const k in this.bufs)marks[k]=this.bufs[k].c.length;
@@ -37,7 +41,7 @@ export class World{
     if(o.solid!==false)this.cpoly(pts,nrm,o.s); }
   cpoly(pts,nrm,s){ if(this.visual)return; for(let k=1;k<pts.length-1;k++){ const N=Array.isArray(nrm)?nrm:null; this.tri(pts[0],pts[k],pts[k+1],N?N[0]:nrm,N?N[k]:nrm,N?N[k+1]:nrm,s); } }
   tri(a,b,c,na,nb,nc,s){ if(this.visual)return; const g=new V().subVectors(b,a).cross(new V().subVectors(c,a)); if(g.lengthSq()<1e-9)return; if(g.dot(na)+g.dot(nb)+g.dot(nc)<0){let t=b;b=c;c=t;t=nb;nb=nc;nc=t;}
-    const id=this.ts.length; this.tp.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z); this.tn.push(na.x,na.y,na.z,nb.x,nb.y,nb.z,nc.x,nc.y,nc.z); this.ts.push({s:s||this.surf,pc:this.cur}); this.tw=this.tw||[]; this.tw.push(this.set); this.stamp.push(0);
+    const id=this.ts.length; this.tp.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z); this.tn.push(na.x,na.y,na.z,nb.x,nb.y,nb.z,nc.x,nc.y,nc.z); this.ts.push({s:s||this.surf,pc:this.cur}); this.tw=this.tw||[]; this.tw.push(this.set); (this.tm||(this.tm=[])).push(this.cm||0); this.stamp.push(0);
     const x0=Math.floor(Math.min(a.x,b.x,c.x)/CELL),x1=Math.floor(Math.max(a.x,b.x,c.x)/CELL),z0=Math.floor(Math.min(a.z,b.z,c.z)/CELL),z1=Math.floor(Math.max(a.z,b.z,c.z)/CELL);
     for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const k=x*4096+z;let l=this.grid.get(k);if(!l)this.grid.set(k,l=[]);l.push(id);} }
   // ray o + d*t, t in (0,max). d must be unit. Back faces are ignored.
@@ -48,7 +52,7 @@ export class World{
       const px=dy*e2z-dz*e2y,py=dz*e2x-dx*e2z,pz=dx*e2y-dy*e2x,det=e1x*px+e1y*py+e1z*pz; if(det<1e-7)continue; const inv=1/det;
       const tx=ox-ax,ty=oy-ay,tz=oz-az; const u=(tx*px+ty*py+tz*pz)*inv; if(u<-1e-4||u>1.0001)continue; const qx=ty*e1z-tz*e1y,qy=tz*e1x-tx*e1z,qz=tx*e1y-ty*e1x; const v=(dx*qx+dy*qy+dz*qz)*inv; if(v<-1e-4||u+v>1.0001)continue;
       const tt=(e2x*qx+e2y*qy+e2z*qz)*inv; if(tt>0&&tt<best){best=tt;id=t;bu=u;bv=v;} } }
-    if(id<0)return null; const n=this.tn,i=id*9,w=1-bu-bv; out=out||{n:new V(),p:new V()}; out.t=best; out.id=id; out.s=this.ts[id].s; out.pc=this.ts[id].pc;
+    if(id<0)return null; const n=this.tn,i=id*9,w=1-bu-bv; out=out||{n:new V(),p:new V()}; out.t=best; out.id=id; out.m=this.tm[id]; out.s=this.ts[id].s; out.pc=this.ts[id].pc;
     out.n.set(n[i]*w+n[i+3]*bu+n[i+6]*bv,n[i+1]*w+n[i+4]*bu+n[i+7]*bv,n[i+2]*w+n[i+5]*bu+n[i+8]*bv).normalize(); out.p.set(ox+dx*best,oy+dy*best,oz+dz*best); return out; }
   // --- rails (local points). o.inn: interior direction for coping
   rail(pts,o={}){ const w=pts.map(p=>this.P(p[0],p[1],p[2])); this.railW(w,o,o.inn?this.D(...o.inn):null);

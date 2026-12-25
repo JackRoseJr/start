@@ -25,7 +25,7 @@ export class Sound{
   start(){ if(this.on)return; try{ const C=window.AudioContext||window.webkitAudioContext; this.c=new C(); }catch(e){return;} const c=this.c; this.on=true; this.out=c.createDynamicsCompressor(); this.out.threshold.value=-14; this.out.connect(c.destination); this.m=c.createGain(); this.s=c.createGain(); this.m.connect(this.out); this.s.connect(this.out); this.vol(); const L=c.sampleRate*2; this.nb=c.createBuffer(1,L,c.sampleRate); const d=this.nb.getChannelData(0); for(let i=0;i<L;i++)d[i]=Math.random()*2-1;
     const ir=c.createBuffer(2,c.sampleRate*1.4,c.sampleRate); for(let k=0;k<2;k++){const q=ir.getChannelData(k);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3.2);} this.rv=c.createConvolver(); this.rv.buffer=ir; const rg=c.createGain(); rg.gain.value=.22; this.rv.connect(rg); rg.connect(this.s);
     const cv=new Float32Array(1024); for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*9)*.8;} this.dist=c.createWaveShaper(); this.dist.curve=cv; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3300; const pk=c.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=900; pk.gain.value=5; this.gg=c.createGain(); this.gg.gain.value=.115; this.dist.connect(pk); pk.connect(lp); lp.connect(this.gg); this.gg.connect(this.m); this.next=c.currentTime+.1; this.step=0; this.tm=setInterval(()=>this.tick(),60);
-    this.loop('roll','bandpass',420,.8); this.loop('grind','bandpass',2600,3.2); this.loop('wind','lowpass',500,.4); this.loop('rain','highpass',2400,.3); }
+    this.loop('roll','bandpass',420,.8); this.loop('grind','bandpass',2600,3.2); this.loop('wind','lowpass',500,.4); this.loop('rain','highpass',2400,.3); this.loop('skid','bandpass',1300,1.1); }
   // phones suspend sound until a touch, and again after a call
   wake(){ this.start(); if(this.on&&this.c.state!=='running'&&!document.hidden)this.c.resume?.().catch(()=>{}); }
   sleep(){ if(this.on&&this.c.state==='running')this.c.suspend?.().catch(()=>{}); }
@@ -49,14 +49,17 @@ export class Sound{
     if(sec>=2&&b%2===0){ const q=T.ld[(b/2+(bar%2)*8)%16]; if(q>=0)this.tone(N(T.root+24+q+(cd===1||cd===6?0:0)),t,sp*2.4,T.lead==='tri'?.13:.05,T.lead==='tri'?'triangle':T.lead==='saw'?'sawtooth':'square',null,m); } }
   // effects
   now(){ return this.on?this.c.currentTime:0; }
-  fx(k,a=1){ if(!this.on)return; const t=this.now(); const S=this.s,R=this.rv;
+  fx(k,a=1,b=0){ if(!this.on)return; const t=this.now(); const S=this.s,R=this.rv;
     if(k==='ollie'){this.nz(t,.05,.55,'bandpass',1500,.8);this.tone(310,t,.07,.3,'triangle',150);}
     if(k==='land'){const v=Math.min(1,.2+a*.05);this.nz(t,.09,v*.8,'lowpass',900,.6);this.tone(120,t,.12,v*.6,'sine',58);this.nz(t+.012,.05,v*.3,'bandpass',2600,1);}
     if(k==='flip'){this.nz(t,.12,.2,'bandpass',3200,1.4);}
     if(k==='grab')this.nz(t,.07,.22,'lowpass',1100,.7);
     if(k==='grind'){this.nz(t,.14,.5,'bandpass',2900,3);this.tone(a==='wood'?230:1150,t,.12,.16,'square',a==='wood'?170:980);}
     if(k==='bump')this.tone(95,t,.13,.4,'sine',50);
-    if(k==='thud'){this.nz(t,.14,.4,'lowpass',420,.6);}
+    if(k==='thud'){this.nz(t,.14,.18+.3*a,'lowpass',420,.6);this.tone(88,t,.1,.22*a,'sine',46);}
+    if(k==='clack'){for(const [q,v] of b?[[0,1],[b,.8]]:[[0,1]]){this.nz(t+q,.02,a*.7*v,'bandpass',1900,1.1);this.tone(185,t+q,.035,a*.4*v,'triangle',92);}}
+    if(k==='slide'){this.nz(t,.16,.2,'bandpass',1700,.9);}
+    if(k==='knock'){const w=b||'wood',v=.08+a*.3; if(w==='wood'){this.tone(300+Math.random()*160,t,.05,v,'triangle',190);this.nz(t,.03,v*.7,'bandpass',1500,1);} else if(w==='tin'){const f=1050+Math.random()*500;this.tone(f,t,.13,v*.35,'square',f*.97);this.tone(f*1.72,t,.09,v*.25,'sine');this.nz(t,.03,v*.4,'highpass',3000);} else if(w==='card')this.nz(t,.07,v*1.1,'lowpass',800,.8); else if(w==='soft')this.nz(t,.09,v*.8,'lowpass',380,.7); else if(w==='plastic'){this.tone(400+Math.random()*120,t,.06,v*.6,'triangle',260);this.nz(t,.05,v*.6,'bandpass',900,1);} else if(w==='pop'){this.tone(210,t,.12,v,'sine',130);this.nz(t,.03,v*.3,'lowpass',900);} else if(w==='glass'){this.tone(2500+Math.random()*700,t,.09,v*.5,'sine');this.tone(3900,t,.05,v*.2,'sine');} else if(w==='pot'){this.tone(700+Math.random()*180,t,.1,v*.7,'triangle',620);this.nz(t,.03,v*.5,'bandpass',2200);} else if(w==='squeak'){this.tone(820,t,.09,v*.5,'square',1350);this.tone(1200,t+.1,.1,v*.35,'square',760);} }
     if(k==='bail'){ // rubber squeaker, then a soft thump
       for(let i=0;i<2;i++){const q=t+i*.13,c=this.c,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(900+Math.random()*250,q);o.frequency.linearRampToValueAtTime(1750-i*300,q+.05);o.frequency.exponentialRampToValueAtTime(700,q+.15);g.gain.setValueAtTime(0,q);g.gain.linearRampToValueAtTime(.24,q+.015);g.gain.exponentialRampToValueAtTime(.001,q+.16);o.connect(g);g.connect(S);g.connect(R);o.start(q);o.stop(q+.2);} this.nz(t,.22,.5,'lowpass',500,.5); }
     if(k==='button'){[84,91,96].forEach((n,i)=>{const g=this.tone(N(n),t+i*.06,.45,.16,'triangle');g.connect(R);});}
