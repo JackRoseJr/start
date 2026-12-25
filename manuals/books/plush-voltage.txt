@@ -52,6 +52,7 @@ The plushies take turns, a new kind in every maze.
 | 3 | Bunnies | 7 | Kittens |
 | 4 | Frogs | 8 | Elephants |
 After the eighth they start round again.
+The ducks have one question. Sooner or later one waddling your way will ask if you have got any grapes. Biscuit never has.
 # Twelve Games
 fig 7
 Choose a game on the title screen. **Game 2** is the one the big Play button starts with.

@@ -143,7 +143,7 @@
         "Arcade",
         "Shooter"
       ],
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -154,7 +154,7 @@
       "spine": {"bg": "#2b1650", "ink": "#ffd36b", "font": "games/shared/hubfonts/archivo-black-latin-400-normal.woff2", "size": 1},
       "hero": "games/plush-voltage/art/hero.jpg",
       "shots": [
-        ["games/plush-voltage/art/shot1.jpg", "Ducks everywhere: one good shot sends up a cloud of stuffing"],
+        ["games/plush-voltage/art/shot1.jpg", "The ducks have one question: got any grapes?"],
         ["games/plush-voltage/art/shot2.jpg", "An extra-stuffed fox wears a gold ring and takes two hits"],
         ["games/plush-voltage/art/shot3.jpg", "The Gobbler rolls in through the door you used"],
         ["games/plush-voltage/art/shot4.jpg", "From the second maze on, the plushies shoot back"],
