@@ -26,6 +26,15 @@ controls
 & Ollie: Hold to crouch, let go to jump. A longer hold jumps higher.
 & Flip, grab and grind: Hold a direction at the same time to choose the trick.
 ! Let go of a grab before you land, or you will not land it.
+$ Every move, with its buttons and points, is in the move list. Open it from the title screen, a game's main menu or the pause menu.
+## The move list
+- On the menus, choose a move and your plush does it for you.
+- When paused, choose a move to pin it to the screen until you land it.
+- A tick marks each move you have landed.
+## Changing the buttons
+Options, then Change buttons, gives any move a new key or controller button. The move list and tips change to match.
+- Balance help makes rails and manuals steadier.
+- On a touch screen you can make the buttons bigger or put the stick on the right.
 ## Controllers
 Xbox, PlayStation, Switch and most other controllers work, by cable or Bluetooth. Options shows the button names for the one you are holding.
 - Push the stick part of the way to turn gently.
@@ -41,7 +50,11 @@ Xbox, PlayStation, Switch and most other controllers work, by cable or Bluetooth
 ## Building a combo
 Every trick you do before rolling away is added together, then multiplied by how many there were. Doing the same trick again and again is worth less each time.
 + star Grind: Come near an edge or a rail in the air and hold grind. Keep the needle upright with left and right.
-+ star Manual: Tap up then down, or down then up, as you land. It joins one trick to the next.
++ star Manual: Tap up then down, or down then up, as you land. It joins one trick to the next. Press grind to put it down and bank the combo.
++ star Boneless: Tap up twice, then ollie, for a higher jump.
++ star Transfer: Ollie again in the air off a ramp to cross over to the far side.
++ star Wall plant: Ollie as you meet a wall head on in the air.
++ star Paw flip: Press flip during a manual. Press grab for a heel turn.
 + star Wallride: Hold grind beside a wall. Jump off it for a wallie.
 + star Stall: Ride straight up to the lip of a ramp and hold grind.
 + star Vert: Hold the ollie all the way up a ramp and let go at the lip for the most air.
@@ -160,12 +173,8 @@ Three scores, a combo, the letters P, L, U, S and H, five things to collect, fiv
 ## Ranks
 Goals, medals and good runs earn experience. Each new rank is a stat point for every plush. New boards come with lost socks and with some ranks.
 ## New moves
-+ star Cross over: Come off a spine or a ramp with room behind it, then press ollie again in the air to come down on the other side.
-+ star Wall plant: Jump at a wall and press ollie as you reach it.
 + star Line hang: Hold grind in the air under a line. Up goes faster, down slows you.
 + star Umbrella: Hold up and ollie in the air. The wind will carry you.
-+ star Boneless: Tap up twice, then ollie, for a higher jump.
-+ star Paw flip: Press flip during a manual. Press grab for a heel turn.
 ## The Places
 fig 30
 - **Washing day**, in the back garden.

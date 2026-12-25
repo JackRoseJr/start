@@ -141,7 +141,7 @@ export const MATS = {
 function wetten(s,U,dep){ Object.assign(s.uniforms,U);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP,vWN;').replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 vWP,vWN;uniform sampler2D uGT;uniform vec4 uGB;uniform float uGK;uniform float uWet,uPud,uRain,uT,uCl,uPol,uDet;
+varying vec3 vWP,vWN;uniform sampler2D uGT;uniform vec4 uGB;uniform float uGK;uniform float uCau,uWet,uPud,uRain,uT,uCl,uPol,uDet;
 float wh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
 float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y);}
 vec2 drop(vec2 p,float t){vec2 i=floor(p),f=fract(p)-.5,o=vec2(0.);float k=wh(i),q=fract(t*(.7+.5*k)+k*9.);vec2 c=(vec2(wh(i+3.1),wh(i+7.7))-.5)*.5;vec2 d=f-c;float l=length(d);float w=(l-q*.42);o=d/(l+.001)*sin(w*62.)*smoothstep(.07,.0,abs(w))*(1.-q)*(1.-q);return o;}
@@ -154,6 +154,7 @@ float mirror=0.;`).replace('#include <normal_fragment_maps>',`#include <normal_f
   vec2 rp=vec2(0.); if(uRain>.01&&up>.9){ rp=(drop(wp*1.7,uT)+drop(wp*2.3+4.,uT*1.13+.4)*.8)*uRain; } rp+=vec2(wn(wp*2.4+uT*.8)-.5,wn(wp*2.4-uT*.7+9.)-.5)*.02;
   vec3 pn=normalize((viewMatrix*vec4(rp.x*.5,1.,rp.y*.5,0.)).xyz); normal=normalize(mix(normal,pn,clamp(pu*pk2,0.,.97))); if(uRain>.01)normal=normalize(normal+(viewMatrix*vec4(rp.x,0.,rp.y,0.)).xyz*.35*ex*(1.-pu));
   mirror=max(mirror,mix(uWet*.30*ex*ex,.94*pk2,pu)*smoothstep(.55,.9,up)); }`).replace('#include <opaque_fragment>',`if(uCl>.001){ float cs=wn(vWP.xz*.021+vec2(uT*.05,uT*.031))*.65+wn(vWP.xz*.06+vec2(uT*.05,uT*.03))*.35; outgoingLight*=1.-uCl*.36*smoothstep(.44,.62,cs); }
+if(uCau>.01){ float cu=smoothstep(.1,.9,normalize(vWN).y); vec2 cp=vWP.xz*.42; vec2 cw=vec2(wn(cp*.7+uT*.16),wn(cp*.7+9.-uT*.13))*2.6; float c1=1.-abs(wn(cp+cw+uT*.11)*2.-1.),c2=1.-abs(wn(cp*1.27-cw.yx+5.-uT*.14)*2.-1.); float cc=pow(c1*c2,3.4); outgoingLight*=1.+uCau*cu*(cc*3.4-.28); }
 #include <opaque_fragment>
  gl_FragColor.a=1.-mirror;`).replace('#include <aomap_fragment>',`#include <aomap_fragment>
  if(uGK>.01){ vec2 gq=(vWP.xz-uGB.xy)*uGB.zw; vec2 ge=smoothstep(vec2(0.),vec2(.04),gq)*smoothstep(vec2(0.),vec2(.04),1.-gq); float gm=ge.x*ge.y*uGK; if(gm>.01){ vec4 g=texture2D(uGT,gq); float up=normalize(vWN).y; float a1=mix(1.,g.r,smoothstep(1.1,.2,abs(vWP.y-g.g))*smoothstep(.15,.8,up)); float a2=1.-.45*exp(-max(vWP.y-g.b,0.)*.8)*smoothstep(.75,.1,abs(up)); float ga=mix(1.,a1*a2,gm); reflectedLight.indirectDiffuse*=ga; reflectedLight.directDiffuse*=mix(1.,ga,.42); reflectedLight.indirectSpecular*=mix(1.,ga,.7); } }`);
@@ -164,7 +165,7 @@ float mirror=0.;`).replace('#include <normal_fragment_maps>',`#include <normal_f
 `+G(C.map_fragment)).replace('#include <roughnessmap_fragment>',G(C.roughnessmap_fragment)).replace('#include <metalnessmap_fragment>',G(C.metalnessmap_fragment)).replace('#include <normal_fragment_maps>',G(C.normal_fragment_maps)).replace('#include <aomap_fragment>',G(C.aomap_fragment)); } }
 
 export class Tex {
-  constructor(renderer, size, lv=2){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0},uPol:{value:1},uDet:{value:1},uGT:{value:null},uGB:{value:new THREE.Vector4(0,0,1,1)},uGK:{value:0},uPom:{value:1}}; this.hq=lv>1; this.r=renderer; this.size=size; this.cache={}; this.mats={};
+  constructor(renderer, size, lv=2){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0},uPol:{value:1},uDet:{value:1},uGT:{value:null},uGB:{value:new THREE.Vector4(0,0,1,1)},uGK:{value:0},uPom:{value:1},uCau:{value:0}}; this.hq=lv>1; this.r=renderer; this.size=size; this.cache={}; this.mats={};
     this.scene=new THREE.Scene(); this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
     this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size},Lo:{value:0},Hi:{value:1},Hm:{value:null}},fragmentShader:FRAG,depthTest:false,
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'});

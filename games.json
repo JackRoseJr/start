@@ -454,7 +454,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "4.1",
+      "version": "5.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -466,7 +466,7 @@
       "hero": "games/seamrippers/art/hero.jpg",
       "shots": [
         ["games/seamrippers/art/shot1.jpg", "Juniper holds a grab over the toy train's tunnel"],
-        ["games/seamrippers/art/shot2.jpg", "The attic, with a mattress for a ramp"],
+        ["games/seamrippers/art/shot2.jpg", "The attic, with a pencil for a rail"],
         ["games/seamrippers/art/shot3.jpg", "Zip grinds the kitchen sink"],
         ["games/seamrippers/art/shot4.jpg", "Christmas night in the snow pipe"],
         ["games/seamrippers/art/shot5.jpg", "Raingutter run is downhill from the roof to the patio"],
@@ -520,11 +520,13 @@
         "A plush maker and a room builder",
         "Ghost race and relay",
         "Flips, grabs, grinds, stalls, wallrides, manuals and specials",
+        "A move list on the title, main and pause menus, with your plush showing each move",
+        "Buttons you can change, balance help, and a left-handed touch layout",
         "Free skate, single session and high scores",
         "Three games for two, against a friend or the computer",
         "Replays with slow motion",
         "Seventeen original songs",
-        "Reflections, sun rays, lens blur and close-up surface detail in every place, up to 4K",
+        "Every place rebuilt in close-up detail, up to 4K: light through dusty air, real leaves, wet reflections, shelves full of things",
         "Xbox, PlayStation and other controllers, with vibration and gentle steering",
         "Touch controls for iPhone and iPad, upright or sideways"
       ],
@@ -538,11 +540,12 @@
         ["Manual", "Up then down", "Up then down"],
         ["Blanket or umbrella, in the air (third and fourth games)", "Up and A, held", "Up and Space, held"],
         ["Revert, coming off a ramp (third and fourth games)", "LB or RB", "Q or E"],
-        ["Cross over a ramp, or push off a wall (fourth game)", "A, in the air", "Space, in the air"],
+        ["Cross over a ramp, or push off a wall", "A, in the air", "Space, in the air"],
         ["Hang from a line (fourth game)", "Y, held", "L or C, held"],
         ["Look round", "Right stick", ""],
         ["Camera distance", "View", "V"],
         ["Pause", "Menu", "P or Esc"],
+        ["Boneless, a higher jump", "Up, Up, then A", "Up, Up, then Space"],
         ["Next song", "", "M"]
       ],
       "credits": "Produced by Jack Orville Rose Jr. An original game in the style of late 1990s skateboarding games. Its riders, places, music and sounds were made for it. It carries its own copy of three.js (MIT) and the Bagel Fat One and Hanken Grotesk typefaces (SIL Open Font License 1.1)."

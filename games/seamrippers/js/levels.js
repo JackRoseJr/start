@@ -130,7 +130,7 @@ export const LEVELS=[
 
 { id:'playground', wx:{show:1,leaf:[0xd87a3a,0xe8b83a,0xa85a2a],a:{rain:0,wet:0,wind:[4,1],shade:.7,cloud:.7}}, name:'The playground', where:'Across the road, just before dark', kind:'career', need:18, time:120, hue:'#e08a4f',
   goals:{score:18000,big:55000,combo:14000,task:'Collect the 5 lost mittens',thimble:'Find the golden thimble'}, tip:'Drop down the steel slide for free speed, then carry it into the paddling pool.',
-  sky:{bg:0x3a2f55,dome:[0x2b2f66,0xe8804a,0xffc98a],fog:[0xb0765c,70,230],exp:1.02,sun:[-34,17,-18],sunC:0xffb070,sunI:4.2,hemi:[0x8f8ad0,0x7a5a3c,.8],env:[0x5a5aa0,0xf0a06a,0x5a4434],grade:[1.04,.99,.96],points:[]},
+  sky:{bg:0x3a2f55,dome:[0x2b2f66,0xe8804a,0xffc98a],fog:[0xb0765c,70,230],exp:1.3,sun:[-34,17,-18],sunC:0xffb070,sunI:4.2,hemi:[0x8f8ad0,0x7a5a3c,.8],env:[0x5a5aa0,0xf0a06a,0x5a4434],grade:[1.04,.99,.96],points:[]},
   build(b){ b.bounds=[-39.9,-33.9,39.9,33.9]; b.floor(-70,-70,70,70,-.06,[[-12,-14,12,6]],{m:'turf'}); b.grass(-46,-46,46,46,4.5,.3,{y:-.06}); b.floor(-40,-34,40,34,0,[[-12,-14,12,6]],{m:'rubber',c:0xb8674a}); 
     b.bowl(0,-3.6,-4,6.2,4.2,4,3.6,{m:'enamel',c:0x6fc3e0,frame:[12,10],md:'concrete',name:'Paddling pool',lip:'Pool edge',cm:'concrete',kind:'stone'}); for(const [x,z] of [[-3,-5],[3,-2],[0,-7]])b.lathe(x,-3.57,z,[[0,0],[.9,0],[.9,.01]],{m:'plastic',c:0xf6e05a,solid:false});
     for(const [x,z,w,d] of [[-40,0,1.2,68],[40,0,1.2,68],[0,-34,80,1.2],[0,34,80,1.2]])b.box(x,0,z,w,1.0,d,{m:'walnut',c:0xd8b898,rail:w>d?'x':'z',name:'Log border'}); for(const s of [-1,1])for(let i=0;i<20;i++){b.tube([[-60+i*6.3,0,s*52],[-60+i*6.3,10,s*52]],.2,{m:'enamel',c:0x2f5a48});} for(const s of [-1,1])b.tube([[-60,9,s*52],[60,9,s*52]],.2,{m:'enamel',c:0x2f5a48});
