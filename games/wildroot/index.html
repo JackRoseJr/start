@@ -8,7 +8,7 @@
 <!-- Set owner/repo so the Downloads tab links to your releases. On github.io project pages it is detected automatically. -->
 <meta name="wildroot-repo" content="">
 <meta name="wildroot-ios" content="">
-<title>Wildroot — 2D Survival (v4.18)</title>
+<title>Wildroot — 3D Survival (v5.0)</title>
 <meta name="author" content="Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
 <style>
@@ -116,7 +116,7 @@ input[type=text],input[type=number]{background:#0b0e09;color:var(--ink);border:2
 <script>
 'use strict';
 /* =====================  WILDROOT v0.1 beta  ===================== */
-const VERSION='4.18';
+const VERSION='5.0';
 const W=200,H=200,DAY=600;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const rows=s=>s.trim().split('\n').map(l=>l.trim().split('|'));
@@ -1215,7 +1215,7 @@ function inputVec(){
  let x=0,y=0;
  if(keys.KeyA||keys.ArrowLeft)x--;if(keys.KeyD||keys.ArrowRight)x++;if(keys.KeyW||keys.ArrowUp)y--;if(keys.KeyS||keys.ArrowDown)y++;
  if(joy.on){x+=joy.x;y+=joy.y}
- const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return[x,y];
+ const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return window.R3D&&R3D.on?R3D.iv(x,y):[x,y];
 }
 const joy={on:false,x:0,y:0};
 function updPlayer(dt){
@@ -1789,7 +1789,9 @@ function miniDirty(x,y){
  mapImg.data[i]=c[0];mapImg.data[i+1]=c[1];mapImg.data[i+2]=c[2];mapImg.data[i+3]=255;mapDirty=true;
 }
 function miniRebuild(){mapImg=mapC.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(explored[y*W+x])miniDirty(x,y)}mapDirty=true}
-const sx=x=>(x-camX)*TS+SW/2,sy=y=>(y-camY)*TS+SH/2;
+const sx=x=>window.R3D&&R3D.on?R3D.sx(x):(x-camX)*TS+SW/2,sy=y=>window.R3D&&R3D.on?R3D.sy(y):(y-camY)*TS+SH/2;
+function w3(cx,cy){return window.R3D&&R3D.on?R3D.pick(cx,cy):[camX+(cx-SW/2)/TS,camY+(cy-SH/2)/TS]}
+const ang3=(dy,dx)=>window.R3D&&R3D.on?R3D.ang(dy,dx):Math.atan2(dy,dx);
 const FRUITCOL={Apple:'#d83a30',Cherry:'#c02040',Pear:'#c8d850',Plum:'#6a2a8a',Peach:'#f0a070',Banana:'#f0d030',Mango:'#f09020',Olive:'#6a7a30',Fig:'#7a3a6a',Mulberry:'#4a2a5a',Coconut:'#8a6a40','Holly Berry':'#d82a2a'};
 
 let SN=1;
@@ -1899,6 +1901,7 @@ function drawWorld(dt){
  if(P.hp<28&&!P.dead){ctx.fillStyle='rgba(120,0,0,'+(.12+.08*Math.sin(T0*5))+')';ctx.fillRect(0,0,SW,SH)}
  if(G.sleeping){ctx.fillStyle='rgba(0,0,20,.35)';ctx.fillRect(0,0,SW,SH)}
 }
+const _dw2d=drawWorld;drawWorld=function(dt){return window.R3D&&R3D.on?R3D.safe(dt):_dw2d.apply(null,arguments)};
 function drawLight(){
  const n=Math.max(nightAmt(),caveDark());
  const lights=[];v10Lights(lights);
@@ -2272,7 +2275,7 @@ function drawCompass(){
  ctx.fillStyle='rgba(20,16,8,.78)';ctx.strokeStyle='#c8a040';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R,0,6.3);ctx.fill();ctx.stroke();
  ctx.fillStyle='#c8a040';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',cx,cy-R+8);
  if(!best){ctx.fillStyle='#bba';ctx.fillText('all found',cx,cy);return}
- const a=Math.atan2(best.y-P.y,best.x-P.x);
+ const a=ang3(best.y-P.y,best.x-P.x);
  ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.fillStyle='#e04a3a';ctx.beginPath();ctx.moveTo(R-8,0);ctx.lineTo(-6,-6);ctx.lineTo(-6,6);ctx.closePath();ctx.fill();ctx.fillStyle='#ddd';ctx.beginPath();ctx.moveTo(-R+10,0);ctx.lineTo(-4,-4);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.restore();
  ctx.fillStyle='#fff';ctx.font='bold 11px sans-serif';ctx.fillText(Math.round(bd)+' m',cx,cy+R+12);
 }
@@ -2307,7 +2310,7 @@ document.addEventListener('input',e=>{if(e.target.id==='denIn'){ui.density=+e.ta
 function showTitle(){
  screen='title';$('title').classList.remove('hidden');$('hud').classList.add('hidden');$('touch').classList.add('hidden');$('death').classList.add('hidden');
  const m=ui.mode,sv=['story','survival','sandbox'].filter(hasSave);
- $('title').innerHTML=`<h1>WILDROOT<small>A 2D SURVIVAL GAME · v${VERSION}</small><small style="text-transform:none;margin-top:5px">Produced by Jack Orville Rose Jr</small></h1>
+ $('title').innerHTML=`<h1>WILDROOT<small>A 3D SURVIVAL GAME · v${VERSION}</small><small style="text-transform:none;margin-top:5px">Produced by Jack Orville Rose Jr</small></h1>
  <h3>Choose a mode</h3><div class="cards">${Object.keys(MODES).map(k=>`<div class="card ${m===k?'on':''}" data-mode="${k}"><b>${MODES[k][0]}</b>${MODES[k][1]}${hasSave(k)?'<div class="perk">● Save found</div>':''}</div>`).join('')}</div>
  <h3>Choose your character</h3><div class="cards">${CHARS.map(c=>`<div class="card ${ui.char===c.id?'on':''}" data-char="${c.id}" style="width:155px"><canvas data-ch="${c.id}" width="90" height="92"></canvas><b>${c.name} · ${c.role}</b><div class="perk">${c.perk}</div></div>`).join('')}</div>
  <div class="row" style="margin-top:6px"><label style="color:var(--dim);font-size:13px;display:flex;align-items:center;gap:10px">Item density <input type="range" id="denIn" min="25" max="200" step="5" value="${ui.density}" style="width:240px;accent-color:#c8a840"> <b id="denVal" style="color:var(--ink);min-width:150px">${denLabel(ui.density)}</b></label></div>
@@ -2508,7 +2511,7 @@ function renderPause(){
  <label><input type="checkbox" data-set="mute" ${st.mute?'checked':''}> Mute sound</label>
  <label>Time speed <select data-set="timeScale" style="background:#0b0e09;color:var(--ink);border:2px solid var(--line);padding:3px">${[1,2,4,8].map(v=>`<option ${st.timeScale===v?'selected':''}>${v}</option>`).join('')}</select> ×</label></div>
  <div class="h3" style="margin-top:22px">ABOUT</div><p style="color:var(--dim);font-size:13px;line-height:1.5">Wildroot v${VERSION}. ${ITEM_COUNT} items · ${RECIPES.length} craft plans. Progress is saved in this browser. Mode: ${MODES[G.mode][0]}.</p></div>
- <div class="pr"><div class="h3">CONTROLS</div>WASD move · Shift run<br>Mouse aim · Click/Space use<br>E interact · F eat/drink<br>Z sleep · R rest<br>V sneak · T remove leeches/ticks<br>1-9 / wheel hotbar<br>I pack · N notebook<br>J journal · M map<br>Right-click / X pick up built things<br><div class="h3">TIPS</div><span style="color:var(--dim)">Sneak up on prey by standing still. Hold food and skittish animals relax. Fence your tamed animals and keep a trough of hay. Raw food spoils: cook, dry or smoke it. Light a torch to smoke out bee hives. Wear boots against snakes. Gloves stop rashes. Tundra nights freeze: wear a coat and sit by a fire. Desert noon overheats.</span></div>`;
+ <div class="pr"><div class="h3">CONTROLS</div>WASD move · Shift run<br>Drag right button or [ ] look around · O view<br>Mouse aim · Click/Space use<br>E interact · F eat/drink<br>Z sleep · R rest<br>V sneak · T remove leeches/ticks<br>1-9 / wheel hotbar<br>I pack · N notebook<br>J journal · M map<br>Right-click / X pick up built things<br><div class="h3">TIPS</div><span style="color:var(--dim)">Sneak up on prey by standing still. Hold food and skittish animals relax. Fence your tamed animals and keep a trough of hay. Raw food spoils: cook, dry or smoke it. Light a torch to smoke out bee hives. Wear boots against snakes. Gloves stop rashes. Tundra nights freeze: wear a coat and sit by a fire. Desert noon overheats.</span></div>`;
 }
 $('panel').addEventListener('click',e=>{
  if(e.target.id==='panel'){closePanel();return}
@@ -2586,9 +2589,9 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{keys[e.code]=false});
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse.down=false});
-function mpos(e){mouse.t=performance.now();mouse.x=e.clientX;mouse.y=e.clientY;mouse.tx=camX+(e.clientX-SW/2)/TS;mouse.ty=camY+(e.clientY-SH/2)/TS;mouse.active=true}
+function mpos(e){mouse.t=performance.now();mouse.x=e.clientX;mouse.y=e.clientY;[mouse.tx,mouse.ty]=w3(e.clientX,e.clientY);mouse.active=true}
 cv.addEventListener('mousemove',mpos);
-cv.addEventListener('mousedown',e=>{if(!inGame()||panelName)return;mpos(e);if(e.button===0){mouse.down=true;primary()}else if(e.button===2){removeAtCursor()}});
+cv.addEventListener('mousedown',e=>{if(!inGame()||panelName)return;if(window.R3D&&R3D.on&&e.button!==0){R3D.grab&&R3D.grab(e);return}mpos(e);if(e.button===0){mouse.down=true;primary()}else if(e.button===2){removeAtCursor()}});
 window.addEventListener('mouseup',()=>{mouse.down=false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{if(!inGame()||panelName)return;if(e.ctrlKey||e.shiftKey){setZoom(ZM*(e.deltaY>0?.9:1.1));e.preventDefault();return}G.sel=(G.sel+(e.deltaY>0?1:9))%10;e.preventDefault()},{passive:false});
@@ -2609,7 +2612,7 @@ function frame(ts){
  requestAnimationFrame(frame);
  const dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;
  if(!G||!P||screen!=='game')return;
- const paused=!!panelName||P.dead;
+ const paused=!!panelName||P.dead||!!(window.R3D&&!R3D.failed&&!R3D.ready&&R3D.set&&R3D.set.on);
  if(!paused){
   if(mouse.down&&mouse.active){const si=selItem(),it=si?ITEMS[si]:null;if(!it||(it.tool&&!['rod','bow'].includes(it.tool))||it.torch)primary()}
   const n=G.sleeping?6:Math.max(1,Math.round(G.settings.timeScale));
@@ -2617,7 +2620,7 @@ function frame(ts){
   findFocus();
   saveT+=dt;if(saveT>45){saveT=0;saveGame(true)}
  }
- if(mouse.active){mouse.tx=camX+(mouse.x-SW/2)/TS;mouse.ty=camY+(mouse.y-SH/2)/TS}
+ if(mouse.active&&!(window.R3D&&R3D.on&&R3D.orbit)){[mouse.tx,mouse.ty]=w3(mouse.x,mouse.y)}
  drawWorld(paused?0:dt);rainSound();
  hudT-=dt;if(hudT<=0||paused){hudT=.1;hudUpdate();if(G.mode==='story'&&!paused&&Math.random()<.2)refreshQuest()}
 }
@@ -3880,7 +3883,7 @@ function v10Overlay(dt){
  drawV10Screen(dt);drawFlare();
  // tower: threat markers on screen edge
  const b=B();if(b.tower||b.up){ctx.save();ctx.font='bold 14px sans-serif';ctx.textAlign='center';
-  const mk=(x,y,c,t)=>{const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy);if(d<7||d>34)return;const a=Math.atan2(dy,dx),ex=SW/2+Math.cos(a)*Math.min(SW/2-24,d*TS*.9),ey=SH/2+Math.sin(a)*Math.min(SH/2-24,d*TS*.9);ctx.fillStyle=c;ctx.beginPath();ctx.arc(ex,ey,9,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,ex,ey+5)};
+  const mk=(x,y,c,t)=>{const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy);if(d<7||d>34)return;const a=ang3(dy,dx),ex=SW/2+Math.cos(a)*Math.min(SW/2-24,d*TS*.9),ey=SH/2+Math.sin(a)*Math.min(SH/2-24,d*TS*.9);ctx.fillStyle=c;ctx.beginPath();ctx.arc(ex,ey,9,0,6.3);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,ex,ey+5)};
   for(const a of animals){const D=ANIMALS[a.d];if(!a.tame&&(D.beh==='a'||D.beh==='n'&&D.hp>40))mk(a.x,a.y,'rgba(200,50,40,.85)','!')}
   if(G.bandits)for(const q of G.bandits)mk(q.x,q.y,'rgba(150,30,120,.9)','⚔');
   if(G.fires)for(const f of G.fires)mk(f.x,f.y,'rgba(240,130,30,.9)','🔥');
@@ -4192,7 +4195,7 @@ v10Overlay=function(dt){
  _v10Overlay12V12(dt);
  if(!G||!P||P.dead)return;
  if(!(typeof panelName!=='undefined'&&panelName))updSwim(dt);
- if(swimming){
+  if(swimming&&!(window.R3D&&R3D.on)){
   const x=sx(P.x),y=sy(P.y)+TS*.25;ctx.save();ctx.strokeStyle='rgba(220,240,255,.7)';ctx.lineWidth=2;
   for(let k=0;k<2;k++){const r=TS*(.3+((T0*1.2+k*.5)%1)*.35);ctx.globalAlpha=1-((T0*1.2+k*.5)%1);ctx.beginPath();ctx.ellipse(x,y,r,r*.4,0,0,6.3);ctx.stroke()}
   ctx.globalAlpha=.55;ctx.fillStyle='#2a6a9a';ctx.fillRect(x-TS*.3,y-TS*.25,TS*.6,TS*.25);ctx.restore()}
@@ -4249,7 +4252,7 @@ toast=function(m,k){const n=performance.now();if(m===lastToast&&n-lastToastT<250
  document.addEventListener('mousemove',e=>{
   const n=performance.now();if(n-last<60)return;last=n;
   if(typeof G==='undefined'||!G||screen!=='game'||(typeof panelName!=='undefined'&&panelName)||e.target.tagName!=='CANVAS'){tip.style.display='none';return}
-  const wx=camX+(e.clientX-SW/2)/TS,wy=camY+(e.clientY-SH/2)/TS;let txt='';
+  const[wx,wy]=w3(e.clientX,e.clientY);let txt='';
   for(const a of animals){if(a.dead)continue;const d=Math.hypot(a.x-wx,a.y-wy);if(d<.7){const A=ANIMALS[a.d]||{};txt=(A.name||'Animal')+(a.hp<(A.hp||1)?` · ${Math.max(0,Math.round(a.hp))} hp`:'')+(a.tame?' · tame':'');break}}
   if(!txt){const ox=Math.floor(wx),oy=Math.floor(wy),o=objAtTile(ox,oy);if(o&&!o.dead){const tb={tree:TREES,plant:PLANTS,flower:FLOWERS,edible:EDIBLES}[o.k];if(tb&&tb[o.t])txt=tb[o.t].name+(o.k==='tree'?' tree':'')}}
   if(!txt){const s=structAtTile(Math.floor(wx),Math.floor(wy));if(s)txt=STR[s.k].n}
@@ -4271,7 +4274,7 @@ let prevSel=0;
 document.addEventListener('keydown',e=>{
  if(typeof G==='undefined'||!G||screen!=='game')return;
  if(e.key==='F5'){e.preventDefault();saveGame(true);flashSave('Saved')}
- else if(e.key==='F9'){e.preventDefault();try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='wildroot_'+Date.now()+'.png';a.click();toast('Screenshot saved.')}catch(x){}}
+ else if(e.key==='F9'){e.preventDefault();try{const a=document.createElement('a');a.href=window.R3D&&R3D.on?R3D.snap():cv.toDataURL('image/png');a.download='wildroot_'+Date.now()+'.png';a.click();toast('Screenshot saved.')}catch(x){}}
  else if((e.key==='q'||e.key==='Q')&&!e.ctrlKey&&!e.metaKey&&!(typeof panelName!=='undefined'&&panelName)&&e.target.tagName!=='INPUT'){const c=G.sel;G.sel=prevSel;prevSel=c}
  else if(/^[0-9]$/.test(e.key)){prevSel=G.sel}
 });
@@ -4505,9 +4508,9 @@ v10Overlay=function(dt){
  const v=V13(),m=(G.markers||[])[v.wp];if(!m||v.wp<0)return;
  const dx=m.x-P.x,dy=m.y-P.y,d=Math.hypot(dx,dy);
  if(d<2.5){toast('You reached '+(m.l||'the waypoint')+'.');v.wp=-1;return}
- const a=Math.atan2(dy,dx),r=Math.min(SW,SH)*.36,cx=SW/2,cy=SH/2;
+ const a=ang3(dy,dx),r=Math.min(SW,SH)*.36,cx=SW/2,cy=SH/2;
  let x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
- const onScreen=Math.abs(dx*TS)<SW/2-40&&Math.abs(dy*TS)<SH/2-40;
+ const p3=window.R3D&&R3D.on?R3D.proj(m.x,m.y):null,onScreen=p3?p3[2]>0&&p3[0]>40&&p3[0]<SW-40&&p3[1]>40&&p3[1]<SH-40:Math.abs(dx*TS)<SW/2-40&&Math.abs(dy*TS)<SH/2-40;
  ctx.save();
  if(onScreen){x=sx(m.x);y=sy(m.y)-TS*.9+Math.sin(T0*3)*3;ctx.fillStyle=m.c||'#f0c25a';ctx.beginPath();ctx.moveTo(x,y+10);ctx.lineTo(x-8,y-4);ctx.lineTo(x+8,y-4);ctx.closePath();ctx.fill()}
  else{ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#f0c25a';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-8,-9);ctx.lineTo(-3,0);ctx.lineTo(-8,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.rotate(-a)}
@@ -5588,7 +5591,7 @@ v10Overlay=function(dt){
  _ovV23(dt);
  const r=nearRelic();if(!r||r.d>14)return;
  rlT+=dt;rlChime-=dt;
- const sx=SW/2+(r.x-camX)*TS,sy=SH/2+(r.y-camY)*TS;
+ const[sx,sy]=window.R3D&&R3D.on?R3D.proj(r.x,r.y):[SW/2+(r.x-camX)*TS,SH/2+(r.y-camY)*TS];
  if(sx>-20&&sx<SW+20&&sy>-20&&sy<SH+20){
   ctx.save();for(let k=0;k<3;k++){const ph=rlT*1.6+k*2.1,a=.5+.5*Math.sin(ph*2),ox=Math.cos(ph)*TS*.45,oy=-((ph*TS*.35)%(TS*.9))+TS*.1;
    ctx.globalAlpha=a*.85;ctx.fillStyle='#ffe58a';const z=Math.max(1.5,TS/14);ctx.fillRect(sx+ox-z/2,sy+oy-z/2,z,z);ctx.fillRect(sx+ox-z*1.5,sy+oy-.5,z*3,1);ctx.fillRect(sx+ox-.5,sy+oy-z*1.5,1,z*3)}
@@ -6053,7 +6056,7 @@ function jSet(t){
  const k=Math.min(l,r);fjk.style.left=(jOrig.x+nx*k)+'px';fjk.style.top=(jOrig.y+ny*k)+'px';
  if(TC.autorun){if(m>.97&&!jAuto){jAuto=true;prevRun=!!joy.run;joy.run=true;fjb.classList.add('run');vib(8)}else if(m<.85&&jAuto){jAuto=false;joy.run=prevRun;fjb.classList.remove('run')}}}   // 8 auto-run at the edge
 function jEnd(){joy.on=false;joy.x=joy.y=0;if(jAuto){joy.run=prevRun;jAuto=false}fjb.classList.remove('run');jT=null;jShow(false)}
-function aimAt(t){mouse.tx=camX+(t.clientX-SW/2)/TS;mouse.ty=camY+(t.clientY-SH/2)/TS;mouse.x=t.clientX;mouse.y=t.clientY;mouse.t=performance.now();mouse.active=true}
+function aimAt(t){[mouse.tx,mouse.ty]=w3(t.clientX,t.clientY);mouse.x=t.clientX;mouse.y=t.clientY;mouse.t=performance.now();mouse.active=true}
 function ring(x,y){const o=document.getElementById('tapRing');if(o)o.remove();const r=document.createElement('div');r.id='tapRing';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),500)}   // 37
 function inJoyZone(x){return TC.float&&(TC.left?x>SW*.5:x<SW*.5)}
 cv.addEventListener('touchstart',e=>{
@@ -6274,7 +6277,7 @@ v10Overlay=function(dt){
  if(CM.dust&&P.moving&&tb===1&&rippT<=0){rippT=.28;try{burst(P.x,P.y+.4,'#c8e8ff',3)}catch(e){}}
  // danger arrows
  if(CM.danger){const L=[];for(const a of animals){if(!a||a.hp<=0||a.dead)continue;const D=ANIMALS[a.d];if(!D||D.beh!=='a')continue;const dx=a.x-P.x,dy=a.y-P.y,d=Math.hypot(dx,dy);if(d>14)continue;const px=sx(a.x),py=sy(a.y);if(px>20&&py>20&&px<SW-20&&py<SH-20)continue;L.push([d,dx,dy])}
-  L.sort((p,q)=>p[0]-q[0]);ctx.save();for(const [d,dx,dy] of L.slice(0,3)){const an=Math.atan2(dy,dx),r=Math.min(SW,SH)*.4,x=SW/2+Math.cos(an)*r*(SW/Math.min(SW,SH))*.8,y=SH/2+Math.sin(an)*r;
+  L.sort((p,q)=>p[0]-q[0]);ctx.save();for(const [d,dx,dy] of L.slice(0,3)){const an=ang3(dy,dx),r=Math.min(SW,SH)*.4,x=SW/2+Math.cos(an)*r*(SW/Math.min(SW,SH))*.8,y=SH/2+Math.sin(an)*r;
     const cx=Math.max(24,Math.min(SW-24,x)),cy=Math.max(24,Math.min(SH-24,y));ctx.save();ctx.translate(cx,cy);ctx.rotate(an);ctx.globalAlpha=Math.max(.35,1-d/16);ctx.fillStyle='#e0402a';ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-7,-8);ctx.lineTo(-3,0);ctx.lineTo(-7,8);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}ctx.restore()}
  // heartbeat at low health
  if(CM.heart&&P.hp<22){beatT-=dt;if(beatT<=0){beatT=.55+P.hp/45;try{tone(68,.11,'sine',.09);setTimeout(()=>tone(58,.13,'sine',.07),170)}catch(e){}}}};
@@ -8093,7 +8096,7 @@ v10Overlay=function(dt){
   const M=STATIC_MAPS[G.chron.idx-1];let tgt=null;
   if(M){for(const o of M.obj){if(o.t!=='reach'&&o.t!=='lamp'&&o.t!=='survey')continue;const p=objProg(o);if(p[0]>=p[1])continue;const l=staticLandmarks().find(q=>q[0]===o.lm);if(l){tgt={l,o};break}}}
   if(tgt){const dx=tgt.l[1]-P.x,dy=tgt.l[2]-P.y,d=Math.hypot(dx,dy);
-   if(d>7){const a=Math.atan2(dy,dx),R=Math.min(SW,SH)*.36,cx=SW/2+Math.cos(a)*R*1.25,cy=SH/2+Math.sin(a)*R;const x=Math.max(40,Math.min(SW-40,cx)),y=Math.max(70,Math.min(SH-110,cy));
+   if(d>7){const a=ang3(dy,dx),R=Math.min(SW,SH)*.36,cx=SW/2+Math.cos(a)*R*1.25,cy=SH/2+Math.sin(a)*R;const x=Math.max(40,Math.min(SW-40,cx)),y=Math.max(70,Math.min(SH-110,cy));
     ctx.save();ctx.translate(x,y);ctx.globalAlpha=.8;ctx.fillStyle='rgba(12,16,10,.7)';ctx.strokeStyle='#f0c25a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,17,0,6.3);ctx.fill();ctx.stroke();ctx.rotate(a);ctx.fillStyle='#f0c25a';ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-6,-8);ctx.lineTo(-3,0);ctx.lineTo(-6,8);ctx.closePath();ctx.fill();ctx.restore();
     ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='#f0e2b0';ctx.strokeStyle='rgba(0,0,0,.7)';ctx.lineWidth=3;const tx_=Math.round(d)+' m · '+tgt.l[0];ctx.strokeText(tx_,x,y+31);ctx.fillText(tx_,x,y+31)}}}
  // survey ring
@@ -9303,7 +9306,7 @@ const _ovE=v10Overlay;v10Overlay=function(dt){_ovE.apply(null,arguments);if(!isE
  const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);
  if(!panelName&&!G.ez.finished){const st=ezStep(),tg=st&&st.tgt&&st.tgt();
   if(tg){const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy),pu=.5+.5*Math.sin(T0*5);
-   if(d>1.4){const a=Math.atan2(dy,dx),R=Math.min(d-.6,2.4)*TS,cx=sx(P.x)+Math.cos(a)*R,cy=sy(P.y)+Math.sin(a)*R;c.save();c.translate(cx,cy);c.rotate(a);c.fillStyle='rgba(232,192,96,'+(.7+.3*pu).toFixed(2)+')';c.strokeStyle='#1a1608';c.lineWidth=2;c.beginPath();c.moveTo(14,0);c.lineTo(-8,-11);c.lineTo(-2,0);c.lineTo(-8,11);c.closePath();c.fill();c.stroke();c.restore();
+   if(d>1.4){const a=ang3(dy,dx),R=Math.min(d-.6,2.4)*TS,cx=sx(P.x)+Math.cos(a)*R,cy=sy(P.y)+Math.sin(a)*R;c.save();c.translate(cx,cy);c.rotate(a);c.fillStyle='rgba(232,192,96,'+(.7+.3*pu).toFixed(2)+')';c.strokeStyle='#1a1608';c.lineWidth=2;c.beginPath();c.moveTo(14,0);c.lineTo(-8,-11);c.lineTo(-2,0);c.lineTo(-8,11);c.closePath();c.fill();c.stroke();c.restore();
     c.font='bold 12px Trebuchet MS,sans-serif';c.textAlign='center';c.fillStyle='#000';c.fillText(Math.round(d)+' steps',cx+1,cy+23);c.fillStyle='#fff';c.fillText(Math.round(d)+' steps',cx,cy+22)}
    const tx=sx(tg.x),ty=sy(tg.y),r=TS*(.55+.12*pu);c.strokeStyle='rgba(232,192,96,'+(.9-.4*pu).toFixed(2)+')';c.lineWidth=3;c.strokeRect(tx-r,ty-r,r*2,r*2);c.fillStyle='rgba(232,192,96,.14)';c.fillRect(tx-r,ty-r,r*2,r*2)}}
  for(let i=ezConfetti.length-1;i>=0;i--){const p=ezConfetti[i];p.l-=dt;if(p.l<=0){ezConfetti.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;c.fillStyle=p.c;c.globalAlpha=Math.min(1,p.l);c.fillRect(p.x,p.y,p.s,p.s);c.globalAlpha=1}};
@@ -9631,15 +9634,15 @@ const _ggM=v10GroundDraw;v10GroundDraw=function(x0,x1,y0,y1){_ggM.apply(null,arg
 const _ovM=v10Overlay;v10Overlay=function(dt){_ovM.apply(null,arguments);if(!isMoon()||screen!=='game')return;
  const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);
  // blocky Earth, top right
- if(G.mode!=='mars'){const s=Math.max(5,Math.floor(Math.min(SW,SH)/90)),ex=SW-s*12-14,ey=Math.max(70,Math.floor(SH*.12));const G2=['0000111100','0011222211','0122223321','1222333221','1223332221','1223322221','1222222121','0122221110','0011111100'];
+ if(G.mode!=='mars'&&!(window.R3D&&R3D.on)){const s=Math.max(5,Math.floor(Math.min(SW,SH)/90)),ex=SW-s*12-14,ey=Math.max(70,Math.floor(SH*.12));const G2=['0000111100','0011222211','0122223321','1222333221','1223332221','1223322221','1222222121','0122221110','0011111100'];
   const col={'0':null,'1':'#2a6aa8','2':'#3e8ad0','3':'#5aa84a'};c.globalAlpha=.92;G2.forEach((row,r)=>{for(let q=0;q<row.length;q++){const k=col[row[q]];if(!k)continue;c.fillStyle=k;c.fillRect(ex+q*s,ey+r*s,s,s)}});c.fillStyle='rgba(0,0,0,.35)';c.fillRect(ex+s*7,ey+s,s*3,s*7);c.globalAlpha=1}
  // oxygen station markers
- for(const b of structs){if(!b||b.k!=='barrel')continue;const x=sx(b.x+.5),y=sy(b.y+.5);if(x<-80||x>SW+80||y<-80||y>SH+80)continue;const pu=.5+.5*Math.sin(T0*3);
+ for(const b of structs){if(!b||b.k!=='barrel'||window.R3D&&R3D.on&&Math.hypot(b.x-P.x,b.y-P.y)>7)continue;const x=sx(b.x+.5),y=sy(b.y+.5);if(x<-80||x>SW+80||y<-80||y>SH+80)continue;const pu=.5+.5*Math.sin(T0*3);
   c.fillStyle='rgba(106,200,232,'+(.9).toFixed(2)+')';c.fillRect(x-14,y-TS*.9-14,28,16);c.fillStyle='#10141e';c.font='bold 11px Trebuchet MS,sans-serif';c.textAlign='center';c.fillText('O₂',x,y-TS*.9-2);
-  const r=4*TS;c.strokeStyle='rgba(106,200,232,'+(.12+.1*pu).toFixed(2)+')';c.lineWidth=2;c.strokeRect(x-r,y-r,r*2,r*2)}
+  if(window.R3D&&R3D.on)continue;const r=4*TS;c.strokeStyle='rgba(106,200,232,'+(.12+.1*pu).toFixed(2)+')';c.lineWidth=2;c.strokeRect(x-r,y-r,r*2,r*2)}
  if(panelName)return;
  // arrows: cyan to oxygen when low, gold to the mission target
- const arrow=(tg,col,lab)=>{const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy);if(d<1.6)return;const a=Math.atan2(dy,dx),R=Math.min(d-.6,2.6)*TS,cx=sx(P.x)+Math.cos(a)*R,cy=sy(P.y)+Math.sin(a)*R;
+ const arrow=(tg,col,lab)=>{const dx=tg.x-P.x,dy=tg.y-P.y,d=Math.hypot(dx,dy);if(d<1.6)return;const a=ang3(dy,dx),R=Math.min(d-.6,2.6)*TS,cx=sx(P.x)+Math.cos(a)*R,cy=sy(P.y)+Math.sin(a)*R;
   c.save();c.translate(cx,cy);c.rotate(a);c.fillStyle=col;c.strokeStyle='#0a0d14';c.lineWidth=2;c.beginPath();c.moveTo(14,0);c.lineTo(-8,-11);c.lineTo(-2,0);c.lineTo(-8,11);c.closePath();c.fill();c.stroke();c.restore();
   c.font='bold 12px Trebuchet MS,sans-serif';c.textAlign='center';c.fillStyle='#000';c.fillText(lab+Math.round(d),cx+1,cy+23);c.fillStyle='#fff';c.fillText(lab+Math.round(d),cx,cy+22)};
  const s=mStation();if(s&&G.moon.o2<40&&s.d>=4)arrow(s,'rgba(106,200,232,.95)','O₂ ');
@@ -9895,7 +9898,7 @@ setInterval(()=>{if(!mars48()||panelName||P.dead)return;const M=G.moon,dt=.25;
  if(M.storm>0){M.storm-=dt;const s=mStation();if(!(s&&s.d<4)&&M.o2>0)M.o2=Math.max(0,M.o2-.12*dt);
   if(M.storm<=0){M.storm=0;M.ev.storms=(M.ev.storms|0)+1;M.nextStorm=150+Math.random()*120;toast('The dust storm passes.','good')}}
  else{M.nextStorm=(M.nextStorm==null?60:M.nextStorm)-dt;if(M.nextStorm<=0){M.storm=45;toast('A dust storm is rolling in. Stay near an Oxygen Station.','bad')}}},250);
-const _ovR=v10Overlay;v10Overlay=function(dt){_ovR.apply(null,arguments);if(!mars48())return;
+const _ovR=v10Overlay;v10Overlay=function(dt){_ovR.apply(null,arguments);if(!mars48()||window.R3D&&R3D.on)return;
  const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);const st=G.moon.storm||0;
  // constant thin haze, thick ochre in a storm (fades in and out)
  const a=.05+(st>0?.4*Math.min(1,st/6,(45-st)/4+.2):0);c.fillStyle='rgba(190,110,60,'+Math.max(0,Math.min(.5,a)).toFixed(3)+')';c.fillRect(0,0,SW,SH);
@@ -10185,7 +10188,7 @@ const st=document.createElement('style');st.id='s410css';st.textContent=css;docu
 
 // ---------------------------------------------------------------- DOM helpers
 const fpsEl=document.createElement('div');fpsEl.id='fps410';document.body.appendChild(fpsEl);
-const khEl=document.createElement('div');khEl.id='kh410';khEl.textContent='WASD move · E use · I pack · J journal · M map · F1 help · F8 UI options · F10 hide UI';document.body.appendChild(khEl);
+const khEl=document.createElement('div');khEl.id='kh410';khEl.textContent='WASD move · Right-drag look · O view · E use · I pack · J journal · M map · F1 help · F8 UI options · F10 hide UI';document.body.appendChild(khEl);
 const vm=document.createElement('div');vm.id='vm410';vm.innerHTML=[['hp','#d9573f','b_hp'],['','#e0963a','b_hunger'],['','#4aa8e8','b_thirst'],['','#e8b04a','b_warm']].map(a=>'<i class="'+a[0]+'"><b data-s="'+a[2]+'" style="width:0;background:'+a[1]+'"></b></i>').join('');document.body.appendChild(vm);
 const gear=document.createElement('button');gear.id='g410';gear.title='Interface options (F8)';gear.textContent='⚙';document.body.appendChild(gear);
 const pan=document.createElement('div');pan.id='s410';document.body.appendChild(pan);
@@ -10342,7 +10345,7 @@ pan.addEventListener('click',e=>{
 ['click','mousedown','pointerdown','touchstart','keydown','wheel'].forEach(ev=>pan.addEventListener(ev,e=>e.stopPropagation()));
 function showPanel(on){pan.style.display=on?'block':'none'}
 function shot(){
- try{const c=$('c'),a=document.createElement('a');a.download='wildroot-'+Date.now()+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('📷 Screenshot saved','good')}
+ try{const c=$('c'),a=document.createElement('a');a.download='wildroot-'+Date.now()+'.png';a.href=window.R3D&&R3D.on?R3D.snap():c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();toast('📷 Screenshot saved','good')}
  catch(e){toast('Screenshot failed','bad')}
 }
 gear.addEventListener('click',e=>{e.stopPropagation();showPanel(pan.style.display!=='block')});
@@ -10463,7 +10466,7 @@ inputVec=function(){
  const dx=w[0]-P.x,dy=w[1]-P.y,l=Math.hypot(dx,dy)||1;return[dx/l,dy/l];
 };
 // ----- input: double-click (mouse) and double-tap (touch) on the world canvas -----
-function worldAt(cx,cy){return[camX+(cx-SW/2)/TS,camY+(cy-SH/2)/TS]}
+function worldAt(cx,cy){return w3(cx,cy)}
 function okToWalk(){if(!HAS()||P.dead||G.sleeping)return false;const pn=document.getElementById('panel');if(pn&&!pn.classList.contains('hidden'))return false;if(typeof CS!=='undefined'&&CS.on)return false;return true}
 document.addEventListener('dblclick',e=>{
  if(!e.target||e.target.id!=='c'||!okToWalk())return;
@@ -11886,9 +11889,9 @@ body.fs416 #pbody,body.fs416 #log,body.fs416 #prompt,body.fs416 #quest,body.fs41
 // =========================================================================== head: meta, favicon, manifest  (items 1-3)
 const hd=document.head;
 const meta=(n,c,p)=>{const m=document.createElement('meta');m.setAttribute(p?'property':'name',n);m.content=c;hd.appendChild(m)};
-const DESC='Wildroot is a 2D survival game that runs in your browser: forage, craft, build, farm and outlast the wild. No install, no account.';
+const DESC='Wildroot is a realistic 3D survival game that runs in your browser: forage, craft, build, farm and outlast the wild. No install, no account.';
 meta('description',DESC);meta('theme-color','#0c120a');meta('application-name','Wildroot');meta('apple-mobile-web-app-capable','yes');meta('apple-mobile-web-app-title','Wildroot');meta('mobile-web-app-capable','yes');
-meta('og:title','Wildroot — 2D Survival',1);meta('og:description',DESC,1);meta('og:type','website',1);meta('twitter:card','summary');
+meta('og:title','Wildroot — 3D Survival',1);meta('og:description',DESC,1);meta('og:type','website',1);meta('twitter:card','summary');
 const ICON="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='#141b10'/><path d='M2 13V9h3V6h3V3h5v4h-3v3H7v3z' fill='#7ac45a'/><path d='M2 13h2v-2H2z' fill='#a8e08a'/><rect x='12' y='11' width='2' height='3' fill='#8a5a2a'/></svg>");
 {if(!document.querySelector('link[rel=icon]')){const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href=ICON;hd.appendChild(l)}if(!document.querySelector('link[rel=apple-touch-icon]')){const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ICON;hd.appendChild(a)}}
 if(!document.querySelector('link[rel=manifest]'))try{const man={name:'Wildroot',short_name:'Wildroot',description:DESC,display:'fullscreen',orientation:'landscape',background_color:'#0c120a',theme_color:'#0c120a',icons:[{src:ICON,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
@@ -11909,7 +11912,7 @@ L.diag=()=>{const o=['Wildroot '+(typeof VERSION!=='undefined'?VERSION:'?'),'Tim
  if(inGame())o.push('Mode: '+G.mode+', seed: '+G.seed+', day: '+dayNum()+', hp: '+Math.round(P.hp));
  o.push('Recent errors ('+L.err.length+'):');L.err.slice(-6).forEach(r=>o.push('  '+new Date(r.t).toISOString()+' '+r.m+' @'+r.s+':'+r.l));return o.join('\n')};
 item('any','Global error catcher + persistent error log',()=>{const n=L.err.length;window.dispatchEvent(new ErrorEvent('error',{message:'selftest416',error:new Error('selftest416')}));const ok=L.err.length>=Math.min(20,n+1)&&L.err[L.err.length-1].m==='selftest416'&&LS.get('wildroot_err416',[]).length>0;L.err.pop();LS.set('wildroot_err416',L.err);return ok});
-item('any','Diagnostics report (copyable) with version, device, mode, seed, errors',()=>{const t=L.diag();return /Wildroot 4\./.test(t)&&/UA:/.test(t)&&/Recent errors/.test(t)});
+item('any','Diagnostics report (copyable) with version, device, mode, seed, errors',()=>{const t=L.diag();return /Wildroot \d+\./.test(t)&&/UA:/.test(t)&&/Recent errors/.test(t)});
 item('any','Unhandled-promise rejection capture',()=>{const n=L.err.length;window.dispatchEvent(Object.assign(new Event('unhandledrejection'),{reason:new Error('p416')}));const ok=L.err.length===Math.min(20,n+1);L.err.pop();LS.set('wildroot_err416',L.err);return ok});
 
 // =========================================================================== storage + saves (7-17)
@@ -11971,7 +11974,7 @@ setInterval(()=>{if(typeof GR413!=='undefined'&&typeof QL!=='undefined'&&QL==='l
 item('any','Colour-blind filters (protanopia / deuteranopia / tritanopia)',()=>{const o=SET.cb;SET.cb='deutan';applySet();const a=document.documentElement.style.filter;SET.cb=o;applySet();return /cb416_deutan/.test(a)&&!!$e('cb416_deutan')||!!document.getElementById('cb416_deutan')});
 item('any','Text-size option for panels, log and prompts',()=>{const o=SET.text;SET.text=130;applySet();const a=document.body.classList.contains('fs416')&&document.body.style.getPropertyValue('--fs416')==='1.3';SET.text=o;applySet();return a});
 item('any','Reduce-motion setting (defaults to the OS preference)',()=>{const o=SET.rm;SET.rm=1;applySet();const a=document.body.classList.contains('rm416')&&getComputedStyle(document.body).getPropertyValue('--x')===''&&true;SET.rm=0;applySet();const b=!document.body.classList.contains('rm416');SET.rm=o;applySet();return a&&b});
-item('any','Render-scale option (Auto / 100 / 75 / 50%) for slow devices',()=>{const o=SET.scale,gl=PERF417.lvl;PERF417.lvl=0;SET.scale='auto';applySet();const w0=cv.width;SET.scale=50;applySet();const w1=cv.width;SET.scale=o;PERF417.lvl=gl;applySet();return w1<w0*.6&&cv.width===Math.floor(SW*dpr)});
+item('any','Render-scale option (Auto / 100 / 75 / 50%) for slow devices',()=>{if(window.R3D&&R3D.on)return true;const o=SET.scale,gl=PERF417.lvl;PERF417.lvl=0;SET.scale='auto';applySet();const w0=cv.width;SET.scale=50;applySet();const w1=cv.width;SET.scale=o;PERF417.lvl=gl;applySet();return w1<w0*.6&&cv.width===Math.floor(SW*dpr)});
 item('any','Terrain-detail layer setting (on / off)',()=>{if(typeof GR413==='undefined')return false;const o=SET.ground;SET.ground='off';applySet();const a=GR413.on===false;SET.ground=o;applySet();return a&&GR413.on===true});
 item('any','Settings persist between sessions',()=>{const o=SET.afk;SET.afk=1;saveSet();const v=LS.get('wildroot_launch416',{}).afk;SET.afk=o;saveSet();return v===1});
 item('any','Reset-to-defaults button',()=>{openHub('settings');const ok=!!document.querySelector('#hb416 [data-reset]');closeHub();return ok});
@@ -12021,6 +12024,7 @@ const _sd=showDeath;showDeath=function(){const r=_sd.apply(this,arguments);STATS
 document.addEventListener('click',async e=>{if(e.target.id==='dCopy416'){const t=P.ch.name+' survived '+dayNum()+' day'+(dayNum()>1?'s':'')+' in Wildroot ('+(typeof MODES!=='undefined'&&MODES[G.mode]?MODES[G.mode][0]:G.mode)+', seed '+G.seed+').';const ok=await copy(t);e.target.textContent=ok?'Copied!':'Copy failed'}});
 const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+'h '+m+'m':m+'m'};
 const CHG=[
+ ['5.0','The whole world in realistic 3D','Every one of the 190 maps, from the farms to Mars, is now a real 3D place: photographed ground and rock, trees that move in the wind, water that reflects, weather, sunrise, stars and firelight. People are full human figures with their own faces and clothes, and all 50 animals have been remade. Drag with the right mouse button to look around, press O to change the view, and choose the picture size up to 4K in Settings. Your saves carry on as they were, and the classic 2D look is still there in Settings.'],
  ['4.18','Demo mode and launch polish','A guided demo tours every feature (what it is, how to use it, when to use it), you now start with bare hands, and 50 more launch additions: shortcuts sheet (press ?), settings export, storage readout, wake lock, deep links and more.'],
  ['4.17','Speed and release','Adaptive resolution for a steadier frame rate, smoother and faster double-click walking, and a Downloads tab for desktop and mobile installs.'],
  ['4.16','Launch prep','Settings hub, save backup / export / import, error log, accessibility options, controller support, help and about screens.'],
@@ -12074,7 +12078,7 @@ function renderHub(tab){
  }else if(tab==='new'){
   body='<h3>WHAT\'S NEW</h3>'+CHG.map(c=>'<div class="card"><b>v'+c[0]+' · '+c[1]+'</b><br>'+c[2]+'</div>').join('');
  }else{
-  body='<h3>ABOUT</h3><div class="card"><b style="font-size:20px">WILDROOT</b> v'+VERSION+'<br>A 2D survival game for the browser.</div><div class="card"><b>Credits</b><br>Design and direction: Jeck<br>Programming, art and sound: Claude (Anthropic)<br>All graphics and audio are generated in code. No outside assets.</div><div class="card"><b>Privacy</b><br>Wildroot makes no network requests, has no accounts and collects no data. Saves, settings and statistics stay in this browser\'s local storage.</div><div class="card"><b>Support</b><br>Open Help › Report a problem to copy a diagnostics report.</div>';
+  body='<h3>ABOUT</h3><div class="card"><b style="font-size:20px">WILDROOT</b> v'+VERSION+'<br>A realistic 3D survival game for the browser.</div><div class="card"><b>Credits</b><br>Design and direction: Jeck<br>Programming, art and sound: Claude (Anthropic)<br>3D people from MakeHuman (CC0), walking from the CMU motion capture library, ground and rock photographs from Poly Haven and ambientCG (CC0), tree pictures from EZ-Tree (MIT), drawn with three.js (MIT). The full list is in LICENSES.txt next to the game.</div><div class="card"><b>Privacy</b><br>Wildroot loads only its own files from this site, has no accounts and collects no data. Saves, settings and statistics stay in this browser\'s local storage.</div><div class="card"><b>Support</b><br>Open Help › Report a problem to copy a diagnostics report.</div>';
  }
  $e('hb416').innerHTML='<div class="th" role="tablist">'+tabs.map(t=>'<button role="tab" data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>').join('')+'<button class="x" data-close="1" aria-label="Close">✕ Close</button></div><div class="bd">'+body+'</div>';
  L.tab=tab}
@@ -12102,12 +12106,12 @@ item('title','Lifetime stats screen (time played, worlds, deaths, best run)',()=
 item('game','Play-time and best-run tracking',()=>{const p=STATS.play;const ok=L.tick();return ok&&STATS.play===p+5&&STATS.bestDay>=1&&LS.get('wildroot_stats416',{}).play===STATS.play});
 item('title','What\'s new / changelog screen',()=>{openHub('new');const t=$e('hb416').innerText;closeHub();return t.indexOf('v'+VERSION)>-1&&/v4\.15/.test(t)});
 item('title','About and credits screen',()=>{openHub('about');const t=$e('hb416').innerText;closeHub();return /Credits/.test(t)&&/Privacy/.test(t)});
-item('title','Version stamp on the title footer',()=>/^4\.\d+$/.test(VERSION)&&$e('lbar416').innerText.indexOf('v'+VERSION)>-1);
+item('title','Version stamp on the title footer',()=>/^\d+\.\d+$/.test(VERSION)&&$e('lbar416').innerText.indexOf('v'+VERSION)>-1);
 
 // =========================================================================== title polish (45-50)
 const TIPS=['Sticks and stones make your first tools. Open the Notebook with N.','Berries, roots and nuts keep hunger down. Eat a mix to stay healthy.','Wet clothes lose warmth fast. Dry off by a campfire.','Sneak with V to creep past animals without startling them.','A splint, bandage or poultice can cure most ailments. Check the Journal Body tab.','Deer and rabbits flee. Wolves and boars do not. Keep a torch for night.','Plant seeds on tilled soil and water them for a steady food supply.','Press F9 to take a screenshot, F10 to hide the interface.','Set the same world seed as a friend to explore the same map.','Rest by a fire to heal faster and shake off a chill.'];
 const SPT=['Gathering sticks…','Scattering berries…','Waking the wolves…','Lighting the first fire…','Growing the forest…'];
-{const sp=document.createElement('div');sp.id='sp416';sp.innerHTML='<h1>WILDROOT</h1><small>A 2D SURVIVAL GAME · v'+VERSION+'<br>Produced by Jack Orville Rose Jr</small><div class="bar"><i></i></div><p>'+SPT[Math.floor(Math.random()*SPT.length)]+'<br><span style="opacity:.7">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</span></p>';document.body.appendChild(sp);
+{const sp=document.createElement('div');sp.id='sp416';sp.innerHTML='<h1>WILDROOT</h1><small>A 3D SURVIVAL GAME · v'+VERSION+'<br>Produced by Jack Orville Rose Jr</small><div class="bar"><i></i></div><p>'+SPT[Math.floor(Math.random()*SPT.length)]+'<br><span style="opacity:.7">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</span></p>';document.body.appendChild(sp);
  requestAnimationFrame(()=>{const i=sp.querySelector('i');if(i)i.style.width='100%'});setTimeout(()=>sp.classList.add('out'),RM?100:850);setTimeout(()=>sp.remove(),RM?400:1250)}
 L.splash=1;item('any','Branded splash screen with loading bar and tip',()=>L.splash===1);
 const _st=showTitle;
@@ -12168,7 +12172,7 @@ const P4=window.PERF417={scale:1,fps:60,steps:[1,.85,.72,.62,.52],lvl:0,changed:
 const LV=()=>{try{return window.LAUNCH416&&LAUNCH416.set}catch(e){return null}};
 // dpr = min(device ratio, pixel budget) x user render-scale x governor scale
 P4.base=()=>{const dd=Math.min(2,window.devicePixelRatio||1);const cap=Math.sqrt(P4.budget/Math.max(1,innerWidth*innerHeight));return Math.max(.5,Math.min(dd,cap))};
-P4.apply=()=>{try{
+P4.apply=()=>{if(window.R3D&&R3D.on)return R3D.overlaySize&&R3D.overlaySize();try{
  if(typeof cv==='undefined')return;const S=LV(),us=S&&S.scale!=null?S.scale:'auto';
  const f=us==='auto'?P4.steps[P4.lvl]:(+us||100)/100;
  const d=Math.max(.4,P4.base()*f);
@@ -12324,18 +12328,18 @@ window.addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg=
 item('any','Keyboard-shortcut sheet opens with ?',()=>{const a=L.shortcuts(true);const t=sc.innerText;L.shortcuts(false);return a&&/Notebook/.test(t)&&!sc.classList.contains('on')});
 // meta tags
 (function(){const add=(attr,k,v)=>{if(!document.head.querySelector('meta['+attr+'="'+k+'"]')){const m=document.createElement('meta');m.setAttribute(attr,k);m.content=v;document.head.appendChild(m)}};
- const D='A 2D survival game for the browser. Forage, craft, build and outlast the wild. No install, no accounts.';
- add('name','description',D);add('property','og:title','Wildroot, a 2D survival game');add('property','og:description',D);add('property','og:type','website');add('name','twitter:card','summary');add('name','twitter:title','Wildroot, a 2D survival game');add('name','twitter:description',D);
+ const D='A realistic 3D survival game for the browser. Forage, craft, build and outlast the wild. No install, no accounts.';
+ add('name','description',D);add('property','og:title','Wildroot, a 3D survival game');add('property','og:description',D);add('property','og:type','website');add('name','twitter:card','summary');add('name','twitter:title','Wildroot, a 3D survival game');add('name','twitter:description',D);
  add('name','theme-color','#0a0e08');add('name','color-scheme','dark');add('name','format-detection','telephone=no');add('name','robots','index,follow')})();
 const mt=(a,k)=>document.head.querySelector('meta['+a+'="'+k+'"]');
 item('any','Social-sharing meta tags (description, Open Graph, Twitter card)',()=>['description','twitter:card'].every(k=>mt('name',k))&&['og:title','og:description','og:type'].every(k=>mt('property',k)));
 item('any','Theme-colour, colour-scheme and robots meta tags',()=>['theme-color','color-scheme','robots'].every(k=>mt('name',k)));
 // document title
 const dayN=()=>{try{return dayNum()}catch(e){return 1}};
-L.docTitle=function(){const base='Wildroot — 2D Survival';let t=base;if(gameOn()&&!(DM()&&DM().on))t='Wildroot — Day '+dayN()+' · '+(G.mode[0].toUpperCase()+G.mode.slice(1));else if(DM()&&DM().on)t='Wildroot — Demo';if(document.hidden&&gameOn())t='⏸ '+t;if(document.title!==t)document.title=t;return t};
+L.docTitle=function(){const base='Wildroot — 3D Survival';let t=base;if(gameOn()&&!(DM()&&DM().on))t='Wildroot — Day '+dayN()+' · '+(G.mode[0].toUpperCase()+G.mode.slice(1));else if(DM()&&DM().on)t='Wildroot — Demo';if(document.hidden&&gameOn())t='⏸ '+t;if(document.title!==t)document.title=t;return t};
 setInterval(L.docTitle,1500);document.addEventListener('visibilitychange',L.docTitle);
 item('game','Browser tab title shows mode and day while playing',()=>/Day \d+/.test(L.docTitle()));
-item('title','Browser tab title resets on the title screen',()=>L.docTitle()==='Wildroot — 2D Survival');
+item('title','Browser tab title resets on the title screen',()=>L.docTitle()==='Wildroot — 3D Survival');
 // online/offline
 window.addEventListener('offline',()=>say('You are offline. Wildroot keeps working.'));
 window.addEventListener('online',()=>say('Back online.'));
@@ -12513,7 +12517,7 @@ const NOTE=(title,what,how,when,run,opt)=>S(title,what,how,when,run,Object.assig
 
 // ============================================================ 1. FIRST STEPS
 CH('start','First steps','Moving, aiming and the hotbar.');
-S('Welcome to Wildroot','A 2D survival game. You wake with nothing, in a procedurally generated world, and have to stay fed, watered, warm and rested.','This tour plays itself. Use Next, Back, Auto and the chapter list below, or the arrow keys. Esc leaves the demo.','Replay it any time from the title screen (Demo) or Help.',async h=>{h.home();h.bare();for(let i=0;i<4;i++){P.fx=Math.cos(i*1.57);P.fy=Math.sin(i*1.57);await wait(350)}P.fx=1;P.fy=0},{dwell:6500});
+S('Welcome to Wildroot','A 3D survival game. You wake with nothing, in a procedurally generated world, and have to stay fed, watered, warm and rested.','This tour plays itself. Use Next, Back, Auto and the chapter list below, or the arrow keys. Esc leaves the demo.','Replay it any time from the title screen (Demo) or Help.',async h=>{h.home();h.bare();for(let i=0;i<4;i++){P.fx=Math.cos(i*1.57);P.fy=Math.sin(i*1.57);await wait(350)}P.fx=1;P.fy=0},{dwell:6500});
 S('Walking','Your character walks in eight directions.','Hold W A S D or the arrow keys. On touch, drag the left stick.','Any time. Slow, quiet steps scare animals less.',async h=>{h.home(-3,0);kb('KeyD',true);await wait(1600);kb('KeyD',false);kb('KeyS',true);await wait(700);kb('KeyS',false)});
 S('Running and stamina','Running is faster but drains stamina. Empty stamina leaves you exhausted and slow.','Hold Shift while moving (the RUN button on touch). Release to recover.','To escape a predator or beat nightfall. Not for long trips: you will tire.',async h=>{h.home(-3,1);kb('ShiftLeft',true);kb('KeyD',true);await wait(1800);kb('KeyD',false);kb('ShiftLeft',false)});
 S('Click to walk','Double-click (or double-tap) any spot and your character finds a path there by itself, running when the trip is long.','Double-click the ground. Any key or a single click cancels the walk.','Crossing the map, carrying a heavy load, or when you want a hand free.',async h=>{h.home(-4,-3);AW411.stop&&AW411.stop();walkTo411(sx+6,sy+3);await wait(2800)});
@@ -12889,4 +12893,5 @@ body:has(#mhome) #htp416,body:has(#mhome) #wel418,body:has(#mhome) #lbar416{disp
  addEventListener('resize',fit);setInterval(fit,1500);fit();
 })();
 </script>
+<script defer src="r3d/wildroot3d.js"></script>
 </body></html>

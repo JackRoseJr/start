@@ -10626,7 +10626,7 @@
       "id": "wildroot",
       "title": "Wildroot",
       "path": "games/wildroot/index.html",
-      "tagline": "2D survival with a long story, a sandbox and a quiet farming mode.",
+      "tagline": "Realistic 3D survival across 190 lands, with a long story, a sandbox and a quiet farming mode.",
       "kind": "game",
       "categories": [
         "Survival and horror"
@@ -10638,13 +10638,17 @@
         "sandbox",
         "farming",
         "jungle",
-        "island"
+        "island",
+        "3D",
+        "realistic",
+        "Mars",
+        "Moon"
       ],
       "genres": [
         "Survival",
         "Crafting"
       ],
-      "version": "4.10",
+      "version": "5.0",
       "added": "2026-12-24",
       "input": [
         "Keyboard",
@@ -10661,13 +10665,36 @@
       "shots": [
         [
           "games/wildroot/art/shot1.jpg",
-          "Choose a mode"
+          "Night falls by the river"
+        ],
+        [
+          "games/wildroot/art/shot2.jpg",
+          "Lagoon Atoll"
+        ],
+        [
+          "games/wildroot/art/shot3.jpg",
+          "Geese by the farm creek"
+        ],
+        [
+          "games/wildroot/art/shot4.jpg",
+          "A walk on Mars"
+        ],
+        [
+          "games/wildroot/art/shot5.jpg",
+          "A warm fire in the Arctic"
+        ],
+        [
+          "games/wildroot/art/shot6.jpg",
+          "Mist and rain on the jungle shore"
         ]
       ],
       "about": [
-        "Washed ashore after a storm, you follow the story from first fire to rescue. Or skip the story and survive, build freely, or just farm."
+        "Washed ashore after a storm, you follow the story from first fire to rescue. Or skip the story and survive, build freely, or just farm.",
+        "Version 5 turns all 190 maps into real 3D places, from farm valleys and jungles to the Arctic, the Moon and Mars. The people are full human figures, all 50 kinds of animals have been remade, and the picture goes up to 4K. Old saves carry on, and the classic 2D look is one setting away."
       ],
       "features": [
+        "Realistic 3D, up to 4K",
+        "190 maps, from farms to Mars",
         "27-chapter story",
         "Survival, sandbox and farming modes",
         "Crafting",
@@ -10679,6 +10706,16 @@
           "Move, run",
           "Left stick",
           "WASD, Shift"
+        ],
+        [
+          "Look around",
+          "Right stick",
+          "Drag with the right mouse button, or [ and ]"
+        ],
+        [
+          "Change the view",
+          "R3",
+          "O"
         ],
         [
           "Use what you hold",
@@ -10702,7 +10739,7 @@
         ]
       ],
       "credits": "Produced by Jack Orville Rose Jr.",
-      "readme": "2D survival with a long story, a sandbox and a quiet farming mode"
+      "readme": "Realistic 3D survival across 190 lands, with a long story, a sandbox and a quiet farming mode"
     },
     {
       "id": "liberty-95",

@@ -1,7 +1,7 @@
 {
   "name": "Wildroot",
   "short_name": "Wildroot",
-  "description": "A 2D survival game: forage, craft, build, farm and outlast the wild.",
+  "description": "A realistic 3D survival game: forage, craft, build, farm and outlast the wild.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
