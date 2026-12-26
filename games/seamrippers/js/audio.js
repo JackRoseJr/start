@@ -72,6 +72,7 @@ export class Sound{
     if(k==='grab')this.nz(t,.07,.22,'lowpass',1100,.7);
     if(k==='grind'){this.nz(t,.14,.5,'bandpass',2900,3);this.tone(a==='wood'?230:1150,t,.12,.16,'square',a==='wood'?170:980);}
     if(k==='bump')this.tone(95,t,.13,.4,'sine',50);
+    if(k==='clang'){for(const [f,g] of [[410,.12],[668,.09],[1130,.06],[1790,.035]])this.tone(f*(.97+Math.random()*.06),t,.55,g*(.5+a*.6),'triangle',f*.985);this.nz(t,.05,.2+.2*a,'bandpass',2600,2);}
     if(k==='thud'){this.nz(t,.14,.18+.3*a,'lowpass',420,.6);this.tone(88,t,.1,.22*a,'sine',46);}
     if(k==='snowland'){const v=Math.min(1,.15+a*.05);this.nz(t,.22,v*.55,'lowpass',620,.5);this.nz(t+.01,.3,v*.22,'bandpass',2100,.5);this.tone(86,t,.13,v*.4,'sine',44);}
     if(k==='puff'){this.nz(t,.55,.42,'bandpass',620,.5);this.nz(t+.03,.4,.2,'highpass',2200,.5);this.tone(150,t,.32,.16,'triangle',430);}
