@@ -40,3 +40,5 @@ const btn=(t,c='b')=>{const b=document.createElement('button');b.className=c;b.t
 document.querySelector('#pause [data-go=help]').before(btn('Moves'));document.querySelector('#menu [data-go=help]').before(btn('Moves'));
 const B0=UI.bio;UI.bio=function(l){B0.call(this,l);const b=btn('See all moves');b.style.cssText='margin-top:8px;min-height:36px;padding:4px 14px;font-size:16px;pointer-events:auto';document.querySelector('#bio').append(b)};
 }
+/* ---------- a way back when it was opened from Seamrippers ---------- */
+{let back=null;try{back=sessionStorage.getItem('seam-back')}catch(e){}const inside=parent!==window&&window.name==='seam';if(inside||back){const b=document.createElement('button');b.className='b';b.textContent='Back to Seamrippers';b.onclick=e=>{e.stopPropagation();Snd.ui('back');if(inside)parent.postMessage({type:'seam:back'},'*');else location.href=back};document.querySelector('#menu').append(b)}}

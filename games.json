@@ -395,7 +395,7 @@
       "manual": "manuals/books/seamrippers.txt",
       "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
       "exit": "own",
-      "tagline": "Eight plush games in one box: four on skateboards, three on snow and a downhill street race. Stuffed animals, giant places and a lot of loose stuffing.",
+      "tagline": "Nine plush games in one box: four on skateboards, three on snow, a downhill street race and a wrestling ring. Stuffed animals, giant places and a lot of loose stuffing.",
       "kind": "game",
       "categories": [
         "Arcade and collections",
@@ -465,7 +465,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "10.4",
+      "version": "11.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -539,11 +539,12 @@
         "The fifth game, Fresh Fluff, swaps wheels for snow. Six slopes, a clock to beat, checkpoints, tricks off every jump and a ghost of your best run.",
         "The sixth, Cold Paws, is a winter tour for eight riders. Each of eight rounds opens with a big jump or a half pipe, and where you finish there is where you start the race. Points add up to a podium.",
         "The seventh, Peak Season, has five mountains and a six-event tournament on each: boarder cross, slopestyle, half pipe, big air, slalom and downhill. String tricks into combos, shove your rivals, and spend a meter of puff on a burst of speed.",
-        "The eighth, Loose Wheels, is a downhill street race for eight on skateboards, roller skates and scooters. Six streets run from a harbour to a castle. Ride through hoops, shove whoever is beside you, and spend your winnings in the workshop."
+        "The eighth, Loose Wheels, is a downhill street race for eight on skateboards, roller skates and scooters. Six streets run from a harbour to a castle. Ride through hoops, shove whoever is beside you, and spend your winnings in the workshop.",
+        "The ninth is Plush Bedlam '99, a wrestling game with the same toys and 170 more. It opens from the title screen."
       ],
       "features": [
         "Twelve plush riders with real-looking fur",
-        "Eight games, chosen on the title screen",
+        "Nine games, chosen on the title screen",
         "Thirty-three places, twelve of them competitions",
         "186 goals, twenty-nine boards and two hidden riders",
         "Dreams that change while you skate them",
@@ -8387,7 +8388,7 @@
         "Wrestling",
         "Fighting"
       ],
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-26",
       "input": [
         "Keyboard and mouse",

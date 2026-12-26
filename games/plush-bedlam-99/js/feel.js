@@ -1,7 +1,7 @@
 /* Feel: weight, contact and follow-through, laid over every strike, throw, hold and fall in the game. */
 'use strict';
 (()=>{
-const Q={pose:Game.pose,pair:Game.pairStep,react:Game.react,impact:Game.impact,collide:Game.collide,unpair:Game.unpair,bodyHit:Game.bodyHit,strike:Game.strike},A0=new V3(),A1=new V3(),A2=new V3(),OV=new V3();
+const Q={pose:Game.pose,pair:Game.pairStep,react:Game.react,impact:Game.impact,collide:Game.collide,unpair:Game.unpair,bodyHit:Game.bodyHit,strike:Game.strike},A0=new V3(),A1=new V3(),A2=new V3(),A3=new V3(),A4=new V3(),OV=new V3();
 const FALLS=new Set(['fallB','flip','spin','gutfall','stagger','crash','hitby','timber','sitfall','twistfall','stumblefall','kneefall','insideout','corkscrew','reelback']),nameOf=c=>{if(!nameOf.m){nameOf.m=new Map();for(const k in CL)nameOf.m.set(CL[k],k)}return nameOf.m.get(c)};
 const calm=w=>w.pair||w.lying||w.air!=null||w.show;
 /* who is close enough to touch */
@@ -30,7 +30,8 @@ Object.assign(Game,{
   if(v.pair!==p||m.over){return}
   /* two trunks cannot share one space */
   const o=p.sv||(p.sv=new V3()),low=gv.st.P.y-p.O.y-o.y*(p.sw?0:1)<.34*s,want=OV;/* arms that cannot quite reach pull the two together */const rc=p.rc||(p.rc=new V3()),M=ga.miss;if(M){A1.set(0,0,0);let n=0;for(const q of M)if(q.lengthSq()>1e-5){A1.add(q);n++}if(n)A1.divideScalar(n);rc.multiplyScalar(Math.exp(-(n?1.2:6)*dt)).addScaledVector(A1,-Math.min(1,14*dt)).clampLength(0,.30*s);if(p.prop&&p.t>p.it-.3)rc.multiplyScalar(.8);}CT.apart(gv,ga,A0.copy(o),want,low?A2.copy(rc).setY(0):rc);if(p.prop&&p.t>p.it-.35)want.multiplyScalar(.25);if(low&&want.y<0)want.y=0;const e=1-Math.exp(-(want.lengthSq()>o.lengthSq()?30:9)*dt);
-  if(low&&ga.st.P.y-p.O.y>.0){/* somebody lying down stays on the mat; whoever is on top rides on them */const up=clamp(-0+Math.hypot(want.x,want.z)*.35+Math.max(0,want.y),0,.16*s);o.x=lerp(o.x,want.x*.55,e);o.z=lerp(o.z,want.z*.55,e);o.y=lerp(o.y,0,e);const q=ga.off||(ga.off=new V3());q.x=lerp(q.x,-want.x*.45,e);q.z=lerp(q.z,-want.z*.45,e);q.y=lerp(q.y,up*(ga.st.P.y-p.O.y<.55*s?1:0),e)}
+  if(ga.pl&&low&&!p.prop){/* toys are thick: whoever is on top rides on the one underneath, and nobody sinks in */const q=ga.off||(ga.off=new V3()),w=CT.apart(ga,gv,A3.copy(q),A4,null),e2=1-Math.exp(-(w.lengthSq()>q.lengthSq()?34:9)*dt);if(w.y<0)w.y=0;q.lerp(w,e2);o.lerp(A3.set(0,0,0),e)}
+  else if(low&&ga.st.P.y-p.O.y>.0){/* somebody lying down stays on the mat; whoever is on top rides on them */const up=clamp(-0+Math.hypot(want.x,want.z)*.35+Math.max(0,want.y),0,.16*s);o.x=lerp(o.x,want.x*.55,e);o.z=lerp(o.z,want.z*.55,e);o.y=lerp(o.y,0,e);const q=ga.off||(ga.off=new V3());q.x=lerp(q.x,-want.x*.45,e);q.z=lerp(q.z,-want.z*.45,e);q.y=lerp(q.y,up*(ga.st.P.y-p.O.y<.55*s?1:0),e)}
   else{o.lerp(want,e);if(ga.off){ga.off.multiplyScalar(Math.exp(-7*dt))}}
   gv.off=o},
  unpair(p){Q.unpair.call(this,p);for(const w of[p.a,p.v,p.b])if(w){w.rig.near=null;if(w.rig.off)w.rig.off=null}},
