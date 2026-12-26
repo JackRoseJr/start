@@ -1,9 +1,10 @@
 /* The Reflex & Focus shelf.  These games are about speed, so nothing here may slow a tap down: the page's own parts still take
    every tap, and whatever the game moves by itself (balls, markers, beams, cars) is put in its place again on every frame.
    Part of scenes.js (build.py puts it in there), so it shares its helpers. */
-var isR=' react whack aim stroop oddc nummem chimp typing tapspd mathsp schulte rhythm stack stopline mirror nback qcount anagram bigger dodge '.indexOf(' '+cur+' ')>=0&&typeof W.K_run==='function';
+var LETG=' wguess wmulti wjotto whang wwheel wcrypt wladder wpyr wboggle wbee wbuild wcount wbomb wchain wvowel wgap whid wspell wodd wsort wrecall wrain watoz walpha whalv ',isL=LETG.indexOf(' '+cur+' ')>=0&&typeof W.K_run==='function';
+var isR=isL||' react whack aim stroop oddc nummem chimp typing tapspd mathsp schulte rhythm stack stopline mirror nback qcount anagram bigger dodge '.indexOf(' '+cur+' ')>=0&&typeof W.K_run==='function';
 /* games that fill the table themselves, and the function that each of the moving games calls on every frame */
-var NOFIT={react:1,aim:1,stack:1,dodge:1},FASTR={aim:'place',rhythm:'tick',stopline:'tick',stack:'draw',dodge:'draw'},LIVE=999;
+var NOFIT={react:1,aim:1,stack:1,dodge:1,wrain:1},FASTR={wrain:'hudu',aim:'place',rhythm:'tick',stopline:'tick',stack:'draw',dodge:'draw'},LIVE=999;
 /* room above and below for frames that stand out past the page's own parts */
 var VM={schulte:58,chimp:38,oddc:58,stopline:62,nback:38,typing:32,qcount:58,tapspd:66,whack:30,mathsp:30,mirror:26};
 var BLK=[.016,.016,.019],CHROME=[.62,.63,.66],GO=[.012,.68,.10],IVORY=[.80,.73,.59];
@@ -40,7 +41,7 @@ var RSEL={
  bigger:[['#kmsg','margin-bottom:58px!important'],['#kmsg+div:has(#bb)','margin:-42px 0 58px!important'],['.big','color:#fff6e4;text-shadow:0 2px 3px rgba(0,0,0,.65)!important'],['#bb','background:linear-gradient(#ffe9a8,#ffb52e 45%,#c97a08)!important']],
  schulte:[['#kmsg:empty','margin:0!important']],oddc:[['#kmsg:empty','margin:0!important']],chimp:[['#kmsg:empty','margin:0!important']],whack:[['#kmsg:empty','margin:0!important']],
  stack:[['#cv','opacity:0!important']],dodge:[['#cv','opacity:0!important']]};
-function rcss(){var p='html.b3on.rm-reflex #table:not(#_a):not(#_b):not(#_c):not(#_d) ';return p+'img,'+p+'svg{visibility:hidden!important}'+p+'*:not(#nbar){transition:none!important;animation:none!important}'+(RSEL[cur]||[]).map(function(q){var c=/(^|;)color:([^;!]+)/.exec(q[1]);return q[0].split(',').map(function(s){return p+s}).join()+'{'+q[1].replace(/(^|;)((?:color|text-shadow|opacity|font-weight|border-bottom-color|letter-spacing|margin-top|padding-bottom):[^;!]+)(?=;|$)/g,'$1$2!important')+(c?';-webkit-text-fill-color:'+c[2]+'!important':'')+'}'}).join('')}
+function rcss(){var p='html.b3on.rm-'+(isL?'word':isC?'casino':'reflex')+' #table:not(#_a):not(#_b):not(#_c):not(#_d) ';return p+'img,'+p+'svg{visibility:hidden!important}'+p+'*:not(#nbar){transition:none!important;animation:none!important}'+(isL?LSEL:isC?CSEL:RSEL[cur]||[]).map(function(q){var c=/(^|;)color:([^;!]+)/.exec(q[1]);return q[0].split(',').map(function(s){return p+s}).join()+'{'+q[1].replace(/(^|;)((?:color|text-shadow|opacity|font-weight|border-bottom-color|letter-spacing|margin-top|padding-bottom):[^;!]+)(?=;|$)/g,'$1$2!important')+(c?';-webkit-text-fill-color:'+c[2]+'!important':'')+'}'}).join('')}
 
 /* ---- a box of electronics: one big lamp and a small display ---- */
 SC.react=function(){var z=one('#rz');if(!z)return;var u=M.min(B.w,B.h*.80)/6.4;scene(u,{g:'concrete',k:.42,fast:1});var w=B.w/U,h=B.h/U,H2=all('[data-s]');add('cab',{w:w-.42,d:h-.42,h:.20,R:.34,r:.07,m:19,c:[.030,.042,.052],s:.3});add('cat',{w:w-.62,d:h-.62,z:.198,h:.014,R:.26,r:.01,m:4,c:[.30,.32,.35],s:.6});screws('sc',0,0,w-1.12,h-1.12,.205,.26);
@@ -192,4 +193,4 @@ function hookR(){var f=FASTR[cur];function wrap(n,mk){var g=W[n];if(typeof g!=='
  if(cur==='chimp')wrap('tap',function(g){return function(e){var t=e.target.closest('[data-v]'),s=P.strikes,r=g.apply(this,arguments);if(live&&t&&P.strikes<s){mem.no=[].indexOf.call(t.parentNode?t.parentNode.children:[],t);mem.nt=performance.now();soon()}return r}});
  if(cur==='rhythm')wrap('tap',function(g){return function(){var J0=P.J.slice(),r=g.apply(this,arguments),now=performance.now();if(live){mem.dr={t:now,n:((mem.dr||{}).n||0)+1};for(var i=0;i<P.J.length;i++)if(J0[i]===null&&P.J[i]>0){var q=B.get('n'+i);mem.gt={t:now,g:P.J[i]};mem.fly={i:i,t:now,x:q?q.v.x:0,c:ST.mode==='off'?'#2f9be8':'#e0408f'}}build(1)}return r}})}
 function px0(e){var k=B.w/hr.width;return{x:B.wx((e.clientX-hr.left)*k),y:B.wy((e.clientY-hr.top)*k)}}
-function reflgo(){['Width','Height'].forEach(function(k){try{var g=Object.getOwnPropertyDescriptor(Element.prototype,'client'+k).get,t=$('table');Object.defineProperty(t,'client'+k,{configurable:true,get:function(){return live?M.round(g.call(t)*DZ):g.call(t)}})}catch(e){}});hookR()}
+function reflgo(){if(isL)wordgo();['Width','Height'].forEach(function(k){try{var g=Object.getOwnPropertyDescriptor(Element.prototype,'client'+k).get,t=$('table');Object.defineProperty(t,'client'+k,{configurable:true,get:function(){return live?M.round(g.call(t)*DZ):g.call(t)}})}catch(e){}});hookR()}

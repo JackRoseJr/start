@@ -5600,7 +5600,7 @@
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "3.8",
+      "version": "3.9",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
@@ -5608,6 +5608,13 @@
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot48.jpg", "Sudoku: the numbers you put down are solid blocks too"],
+        ["games/play-something/art/shot49.jpg", "Word Guess with letter tiles that turn over, and a real keyboard"],
+        ["games/play-something/art/shot50.jpg", "Hangman: every miss pops a balloon"],
+        ["games/play-something/art/shot51.jpg", "Phrase Wheel: a prize wheel with brass pegs"],
+        ["games/play-something/art/shot52.jpg", "Honey Words: a honeycomb of letters, and a bee"],
+        ["games/play-something/art/shot53.jpg", "Roulette: a turned wooden wheel and clay chips"],
+        ["games/play-something/art/shot54.jpg", "Scratch Cards: scratch off the foil"],
         ["games/play-something/art/shot17.jpg", "Chess with carved boxwood and ebony pieces; captured pieces stand beside the board"],
         ["games/play-something/art/shot40.jpg", "Whack-a-Mole: furry moles in a lawn, and a wooden mallet"],
         ["games/play-something/art/shot41.jpg", "Lane Dodge with model cars, kerbs and trees going by"],
@@ -5655,11 +5662,11 @@
         ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Mahjong Solitaire is stacked in real tiles with engraved faces, and Mancala is played with glass stones on a carved wooden board. Chess, Checkers and Chinese Checkers have solid 3D pieces you can tap or drag. Sudoku, Word Search and all 25 Brain Teasers are real objects too: wooden and ivory tiles, glass bulbs and tubes, marbles, copper pipes and brick walls. The other 15 board games have solid boards and pieces as well, from the falling discs of Four Drop to the ladders, snakes and rolling dice. All 25 dice games are played with real tumbling dice in lined wooden trays, with leather cups, chips, score sheets and beetles to build. The 20 reflex games have furry moles, dart targets, a typewriter, a drum, brass scales, a crane and model cars on a real road. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Mahjong Solitaire is stacked in real tiles with engraved faces, and Mancala is played with glass stones on a carved wooden board. Chess, Checkers and Chinese Checkers have solid 3D pieces you can tap or drag. Sudoku, Word Search and all 25 Brain Teasers are real objects too: wooden and ivory tiles, glass bulbs and tubes, marbles, copper pipes and brick walls. The other 15 board games have solid boards and pieces as well, from the falling discs of Four Drop to the ladders, snakes and rolling dice. All 25 dice games are played with real tumbling dice in lined wooden trays, with leather cups, chips, score sheets and beetles to build. The 20 reflex games have furry moles, dart targets, a typewriter, a drum, brass scales, a crane and model cars on a real road. All 25 word games are played with wooden and ivory letter tiles and a proper keyboard, and the casino has a roulette wheel, a prize wheel, dice trays, bingo balls and scratch cards you can almost pick up. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
         "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with 61 decks, all sharp at 4K", "Jewels Game: 27 cut stones in 3D, 200 levels", "Mahjong Solitaire: 251 boards in 3D tiles", "Mancala in glass and carved wood", "Chess, Checkers and Chinese Checkers in 3D", "Sudoku, Word Search and 25 Brain Teasers as real objects", "All 19 board games on solid 3D boards", "25 dice games with real rolling dice", "20 reflex games with real moles, cars and lamps", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with 61 decks, all sharp at 4K", "Jewels Game: 27 cut stones in 3D, 200 levels", "Mahjong Solitaire: 251 boards in 3D tiles", "Mancala in glass and carved wood", "Chess, Checkers and Chinese Checkers in 3D", "Sudoku, Word Search and 25 Brain Teasers as real objects", "All 19 board games on solid 3D boards", "25 dice games with real rolling dice", "20 reflex games with real moles, cars and lamps", "25 word games with real letter tiles", "Roulette, craps, keno, bingo and prize wheels in 3D", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],

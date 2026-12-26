@@ -34,7 +34,9 @@ setInterval(function(){
 },500);
 /* tell the player when a newer version has been installed (store.js watches from the very start) */
 if('serviceWorker' in navigator){
- var offer=function(){if(D.getElementById('qaupd'))return;var b=D.createElement('button');b.id='qaupd';b.type='button';b.textContent='New version ready. Tap to reload';b.onclick=function(){location.reload()};D.body.appendChild(b)};
+ var born=Date.now(),touched=0;D.addEventListener('pointerdown',function(){touched=1},true);
+ /* still on the home screen and nothing touched yet: simply show the new version */
+ var offer=function(){if(D.getElementById('qaupd'))return;if(!touched&&!location.hash.slice(1)&&Date.now()-born<45000){location.reload();return}var b=D.createElement('button');b.id='qaupd';b.type='button';b.textContent='New version ready. Tap to reload';b.onclick=function(){location.reload()};D.body.appendChild(b)};
  window.__qaOffer=offer;
  if(window.__qaNew)offer();
 }

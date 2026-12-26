@@ -22,4 +22,6 @@ The dice games: the dice, trays, cups, chips, score boards and figures are made 
 
 The Reflex & Focus games: the lamps, moles, targets, darts, typewriter, drum, cranes, scales, cars, road and trees are made in the browser by the game's own code (src/blocks3d/reflex.js).
 
+The word games and Roulette, Craps, Sic Bo, Keno, Big Six Wheel, Bingo Rush and Scratch Cards: the letter tiles, keyboard, honeycomb, bee, bomb, teddy bear, balloons, wheels, chips, balls and tickets are made in the browser by the game's own code (src/blocks3d/words.js and casino.js).
+
 Jewels Game: the gems are cut and lit in the browser by the game's own code; the crystal cave behind them was modelled and rendered for this game in Blender.

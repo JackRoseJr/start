@@ -102,7 +102,7 @@ function go3(){H.classList.remove('t3w');if(!T3||T3.on||LG('deck.t3','on')==='of
   look:function(){var c=clothOf(),r=RAIL[fam];return {cloth:hexmix(c[1],c[0],.42),rail:CASINO.test(cur)?'#2b1712':r[0],wood:!!r[1]&&!CASINO.test(cur),seed:(cur.length*7+cur.charCodeAt(0))%19/19}},
   shoe:function(){var r=rootEl().getBoundingClientRect();return {x:r.left+r.width*.80,y:r.top-30}},noDeal:function(){try{return W.eval('typeof ST!=="undefined"&&ST.dealfx==="off"')}catch(e){return false}},
   off:function(why){if(why!=='theme')rerule();else backs()}});
- if(k){while(sheet.cssRules.length)sheet.deleteRule(0)}else rerule();faces()}
+ if(k){while(sheet.cssRules.length)sheet.deleteRule(0)}else{rerule();/* refused a surface? ask again */if(W.WebGL2RenderingContext&&(go3.n=(go3.n||0)+1)<8)setTimeout(go3,700*go3.n)}faces()}
 if(T3){if(LG('deck.t3','on')!=='off'&&okTheme()){H.classList.add('t3w');setTimeout(function(){H.classList.remove('t3w')},3500)}
  (A3?A3.load:function(f){f()})(function(){if(LG('deck.t3','on')==='off'||!okTheme()){H.classList.remove('t3w');rerule();faces();return}go3()});
  new MutationObserver(function(){if(T3.on&&!okTheme())T3.stop('theme');else if(!T3.on&&T3.why==='theme'&&okTheme()){T3.why='';go3()}}).observe(H,{attributes:true,attributeFilter:['class']})}

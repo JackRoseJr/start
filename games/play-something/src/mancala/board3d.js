@@ -92,19 +92,26 @@ function frame(g,L,box,moving){
  var now=performance.now();if(s===sig&&pass>=need){lt=0;return true}sig=s;
  var p=use(P.d);tex(p,'uX',0,B.t);gl.disable(gl.BLEND);quad(null);
  if(j){/* stones are drawn in light, then tone-mapped with the board: draw into the light buffer copy */stones(j/12)}
- if(lt&&FORCE==null){var d=now-lt;if(d<2500){mn++;ms+=d;if(d>38)slow++;var av=ms/mn;if(mn>=(av>120?6:40)){if(slow>mn*.62){if(lv<2){lv=av>120?2:lv+1;Q=lv>1?.6:.8;need=lv>1?24:34;key=''}else if(av>130)return fail('too slow here')}mn=ms=slow=0}}}lt=now;return true}catch(e){return fail(e.message)}}
+ if(lt&&FORCE==null){var d=now-lt;if(d<2500){mn++;ms+=d;if(d>38)slow++;var av=ms/mn;if(mn>=(av>120?6:40)){if(slow>mn*.62&&lv<3){lv=av>120?Math.max(2,lv+1):lv+1;grade();key=''}mn=ms=slow=0}}}lt=now;return true}catch(e){return trouble(e.message)}}
 var F2=null;
 function stones(n){if(!F2||F2.w!==W||F2.h!==H){kill(F2);F2=tgt(W,H);F2.w=W;F2.h=H}
  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,B.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,F2.f);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.COLOR_BUFFER_BIT,gl.NEAREST);
  gl.bindFramebuffer(gl.FRAMEBUFFER,F2.f);gl.viewport(0,0,W,H);var p=use(P.s);tex(p,'uX',0,B.t);gl.uniform3fv(p.uC,[].concat.apply([],CLR));gl.uniform3fv(p.uGl,[].concat.apply([],GLW));gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,buf.subarray(0,n*12),gl.DYNAMIC_DRAW);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.disable(gl.BLEND);p=use(P.d);tex(p,'uX',0,F2.t);quad(null)}
+/* a lost or broken surface is replaced by a new one */
+var lost=0,bad=0,tries=0;
+function grade(){Q=[1,.8,.6,.42][lv];need=[44,34,24,10][lv]}
+function trouble(m){try{console.warn('Mancala 3D: '+m)}catch(e){}if(++bad>4)return fail(m);if(!(gl&&gl.isContextLost()))lv=Math.min(3,lv+1);grade();on=false;lost=performance.now()-900;return false}
+function ears(){cv.addEventListener('webglcontextlost',function(e){e.preventDefault();if(this!==cv)return;on=false;lost=performance.now()});cv.addEventListener('webglcontextrestored',function(){if(this!==cv||on)return;try{G=A=B=F2=null;setup();key='';on=true;lost=0}catch(e){trouble(e.message)}})}
+function surface(){cv=document.createElement('canvas');cv.id='mcv';cv.setAttribute('aria-hidden','true');gl=window.__ctx(cv,{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!gl)throw Error('no WebGL2');if(window.__softgl&&FORCE==null){lv=3;grade()}}
+function revive(){if(!lost||on||why||document.hidden||!host||!host.offsetWidth||performance.now()-lost<(tries>3?6000:1200))return;lost=performance.now();tries++;try{cv.remove();surface();G=A=B=F2=null;setup();key='';ears();host.insertBefore(cv,host.firstChild);on=true;lost=0}catch(e){on=false}}
 function fail(m){why=m||'';on=false;if(cv)cv.style.display='none';try{console.warn('Mancala 3D off: '+why)}catch(e){}if(API.onfail)API.onfail(why);return false}
-function start(h){if(on)return true;if(why)return false;host=h;try{FORCE=sessionStorage.getItem('jw.q')}catch(e){}cv=document.createElement('canvas');cv.id='mcv';cv.setAttribute('aria-hidden','true');
- try{gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:FORCE==null});if(!gl)throw Error('no WebGL2');setup()}catch(e){why=e.message;gl=null;return false}
+function start(h){if(on)return true;if(why)return false;host=h;try{FORCE=sessionStorage.getItem('jw.q')}catch(e){}
+ try{surface();setup()}catch(e){why=e.message;gl=null;return false}
  if(FORCE!=null&&+FORCE){lv=Math.min(2,+FORCE);Q=lv>1?.6:.8;need=lv>1?24:34}
- cv.addEventListener('webglcontextlost',function(e){e.preventDefault();on=false});cv.addEventListener('webglcontextrestored',function(){try{G=A=B=F2=null;setup();key='';on=true}catch(e){fail(e.message)}});
+ ears();setInterval(revive,900);
  host.insertBefore(cv,host.firstChild);on=true;return true}
 /* the same hollows, for boards.js to rest the stones on */
 function height(g,x,y){var a=g.V?y:x,b=g.V?x:y,i=Math.max(0,Math.min(g.n-1,Math.floor((a-g.m)/g.sp))),h=0;if(a>g.m&&a<g.m+g.n*g.sp){var d=Math.hypot(a-(g.m+(i+.5)*g.sp),b-(b>g.S*.5?g.S*.71:g.S*.29))/g.r;if(d<1)h=-g.r*.6*Math.pow(1-d*d,.6)}
  var c=a<(g.c0+g.c1)/2?g.c0:g.c1,m=Math.min(g.sa,g.sb),oa=Math.abs(a-c)-g.sa,ob=Math.abs(b-g.S/2)-g.sb,sd=Math.hypot(Math.max(oa+m,0),Math.max(ob+m,0))+Math.min(Math.max(oa,ob)+m,0)-m,t=Math.max(0,Math.min(1,-sd/m));if(t>0)h=Math.min(h,-m*.8*Math.pow(1-(1-t)*(1-t),.56));return h}
-var API={start:start,get on(){return on},get why(){return why},frame:frame,height:height,D:D,K:K,set:function(o){if(o.cloth&&o.cloth!==cloth){cloth=o.cloth;key=''}},wake:function(){},show:function(v){if(cv)cv.style.display=v?'':'none';key=''},_:function(){return{pass:pass,need:need,lv:lv,Q:Q,W:W,H:H}}};
+var API={start:start,retry:function(){if(!on)why=''},get on(){return on},get why(){return why},frame:frame,height:height,D:D,K:K,set:function(o){if(o.cloth&&o.cloth!==cloth){cloth=o.cloth;key=''}},wake:function(){},show:function(v){if(cv)cv.style.display=v?'':'none';key=''},_:function(){return{pass:pass,need:need,lv:lv,Q:Q,W:W,H:H}}};
 return API})();

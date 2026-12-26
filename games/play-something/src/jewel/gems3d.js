@@ -442,16 +442,23 @@ function loop(t){raf=0;if(!on)return;if(drew&&!meter(t-last))return;drew=false;v
   var still=rm||fxl==='low';if(!still){var u=now();sway[2]=0;swT[0]=Math.sin(u*.50)*.13+ptr[0]*.30;swT[1]=Math.cos(u*.41)*.13+ptr[1]*.30}
   idleN++;if(a||queue.length||boardDirty||need>0||(!still&&idleN%(lvl>1?4:2)===0)){draw();drew=true;if(need>0)need--}
   if(on&&(a||queue.length||need>0||!still))raf=requestAnimationFrame(loop)}
- catch(e){fail(e.message)}}
+ catch(e){trouble(e.message)}}
 var need=3,ptr=[0,0],mn=0,ms=0;
 function meter(d){/* called after every drawn frame.  Slow device: drop bloom, then samples, then resolution, and at last give the drawn gems back */
  if(FORCE!=null||d>2500)return true;mn++;ms+=d;if(d>37)slow++;var av=ms/mn;if(mn<(av>110?6:50))return true;
- if(slow>mn*.64){if(lvl<3){lvl=av>110?3:lvl+1;quality()}else if(av>75){fail('too slow here');return false}}mn=0;slow=0;ms=0;return true}
+ if(slow>mn*.64&&lvl<4){lvl=av>110?Math.max(3,lvl+1):lvl+1;quality()}mn=0;slow=0;ms=0;return true}
 var FORCE=null;
-function quality(){sub=lvl>0?2:4;var q=lvl>=3?.55:lvl>=2?.75:1;if(q!==Q){Q=q;size()}}
+function quality(){sub=lvl>0?2:4;var q=lvl>=4?.40:lvl>=3?.55:lvl>=2?.75:1;if(q!==Q){Q=q;size()}}
 function wake(){need=Math.max(need,2);if(on&&!raf&&!document.hidden){last=performance.now();drew=false;raf=requestAnimationFrame(loop)}}
 function size(){if(!on)return;dpr=Math.min(4,window.devicePixelRatio||1);var side=cs*N+pad*2;while((side*dpr*Q)*(side*dpr*Q)>7.4e6)Q*=.94;W=H=Math.max(16,Math.round(side*dpr*Q));if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;targets()}
  cv.style.width=cv.style.height=side+'px';var S=clamp(Math.round(cs*dpr*Q*1.9/8)*8,96,352);if(Math.abs(S-SZ)>Math.max(8,SZ*.10)){clearTimeout(size.t);var go=function(){cache={};openAtlas(S);sprites.forEach(function(s){slot(s.id)});wake()};if(!SZ)go();else size.t=setTimeout(go,160)}boardDirty=true;wake()}
+/* a lost or broken surface is replaced by a new one */
+var lost=0,bad=0,tries=0;
+function trouble(m){try{console.warn('Jewels 3D: '+m)}catch(e){}if(++bad>4)return fail(m);if(!(gl&&gl.isContextLost()))lvl=Math.min(4,lvl+1);on=false;cancelAnimationFrame(raf);raf=0;lost=performance.now()-900}
+function anew(){fbo=b1=b2=boardF=null;atlas=null;icons={};setup();on=true;lost=0;SZ=0;Q=lvl>=4?.40:lvl>=3?.55:lvl>=2?.75:1;targets();size()}
+function ears(){cv.addEventListener('webglcontextlost',function(e){e.preventDefault();if(this!==cv)return;cancelAnimationFrame(raf);raf=0;on=false;lost=performance.now()});cv.addEventListener('webglcontextrestored',function(){if(this!==cv||on)return;try{anew()}catch(e){trouble(e.message)}})}
+function surface(){cv=document.createElement('canvas');cv.id='jcv';cv.setAttribute('aria-hidden','true');gl=window.__ctx(cv,{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)throw Error('no WebGL2');if(window.__softgl&&FORCE==null){lvl=4;sub=2;Q=.40}}
+function revive(){if(!lost||on||why||document.hidden||!host||!host.offsetWidth||performance.now()-lost<(tries>3?6000:1200))return;lost=performance.now();tries++;try{var s=cv.style.cssText;cv.remove();surface();cv.style.cssText=s;ears();host.insertBefore(cv,host.firstChild);anew()}catch(e){on=false}}
 function fail(m){why=m||'';on=false;cancelAnimationFrame(raf);raf=0;if(cv)cv.style.display='none';try{console.warn('Jewels 3D off: '+why)}catch(e){}if(API.onfail)API.onfail(why)}
 /* a finished picture of one stone, for the goals bar and the gem list */
 var icons={};
@@ -462,15 +469,13 @@ function icon(id,px){var k=id+px;if(icons[k])return icons[k];if(!on)return'';try
   var c=document.createElement('canvas');c.width=c.height=px;var g=c.getContext('2d'),im=g.createImageData(px,px);for(var y=0;y<px*px*4;y+=4){var a=d[y+3]/255||1;im.data[y]=d[y]/a;im.data[y+1]=d[y+1]/a;im.data[y+2]=d[y+2]/a;im.data[y+3]=d[y+3]}g.putImageData(im,0,0);AB.set(sAB,i*4);BO.set(sBO,i*4);need=2;wake();return icons[k]=c.toDataURL()}catch(e){return''}}
 function start(h){
  if(on)return true;host=h;try{FORCE=sessionStorage.getItem('jw.q')}catch(e){}
- cv=document.createElement('canvas');cv.id='jcv';cv.setAttribute('aria-hidden','true');
- try{gl=cv.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:FORCE==null});if(!gl)throw Error('no WebGL2');setup()}catch(e){why=e.message;gl=null;cv=null;return false}
- cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cancelAnimationFrame(raf);raf=0;on=false});
- cv.addEventListener('webglcontextrestored',function(){try{fbo=b1=b2=boardF=null;atlas=null;icons={};setup();on=true;SZ=0;targets();size()}catch(e){fail(e.message)}});
+ try{surface();setup()}catch(e){why=e.message;gl=null;cv=null;return false}
+ ears();setInterval(revive,900);
  host.insertBefore(cv,host.firstChild);on=true;if(FORCE!=null){lvl=+FORCE||0;sub=lvl>0?2:4}
  var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)');rm=!!(mq&&mq.matches);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){rm=mq.matches;wake()});
  document.addEventListener('visibilitychange',wake);window.addEventListener('pointermove',function(e){ptr=[(e.clientY/innerHeight-.5),(e.clientX/innerWidth-.5)]},{passive:true});
  return true}
-var API={start:start,get on(){return on},get why(){return why},K:K,add:add,look:look,put:put,move:move,deal:deal,kill:kill,act:act,clear:clear,fallMs:fallMs,burst:burst,chips:chips,ring:ring,beam:beam,bolt:bolt,comet:comet,glow:glow,shake:shake,part:part,col:gemCol,icon:icon,wake:wake,
+var API={start:start,retry:function(){if(!on)why=''},get on(){return on},get why(){return why},K:K,add:add,look:look,put:put,move:move,deal:deal,kill:kill,act:act,clear:clear,fallMs:fallMs,burst:burst,chips:chips,ring:ring,beam:beam,bolt:bolt,comet:comet,glow:glow,shake:shake,part:part,col:gemCol,icon:icon,wake:wake,
  layout:function(n,c,rows,left,top){N=n;cs=c;pad=Math.round(c*.62);mask=new Int32Array(12);rows.forEach(function(r,i){for(var j=0;j<r.length;j++)if(r.charAt(j)==='#')mask[i]|=1<<j});if(!on)return;cv.style.left=(left-pad)+'px';cv.style.top=(top-pad)+'px';size()},
  theme:function(t){for(var k in t)theme[k]=t[k];boardDirty=true;if(t.set||t.skin)sprites.forEach(function(s){if(s.o)look(s.o)});wake()},
  level:function(v){fxl=v;wake()},speed:function(f){spd=f},hex:hx,

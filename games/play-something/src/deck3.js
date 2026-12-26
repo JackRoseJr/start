@@ -83,7 +83,7 @@ function back(k){var X,Y,own=k==='own'&&SK,b=BK.filter(function(x){return x[0]==
  for(i=0;i<24;i++)o+='<circle cx="'+n(Math.cos(i*Math.PI/12)*26.8)+'" cy="'+n(Math.sin(i*Math.PI/12)*26.8)+'" r=".72" fill="'+w+'"/>';
  return svg(o+'</g></g><rect x="6.5" y="6.5" width="87" height="127" rx="3.4" fill="none" stroke="'+c+'" stroke-width=".5"/>')}
 var wait=[],busy=0;
-function load(cb){if(C){cb(true);return}wait.push(cb);if(busy)return;busy=1;fetch('real/courts.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j;fin(true)}).catch(function(){busy=0;fin(false)})}
+function load(cb){if(C){cb(true);return}wait.push(cb);if(busy)return;busy=1;fetch('real/courts.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j;fin(true)}).catch(function(){busy=0;if((load.n=(load.n||0)+1)<4){setTimeout(function(){load(function(){})},500*load.n);return}load.n=0;fin(false)})}
 function fin(k){var q=wait;wait=[];q.forEach(function(f){try{f(k)}catch(e){console.error(e)}})}
 window.__deck3={load:load,face:face,back:back,backs:BK,ready:function(){return !!C},pip:function(s,x,y,h,col){return C?pip(s,x,y,h,col):''},path:function(s){return C?C.pip[s]:''},rose:rose,INK:INK,skin:skin,get dark(){return!!SK&&SK.dark}};
 })();

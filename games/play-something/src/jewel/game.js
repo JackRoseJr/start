@@ -821,7 +821,7 @@ function set3(v){var on=!!(v&&window.J3&&J3.start($('bwrap')));if(!on&&V3)J3.cle
 if(window.J3)J3.onfail=function(){if(!V3)return;V3=false;document.body.classList.remove('j3');layout.k='';redraw();layout()};
 cfg=Object.assign({},ST);
 document.body.classList.toggle('cbm',!!cfg.cb);
-set3(ST.g3!==false);
+set3(ST.g3!==false);/* refused a surface? ask again */(function f(n){if(V3||n>7||ST.g3===false||!window.J3||!window.WebGL2RenderingContext)return;setTimeout(function(){if(!V3&&ST.g3!==false){J3.retry();set3(true);f(n+1)}},700*n)})(1);
 newLevel(levelDef(ST.level));
 
 /* ---- in-play board picker ---- */

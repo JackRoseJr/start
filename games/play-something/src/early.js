@@ -4,6 +4,16 @@
 try{if(localStorage.getItem('deck.t3v')!=='1'){var dq=JSON.parse(localStorage.getItem('deck.v1')||'null');if(dq&&(dq.t!=='classic'||dq.bg!=='default')){dq.t='classic';dq.bg='default';dq.v6=1;localStorage.setItem('deck.v1',JSON.stringify(dq))}localStorage.setItem('deck.t3v','1')}}catch(x){}
 
 if(window.__qaEarly)return;window.__qaEarly=1;
+/* 3D stays 3D.  Ask for a fast surface first; when the browser only has a slow one (no graphics chip, or it has just been restarted)
+   take that and let the engine draw smaller pictures, instead of going back to the old flat look.  A game that you leave stays loaded
+   but hidden: it hands its graphics memory back until you return, so many open games no longer push each other off the chip. */
+var GLS=[],now=function(){return performance.now()};
+window.__ctx=function(cv,o){var g=null,k,a={};for(k in o)a[k]=o[k];a.failIfMajorPerformanceCaveat=true;try{g=cv.getContext('webgl2',a)}catch(e){}
+ if(!g){a.failIfMajorPerformanceCaveat=false;try{g=cv.getContext('webgl2',a)}catch(e){}if(g)window.__softgl=1}
+ if(g)GLS.push({c:cv,g:g,x:g.getExtension('WEBGL_lose_context'),z:0});return g};
+function doze(){GLS=GLS.filter(function(q){return q.c.isConnected});GLS.forEach(function(q){if(!q.z&&q.x&&!q.g.isContextLost()){q.z=1;try{q.x.loseContext()}catch(e){}}})}
+function rouse(){GLS.forEach(function(q){if(q.z){q.z=0;try{q.x.restoreContext()}catch(e){}}})}
+var dz=0;['__hide','__show'].forEach(function(n,i){var f=window[n];window[n]=function(){clearTimeout(dz);if(i)rouse();else dz=setTimeout(doze,500);return f&&f.apply(this,arguments)}});
 /* never pass a negative radius to canvas (crashed Chinese Checkers) */
 var C=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
 if(C){var arc=C.arc;C.arc=function(x,y,r,a,b,c){return arc.call(this,x,y,r<0?0:r,a,b,c)};

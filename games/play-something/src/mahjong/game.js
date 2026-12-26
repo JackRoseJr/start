@@ -704,7 +704,7 @@ $('menu').addEventListener('click',function(e){
 window.__scoreInfo=function(){if(!S||!S.won||cfg.mode==='zen'||cfg.mode==='marathon')return null;return {ref:S,bucket:S.board.name,metric:'time',low:1,value:Math.round(TIME),par:Math.round(S.par*.55)}};
 if(location.hash==='#test')window.__T={get S(){return S},get cfg(){return cfg},MJ_BOARDS:MJ_BOARDS,deal:deal,tap:tap,pairs:pairs,freeList:freeList,isFree:isFree,hint:hint,shuffle:shuffle,undo:undo,setCfg:function(o){cfg=Object.assign({},ST,o)},geometry:geometry,assignRev:assignRev,makeTokens:makeTokens,mulberry:mulberry,removePair:removePair,TI:TI,refresh:refresh,T3:window.T3};
 cfg=Object.assign({},ST);
-set3(ST.g3!==false);
+set3(ST.g3!==false);/* refused a surface? ask again */(function f(n){if(V3||n>7||ST.g3===false||!window.T3||!window.WebGL2RenderingContext)return;setTimeout(function(){if(!V3&&ST.g3!==false){T3.retry();set3(true);f(n+1)}},700*n)})(1);
 deal(ST.board,newSeed());
 if(window.__AUTOPLAY){window.__AUTOPLAY=false;window.__rnd&&window.__rnd();startGame()}else openMenu();
 })();

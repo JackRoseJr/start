@@ -46,6 +46,8 @@ html.ps-bg #table{display:flex!important;align-items:center!important;justify-co
  html.ps-cg #table{align-content:safe center}
  html.ps-cg #table>div{max-width:820px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
  html.ps-g-roulette #table>div{width:100%}
+/* Word Rain needs the whole table: with its height taken away the words never got to fall */
+html.ps-quiz.ps-g-wrain #table:not(#_)>div:only-child{height:100%!important}
  html.ps-g-wmulti #table div[style*="flex-wrap"]{flex-wrap:nowrap!important;gap:26px!important}
  html.ps-g-wmulti #table div[style*="flex-wrap"]>*{width:auto!important;flex:none!important}
  html.ps-bg #table{display:flex!important;align-items:center!important;justify-content:center!important}

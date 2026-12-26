@@ -184,7 +184,7 @@ function print(root){var k,s='',items=[];
 function tabRect(){var r=X.tr||{x:0,y:0,w:1,h:1};return r}
 function fit(){var e=o.table();if(!e||!cv)return false;var r=rc(e),cs=getComputedStyle(e),bw=parseFloat(cs.borderTopWidth)||0,rad=parseFloat(cs.borderTopLeftRadius)||0;if(!r.width||!r.height)return false;
  var hb=D.getElementById('homebar'),x=0,w=innerWidth,y=Math.min(r.top,Math.max(0,hb?Math.floor(rc(hb).bottom):0)),h=innerHeight-y;
- var dpr=W.devicePixelRatio||1,phone=coarse&&Math.min(screen.width,screen.height)<820,bud=(phone?5.4e6:9.2e6)*level,s=Math.min(Math.max(dpr,phone?dpr:2),Math.sqrt(bud/(w*h)),4096/Math.max(w,h)*1.0);if(W.__t3q)s=W.__t3q;s=Math.max(.6,s);
+ var dpr=W.devicePixelRatio||1,phone=coarse&&Math.min(screen.width,screen.height)<820,bud=(phone?5.4e6:9.2e6)*level,s=Math.min(Math.max(dpr,phone?dpr:2),Math.sqrt(bud/(w*h)),4096/Math.max(w,h)*1.0);if(W.__t3q)s=W.__t3q;s=Math.max(.45,s);
  var cw=Math.round(w*s),ch=Math.round(h*s),chg=cv.width!==cw||cv.height!==ch;
  if(box.x!==x||box.y!==y||box.w!==w||box.h!==h||chg){box={x:x,y:y,w:w,h:h};Q=cw/w;cv.style.left=x+'px';cv.style.top=y+'px';cv.style.width=w+'px';cv.style.height=h+'px';if(chg){cv.width=cw;cv.height=ch}tableD=true;scanD=true;
   if(X.fb){gl.deleteFramebuffer(X.fb);gl.deleteTexture(X.ft)}X.ft=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,X.ft);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,cw,ch,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);X.fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,X.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X.ft,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
@@ -239,9 +239,9 @@ function frame(){raf=0;if(!T.on||!gl)return;var t=now(),dt=last?Math.min(.09,(t-
  if(mv||pend||tableD)until=Math.max(until,t+260);if(!X.at||t-X.at>300){X.at=t;var an=D.getAnimations?D.getAnimations():[];for(i=0;i<an.length;i++){var ef=an[i].effect;if(an[i].playState==='running'&&ef&&ef.getTiming&&ef.getTiming().iterations!==Infinity&&ef.target&&ef.target.closest&&ef.target.closest('.card,.pc,.cd,.pchip,.ch')){until=Math.max(until,t+400);break}}}
  if(!pend||t-X.t0>2600)reveal();
  if(shown&&(mv||tableD||X.dirty||pulse||pend||frameN<4)){X.dirty=false;draw(t)}
- /* a slow machine: fewer pixels first, then give up gracefully */
- if(mv&&shown&&idt<400&&t-X.t0>3500){slow=slow*.93+idt*.07;if(slow>34&&level>.24&&!W.__t3q){level*=.62;slow=16;keep();fit()}else if(slow>95&&level<=.24&&++err>40){T.stop('slow');return}}
- }catch(e){console.error('3d table',e);T.stop('error');return}
+ /* a slow machine: fewer pixels, never the flat table */
+ if(mv&&shown&&idt<400&&t-X.t0>3500){slow=slow*.93+idt*.07;if(slow>34&&level>.13&&!W.__t3q){level*=.62;slow=16;keep();fit()}}
+ }catch(e){console.error('3d table',e);if(++err>4)T.stop('error');else setTimeout(function(){if(T.on&&vis())revive()},250);return}
  if(t<until||fountain)raf=requestAnimationFrame(frame);else{last=0}}
 function moved(){var i,r,c,A=X.fix||[];for(i=0;i<A.length;i++){r=rc(A[i].e);if(Math.abs(r.left-A[i].x)+Math.abs(r.top-A[i].y)>.6)return true}return false}
 function keep(){try{sessionStorage.setItem('t3.level',level)}catch(e){}}
@@ -275,7 +275,8 @@ function boot(){cv=D.createElement('canvas');cv.id='t3cv';cv.setAttribute('aria-
  build();photo('felt','real/3-felt.webp');photo('wood','real/3-wood.webp');photo('leather','real/3-leather.webp');inlay();letters();return true}
 function vis(){try{var f=W.frameElement;return !f||f.style.display!=='none'}catch(e){return true}}
 function drop(){if(!gl)return;gen++;var x=gl.getExtension('WEBGL_lose_context');dead=true;try{x&&x.loseContext()}catch(e){}gl=null;cv&&cv.remove();cv=null;if(raf)cancelAnimationFrame(raf);raf=0;dead=false}
-function revive(){drop();try{if(!boot()){T.stop('no webgl');return}}catch(e){console.error(e);T.stop('error');return}T.wake(1500)}
+/* a surface can be refused for a moment after the graphics chip was reset: keep asking, the flat table is only for browsers without WebGL2 */
+var asks=0;function revive(){drop();try{if(!boot())throw Error('no surface')}catch(e){try{console.warn('3D table: '+e.message)}catch(x){}cv&&cv.remove();gl=null;if(++asks>9){T.stop('no webgl');return}setTimeout(function(){if(T.on&&!gl&&vis())revive()},500+400*asks);return}asks=0;T.wake(1500)}
 T.start=function(opt){o=opt;if(T.on)return true;try{level=+(sessionStorage.getItem('t3.level')||1)||1}catch(e){}
  try{if(!boot())return false}catch(e){console.error('3d table',e);cv&&cv.remove();gl=null;return false}
  T.on=true;H.classList.add('t3');var game=o.host();

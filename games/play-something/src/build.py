@@ -3,7 +3,8 @@
 
 Run:  python3 src/build.py      then bump the cache version in sw.js.
 
-  store.js early.js game.js game.css hub.js   accessibility, layout and robustness layer
+  store.js early.js game.js game.css hub.js   accessibility, layout and robustness layer; early.js also keeps every 3D picture 3D
+  panels.css                                  tools, decks, music, scores, help and messages, on the home screen and in games
   covers.js home.js home.css slab.woff2       home screen and cover art
   fx.js fx.css                                in-game effects, desktop sizing, dice, wheels
   boards.js                                   board games in wood, stone, glass, chalk and paper
@@ -45,7 +46,7 @@ slab = ("@font-face{font-family:'PS Slab';font-display:swap;src:url(data:font/wo
 
 blocks = {  # id: (tag, type, body)
     'gd__qae': ('script', 'text/plain', read('early.js')),
-    'gd__qa': ('script', 'text/plain', read('game.js').replace('__QACSS__', as_js('game.css'))
+    'gd__qa': ('script', 'text/plain', read('game.js').replace('__QACSS__', json.dumps(read('game.css') + read('panels.css')).replace('</', '<\\/'))
                + '\n' + read('fx.js').replace('__FXCSS__', as_js('fx.css'))
                 + '\n' + read('boards.js')
                 + '\n' + read('deck.js').replace('__GLYPHS__', read('glyphs.json').strip())
@@ -53,9 +54,10 @@ blocks = {  # id: (tag, type, body)
                 + '\n' + read('table3d.js')
                 + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))
                 + '\n' + read('real.js').replace('__REALCSS__', as_js('real.css'))),
-    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js').replace('/*BOARDS*/', read('blocks3d/boards.js')).replace('/*DICE*/', read('blocks3d/dice.js')).replace('/*REFLEX*/', read('blocks3d/reflex.js'))),
+    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js').replace('/*BOARDS*/', read('blocks3d/boards.js')).replace('/*DICE*/', read('blocks3d/dice.js')).replace('/*REFLEX*/', read('blocks3d/reflex.js')).replace('/*WORDS*/', read('blocks3d/words.js')).replace('/*CASINO*/', read('blocks3d/casino.js'))),
     'gd__qr': ('script', 'text/plain', read('arcade.js').replace('__ATLAS__', read('atlas.json').strip())),
     'psslab': ('style', None, slab),
+    'pspan': ('style', None, read('panels.css')),
     'pshome': ('style', None, read('home.css')),
     'qahub': ('script', None, read('hub.js')),
     'pscov': ('script', None, read('covers.js')),
@@ -75,6 +77,8 @@ for ident, (name, kind, body) in blocks.items():
         # game layers must be parsed before the loader can run, so they sit with gd__gx
         if kind:
             at = html.index('<script type="text/plain" id="gd__gx">')
+        elif ident == 'pspan':
+            at = html.index('</style>', html.index('<style id="implp">')) + len('</style>')
         elif name == 'style':
             at = html.index('<style id="implp">')
         else:
@@ -161,6 +165,22 @@ if 'window.__deckTH=' not in sheet:
         raise SystemExit('deck sheet not found')
     sheet = sheet.replace(mark, 'window.__deckTH=TH;window.__deckBG=BGS;' + mark)
     html = html[:found.start(1)] + base64.b64encode(sheet.encode('utf-8')).decode() + html[found.end(1):]
+
+# The old home screen used to show until the whole page had arrived, and again if a script was late.  The page now starts in the
+# new look, and the opening stays up until the new home screen is ready.
+for old, new in (
+        ('<html lang="en">\n<head>', '<html lang="en" class="ps2">\n<head>'),
+        ('setTimeout(function(){document.documentElement.classList.add("implr")},7000)',
+         '(function f(n){setTimeout(function(){if(window.__ps2||n>240&&document.readyState==="complete")document.documentElement.classList.add("implr");else f(n+1)},n?250:7000)})(0)'),
+        ("setTimeout(function(){D.documentElement.classList.add('implr')},w)}}",
+         "setTimeout(function f(){if(window.__ps2||D.readyState==='complete')D.documentElement.classList.add('implr');else setTimeout(f,80)},w)}}"),
+        # a game is shown once it is dressed: on slow devices it used to appear after 2.5 s in its old clothes
+        ("setTimeout(showIt,2500);el.srcdoc", "setTimeout(showIt,15000);el.srcdoc"),
+        ("z-index:2000;background:#0a1626';", "z-index:2000;background:#0e3f2d';")):
+    if new not in html:
+        if html.count(old) != 1:
+            raise SystemExit('not found: ' + old[:70])
+        html = html.replace(old, new)
 
 today = datetime.datetime.now().strftime('%Y-%m-%d')
 html = re.sub(r'Last updated: \d{4}-\d\d-\d\d[^<]*', 'Last updated: ' + today, html, count=1)

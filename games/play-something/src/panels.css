@@ -1,0 +1,118 @@
+/* Every panel that still wore the old navy look (tools, decks, music, extras, scores, help, magic, messages), on the home screen and in games. */
+:is(html.ps2,html.gxm){--pw0:#221812;--pw1:#2f231b;--pw2:#3b2c22;--pln:rgba(241,226,200,.16);--ptx:#f4ead9;--pmt:#c5b49c;--pbr:#e0b563;--pik:#24160a;--psn:"DM Sans",Roboto,system-ui,Arial,sans-serif;--psl:"PS Slab","Gelasio",Georgia,serif}
+:is(html.ps2,html.gxm) :is(#decksheet,#hssheet,#hsov,#howov,#mpn,#xpn,#erc,#lch,#mg):not(#_){font-family:var(--psn)!important;color:var(--ptx)!important}
+:is(html.ps2,html.gxm) :is(#decksheet,#hssheet,#lch,#howov,#mpn,#xpn):not(#_){background:radial-gradient(120% 90% at 50% 0,#3a2a1f,#221812 55%,#160e09)!important}
+:is(html.ps2,html.gxm) :is(#erc,#hsov):not(#_){background:rgba(12,7,4,.78)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+:is(html.ps2,html.gxm) :is(#decksheet,#hssheet,#hsov,#howov,#mpn,#xpn,#erc,#lch,#mg):not(#_) button{font-family:var(--psn)!important}
+:is(html.ps2,html.gxm) :is(#decksheet,#hssheet,#hsov,#howov,#mpn,#xpn,#erc,#lch,#mg,#tdd):not(#_) :focus-visible{outline:3px solid #ffe08a!important;outline-offset:2px!important}
+/* the tools under the slider button */
+html.ps2 #tdd:not(#_){background:linear-gradient(#3a2a1f,#261a13)!important;border:1px solid var(--pln)!important;border-radius:0 0 18px 18px!important;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,236,200,.10)!important;padding:12px!important;max-width:1280px;margin:0 auto}
+html.ps2 #tdd:not(#_) #tools{gap:8px!important}
+html.ps2 #tdd:not(#_) #tools>button{background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:12px!important;color:var(--ptx)!important;box-shadow:inset 0 1px 0 rgba(255,236,200,.12),0 2px 5px rgba(0,0,0,.4)!important;opacity:1!important;min-height:68px!important}
+html.ps2 #tdd:not(#_) #tools>button:hover{background:linear-gradient(#5a4637,#3e2f24)!important}
+html.ps2 #tdd:not(#_) #tools>button:after{font:600 12px/1.2 var(--psn)!important;color:var(--ptx)!important;opacity:.92!important;text-transform:none!important;letter-spacing:0!important}
+/* decks and tables */
+:is(html.ps2,html.gxm) #decksheet:not(#_) h3{font:400 25px/1.1 var(--psl)!important;padding:20px 18px 6px!important;color:var(--ptx)!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) p{font-size:14px!important;padding:0 18px 10px!important;color:var(--pmt)!important;opacity:1!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) :is(h3,p,#dtabs,#dgrid,#dfoot){width:100%;max-width:1060px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+:is(html.ps2,html.gxm) #decksheet:not(#_) #dgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important;padding:8px 18px!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) .dt{background:linear-gradient(#43332a,#31251d)!important;border:2px solid var(--pln)!important;border-radius:13px!important;color:var(--ptx)!important;font:600 14px/1.2 var(--psn)!important;padding:13px 6px 10px!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) .dt.sel{border-color:var(--pbr)!important;background:linear-gradient(#5a4326,#3f2f1c)!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) .bgp{border-radius:8px!important;border-color:var(--pln)!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) #dtabs{padding:4px 18px 8px!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) :is(#dtabs,#dfoot) button{background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:11px!important;color:var(--ptx)!important;font:600 14px/1.15 var(--psn)!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) :is(#dtabs button.on,#dfoot button.pri){background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important;border-color:#8a5f22!important}
+:is(html.ps2,html.gxm) #decksheet:not(#_) #dfoot{padding:12px 18px 18px!important;gap:8px!important}
+/* high scores */
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) .bx{padding:22px 6px!important}
+:is(html.ps2,html.gxm) #hsov:not(#_) .bx{background:linear-gradient(#3a2a1f,#291c14)!important;border:1px solid var(--pln)!important;border-radius:18px!important;padding:22px!important;box-shadow:0 24px 50px rgba(0,0,0,.6)!important}
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) .hsh{font:400 25px/1.1 var(--psl)!important}
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) .hsp{color:var(--pmt)!important;opacity:1!important}
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) :is(.hsr select,button){background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:11px!important;color:var(--ptx)!important;font:600 15px/1.2 var(--psn)!important}
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) button.pri{background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important;border-color:#8a5f22!important}
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) .hst td{border-bottom:1px solid var(--pln)!important}
+:is(html.ps2,html.gxm) :is(#hssheet,#hsov):not(#_) .hst tr:is(.me,.hi) td{background:rgba(224,181,99,.24)!important;color:#ffe2a4!important}
+:is(html.ps2,html.gxm) #hsini:not(#_){background:#1a110c!important;border:2px solid var(--pbr)!important;border-radius:12px!important;color:var(--ptx)!important;font-family:var(--psl)!important}
+/* how to play, with Ace */
+:is(html.ps2,html.gxm) #howov:not(#_) .hd{font:400 21px/1.2 var(--psl)!important;padding:14px 18px 3px!important}
+:is(html.ps2,html.gxm) #howov:not(#_) .cp{padding:0 18px 6px!important;color:var(--pmt)!important;opacity:1!important}
+:is(html.ps2,html.gxm) #howov:not(#_) .gw{border:6px solid #5a3418!important;border-radius:14px!important;box-shadow:0 0 0 1.5px #c99a5c,0 16px 34px rgba(0,0,0,.6)!important}
+:is(html.ps2,html.gxm) #howov:not(#_) .pn{background:linear-gradient(#3a2a1f,#2c1f17)!important;border-top:1px solid var(--pln)!important;justify-content:center}
+:is(html.ps2,html.gxm) #howov:not(#_) .tx{max-width:640px}
+:is(html.ps2,html.gxm) #howov:not(#_) h4{font:400 18px/1.2 var(--psl)!important;color:var(--pbr)!important}
+:is(html.ps2,html.gxm) #howov:not(#_) .nv{background:#2c1f17!important;justify-content:center}
+:is(html.ps2,html.gxm) #howov:not(#_) .nv button{max-width:230px;background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:11px!important;color:var(--ptx)!important;font:600 15px/1 var(--psn)!important}
+:is(html.ps2,html.gxm) #howov:not(#_) .nv button.pri{background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important}
+/* music and extras */
+:is(html.ps2,html.gxm) :is(#mpn .mh,#xpn .xh):not(#_){background:none!important;border-bottom:1px solid var(--pln)!important;padding:14px 18px!important}
+:is(html.ps2,html.gxm) :is(#mpn,#xpn):not(#_)>*{width:100%;max-width:820px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+:is(html.ps2,html.gxm) :is(#mpn .mh,#xpn .xh):not(#_) b{font:400 20px/1.2 var(--psl)!important}
+:is(html.ps2,html.gxm) :is(#mpn .mh,#xpn .xh):not(#_) button{background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important;border-radius:11px!important;font-weight:700!important}
+:is(html.ps2,html.gxm) #mpn:not(#_) .ml{padding:12px 18px!important}
+:is(html.ps2,html.gxm) #mpn:not(#_) .ml button{background:linear-gradient(#43332a,#31251d)!important;border:1px solid var(--pln)!important;border-radius:12px!important;color:var(--ptx)!important}
+:is(html.ps2,html.gxm) #mpn:not(#_) .ml button.cur{background:linear-gradient(#5a4326,#3f2f1c)!important;border-color:var(--pbr)!important}
+:is(html.ps2,html.gxm) #xpn:not(#_) .xb{padding:14px 18px!important}
+:is(html.ps2,html.gxm) #xpn:not(#_) .xr{background:linear-gradient(#43332a,#31251d)!important;border:1px solid var(--pln)!important;border-radius:12px!important}
+:is(html.ps2,html.gxm) #xpn:not(#_) .xr small{color:var(--pmt)!important;opacity:1!important;font-size:12.5px!important}
+:is(html.ps2,html.gxm) #xpn:not(#_) .xr button{background:#1a110c!important;color:var(--pmt)!important;border:1px solid var(--pln)!important;border-radius:16px!important}
+:is(html.ps2,html.gxm) #xpn:not(#_) .xr button.on{background:linear-gradient(#2c8a5e,#1b6844)!important;color:#fff!important}
+:is(html.ps2,html.gxm) #xpn:not(#_) .xs span{background:#1a110c!important;border:1px solid var(--pln)}
+/* reset, messages */
+:is(html.ps2,html.gxm) #erc:not(#_) .bx{background:linear-gradient(#3a2a1f,#291c14)!important;border:1px solid var(--pln)!important;border-radius:18px!important;padding:22px!important;box-shadow:0 24px 50px rgba(0,0,0,.6)!important}
+:is(html.ps2,html.gxm) #erc:not(#_) h3{font:400 22px/1.15 var(--psl)!important}
+:is(html.ps2,html.gxm) #erc:not(#_) button{background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:11px!important;color:var(--ptx)!important}
+:is(html.ps2,html.gxm) #erc:not(#_) button.dg{background:linear-gradient(#c8463c,#97261e)!important;color:#fff!important}
+:is(html.ps2,html.gxm) :is(#tltoast,#hsnote,.lcht,#qaupd):not(#_){background:linear-gradient(#4a392d,#2c1f17)!important;color:var(--ptx)!important;border:1px solid rgba(224,181,99,.6)!important;border-radius:13px!important;font:600 14px/1.35 var(--psn)!important;box-shadow:0 10px 26px rgba(0,0,0,.55)!important;padding:10px 16px!important}
+html.ps2 #qaupd:not(#_){background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important}
+/* about and help */
+html.ps2 #lch:not(#_) .hd{background:none!important;padding:14px 18px!important}
+html.ps2 #lch:not(#_) .hd b{font:400 22px/1.1 var(--psl)!important}
+html.ps2 #lch:not(#_) .tabs{background:none!important;border-bottom:1px solid var(--pln)!important}
+html.ps2 #lch:not(#_) .tabs button{background:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;color:var(--pmt)!important;font:600 15px/1 var(--psn)!important}
+html.ps2 #lch:not(#_) .tabs button.on{color:var(--ptx)!important;border-bottom-color:var(--pbr)!important}
+html.ps2 #lch:not(#_)>*{width:100%;max-width:900px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+html.ps2 #lch:not(#_) h3{font:400 18px/1.2 var(--psl)!important;color:var(--pbr)!important}
+html.ps2 #lch:not(#_) :is(button:not(.tabs button),.acts button){background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:11px!important;color:var(--ptx)!important}
+html.ps2 #lch:not(#_) button.pri{background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important;border-color:#8a5f22!important}
+html.ps2 #lch:not(#_) :is(.kv,.sw){border-bottom:1px solid var(--pln)!important}
+html.ps2 #lch:not(#_) pre{background:#1a110c!important;border-radius:10px}
+html.ps2 :is(#lchi,#lchb):not(#_){background:linear-gradient(#4a392d,#2c1f17)!important;color:var(--ptx)!important;border:1px solid rgba(224,181,99,.6)!important;border-radius:14px!important;font-family:var(--psn)!important}
+/* Ace's magic trick */
+html.ps2 #mg:not(#_){background:radial-gradient(90% 70% at 50% 30%,#1d7150,#0d4431 55%,#06261b)!important}
+html.ps2 #mg:not(#_) .pn{background:linear-gradient(#3a2a1f,#2c1f17)!important;border-top:1px solid var(--pln)!important}
+/* the pause while a game loads */
+html.ps2 #spin:not(#_){background:radial-gradient(80% 70% at 50% 42%,#1c6a4b,#0e3f2d 60%,#082419)!important}
+html.ps2 #spin:not(#_) i{border-color:rgba(255,236,200,.22)!important;border-top-color:#f2cb7b!important}
+/* the opening */
+#implod:not(#_){background:radial-gradient(ellipse at 50% 38%,#1f7352 0%,#0f4a35 48%,#061f16 100%)!important}
+#implod:not(#_) .spl-frame{fill:#7a1d18!important;stroke:#f2cb7b!important}#implod:not(#_) .spl-spade{fill:#f2cb7b!important}
+#implod:not(#_) :is(.spl-t .spl-gold,.spl-s em){color:#f2cb7b!important}#implod:not(#_) .spl-t{color:#fff3da!important}
+#implod:not(#_) .spl-card{background:linear-gradient(160deg,#fffaf0,#efe4cc)!important}
+/* ------ inside games: the result boxes, tool sheets and pads that kept their blue or purple */
+html.gxm #modal:not(#_) .box{background:linear-gradient(180deg,#3a2a1f,#291c14)!important;border:1px solid rgba(224,181,99,.5)!important;border-radius:20px!important;box-shadow:0 0 0 5px rgba(224,181,99,.08),0 24px 60px rgba(0,0,0,.6)!important;padding:26px 22px 20px!important;color:var(--ptx)!important;font-family:var(--psn)!important}
+html.gxm #modal:not(#_) .box h2{font:400 27px/1.15 var(--psl)!important;color:var(--ptx)!important;text-shadow:none!important;margin:0 0 8px!important}
+html.gxm #modal:not(#_) .box .sub{font:500 15px/1.5 var(--psn)!important;color:var(--pmt)!important;opacity:1!important}
+html.gxm #modal:not(#_) .box .big{font:400 44px/1.1 var(--psl)!important;color:var(--pbr)!important;background:none!important}
+html.gxm #modal:not(#_) .box button{border:1px solid var(--pln)!important;border-radius:13px!important;background:linear-gradient(#4a392d,#33261d)!important;color:var(--ptx)!important;font:600 15.5px/1.2 var(--psn)!important;box-shadow:inset 0 1px 0 rgba(255,236,200,.12)!important}
+html.gxm #modal:not(#_) .box :is(button.pri,.mbtns button:first-child){background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important;border-color:#8a5f22!important}
+html.gxm :is(#tsx,#jxx):not(#_){background:rgba(12,7,4,.7)!important}
+html.gxm :is(#tsx,#jxx):not(#_) .sh{background:linear-gradient(180deg,#3a2a1f,#271b13)!important;border:1px solid rgba(224,181,99,.45)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -14px 44px rgba(0,0,0,.6)!important;padding:20px 18px 24px!important;color:var(--ptx)!important;font-family:var(--psn)!important}
+@media(min-width:640px){html.gxm :is(#tsx,#jxx):not(#_){align-items:center!important}html.gxm :is(#tsx,#jxx):not(#_) .sh{border-radius:20px!important;max-width:560px!important}}
+html.gxm :is(#tsx,#jxx):not(#_) h2{font:400 24px/1.15 var(--psl)!important;color:var(--ptx)!important}
+html.gxm :is(#tsx,#jxx):not(#_) h3{font:600 13px/1.2 var(--psn)!important;color:var(--pbr)!important;opacity:1!important;text-transform:none!important;letter-spacing:0!important}
+html.gxm #tsx:not(#_) :is(.g,.g2) button{background:linear-gradient(#43332a,#31251d)!important;border:1px solid var(--pln)!important;border-radius:12px!important;color:var(--ptx)!important;font:600 13.5px/1.2 var(--psn)!important}
+html.gxm #tsx:not(#_) :is(.g,.g2) button.on{background:linear-gradient(#f2cb7b,#d9a64a)!important;color:var(--pik)!important;border-color:#8a5f22!important}
+html.gxm #tsx:not(#_) .x{background:#1a110c!important;border:1px solid var(--pln)!important;border-radius:12px!important;color:var(--ptx)!important}
+html.gxm:not(.b3on) #pad:not(#_){background:linear-gradient(#5a3a22,#3a2312)!important;border:2px solid #2a1408!important;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,226,170,.35),0 14px 30px rgba(0,0,0,.7)!important}
+html.gxm:not(.b3on) :is(#pad button:not(.fn),#nums button):not(#_){background:linear-gradient(180deg,#f7f1e4,#d9ccb2)!important;color:#1d2f63!important;border-radius:8px!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -4px 3px rgba(120,92,52,.35),0 3px 5px rgba(0,0,0,.5)!important}
+html.gxm:not(.b3on) #pad:not(#_) button.fn:not(.on){background:linear-gradient(180deg,#6b5140,#352419)!important;border-radius:8px!important}
+html.gxm #nlk:not(#_) button{background:linear-gradient(180deg,#f7f1e4,#d9ccb2)!important;color:#1d2f63!important;border-radius:9px!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -4px 3px rgba(120,92,52,.35),0 3px 5px rgba(0,0,0,.45)!important}
+html.gxm #nlk:not(#_) button.on{background:linear-gradient(#ffdc8a,#d99a2e)!important;color:var(--pik)!important}
+html.gxm #sp:not(#_) button{background:linear-gradient(#4a392d,#33261d)!important;border:1px solid var(--pln)!important;border-radius:12px!important;color:var(--ptx)!important;font-family:var(--psn)!important}
+:is(html.ps2,html.gxm) :is(#u2top,#lchtop,#ui50top):not(#_){background:linear-gradient(#4a392d,#2c1f17)!important;border:1px solid var(--pln)!important;color:var(--ptx)!important}
+:is(html.ps2,html.gxm) :is(#advov,#tourov):not(#_){background:radial-gradient(120% 90% at 50% 0,#3a2a1f,#221812 55%,#160e09)!important}
+:is(html.ps2,html.gxm) #hssheet:not(#_) .bx>div:first-child{background:linear-gradient(#36271d 70%,transparent)!important}
+:is(html.ps2,html.gxm) #tpanel:not(#_){background:linear-gradient(#3a2a1f,#2c1f17)!important;border:1px solid rgba(224,181,99,.5)!important;border-radius:16px!important}
+
+/* the cog in every control bar was still black */
+#aceopt#aceopt svg path{fill:currentColor!important}
