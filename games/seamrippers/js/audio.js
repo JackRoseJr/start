@@ -29,7 +29,11 @@ const TRACKS=[
  {n:'Top of the hour',bpm:176,root:43,ch:[0,5,9,7,0,5,2,7],ld:[7,9,-1,12,14,12,-1,9,7,-1,5,7,9,-1,12,-1],dr:'punk',lead:'square',g:7},
  {n:'Between the flags',bpm:138,root:39,ch:[0,3,5,3,0,8,5,7],ld:[12,-1,10,7,-1,5,7,-1,12,-1,15,12,-1,10,7,-1],dr:'funk',lead:'tri',g:7},
  {n:'Kettle steam',bpm:104,root:36,ch:[0,8,5,7,0,3,8,7],ld:[0,-1,3,7,-1,8,7,-1,3,-1,0,-1,5,3,-1,-1],dr:'hop',lead:'square',g:7},
- {n:'Five peaks',bpm:186,root:41,ch:[0,7,9,4,5,0,5,7],ld:[12,11,9,7,-1,9,11,12,-1,14,12,11,9,-1,7,-1],dr:'punk',lead:'tri',g:7}];
+ {n:'Five peaks',bpm:186,root:41,ch:[0,7,9,4,5,0,5,7],ld:[12,11,9,7,-1,9,11,12,-1,14,12,11,9,-1,7,-1],dr:'punk',lead:'tri',g:7},
+ {n:'Loose wheels',bpm:178,root:40,ch:[0,5,7,5,0,9,7,5],ld:[7,-1,9,12,-1,12,9,7,-1,4,7,-1,9,7,4,-1],dr:'punk',lead:'square',g:8},
+ {n:'Harbour hill',bpm:148,root:45,ch:[0,4,9,5,0,4,5,7],ld:[12,11,-1,9,7,-1,4,7,9,-1,12,-1,14,12,-1,9],dr:'ska',lead:'square',g:8},
+ {n:'Mind the gap',bpm:118,root:36,ch:[0,3,10,8,0,3,5,7],ld:[0,-1,3,5,-1,7,-1,10,-1,7,5,-1,3,-1,0,-1],dr:'funk',lead:'square',g:8},
+ {n:'Tin whistle',bpm:170,root:43,ch:[0,7,5,7,0,9,5,7],ld:[7,9,11,12,14,-1,12,11,9,7,-1,9,11,-1,7,-1],dr:'punk',lead:'tri',g:8}];
 export const trackNames=TRACKS.map(t=>t.n);
 export const tracksOf=g=>TRACKS.map((t,i)=>i).filter(i=>(TRACKS[i].g||1)===g);
 export class Sound{

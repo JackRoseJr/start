@@ -307,3 +307,29 @@ fig 46
 - **Old Kettle**, all steam, ice and bad weather.
 - **Lantern Fell**, only open after dark.
 - **The Pincushion**, where nobody comes by accident.
+= story Loose Wheels
+The thaw came, and with it a problem. Nobody had packed a lift back up.
+What they did have was a skateboard, two roller skates that nearly matched, and a scooter somebody had outgrown. Everything from here was downhill.
+fig 49
+= quest The Street League
+Choose Seamrippers 8: Loose Wheels on the title screen, or Downhill street race under More ways to skate in the third and fourth games. There are three leagues of six streets, for eight riders. The top three go up.
+## On the road
++ star Hoops: Ride through them for 50 points, and 25 more for each one in a row.
++ star Shove: Grab, on the ground, with somebody beside you.
++ star Burst: Flip, on the ground, once the puff meter is a third full.
++ star Brake: Hold down. Add a direction to slide the tail out.
+$ Your clock tops up at every checkpoint. If it runs out you are last.
+## Wheels
+- **Skateboards** do everything fairly well.
+- **Roller skates** turn best.
+- **Scooters** are quickest in a straight line.
+## The workshop
+Places, hoops and tricks pay buttons. Spend them on wheels, bearings, grip tape and elastic. It all counts, whatever you ride.
+## The streets
+fig 51
+- **Harbour hill**, from the lighthouse road down to the boats.
+- **Storm drain**, under the city along the dry channel.
+- **Botanic garden**, after the gates are shut.
+- **The metro**, down the up escalator and along the line.
+- **Old market**, all cobbles, awnings and washing.
+- **Castle mile**, off the battlements and out of the gate.

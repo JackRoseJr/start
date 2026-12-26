@@ -395,7 +395,7 @@
       "manual": "manuals/books/seamrippers.txt",
       "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
       "exit": "own",
-      "tagline": "Four plush skateboarding games and three snowboarding ones, in one box. Stuffed animals, giant places and a lot of loose stuffing.",
+      "tagline": "Eight plush games in one box: four on skateboards, three on snow and a downhill street race. Stuffed animals, giant places and a lot of loose stuffing.",
       "kind": "game",
       "categories": [
         "Arcade and collections",
@@ -417,6 +417,9 @@
         "boardercross",
         "tournament",
         "slalom",
+        "scooter",
+        "roller skates",
+        "street race",
         "downhill",
         "plush",
         "teddy bear",
@@ -462,7 +465,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "9.0",
+      "version": "10.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -520,7 +523,11 @@
         ["games/seamrippers/art/shot45.jpg", "Side by side in the slalom, in Peak Season"],
         ["games/seamrippers/art/shot46.jpg", "Past the ice castle on The Pincushion"],
         ["games/seamrippers/art/shot47.jpg", "Waffles on a long rail in the slopestyle"],
-        ["games/seamrippers/art/shot48.jpg", "A snow bear watches the boarder cross on Thimble Peak"]
+        ["games/seamrippers/art/shot48.jpg", "A snow bear watches the boarder cross on Thimble Peak"],
+        ["games/seamrippers/art/shot49.jpg", "Down to the sea on Harbour hill, in Loose Wheels"],
+        ["games/seamrippers/art/shot50.jpg", "Juniper skates the wall of the storm drain"],
+        ["games/seamrippers/art/shot51.jpg", "Through a hoop in the old market"],
+        ["games/seamrippers/art/shot52.jpg", "Moss takes a scooter through the metro"]
       ],
       "about": [
         "The house is asleep and the toys are not. Pick a plush, set up a board, and skate the attic, the kitchen worktop, an empty bathtub, a toy shop, a snowy garden and a grand piano, all at the size of a teddy bear.",
@@ -531,11 +538,12 @@
         "In the fourth game, Hung Out to Dry, a gust takes the toys off the washing line and they skate home through real weather. Half way through a run the storm arrives: the ground gets wet and quick, drains blow, fences come down and lightning switches a dark fair back on. Hang from lines, cross over the top of ramps, push off walls and come down by umbrella. Goals earn experience, and each rank makes every plush better.",
         "The fifth game, Fresh Fluff, swaps wheels for snow. Six slopes, a clock to beat, checkpoints, tricks off every jump and a ghost of your best run.",
         "The sixth, Cold Paws, is a winter tour for eight riders. Each of eight rounds opens with a big jump or a half pipe, and where you finish there is where you start the race. Points add up to a podium.",
-        "The seventh, Peak Season, has five mountains and a six-event tournament on each: boarder cross, slopestyle, half pipe, big air, slalom and downhill. String tricks into combos, shove your rivals, and spend a meter of puff on a burst of speed."
+        "The seventh, Peak Season, has five mountains and a six-event tournament on each: boarder cross, slopestyle, half pipe, big air, slalom and downhill. String tricks into combos, shove your rivals, and spend a meter of puff on a burst of speed.",
+        "The eighth, Loose Wheels, is a downhill street race for eight on skateboards, roller skates and scooters. Six streets run from a harbour to a castle. Ride through hoops, shove whoever is beside you, and spend your winnings in the workshop."
       ],
       "features": [
         "Twelve plush riders with real-looking fur",
-        "Seven games, chosen on the title screen",
+        "Eight games, chosen on the title screen",
         "Thirty-three places, twelve of them competitions",
         "186 goals, twenty-nine boards and two hidden riders",
         "Dreams that change while you skate them",
@@ -544,6 +552,7 @@
         "Ghost race and relay",
         "Snowboarding on forty-four courses, with real edges, deep snow, ice and trees that do not move",
         "Races against seven rivals who bump, a tour of eight rounds, and five mountain tournaments",
+        "Street races on boards, roller skates and scooters, with hoops, shoving and a workshop",
         "Slalom with sprung flags, downhill, slopestyle combos, big jumps and half pipes",
         "Two signature moves for every rider",
         "Flips, grabs, grinds, stalls, wallrides, manuals and specials",
@@ -552,7 +561,7 @@
         "Free skate, single session and high scores",
         "Three games for two, against a friend or the computer",
         "Replays with slow motion",
-        "Twenty-five original songs",
+        "Thirty-three original songs",
         "Soft shadows, warm lamps and cool shade in every place",
         "Every place rebuilt in close-up detail, up to 4K: light through dusty air, real leaves, wet reflections, shelves full of things",
         "Xbox, PlayStation and other controllers, with vibration and gentle steering",

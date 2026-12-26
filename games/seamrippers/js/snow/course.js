@@ -7,16 +7,18 @@ const hash=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=M
 export const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return mix(mix(hash(i,j),hash(i+1,j),a),mix(hash(i,j+1),hash(i+1,j+1),a),b)*2-1;};
 const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1+7,y*2.1)*.28+noise(x*4.3,y*4.3+3)*.17;
 // what the ground does beside the piste: [bank height, slope beyond, roughness, how much bare rock, bank width]
-const SIDE={ v:[4.6,.5,3,.15,15], o:[.9,.06,1.6,0,14], f:[2,.2,1.8,0,14], c:[15,1.5,5,1,11], w:[9,.7,4,.6,12], l:[-1.2,-.75,3,.5,9], s:[.15,.03,.2,0,8], t:[7,4,1,1,5], b:[.5,-.35,1.2,.1,8] };
+const SIDE={ v:[4.6,.5,3,.15,15], o:[.9,.06,1.6,0,14], f:[2,.2,1.8,0,14], c:[15,1.5,5,1,11], w:[9,.7,4,.6,12], l:[-1.2,-.75,3,.5,9], s:[.15,.03,.2,0,8], t:[7,4,1,1,5], b:[.5,-.35,1.2,.1,8],
+  g:[1.6,.14,1.3,0,14,4.2], h:[8.5,.8,2.6,.25,11,1.6], u:[6.4,.1,.15,0,5.5,4.6], q:[-1.2,-.9,1.2,.1,7,.7], k:[.14,.03,.15,0,1.4,.7] };
+const LIM={t:1.1};
 const DS=2;
 export class Course{
-  constructor(def){ this.def=def; this.seed=def.seed||1; const segs=def.segs; let L=0; for(const g of segs)L+=g[0]; this.L=L; this.a0=-90; this.b0=L+170; const n=this.n=Math.ceil((this.b0-this.a0)/DS)+1; for(const k of ['X','Z','Y','A','K','W','G','P'])this[k]=new Float64Array(n); this.Sd=[0,1].map(()=>Array.from({length:5},()=>new Float32Array(n)));
+  constructor(def){ this.def=def; this.seed=def.seed||1; const segs=def.segs; let L=0; for(const g of segs)L+=g[0]; this.L=L; this.a0=-90; this.b0=L+170; const n=this.n=Math.ceil((this.b0-this.a0)/DS)+1; for(const k of ['X','Z','Y','A','K','W','G','P'])this[k]=new Float64Array(n); this.Sd=[0,1].map(()=>Array.from({length:6},()=>new Float32Array(n))); this.street=!!def.street; const sv=(t,k)=>k<5?SIDE[t][k]:SIDE[t][5]??LIM[t]??99;
     // spread each stretch out smoothly, so bends tighten and open instead of snapping
     const at=s=>{ let q=0; for(const g of segs){ if(s<q+g[0])return [g,(s-q)/g[0],q]; q+=g[0]; } return [segs[segs.length-1],1,q]; };
     const typ=g=>{ const t=g[4]||'v'; return t.length>1?[t[0],t[1]]:[t,t]; }; const Kr=new Float64Array(n),Gr=new Float64Array(n),Wr=new Float64Array(n);
-    for(let i=0;i<n;i++){ const s=this.a0+i*DS; if(s<0){Kr[i]=0;Gr[i]=def.startG??.12;Wr[i]=segs[0][3];for(let k=0;k<5;k++)for(const e of [0,1])this.Sd[e][k][i]=SIDE[typ(segs[0])[e]][k];continue;} if(s>L){Kr[i]=0;Gr[i]=mix(.12,-.05,sm((s-L)/90));Wr[i]=segs[segs.length-1][3];for(let k=0;k<5;k++)for(const e of [0,1])this.Sd[e][k][i]=SIDE[def.end||'f'][k];continue;} const [g,t]=at(s); const turn=g[1]*Math.PI/180; Kr[i]=turn/g[0]*(1-Math.cos(t*Math.PI*2)); Gr[i]=Math.tan(g[2]*Math.PI/180); Wr[i]=g[3]; const y=typ(g); for(let k=0;k<5;k++)for(const e of [0,1])this.Sd[e][k][i]=SIDE[y[e]][k]; }
+    for(let i=0;i<n;i++){ const s=this.a0+i*DS; if(s<0){Kr[i]=0;Gr[i]=def.startG??.12;Wr[i]=segs[0][3];for(let k=0;k<6;k++)for(const e of [0,1])this.Sd[e][k][i]=sv(typ(segs[0])[e],k);continue;} if(s>L){Kr[i]=0;Gr[i]=mix(.12,-.05,sm((s-L)/90));Wr[i]=segs[segs.length-1][3];for(let k=0;k<6;k++)for(const e of [0,1])this.Sd[e][k][i]=sv(def.end||(def.street?'k':'f'),k);continue;} const [g,t]=at(s); const turn=g[1]*Math.PI/180; Kr[i]=turn/g[0]*(1-Math.cos(t*Math.PI*2)); Gr[i]=Math.tan(g[2]*Math.PI/180); Wr[i]=g[3]; const y=typ(g); for(let k=0;k<6;k++)for(const e of [0,1])this.Sd[e][k][i]=sv(y[e],k); }
     const blur=(a,r,out)=>{ let q=0; const p=new Float64Array(n+1); for(let i=0;i<n;i++)p[i+1]=p[i]+a[i]; for(let i=0;i<n;i++){const x=Math.max(0,i-r),y=Math.min(n,i+r+1);out[i]=(p[y]-p[x])/(y-x);} return out; };
-    blur(Kr,2,this.K); blur(blur(Gr,9,new Float64Array(n)),6,this.G); blur(blur(Wr,9,new Float64Array(n)),6,this.W); for(const e of [0,1])for(let k=0;k<5;k++){const o=new Float64Array(n);blur(blur(this.Sd[e][k],10,o),6,this.Sd[e][k]);}
+    blur(Kr,2,this.K); blur(blur(Gr,9,new Float64Array(n)),6,this.G); blur(blur(Wr,9,new Float64Array(n)),6,this.W); for(const e of [0,1])for(let k=0;k<6;k++){const o=new Float64Array(n);blur(blur(this.Sd[e][k],10,o),6,this.Sd[e][k]);}
     let x=0,z=0,a=0,y=0; const i0=Math.round(-this.a0/DS); // walk both ways from the start line
     for(let i=i0;i<n;i++){ this.X[i]=x;this.Z[i]=z;this.A[i]=a;this.Y[i]=y; const am=a+this.K[i]*DS/2; x+=Math.sin(am)*DS;z+=Math.cos(am)*DS;a+=this.K[i]*DS;y-=this.G[i]*DS; } x=0;z=0;y=0; for(let i=i0-1;i>=0;i--){ z-=DS;y+=this.G[i]*DS;this.X[i]=0;this.Z[i]=z;this.A[i]=0;this.Y[i]=y; }
     // things on the snow
@@ -31,6 +33,7 @@ export class Course{
   width(s){ return this.lerp(this.W,s); }
   heading(s){ return this.lerp(this.A,s); }
   ledge(s,d){ return this.lerp(this.Sd[d>0?1:0][0],s)<-.25; }
+  lim(s,d){ return this.lerp(this.Sd[d>0?1:0][5],s); }
   curve(s){ return this.lerp(this.K,s); }
   // where a point is along and across the course
   locate(x,z,hint){ let s=hint; if(s===undefined){ let b=1e18; for(let i=0;i<this.n;i+=5){const q=(this.X[i]-x)**2+(this.Z[i]-z)**2;if(q<b){b=q;s=this.a0+i*DS;}} } let d=0; for(let it=0;it<5;it++){ const [i,t]=this.ix(s),a=this.A[i]+(this.A[i+1]-this.A[i])*t,sn=Math.sin(a),cs=Math.cos(a),dx=x-(this.X[i]+(this.X[i+1]-this.X[i])*t),dz=z-(this.Z[i]+(this.Z[i+1]-this.Z[i])*t); const al=dx*sn+dz*cs; d=-dx*cs+dz*sn; const q=al/Math.max(.35,1+this.K[i]*d); s=clamp(s+q,this.a0,this.b0-DS); if(Math.abs(q)<.004)break; } this.d=d; return s; }
@@ -39,7 +42,7 @@ export class Course{
   pipeAt(s){ const l=this.bk.get(Math.floor(s/20)); if(l)for(const f of l)if(f.k==='pipe'&&s>=f.s0&&s<=f.e)return f; return null; }
   H(s,d){ const [i,t]=this.ix(s),L=(a)=>a[i]+(a[i+1]-a[i])*t; let y=L(this.Y); const w=L(this.W),k=L(this.K),ad=Math.abs(d),S=this.Sd[d>0?1:0],e=ad-w; const sd=this.seed;
     // a banked bend, a slight hollow, and small rolls in the snow
-    const inn=clamp(1-Math.max(0,e)/16,0,1); let c=clamp(k*d*15,-3.4,3.4)*(inn+(1-inn)*.35)+.22*(ad/w)**2*inn+noise(s*.045+sd,d*.06)*.30*inn+noise(s*.19,d*.17+sd)*.05;
+    const inn=clamp(1-Math.max(0,e)/16,0,1); let c=clamp(k*d*15,-3.4,3.4)*(inn+(1-inn)*.35)+.22*(ad/w)**2*inn+(this.street?noise(s*.03+sd,d*.04)*.16*inn:noise(s*.045+sd,d*.06)*.30*inn+noise(s*.19,d*.17+sd)*.05);
     if(e>0){ const bw=S[4][i],q=sm(e/bw); c+=S[0][i]*q+Math.max(0,e-bw*.45)*S[1][i]*(1-.5*sm((e-30)/60))+fbm(s*.034+sd*3,d*.034)*S[2][i]*Math.min(1,e/14)*1.5; const rk=S[3][i]; if(rk>.05&&e>2)c+=rk*(Math.abs(noise(s*.11,d*.13+9))*2.6+Math.abs(noise(s*.31,d*.27))*.8)*Math.min(1,(e-2)/6); }
     const l=this.bk.get(Math.floor(s/20)); if(l)for(const f of l){ if(s<f.s0||s>f.e)continue;
       if(f.k==='pipe'){ const u=sm((s-f.s0)/14)*sm((f.e-s)/14); const x=ad-f.fl; let h=0; if(x>0){ if(x<f.R*.965)h=f.R-Math.sqrt(f.R*f.R-x*x); else h=f.R-Math.sqrt(f.R*f.R*(1-.965*.965))+Math.min(.12,(x-f.R*.965)*.05); } const top=f.R*.738; c=mix(c,Math.min(h,top+.12)+(ad>f.fl+f.R+7?c*.6:0),u); continue; }
@@ -52,7 +55,7 @@ export class Course{
     return y+c; }
   normal(s,d,o=new V(),e=.35){ const k=this.curve(s),m=Math.max(.35,1+k*d); const gs=(this.H(s+e,d)-this.H(s-e,d))/(2*e*m),gd=(this.H(s,d+e)-this.H(s,d-e))/(2*e); const a=this.heading(s),sn=Math.sin(a),cs=Math.cos(a); o.set(-gs*sn+gd*cs,1,-gs*cs-gd*sn); return o.normalize(); }
   // how the snow holds: [grip, drag, kind]
-  surf(s,d){ for(const q of this.ice)if(s>q.s0&&s<q.e&&Math.abs(d-q.d)<q.w/2)return ICE; const e=Math.abs(d)-this.width(s); return e>1.5?DEEP:PISTE; }
+  surf(s,d){ for(const q of this.ice)if(s>q.s0&&s<q.e&&Math.abs(d-q.d)<q.w/2)return ICE; const e=Math.abs(d)-this.width(s); if(this.street)return e>1&&this.lerp(this.Sd[d>0?1:0][5],s)<4.4&&this.lerp(this.Sd[d>0?1:0][0],s)<4?GRASS:ROAD; return e>1.5?DEEP:PISTE; }
   // straight lines through the air, used by tumbling plush, loose boards and the camera
   ray(ox,oy,oz,dx,dy,dz,max,out){ out=out||{n:new V(),p:new V()}; let s=this.locate(ox,oz,this.lh),d=this.d; if(Math.abs(d)>400||!isFinite(s)){s=this.locate(ox,oz);d=this.d;} this.lh=s; let g=oy-this.H(s,d); if(g<0){ if(g<-1.2||dy>0)return null; } if(Math.abs(dx)+Math.abs(dz)<1e-5){ if(dy>0||g>max)return null; out.t=Math.max(0,g); } else { const st=Math.min(.7,max/3),N=Math.ceil(max/st); let a=0,hit=-1,ps=s; for(let i=1;i<=N;i++){ const t=Math.min(max,i*st); ps=this.locate(ox+dx*t,oz+dz*t,ps); const q=oy+dy*t-this.H(ps,this.d); if(q<0){hit=t;break;} a=t; } if(hit<0)return null; let b=hit; for(let i=0;i<6;i++){ const m=(a+b)/2; ps=this.locate(ox+dx*m,oz+dz*m,ps); if(oy+dy*m-this.H(ps,this.d)<0)b=m;else a=m; } out.t=a; s=ps;d=this.d; } this.normal(s,d,out.n); out.p.set(ox+dx*out.t,oy+dy*out.t,oz+dz*out.t); out.m=0;out.s=0;out.pc=-1; return out; }
   // the quick way down: cut to the inside of each bend
@@ -60,4 +63,4 @@ export class Course{
   get drop(){ return this.H(0,0)-this.H(this.L,0); }
   facts(){ let g=0; for(let i=0;i<this.n;i++){const s=this.a0+i*DS;if(s>0&&s<this.L)g=Math.max(g,this.G[i]);} return {len:Math.round(this.L),avg:Math.atan(this.drop/this.L)*57.3,max:Math.atan(g)*57.3}; }
 }
-export const PISTE=[1,0,'piste'],DEEP=[.86,.55,'deep'],ICE=[.34,-.25,'ice'];
+export const PISTE=[1,0,'piste'],DEEP=[.86,.55,'deep'],ICE=[.34,-.25,'ice'],ROAD=[1.26,0,'road'],GRASS=[.95,.5,'grass'];
