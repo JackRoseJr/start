@@ -53,3 +53,22 @@ export const WHEELS=['#f4f1ea','#e0374a','#2f8fd6','#ffcf33','#37b38a','#f08a2c'
 export const CARROT={id:'carrot',n:'Carrot',kind:'Snowman',sew:'Rolled on Tuesday',stance:'Goofy',st:[8,8,8,6,8],sp:[],bio:'Melts at the first sign of small talk.',snow:1};
 // speed, turning, hold
 export const BOARDS=[{n:'Lolly stick',type:'Freestyle',deck:0,st:[4,7,5],need:0},{n:'School ruler',type:'All-round',deck:1,st:[5,5,6],need:0},{n:'Gingham',type:'Racer',deck:2,st:[7,3,6],need:0},{n:'Night sky',type:'Freestyle',deck:4,st:[5,8,6],need:4},{n:'Zigzag knit',type:'All-round',deck:5,st:[6,7,7],need:8},{n:'Watermelon',type:'Racer',deck:6,st:[9,4,7],need:12},{n:'Clockwork',type:'Freestyle',deck:14,st:[6,9,7],need:16},{n:'Forked lightning',type:'Racer',deck:26,st:[10,5,8],need:20},{n:'Gold leaf',type:'All-round',deck:8,st:[9,9,9],need:24}];
+// ---- signature moves. Every rider has two that nobody else can do: one in the air (flip and grab together)
+// and one on a rail (grab and grind together).
+// body: whole turns of the figure [end over end, round, sideways]; roll, yaw, pitch: what the board does; lift: board carried up
+// arms: [raise, forward, bend] for each side; legs 1: spread wide. snow: how it goes with the paws strapped in
+const sg=(n,rail,air,rl)=>({air:{n,t:.78,p:800,sig:1,body:[0,0,0],...air},rail:{n:rail,p:380,sig:1,yaw:0,pitch:0,h:0,...rl}});
+export const SIG={
+  biscuit:sg('Honey roll','Picnic',{p:820,body:[-1,0,0],roll:1,hip:.12,lean:.9,arms:[[-.3,1.2,1.3],[-.3,1.2,1.3]],s:-1,cork:0,tw:0},{hip:.10,lean:-.55,arms:[[-.55,-.5,.1],[-.55,-.5,.1]]}),
+  clover:sg('Burrow hop','Ear to the rail',{p:840,body:[1,0,0],yaw:1,hip:.12,lean:1.1,arms:[[-.5,.9,.6],[-.5,.9,.6]],s:1,cork:0,tw:1},{yaw:1.57,hip:.13,lean:1.05,arms:[[.2,1.2,.2],[1.2,-.2,0]]}),
+  moss:sg('Lily pad','Tongue tied',{p:860,body:[0,0,0],yaw:2,legs:1,hip:.3,lean:-.25,arms:[[.5,0,0],[.5,0,0]],s:-1,cork:.4,tw:0},{yaw:0,pitch:.18,hip:.12,lean:1.2,arms:[[.1,1.3,0],[.1,1.3,0]]}),
+  juniper:sg('Fox trot','Tail light',{p:850,body:[0,2,0],roll:-1,hip:.17,lean:.4,arms:[[1.0,.6,.5],[-.5,.6,.9]],s:1,cork:-.9,tw:2},{yaw:-1.57,hip:.12,lean:.75,arms:[[1.25,-.3,.1],[-.35,1.1,.4]]}),
+  domino:sg('Bamboo split','Sit-in',{p:830,body:[0,0,0],pitch:1,legs:1,hip:.28,lean:.5,arms:[[-.7,.3,0],[-.7,.3,0]],s:1,cork:0,tw:0},{hip:.08,lean:.1,arms:[[-.2,1.2,1.4],[-.2,1.2,1.4]]}),
+  zip:sg('Belly launch','Ice breaker',{p:870,body:[.0,0,1],roll:2,hip:.22,lean:1.35,arms:[[1.35,.3,0],[1.35,.3,0]],s:1,cork:-1.35,tw:0},{pitch:.24,hip:.1,lean:1.3,arms:[[1.3,.4,0],[1.3,.4,0]]}),
+  tuba:sg('Trunk call','Grand piano',{p:880,body:[0,.5,0],pitch:1,lift:.85,hip:.26,lean:-.2,arms:[[1.3,.4,.2],[1.3,.4,.2]],s:-1,cork:.2,tw:0},{pitch:-.2,hip:.09,lean:.7,arms:[[.0,1.3,.7],[.0,1.3,.7]]}),
+  pickle:sg('Nine lives','Tightrope',{p:890,body:[0,0,-1],yaw:-1,hip:.24,lean:.1,arms:[[1.1,0,0],[1.1,0,0]],s:-1,cork:1.5,tw:0},{hip:.27,lean:-.05,arms:[[.15,0,0],[.15,0,0]]}),
+  waffles:sg('Good boy','Paws up',{p:850,body:[1,1,0],roll:1,hip:.14,lean:.9,arms:[[.9,.9,.9],[.9,.9,.9]],s:1,cork:.55,tw:1},{yaw:1.57,hip:.2,lean:-.2,arms:[[1.42,.3,.2],[1.42,.3,.2]]}),
+  nap:sg('Snooze button','Hammock',{p:880,body:[-1,0,0],hip:.12,lean:-1.15,arms:[[.5,-.4,2],[.5,-.4,2]],s:-1,cork:0,tw:0},{yaw:1.57,hip:.09,lean:-1.25,arms:[[.6,.5,2],[-.3,.6,.4]]}),
+  thread:sg('Loose thread','Rocking chair',{p:920,body:[0,3,0],yaw:1,hip:.22,lean:0,arms:[[1.3,0,0],[-.7,0,0]],s:-1,cork:1.1,tw:3},{pitch:-.26,hip:.1,lean:-.5,arms:[[-.3,1.0,.9],[-.3,1.0,.9]]}),
+  moth:sg('Moth to a flame','Dust off',{p:930,body:[0,1,1],roll:-1,hip:.27,lean:-.1,flap:1,arms:[[.9,.1,.1],[.9,.1,.1]],s:1,cork:1.3,tw:2},{yaw:.4,pitch:.2,hip:.22,lean:.2,flap:1,arms:[[.8,.1,.1],[.8,.1,.1]]}),
+  carrot:sg('Head over heels','Meltdown',{p:900,body:[1,0,0],hip:.2,lean:.2,arms:[[1.2,0,0],[-1,0,0]],s:1,cork:0,tw:1},{hip:.04,lean:.6,arms:[[-.7,.2,0],[-.7,.2,0]]})};

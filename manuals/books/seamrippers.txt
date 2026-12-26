@@ -72,6 +72,21 @@ When the tape is full your fur puffs out, you ride faster, and your two special 
 | Grab | Up, Down, then grab |
 | Grind | Down, Up, then grind |
 ! Falling empties the tape.
+## Signature moves
+Every rider has two moves nobody else can do, in every game. Press flip and grab together in the air. Hold grab and grind together near a rail.
+| Rider | In the air | On a rail |
+| Biscuit | Honey roll | Picnic |
+| Clover | Burrow hop | Ear to the rail |
+| Moss | Lily pad | Tongue tied |
+| Juniper | Fox trot | Tail light |
+| Domino | Bamboo split | Sit-in |
+| Zip | Belly launch | Ice breaker |
+| Tuba | Trunk call | Grand piano |
+| Pickle | Nine lives | Tightrope |
+| Waffles | Good boy | Paws up |
+| Eucalypta | Snooze button | Hammock |
+| Old Threadbare | Loose thread | Rocking chair |
+| The Moth | Moth to a flame | Dust off |
 ## Coming apart
 fig 0 right
 Land sideways, land mid-flip or hit a wall too fast and you lose the combo and some stuffing. You tumble until you stop, then get up where you are.
