@@ -24,7 +24,7 @@ export class Course{
     this.bk=new Map(); for(const f of this.f)for(let i=Math.floor(f.s0/20);i<=Math.floor(f.e/20);i++){const l=this.bk.get(i)||[];l.push(f);this.bk.set(i,l);}
     for(const [k,s,...r] of R){ if(k==='rail'||k==='log'||k==='box'){ const [d=0,len=16,h=.8,d1=d,h1=h]=r; const N=Math.max(2,Math.ceil(len/3)); const pts=[]; for(let i=0;i<=N;i++){const t=i/N,q=s+len*t,dd=mix(d,d1,t);const p=this.pos(q,dd);p.y+=mix(h,h1,t);pts.push(p);} this.rails.push({k:k==='log'?'wood':k==='box'?'plastic':'metal',t:k,pts,s0:s,s1:s+len}); }
       else if(k==='rock'||k==='tree'||k==='man'||k==='stump')this.obs.push({k,s,d:r[0]||0,r:r[1]||(k==='tree'?.55:k==='man'?.8:1.2),h:k==='tree'?20:k==='man'?2.2:(r[1]||1.2)*1.1}); }
-    this.ob=new Map(); this.reindex(); this.line=null; }
+    this.ob=new Map(); this.reindex(); this.line=null; this.gates=(def.gates||[]).map(([s,d])=>({s,d})); }
   reindex(){ this.ob.clear(); for(const o of this.obs){const i=Math.floor(o.s/10);const l=this.ob.get(i)||[];l.push(o);this.ob.set(i,l);} }
   ix(s){ const q=clamp((s-this.a0)/DS,0,this.n-1.001),i=q|0; return [i,q-i]; }
   lerp(a,s){ const [i,t]=this.ix(s); return a[i]+(a[i+1]-a[i])*t; }
@@ -56,7 +56,7 @@ export class Course{
   // straight lines through the air, used by tumbling plush, loose boards and the camera
   ray(ox,oy,oz,dx,dy,dz,max,out){ out=out||{n:new V(),p:new V()}; let s=this.locate(ox,oz,this.lh),d=this.d; if(Math.abs(d)>400||!isFinite(s)){s=this.locate(ox,oz);d=this.d;} this.lh=s; let g=oy-this.H(s,d); if(g<0){ if(g<-1.2||dy>0)return null; } if(Math.abs(dx)+Math.abs(dz)<1e-5){ if(dy>0||g>max)return null; out.t=Math.max(0,g); } else { const st=Math.min(.7,max/3),N=Math.ceil(max/st); let a=0,hit=-1,ps=s; for(let i=1;i<=N;i++){ const t=Math.min(max,i*st); ps=this.locate(ox+dx*t,oz+dz*t,ps); const q=oy+dy*t-this.H(ps,this.d); if(q<0){hit=t;break;} a=t; } if(hit<0)return null; let b=hit; for(let i=0;i<6;i++){ const m=(a+b)/2; ps=this.locate(ox+dx*m,oz+dz*m,ps); if(oy+dy*m-this.H(ps,this.d)<0)b=m;else a=m; } out.t=a; s=ps;d=this.d; } this.normal(s,d,out.n); out.p.set(ox+dx*out.t,oy+dy*out.t,oz+dz*out.t); out.m=0;out.s=0;out.pc=-1; return out; }
   // the quick way down: cut to the inside of each bend
-  best(s){ if(!this.line){ const n=this.n,a=new Float64Array(n),b=new Float64Array(n); for(let i=0;i<n;i++)a[i]=clamp(-this.K[i]*this.W[i]*62,-.62,.62)*this.W[i]; for(let r=0;r<2;r++){ const p=[0]; for(let i=0;i<n;i++)p.push(p[i]+a[i]); for(let i=0;i<n;i++){const x=Math.max(0,i-9),y=Math.min(n,i+10);b[i]=(p[y]-p[x])/(y-x);} a.set(b); } this.line=a; } return this.lerp(this.line,s); }
+  best(s){ const Gt=this.gates; if(Gt.length){ let i=0; while(i<Gt.length&&Gt[i].s<s)i++; const a=Gt[i-1]||{s:0,d:0},b=Gt[i]||{s:this.L,d:0}; const t=clamp((s-a.s)/Math.max(1,b.s-a.s),0,1); return mix(a.d,b.d,sm(t)); } if(!this.line){ const n=this.n,a=new Float64Array(n),b=new Float64Array(n); for(let i=0;i<n;i++)a[i]=clamp(-this.K[i]*this.W[i]*62,-.62,.62)*this.W[i]; for(let r=0;r<2;r++){ const p=[0]; for(let i=0;i<n;i++)p.push(p[i]+a[i]); for(let i=0;i<n;i++){const x=Math.max(0,i-9),y=Math.min(n,i+10);b[i]=(p[y]-p[x])/(y-x);} a.set(b); } this.line=a; } return this.lerp(this.line,s); }
   get drop(){ return this.H(0,0)-this.H(this.L,0); }
   facts(){ let g=0; for(let i=0;i<this.n;i++){const s=this.a0+i*DS;if(s>0&&s<this.L)g=Math.max(g,this.G[i]);} return {len:Math.round(this.L),avg:Math.atan(this.drop/this.L)*57.3,max:Math.atan(g)*57.3}; }
 }

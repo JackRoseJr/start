@@ -133,7 +133,7 @@ export const MATS = {
   paving:[33,12], towel:[34,7], corr:[35,8], cobble:[36,9], stream:[37,6],
   belt:[26,4], wicker:[27,4], terra:[28,8], glass:[24,8,{glass:1}],
   brass:[12,5,{color:0xd9a441,rough:.8}], copper:[12,5,{color:0xe59a68,metal:.55}], gold:[12,5,{color:0xffc04a,rough:.55}],
-  porcelain:[24,8,{physical:1}], lacquer:[24,8,{physical:1}],
+  porcelain:[24,8,{physical:1}], ice:[7,9,{physical:1}], lacquer:[24,8,{physical:1}],
 };
 
 // rain on every surface: darker, shinier, with puddles that gather on flat ground, drop rings and passing cloud shade.

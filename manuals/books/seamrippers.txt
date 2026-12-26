@@ -282,3 +282,28 @@ fig 41
 - **Stovepipe gorge**, under the old heating pipes.
 - **Moonmitten pass**, by lamp and northern lights.
 - **The long thaw**, the final.
+= story Peak Season
+The lift map had five peaks on it. Somebody had crossed out the prices and written "free if you are small".
+So they stayed for the whole season.
+fig 48
+= quest Five Mountains
+Choose Seamrippers 7: Peak Season on the title screen. Each mountain holds a tournament of six events. A win is worth 500 points. Come in the top three at the end and the next mountain opens.
+## The six events
+- **Boarder cross**: eight riders, one way down.
+- **Slopestyle**: rails, boxes and jumps, two goes.
+- **Half pipe**: two goes.
+- **Big air**: one jump, two goes.
+- **Slalom**: between every pair of flags, beside a rival. A missed gate adds two seconds.
+- **Downhill**: alone, against everybody's times.
+## New moves
++ star Shove: Grab, on the ground, with somebody beside you. It works in the sixth game too.
++ star Burst: Flip, on the ground, once the puff meter is a third full.
++ star Combo: In slopestyle, start the next trick within about three seconds of landing the last. Each one adds more.
+$ Landing tricks fills the puff meter. Save a third of it for the finish.
+## The mountains
+fig 46
+- **Mount Marzipan**, soft, sweet and forgiving.
+- **Thimble Peak**, with logs, larches and one good rail.
+- **Old Kettle**, all steam, ice and bad weather.
+- **Lantern Fell**, only open after dark.
+- **The Pincushion**, where nobody comes by accident.

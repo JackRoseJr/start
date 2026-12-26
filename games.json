@@ -395,7 +395,7 @@
       "manual": "manuals/books/seamrippers.txt",
       "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
       "exit": "own",
-      "tagline": "Four plush skateboarding games and two snowboarding ones, in one box. Stuffed animals, giant places and a lot of loose stuffing.",
+      "tagline": "Four plush skateboarding games and three snowboarding ones, in one box. Stuffed animals, giant places and a lot of loose stuffing.",
       "kind": "game",
       "categories": [
         "Arcade and collections",
@@ -416,6 +416,8 @@
         "half pipe",
         "boardercross",
         "tournament",
+        "slalom",
+        "downhill",
         "plush",
         "teddy bear",
         "stuffed animals",
@@ -460,7 +462,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "8.0",
+      "version": "9.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -514,7 +516,11 @@
         ["games/seamrippers/art/shot41.jpg", "Eight riders leave the gates in Cold Paws, the racing game"],
         ["games/seamrippers/art/shot42.jpg", "Under the viaduct in Rosehip canyon"],
         ["games/seamrippers/art/shot43.jpg", "Moss in the night half pipe"],
-        ["games/seamrippers/art/shot44.jpg", "Juniper on the big jump, under the moon"]
+        ["games/seamrippers/art/shot44.jpg", "Juniper on the big jump, under the moon"],
+        ["games/seamrippers/art/shot45.jpg", "Side by side in the slalom, in Peak Season"],
+        ["games/seamrippers/art/shot46.jpg", "Past the ice castle on The Pincushion"],
+        ["games/seamrippers/art/shot47.jpg", "Waffles on a long rail in the slopestyle"],
+        ["games/seamrippers/art/shot48.jpg", "A snow bear watches the boarder cross on Thimble Peak"]
       ],
       "about": [
         "The house is asleep and the toys are not. Pick a plush, set up a board, and skate the attic, the kitchen worktop, an empty bathtub, a toy shop, a snowy garden and a grand piano, all at the size of a teddy bear.",
@@ -524,20 +530,21 @@
         "In the third game, Sleepwalking, everybody is back in bed and skating in their dreams. Switch on three night lights and the dream changes while you ride: night falls on the clouds, a page turns in a pop-up book, a house rolls over. Ride rising air, glide on a blanket, revert out of a ramp to keep a combo going, and race the ghost of your own best run.",
         "In the fourth game, Hung Out to Dry, a gust takes the toys off the washing line and they skate home through real weather. Half way through a run the storm arrives: the ground gets wet and quick, drains blow, fences come down and lightning switches a dark fair back on. Hang from lines, cross over the top of ramps, push off walls and come down by umbrella. Goals earn experience, and each rank makes every plush better.",
         "The fifth game, Fresh Fluff, swaps wheels for snow. Six slopes, a clock to beat, checkpoints, tricks off every jump and a ghost of your best run.",
-        "The sixth, Cold Paws, is a winter tour for eight riders. Each of eight rounds opens with a big jump or a half pipe, and where you finish there is where you start the race. Points add up to a podium."
+        "The sixth, Cold Paws, is a winter tour for eight riders. Each of eight rounds opens with a big jump or a half pipe, and where you finish there is where you start the race. Points add up to a podium.",
+        "The seventh, Peak Season, has five mountains and a six-event tournament on each: boarder cross, slopestyle, half pipe, big air, slalom and downhill. String tricks into combos, shove your rivals, and spend a meter of puff on a burst of speed."
       ],
       "features": [
         "Twelve plush riders with real-looking fur",
-        "Six games, chosen on the title screen",
+        "Seven games, chosen on the title screen",
         "Thirty-three places, twelve of them competitions",
         "186 goals, twenty-nine boards and two hidden riders",
         "Dreams that change while you skate them",
         "Weather that turns during a run, with reflections in wet ground",
         "A plush maker and a room builder",
         "Ghost race and relay",
-        "Snowboarding on fourteen slopes, with real edges, deep snow, ice and trees that do not move",
-        "Races against seven rivals who bump, and a tour of eight rounds with a podium",
-        "Two big jumps and two half pipes",
+        "Snowboarding on forty-four courses, with real edges, deep snow, ice and trees that do not move",
+        "Races against seven rivals who bump, a tour of eight rounds, and five mountain tournaments",
+        "Slalom with sprung flags, downhill, slopestyle combos, big jumps and half pipes",
         "Two signature moves for every rider",
         "Flips, grabs, grinds, stalls, wallrides, manuals and specials",
         "A move list on the title, main and pause menus, with your plush showing each move",

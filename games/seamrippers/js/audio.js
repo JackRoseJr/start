@@ -25,7 +25,11 @@ const TRACKS=[
  {n:'Eight abreast',bpm:168,root:40,ch:[0,7,9,5,0,7,5,7],ld:[12,-1,12,14,16,-1,14,12,9,7,9,12,-1,7,9,-1],dr:'punk',lead:'square',g:6},
  {n:'Cold paws',bpm:112,root:38,ch:[0,3,5,0,8,5,3,7],ld:[0,3,7,-1,10,7,-1,5,3,-1,5,7,-1,3,0,-1],dr:'funk',lead:'square',g:6},
  {n:'Timber stack',bpm:156,root:42,ch:[0,5,0,7,9,5,7,7],ld:[7,-1,9,11,12,-1,11,9,7,4,-1,7,9,-1,7,-1],dr:'punk',lead:'tri',g:6},
- {n:'Tin cup',bpm:96,root:45,ch:[0,8,3,10,0,8,5,7],ld:[7,-1,3,-1,8,7,-1,3,10,-1,8,7,-1,5,3,-1],dr:'hop',lead:'tri',g:6}];
+ {n:'Tin cup',bpm:96,root:45,ch:[0,8,3,10,0,8,5,7],ld:[7,-1,3,-1,8,7,-1,3,10,-1,8,7,-1,5,3,-1],dr:'hop',lead:'tri',g:6},
+ {n:'Top of the hour',bpm:176,root:43,ch:[0,5,9,7,0,5,2,7],ld:[7,9,-1,12,14,12,-1,9,7,-1,5,7,9,-1,12,-1],dr:'punk',lead:'square',g:7},
+ {n:'Between the flags',bpm:138,root:39,ch:[0,3,5,3,0,8,5,7],ld:[12,-1,10,7,-1,5,7,-1,12,-1,15,12,-1,10,7,-1],dr:'funk',lead:'tri',g:7},
+ {n:'Kettle steam',bpm:104,root:36,ch:[0,8,5,7,0,3,8,7],ld:[0,-1,3,7,-1,8,7,-1,3,-1,0,-1,5,3,-1,-1],dr:'hop',lead:'square',g:7},
+ {n:'Five peaks',bpm:186,root:41,ch:[0,7,9,4,5,0,5,7],ld:[12,11,9,7,-1,9,11,12,-1,14,12,11,9,-1,7,-1],dr:'punk',lead:'tri',g:7}];
 export const trackNames=TRACKS.map(t=>t.n);
 export const tracksOf=g=>TRACKS.map((t,i)=>i).filter(i=>(TRACKS[i].g||1)===g);
 export class Sound{
@@ -66,6 +70,7 @@ export class Sound{
     if(k==='bump')this.tone(95,t,.13,.4,'sine',50);
     if(k==='thud'){this.nz(t,.14,.18+.3*a,'lowpass',420,.6);this.tone(88,t,.1,.22*a,'sine',46);}
     if(k==='snowland'){const v=Math.min(1,.15+a*.05);this.nz(t,.22,v*.55,'lowpass',620,.5);this.nz(t+.01,.3,v*.22,'bandpass',2100,.5);this.tone(86,t,.13,v*.4,'sine',44);}
+    if(k==='puff'){this.nz(t,.55,.42,'bandpass',620,.5);this.nz(t+.03,.4,.2,'highpass',2200,.5);this.tone(150,t,.32,.16,'triangle',430);}
     if(k==='snowpop'){this.nz(t,.12,.34,'bandpass',900,.6);this.nz(t+.02,.18,.14,'highpass',2600,.5);}
     if(k==='go'){this.tone(880,t,.5,.3,'square');this.tone(1318,t,.5,.16,'square');}
     if(k==='clack'){for(const [q,v] of b?[[0,1],[b,.8]]:[[0,1]]){this.nz(t+q,.02,a*.7*v,'bandpass',1900,1.1);this.tone(185,t+q,.035,a*.4*v,'triangle',92);}}
