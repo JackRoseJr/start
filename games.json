@@ -465,7 +465,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "10.3",
+      "version": "10.4",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -8387,7 +8387,7 @@
         "Wrestling",
         "Fighting"
       ],
-      "version": "0.9",
+      "version": "1.0",
       "added": "2026-12-26",
       "input": [
         "Keyboard and mouse",
@@ -8404,11 +8404,11 @@
         ],
         [
           "games/plush-bedlam-99/art/shot2.jpg",
-          "Juniper takes Dumpling over at Neon Row"
+          "Dumpling and Juniper lock up at Neon Row"
         ],
         [
           "games/plush-bedlam-99/art/shot3.jpg",
-          "A purple octopus picks up a dragon"
+          "A purple octopus picks up a dragon twice its size"
         ],
         [
           "games/plush-bedlam-99/art/shot5.jpg",
@@ -8416,11 +8416,11 @@
         ],
         [
           "games/plush-bedlam-99/art/shot4.jpg",
-          "Domino falls on somebody, as usual"
+          "Domino sends Clover over backwards"
         ]
       ],
       "about": [
-        "A demo of Bedlam '99 with every wrestler swapped for a stuffed animal. Biscuit the bear, Juniper the fox, Zip the penguin and the rest of the Seamrippers toys lead a cast of 192, each with its own moves, finishers, taunts and entrance. Real fur, felt ring gear, button eyes and rubbery limbs.",
+        "Bedlam '99 with every wrestler swapped for a stuffed animal. Biscuit the bear, Juniper the fox, Zip the penguin and the rest of the Seamrippers toys lead a cast of 192, each with its own moves, finishers, taunts and entrance. Real fur, felt ring gear, button eyes and rubbery limbs.",
         "All the matches, arenas, backstage rooms and weapons are here: cages, ladders, tables, royals, two seasons, the title run and The Tape. When a toy gets hit it squeaks and loses stuffing. Nobody gets hurt.",
         "Sew your own toy from 57 animals: fur, pattern, eyes, horns, mask, hat, cape, ring gear, stats and moves. One or two players."
       ],
@@ -8429,7 +8429,7 @@
         "31 giant toys",
         "Fur, felt and button eyes",
         "Stuffing flies and squeakers squeak",
-        "Different moves for every toy",
+        "Different moves for every toy, listed on the pause screen",
         "98 match types",
         "29 arenas, 60 backstage rooms",
         "Over 500 weapons",
