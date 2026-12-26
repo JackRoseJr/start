@@ -219,6 +219,9 @@ body:not(.playing) #touch{display:none}
 @media(orientation:portrait){.touch .pin{left:auto;right:calc(var(--u)*2)}}
 /* ---- the snow games */
 .snowy .boxes,.boxes{flex-wrap:wrap}.chooser:has(.gbox:nth-child(5)) .gbox{width:min(190px,12.6vw)}.chooser:has(.gbox:nth-child(5)) .boxes{gap:clamp(8px,1.5vw,28px);flex-wrap:nowrap}.chooser:has(.gbox:nth-child(5)) .gbox b{font-size:clamp(13px,1.25vw,20px)}.chooser:has(.gbox:nth-child(5)) .gbox small{font-size:13px}
+body.g6{--denim:#1f4d3f;--cherry:#d8642a;--tape:#ffe3b0;--ink:#16302a;--label:#fffaf0}
+.g6 .denim{background:repeating-linear-gradient(0deg,#ffffff0a 0 3px,#0000 3px 9px),repeating-linear-gradient(90deg,#00000014 0 3px,#0000 3px 9px),linear-gradient(178deg,#ffffff18,#0000 26%,#0000001c),var(--denim)}
+.g6 .seam{background:repeating-linear-gradient(180deg,#1f4d3f 0 14px,#fffaf0 14px 22px,#d8642a 22px 36px,#fffaf0 36px 44px)}
 body.g5{--denim:#b3283a;--cherry:#1d4f8f;--tape:#ffe9c4;--ink:#22304c;--label:#fffaf2}
 .g5 .denim{background:repeating-linear-gradient(135deg,#ffffff0d 0 5px,#0000 5px 10px),repeating-linear-gradient(45deg,#00000012 0 5px,#0000 5px 10px),linear-gradient(178deg,#ffffff1c,#0000 26%,#0000001c),var(--denim)}
 .g5 .seam{background:repeating-linear-gradient(180deg,#b3283a 0 14px,#fffaf2 14px 22px,#1d4f8f 22px 36px,#fffaf2 36px 44px)}
@@ -239,3 +242,8 @@ body.g5{--denim:#b3283a;--cherry:#1d4f8f;--tape:#ffe9c4;--ink:#22304c;--label:#f
 
 .chooser:has(.gbox:nth-child(5)) .gbox img{width:100%;height:auto}.snowy .quilt{grid-template-columns:repeat(3,minmax(0,1fr))}.snowy .sq{min-height:64px}
 @media(orientation:portrait){.touch .sn-p{top:calc(var(--u)*24)}}
+
+.rtab{margin:6px 0}.rtab td,.rtab th{padding:3px 10px 3px 0;text-align:left}.rtab td:first-child,.rtab th:first-child{width:2.2em}.rtab td:last-child,.rtab th:last-child{text-align:right;padding-right:0}.rtab .me td{font-weight:800}
+.sn-r b+span{font-size:calc(var(--u)*2.2)}.sn-bar u.rv{width:11px;height:11px;left:-5.5px;margin-top:-5.5px;box-shadow:0 0 0 2px #fffaf2,0 0 0 3.5px #0d1a3688}.sn-bar u.me{z-index:2}
+@media(max-height:480px) and (orientation:landscape){.rtab td,.rtab th{padding:1px 8px 1px 0;font-size:14px}}
+.touch .sn-r b+span+small{margin-top:-2px}.touch .sn-v{top:calc(var(--u)*9.6)}

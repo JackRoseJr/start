@@ -250,3 +250,35 @@ The big number counts down. Each checkpoint adds more seconds. Your best run rid
 - **Lamplight run**, through the village after dark.
 - **The Needle**, with a long drop to one side.
 - **Snowman’s leap**, one jump after another.
+= story Cold Paws
+A letter came under the door. It was a very small letter, about the size of a stamp.
+It said there was to be a winter tour: eight slopes, eight riders, and a tin cup lined with felt. Entries closed yesterday. Nobody minded.
+= quest The Winter Tour
+Choose Seamrippers 6: Cold Paws on the title screen. The tour has eight rounds, and every round has two halves.
+fig 43
+$ First a big jump or a half pipe, two goes each, and the better one counts. Your place there is your lane on the start line.
+$ Then the race. Eight riders, one slope, and a clock that each checkpoint tops up.
+## Points
+A race pays 10, 8, 6, 5, 4, 3, 2 and 1. The top three in the first half earn 3, 2 and 1. Each round needs a certain total before the next one opens. If you fall short, ride the round again.
+## Racing
+fig 41
+- Riders bump. The heavy ones, such as Tuba and Domino, give more than they get.
+- Hold jump in the gate and let it build as the lights change.
+- Tuck on the straights, stand up for the bends.
+## The half pipe
++ star Drop across: Steer for a wall instead of straight down the middle.
++ star Leave the lip: Hold jump as you climb and let go at the top.
++ star Come back: You turn over in the air by yourself and land on the same wall. Spins, flips and grabs all work.
+## Other ways to ride
+- **Single race**: any slope you have reached, with gentle, steady or fierce rivals.
+- **Race the clock**: four badges on each slope, as in the fifth game.
+- **Big jump and half pipe**: on their own, for the points.
+## The slopes
+- **Paddock creek**, down through the farm.
+- **Hotel row**, and the tunnel under the ballroom.
+- **Rosehip canyon**, with banked walls.
+- **Sawmill wood**, between the timber stacks.
+- **Twin tunnels**, through the mountain and out again.
+- **Stovepipe gorge**, under the old heating pipes.
+- **Moonmitten pass**, by lamp and northern lights.
+- **The long thaw**, the final.
