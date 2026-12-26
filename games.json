@@ -8351,6 +8351,138 @@
       "readme": "Fast, brutal masked wrestling: 192 brawlers in 14 crews (31 giants), 555 moves, 84 match types, nine arenas, 55 backstage rooms and over 500 weapons"
     },
     {
+      "id": "plush-bedlam-99",
+      "title": "Plush Bedlam '99",
+      "path": "games/plush-bedlam-99/index.html",
+      "manual": "manuals/books/plush-bedlam-99.txt",
+      "exit": "own",
+      "tagline": "Late-1990s wrestling where everyone is a stuffed animal: 192 soft toys, 31 giants, and stuffing everywhere.",
+      "kind": "game",
+      "categories": [
+        "Action and strategy"
+      ],
+      "keywords": [
+        "wrestling",
+        "plush",
+        "teddy bear",
+        "stuffed animals",
+        "cute",
+        "fighting",
+        "brawler",
+        "tables",
+        "ladders",
+        "cage",
+        "weapons",
+        "1990s",
+        "retro",
+        "two players",
+        "create a toy",
+        "season",
+        "offline",
+        "giants",
+        "combos",
+        "taunts"
+      ],
+      "genres": [
+        "Wrestling",
+        "Fighting"
+      ],
+      "version": "0.9",
+      "added": "2026-12-26",
+      "input": [
+        "Keyboard and mouse",
+        "Controller",
+        "Touch"
+      ],
+      "cover": "games/plush-bedlam-99/art/cover.jpg",
+      "spine": {"bg": "#7a1440", "ink": "#ffd23a", "font": "games/plush-bedlam-99/fonts/anton.woff2", "size": 1.05},
+      "hero": "games/plush-bedlam-99/art/hero.jpg",
+      "shots": [
+        [
+          "games/plush-bedlam-99/art/shot1.jpg",
+          "Biscuit lifts Zip for a powerbomb"
+        ],
+        [
+          "games/plush-bedlam-99/art/shot2.jpg",
+          "Juniper takes Dumpling over at Neon Row"
+        ],
+        [
+          "games/plush-bedlam-99/art/shot3.jpg",
+          "A purple octopus picks up a dragon"
+        ],
+        [
+          "games/plush-bedlam-99/art/shot5.jpg",
+          "Six in the ring, and a full house of teddy bears"
+        ],
+        [
+          "games/plush-bedlam-99/art/shot4.jpg",
+          "Domino falls on somebody, as usual"
+        ]
+      ],
+      "about": [
+        "A demo of Bedlam '99 with every wrestler swapped for a stuffed animal. Biscuit the bear, Juniper the fox, Zip the penguin and the rest of the Seamrippers toys lead a cast of 192, each with its own moves, finishers, taunts and entrance. Real fur, felt ring gear, button eyes and rubbery limbs.",
+        "All the matches, arenas, backstage rooms and weapons are here: cages, ladders, tables, royals, two seasons, the title run and The Tape. When a toy gets hit it squeaks and loses stuffing. Nobody gets hurt.",
+        "Sew your own toy from 57 animals: fur, pattern, eyes, horns, mask, hat, cape, ring gear, stats and moves. One or two players."
+      ],
+      "features": [
+        "192 stuffed-animal brawlers in 14 crews",
+        "31 giant toys",
+        "Fur, felt and button eyes",
+        "Stuffing flies and squeakers squeak",
+        "Different moves for every toy",
+        "98 match types",
+        "29 arenas, 60 backstage rooms",
+        "Over 500 weapons",
+        "2 seasons, a title run and The Tape",
+        "Sew your own toy",
+        "2 players"
+      ],
+      "controls": [
+        [
+          "Move, run",
+          "Left stick or D-pad, R1 or R2",
+          "W A S D, Shift"
+        ],
+        [
+          "Strike",
+          "X",
+          "J"
+        ],
+        [
+          "Grapple, throw a weapon",
+          "B",
+          "K"
+        ],
+        [
+          "Counter",
+          "Y",
+          "L"
+        ],
+        [
+          "Pin, climb, pick up a weapon",
+          "A",
+          "I"
+        ],
+        [
+          "Finisher, or Overkill at three marks",
+          "L1",
+          "Space"
+        ],
+        [
+          "Taunt, with a direction for more",
+          "Select",
+          "U or O"
+        ],
+        [
+          "Pause",
+          "Start",
+          "Esc"
+        ]
+      ],
+      "credits": "Produced by Jack Orville Rose Jr. Its toys, places, art, music and sounds are original and made in code. Walls, floors and some furniture use photographed materials and scans from Poly Haven and ambientCG (CC0 1.0). 3D drawing uses three.js (MIT). The Anton and Barlow Condensed typefaces are under the SIL Open Font License 1.1, and Permanent Marker is under the Apache License 2.0.",
+      "readme": "Late-1990s arcade wrestling where all 192 brawlers are stuffed animals, led by the Seamrippers toys"
+    },
+    {
       "id": "post",
       "title": "Post",
       "path": "games/post/index.html",

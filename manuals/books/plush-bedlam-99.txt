@@ -1,0 +1,99 @@
+logo PLUSH BEDLAM / '99
+code plbd
+band #ffd23a
+frame #7a4a8c
+deep #7a1440
+icon paw
+warn Cartoon wrestling between stuffed animals. Stuffing, squeaks and a great deal of broken furniture. Do not try any of it at home, except on a pillow.
+save Your season, titles and own toys are kept in this browser.
+= story Live From the Toy Box
+It is 1999. The house is asleep. In the old foundry behind the toy shop there is a ring, and every seat is full of teddy bears.
+Biscuit the bear got here first, in red boots and his good scarf. Juniper the fox says he owns the place. Nap the koala has not opened his eyes since Tuesday, and nobody has beaten him yet.
+There are one hundred and ninety-two of them now. Thirty-one are the kind of toy that needs its own chair.
+Nobody gets hurt. They are full of fluff. The furniture is another matter.
+" "Mind your seams, folks.
+" This one is about to get loud!"
+= quest Three Seconds on the Mat
+fig 5 right
+Wear them down, throw them through something, and hold their shoulders to the mat until the referee has counted three.
+That is the plain version. There are 98 kinds of match, and most of them have other ideas about how to win.
+$ A toy who is losing its stuffing is easier to counter, easier to throw and easier to pin. Do not go for the pin first.
+# Before You Start
+| Choose | What it is |
+| Fight card | One match. Pick the brawlers, the rules and the place |
+| Season | Two of them, twelve weeks each, with scenes and choices |
+| Title run | One after another, up to the belt |
+| The Tape | Fifty wild nights, counted down from fifty to one |
+| Challenges | Forty-one of them |
+| Create a brawler | Sew your own: 57 animals, fur, masks, hats, capes and moves |
+One or two may play. Player 2 has the arrows and the number pad, or a second controller.
+# Viewing the Screen
+screen 6
+1 15,3 Name: Who is in this corner.
+2 18,6 Health: The white bar. The shorter it is, the more things hurt.
+3 13,8 Finisher: The gold bar. Fill it, and something special is ready.
+4 50,4 Clock: How long it has been. In some matches it matters.
+5 85,6 The other one: The same, the other way about.
+6 28,42 Referee: Counts. Does not judge.
+7 82,55 Fire: Not decoration.
+# Using the Controller
+controls
+& Counter: Tap it just before you are hit or grabbed.
+& Grapple, throw a weapon: Hold a direction for a different throw.
+& Pin, climb, pick up a weapon: It depends where you are standing.
+& Finisher, or Overkill at three marks: When the bar has filled, get close and press.
+# How to Fight
++ bolt Strike: Quick, and it sets up everything else.
++ hand Grapple: Get hold of them, and choose a direction. Each one is a different throw.
++ shield Counter: The best move in the game, and nobody will ever sell you a shirt of it.
++ ladder The Corner: Climb it, and strike to leap off. Make sure that they are still there.
++ star Finisher: Fill the bar, get close, and turn round to the crowd first if you have time.
++ bomb Overkill: Save up three finisher marks and spend them all at once. It takes the ring with it.
+## Up in the air
+Launch somebody, and keep hitting them before they land. Hits in a row fill your bar.
+## Up something tall
+Some halls have a scaffold or a balcony. Stand at the foot of it and press Pin. If somebody groggy is with you, they are coming too.
+## When they are down
+Strike to stomp. Add a direction for an elbow, or worse. Grapple picks them up. Standing at the legs, it locks on a hold.
+## When you are down
+If you are pinned or held, hammer Strike and Grapple. Everybody does. It works.
+# The Tape
+Fifty nights that people still talk about, counted down from fifty to one. Watch one first, or go straight in.
+When it is your turn, a red bar says what comes next and which button does it. Press it, and your brawler walks up and does the rest. Wrong buttons and slow hands cost stars.
+$ Press any button to hurry somebody through a speech.
+# Things to Hit People With
+There are more than five hundred weapons, and a different few are lying around the ring every night. Look behind the steps. Throw people toward tables, desks and cars, and they will find them.
+fig 4
+# Ninety-Eight Kinds of Match
+| Match | How it is won |
+| Inferno | The ring is on fire |
+| Ticking Ring | It blows up every minute. Be elsewhere |
+| Beat the Bell | Win inside two minutes, or they do |
+| Last One Standing | Pin them, and then they get a count of ten to stand up |
+| The Gauntlet | They keep coming, one after another |
+| Blackout | One spotlight, and it follows the fight |
+| Pile-ups | Ten, twenty or thirty. Over the top and you are out |
+| High Steel | Throw somebody off the scaffold |
+| Condemned Ring | The boards are rotten. Put them through it |
+| Raining Chairs | Everybody in the building throws one |
+| Mask against mask | Lose the match, and you lose the mask |
+# Where It Happens
+@ s5:50,55,24 Arena Relámpago: Pink lights, paper flags, and no mercy.
+@ fire Plaza del Fuego: Open all night. Mind the tables.
+@ s7:52,60,24 Midway of Bad Ideas: You must be this tall to lose.
+@ moon Temple of the Second Moon: It was built long before the ring.
+@ bomb Crater of the Sleeper: Please keep your voice down.
+@ train Freight Dock 9: The train is real. Listen for the crossing bell.
+@ star Grand Delusion Ballroom: Gold balcony, three tables under it. Somebody planned that.
+@ bell Old Main Gymnasium: Home of the Fighting Badgers. Look up.
+@ star The Planetarium: You are here. Sorry.
+@ moon Castle Dread: Trial by ladder. The battlement is not a seat.
+@ train Last Train Terminal: Mind the gap. And the chair.
+There are twenty-nine arenas in all. Try the frozen lake, the oil rig, the casino and the mall.
+## Backstage
+You can fight right out of the arena and through sixty rooms. One of them is a bowling alley. The ceilings are low, and people do hit them.
+## Hints from the locker room
+- Do not climb the corner twice in a row. They were watching.
+- In a cage, nobody can run in and save you. Nobody can run in at all.
+- Give your own brawler a finisher you can say out loud.
+fig 10

@@ -1,0 +1,19 @@
+/* What makes it a toy box and not a wrestling show: squeaks for grunts, stuffing for sweat, and moves named after the toys that do them. */
+'use strict';
+{
+/* ---------- sound: a fwump under every hit, and a squeaker inside everybody ---------- */
+const H=Snd.hit,G=Snd.grunt,M=Snd.mat;
+Object.assign(Snd,{
+ squeak(k=1,p=1){if(!this.ok())return;const A=this.A,t=A.currentTime,n=Math.random()<.35?2:1;for(let i=0;i<n;i++){const o=A.createOscillator(),v=A.createGain(),b=A.createBiquadFilter(),q=t+i*.13,f=(760+Math.random()*320)*p;o.type='triangle';o.frequency.setValueAtTime(f*.72,q);o.frequency.exponentialRampToValueAtTime(f*1.35,q+.05);o.frequency.exponentialRampToValueAtTime(f*.82,q+.13);b.type='bandpass';b.frequency.value=f*1.5;b.Q.value=2.4;v.gain.setValueAtTime(.0001,q);v.gain.linearRampToValueAtTime(.34*k,q+.018);v.gain.exponentialRampToValueAtTime(.001,q+.15);o.connect(b).connect(v).connect(this.fx);o.start(q);o.stop(q+.17);this.noise(q,.10,'bandpass',2400*p,3,.10*k)}},
+ fwump(k=1){if(!this.ok())return;const t=this.A.currentTime;this.noise(t,.16,'lowpass',520,.6,1.0*k);this.noise(t+.01,.22,'bandpass',300,.8,.6*k,null,140);this.tone(t,.14,120,52,.5*k)},
+ hit(k=1){if(!this.ok())return;H.call(this,k*.42);this.fwump(k*.9);if(Math.random()<.30)this.squeak(.5+.3*Math.min(1,k),.9+Math.random()*.4)},
+ mat(k=1,ring=true){M.call(this,k*.7,ring);this.fwump(k)},
+ grunt(fem){this.squeak(.9,fem?1.25:.85+Math.random()*.2)}});
+/* ---------- stuffing ---------- */
+const fluff=(P,n,v=2.2)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(.3+Math.random())*v,w=.86+Math.random()*.1;FX.p(P.x+(Math.random()-.5)*.25,P.y+(Math.random()-.5)*.25,P.z+(Math.random()-.5)*.25,Math.cos(a)*s,.8+Math.random()*v,Math.sin(a)*s,{c:[w,w*.985,w*.95],a:.85,add:0,k:1,s:.018+Math.random()*.045,gr:.25,g:-1.9,L:1.1+Math.random()*1.3,dr:2.6})}};
+const T0=Game.damage;Game.damage=function(w,d,part,by){const a=w.dmg,r=T0.call(this,w,d,part,by),k=w.dmg-a;if(k>1.2&&w.rig&&w.rig.ok&&by){const P=w.rig.pos[part==='head'?BI.head:part==='leg'?BI.shinL:BI.chest];fluff(P,Math.min(34,2+k*1.5+(w.dmg>70?6:0)|0),1.6+Math.min(2,k*.09));if(k>5)w.rig.squash=-.16}return r};
+const S0=Game.step;Game.step=function(dt){for(const w of this.ws)if(w.rig.squash)w.rig.squash*=Math.exp(-7*dt);return S0.call(this,dt)};
+/* ---------- the Toy Box's own finishers ---------- */
+const N={rook:['headon','Bear Collision','fin_rook','Unstuffed'],hollis:['jackknifed','The Trunk Call','fin_hollis','Last Exit, Trunk First'],voltage:['blackout','Belly Slide','fin_voltage','Cold Snap'],voss:['going','Sly, Slyer, Slam','fin_voss','The Foxhole'],grimm:['undertow','Snowed Under','fin_grimm','The Big Thaw'],colibri:['nectar','Hop Drop','fin_colibri','Four Leaf Driver'],mercy:['jambreaker','Off the Shelf','fin_mercy','Hairball'],brannigan:['detention','Loose Thread','fin_brannigan','Hand Me Down'],kodiak:['timber','Roll Over','fin_kodiak','Bamboo Snap'],zero:['rollover','Nap Time','fin_zero','Lights Out, Sleepyhead'],titan:['moneyback','Tucked In','fin_titan','Thread Count'],boom:['shortfuse','Pins and Needles','fin_boom','The Whole Packet'],moth:['lightsout','Lampshade','fin_moth','Dust to Dust'],tank:['catchday','Steamed Bun','fin_tank','Second Helping'],deadair:['signoff','Water Off a Duck','fin_deadair','Bath Bomb'],gordie:['major','Good Boy','fin_gordie','Fetch'],vandal:['wetpaint','Leapfrog','fin_vandal','Splash Zone'],cobalt:['cavein','Shell Game','fin_cobalt','Patchwork Press'],velvet:['curtain','Curtain Call','fin_velvet','Pride Before a Fall'],calamity:['safety','Round the World','fin_calamity','Walk the Dog'],quarry:['rockslide','Stampede','fin_quarry','Sack of Potatoes'],meridian:['badfortune','Night Stitch','fin_meridian','Who, Me?']};
+for(const k in N){const q=N[k];if(MV[q[0]])MV[q[0]].n=q[1];if(MV[q[2]])MV[q[2]].n=q[3]}
+}
