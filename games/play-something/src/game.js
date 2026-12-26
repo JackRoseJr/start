@@ -3,6 +3,7 @@
 if(window.__qa||!document.body)return;window.__qa=1;
 var D=document,$=function(i){return D.getElementById(i)};
 var st=D.createElement('style');st.id='qacss';st.textContent=__QACSS__;D.body.appendChild(st);
+try{/* the heavy letters of the library, for the big buttons */var sl=window.parent!==window&&window.parent.document.getElementById('psslab');if(sl&&!$('psslab')){var s2=D.createElement('style');s2.id='psslab';s2.textContent=sl.textContent;D.head.appendChild(s2)}}catch(e){}
 var NAMES={'⌫':'Delete','⏎':'Enter','↵':'Enter','−':'Minus','-':'Minus','+':'Plus','×':'Multiply','÷':'Divide','.':'Decimal point',
  '◀':'Left','▶':'Right','▲':'Up','▼':'Down','↻':'Rotate','⟲':'Rotate left','⟳':'Rotate right','✕':'Close','✖':'Close','⚙':'Settings','⚙️':'Settings',
  '☰':'Menu','🎲':'Random','⏭':'Skip','⏭️':'Skip','🔇':'Sound off','🎵':'Music','🎼':'Songs','💾':'Saved games','🏠':'Home','?':'Help','🔒':'Locked','❔':'Hidden'};

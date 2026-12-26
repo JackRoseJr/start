@@ -39,7 +39,7 @@ html.ps-bg #table{display:flex!important;align-items:center!important;justify-co
 /* ---- larger screens: play in the middle at a comfortable size ---- */
 @media(min-width:760px){
  html.gxm #menu .mscroll>*,html.gxm #menu .mwrap>*{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
- html.gxm #hud{width:100%!important;max-width:900px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+ html.gxm:not(.lsr) #hud{width:100%!important;max-width:900px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
  html.ps-quiz:not(.ps-g-wmulti) #table>*{max-width:660px!important;margin-left:auto!important;margin-right:auto!important}
  html.ps-quiz #table>div:only-child{height:auto!important;max-height:100%}
  html.ps-quiz #table{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}

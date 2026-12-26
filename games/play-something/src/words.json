@@ -1,0 +1,92 @@
+{
+ "klondike": [
+  [
+   "<b>Tap</b> a card to send it to the best spot (foundation first). Tap a card and then a column or foundation to choose where it goes. You can also <b>drag</b> a card or a run of cards.",
+   "<b>Click and drag</b> a card, or a run of cards, to where you want it. If you would rather tap, switch on <b>Tap to move</b> in this menu: then a tap sends a card to the best spot, foundation first."
+  ],
+  [
+   "Tap a wild card to send it to a foundation to discard it.",
+   "Drag a wild card onto a foundation to discard it."
+  ],
+  [
+   "Tap a card to move it, or drag it where you want.",
+   "Click and drag the cards to where you want them."
+  ]
+ ],
+ "freecell": [
+  [
+   "<b>Tap</b> a card to send it to the best spot: a foundation first, then a column, then a free cell. If there are several choices the possible spots glow and you tap the one you want. <b>Drag</b> works too, including runs of cards.",
+   "<b>Click and drag</b> a card, or a run of cards, to a foundation, a column or a free cell. If you would rather tap, switch on <b>Tap to move</b> in this menu: then a tap sends a card to the best spot."
+  ]
+ ],
+ "golf": [
+  [
+   "Tap an open card (not covered by another) that is <b>one rank higher or lower</b> than the top card of the pile. It moves onto the pile. Tap the stock",
+   "Drag an open card (not covered by another) that is <b>one rank higher or lower</b> than the top card of the pile onto that pile. Tap the stock"
+  ]
+ ],
+ "spider": [
+  [
+   "Tap a card to send it to the best spot, or drag it.",
+   "Click and drag the cards to where you want them, or switch on Tap to move in the settings."
+  ]
+ ],
+ "pyramid": [
+  [
+   "Tap two cards to pair them.",
+   "Drag one card onto the other to pair them, and drag a King away."
+  ]
+ ],
+ "tripeaks": [
+  [
+   "Tap an uncovered card that is <b>one rank higher or lower</b> than the card on the waste pile.",
+   "Drag an uncovered card that is <b>one rank higher or lower</b> than the card on the waste pile onto it."
+  ]
+ ],
+ "accordion": [
+  [
+   "Tap a pile, then tap a glowing target.",
+   "Drag a pile onto the pile it matches."
+  ],
+  [
+   "Tap a pile, then a target",
+   "Drag a pile onto a match"
+  ]
+ ],
+ "*": [
+  [
+   "Drag or tap cards to move them.",
+   "Click and drag the cards to move them."
+  ],
+  [
+   "Tap a board card that is exactly one rank above or below the waste card (suits don\\'t matter;",
+   "Drag a board card that is exactly one rank above or below the waste card onto it (suits don\\'t matter;"
+  ],
+  [
+   "If a column top card has a higher card of the same suit on another column top, tap it to remove it.",
+   "If a column top card has a higher card of the same suit on another column top, drag it off its column to remove it."
+  ],
+  [
+   "Select a top card, then tap an empty column (or a reserve cell) to move it there.",
+   "Drag a top card to an empty column (or a reserve cell) to move it there."
+  ],
+  [
+   "Tap an uncovered card one rank from the waste.",
+   "Drag an uncovered card one rank from the waste onto it."
+  ],
+  [
+   "'Tap a pile'",
+   "'Drag a pile'"
+  ],
+  [
+   "'Tap a glowing target'",
+   "'Onto a match'"
+  ]
+ ],
+ "acesup": [
+  [
+   "tap it to remove it. Aces are high. Move a top card into an empty column by tapping it, then the empty slot.",
+   "drag it off its column to remove it. Aces are high. Move a top card into an empty column by dragging it there."
+  ]
+ ]
+}

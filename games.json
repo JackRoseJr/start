@@ -5628,7 +5628,7 @@
       "categories": ["Arcade and collections"],
       "keywords": ["solitaire", "sudoku", "chess", "poker", "casino", "word games", "board games", "puzzles", "trivia", "offline"],
       "genres": ["Cards", "Puzzle", "Casino", "Arcade"],
-      "version": "3.9",
+      "version": "4.0",
       "added": "2026-12-21",
       "input": ["Mouse", "Touch", "Keyboard", "Controller"],
       "cover": "games/play-something/art/cover.jpg",
@@ -5636,6 +5636,20 @@
       "hero": "games/play-something/art/hero.jpg",
       "shots": [
         ["games/play-something/art/shot1.jpg", "Three games dealt, each with a picture of the real thing"],
+        ["games/play-something/art/shot55.jpg", "The new game select: every game on a wooden shelf, with its name in a brass label holder"],
+        ["games/play-something/art/shot56.jpg", "The menus are walnut, leather and brass, inside every game too"],
+        ["games/play-something/art/shot57.jpg", "Klondike: click and drag the cards on a real table"],
+        ["games/play-something/art/shot58.jpg", "Flag Finder: cloth flags on a brass pole"],
+        ["games/play-something/art/shot59.jpg", "Continent Sort with a globe"],
+        ["games/play-something/art/shot60.jpg", "Factors & Multiples: which key fits the lock?"],
+        ["games/play-something/art/shot61.jpg", "GCD & LCM on two gears"],
+        ["games/play-something/art/shot62.jpg", "Simon Echo: watch the lamps, then repeat them"],
+        ["games/play-something/art/shot63.jpg", "Compare Sizes on brass scales"],
+        ["games/play-something/art/shot64.jpg", "Ratios with marbles in two bowls"],
+        ["games/play-something/art/shot65.jpg", "Fraction Sums by the slice"],
+        ["games/play-something/art/shot66.jpg", "Emoji Recall in ivory tiles"],
+        ["games/play-something/art/shot67.jpg", "Clock Reader"],
+        ["games/play-something/art/shot68.jpg", "Cards and table: backs, cloth, and Tap to move for those who miss it"],
         ["games/play-something/art/shot48.jpg", "Sudoku: the numbers you put down are solid blocks too"],
         ["games/play-something/art/shot49.jpg", "Word Guess with letter tiles that turn over, and a real keyboard"],
         ["games/play-something/art/shot50.jpg", "Hangman: every miss pops a balloon"],
@@ -5690,11 +5704,12 @@
         ["games/play-something/art/shot10.jpg", "Six ivory dice down in Farkle"]
       ],
       "about": [
-        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Mahjong Solitaire is stacked in real tiles with engraved faces, and Mancala is played with glass stones on a carved wooden board. Chess, Checkers and Chinese Checkers have solid 3D pieces you can tap or drag. Sudoku, Word Search and all 25 Brain Teasers are real objects too: wooden and ivory tiles, glass bulbs and tubes, marbles, copper pipes and brick walls. The other 15 board games have solid boards and pieces as well, from the falling discs of Four Drop to the ladders, snakes and rolling dice. All 25 dice games are played with real tumbling dice in lined wooden trays, with leather cups, chips, score sheets and beetles to build. The 20 reflex games have furry moles, dart targets, a typewriter, a drum, brass scales, a crane and model cars on a real road. All 25 word games are played with wooden and ivory letter tiles and a proper keyboard, and the casino has a roulette wheel, a prize wheel, dice trays, bingo balls and scratch cards you can almost pick up. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
-        "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level.",
+        "Solitaire, sudoku, chess, poker, roulette, dice, word games, quizzes, memory tests, math drills and a full arcade, all in one page that also works offline. The 47 card games are played on a 3D table with a real casino deck and clay chips, sharp enough for a 4K screen. The jewel game has gems cut facet by facet and lit in real time, with 200 play-tested levels. Mahjong Solitaire is stacked in real tiles with engraved faces, and Mancala is played with glass stones on a carved wooden board. Chess, Checkers and Chinese Checkers have solid 3D pieces you can tap or drag. Sudoku, Word Search and all 25 Brain Teasers are real objects too: wooden and ivory tiles, glass bulbs and tubes, marbles, copper pipes and brick walls. The other 15 board games have solid boards and pieces as well, from the falling discs of Four Drop to the ladders, snakes and rolling dice. All 25 dice games are played with real tumbling dice in lined wooden trays, with leather cups, chips, score sheets and beetles to build. The 20 reflex games have furry moles, dart targets, a typewriter, a drum, brass scales, a crane and model cars on a real road. All 25 word games are played with wooden and ivory letter tiles and a proper keyboard, and the casino has a roulette wheel, a prize wheel, dice trays, bingo balls and scratch cards you can almost pick up. The memory, quiz and math games have ivory tiles, brass scales, clocks, a globe, cloth flags, gears and a padlock with keys. Every game has a realistic look, from felt, wood and slate to modelled ducks, cars and spaceships.",
+        "Can't decide? Pick a mood, such as quick, thinky or relaxing, and get dealt three games to choose from. Three quests a day and every win add points to your level. Every game stands on a wooden shelf, and all the menus are made of walnut, leather and brass.",
+        "Solitaire is played by hand: click and drag the cards. If you would rather tap them, switch on Tap to move in the menu.",
         "Casino games use pretend chips. There is no real money, no sign-up and no ads, and saves stay on your device."
       ],
-      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "46 adventures of 500 levels", "432 board tour", "3D card tables with 61 decks, all sharp at 4K", "Jewels Game: 27 cut stones in 3D, 200 levels", "Mahjong Solitaire: 251 boards in 3D tiles", "Mancala in glass and carved wood", "Chess, Checkers and Chinese Checkers in 3D", "Sudoku, Word Search and 25 Brain Teasers as real objects", "All 19 board games on solid 3D boards", "25 dice games with real rolling dice", "20 reflex games with real moles, cars and lamps", "25 word games with real letter tiles", "Roulette, craps, keno, bingo and prize wheels in 3D", "Works offline"],
+      "features": ["263 games in 16 categories", "Deal me three", "Daily quests and levels", "Menus in walnut, leather and brass, sharp at 4K", "46 adventures of 500 levels", "432 board tour", "3D card tables with 61 decks, all sharp at 4K", "Jewels Game: 27 cut stones in 3D, 200 levels", "Mahjong Solitaire: 251 boards in 3D tiles", "Mancala in glass and carved wood", "Chess, Checkers and Chinese Checkers in 3D", "Sudoku, Word Search and 25 Brain Teasers as real objects", "All 19 board games on solid 3D boards", "25 dice games with real rolling dice", "20 reflex games with real moles, cars and lamps", "25 word games with real letter tiles", "Roulette, craps, keno, bingo and prize wheels in 3D", "25 memory, 25 quiz and 25 math games with real objects", "Works offline"],
       "controls": [
         ["Choose a button", "D-pad, then A", "Mouse or Tab"],
         ["Move, in the arcade", "", "Arrow keys or WASD"],
@@ -5703,7 +5718,7 @@
         ["Pick a quiz answer", "", "1 to 9"],
         ["Search all games", "", "/"]
       ],
-      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. The casino deck uses Adrian Kennard's public-domain (CC0) court cards, with numbers in Domine. The Chinese characters on the mahjong tiles are LXGW WenKai TC, under the SIL Open Font License. Some surfaces are CC0 photographs from Poly Haven and ambientCG."
+      "credits": "Produced by Jack Orville Rose Jr. Display font from Alfa Slab One and chalk lettering from Patrick Hand, under the SIL Open Font License. The casino deck uses Adrian Kennard's public-domain (CC0) court cards, with numbers in Domine. The Chinese characters on the mahjong tiles are LXGW WenKai TC, under the SIL Open Font License. Some surfaces are CC0 photographs from Poly Haven and ambientCG. Flags from flag-icons (MIT). Map outlines from Natural Earth and the US Census Bureau by way of world-atlas and us-atlas (ISC)."
     },
     {
       "id": "hollow-woods-2",

@@ -17,15 +17,15 @@ Every win adds points to your level. Three quests a day add more.
 $ Three cards, three games. Pick one before you have time to think. It is nearly always the right one.
 # Viewing the Screen
 screen 0
-1 14,27 Mood: Anything, quick, thinky, lucky, relaxing, action or two players.
-2 15,49 Deal again: Three more.
-3 66,34 Your three: Press a card to play it.
-4 19,68 A classic: Klondike is always waiting.
-5 45,68 Today's game: A new one each day.
-6 70,70 Quests: Three a day, thirty points each.
-7 21,82 Search: All 263, by name.
-8 60,82 Sixteen shelves: Every kind of game, in order.
-9 88,3 Your level: And how far to the next.
+1 26,46 Mood: Anything, quick, thinky, lucky, relaxing, action or two players.
+2 17,58 Deal again: Three more.
+3 66,38 Your three: Press a card to play it.
+4 20,79 A classic: Klondike is always waiting.
+5 46,79 Today's game: A new one each day.
+6 76,79 Quests: Three a day, thirty points each.
+7 16,94 Search: All 263, by name.
+8 59,94 Sixteen shelves: Every kind of game, in order.
+9 90,3 Your level: And how far to the next.
 # Using the Controller
 controls
 & Choose a button: Every menu works this way.
@@ -44,6 +44,7 @@ fig 5
 | The board tour | 432 stops |
 | Daily quests | About ten minutes |
 ## House rules
+- Solitaire is played by hand: click and drag the cards. If you would rather tap them, switch on Tap to Move in the menu.
 - Two may play. Look for the Two Players mood.
 - The Cards and Table chooser changes the backs, the faces and the cloth.
 - Put your favorites on your own shelf. The rest will not mind.

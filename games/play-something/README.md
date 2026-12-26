@@ -23,7 +23,7 @@ Everything shared by the games and the home screen lives in `src/`:
 | `mahjong/` | Mahjong Solitaire, kept as source: `page.html`, `look.css`, `game.js` (boards, rules, modes) and `tiles3d.js` (the tiles and table, WebGL2). `faces.py` draws the engraved faces into `real/mj-faces.webp` |
 | `mancala/` | Mancala's page, `look.css` and `board3d.js` (the carved board and glass stones, WebGL2). The rules are in the page; `boards.js` decides where each stone rests |
 | `board3d/` | The 3D table shared by Chess, Checkers and Chinese Checkers: `stage.js` (light, boards, pieces and marbles, WebGL2), `play.js` (reads the position from each game, moves the pieces, taps and dragging), `look.css`, and `pieces.py`, which models the chess set and the draughts into `real/ch-set.bin` and `real/ck-set.bin` |
-| `blocks3d/` | Sudoku, Sudoku Shapes, Word Search, the 25 Brain Teasers, 15 board games, the 25 dice games, the 20 Reflex & Focus games, the 25 word games and 7 casino games as real objects: `engine.js` (tiles, balls, rods, turned shapes, glass and light, WebGL2), `scenes.js` (what lies on the table in each puzzle) `boards.js` (the same for the board games) and `dice.js` (the Dice & Luck shelf) , `reflex.js` (the Reflex & Focus shelf), `words.js` (the Word Games shelf) and `casino.js` (Roulette, Craps, Sic Bo, Keno, Big Six Wheel, Bingo Rush, Scratch Cards). `build.py` puts these five into `scenes.js` and stores all of it once, as `gd__qb`; `real.js` loads it only into those 120 games |
+| `blocks3d/` | Sudoku, Sudoku Shapes, Word Search, the 25 Brain Teasers, 15 board games, the 25 dice games, the 20 Reflex & Focus games, the 25 word games, 7 casino games and the 75 games of the Memory Lab, the Quiz Arcade and the Math Gym as real objects: `engine.js` (tiles, balls, rods, turned shapes, glass and light, WebGL2), `scenes.js` (what lies on the table in each puzzle) `boards.js` (the same for the board games) and `dice.js` (the Dice & Luck shelf) , `reflex.js` (the Reflex & Focus shelf), `words.js` (the Word Games shelf) , `casino.js` (Roulette, Craps, Sic Bo, Keno, Big Six Wheel, Bingo Rush, Scratch Cards), `mind.js` (the Memory Lab, and the parts shared with the next two), `quiz.js` and `maths.js`. `build.py` puts these eight into `scenes.js` and stores all of it once, as `gd__qb`; `real.js` loads it only into those 195 games |
 | `chess/`, `checkers/`, `chinese/` | The pages of those three games: rules, computer player, menus |
 | `arcade.js`, `atlas.json` | Realistic drawing for the 15 arcade games, using the sprite sheets in `real/` |
 | `real.css`, `real.js` | Realistic materials for every table-top game: slate, felt, wood, steel, paper, dice, bulbs, keys |
@@ -32,6 +32,8 @@ Everything shared by the games and the home screen lives in `src/`:
 | `boards.js` | Board games in wood, stone, glass, chalk and paper, with moving pieces |
 | `deck.js`, `glyphs.json` | The house deck: faces, court portraits, card backs, robot opponents, all drawn as vectors |
 | `cards.js`, `cards.css` | Solitaire, card and casino-card tables, gliding cards, the Cards and table chooser |
+| `patience.js`, `words.json` | Solitaire by hand: a tap never plays a card unless Tap to move is on (`deck.tapmove`). Golf, Aces Up, Pyramid, TriPeaks and Accordion only knew taps; `PICK` says what may be picked up there and where it may be dropped. `words.json` holds help texts that `build.py` changes inside the stored games |
+| `menus/` | The look of every menu: `menus.css`, and the scripts that make its pictures in `real/u-*.webp`: `materials.py` (walnut, mahogany, leather, baize, paper, brushed brass) and `parts.py` (frame, buttons, wells, plates, label holders, shelf, rendered in Blender) |
 | `slab.woff2` | Display font, a subset of Alfa Slab One (SIL Open Font License 1.1), renamed PS Slab |
 
  After editing, run `python3 src/build.py` to write them into `index.html`, then bump the version in `sw.js`.
@@ -80,10 +82,20 @@ A device that cannot keep these games smooth gets smaller pictures, sooner than 
 
 A scene may add a class to a part of the page only with `tagC()`, which does nothing if the class is there already. Adding it again would wake the observer that redraws the scene, for ever.
 
+## How the memory, quiz and math games are drawn
+These 75 games come from two small engines in the pages: one shows something and then asks for it, the other asks questions with choices or a keypad. `mind.js` holds what they share: `scK()` opens a table and puts the prompt on a nameplate, `answers()`, `kpad()` and `typing()` draw the choices, the keypad and what has been typed, `fitT()` picks smaller letters when a word is too wide for its plate. `ask3()` in `quiz.js` calls one function per game that lays out the thing the question is about; `QH` holds how much room it gets, upright and beside the answers. `eqT()` sets any sum in digit tiles with brass signs.
+
+Words, clock faces, maps, flags and rulers are not painted by the graphics chip: `ink()` lays them over the picture as SVG that darkens what is below it, so they are as sharp as the screen and still take the light and grain of the paper.
+
+## How the menus are made
+Every surface repeats without a seam and is shown at half its size or less, so it stays sharp on a 4K screen and on phones. Buttons, wells, plates, label holders and frames are `border-image` pictures made four times as large as they are shown: corners keep their shape, the middle stretches. `menus.css` names them once (`--k-wood`, `--k-brass`, `--k-well`, `--k-book`, ...) and then only says which part of a page gets which. It goes into the library page and into every game, after everything else.
+
+To make the pictures again: `python3 src/menus/materials.py WORK`, then `pip install bpy` and `python3 src/menus/parts.py WORK OUT`. Copy `OUT/u-*.webp` to `real/`, and from WORK `walnut`, `leather`, `baize` and `paper` as `u-wall`, `u-hide`, `u-cloth` and `u-paper`. `u-back.webp` is the classic red back of `deck3.js` with a linen finish.
+
 ## Why a game stays in 3D
 A browser allows only so many drawing surfaces at once and takes one away when there are too many, or when the device sleeps. Every engine here (`engine.js`, `stage.js`, `tiles3d.js`, `board3d.js`, `gems3d.js`, `table3d.js`) handles that the same way: `trouble()` steps the quality down, `revive()` asks for a new surface, again and again if it has to, and `retry` tries later if none was to be had at the start. `window.__ctx()` in `early.js` first asks for a fast surface and takes a slow one if there is no other. A game that is put away gives its surface back after half a second and gets it again when it returns.
 
 The page itself starts in the new look (`<html class="ps2">`), and the splash stays until the home screen is ready, so the old home screen cannot flash by on a slow line. `sw.js` asks the network for the page first and uses the stored copy only when offline or after 4 seconds, and an open home screen that nobody has touched reloads itself after an update.
 
 ## Pictures for the realistic look
-`real/` holds the sprite sheets (`a-*`), landscapes (`b-*`), surfaces (`t-*`), single objects (`s-*`) and game covers (`c/`). If they cannot load, each game falls back to its drawn look. The Blender and packing scripts that made them are in `src/blender/`. They read and write a work folder at `/home/claude/work`; change that path to run them elsewhere. A new file in `real/` also needs adding to the offline list in `sw.js`.
+`real/` holds the sprite sheets (`a-*`), landscapes (`b-*`), surfaces (`t-*`), single objects (`s-*`), menu pictures (`u-*`), flags and maps (`k-*`) and game covers (`c/`). If they cannot load, each game falls back to its drawn look. The Blender and packing scripts that made them are in `src/blender/`. They read and write a work folder at `/home/claude/work`; change that path to run them elsewhere. A new file in `real/` also needs adding to the offline list in `sw.js`.

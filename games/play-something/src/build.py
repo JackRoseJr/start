@@ -12,7 +12,9 @@ Run:  python3 src/build.py      then bump the cache version in sw.js.
   deck3.js index3.json                        the casino deck: court cards, engraved backs (pictures in ../real/courts.json)
   table3d.js                                  the 3D card table: draws every card, chip and pile as a lit object (WebGL2)
   cards.js cards.css                          solitaire, card and casino-card tables
+  patience.js words.json                      solitaire is played by dragging; words.json holds the help texts that were changed for it
   real.js real.css                            wood, slate, felt, paper and rendered objects for the rest
+  menus/                                      the look of every menu: menus.css, and the scripts that make its pictures (../real/u-*.webp)
   blocks3d/                                   Sudoku, Word Search and the Brain Teasers as real objects: engine.js draws, scenes.js lays each board out
   arcade.js atlas.json                        realistic pictures for the arcade games (files in ../real)
 """
@@ -53,12 +55,13 @@ blocks = {  # id: (tag, type, body)
                 + '\n' + read('deck3.js').replace('__INDEX3__', read('index3.json').strip())
                 + '\n' + read('table3d.js')
                 + '\n' + read('cards.js').replace('__CARDCSS__', as_js('cards.css'))
-                + '\n' + read('real.js').replace('__REALCSS__', as_js('real.css'))),
-    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js').replace('/*BOARDS*/', read('blocks3d/boards.js')).replace('/*DICE*/', read('blocks3d/dice.js')).replace('/*REFLEX*/', read('blocks3d/reflex.js')).replace('/*WORDS*/', read('blocks3d/words.js')).replace('/*CASINO*/', read('blocks3d/casino.js'))),
+                + '\n' + read('patience.js')
+                + '\n' + read('real.js').replace('__REALCSS__', json.dumps(read('real.css') + read('menus/menus.css')).replace('</', '<\\/'))),
+    'gd__qb': ('script', 'text/plain', read('blocks3d/engine.js') + '\n' + read('blocks3d/scenes.js').replace('/*BOARDS*/', read('blocks3d/boards.js')).replace('/*DICE*/', read('blocks3d/dice.js')).replace('/*REFLEX*/', read('blocks3d/reflex.js')).replace('/*WORDS*/', read('blocks3d/words.js')).replace('/*MIND*/', read('blocks3d/mind.js')).replace('/*QUIZ*/', read('blocks3d/quiz.js')).replace('/*MATHS*/', read('blocks3d/maths.js')).replace('/*CASINO*/', read('blocks3d/casino.js'))),
     'gd__qr': ('script', 'text/plain', read('arcade.js').replace('__ATLAS__', read('atlas.json').strip())),
     'psslab': ('style', None, slab),
     'pspan': ('style', None, read('panels.css')),
-    'pshome': ('style', None, read('home.css')),
+    'pshome': ('style', None, read('home.css') + read('menus/menus.css')),
     'qahub': ('script', None, read('hub.js')),
     'pscov': ('script', None, read('covers.js')),
     'psjs': ('script', None, read('home.js')),
@@ -102,6 +105,24 @@ for game, parts in (
     html, n = re.subn(r'(<script type="text/plain" id="gd_%s">)[^<]*(</script>)' % game, lambda m: m.group(1) + packed + m.group(2), html)
     if n != 1:
         raise SystemExit('gd_' + game + ' not found')
+
+# help texts that differ from the ones inside the stored games: {game: [[old, new], ...]}, '*' is the library page itself
+for game, pairs in json.loads(read('words.json')).items():
+    if game == '*':
+        for old, new in pairs:
+            if old in html:
+                html = html.replace(old, new)
+            elif new not in html:
+                raise SystemExit('words.json: not found: ' + old[:60])
+        continue
+    m = re.search(r'(<script type="text/plain" id="gd_%s">)([^<]*)(</script>)' % game, html)
+    page = base64.b64decode(m[2]).decode('utf-8')
+    for old, new in pairs:
+        if old in page:
+            page = page.replace(old, new)
+        elif new not in page:
+            raise SystemExit('words.json: %s: not found: %s' % (game, old[:60]))
+    html = html[:m.start(2)] + base64.b64encode(page.encode('utf-8')).decode() + html[m.end(2):]
 
 # the storage repair must run before any other script
 if '<script id="qastore">' in html:
