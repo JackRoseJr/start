@@ -206,3 +206,32 @@ Three rooms of your own, eighty squares each. There are eleven styles, the moon 
 - Watch the replay of a good run. It has slow motion and two cameras.
 - Tight trucks balance better. Loose ones turn faster.
 - In the third game, look up. The best things in a dream are usually over your head.
+= story Fresh Fluff
+The bag went to the mountains by mistake. It was meant for the lake.
+Somebody had packed one mitten, half a biscuit and nine snowboards. By the time anyone looked for the toys they were on the first chairlift, waving.
+The snow is new every morning. So are the excuses.
+= quest Race the Clock
+Choose Seamrippers 5: Fresh Fluff on the title screen. Six slopes, each with four badges: reach the bottom in time, beat the time to beat, score enough trick points, and finish without a fall.
+$ Every slope you finish opens the next. Badges open new boards. Twelve of them bring out a rider made of snow.
+## On the clock
+The big number counts down. Each checkpoint adds more seconds. Your best run rides with you as a blue ghost.
+## Riding
++ star Lean: Left and right set an edge. A gentle push makes a wide, quick curve.
++ star Tuck: Hold up to go faster. You turn less.
++ star Skid: Hold down to stand the board across the hill. Add a direction to whip round.
++ star Jump: Hold to crouch, let go at the lip. Lean while you crouch to leave already spinning.
++ star Quick start: Crouch in the gate and hold it as the count ends.
+## Tricks
+- **Spin** with left and right, or faster with the spin buttons.
+- **Flip** once for one whole turn. Keep holding to go round again. The direction you hold picks the flip.
+- **Grab** with a direction, and hold it. You let go by yourself before landing.
+- **Rails, logs and boxes**: hold grind near one in the air.
+- Mix a spin, a flip and a grab for the most points. Land straight and soft and it is stomped, which pays a fifth more and pushes you on.
+! Land mid-flip or right across the hill and you will tumble.
+## The slopes
+- **Button hill**, for finding your feet.
+- **Pine mile**, where the trees do not move.
+- **Frozen falls**, down the gorge and over the ice.
+- **Lamplight run**, through the village after dark.
+- **The Needle**, with a long drop to one side.
+- **Snowman’s leap**, one jump after another.

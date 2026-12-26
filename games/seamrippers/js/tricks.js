@@ -49,3 +49,7 @@ export const DECKS=[{n:'Ice lolly stick',a:'#e9c48f',b:'#c44a3a',g:'stick',need:
 export const PRICE=[0,0,400,700,1100,1600,2200,3000,6000,300,900,1800,3600];
 export const TRUCKS=[{n:'Loose',turn:1.2,bal:-.8},{n:'Medium',turn:1,bal:0},{n:'Tight',turn:.8,bal:.9}];
 export const WHEELS=['#f4f1ea','#e0374a','#2f8fd6','#ffcf33','#37b38a','#f08a2c','#8c5bd0','#22252b'];
+// ---- the snow games
+export const CARROT={id:'carrot',n:'Carrot',kind:'Snowman',sew:'Rolled on Tuesday',stance:'Goofy',st:[8,8,8,6,8],sp:[],bio:'Melts at the first sign of small talk.',snow:1};
+// speed, turning, hold
+export const BOARDS=[{n:'Lolly stick',type:'Freestyle',deck:0,st:[4,7,5],need:0},{n:'School ruler',type:'All-round',deck:1,st:[5,5,6],need:0},{n:'Gingham',type:'Racer',deck:2,st:[7,3,6],need:0},{n:'Night sky',type:'Freestyle',deck:4,st:[5,8,6],need:4},{n:'Zigzag knit',type:'All-round',deck:5,st:[6,7,7],need:8},{n:'Watermelon',type:'Racer',deck:6,st:[9,4,7],need:12},{n:'Clockwork',type:'Freestyle',deck:14,st:[6,9,7],need:16},{n:'Forked lightning',type:'Racer',deck:26,st:[10,5,8],need:20},{n:'Gold leaf',type:'All-round',deck:8,st:[9,9,9],need:24}];

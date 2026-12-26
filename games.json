@@ -395,7 +395,7 @@
       "manual": "manuals/books/seamrippers.txt",
       "claude": "https://claude.ai/artifact/XhyLXmJKeJLEBekcb2hsGQ",
       "exit": "own",
-      "tagline": "Four plush skateboarding games in one box. Twelve stuffed animals, thirty-three giant places and a lot of loose stuffing.",
+      "tagline": "Four plush skateboarding games and a snowboarding one, in one box. Stuffed animals, giant places and a lot of loose stuffing.",
       "kind": "game",
       "categories": [
         "Arcade and collections",
@@ -403,6 +403,10 @@
       ],
       "keywords": [
         "skateboard",
+        "snowboard",
+        "snowboarding",
+        "mountain",
+        "racing",
         "skateboarding",
         "skating",
         "skate",
@@ -454,7 +458,7 @@
         "Sports",
         "Arcade"
       ],
-      "version": "6.0",
+      "version": "7.0",
       "added": "2026-12-25",
       "input": [
         "Keyboard",
@@ -500,7 +504,11 @@
         ["games/seamrippers/art/shot33.jpg", "Over the rooftops, a competition in the worst of it"],
         ["games/seamrippers/art/shot34.jpg", "After the fair, once lightning has turned it back on"],
         ["games/seamrippers/art/shot35.jpg", "Waffles in the airing cupboard, home and dry"],
-        ["games/seamrippers/art/shot36.jpg", "Pickle comes down by umbrella"]
+        ["games/seamrippers/art/shot36.jpg", "Pickle comes down by umbrella"],
+        ["games/seamrippers/art/shot37.jpg", "Biscuit carves down Button hill in Fresh Fluff, the snowboarding game"],
+        ["games/seamrippers/art/shot38.jpg", "Lamplight run goes through the village after dark"],
+        ["games/seamrippers/art/shot39.jpg", "Zip crosses the ice below Frozen falls"],
+        ["games/seamrippers/art/shot40.jpg", "Moss off the big jump on The Needle"]
       ],
       "about": [
         "The house is asleep and the toys are not. Pick a plush, set up a board, and skate the attic, the kitchen worktop, an empty bathtub, a toy shop, a snowy garden and a grand piano, all at the size of a teddy bear.",
